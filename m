@@ -1,10 +1,12 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "Qiming Chu" <cchuqiming@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sv2v: fix build and enable
-Date: Thu, 15 May 2025 14:10:25 +0000
-Message-ID: <407367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sv2v: fix build and enable
+Date: Thu, 15 May 2025 14:10:26 +0000
+Message-ID: <407367.patch.0471d7da6d48@nixpkgs.nixlore.dev>
+In-Reply-To: <407367@nixpkgs.nixlore.dev>
+References: <407367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407367/commits/0471d7da6d483c35cd74a64aaeb53bcbdd8da83f
 X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +16,50 @@ Content-Transfer-Encoding: 8bit
 * Remove sv2v from broken packages list
 * Remove hydraPlatforms and broken flags to enable building
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Qiming Chu <cchuqiming@gmail.com>
 ---
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407367
-base-commit: 12cf3777afbf538484fa30d66570831acb9875cf
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 29d5bc9c0808..88f64405f585 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3235,6 +3235,9 @@ self: super:
+ 
+   # 2025-04-19: Tests randomly fail 5 out of 10 times
+   fft = dontCheck super.fft;
++
++  # 2025-5-15: Too strict bounds on base <4.19, see: https://github.com/zachjs/sv2v/issues/317
++  sv2v = doJailbreak super.sv2v;
+ }
+ // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 868459725e02..ca78cb0a972a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5937,7 +5937,6 @@ broken-packages:
+   - supplemented # failure in job https://hydra.nixos.org/build/233237397 at 2023-09-02
+   - supply-chain-core # failure in job https://hydra.nixos.org/build/252715612 at 2024-03-16
+   - surjective # failure in job https://hydra.nixos.org/build/233242908 at 2023-09-02
+-  - sv2v # failure in job https://hydra.nixos.org/build/295097359 at 2025-04-22
+   - sv-core # failure in job https://hydra.nixos.org/build/233217245 at 2023-09-02
+   - SVD2HS # failure in job https://hydra.nixos.org/build/233248575 at 2023-09-02
+   - svfactor # failure in job https://hydra.nixos.org/build/233256743 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3d8eec3ddcc5..78611cc4fca5 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -641046,9 +641046,7 @@ self: {
+       ];
+       description = "SystemVerilog to Verilog conversion";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "sv2v";
+-      broken = true;
+     }
+   ) { };
+ 

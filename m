@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
-Date: Thu, 15 May 2025 21:59:56 +0000
-Message-ID: <406044.rc2092017140@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 22:04:20 +0000
+Message-ID: <406044.rc2092021459@nixpkgs.nixlore.dev>
 In-Reply-To: <406044.rc2091561587@nixpkgs.nixlore.dev>
 References: <406044@nixpkgs.nixlore.dev> <406044.rc2091561587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2092017140
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2092021459
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # network access (fails in sandbox)
 
-I still get PermissionError: [Errno 1] Operation not permitted on the community builder. So I guess I take back what I said earlier. It should probably be buildable with `sandbox=relaxed`?
+I'm getting the same failures with `sandbox=relaxed` on my machine. 
+
+I think it's just time to disable tests on Darwin.

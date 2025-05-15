@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xen: patch with XSA-469
-Date: Thu, 15 May 2025 09:52:11 +0000
-Message-ID: <406506.c2883234716@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 10:03:35 +0000
+Message-ID: <406506.c2883265495@nixpkgs.nixlore.dev>
 In-Reply-To: <406506@nixpkgs.nixlore.dev>
 References: <406506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406506#issuecomment-2883234716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406506#issuecomment-2883265495
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+It appears I made an oops and never backported #385642.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-406506-to-release-24.11 origin/release-24.11
-cd .worktree/backport-406506-to-release-24.11
-git switch --create backport-406506-to-release-24.11
-git cherry-pick -x c29710d4ad60296481c0702da4790a2250f2a7ed
-```
+Manual backport at #407311.

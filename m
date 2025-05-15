@@ -1,27 +1,22 @@
-From: "different-error" <different-error@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Thu, 15 May 2025 20:08:41 +0000
-Message-ID: <406725.rc2091886981@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.rc2091830359@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.rc2091830359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
+Date: Thu, 15 May 2025 20:18:05 +0000
+Message-ID: <407034.rc2091898743@nixpkgs.nixlore.dev>
+In-Reply-To: <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
+References: <407034@nixpkgs.nixlore.dev> <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2091886981
-X-GitHub-Login: different-error
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2091898743
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +    security.wrappers.ip = {
-> +      owner = "root";
-> +      group = nordvpn;
-> +      source = "${pkgs.iproute2}/bin/ip";
-> +      capabilities = "cap_net_admin+eip";
-> +      permissions = "u+rx,g+rx";
-> +    };
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -0,0 +1,471 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
 
-ah this is not required, will remove and force push
+Using `pkgs` is usually a bad idea, you need to pass each individual dependencies.

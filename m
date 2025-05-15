@@ -1,15 +1,17 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.preshed: 3.0.9 -> 4.0.0
-Date: Mon, 12 May 2025 00:06:05 +0000
-Message-ID: <300172.closed.1747008365@nixpkgs.nixlore.dev>
-In-Reply-To: <300172@nixpkgs.nixlore.dev>
-References: <300172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mk-python-derivation: fix config.doCheckByDefault being ignored
+Date: Thu, 15 May 2025 14:57:46 +0000
+Message-ID: <300338.c2884144422@nixpkgs.nixlore.dev>
+In-Reply-To: <300338@nixpkgs.nixlore.dev>
+References: <300338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300172
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300338#issuecomment-2884144422
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Perhaps the intention is indeed to enable check by default unless disabled, in that case the default argument `config.doCheckByDefault` in the parameter list is confusing and should be removed.
+
+Oh yep, it looks like that was addressed in https://github.com/NixOS/nixpkgs/pull/308377.

@@ -1,61 +1,51 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbxplorer: 2.5.25 -> 2.5.26
-Date: Thu, 15 May 2025 12:00:58 +0000
-Message-ID: <407336.patch.93d23513bfdb@nixpkgs.nixlore.dev>
-In-Reply-To: <407336@nixpkgs.nixlore.dev>
-References: <407336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] penpot-desktop: 0.13.1 -> 0.18.1
+Date: Thu, 15 May 2025 12:03:47 +0000
+Message-ID: <407337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407336/commits/93d23513bfdb968f82dc50f4b0cbd389d81ff0b9
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407337
+X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nbxplorer/deps.json   | 8 ++++----
- pkgs/by-name/nb/nbxplorer/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Update to `0.14.1`.
 
-diff --git a/pkgs/by-name/nb/nbxplorer/deps.json b/pkgs/by-name/nb/nbxplorer/deps.json
-index 1b3dad6dd7b2..408869628806 100644
---- a/pkgs/by-name/nb/nbxplorer/deps.json
-+++ b/pkgs/by-name/nb/nbxplorer/deps.json
-@@ -166,13 +166,13 @@
-   },
-   {
-     "pname": "NBitcoin",
--    "version": "8.0.4",
--    "hash": "sha256-9GxJVcByg3zHl9uR01KpTkFkwKuFyr2hm0uZWWlDGeE="
-+    "version": "8.0.12",
-+    "hash": "sha256-OBJu6fQd0MBKSVHERI7EBtSQQvAL9T8Gr0e7Kx2q9/I="
-   },
-   {
-     "pname": "NBitcoin.Altcoins",
--    "version": "4.0.4",
--    "hash": "sha256-fHG/dlTbEu9DjFnHpEVI6/LbVz0BSJdqkPOo6tQW0fg="
-+    "version": "4.0.7",
-+    "hash": "sha256-WN9uLRlIW+WGUSS4NE7ZE8kftQEaVDh7AnT1+P8g2gg="
-   },
-   {
-     "pname": "NETStandard.Library",
-diff --git a/pkgs/by-name/nb/nbxplorer/package.nix b/pkgs/by-name/nb/nbxplorer/package.nix
-index d2ee363c3205..df6948d838bc 100644
---- a/pkgs/by-name/nb/nbxplorer/package.nix
-+++ b/pkgs/by-name/nb/nbxplorer/package.nix
-@@ -7,13 +7,13 @@
- 
- buildDotnetModule rec {
-   pname = "nbxplorer";
--  version = "2.5.25";
-+  version = "2.5.26";
- 
-   src = fetchFromGitHub {
-     owner = "dgarage";
-     repo = "NBXplorer";
-     tag = "v${version}";
--    hash = "sha256-RTkKyckdAv6+wJSlDlR+Q8fw0aZEbi4AwB+OPHI7TR4=";
-+    hash = "sha256-gXLzUgFZxrDNbDjpPmVDIj2xi6I+IfkNwXBYvelRYPU=";
-   };
- 
-   projectFile = "NBXplorer/NBXplorer.csproj";
+penpot-desktop [0.14.0](https://github.com/author-more/penpot-desktop/releases/tag/v0.14.0) added support for self-hosting penpot via docker, so I made a wrapper in postFixup to add docker to the penpot-desktop PATH.
+
+Since this update later had a bugfix release (`0.14.1`), I've made individual commits for both versions to keep the changes atomic.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407337
+base-commit: e8fd2a575e2871d7e9e54cce162c571a1ab73909

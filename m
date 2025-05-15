@@ -1,65 +1,45 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "jaysonsantos" <jaysonsantos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.lomiri-mediaplayer-app: Optimise OCR
-Date: Thu, 15 May 2025 08:35:10 +0000
-Message-ID: <407291.patch.813189a99f18@nixpkgs.nixlore.dev>
-In-Reply-To: <407291@nixpkgs.nixlore.dev>
-References: <407291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plandex: 1.1.1 -> 2.1.2
+Date: Thu, 15 May 2025 08:36:00 +0000
+Message-ID: <407292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407291/commits/813189a99f1836b48b86340b672659bd24498003
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407292
+X-GitHub-Login: jaysonsantos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/lomiri-mediaplayer-app.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/nixos/tests/lomiri-mediaplayer-app.nix b/nixos/tests/lomiri-mediaplayer-app.nix
-index e1f20a4cc203..0a6cbac41a11 100644
---- a/nixos/tests/lomiri-mediaplayer-app.nix
-+++ b/nixos/tests/lomiri-mediaplayer-app.nix
-@@ -54,30 +54,39 @@ in
- 
-     with subtest("lomiri mediaplayer launches"):
-         machine.succeed("lomiri-mediaplayer-app >&2 &")
-+        machine.wait_for_console_text("The name com.lomiri.content.dbus.Service was not provided")
-+        machine.wait_for_console_text("The name com.lomiri.content.dbus.Service was not provided") # Emitted twice
-         machine.sleep(10)
-         machine.send_key("alt-f10")
--        machine.wait_for_text("Choose from")
-+        machine.sleep(5)
-+        machine.wait_for_text(r"(Choose|Sorry|provide|content)")
-         machine.screenshot("lomiri-mediaplayer_open")
- 
-     machine.succeed("pkill -f lomiri-mediaplayer-app")
- 
-     with subtest("lomiri mediaplayer plays video"):
-         machine.succeed("lomiri-mediaplayer-app /etc/${videoFile} >&2 &")
-+        machine.wait_for_console_text("The name com.lomiri.content.dbus.Service was not provided") # Only once here
-+        machine.wait_for_console_text("qml: onPositionChanged")
-         machine.sleep(10)
-         machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("${ocrContent}")
-         machine.screenshot("lomiri-mediaplayer_playback")
- 
-     machine.succeed("pkill -f lomiri-mediaplayer-app")
- 
-     with subtest("lomiri mediaplayer localisation works"):
--        # OCR struggles with finding identifying the translated window title, and lomiri-content-hub QML isn't translated
-+        # OCR struggles with finding the translated window title, and lomiri-content-hub QML isn't translated
-         # Cause an error, and look for the error popup
-         machine.succeed("touch invalid.mp4")
-         machine.succeed("env LANG=de_DE.UTF-8 lomiri-mediaplayer-app invalid.mp4 >&2 &")
-+        machine.wait_for_console_text("The name com.lomiri.content.dbus.Service was not provided")
-+        machine.wait_for_console_text("Der Datenstrom enthält keine Daten")
-         machine.sleep(10)
-         machine.send_key("alt-f10")
--        machine.wait_for_text("Fehler")
-+        machine.sleep(5)
-+        machine.wait_for_text(r"(Fehler|Abspielen|fehlgeschlagen)")
-         machine.screenshot("lomiri-mediaplayer_localised")
-   '';
- }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407292
+base-commit: 872bd5a0a7245403ff5c9125989a1e97f21f87b7

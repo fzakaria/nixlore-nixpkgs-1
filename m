@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
-Date: Thu, 15 May 2025 17:54:10 +0000
-Message-ID: <407297.rc2091704390@nixpkgs.nixlore.dev>
-In-Reply-To: <407297.patch.646b1394cf8c@nixpkgs.nixlore.dev>
-References: <407297@nixpkgs.nixlore.dev> <407297.patch.646b1394cf8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 25.02.4 -> 25.02.5
+Date: Thu, 15 May 2025 17:54:40 +0000
+Message-ID: <407390.c2884632460@nixpkgs.nixlore.dev>
+In-Reply-To: <407390@nixpkgs.nixlore.dev>
+References: <407390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#discussion_r2091704390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407390#issuecomment-2884632460
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2050,6 +2050,7 @@ mapAliases {
->    zinc = zincsearch; # Added 2023-05-28
->    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
->    zkg = throw "'zkg' has been replaced by 'zeek'";
-> +  zotero_7 = throw "'zotero_7' has been renamed to/replaced by 'zotero'"; # Added 2025-05-15
-
-Why not
-```suggestion
-  zotero_7 = zotero; # Added 2025-05-15
-```
-? I wouldn't count that as a breaking change either.
+I'm wondering if `anki` should be marked vulnerable. It's behind at least a couple security fixes.

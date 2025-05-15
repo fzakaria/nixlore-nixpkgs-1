@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopher: 3.0.17 -> 3.0.18
-Date: Thu, 15 May 2025 07:58:38 +0000
-Message-ID: <407284.patch.44d2883c7c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <407284@nixpkgs.nixlore.dev>
-References: <407284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] libheif: 1.19.7 -> 1.19.8, adopt orphan, CVE-2025-29482
+Date: Thu, 15 May 2025 08:11:35 +0000
+Message-ID: <407285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407284/commits/44d2883c7c8ab7454e7ef12baa907f67ce69c053
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #405259.
 
-diff --git a/pkgs/by-name/go/gopher/package.nix b/pkgs/by-name/go/gopher/package.nix
-index a2a0c04d82c8..248d507da4db 100644
---- a/pkgs/by-name/go/gopher/package.nix
-+++ b/pkgs/by-name/go/gopher/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gopher";
--  version = "3.0.17";
-+  version = "3.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "jgoerzen";
-     repo = "gopher";
-     rev = "release/${version}";
--    sha256 = "1j6xh5l8v231d4mwl9gj1c34dc0jmazz6zg1qqfxmqr9y609jq3h";
-+    sha256 = "sha256-YAcpEV3SbiUZ4nqYk6k1M41YWdTGSSH7rNB15gv31qQ=";
-   };
- 
-   buildInputs = [ ncurses ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407285
+base-commit: 917103c2b6fe59b0fb495443e85a7427a51f59af

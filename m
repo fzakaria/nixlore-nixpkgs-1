@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Thu, 15 May 2025 11:36:02 +0000
-Message-ID: <407279.rc2090968684@nixpkgs.nixlore.dev>
-In-Reply-To: <407279.rc2090966453@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev> <407279.rc2090966453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zint: split library and GUI
+Date: Thu, 15 May 2025 11:37:04 +0000
+Message-ID: <407308.rc2090970230@nixpkgs.nixlore.dev>
+In-Reply-To: <407308.patch.c866bcb72751@nixpkgs.nixlore.dev>
+References: <407308@nixpkgs.nixlore.dev> <407308.patch.c866bcb72751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2090968684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407308#discussion_r2090970230
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "psnszsn";
-> +    repo = "degit-rs";
-> +    rev = "c7dbeb75131510a79400838e081b90665c654c80";
-> +    hash = "sha256-swyfKnYQ+I4elnDnJ0yPDUryiFXEVnrGt9xHWiEe6wo=";
-> +  };
-> +
-> +  sourceRoot = finalAttrs.src.name;
+> diff --git a/pkgs/by-name/zi/zint-qt/package.nix b/pkgs/by-name/zi/zint-qt/package.nix
 
-Yes, this looks like a no-op.
+Oh, and also `longDescription`.

@@ -1,32 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harbor-cli: 0.0.5 -> 0.0.6
-Date: Thu, 15 May 2025 14:16:27 +0000
-Message-ID: <406842.r2843874530@nixpkgs.nixlore.dev>
-In-Reply-To: <406842@nixpkgs.nixlore.dev>
-References: <406842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 14:17:28 +0000
+Message-ID: <406825.c2883982264@nixpkgs.nixlore.dev>
+In-Reply-To: <406825@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406842#pullrequestreview-2843874530
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2883982264
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> For example, we could probably reduce the waiting, if we don't wait for the whole eval workflow to finish (which includes process and tag), but only up to the point where the intermediate results are available.
 
-I don't have an account but I can build and run it locally.
-
-I noticed:
-
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-406842]$ harbor version
-Version:      0.0.6
-Go version:   
-Git commit:   
-Built:        
-OS/Arch:      linux/amd64
-```
-
-would be nice if we could make this show something useful. But not sure if it's worth to patch something in an early stage project like this.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+I actually was writing some code for just that, but had some less-than-trivial logic issues so discarded it for now. Want me to propose it in another PR once we get this sorted? :)

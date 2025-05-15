@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
-Date: Thu, 15 May 2025 17:34:20 +0000
-Message-ID: <406044.rc2091675554@nixpkgs.nixlore.dev>
-In-Reply-To: <406044.patch.333e91d1c39f@nixpkgs.nixlore.dev>
-References: <406044@nixpkgs.nixlore.dev> <406044.patch.333e91d1c39f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioimaplib: disable flaky test
+Date: Thu, 15 May 2025 17:35:04 +0000
+Message-ID: <405980.rc2091676556@nixpkgs.nixlore.dev>
+In-Reply-To: <405980.rc2091623885@nixpkgs.nixlore.dev>
+References: <405980@nixpkgs.nixlore.dev> <405980.rc2091623885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2091675554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#discussion_r2091676556
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioopenssl/default.nix b/pkgs/development/python-modules/aioopenssl/default.nix
-> @@ -19,12 +26,23 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+> @@ -37,17 +35,22 @@ buildPythonPackage rec {
 > [...]
+> +      "test_idle_loop"
+> +    ];
 >  
->    pythonImportsCheck = [ "aioopenssl" ];
+>    pythonImportsCheck = [ "aioimaplib" ];
 >  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> +  # Additional tests fail in when built in the Darwin sandbox, but we're
-> +  # matching Hydra's behavior here.
-> +  disabledTests = lib.optionals stdenv.isDarwin [
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Python asyncio IMAP4rev1 client library";
 
-```suggestion
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-```
+Not really a fork, the old repo redirects to the new one.

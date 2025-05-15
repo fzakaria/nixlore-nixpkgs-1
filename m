@@ -1,76 +1,64 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lomiri.lomiri-music-app: 3.2.2 -> 3.3.0
-Date: Thu, 15 May 2025 11:46:03 +0000
-Message-ID: <407331.patch.dc0d03c468ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.lomiri-music-app: Optimise OCR
+Date: Thu, 15 May 2025 11:46:04 +0000
+Message-ID: <407331.patch.4e3b940de08b@nixpkgs.nixlore.dev>
 In-Reply-To: <407331@nixpkgs.nixlore.dev>
 References: <407331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407331/commits/dc0d03c468acd956fe76f4d7999e89da56efc71f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407331/commits/4e3b940de08bf4bcac71a1b8aa0d80c236379452
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/lomiri-music-app/default.nix | 27 +++++--------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+ nixos/tests/lomiri-music-app.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
-index 3a1dcf319dff..c80eebf96503 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   nixosTests,
-   cmake,
-@@ -22,31 +21,15 @@
+diff --git a/nixos/tests/lomiri-music-app.nix b/nixos/tests/lomiri-music-app.nix
+index 87722db239d7..9efff85fee20 100644
+--- a/nixos/tests/lomiri-music-app.nix
++++ b/nixos/tests/lomiri-music-app.nix
+@@ -1,7 +1,8 @@
+ { lib, ... }:
+ let
+   ocrContent = "Music Test";
+-  musicFile = "test.mp3";
++  musicFileName = "Example";
++  musicFile = "${musicFileName}.mp3";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-music-app";
--  version = "3.2.2";
-+  version = "3.3.0";
+   ocrPauseColor = "#FF00FF";
+   ocrStartColor = "#00FFFF";
+@@ -136,6 +137,7 @@ in
  
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/apps/lomiri-music-app";
--    rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-tHCbZF+7i/gYs8WqM5jDBhhKmM4ZeUbG3DYBdQAiUT8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lCpRt0SeNszlCsmJOZvnzoDmHV7xCGKdmIZBJTlBQDo=";
-   };
+     with subtest("lomiri music launches"):
+         machine.succeed("lomiri-music-app >&2 &")
++        machine.wait_for_console_text("Queue is empty")
+         machine.sleep(10)
+         machine.send_key("alt-f10")
+         machine.sleep(2)
+@@ -144,11 +146,14 @@ in
  
--  patches = [
--    # Remove when version > 3.2.2
--    (fetchpatch {
--      name = "0001-lomiri-music-app-Fix-GNUInstallDirs-usage.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-music-app/-/commit/32591f2332aa204b9ee2857992e50594db0e6ff2.patch";
--      hash = "sha256-SXn+7jItzi1Q0xK0iK57+W3SpEdSCx1dKSfeghOCePg=";
--    })
--
--    # Remove when version > 3.2.2
--    (fetchpatch {
--      name = "0002-lomiri-music-app-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-music-app/-/commit/4e950521a67e201f3d02b3b71c6bb1ddce8ef2b2.patch";
--      hash = "sha256-HgGKk44FU+IXRVx2NK3iGSo/wPJce1T2k/vP8nZtewQ=";
--    })
--  ];
--
-   postPatch = ''
-     # We don't want absolute paths in desktop files
-     substituteInPlace CMakeLists.txt \
-@@ -113,7 +96,9 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Default Music application for Ubuntu devices";
-     homepage = "https://gitlab.com/ubports/development/apps/lomiri-music-app";
--    changelog = "https://gitlab.com/ubports/development/apps/lomiri-music-app/-/blob/v${finalAttrs.version}/ChangeLog";
-+    changelog = "https://gitlab.com/ubports/development/apps/lomiri-music-app/-/blob/${
-+      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
-+    }/ChangeLog";
-     license = with lib.licenses; [
-       gpl3Only
-     ];
+     with subtest("lomiri music plays music"):
+         machine.succeed("xdotool mousemove 30 720 click 1") # Skip intro
++        machine.sleep(2)
+         machine.wait_for_text("Albums")
+         machine.succeed("xdotool mousemove 25 45 click 1") # Open categories
++        machine.sleep(2)
+         machine.wait_for_text("Tracks")
+         machine.succeed("xdotool mousemove 25 240 click 1") # Switch to Tracks category
+-        machine.wait_for_text("test") # the test file
++        machine.sleep(2)
++        machine.wait_for_text("${musicFileName}") # the test file
+         machine.screenshot("lomiri-music_listing")
+ 
+         # Ensure pause colours isn't present already
+@@ -185,6 +190,7 @@ in
+ 
+     with subtest("lomiri music localisation works"):
+         machine.succeed("env LANG=de_DE.UTF-8 lomiri-music-app .mp4 >&2 &")
++        machine.wait_for_console_text("Restoring library queue")
+         machine.sleep(10)
+         machine.send_key("alt-f10")
+         machine.sleep(2)

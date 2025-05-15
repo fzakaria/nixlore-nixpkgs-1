@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.foobot-async: fix build
-Date: Thu, 15 May 2025 01:33:51 +0000
-Message-ID: <406804.merged.1747272831@nixpkgs.nixlore.dev>
-In-Reply-To: <406804@nixpkgs.nixlore.dev>
-References: <406804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdeltachat: pin libdeltachat at 1.155.6
+Date: Thu, 15 May 2025 01:34:21 +0000
+Message-ID: <406901.merged.1747272861@nixpkgs.nixlore.dev>
+In-Reply-To: <406901@nixpkgs.nixlore.dev>
+References: <406901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406901
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67c16a4fb4b162f89d1b06db585c3cd3062b49b2.
+Merged into master as 3848f6be4c0b4dbd030fc52db0ee6f245cc055ff.

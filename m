@@ -1,12 +1,12 @@
 From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.unsloth: 2025.4.1 -> 2025.5.9
-Date: Thu, 15 May 2025 18:58:52 +0000
-Message-ID: <407424.c2884792795@nixpkgs.nixlore.dev>
-In-Reply-To: <407424@nixpkgs.nixlore.dev>
-References: <407424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 19:00:33 +0000
+Message-ID: <407418.c2884796963@nixpkgs.nixlore.dev>
+In-Reply-To: <407418@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424#issuecomment-2884792795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#issuecomment-2884796963
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 407424`
+Command: `nixpkgs-review pr 407418`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist

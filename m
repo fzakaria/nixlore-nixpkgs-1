@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-pijul: init
-Date: Thu, 15 May 2025 17:17:14 +0000
-Message-ID: <405600.c2884539774@nixpkgs.nixlore.dev>
-In-Reply-To: <405600@nixpkgs.nixlore.dev>
-References: <405600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.05] xen: 4.19.1 -> 4.19.2
+Date: Thu, 15 May 2025 17:18:40 +0000
+Message-ID: <406036.c2884543543@nixpkgs.nixlore.dev>
+In-Reply-To: <406036@nixpkgs.nixlore.dev>
+References: <406036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405600#issuecomment-2884539774
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036#issuecomment-2884543543
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, noticed I had removed `gawk` from the Git instead of the Pijul, whose implementation now doesn’t require awk. Rebased too.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2380

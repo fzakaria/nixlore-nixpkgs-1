@@ -1,84 +1,35 @@
 From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.elvia: init at 0.1.0
-Date: Thu, 15 May 2025 10:53:31 +0000
-Message-ID: <407320.patch.1fda4b595bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: add elvia
+Date: Thu, 15 May 2025 10:53:32 +0000
+Message-ID: <407320.patch.ad313a28ae4c@nixpkgs.nixlore.dev>
 In-Reply-To: <407320@nixpkgs.nixlore.dev>
 References: <407320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407320/commits/1fda4b595bfe63d0fd16cd1643afdba779fbd98d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407320/commits/ad313a28ae4c3822da1c2ab22efd6ae551c9cc08
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/elvia/default.nix          | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/elvia/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/elvia/default.nix b/pkgs/development/python-modules/elvia/default.nix
-new file mode 100644
-index 000000000000..dd4da53f8502
---- /dev/null
-+++ b/pkgs/development/python-modules/elvia/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  setuptools,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "elvia";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "andersem";
-+    repo = "elvia-python";
-+    tag = "v${version}";
-+    hash = "sha256-oGXs+EwEIykkq8KjK7qNnZfLj4ZoKlgkldUiJlAI1gA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "elvia" ];
-+
-+  meta = {
-+    description = "Unofficial API bindings for Elvia's consumer facing APIs";
-+    homepage = "https://github.com/andersem/elvia-python";
-+    changelog = "https://github.com/andersem/elvia-python/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ uvnikita ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 624586dabd2d..60e27c126dbd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4426,6 +4426,8 @@ self: super: with self; {
- 
-   elmax-api = callPackage ../development/python-modules/elmax-api { };
- 
-+  elvia = callPackage ../development/python-modules/elvia { };
-+
-   email-validator = callPackage ../development/python-modules/email-validator { };
- 
-   emailthreads = callPackage ../development/python-modules/emailthreads { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index c30d27c73863..56a935a4080a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1429,10 +1429,11 @@
+       ];
+     "elvia" =
+       ps: with ps; [
++        elvia
+         fnv-hash-fast
+         psutil-home-assistant
+         sqlalchemy
+-      ]; # missing inputs: elvia
++      ];
+     "emby" =
+       ps: with ps; [
+         pyemby

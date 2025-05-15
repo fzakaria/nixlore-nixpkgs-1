@@ -1,25 +1,17 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
-Date: Thu, 15 May 2025 20:15:34 +0000
-Message-ID: <407418.rc2091895659@nixpkgs.nixlore.dev>
-In-Reply-To: <407418.rc2091805169@nixpkgs.nixlore.dev>
-References: <407418@nixpkgs.nixlore.dev> <407418.rc2091805169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.186.8_=E2=86=92_0.186.9?=
+Date: Thu, 15 May 2025 20:16:31 +0000
+Message-ID: <407420.c2884956654@nixpkgs.nixlore.dev>
+In-Reply-To: <407420@nixpkgs.nixlore.dev>
+References: <407420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#discussion_r2091895659
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407420#issuecomment-2884956654
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-> @@ -22,7 +23,10 @@ buildPythonPackage rec {
->  
->    build-system = [ poetry-core ];
->  
-> -  dependencies = [ llama-index-core ];
-> +  dependencies = [
-> +    llama-cloud-services
-> +    llama-index-core
+> Current version in nixpkgs is 0.186.8: [#407051](https://github.com/NixOS/nixpkgs/pull/407051)
 
-Now really gone.
+Alright! search.nixos.org must not have been updated yet..

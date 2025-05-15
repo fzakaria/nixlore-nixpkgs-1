@@ -1,27 +1,31 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ente: init modules
-Date: Thu, 15 May 2025 18:46:40 +0000
-Message-ID: <406847.rc2091779166@nixpkgs.nixlore.dev>
-In-Reply-To: <406847.rc2087642791@nixpkgs.nixlore.dev>
-References: <406847@nixpkgs.nixlore.dev> <406847.rc2087642791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 18:49:23 +0000
+Message-ID: <406825.rc2091782984@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2091779166
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091782984
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -8,10 +8,17 @@
-> [...]
->    extraBuildEnv ? { },
-> +  # This package contains serveral sub-applications. This specifies which of them you want to build.
-> +  enteApp ? "photos",
-> +  # Accessing some apps (such as account) directly will result in a hardcoded redirect to ente.io.
-> +  # To prevent users from accidentally logging in to ente.io instead of the selfhosted instance, you
-> +  # can set this parameter to override these occurrences with your own url. Must include the schema.
-> +  # Example: https://my-ente.example.com
-> +  enteMainUrl ? null,
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -58,11 +58,13 @@ jobs:
+>              --arg chunkSize 10000
+>            # If it uses too much memory, slightly decrease chunkSize
+>  
+> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
+> +
 
-I'm going to mark this as resolved for the time being. If we find a good way to prevent rebuilds later, we can easily refactor that in a separate PR without any breaking changes.
+Let me clarify:
+
+> nix with hash AAAA, because it's part of the tooling that creates the file (that's what you're saying, I disagree)
+
+You're correct, this would *not* happen.
+
+> Another nix with hash BBBB, because it's part of the tooling (as above, we disagree). If the duplicate was removed, that's another variation with the same outcome.
+
+No, there is only one Nix with hash `BBBB`. However, since Nix with hash `BBBB` is used within the eval drv, Nix scans `$out/paths`, notices it has `BBBB` in it, and treats it as a dependency of the eval output.

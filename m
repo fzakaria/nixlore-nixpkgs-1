@@ -1,47 +1,63 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] heimdall: Bring back the other platforms
-Date: Thu, 15 May 2025 21:18:36 +0000
-Message-ID: <407464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] heimdall: Install the macOS bundle to the install prefix
+Date: Thu, 15 May 2025 21:18:37 +0000
+Message-ID: <407464.patch.8e12bc8a88fd@nixpkgs.nixlore.dev>
+In-Reply-To: <407464@nixpkgs.nixlore.dev>
+References: <407464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464/commits/8e12bc8a88fd85d0004b44bd734aa9cfba88752a
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This redoes everything that was missed or explicitly removed in #406611.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...e-macOS-bundle-to-the-install-prefix.patch | 22 +++++++++++++++++++
+ pkgs/by-name/he/heimdall/package.nix          |  4 ++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/he/heimdall/0001-Install-the-macOS-bundle-to-the-install-prefix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407464
-base-commit: 75aeea424d74bba908db33e709d99f5791c015d4
+diff --git a/pkgs/by-name/he/heimdall/0001-Install-the-macOS-bundle-to-the-install-prefix.patch b/pkgs/by-name/he/heimdall/0001-Install-the-macOS-bundle-to-the-install-prefix.patch
+new file mode 100644
+index 000000000000..72e992af2761
+--- /dev/null
++++ b/pkgs/by-name/he/heimdall/0001-Install-the-macOS-bundle-to-the-install-prefix.patch
+@@ -0,0 +1,22 @@
++From d0382de78c43c47b8ae3326d979cbbd028b66735 Mon Sep 17 00:00:00 2001
++From: Tim Schumacher <timschumi@gmx.de>
++Date: Fri, 13 Jun 2025 00:29:46 +0200
++Subject: [PATCH] Install the macOS bundle to the install prefix
++
++---
++ heimdall-frontend/CMakeLists.txt | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/heimdall-frontend/CMakeLists.txt b/heimdall-frontend/CMakeLists.txt
++index 6ccb9b1..6fa3054 100644
++--- a/heimdall-frontend/CMakeLists.txt
+++++ b/heimdall-frontend/CMakeLists.txt
++@@ -83,4 +83,4 @@ target_link_libraries(heimdall-frontend z)
++ install (TARGETS heimdall-frontend
++         RUNTIME    DESTINATION ${CMAKE_INSTALL_PREFIX}/bin
++         LIBRARY    DESTINATION ${CMAKE_INSTALL_LIBDIR}
++-        BUNDLE DESTINATION /Applications)
+++        BUNDLE DESTINATION ${CMAKE_INSTALL_PREFIX}/Applications)
++-- 
++2.49.0
++
+diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
+index b37c357a8382..dc871b0e4232 100644
+--- a/pkgs/by-name/he/heimdall/package.nix
++++ b/pkgs/by-name/he/heimdall/package.nix
+@@ -23,6 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
++  patches = [
++    ./0001-Install-the-macOS-bundle-to-the-install-prefix.patch
++  ];
++
+   outputs = [
+     "out"
+     "udev"

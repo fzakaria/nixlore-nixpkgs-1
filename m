@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: use bashInteractive instead of which
-Date: Thu, 15 May 2025 15:22:46 +0000
-Message-ID: <407372.c2884226966@nixpkgs.nixlore.dev>
-In-Reply-To: <407372@nixpkgs.nixlore.dev>
-References: <407372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {faust2,faustlive,faust2*}: move to pkgs/by-name
+Date: Thu, 15 May 2025 15:22:49 +0000
+Message-ID: <407376.rc2091445951@nixpkgs.nixlore.dev>
+In-Reply-To: <407376.r2844152538@nixpkgs.nixlore.dev>
+References: <407376@nixpkgs.nixlore.dev> <407376.r2844152538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407372#issuecomment-2884226966
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407376#discussion_r2091445951
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407372 --package nixosTests.cockpit`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
+This seems to be included unintentionally.

@@ -1,20 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Enable new extra test
-Date: Thu, 15 May 2025 06:23:30 +0000
-Message-ID: <407077.rc2090368683@nixpkgs.nixlore.dev>
-In-Reply-To: <407077.patch.a9a90f4bada7@nixpkgs.nixlore.dev>
-References: <407077@nixpkgs.nixlore.dev> <407077.patch.a9a90f4bada7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: fix cross
+Date: Thu, 15 May 2025 06:26:35 +0000
+Message-ID: <407238.c2882703190@nixpkgs.nixlore.dev>
+In-Reply-To: <407238@nixpkgs.nixlore.dev>
+References: <407238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407077#discussion_r2090368683
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#issuecomment-2882703190
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -133,7 +134,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    doCheck = false;
-
-Wait a second... :sweat_smile:
+Anyway, let's get to the real issue. The project contains "mpy-cross", used to turn scripts into precompiled bytecode. This compiler runs as part of the build process. I imagine package users also use it. So, to perform a cross build, we must get `mpy-cross` from the native build.
+To do so, it would be easiest to patch https://github.com/micropython/micropython/blob/master/mpy-cross/mpy_cross/__init__.py#L64 to return a reference to `${lib.getExe' buildPackages.micropython "mpy-cross"}`

@@ -1,27 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/rl-2505: wrangle in nixpkgs and nixos split
-Date: Thu, 15 May 2025 23:28:16 +0000
-Message-ID: <407453.rc2092097234@nixpkgs.nixlore.dev>
-In-Reply-To: <407453.rc2092086920@nixpkgs.nixlore.dev>
-References: <407453@nixpkgs.nixlore.dev> <407453.rc2092086920@nixpkgs.nixlore.dev>
+Subject: Eval stats comparisons are sometimes incorrect
+Date: Thu, 15 May 2025 23:33:24 +0000
+Message-ID: <407474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407453#discussion_r2092097234
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407474
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -386,14 +450,70 @@
-> [...]
->  - `gerbera` now has wavpack support.
->  
-> +- `buildGoModule` now supports a self-referencing `finalAttrs:` parameter
-> +  containing the final arguments including overrides.
-> +  This allows packaging configuration to be overridden in a consistent manner by
-> +  providing an alternative to `rec {}` syntax.
-> +
-> +- Caddy can now be built with plugins by using `caddy.withPlugins`, a `passthru` function that accepts an attribute set as a parameter. The `plugins` argument represents a list of Caddy plugins, with each Caddy plugin being a versioned module. The `hash` argument represents the `vendorHash` of the resulting Caddy source code with the plugins added.
+See e.g. https://github.com/NixOS/nixpkgs/actions/runs/15051319861/attempts/1#summary-42306868879, its CPU time metric went up from the target branch, yet the mean % was negative.
 
-`caddy.withPlugins` is a Nixpkgs interface. I think the module excerpt here is just a way to illustrate it rather than say it's only for NixOS
+Interestingly enough, https://github.com/NixOS/nixpkgs/actions/runs/15056720475/attempts/1#summary-42324229959, a later push to that same PR with no substantial changes, had the right sign on the CPU time calculation.
+
+cc @hsjobeki
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407474

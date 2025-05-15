@@ -1,27 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
-Date: Thu, 15 May 2025 11:10:43 +0000
-Message-ID: <404923.c2883441059@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 11:10:49 +0000
+Message-ID: <404923.merged.1747307449@nixpkgs.nixlore.dev>
 In-Reply-To: <404923@nixpkgs.nixlore.dev>
 References: <404923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#issuecomment-2883441059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404923`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anubis
-- anubis-xess
+Merged into master as cf0fc084a28627f119bb530fbff6bd01f4928f50.

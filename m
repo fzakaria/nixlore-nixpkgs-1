@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnnoise-plugin: split outputs
-Date: Thu, 15 May 2025 13:56:09 +0000
-Message-ID: <407334.merged.1747317369@nixpkgs.nixlore.dev>
-In-Reply-To: <407334@nixpkgs.nixlore.dev>
-References: <407334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-24.11] ciscoPacketTracer8: fix script modules
+Date: Thu, 15 May 2025 13:56:12 +0000
+Message-ID: <407113.merged.1747317372@nixpkgs.nixlore.dev>
+In-Reply-To: <407113@nixpkgs.nixlore.dev>
+References: <407113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407334
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407113
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3337c438c3067063274927f7d54a080c9334ca09.
+Merged into release-24.11 as 39e1f2ae4327bc5ee18a42b39213184e35c3ac41.

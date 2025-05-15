@@ -1,31 +1,38 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] fix: prune another non reproducible
-Date: Thu, 15 May 2025 19:12:25 +0000
-Message-ID: <407434.patch.d5a6c08a53d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] fix: prune etags in registry.json (since deno.lock v5?)
+Date: Thu, 15 May 2025 19:12:26 +0000
+Message-ID: <407434.patch.0a4b629ce671@nixpkgs.nixlore.dev>
 In-Reply-To: <407434@nixpkgs.nixlore.dev>
 References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/d5a6c08a53d8c9c9f912efce4f8ab42e63bbb96a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/0a4b629ce671b8464b209cc74dbf48cfe918f524
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/deno/fetch-deno-deps/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
-index ccf5fdbb1dc0..d0afad44da86 100644
---- a/pkgs/build-support/deno/fetch-deno-deps/default.nix
-+++ b/pkgs/build-support/deno/fetch-deno-deps/default.nix
-@@ -127,7 +127,7 @@
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
+index 02de848e71b0..0a8b12d0a4a9 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
+@@ -81,6 +81,7 @@ export type PathsByRegistry = {
  
-                 # sometimes a .deno dir is slipped into a node_modules package
-                 # it's unclear why. but it can just be deleted
--                rm -rf ./node_modules/*/.deno/
-+                find -L ./node_modules/* -name ".deno" -type d | xargs rm -rf
-               fi
+ export type RegistryJson = {
+   "dist-tags": any;
++  "_deno.etag": string;
+   versions: { [version: string]: any };
+   name: string;
+ };
+@@ -224,6 +225,7 @@ export function pruneRegistryJson(
  
-               rm -f "$DENO_DIR"/dep_analysis_cache_v2-shm
+   const newRegistryJson: RegistryJson = {
+     ...registryJson,
++    "_deno.etag": "",
+     "dist-tags": {},
+     versions: {},
+   };

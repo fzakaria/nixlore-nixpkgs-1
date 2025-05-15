@@ -1,51 +1,84 @@
-From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
+From: "NTBBloodbath" <bloodbathalchemist@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] penpot-desktop: 0.13.1 -> 0.18.1
-Date: Thu, 15 May 2025 12:03:47 +0000
-Message-ID: <407337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] penpot-desktop: 0.13.1 -> 0.14.0
+Date: Thu, 15 May 2025 12:03:48 +0000
+Message-ID: <407337.patch.6b812882afcd@nixpkgs.nixlore.dev>
+In-Reply-To: <407337@nixpkgs.nixlore.dev>
+References: <407337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407337/commits/6b812882afcd139c3da7bd7017d5ba4b96758a44
 X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to `0.14.1`.
-
-penpot-desktop [0.14.0](https://github.com/author-more/penpot-desktop/releases/tag/v0.14.0) added support for self-hosting penpot via docker, so I made a wrapper in postFixup to add docker to the penpot-desktop PATH.
-
-Since this update later had a bugfix release (`0.14.1`), I've made individual commits for both versions to keep the changes atomic.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pe/penpot-desktop/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407337
-base-commit: e8fd2a575e2871d7e9e54cce162c571a1ab73909
+diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
+index ea24c174e939..8bef3a950f55 100644
+--- a/pkgs/by-name/pe/penpot-desktop/package.nix
++++ b/pkgs/by-name/pe/penpot-desktop/package.nix
+@@ -2,12 +2,13 @@
+   lib,
+   buildNpmPackage,
+   copyDesktopItems,
+-  electron_35,
++  electron_36,
+   fetchFromGitHub,
+   jq,
+   makeDesktopItem,
+   makeWrapper,
+   nodejs_22,
++  docker,
+   stdenv,
+ }:
+ 
+@@ -15,17 +16,17 @@ let
+   description = "Unofficial desktop application for the open-source design tool, Penpot";
+   icon = "penpot";
+   nodejs = nodejs_22;
+-  electron = electron_35;
++  electron = electron_36;
+ in
+ buildNpmPackage rec {
+   pname = "penpot-desktop";
+-  version = "0.13.1";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "author-more";
+     repo = "penpot-desktop";
+     tag = "v${version}";
+-    hash = "sha256-ztvwabsy7PiT8m0+DDehvwV8oclJCb1BymEpkjTPtZ8=";
++    hash = "sha256-50WKvKBzyrMPkeMDFO6JNgpZanlGfzSPTW3lxH7TGuA=";
+   };
+ 
+   makeCacheWritable = true;
+@@ -33,7 +34,7 @@ buildNpmPackage rec {
+     "--engine-strict"
+     "--legacy-peer-deps"
+   ];
+-  npmDepsHash = "sha256-aRdqq0tMuNXkSy/NYdwir+LfwAr466dLi2b4vO/yjdg=";
++  npmDepsHash = "sha256-FbUG+DJhlN0uKHhAHfdqdDHqQBOFiJ0x3IL9diYnvCw=";
+   # Do not run the default build script as it leads to errors caused by the electron-builder configuration
+   dontNpmBuild = true;
+ 
+@@ -85,6 +86,16 @@ buildNpmPackage rec {
+     runHook postInstall
+   '';
+ 
++  # Required for being able to self-host penpot
++  postFixup = ''
++    wrapProgram $out/bin/penpot-desktop \
++      --set PATH ${
++        lib.makeBinPath [
++          docker
++        ]
++      }
++  '';
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = "Penpot";

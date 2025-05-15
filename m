@@ -1,29 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 14:37:07 +0000
-Message-ID: <406825.rc2091345204@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magika: 0.6.1 -> 0.6.2
+Date: Thu, 15 May 2025 14:38:50 +0000
+Message-ID: <406805.r2843982120@nixpkgs.nixlore.dev>
+In-Reply-To: <406805@nixpkgs.nixlore.dev>
+References: <406805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091345204
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406805#pullrequestreview-2843982120
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -58,11 +58,13 @@ jobs:
->              --arg chunkSize 10000
->            # If it uses too much memory, slightly decrease chunkSize
->  
-> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
-> +
+Changes requested.
 
-tbh, I don't see the advantage, yet. We passed .json files around before, now we pass a .nar.gz file around. But we still pass files around!
-
-And the .json file is easier to look at manually, so it's easier to follow the flow when debugging / trying to understand the eval action.
-
-Also, the new approach comes with it's own challenges, see the IFD stuff at the end etc.
-
-To me, it seems like this increases the complexity. And I don't see the benefit, yet. It's probably in the "what would this look like if we kept using .json files?" - which you might have already tried and seen. But I didn't, so for me it's hard to justify it.
+Does not run:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-406805]$ magika results/magika-x86_64-linux/bin/magika                                                                                                                                                  
+Traceback (most recent call last):                                                                                                                                                                                                            
+  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/__init__.py", line 23, in <module>                                                                                        
+    from . import multiarray                                                                                                                                                                                                                  
+  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/multiarray.py", line 10, in <module>                                                                                      
+    from . import overrides
+  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/overrides.py", line 7, in <module>
+    from numpy._core._multiarray_umath import (
+ModuleNotFoundError: No module named 'numpy._core._multiarray_umath'
+```

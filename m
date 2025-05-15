@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: 1.86.0 -> 1.87.0
-Date: Thu, 15 May 2025 19:48:33 +0000
-Message-ID: <407444.c2884898567@nixpkgs.nixlore.dev>
-In-Reply-To: <407444@nixpkgs.nixlore.dev>
-References: <407444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.unsloth: 2025.4.1 -> 2025.5.9
+Date: Thu, 15 May 2025 19:49:11 +0000
+Message-ID: <407424.rc2091862237@nixpkgs.nixlore.dev>
+In-Reply-To: <407424.patch.f3d3dc1633ca@nixpkgs.nixlore.dev>
+References: <407424@nixpkgs.nixlore.dev> <407424.patch.f3d3dc1633ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407444#issuecomment-2884898567
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424#discussion_r2091862237
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(forgot whether we normally backport these or not (we don't, it seems) -- but I guess it may be nice to get it into 25.05...?)
+> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+
+Upstream only lists optional dependencies.

@@ -1,15 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] celestegame: init at 1.4.0.0{,+everest.5806}
-Date: Thu, 15 May 2025 05:36:14 +0000
-Message-ID: <371078.c2882538108@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 06:01:12 +0000
+Message-ID: <371078.c2882649607@nixpkgs.nixlore.dev>
 In-Reply-To: <371078@nixpkgs.nixlore.dev>
 References: <371078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371078#issuecomment-2882538108
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371078#issuecomment-2882649607
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The critical piece of my exploration today was realizing that in order to get launching to work, olympus had to point at the wrapped installation, which is what necessitated the Mods link (to install mods) and the Celeste.exe/dll (to recognize it as a valid installation in the first place). If you can figure out how to get olympus to work with the unwrapped install again that will remove the need for both of these :)
+I see. This definitely needs some thought. I am very busy this week (and probably next two weeks too), but I will try to find time to find a good way of solving the problem of launching Celeste from Olympus.
+
+For the update script, I forgot that I also need to escape `&` in the new URL in `update-source-verion`... Will open a new PR for this.
+
+Also thank you very much for working on the NixOS module.

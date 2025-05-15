@@ -1,45 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.48.1_=E2=86=92_2.48.2?=
-Date: Thu, 15 May 2025 18:17:08 +0000
-Message-ID: <407417.patch.a60b82ff9317@nixpkgs.nixlore.dev>
-In-Reply-To: <407417@nixpkgs.nixlore.dev>
-References: <407417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wamr: 2.2.0 -> 2.4.1
+Date: Thu, 15 May 2025 18:17:25 +0000
+Message-ID: <407403.rc2091738326@nixpkgs.nixlore.dev>
+In-Reply-To: <407403.patch.ade11f7e2797@nixpkgs.nixlore.dev>
+References: <407403@nixpkgs.nixlore.dev> <407403.patch.ade11f7e2797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407417/commits/a60b82ff931729bbc2bd4ecbf6be3d7abd6e2bee
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407403#discussion_r2091738326
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.48.1...webkitgtk-2.48.2
-https://webkitgtk.org/2025/05/14/webkitgtk2.48.2-released.html
-https://webkitgtk.org/security/WSA-2025-0004.html
+> diff --git a/pkgs/by-name/wa/wamr/package.nix b/pkgs/by-name/wa/wamr/package.nix
+> @@ -7,32 +7,43 @@
+> [...]
+> +    hash = "sha256-Qz1Onig++J4V2dpse6n8WADEuJPqTpXK5B+fQml8C2E=";
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> -  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+> +  cmakeFlags = [
+> +    "-DWAMR_BUILD_SIMD=0"
 
-CVE-2025-24223, CVE-2025-31204, CVE-2025-31205, CVE-2025-31206, CVE-2025-31215, CVE-2025-31257
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 20adf6ede715..5b91295cf992 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -80,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.48.1";
-+  version = "2.48.2";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mO/fIcTNyg/gtzq1qMtSCTtapS2bGwFqk/cdv6HrJY8=";
-+    hash = "sha256-7Fj238JdOzYDiOGS+GUGjWmqsJtNffAh+Q4xTS+lTzc=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+Going to see how feasible enabling SIMD is, given we package simde already it shouldn't be hard. Leaving this here so I remember.

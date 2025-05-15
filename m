@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvistaqt: init at 0.11.2
-Date: Wed, 14 May 2025 22:47:16 +0000
-Message-ID: <404666.closed.1747262836@nixpkgs.nixlore.dev>
-In-Reply-To: <404666@nixpkgs.nixlore.dev>
-References: <404666@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ovito
+Date: Thu, 15 May 2025 01:11:44 +0000
+Message-ID: <404853.c2881939687@nixpkgs.nixlore.dev>
+In-Reply-To: <404853@nixpkgs.nixlore.dev>
+References: <404853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404666
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404853#issuecomment-2881939687
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in https://github.com/NixOS/nixpkgs/pull/404097

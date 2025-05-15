@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: use our own esbuild
-Date: Thu, 15 May 2025 11:33:38 +0000
-Message-ID: <404977.c2883499112@nixpkgs.nixlore.dev>
-In-Reply-To: <404977@nixpkgs.nixlore.dev>
-References: <404977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Thu, 15 May 2025 12:11:57 +0000
+Message-ID: <404906.rc2091031141@nixpkgs.nixlore.dev>
+In-Reply-To: <404906.rc2090712617@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev> <404906.rc2090712617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404977#issuecomment-2883499112
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#discussion_r2091031141
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test immich
+> diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+> @@ -173,47 +172,44 @@ let
+> [...]
+> +      substituteInPlace $out/share/applications/slack.desktop \
+> +        --replace-fail /usr/bin/ $out/bin/ \
+> +        --replace-fail /usr/share/pixmaps/slack.png slack \
+> +        --replace-fail bin/slack "bin/slack -s"
+> +
+> +      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
+> +      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
+> +      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
+
+IIRC `substituteInPlace` didn't work in this case because the file is binary.

@@ -1,91 +1,75 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_vscode-extensions.dbaeumer.vscode-eslint:_refactor,?= =?utf-8?q?_move_into_its_own_directory,_provide_default_working_configura?= =?utf-8?q?tion_=E2=94=82?=
-Date: Thu, 15 May 2025 15:33:02 +0000
-Message-ID: <407386.patch.a6049de7ae0b@nixpkgs.nixlore.dev>
-In-Reply-To: <407386@nixpkgs.nixlore.dev>
-References: <407386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {ungoogled-,}chromium,chromedriver: 136.0.7103.92 -> 136.0.7103.113
+Date: Thu, 15 May 2025 15:33:54 +0000
+Message-ID: <407203.c2884262260@nixpkgs.nixlore.dev>
+In-Reply-To: <407203@nixpkgs.nixlore.dev>
+References: <407203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407386/commits/a6049de7ae0b322214979d2368afcf99bcf2c87e
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407203#issuecomment-2884262260
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../dbaeumer.vscode-eslint/default.nix        | 37 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     | 17 +--------
- 2 files changed, 38 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/dbaeumer.vscode-eslint/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/dbaeumer.vscode-eslint/default.nix b/pkgs/applications/editors/vscode/extensions/dbaeumer.vscode-eslint/default.nix
-new file mode 100644
-index 000000000000..1e4a7d7069a1
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/dbaeumer.vscode-eslint/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  jq,
-+  lib,
-+  moreutils,
-+  vscode-utils,
-+  eslint,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "vscode-eslint";
-+    publisher = "dbaeumer";
-+    version = "3.0.13";
-+    hash = "sha256-l5VvhQPxPaQsPhXUbFW2yGJjaqnNvijn4QkXPjf1WXo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    jq
-+    moreutils
-+  ];
-+
-+  buildInputs = [ eslint ];
-+
-+  postInstall = ''
-+    cd "$out/$installPrefix"
-+    jq '.contributes.configuration.properties."eslint.nodePath".default = "${eslint}/lib/node_modules"' package.json | sponge package.json
-+  '';
-+
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";
-+    description = "Integrates ESLint JavaScript into VS Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint";
-+    homepage = "https://github.com/Microsoft/vscode-eslint";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.datafoo ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cc9b7389a565..9a15e1dd2f11 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1308,22 +1308,7 @@ let
-         };
-       };
- 
--      dbaeumer.vscode-eslint = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "vscode-eslint";
--          publisher = "dbaeumer";
--          version = "3.0.13";
--          hash = "sha256-l5VvhQPxPaQsPhXUbFW2yGJjaqnNvijn4QkXPjf1WXo=";
--        };
--        meta = {
--          changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";
--          description = "Integrates ESLint JavaScript into VS Code";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint";
--          homepage = "https://github.com/Microsoft/vscode-eslint";
--          license = lib.licenses.mit;
--          maintainers = [ lib.maintainers.datafoo ];
--        };
--      };
-+      dbaeumer.vscode-eslint = callPackage ./dbaeumer.vscode-eslint { };
- 
-       dendron.adjust-heading-level = callPackage ./dendron.adjust-heading-level { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407203`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 39 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+~~~bash
+# nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/1kc3xpwbm72gcrmf6kmd2pmjr1jdgf85-vm-test-run-chromium-stable
+/nix/store/80g348hqb8l9jkpic3znyfqwh84xd8ws-vm-test-run-chromium-ungoogled
+~~~

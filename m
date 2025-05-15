@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: 1.9.5 -> 1.9.6
-Date: Thu, 15 May 2025 06:55:25 +0000
-Message-ID: <402744.closed.1747292125@nixpkgs.nixlore.dev>
-In-Reply-To: <402744@nixpkgs.nixlore.dev>
-References: <402744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shh: rev2 enhancements to path handling, manpages, shell-completion
+Date: Thu, 15 May 2025 08:40:22 +0000
+Message-ID: <402678.c2883035939@nixpkgs.nixlore.dev>
+In-Reply-To: <402678@nixpkgs.nixlore.dev>
+References: <402678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402744
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402678#issuecomment-2883035939
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build shh

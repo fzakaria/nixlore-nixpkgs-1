@@ -1,15 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: add git to nativeBuildInputs to remove patch
-Date: Thu, 15 May 2025 21:45:20 +0000
-Message-ID: <407397.merged.1747345520@nixpkgs.nixlore.dev>
-In-Reply-To: <407397@nixpkgs.nixlore.dev>
-References: <407397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniux: init at 0.4.0
+Date: Thu, 15 May 2025 21:48:31 +0000
+Message-ID: <407462.rc2092005629@nixpkgs.nixlore.dev>
+In-Reply-To: <407462.rc2091985719@nixpkgs.nixlore.dev>
+References: <407462@nixpkgs.nixlore.dev> <407462.rc2091985719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407397
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407462#discussion_r2092005629
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e96cf0a54a339546b4383522d732ea460869d2f.
+> diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "oniux";
+> +  version = "0.4.0";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.torproject.org";
+> +    owner = "tpo/core";
+> +    repo = pname;
+
+done

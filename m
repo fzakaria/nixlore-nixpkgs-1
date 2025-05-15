@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "andrioli" <andrioli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rotonda: 0.3.0 -> 0.4.0
-Date: Thu, 15 May 2025 22:05:11 +0000
-Message-ID: <402295.merged.1747346711@nixpkgs.nixlore.dev>
-In-Reply-To: <402295@nixpkgs.nixlore.dev>
-References: <402295@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zeronsd: acl permissions, missing mask
+Date: Thu, 15 May 2025 22:12:50 +0000
+Message-ID: <402359.c2885166164@nixpkgs.nixlore.dev>
+In-Reply-To: <402359@nixpkgs.nixlore.dev>
+References: <402359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402295
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402359#issuecomment-2885166164
+X-GitHub-Login: andrioli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf60638e43123f646a922b1364f7e083014a466.
+Hi @ferrine 
+
+I was also facing this service start up issue: `Error: Permission denied (os error 13)` after initial installation. I struggled to figure out the cause for a while. Eventually, I noticed that if I run `nixos-rebuild` after the initial installation seems to resolve it.
+
+Not sure why that does the trick, but it worked for me!

@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sudo-rs: 0.2.5 -> 0.2.6
-Date: Thu, 15 May 2025 22:55:21 +0000
-Message-ID: <405013.c2885226979@nixpkgs.nixlore.dev>
-In-Reply-To: <405013@nixpkgs.nixlore.dev>
-References: <405013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.nanonext: fixed build
+Date: Thu, 15 May 2025 23:25:55 +0000
+Message-ID: <404603.r2845177911@nixpkgs.nixlore.dev>
+In-Reply-To: <404603@nixpkgs.nixlore.dev>
+References: <404603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405013#issuecomment-2885226979
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404603#pullrequestreview-2845177911
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include fixes for CVE-2025-46717 and  CVE-2025-46718, backport to stable in #407471
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

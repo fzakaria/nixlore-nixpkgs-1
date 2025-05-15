@@ -1,31 +1,32 @@
-From: "aMOPel" <momoPFL@gmail.com>
+From: "aMOPel" <36712072+aMOPel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] doc: mentioned in release-notes
-Date: Thu, 15 May 2025 19:12:11 +0000
-Message-ID: <407434.patch.55f27f2bba14@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] Update doc/languages-frameworks/javascript.section.md
+Date: Thu, 15 May 2025 19:12:12 +0000
+Message-ID: <407434.patch.d1e5782bba10@nixpkgs.nixlore.dev>
 In-Reply-To: <407434@nixpkgs.nixlore.dev>
 References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/55f27f2bba1472cc85aa6a63057bf6ceed5960db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/d1e5782bba102e9bb3aecb28800b26b7a25dcfb8
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Valentin Gagarin <valentin@gagarin.work>
 ---
- doc/release-notes/rl-2505.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/languages-frameworks/javascript.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 11d54b19159f..01d952655ad5 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -551,6 +551,8 @@
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index cbefcafb426a..bea269a50eff 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -881,7 +881,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
+ ### buildDenoPackage {#javascript-buildDenoPackage}
  
-+- `buildDenoPackage` was added [see docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#avascript-buildDenoPackage) for more details
-+
- ## Nixpkgs Library {#sec-nixpkgs-release-25.05-lib}
+-`buildDenoPackage` allows you to package Deno-based projects in Nixpkgs without the use of an auto-generated dependencies file (as used in [node2nix](#javascript-node2nix)).
++`buildDenoPackage` allows you to package [Deno](https://deno.com/) projects in Nixpkgs without the use of an auto-generated dependencies file (as used in [node2nix](#javascript-node2nix)).
+ It works by utilizing Deno's cache functionality -- creating a reproducible cache that contains the dependencies of a project, and pointing Deno to it.
  
- ### Breaking changes {#sec-nixpkgs-release-25.05-lib-breaking}
+ #### buildDenoDeps {#javascript-buildDenoPackage-buildDenoDeps}

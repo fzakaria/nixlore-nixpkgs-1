@@ -1,17 +1,27 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: use our own esbuild
-Date: Thu, 15 May 2025 08:44:54 +0000
-Message-ID: <404977.c2883047722@nixpkgs.nixlore.dev>
-In-Reply-To: <404977@nixpkgs.nixlore.dev>
-References: <404977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Thu, 15 May 2025 09:26:26 +0000
+Message-ID: <404906.rc2090712617@nixpkgs.nixlore.dev>
+In-Reply-To: <404906.patch.b205906bd461@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev> <404906.patch.b205906bd461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404977#issuecomment-2883047722
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#discussion_r2090712617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on aarch64 - resolved the build issue and runtime working fine. Thanks.
+> diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+> @@ -173,47 +172,44 @@ let
+> [...]
+> +      substituteInPlace $out/share/applications/slack.desktop \
+> +        --replace-fail /usr/bin/ $out/bin/ \
+> +        --replace-fail /usr/share/pixmaps/slack.png slack \
+> +        --replace-fail bin/slack "bin/slack -s"
+> +
+> +      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
+> +      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
+> +      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
 
-This is probably something that should be fixed upstream (in vite & react-email); esbuild binaries _should_ be pulled in as optdepends in `package-lock.json`, although this can be flakey depending on which npm version was used and from what architecture it was ran on.
+Naive question but why are we not using substituteInPlace here?

@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxinput: init at 0.3.0
-Date: Thu, 15 May 2025 20:36:38 +0000
-Message-ID: <406393.c2884997247@nixpkgs.nixlore.dev>
-In-Reply-To: <406393@nixpkgs.nixlore.dev>
-References: <406393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
+Date: Thu, 15 May 2025 21:56:43 +0000
+Message-ID: <406531.rc2092013964@nixpkgs.nixlore.dev>
+In-Reply-To: <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev> <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406393#issuecomment-2884997247
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2092013964
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/cuda-modules/lib/default.nix b/pkgs/development/cuda-modules/lib/default.nix
+> @@ -0,0 +1,13 @@
+> +let
+> +  lib = import ../../../../lib;
+> +in
+> +lib.fixedPoints.makeExtensible (final: {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5476
+Side note: do I understand correctly that with auto-called args the `import ./default.nix { }` would always be a thunk even though the function object itself is in the import cache?

@@ -1,18 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
-Date: Thu, 15 May 2025 09:40:35 +0000
-Message-ID: <401274.c2883201400@nixpkgs.nixlore.dev>
-In-Reply-To: <401274@nixpkgs.nixlore.dev>
-References: <401274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] NetBox: 4.2.7 -> 4.2.9 + cleanup
+Date: Thu, 15 May 2025 11:33:11 +0000
+Message-ID: <401110.merged.1747308791@nixpkgs.nixlore.dev>
+In-Reply-To: <401110@nixpkgs.nixlore.dev>
+References: <401110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#issuecomment-2883201400
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401110
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: https://github.com/NixOS/nixpkgs/pull/384974
-
-I made a PR to build Radarr from source as it is already the case for Sonarr.
-Upstream developers raised concern about it, could I get some feedback from maintainers ?
+Merged into master as 859e55c0e0f4b10f9128137f6eac9adcb6897027.

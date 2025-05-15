@@ -1,29 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
-Date: Thu, 15 May 2025 19:53:48 +0000
-Message-ID: <407423.rc2091868379@nixpkgs.nixlore.dev>
-In-Reply-To: <407423.patch.11ef0602b0a7@nixpkgs.nixlore.dev>
-References: <407423@nixpkgs.nixlore.dev> <407423.patch.11ef0602b0a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 19:53:50 +0000
+Message-ID: <407418.c2884909589@nixpkgs.nixlore.dev>
+In-Reply-To: <407418@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2091868379
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#issuecomment-2884909589
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/twomemo/default.nix b/pkgs/development/python-modules/twomemo/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "twomemo"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Backend implementation of the urn:xmpp:omemo:2 namespace for python-omemo";
-> +    homepage = "https://github.com/Syndace/python-twomemo";
-> +    changelog = "https://github.com/Syndace/python-twomemo/blob/v${version}/CHANGELOG.md";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/Syndace/python-twomemo/blob/${src.tag}/CHANGELOG.md";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407418`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist

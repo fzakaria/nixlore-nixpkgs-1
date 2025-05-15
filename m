@@ -1,87 +1,101 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] fix: test hashes after fixes
-Date: Thu, 15 May 2025 19:12:27 +0000
-Message-ID: <407434.patch.1f70ca0adcce@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] fix: cleanup deno.lock of pruneRegistries script
+Date: Thu, 15 May 2025 19:12:28 +0000
+Message-ID: <407434.patch.9d785861a7da@nixpkgs.nixlore.dev>
 In-Reply-To: <407434@nixpkgs.nixlore.dev>
 References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/1f70ca0adccef28d0e97c879b765a862671db5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/9d785861a7da681330159eda7296b252af3eb5e3
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/build-deno-package/binaries/default.nix   | 2 +-
- pkgs/test/build-deno-package/external/default.nix   | 9 ++++++---
- pkgs/test/build-deno-package/workspaces/default.nix | 2 +-
- 3 files changed, 8 insertions(+), 5 deletions(-)
+ .../deno/build-deno-package/default.nix        |  2 --
+ .../deno/fetch-deno-deps/deno.json             |  4 +---
+ .../deno/fetch-deno-deps/deno.lock             | 18 +++++++++++-------
+ 3 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/test/build-deno-package/binaries/default.nix b/pkgs/test/build-deno-package/binaries/default.nix
-index 9b6203392545..349bf1263dec 100644
---- a/pkgs/test/build-deno-package/binaries/default.nix
-+++ b/pkgs/test/build-deno-package/binaries/default.nix
-@@ -3,7 +3,7 @@
-   with-npm-linux = buildDenoPackage rec {
-     pname = "test-deno-build-binaries-with-npm-${targetSystem}";
-     version = "0.1.0";
--    denoDepsHash = "sha256-qHnbucFuPassVF/OuL3/FKbgehXWEQ/WDbw5icxFUzI=";
-+    denoDepsHash = "sha256-k2js/8XsxGVu83rGMJed457orraue8WUZF+JUMMfhVQ=";
-     src = nix-gitignore.gitignoreSource [ ] ./with-npm;
-     binaryEntrypointPath = "./main.ts";
-     targetSystem = "x86_64-linux";
-diff --git a/pkgs/test/build-deno-package/external/default.nix b/pkgs/test/build-deno-package/external/default.nix
-index 975da1de869d..b8691599e784 100644
---- a/pkgs/test/build-deno-package/external/default.nix
-+++ b/pkgs/test/build-deno-package/external/default.nix
-@@ -3,7 +3,7 @@
-   readma-cli-linux = buildDenoPackage rec {
-     pname = "readma-cli";
-     version = "2.11.0";
--    denoDepsHash = "sha256-xh+kP3yZvqzVXqypS3YFsIBmU/bp4YiNxvpK3/KlxAA=";
-+    denoDepsHash = "sha256-ixet3k6OEWfxVnN/V7vk4qDvoXjA+6bU/JjXk76aThE=";
-     src = fetchFromGitHub {
-       owner = "elcoosp";
-       repo = "readma";
-@@ -11,6 +11,9 @@
-       hash = "sha256-FVQTn+r7Ztj02vNvqFZIRIsokWeo1tPfFYffK2tvxjA=";
-     };
-     denoInstallFlags = [
-+      "--allow-scripts"
-+      "--frozen"
-+      "--cached-only"
-       "--entrypoint"
-       "./cli/mod.ts"
+diff --git a/pkgs/build-support/deno/build-deno-package/default.nix b/pkgs/build-support/deno/build-deno-package/default.nix
+index d29bc07acd43..4059843ac421 100644
+--- a/pkgs/build-support/deno/build-deno-package/default.nix
++++ b/pkgs/build-support/deno/build-deno-package/default.nix
+@@ -8,7 +8,6 @@
+   jq,
+   fetchDenoDeps,
+   buildPackages,
+-  breakpointHook,
+   lib,
+ }:
+ {
+@@ -156,7 +155,6 @@ stdenvNoCC.mkDerivation (
+       diffutils
+       zip
+       jq
+-      breakpointHook
      ];
-@@ -20,7 +23,7 @@
-   fresh-init-cli-linux = buildDenoPackage {
-     pname = "fresh-init-cli";
-     version = "";
--    denoDepsHash = "sha256-g+/W0d3PG5QJlxyhKfSUXpnk4qcrew5BwZMvRvJGDzM=";
-+    denoDepsHash = "sha256-WlMv431qTt3gw0w/V7lG8LnLkEt8VW1fNpyclzBwMcw=";
-     src = fetchFromGitHub {
-       owner = "denoland";
-       repo = "fresh";
-@@ -34,7 +37,7 @@
-   invidious-companion-cli-linux = buildDenoPackage {
-     pname = "invidious-companion-cli";
-     version = "";
--    denoDepsHash = "sha256-z78m/Na2jvUARi4cTQvtFnD6iF7YX9Vzh2D6DBSj/HA=";
-+    denoDepsHash = "sha256-sPcvVaVb4VsLI87kiYe3Z3eoXL1uDKwTQMck91cXVnM=";
-     src = fetchFromGitHub {
-       owner = "iv-org";
-       repo = "invidious-companion";
-diff --git a/pkgs/test/build-deno-package/workspaces/default.nix b/pkgs/test/build-deno-package/workspaces/default.nix
-index b0ad2a9fe6a6..01fe1067ae7f 100644
---- a/pkgs/test/build-deno-package/workspaces/default.nix
-+++ b/pkgs/test/build-deno-package/workspaces/default.nix
-@@ -3,7 +3,7 @@ rec {
-   sub1 = buildDenoPackage {
-     pname = "test-deno-build-workspaces-sub1";
-     version = "0.1.0";
--    denoDepsHash = "sha256-71Gz9ALWG0VKedz3mx7QORpJnY5tzPeHDUrltCWwASE=";
-+    denoDepsHash = "sha256-imraVvtIJqi31aaWv7U1ODVRmOuou1ZR++z7QqnTPr0=";
-     src = nix-gitignore.gitignoreSource [ ] ./.;
-     denoWorkspacePath = "./sub1";
-     extraTaskFlags = [
+ 
+     DENO_DIR = denoDir;
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/deno.json b/pkgs/build-support/deno/fetch-deno-deps/deno.json
+index 967ec0fdc4e0..b658546e4b31 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/deno.json
++++ b/pkgs/build-support/deno/fetch-deno-deps/deno.json
+@@ -3,8 +3,6 @@
+   "imports": {
+     "@std/assert": "jsr:@std/assert@1.0.13",
+     "@std/cli": "jsr:@std/cli@1.0.16",
+-    "@std/fs": "jsr:@std/fs@1.0.16",
+-    "@std/path": "jsr:@std/path@1.0.9",
+-    "ini": "npm:ini@5.0.0"
++    "@std/fs": "jsr:@std/fs@1.0.16"
+   }
+ }
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/deno.lock b/pkgs/build-support/deno/fetch-deno-deps/deno.lock
+index 48d7cb9d78e4..7791e3142212 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/deno.lock
++++ b/pkgs/build-support/deno/fetch-deno-deps/deno.lock
+@@ -1,5 +1,5 @@
+ {
+-  "version": "4",
++  "version": "5",
+   "specifiers": {
+     "jsr:@std/assert@1.0.13": "1.0.13",
+     "jsr:@std/cli@1.0.16": "1.0.16",
+@@ -7,7 +7,7 @@
+     "jsr:@std/internal@^1.0.6": "1.0.7",
+     "jsr:@std/path@1.0.9": "1.0.9",
+     "jsr:@std/path@^1.0.8": "1.0.9",
+-    "npm:ini@5.0.0": "5.0.0"
++    "npm:@types/node@*": "22.15.15"
+   },
+   "jsr": {
+     "@std/assert@1.0.13": {
+@@ -33,17 +33,21 @@
+     }
+   },
+   "npm": {
+-    "ini@5.0.0": {
+-      "integrity": "sha512-+N0ngpO3e7cRUWOJAS7qw0IZIVc6XPrW4MlFBdD066F2L4k1L6ker3hLqSq7iXxU5tgS4WGkIUElWn5vogAEnw=="
++    "@types/node@22.15.15": {
++      "integrity": "sha512-R5muMcZob3/Jjchn5LcO8jdKwSCbzqmPB6ruBxMcf9kbxtniZHP327s6C37iOfuw8mbKK3cAQa7sEl7afLrQ8A==",
++      "dependencies": [
++        "undici-types"
++      ]
++    },
++    "undici-types@6.21.0": {
++      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="
+     }
+   },
+   "workspace": {
+     "dependencies": [
+       "jsr:@std/assert@1.0.13",
+       "jsr:@std/cli@1.0.16",
+-      "jsr:@std/fs@1.0.16",
+-      "jsr:@std/path@1.0.9",
+-      "npm:ini@5.0.0"
++      "jsr:@std/fs@1.0.16"
+     ]
+   }
+ }

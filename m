@@ -1,35 +1,35 @@
-From: "MikeHorn-git" <MikeHornProton@proton.me>
+From: "MikeHorn-git" <123373126+MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] maintainers: add mikehorn
-Date: Thu, 15 May 2025 12:24:47 +0000
-Message-ID: <407342.patch.f0252bcae992@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Update pkgs/by-name/wt/wtf/package.nix
+Date: Thu, 15 May 2025 12:24:48 +0000
+Message-ID: <407342.patch.5a21e9d81b17@nixpkgs.nixlore.dev>
 In-Reply-To: <407342@nixpkgs.nixlore.dev>
 References: <407342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407342/commits/f0252bcae9921c7550fc8a6c41fe8a214988fb6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407342/commits/5a21e9d81b1723e9df8033529c5c2eeee37cf33c
 X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wt/wtf/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 25e657c37d32..03e1b4b29014 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16036,6 +16036,12 @@
-     githubId = 978196;
-     name = "Michaël Faille";
-   };
-+  mikehorn = {
-+    email = "mikehornproton@proton.me";
-+    github = "MikeHorn-git";
-+    githubId = 123373126;
-+    name = "Mike Horn";
-+  };
-   mikesperber = {
-     email = "sperber@deinprogramm.de";
-     github = "mikesperber";
+diff --git a/pkgs/by-name/wt/wtf/package.nix b/pkgs/by-name/wt/wtf/package.nix
+index 8b9428a3907c..fb1c9a1e5947 100644
+--- a/pkgs/by-name/wt/wtf/package.nix
++++ b/pkgs/by-name/wt/wtf/package.nix
+@@ -29,7 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     install -Dm755 wtf $out/bin/wtf
++    
++    runHook postInstall
+   '';
+ 
+   meta = {

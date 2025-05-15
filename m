@@ -1,66 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] connman: apply patches for CVE-2025-32366 and CVE-2025-32743
-Date: Thu, 15 May 2025 23:54:31 +0000
-Message-ID: <407478.patch.e50edd162bef@nixpkgs.nixlore.dev>
-In-Reply-To: <407478@nixpkgs.nixlore.dev>
-References: <407478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/rl-2505: wrangle in nixpkgs and nixos split
+Date: Thu, 15 May 2025 23:56:56 +0000
+Message-ID: <407453.rc2092116788@nixpkgs.nixlore.dev>
+In-Reply-To: <407453.rc2092086920@nixpkgs.nixlore.dev>
+References: <407453@nixpkgs.nixlore.dev> <407453.rc2092086920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407478/commits/e50edd162befd42b359bc3eae2dad1e63719c7ba
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407453#discussion_r2092116788
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.kernel.org/pub/scm/network/connman/connman.git/commit/?id=8d3be0285f1d4667bfe85dba555c663eb3d704b4
-https://git.kernel.org/pub/scm/network/connman/connman.git/commit/?id=d90b911f6760959bdf1393c39fe8d1118315490f
----
- pkgs/by-name/co/connman/package.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -386,14 +450,70 @@
+> [...]
+>  - `gerbera` now has wavpack support.
+>  
+> +- `buildGoModule` now supports a self-referencing `finalAttrs:` parameter
+> +  containing the final arguments including overrides.
+> +  This allows packaging configuration to be overridden in a consistent manner by
+> +  providing an alternative to `rec {}` syntax.
+> +
+> +- Caddy can now be built with plugins by using `caddy.withPlugins`, a `passthru` function that accepts an attribute set as a parameter. The `plugins` argument represents a list of Caddy plugins, with each Caddy plugin being a versioned module. The `hash` argument represents the `vendorHash` of the resulting Caddy source code with the plugins added.
 
-diff --git a/pkgs/by-name/co/connman/package.nix b/pkgs/by-name/co/connman/package.nix
-index e62def2dccab..1995a54fa143 100644
---- a/pkgs/by-name/co/connman/package.nix
-+++ b/pkgs/by-name/co/connman/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   autoreconfHook,
-   dbus,
-   file,
-@@ -78,13 +79,26 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ElfOvjJ+eQC34rhMD7MwqpCBXkVYmM0vlB9DCO0r47w=";
-   };
- 
--  patches = optionals stdenv.hostPlatform.isMusl [
--    # Fix Musl build by avoiding a Glibc-only API.
--    (fetchurl {
--      url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
--      hash = "sha256-7Q1bp8rD/gGVYUqnIXqjr9vypR8jlC926p3KYWl9kLw=";
--    })
--  ];
-+  patches =
-+    [
-+      (fetchpatch {
-+        name = "CVE-2025-32366.patch";
-+        url = "https://git.kernel.org/pub/scm/network/connman/connman.git/patch/?id=8d3be0285f1d4667bfe85dba555c663eb3d704b4";
-+        hash = "sha256-kPb4pZVWvnvTUcpc4wRc8x/pMUTXGIywj3w8IYKRTBs=";
-+      })
-+      (fetchpatch {
-+        name = "CVE-2025-32743.patch";
-+        url = "https://git.kernel.org/pub/scm/network/connman/connman.git/patch/?id=d90b911f6760959bdf1393c39fe8d1118315490f";
-+        hash = "sha256-odkjYC/iM6dTIJx2WM/KKotXdTtgv8NMFNJMzx5+YU4=";
-+      })
-+    ]
-+    ++ optionals stdenv.hostPlatform.isMusl [
-+      # Fix Musl build by avoiding a Glibc-only API.
-+      (fetchurl {
-+        url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
-+        hash = "sha256-7Q1bp8rD/gGVYUqnIXqjr9vypR8jlC926p3KYWl9kLw=";
-+      })
-+    ];
- 
-   nativeBuildInputs = [
-     autoreconfHook
+Ah, but then let's just remove the module stuff around it, it would be super confusing in the Nixpkgs context.

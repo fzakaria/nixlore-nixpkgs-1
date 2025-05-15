@@ -1,47 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.codecompanion-history-nvim: init at 2025-05-15
-Date: Thu, 15 May 2025 11:51:34 +0000
-Message-ID: <407332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.codecompanion-history-nvim: init at 2025-05-15
+Date: Thu, 15 May 2025 11:51:35 +0000
+Message-ID: <407332.patch.064f77c33cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <407332@nixpkgs.nixlore.dev>
+References: <407332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407332/commits/064f77c33cb122cd08397d07e6e43d5201b7e322
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [codecompanion-history.nvim](https://github.com/ravitemer/codecompanion-history.nvim/), a history management extension for codecompanion AI chat neovim plugin that enables saving, browsing and restoring chat sessions.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  9 +++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 23 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407332
-base-commit: 60783b25fba9b13675031244a309e4a23468e222
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 7bd06028bffd..8710ab266168 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2909,6 +2909,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  codecompanion-history-nvim = buildVimPlugin {
++    pname = "codecompanion-history.nvim";
++    version = "2025-05-15";
++    src = fetchFromGitHub {
++      owner = "ravitemer";
++      repo = "codecompanion-history.nvim";
++      rev = "f787607922be1189b58e2c61bdd0e4bae3a38c00";
++      sha256 = "16bivgra12wyhiwcci89sa7fcj0y8q4a61xzlf2gsm84bv295jms";
++    };
++    meta.homepage = "https://github.com/ravitemer/codecompanion-history.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   codecompanion-nvim = buildVimPlugin {
+     pname = "codecompanion.nvim";
+     version = "2025-05-01";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index f8dca3a625e4..5acf77734986 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -631,6 +631,15 @@ in
+     ];
+   };
+ 
++  codecompanion-history-nvim = super.codecompanion-history-nvim.overrideAttrs {
++    dependencies = with self; [
++      # transitive dependency for codecompanion-nvim
++      plenary-nvim
++
++      codecompanion-nvim
++    ];
++  };
++
+   windsurf-nvim =
+     let
+       # Update according to https://github.com/Exafunction/codeium.nvim/blob/main/lua/codeium/versions.json
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index fcb5e8db7a4f..b2272aa48d35 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -222,6 +222,7 @@ https://github.com/coc-extensions/coc-svelte/,,
+ https://github.com/iamcco/coc-tailwindcss/,,
+ https://github.com/neoclide/coc.nvim/,release,
+ https://github.com/manicmaniac/coconut.vim/,HEAD,
++https://github.com/ravitemer/codecompanion-history.nvim/,HEAD,
+ https://github.com/olimorris/codecompanion.nvim/,HEAD,
+ https://github.com/gorbit99/codewindow.nvim/,HEAD,
+ https://github.com/metakirby5/codi.vim/,,

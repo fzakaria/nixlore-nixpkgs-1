@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 18:54:08 +0000
-Message-ID: <406825.rc2091789837@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discourse: 3.4.2 -> 3.4.3
+Date: Thu, 15 May 2025 18:54:12 +0000
+Message-ID: <406893.r2844706966@nixpkgs.nixlore.dev>
+In-Reply-To: <406893@nixpkgs.nixlore.dev>
+References: <406893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091789837
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406893#pullrequestreview-2844706966
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -58,11 +58,13 @@ jobs:
->              --arg chunkSize 10000
->            # If it uses too much memory, slightly decrease chunkSize
->  
-> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
-> +
+Approved.
 
-> No, there is only one Nix with hash `BBBB`. However, since Nix with hash `BBBB` is used within the eval drv, Nix scans `$out/paths`, notices it has `BBBB` in it, and treats it as a dependency of the file.
+thank you!
 
-Aha, I see what you mean. And when you "obfuscate", aka compress, it in the nix store, then nix doesn't treat it as a dependency, OK.
-
-But why is that important? I don't see the connection. Nix can happily treat it as a dependency or not, this doesn't change anything (?). We are not copying closures around between machines, but *only* the JSON file.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

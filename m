@@ -1,48 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kopf: 1.37.5 -> 1.38.0
-Date: Thu, 15 May 2025 18:49:15 +0000
-Message-ID: <407426.patch.bed600685bb4@nixpkgs.nixlore.dev>
-In-Reply-To: <407426@nixpkgs.nixlore.dev>
-References: <407426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pdftk: use minimal jre"
+Date: Thu, 15 May 2025 18:51:52 +0000
+Message-ID: <407366.c2884776741@nixpkgs.nixlore.dev>
+In-Reply-To: <407366@nixpkgs.nixlore.dev>
+References: <407366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407426/commits/bed600685bb42f4562f4e7a49b363185b754b588
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407366#issuecomment-2884776741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kopf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Make sure that bcprov and commons-lang3 are installed and included in the classpath. See also [gitlab.com/pdftk-java/pdftk/issues/2](https://gitlab.com/pdftk-java/pdftk/issues/2).
 
-diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
-index b36d8a983962..e003a6bef744 100644
---- a/pkgs/development/python-modules/kopf/default.nix
-+++ b/pkgs/development/python-modules/kopf/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "kopf";
--  version = "1.37.5";
-+  version = "1.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nolar";
-     repo = "kopf";
-     tag = version;
--    hash = "sha256-FwQnt5UoK+Qx7suFACwEtTIvBneJQ19/WmdelWmf+Z0=";
-+    hash = "sha256-H2Q5nDIODp2VFtMIJ0g8b+/SMZzLueRGBkh1g6LBbgc=";
-   };
- 
-   build-system = [
-@@ -79,7 +79,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python framework to write Kubernetes operators";
-     homepage = "https://kopf.readthedocs.io/";
--    changelog = "https://github.com/nolar/kopf/releases/tag/${version}";
-+    changelog = "https://github.com/nolar/kopf/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ genga898 ];
-   };
+That issue is something different and not related to this.
+
+> I'd say that how this problem looks like implies that a proper fix will need some discussion of coverage not to break some other functionality (and the impact of revert is closure size only).
+
+You cannot break other functionality by including more bits of the jdk. The Java 9 Module system just cuts down unnecessary bits of the jdk by basically not copying them in the minimal jre.
+
+We are talking here about a closure size increase of almost 900 MB. 😅

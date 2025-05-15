@@ -1,39 +1,26 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yacreader: user correct `poppler` depend
-Date: Thu, 15 May 2025 18:35:31 +0000
-Message-ID: <407422.patch.b61a9d9632b4@nixpkgs.nixlore.dev>
-In-Reply-To: <407422@nixpkgs.nixlore.dev>
-References: <407422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: accept posthog 4
+Date: Thu, 15 May 2025 18:36:18 +0000
+Message-ID: <407112.rc2091764977@nixpkgs.nixlore.dev>
+In-Reply-To: <407112.rc2090961714@nixpkgs.nixlore.dev>
+References: <407112@nixpkgs.nixlore.dev> <407112.rc2090961714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407422/commits/b61a9d9632b41f2ab50a2130467dbde3f0410e83
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091764977
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the chnage `poppler` build fails in `master` as
-https://hydra.nixos.org/build/297110222:
+> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
+> @@ -18,6 +18,11 @@ python3.pkgs.buildPythonApplication rec {
+>      hash = "sha256-xOlPuPVwfVT7jfBJPqZ5FbOs80HE0k2ZqcA+Jcxh9p4=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace "posthog = \"^3.1.0\"" "posthog = \"^4.0.0\""
+> +  '';
+> +
 
-```
-Project ERROR: Could not find poppler-qt5
-```
----
- pkgs/applications/graphics/yacreader/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/yacreader/default.nix b/pkgs/applications/graphics/yacreader/default.nix
-index 8c6f7f854d42..33a06d30ec71 100644
---- a/pkgs/applications/graphics/yacreader/default.nix
-+++ b/pkgs/applications/graphics/yacreader/default.nix
-@@ -26,9 +26,9 @@ stdenv.mkDerivation rec {
-     libsForQt5.wrapQtAppsHook
-   ];
-   buildInputs = [
--    poppler
-     libunarr
-     libGLU
-+    libsForQt5.poppler
-     libsForQt5.qtmultimedia
-     libsForQt5.qtscript
-   ];
+I swear I tried it, but let me try it again.

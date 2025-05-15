@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc-arm-embedded: fix hardcoded library paths on x86_64-darwin
-Date: Thu, 15 May 2025 08:43:57 +0000
-Message-ID: <407272.c2883045333@nixpkgs.nixlore.dev>
-In-Reply-To: <407272@nixpkgs.nixlore.dev>
-References: <407272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] appium-inspector: 2024.12.1 -> 2025.3.1
+Date: Thu, 15 May 2025 08:44:49 +0000
+Message-ID: <407296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407272#issuecomment-2883045333
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't we need to apply the changes for aarch64-darwin too?
+Bot-based backport to `release-24.11`, triggered by a label in #391819.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407296
+base-commit: 4ddeaa37bb046707a06af839ae72b867cf7d58e0

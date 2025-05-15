@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.13.14 -> 0.13.15
-Date: Thu, 15 May 2025 20:18:35 +0000
-Message-ID: <405433.merged.1747340315@nixpkgs.nixlore.dev>
-In-Reply-To: <405433@nixpkgs.nixlore.dev>
-References: <405433@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.llama-index: fails to build on master
+Date: Thu, 15 May 2025 20:59:06 +0000
+Message-ID: <405231.closed.1747342746@nixpkgs.nixlore.dev>
+In-Reply-To: <405231@nixpkgs.nixlore.dev>
+References: <405231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405433
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ab626d0eae8c6517e8d4b955aa38d0d30457553.
+Closed.

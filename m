@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] littlefs-fuse: 2.7.11 -> 2.7.12
-Date: Thu, 15 May 2025 07:39:50 +0000
-Message-ID: <407280.patch.e58248d177ae@nixpkgs.nixlore.dev>
-In-Reply-To: <407280@nixpkgs.nixlore.dev>
-References: <407280@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: Cannot handle `io.element.desktop:` URL
+Date: Thu, 15 May 2025 07:39:52 +0000
+Message-ID: <407150.c2882867634@nixpkgs.nixlore.dev>
+In-Reply-To: <407150@nixpkgs.nixlore.dev>
+References: <407150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407280/commits/e58248d177ae782803251c7074d6980f45f8ef5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407150#issuecomment-2882867634
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/littlefs-fuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The desktop file only supports the `element:` scheme at the moment.
+Seems like https://github.com/element-hq/element-desktop/commit/6c98dbed0ed38d1978516f5aa3149fd2e611d382 added the `io.element.desktop` scheme, but the desktop file in nixpkgs was not updated to reflect this.
+Should be as simple as adding `x-scheme-handler/io.element.desktop` to the `mimeTypes = [...]` list in the package definition.
 
-diff --git a/pkgs/by-name/li/littlefs-fuse/package.nix b/pkgs/by-name/li/littlefs-fuse/package.nix
-index 93f03ec7a786..6ea244670ba6 100644
---- a/pkgs/by-name/li/littlefs-fuse/package.nix
-+++ b/pkgs/by-name/li/littlefs-fuse/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "littlefs-fuse";
--  version = "2.7.11";
-+  version = "2.7.12";
-   src = fetchFromGitHub {
-     owner = "littlefs-project";
-     repo = "littlefs-fuse";
-     rev = "v${version}";
--    hash = "sha256-RZpGLFVNo3WEXVU7V2tFjRs8iYN1Ge6AN4Bcq3d6mtc=";
-+    hash = "sha256-BgvdwEEzJ5QtdXTXHLmLPSoyTs6Svd7ESJULxPbjgJk=";
-   };
-   buildInputs = [ fuse ];
-   installPhase = ''
+
+Opened https://github.com/NixOS/nixpkgs/pull/407281

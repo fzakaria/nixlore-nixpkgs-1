@@ -1,23 +1,20 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
-Date: Thu, 15 May 2025 13:54:20 +0000
-Message-ID: <406664.rc2091234178@nixpkgs.nixlore.dev>
-In-Reply-To: <406664.patch.e299db3d3bd5@nixpkgs.nixlore.dev>
-References: <406664@nixpkgs.nixlore.dev> <406664.patch.e299db3d3bd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exult: 1.10.1 -> 1.12.0
+Date: Thu, 15 May 2025 14:02:50 +0000
+Message-ID: <406863.r2843823651@nixpkgs.nixlore.dev>
+In-Reply-To: <406863@nixpkgs.nixlore.dev>
+References: <406863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2091234178
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406863#pullrequestreview-2843823651
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
-> @@ -25,7 +25,7 @@ buildPythonPackage rec {
->  
->    postInstall = ''
->      mkdir -p $dev/include
-> -    mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
-> +    mv $out/include/${python.libPrefix}*/cxx/ $dev/include/CXX/
+Approved.
 
-Shouldn't this have also lower-cased the destination directory? As `$dev/include/cxx`
+Built on nixos x64 with nixpkgs-review.
+I can start the game engine just fine but to play the game I need licensed game files, which I don't have.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

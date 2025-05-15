@@ -1,15 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper-gtk-theme: init at 0-unstable-2025-04-02
-Date: Thu, 15 May 2025 11:29:30 +0000
-Message-ID: <407202.merged.1747308570@nixpkgs.nixlore.dev>
-In-Reply-To: <407202@nixpkgs.nixlore.dev>
-References: <407202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
+Date: Thu, 15 May 2025 11:29:43 +0000
+Message-ID: <407279.rc2090958083@nixpkgs.nixlore.dev>
+In-Reply-To: <407279.patch.85e7df61e2af@nixpkgs.nixlore.dev>
+References: <407279@nixpkgs.nixlore.dev> <407279.patch.85e7df61e2af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407202
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2090958083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b8b942a10d93d9fd06db19020645ad8a595a934.
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  };
+> +
+> +  sourceRoot = finalAttrs.src.name;
+> +
+> +  postPatch = ''
+> +    # The source repo doesn't provide a Cargo.lock file, so we need to create one
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+
+```suggestion
+  # The source repo doesn't provide a Cargo.lock file, so we need to create one
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
+```
+
+
+
+
+Try to avoid putting comments in nix string.
+Every time we change them the package will need to be rebuilt.

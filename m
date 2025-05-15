@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GitHub_Actions_eval_still_doesn=E2=80=99t_check_every_chann?= =?utf-8?q?el=E2=80=90blocking_eval_issue?=
-Date: Thu, 15 May 2025 18:45:47 +0000
-Message-ID: <393430.c2884762840@nixpkgs.nixlore.dev>
-In-Reply-To: <393430@nixpkgs.nixlore.dev>
-References: <393430@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Heimdall (by ~grimler)
+Date: Thu, 15 May 2025 21:20:05 +0000
+Message-ID: <393181.c2885078428@nixpkgs.nixlore.dev>
+In-Reply-To: <393181@nixpkgs.nixlore.dev>
+References: <393181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393430#issuecomment-2884762840
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393181#issuecomment-2885078428
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll unlink this issue from the relchecks PR, though.
+I'm starting to draft together a version bump in #407464, given that there is no real upside to keeping the old version around it's somewhat of a package upgrade rather than a new package.

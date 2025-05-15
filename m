@@ -1,64 +1,39 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.lomiri-music-app: Optimise OCR
-Date: Thu, 15 May 2025 11:46:04 +0000
-Message-ID: <407331.patch.4e3b940de08b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lomiri.lomiri-music-app: Satisfy MediaScanner2 QML dependency
+Date: Thu, 15 May 2025 11:46:05 +0000
+Message-ID: <407331.patch.b05fd9403e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <407331@nixpkgs.nixlore.dev>
 References: <407331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407331/commits/4e3b940de08bf4bcac71a1b8aa0d80c236379452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407331/commits/b05fd9403e3cbc45817ddac8d0d452e686d388e9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Instead of relying on Lomiri to have installed it & put it on QML2_IMPORT_PATH.
 ---
- nixos/tests/lomiri-music-app.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/lomiri-music-app.nix b/nixos/tests/lomiri-music-app.nix
-index 87722db239d7..9efff85fee20 100644
---- a/nixos/tests/lomiri-music-app.nix
-+++ b/nixos/tests/lomiri-music-app.nix
-@@ -1,7 +1,8 @@
- { lib, ... }:
- let
-   ocrContent = "Music Test";
--  musicFile = "test.mp3";
-+  musicFileName = "Example";
-+  musicFile = "${musicFileName}.mp3";
- 
-   ocrPauseColor = "#FF00FF";
-   ocrStartColor = "#00FFFF";
-@@ -136,6 +137,7 @@ in
- 
-     with subtest("lomiri music launches"):
-         machine.succeed("lomiri-music-app >&2 &")
-+        machine.wait_for_console_text("Queue is empty")
-         machine.sleep(10)
-         machine.send_key("alt-f10")
-         machine.sleep(2)
-@@ -144,11 +146,14 @@ in
- 
-     with subtest("lomiri music plays music"):
-         machine.succeed("xdotool mousemove 30 720 click 1") # Skip intro
-+        machine.sleep(2)
-         machine.wait_for_text("Albums")
-         machine.succeed("xdotool mousemove 25 45 click 1") # Open categories
-+        machine.sleep(2)
-         machine.wait_for_text("Tracks")
-         machine.succeed("xdotool mousemove 25 240 click 1") # Switch to Tracks category
--        machine.wait_for_text("test") # the test file
-+        machine.sleep(2)
-+        machine.wait_for_text("${musicFileName}") # the test file
-         machine.screenshot("lomiri-music_listing")
- 
-         # Ensure pause colours isn't present already
-@@ -185,6 +190,7 @@ in
- 
-     with subtest("lomiri music localisation works"):
-         machine.succeed("env LANG=de_DE.UTF-8 lomiri-music-app .mp4 >&2 &")
-+        machine.wait_for_console_text("Restoring library queue")
-         machine.sleep(10)
-         machine.send_key("alt-f10")
-         machine.sleep(2)
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
+index c80eebf96503..34654e838795 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-music-app/default.nix
+@@ -11,6 +11,7 @@
+   lomiri-content-hub,
+   lomiri-thumbnailer,
+   lomiri-ui-toolkit,
++  mediascanner2,
+   qtbase,
+   qtdeclarative,
+   qtmultimedia,
+@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lomiri-content-hub
+       lomiri-thumbnailer
+       lomiri-ui-toolkit
++      mediascanner2
+       qtmultimedia
+       qtsystems
+     ]

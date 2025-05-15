@@ -1,20 +1,26 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: add nixos wiki section
-Date: Thu, 15 May 2025 23:06:34 +0000
-Message-ID: <407470.rc2092080301@nixpkgs.nixlore.dev>
-In-Reply-To: <407470.patch.07daaf28e6dd@nixpkgs.nixlore.dev>
-References: <407470@nixpkgs.nixlore.dev> <407470.patch.07daaf28e6dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 24.8 -> 25.0
+Date: Thu, 15 May 2025 23:07:51 +0000
+Message-ID: <407467.c2885242556@nixpkgs.nixlore.dev>
+In-Reply-To: <407467@nixpkgs.nixlore.dev>
+References: <407467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407470#discussion_r2092080301
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407467#issuecomment-2885242556
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -646,6 +646,10 @@
-> 
-> +## NixOS Wiki {#sec-release-25.05-wiki}
+## `nixpkgs-review` result
 
-Could also go in the Nixpkgs notes to be shared between both, but not sure if want that
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407467`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nzbget

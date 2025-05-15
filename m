@@ -1,34 +1,48 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qdiskinfo: add ryand56 as maintainer
-Date: Thu, 15 May 2025 11:19:37 +0000
-Message-ID: <407327.patch.8a12281ffccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qdiskinfo: 0.3 -> 0.3-unstable-2025-05-08
+Date: Thu, 15 May 2025 11:19:38 +0000
+Message-ID: <407327.patch.959ae027540f@nixpkgs.nixlore.dev>
 In-Reply-To: <407327@nixpkgs.nixlore.dev>
 References: <407327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407327/commits/8a12281ffccf3fc6a06717d74412a0d0ebed8fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407327/commits/959ae027540fbc07d52f70af1680b7a79a7aa92a
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qd/qdiskinfo/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/qd/qdiskinfo/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
-index d54085b04b51..51a853f696d8 100644
+index 51a853f696d8..41b65f3a8d24 100644
 --- a/pkgs/by-name/qd/qdiskinfo/package.nix
 +++ b/pkgs/by-name/qd/qdiskinfo/package.nix
-@@ -109,7 +109,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "CrystalDiskInfo alternative for Linux";
-     homepage = "https://github.com/edisionnano/QDiskInfo";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ roydubnium ];
-+    maintainers = with lib.maintainers; [
-+      roydubnium
-+      ryand56
-+    ];
+@@ -33,15 +33,15 @@ assert
+     && themeBundle' ? rightCharacter
+   );
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation {
+   pname = "qdiskinfo";
+-  version = "0.3";
++  version = "0.3-unstable-2025-05-08";
+ 
+   src = fetchFromGitHub {
+     owner = "edisionnano";
+     repo = "QDiskInfo";
+-    tag = finalAttrs.version;
+-    hash = "sha256-0zF3Nc5K8+K68HOSy30ieYvYP9/oSkTe0+cp0hVo9Gs=";
++    rev = "3416cc7ac19b25bb78eab135cf5e0b281e506de0";
++    hash = "sha256-loL6fzOSoZyCmrs7joHQCsCStLGgKxmMuqFmtADWTW0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -116,4 +116,4 @@ stdenv.mkDerivation (finalAttrs: {
      platforms = lib.platforms.linux;
      mainProgram = "QDiskInfo";
    };
+-})
++}

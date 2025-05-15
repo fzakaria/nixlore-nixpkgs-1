@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pandera: 0.22.1 -> 0.23.1
-Date: Thu, 15 May 2025 12:59:38 +0000
-Message-ID: <406581.merged.1747313978@nixpkgs.nixlore.dev>
-In-Reply-To: <406581@nixpkgs.nixlore.dev>
-References: <406581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bwa: unstable-2022-09-23 -> 0.7.19 (r1273)
+Date: Thu, 15 May 2025 13:15:17 +0000
+Message-ID: <406980.r2843657211@nixpkgs.nixlore.dev>
+In-Reply-To: <406980@nixpkgs.nixlore.dev>
+References: <406980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406581
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406980#pullrequestreview-2843657211
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644621c982b2ac3989ba8c85ced4da2caa1de7dc.
+Approved.
+
+LGTM
+upstream diffs are minimal, no breaking changes
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

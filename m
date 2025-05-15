@@ -1,17 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 14:17:28 +0000
-Message-ID: <406825.c2883982264@nixpkgs.nixlore.dev>
-In-Reply-To: <406825@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
+Date: Thu, 15 May 2025 14:17:40 +0000
+Message-ID: <406664.rc2091286696@nixpkgs.nixlore.dev>
+In-Reply-To: <406664.rc2091234178@nixpkgs.nixlore.dev>
+References: <406664@nixpkgs.nixlore.dev> <406664.rc2091234178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2883982264
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2091286696
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For example, we could probably reduce the waiting, if we don't wait for the whole eval workflow to finish (which includes process and tag), but only up to the point where the intermediate results are available.
+> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
+> @@ -25,7 +25,7 @@ buildPythonPackage rec {
+>  
+>    postInstall = ''
+>      mkdir -p $dev/include
+> -    mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
+> +    mv $out/include/${python.libPrefix}*/cxx/ $dev/include/CXX/
 
-I actually was writing some code for just that, but had some less-than-trivial logic issues so discarded it for now. Want me to propose it in another PR once we get this sorted? :)
+Then pysvn fails to build.

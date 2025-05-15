@@ -1,16 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: fix document formatting
-Date: Thu, 15 May 2025 07:40:36 +0000
-Message-ID: <407223.c2882869300@nixpkgs.nixlore.dev>
-In-Reply-To: <407223@nixpkgs.nixlore.dev>
-References: <407223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish76: drop
+Date: Thu, 15 May 2025 07:41:33 +0000
+Message-ID: <407274.c2882871494@nixpkgs.nixlore.dev>
+In-Reply-To: <407274@nixpkgs.nixlore.dev>
+References: <407274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407223#issuecomment-2882869300
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407274#issuecomment-2882871494
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also add the package name to the commit name (and pr name) according to convention?
-see [README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)
+It's currently normal procedure to drop packages that will be EOL within the support window of a release.

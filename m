@@ -1,286 +1,1411 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] doc: refactored argument documention by using definition lists
-Date: Thu, 15 May 2025 19:12:16 +0000
-Message-ID: <407434.patch.2857128ddd18@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] buildDenoPackage: added unit tests for prune-registries.ts
+Date: Thu, 15 May 2025 19:12:17 +0000
+Message-ID: <407434.patch.453f539af41d@nixpkgs.nixlore.dev>
 In-Reply-To: <407434@nixpkgs.nixlore.dev>
 References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/2857128ddd181ec43277c25fdf2bb0dd4ae815ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/453f539af41dab3d8094ae7190804aa763bae145
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../javascript.section.md                     | 155 +++++++++++++-----
- 1 file changed, 117 insertions(+), 38 deletions(-)
+ .../deno/fetch-deno-deps/deno.json            |   14 +-
+ .../deno/fetch-deno-deps/deno.lock            |   12 +
+ .../fetch-deno-deps/prune-registries.test.ts  | 1054 +++++++++++++++++
+ .../deno/fetch-deno-deps/prune-registries.ts  |  128 +-
+ .../build-deno-package/binaries/default.nix   |    2 +-
+ 5 files changed, 1152 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/build-support/deno/fetch-deno-deps/prune-registries.test.ts
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 1d6cf2fb0edf..2b4df6f68457 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -899,35 +899,48 @@ This works as follows:
- The `buildDenoDeps` derivation is in `passthru`, so it can be accessed from a `buildDenoPackage` derivation with `.denoDeps`
- 
- Related options:
--* `denoDepsHash`: The output hash of the `buildDenoDeps` fixed output derivation.
--* `denoInstallFlags`: Flags passed to `deno install`.
--Defaults to `[ "--allow-scripts" "--frozen" ]` for `buildDenoDeps`
--and `[ "--allow-scripts" "--frozen" "--cached-only" ]` for `buildDenoPackage`
-+
-+*`denoDepsHash`* (String)
-+
-+: The output hash of the `buildDenoDeps` fixed output derivation.
-+
-+*`denoInstallFlags`* (Array of strings; optional)
-+
-+: The Flags passed to `deno install`.
-+
-+: _Default:_ `[ "--allow-scripts" "--frozen" ]` for `buildDenoDeps`
-+: _Default:_ `[ "--allow-scripts" "--frozen" "--cached-only" ]` for `buildDenoPackage`
- 
- #### Private registries {#javascript-buildDenoPackage-private-registries}
- There are currently 2 options, which enable the use of private registries in a `buildDenoPackage` derivation.
- 
--**`denoDepsImpureEnvVars`**:
-+*`denoDepsImpureEnvVars`* (Array of strings; optional)
- 
--A list of strings, which are names of impure environment variables passed to the `buildDenoDeps` derivation.
--They are forwarded to `deno install`.
-+: Names of impure environment variables passed to the `buildDenoDeps` derivation. They are forwarded to `deno install`.
- 
--It can be used to set tokens for private NPM registries (in a `.npmrc` file).
-+: _Example:_ `[ "NPM_TOKEN" ]`
- 
--Example: `[ "NPM_TOKEN" ]`
-+: It can be used to set tokens for private NPM registries (in a `.npmrc` file).
- 
--In a single-user installation of Nix, you can put the variables into the environment, when running the nix build.
-+: In a single-user installation of Nix, you can put the variables into the environment, when running the nix build.
- 
--In multi-user installations of Nix, it's necessary to set the environment variables in the nix-daemon, probably with systemd.
-+: In multi-user installations of Nix, it's necessary to set the environment variables in the nix-daemon, probably with systemd.
- 
- :::{.example}
- 
- ##### configure nix-daemon {#javascript-buildDenoPackage-private-registries-daemon-example}
--In NixOS' `configuration.nix`:
-+In NixOS:
- 
- ```nix
-+# configuration.nix
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/deno.json b/pkgs/build-support/deno/fetch-deno-deps/deno.json
+index 12c616d6daca..967ec0fdc4e0 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/deno.json
++++ b/pkgs/build-support/deno/fetch-deno-deps/deno.json
+@@ -1,8 +1,10 @@
  {
--   systemd.services.nix-daemon.environment.NPM_TOKEN = "<token>";
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+{
-+  systemd.services.nix-daemon.environment.NPM_TOKEN = "<token>";
+-    "imports": {
+-        "@std/cli": "jsr:@std/cli@1.0.16",
+-        "@std/fs": "jsr:@std/fs@1.0.16",
+-        "@std/path": "jsr:@std/path@1.0.9",
+-        "ini": "npm:ini@5.0.0"
+-    }
++  "tasks": { "test": "deno test" },
++  "imports": {
++    "@std/assert": "jsr:@std/assert@1.0.13",
++    "@std/cli": "jsr:@std/cli@1.0.16",
++    "@std/fs": "jsr:@std/fs@1.0.16",
++    "@std/path": "jsr:@std/path@1.0.9",
++    "ini": "npm:ini@5.0.0"
++  }
  }
- ```
- 
-@@ -941,12 +954,13 @@ $ sudo systemctl restart nix-daemon
- 
- :::
- 
--**`denoDepsInjectedEnvVars`**:
-+*`denoDepsInjectedEnvVars`* (Attrset; optional)
-+
-+: Environment variables as key value pairs. They are forwarded to `deno install`.
- 
--An attribute set with environment variables as key value pairs. Example: `{ "NPM_TOKEN" = "<token>"; }`
-+: _Example:_ `{ "NPM_TOKEN" = "<token>"; }`
- 
--They are forwarded to `deno install`.
--It can be used to set tokens for private NPM registries (in a `.npmrc` file).
-+: It can be used to set tokens for private NPM registries (in a `.npmrc` file).
- You could pass these tokens from the Nix CLI with `--arg`,
- however this can hurt the reproducibility of your builds and such an injected
- token will also need to be injected in every build that depends on this build.
-@@ -962,6 +976,12 @@ token will also need to be injected in every build that depends on this build.
- 
- :::
- 
-+::: {.caution}
-+
-+Hardcoding a token into your NixOS configuration or some other nix build, will as a consequence write that token into `/nix/store`, which is considered world readable.
-+
-+:::
-+
- ::: {.note}
- Neither approach is ideal. For `buildNpmPackage`, there exists a third
- option called `sourceOverrides`, which allows the user to inject Nix packages into
-@@ -983,30 +1003,58 @@ or the `name` attribute of the derivation.
- 
- Related options:
- 
--* `hostPlatform`: The [host platform](#ssec-cross-platform-parameters) the binary is built for. Defaults to `builtins.currentSystem`.
-+*`hostPlatform`* (String; optional)
- 
--  Supported values:
-+: The [host platform](#ssec-cross-platform-parameters) the binary is built for.
-+
-+: _Default:_ `builtins.currentSystem`.
-+
-+: _Supported values:_
-   - `"x86_64-darwin"`
-   - `"aarch64-darwin"`
-   - `"x86_64-linux"`
-   - `"aarch64-linux"`
--* `denoCompileFlags`: Flags passed to `deno compile`.
--* `binaryEntrypointPath`: If not `null`, create a binary using the specified path as the entrypoint,
--copy it to `$out/bin` in `installPhase`. It's prefixed by `denoWorkspacePath`, if using workspaces.
--* `denortPackage`: The package used as the Deno runtime, which is bundled with the JavaScript code to create the binary.
--Defaults to `pkgs.denort`. Don't use `pkgs.deno` for this, since that is the full Deno CLI, with all the development tooling.
--If you're cross compiling, this needs to be the `denort` of the `hostPlatform`.
-+
-+*`denoCompileFlags`* (Array of string; optional)
-+
-+: Flags passed to `deno compile`.
-+
-+*`binaryEntrypointPath`* (String or null; optional)
-+
-+: If not `null`, a binary is created using the specified path as the entry point.
-+The binary is copied to `$out/bin` in the `installPhase`.
-+
-+: _Default:_ `null`
-+
-+: It's prefixed by `denoWorkspacePath`.
-+
-+*`denortPackage`* (Derivation; optional)
-+
-+: The package used as the Deno runtime, which is bundled with the JavaScript code to create the binary.
-+
-+: _Default:_ `pkgs.denort`
-+
-+: Don't use `pkgs.deno` for this, since that is the full Deno CLI, with all the development tooling.
-+
-+: If you're cross compiling, this needs to be the `denort` of the `hostPlatform`.
- 
- ::: {.note}
- The binary will be dynamically linked and not executable on NixOS without [nix-ld](https://github.com/nix-community/nix-ld)
- or [other methods](https://unix.stackexchange.com/questions/522822/different-methods-to-run-a-non-nixos-executable-on-nixos).
- 
- ```nix
-+# configuration.nix
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/deno.lock b/pkgs/build-support/deno/fetch-deno-deps/deno.lock
+index 0a3333e5020b..48d7cb9d78e4 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/deno.lock
++++ b/pkgs/build-support/deno/fetch-deno-deps/deno.lock
+@@ -1,13 +1,21 @@
  {
-   programs.nix-ld.enable = true;
-   programs.nix-ld.libraries = with pkgs; [
--      glibc
--      gcc-unwrapped
-+    glibc
-+    gcc-unwrapped
-   ];
+   "version": "4",
+   "specifiers": {
++    "jsr:@std/assert@1.0.13": "1.0.13",
+     "jsr:@std/cli@1.0.16": "1.0.16",
+     "jsr:@std/fs@1.0.16": "1.0.16",
++    "jsr:@std/internal@^1.0.6": "1.0.7",
+     "jsr:@std/path@1.0.9": "1.0.9",
+     "jsr:@std/path@^1.0.8": "1.0.9",
+     "npm:ini@5.0.0": "5.0.0"
+   },
+   "jsr": {
++    "@std/assert@1.0.13": {
++      "integrity": "ae0d31e41919b12c656c742b22522c32fb26ed0cba32975cb0de2a273cb68b29",
++      "dependencies": [
++        "jsr:@std/internal"
++      ]
++    },
+     "@std/cli@1.0.16": {
+       "integrity": "02df293099c35b9e97d8ca05f57f54bd1ee08134f25d19a4756b3924695f4b00"
+     },
+@@ -17,6 +25,9 @@
+         "jsr:@std/path@^1.0.8"
+       ]
+     },
++    "@std/internal@1.0.7": {
++      "integrity": "39eeb5265190a7bc5d5591c9ff019490bd1f2c3907c044a11b0d545796158a0f"
++    },
+     "@std/path@1.0.9": {
+       "integrity": "260a49f11edd3db93dd38350bf9cd1b4d1366afa98e81b86167b4e3dd750129e"
+     }
+@@ -28,6 +39,7 @@
+   },
+   "workspace": {
+     "dependencies": [
++      "jsr:@std/assert@1.0.13",
+       "jsr:@std/cli@1.0.16",
+       "jsr:@std/fs@1.0.16",
+       "jsr:@std/path@1.0.9",
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/prune-registries.test.ts b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.test.ts
+new file mode 100644
+index 000000000000..42f7edac640b
+--- /dev/null
++++ b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.test.ts
+@@ -0,0 +1,1054 @@
++import { assertEquals } from "@std/assert";
++import type {
++  LockJson,
++  MetaJson,
++  PackageInfo,
++  PackagesByRegistry,
++  PackageSpecifiers,
++  RegistryJson,
++} from "./prune-registries.ts";
++import {
++  getAllPackageRegistries,
++  getAllPackagesByPackageRegistry,
++  getScopedName,
++  parsePackageSpecifier,
++  pruneMetaJson,
++  pruneRegistryJson,
++} from "./prune-registries.ts";
++
++type Fixture<T, R> = {
++  testValue: T;
++  expectedValue: R;
++};
++
++type Fixtures<T, R> = Array<Fixture<T, R>>;
++
++function testFactory<T, R>(
++  assertFunction: (actual: R, expected: R, msg?: string) => void,
++  testFunction: (args: T) => R,
++  fixtures: Fixtures<T, R>
++): () => void {
++  return () => {
++    fixtures.forEach((fixture) => {
++      assertFunction(testFunction(fixture.testValue), fixture.expectedValue);
++    });
++  };
++}
++
++Deno.test("parsePackageSpecifier", () => {
++  type Args = string;
++  type ReturnValue = PackageInfo;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: "jsr:@std/assert@1.0.13",
++      expectedValue: {
++        full: "jsr:@std/assert@1.0.13",
++        registry: "jsr",
++        scope: "@std",
++        name: "assert",
++        version: "1.0.13",
++        suffix: undefined,
++      },
++    },
++    {
++      testValue: "npm:ini@5.0.0",
++      expectedValue: {
++        full: "npm:ini@5.0.0",
++        registry: "npm",
++        scope: undefined,
++        name: "ini",
++        version: "5.0.0",
++        suffix: undefined,
++      },
++    },
++    {
++      testValue: "npm:@amazn/style-dictionary@4.2.4_prettier@3.5.3",
++      expectedValue: {
++        full: "npm:@amazn/style-dictionary@4.2.4_prettier@3.5.3",
++        registry: "npm",
++        scope: "@amazn",
++        name: "style-dictionary",
++        version: "4.2.4",
++        suffix: "_prettier@3.5.3",
++      },
++    },
++  ];
++  testFactory(assertEquals, parsePackageSpecifier, fixtures)();
++});
++
++Deno.test("getScopedName", () => {
++  type Args = { name: string; scope?: string };
++  type ReturnValue = string;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: { name: "assert", scope: undefined },
++      expectedValue: "assert",
++    },
++    {
++      testValue: { name: "assert", scope: "std" },
++      expectedValue: "@std/assert",
++    },
++    {
++      testValue: { name: "assert", scope: "@std" },
++      expectedValue: "@std/assert",
++    },
++  ];
++  testFactory(
++    assertEquals,
++    (args: Args) => getScopedName(args.name, args.scope),
++    fixtures
++  )();
++});
++
++Deno.test("getAllPackageRegistries", () => {
++  type Args = PackageSpecifiers;
++  type ReturnValue = Set<string>;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: {
++        "jsr:@std/assert@1.0.13": "1.0.13",
++        "jsr:@std/cli@1.0.16": "1.0.16",
++        "jsr:@std/fs@1.0.16": "1.0.16",
++        "jsr:@std/internal@^1.0.6": "1.0.7",
++        "jsr:@std/path@1.0.9": "1.0.9",
++        "jsr:@std/path@^1.0.8": "1.0.9",
++        "npm:ini@5.0.0": "5.0.0",
++      },
++      expectedValue: new Set(["jsr", "npm"]),
++    },
++  ];
++  testFactory(assertEquals, getAllPackageRegistries, fixtures)();
++});
++
++Deno.test("getAllPackagesByPackageRegistry", () => {
++  type Args = { lockJson: LockJson; registries: Set<string> };
++  type ReturnValue = PackagesByRegistry;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: {
++        lockJson: JSON.parse(`
++{
++  "version": "4",
++  "specifiers": {
++    "jsr:@std/assert@1.0.13": "1.0.13",
++    "jsr:@std/cli@1.0.16": "1.0.16",
++    "jsr:@std/fs@1.0.16": "1.0.16",
++    "jsr:@std/internal@^1.0.6": "1.0.7",
++    "jsr:@std/path@1.0.9": "1.0.9",
++    "jsr:@std/path@^1.0.8": "1.0.9",
++    "npm:ini@5.0.0": "5.0.0"
++  },
++  "jsr": {
++    "@std/assert@1.0.13": {
++      "integrity": "ae0d31e41919b12c656c742b22522c32fb26ed0cba32975cb0de2a273cb68b29",
++      "dependencies": [
++        "jsr:@std/internal"
++      ]
++    },
++    "@std/cli@1.0.16": {
++      "integrity": "02df293099c35b9e97d8ca05f57f54bd1ee08134f25d19a4756b3924695f4b00"
++    },
++    "@std/fs@1.0.16": {
++      "integrity": "81878f62b6eeda0bf546197fc3daa5327c132fee1273f6113f940784a468b036",
++      "dependencies": [
++        "jsr:@std/path@^1.0.8"
++      ]
++    },
++    "@std/internal@1.0.7": {
++      "integrity": "39eeb5265190a7bc5d5591c9ff019490bd1f2c3907c044a11b0d545796158a0f"
++    },
++    "@std/path@1.0.9": {
++      "integrity": "260a49f11edd3db93dd38350bf9cd1b4d1366afa98e81b86167b4e3dd750129e"
++    }
++  },
++  "npm": {
++    "ini@5.0.0": {
++      "integrity": "sha512-+N0ngpO3e7cRUWOJAS7qw0IZIVc6XPrW4MlFBdD066F2L4k1L6ker3hLqSq7iXxU5tgS4WGkIUElWn5vogAEnw=="
++    }
++  },
++  "workspace": {
++    "dependencies": [
++      "jsr:@std/assert@1.0.13",
++      "jsr:@std/cli@1.0.16",
++      "jsr:@std/fs@1.0.16",
++      "jsr:@std/path@1.0.9",
++      "npm:ini@5.0.0"
++    ]
++  }
++}
++`),
++        registries: new Set(["npm", "jsr"]),
++      },
++      expectedValue: {
++        jsr: {
++          "@std/assert": {
++            "1.0.13": {
++              full: "@std/assert@1.0.13",
++              registry: undefined,
++              scope: "@std",
++              name: "assert",
++              version: "1.0.13",
++              suffix: undefined,
++            },
++          },
++          "@std/cli": {
++            "1.0.16": {
++              full: "@std/cli@1.0.16",
++              registry: undefined,
++              scope: "@std",
++              name: "cli",
++              version: "1.0.16",
++              suffix: undefined,
++            },
++          },
++          "@std/fs": {
++            "1.0.16": {
++              full: "@std/fs@1.0.16",
++              registry: undefined,
++              scope: "@std",
++              name: "fs",
++              version: "1.0.16",
++              suffix: undefined,
++            },
++          },
++          "@std/internal": {
++            "1.0.7": {
++              full: "@std/internal@1.0.7",
++              registry: undefined,
++              scope: "@std",
++              name: "internal",
++              version: "1.0.7",
++              suffix: undefined,
++            },
++          },
++          "@std/path": {
++            "1.0.9": {
++              full: "@std/path@1.0.9",
++              registry: undefined,
++              scope: "@std",
++              name: "path",
++              version: "1.0.9",
++              suffix: undefined,
++            },
++          },
++        },
++        npm: {
++          ini: {
++            "5.0.0": {
++              full: "ini@5.0.0",
++              registry: undefined,
++              scope: undefined,
++              name: "ini",
++              version: "5.0.0",
++              suffix: undefined,
++            },
++          },
++        },
++      },
++    },
++  ];
++  testFactory(
++    assertEquals,
++    (args: Args) =>
++      getAllPackagesByPackageRegistry(args.lockJson, args.registries),
++    fixtures
++  )();
++});
++
++Deno.test("pruneMetaJson", () => {
++  type Args = {
++    metaJson: MetaJson;
++    jsrPackages: PackagesByRegistry;
++    registry: string;
++  };
++  type ReturnValue = MetaJson;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: {
++        metaJson: {
++          scope: "std",
++          name: "cli",
++          latest: "1.0.17",
++          versions: {
++            "0.222.0": {},
++            "1.0.16": {},
++            "0.218.2": {},
++            "0.218.0": {},
++            "1.0.10": {},
++            "0.224.6": {},
++            "1.0.4": {},
++            "1.0.8": {},
++            "1.0.2": {},
++            "0.211.0": {},
++            "0.213.0": {},
++            "1.0.0-rc.2": {},
++            "1.0.3": {},
++            "1.0.0-rc.5": {},
++            "0.210.0": {},
++            "0.209.0": {},
++            "0.212.0": {},
++            "0.208.0": {},
++            "1.0.7": {},
++            "1.0.0": {},
++            "0.220.1": {},
++            "0.224.2": {},
++            "1.0.17": {},
++            "1.0.1": {},
++            "0.221.0": {},
++            "0.224.5": {},
++            "0.216.0": {},
++            "0.207.0": {},
++            "0.224.4": {},
++            "1.0.0-rc.4": {},
++            "0.214.0": {},
++            "0.223.0": {},
++            "1.0.6": {},
++            "0.224.1": {},
++            "0.224.0": {},
++            "1.0.15": {},
++            "1.0.0-rc.3": {},
++            "0.224.3": {},
++            "1.0.14": {},
++            "1.0.9": {},
++            "0.222.1": {},
++            "1.0.13": {},
++            "1.0.0-rc.1": {},
++            "0.219.0": {},
++            "1.0.5": {},
++            "1.0.11": {},
++            "0.224.7": {},
++            "0.215.0": {},
++            "1.0.12": {},
++            "0.217.0": {},
++            "0.213.1": {},
++            "0.219.1": {},
++            "0.218.1": {},
++          },
++        },
++        jsrPackages: {
++          jsr: {
++            "@luca/cases": {
++              "1.0.0": {
++                full: "@luca/cases@1.0.0",
++                registry: undefined,
++                scope: "@luca",
++                name: "cases",
++                version: "1.0.0",
++                suffix: undefined,
++              },
++            },
++            "@std/cli": {
++              "1.0.17": {
++                full: "@std/cli@1.0.17",
++                registry: undefined,
++                scope: "@std",
++                name: "cli",
++                version: "1.0.17",
++                suffix: undefined,
++              },
++            },
++          },
++        },
++        registry: "jsr",
++      },
++      expectedValue: {
++        scope: "std",
++        name: "cli",
++        latest: "",
++        versions: { "1.0.17": {} },
++      },
++    },
++    {
++      testValue: {
++        metaJson: {
++          scope: "luca",
++          name: "cases",
++          latest: "1.0.0",
++          versions: { "1.0.0": {} },
++        },
++        jsrPackages: {
++          jsr: {
++            "@luca/cases": {
++              "1.0.0": {
++                full: "@luca/cases@1.0.0",
++                registry: undefined,
++                scope: "@luca",
++                name: "cases",
++                version: "1.0.0",
++                suffix: undefined,
++              },
++            },
++            "@std/cli": {
++              "1.0.17": {
++                full: "@std/cli@1.0.17",
++                registry: undefined,
++                scope: "@std",
++                name: "cli",
++                version: "1.0.17",
++                suffix: undefined,
++              },
++            },
++          },
++        },
++        registry: "jsr",
++      },
++      expectedValue: {
++        scope: "luca",
++        name: "cases",
++        latest: "",
++        versions: { "1.0.0": {} },
++      },
++    },
++  ];
++  testFactory(
++    assertEquals,
++    (args: Args) =>
++      pruneMetaJson(args.metaJson, args.jsrPackages, args.registry),
++    fixtures
++  )();
++});
++
++Deno.test("pruneRegistryJson", () => {
++  type Args = {
++    registryJson: RegistryJson;
++    nonJsrPackages: PackagesByRegistry;
++    registry: string;
++  };
++  type ReturnValue = RegistryJson;
++  const fixtures: Array<Fixture<Args, ReturnValue>> = [
++    {
++      testValue: {
++        registryJson: {
++          name: "decamelize",
++          versions: {
++            "1.1.0": {
++              version: "1.1.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-1.1.0.tgz",
++                shasum: "fe90c002a0acec1435120ce83a6945641018d0c8",
++                integrity:
++                  "sha512-n7ZK2Y9+g6neJhxuH+BejddHBOZXp9vh5KcKbedUHVjl1SCU3nnO8iWTqNxLi7OCYabTpypddtlylvtecwrW1w==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "node test.js" },
++              deprecated: null,
++            },
++            "3.1.1": {
++              version: "3.1.1",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-3.1.1.tgz",
++                shasum: "ebf473c6f8607bd70fd9ed6d892da27c5eb8539e",
++                integrity:
++                  "sha512-pSJTQCBDZxv8siK5p/M42ZdhThhTtx3JU/OKli0yQSKebfM9q92op6zF7krYrWVKRtsE/RwTDiZLliMV3ECkXQ==",
++              },
++              bin: null,
++              dependencies: { xregexp: "^4.2.4" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "3.1.0": {
++              version: "3.1.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-3.1.0.tgz",
++                shasum: "81cd3f2e9911b8874e290d249da2c366453641d4",
++                integrity:
++                  "sha512-fgHaR077tSDdzV2ExQwtJ8Kx8LYOvnf1cm5JaQ1ESeGgO8CTH7wv3202zJEg1YND0Fx7WQDxeuDPdAPMERXBEg==",
++              },
++              bin: null,
++              dependencies: { xregexp: "^4.2.4" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "1.1.1": {
++              version: "1.1.1",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-1.1.1.tgz",
++                shasum: "8871479a6c0487f5653d48a992f1d0381ca6f031",
++                integrity:
++                  "sha512-l2nWbx7Uy2MCRQjEJQm6lep1GwWzl1DHr9wTcQzLQYOSes2RwALmR87OG91eNjoMbih7xrYhZX9cPWP3U7Kxmw==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "node test.js" },
++              deprecated: null,
++            },
++            "1.2.0": {
++              version: "1.2.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz",
++                shasum: "f6534d15148269b20352e7bee26f501f9a191290",
++                integrity:
++                  "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava" },
++              deprecated: null,
++            },
++            "2.0.0": {
++              version: "2.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-2.0.0.tgz",
++                shasum: "656d7bbc8094c4c788ea53c5840908c9c7d063c7",
++                integrity:
++                  "sha512-Ikpp5scV3MSYxY39ymh45ZLEecsTdv/Xj2CaQfI8RLMuwi7XvjX9H/fhraiSuU+C5w5NTDu4ZU72xNiZnurBPg==",
++              },
++              bin: null,
++              dependencies: { xregexp: "4.0.0" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava" },
++              deprecated: null,
++            },
++            "3.0.0": {
++              version: "3.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-3.0.0.tgz",
++                shasum: "5efdacb0ff1b6e4031ccd0da71257340c1b846b7",
++                integrity:
++                  "sha512-NUW7GyGP5Al0a4QIr3qj/FVzPNjpixU/HWPMJ7kuFlMpVnLcNeUrKsvOOMlywL2QPr/JG3am40S5a2G9F0REcw==",
++              },
++              bin: null,
++              dependencies: { xregexp: "^4.2.4" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd-check" },
++              deprecated: null,
++            },
++            "5.0.0": {
++              version: "5.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-5.0.0.tgz",
++                shasum: "88358157b010ef133febfd27c18994bd80c6215b",
++                integrity:
++                  "sha512-U75DcT5hrio3KNtvdULAWnLiAPbFUC4191ldxMmj4FA/mRuBnmDwU0boNfPyFRhnan+Jm+haLeSn3P0afcBn4w==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "1.1.2": {
++              version: "1.1.2",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-1.1.2.tgz",
++                shasum: "dcc93727be209632e98b02718ef4cb79602322f2",
++                integrity:
++                  "sha512-TzUj+sMdUozL/R01HUZfQNgHBclsYvlLLDoXpoVT//50AAuGNYj1jayRptx0gBgBWaViSim8YHnx0NgLmdx2KQ==",
++              },
++              bin: null,
++              dependencies: { "escape-string-regexp": "^1.0.4" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava" },
++              deprecated: null,
++            },
++            "4.0.0": {
++              version: "4.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-4.0.0.tgz",
++                shasum: "aa472d7bf660eb15f3494efd531cab7f2a709837",
++                integrity:
++                  "sha512-9iE1PgSik9HeIIw2JO94IidnE3eBoQrFJ3w7sFuzSX4DpmZ3v5sZpUiV5Swcf6mQEF+Y0ru8Neo+p+nyh2J+hQ==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "5.0.1": {
++              version: "5.0.1",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-5.0.1.tgz",
++                shasum: "db11a92e58c741ef339fb0a2868d8a06a9a7b1e9",
++                integrity:
++                  "sha512-VfxadyCECXgQlkoEAjeghAr5gY3Hf+IKjKb+X8tGVDtveCjN+USwprd2q3QXBR9T1+x2DG0XZF5/w+7HAtSaXA==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "1.0.0": {
++              version: "1.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-1.0.0.tgz",
++                shasum: "5287122f71691d4505b18ff2258dc400a5b23847",
++                integrity:
++                  "sha512-6OlbjTSfBWyqM8oFO7TYc6DgCIiT6vgCiZ973GDA98xVf+DOXVZvYLzRyi0HEJy5J31/69lel4AeY78OaasBLQ==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "node test.js" },
++              deprecated: null,
++            },
++            "3.2.0": {
++              version: "3.2.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-3.2.0.tgz",
++                shasum: "84b8e8f4f8c579f938e35e2cc7024907e0090851",
++                integrity:
++                  "sha512-4TgkVUsmmu7oCSyGBm5FvfMoACuoh9EOidm7V5/J2X2djAwwt57qb3F2KMP2ITqODTCSwb+YRV+0Zqrv18k/hw==",
++              },
++              bin: null,
++              dependencies: { xregexp: "^4.2.4" },
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++            "6.0.0": {
++              version: "6.0.0",
++              dist: {
++                tarball:
++                  "https://registry.npmjs.org/decamelize/-/decamelize-6.0.0.tgz",
++                shasum: "8cad4d916fde5c41a264a43d0ecc56fe3d31749e",
++                integrity:
++                  "sha512-Fv96DCsdOgB6mdGl67MT5JaTNKRzrzill5OH5s8bjYJXVlcXyPYGyPsUkWyGV5p1TXI5esYIYMMeDJL0hEIwaA==",
++              },
++              bin: null,
++              dependencies: {},
++              optionalDependencies: {},
++              peerDependencies: {},
++              peerDependenciesMeta: {},
++              os: [],
++              cpu: [],
++              scripts: { test: "xo && ava && tsd" },
++              deprecated: null,
++            },
++          },
++          "dist-tags": { latest: "6.0.0" },
++        },
++        nonJsrPackages: {
++          npm: {
++            "ansi-regex": {
++              "3.0.1": {
++                full: "ansi-regex@3.0.1",
++                registry: undefined,
++                scope: undefined,
++                name: "ansi-regex",
++                version: "3.0.1",
++                suffix: undefined,
++              },
++              "5.0.1": {
++                full: "ansi-regex@5.0.1",
++                registry: undefined,
++                scope: undefined,
++                name: "ansi-regex",
++                version: "5.0.1",
++                suffix: undefined,
++              },
++            },
++            "ansi-styles": {
++              "4.3.0": {
++                full: "ansi-styles@4.3.0",
++                registry: undefined,
++                scope: undefined,
++                name: "ansi-styles",
++                version: "4.3.0",
++                suffix: undefined,
++              },
++            },
++            camelcase: {
++              "5.3.1": {
++                full: "camelcase@5.3.1",
++                registry: undefined,
++                scope: undefined,
++                name: "camelcase",
++                version: "5.3.1",
++                suffix: undefined,
++              },
++            },
++            cliui: {
++              "6.0.0": {
++                full: "cliui@6.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "cliui",
++                version: "6.0.0",
++                suffix: undefined,
++              },
++            },
++            "color-convert": {
++              "2.0.1": {
++                full: "color-convert@2.0.1",
++                registry: undefined,
++                scope: undefined,
++                name: "color-convert",
++                version: "2.0.1",
++                suffix: undefined,
++              },
++            },
++            "color-name": {
++              "1.1.4": {
++                full: "color-name@1.1.4",
++                registry: undefined,
++                scope: undefined,
++                name: "color-name",
++                version: "1.1.4",
++                suffix: undefined,
++              },
++            },
++            cowsay: {
++              "1.6.0": {
++                full: "cowsay@1.6.0",
++                registry: undefined,
++                scope: undefined,
++                name: "cowsay",
++                version: "1.6.0",
++                suffix: undefined,
++              },
++            },
++            decamelize: {
++              "1.2.0": {
++                full: "decamelize@1.2.0",
++                registry: undefined,
++                scope: undefined,
++                name: "decamelize",
++                version: "1.2.0",
++                suffix: undefined,
++              },
++            },
++            "emoji-regex": {
++              "8.0.0": {
++                full: "emoji-regex@8.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "emoji-regex",
++                version: "8.0.0",
++                suffix: undefined,
++              },
++            },
++            "find-up": {
++              "4.1.0": {
++                full: "find-up@4.1.0",
++                registry: undefined,
++                scope: undefined,
++                name: "find-up",
++                version: "4.1.0",
++                suffix: undefined,
++              },
++            },
++            "get-caller-file": {
++              "2.0.5": {
++                full: "get-caller-file@2.0.5",
++                registry: undefined,
++                scope: undefined,
++                name: "get-caller-file",
++                version: "2.0.5",
++                suffix: undefined,
++              },
++            },
++            "get-stdin": {
++              "8.0.0": {
++                full: "get-stdin@8.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "get-stdin",
++                version: "8.0.0",
++                suffix: undefined,
++              },
++            },
++            "is-fullwidth-code-point": {
++              "2.0.0": {
++                full: "is-fullwidth-code-point@2.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "is-fullwidth-code-point",
++                version: "2.0.0",
++                suffix: undefined,
++              },
++              "3.0.0": {
++                full: "is-fullwidth-code-point@3.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "is-fullwidth-code-point",
++                version: "3.0.0",
++                suffix: undefined,
++              },
++            },
++            "locate-path": {
++              "5.0.0": {
++                full: "locate-path@5.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "locate-path",
++                version: "5.0.0",
++                suffix: undefined,
++              },
++            },
++            "p-limit": {
++              "2.3.0": {
++                full: "p-limit@2.3.0",
++                registry: undefined,
++                scope: undefined,
++                name: "p-limit",
++                version: "2.3.0",
++                suffix: undefined,
++              },
++            },
++            "p-locate": {
++              "4.1.0": {
++                full: "p-locate@4.1.0",
++                registry: undefined,
++                scope: undefined,
++                name: "p-locate",
++                version: "4.1.0",
++                suffix: undefined,
++              },
++            },
++            "p-try": {
++              "2.2.0": {
++                full: "p-try@2.2.0",
++                registry: undefined,
++                scope: undefined,
++                name: "p-try",
++                version: "2.2.0",
++                suffix: undefined,
++              },
++            },
++            "path-exists": {
++              "4.0.0": {
++                full: "path-exists@4.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "path-exists",
++                version: "4.0.0",
++                suffix: undefined,
++              },
++            },
++            "require-directory": {
++              "2.1.1": {
++                full: "require-directory@2.1.1",
++                registry: undefined,
++                scope: undefined,
++                name: "require-directory",
++                version: "2.1.1",
++                suffix: undefined,
++              },
++            },
++            "require-main-filename": {
++              "2.0.0": {
++                full: "require-main-filename@2.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "require-main-filename",
++                version: "2.0.0",
++                suffix: undefined,
++              },
++            },
++            "set-blocking": {
++              "2.0.0": {
++                full: "set-blocking@2.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "set-blocking",
++                version: "2.0.0",
++                suffix: undefined,
++              },
++            },
++            "string-width": {
++              "2.1.1": {
++                full: "string-width@2.1.1",
++                registry: undefined,
++                scope: undefined,
++                name: "string-width",
++                version: "2.1.1",
++                suffix: undefined,
++              },
++              "4.2.3": {
++                full: "string-width@4.2.3",
++                registry: undefined,
++                scope: undefined,
++                name: "string-width",
++                version: "4.2.3",
++                suffix: undefined,
++              },
++            },
++            "strip-ansi": {
++              "4.0.0": {
++                full: "strip-ansi@4.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "strip-ansi",
++                version: "4.0.0",
++                suffix: undefined,
++              },
++              "6.0.1": {
++                full: "strip-ansi@6.0.1",
++                registry: undefined,
++                scope: undefined,
++                name: "strip-ansi",
++                version: "6.0.1",
++                suffix: undefined,
++              },
++            },
++            "strip-final-newline": {
++              "2.0.0": {
++                full: "strip-final-newline@2.0.0",
++                registry: undefined,
++                scope: undefined,
++                name: "strip-final-newline",
++                version: "2.0.0",
++                suffix: undefined,
++              },
++            },
++            "which-module": {
++              "2.0.1": {
++                full: "which-module@2.0.1",
++                registry: undefined,
++                scope: undefined,
++                name: "which-module",
++                version: "2.0.1",
++                suffix: undefined,
++              },
++            },
++            "wrap-ansi": {
++              "6.2.0": {
++                full: "wrap-ansi@6.2.0",
++                registry: undefined,
++                scope: undefined,
++                name: "wrap-ansi",
++                version: "6.2.0",
++                suffix: undefined,
++              },
++            },
++            y18n: {
++              "4.0.3": {
++                full: "y18n@4.0.3",
++                registry: undefined,
++                scope: undefined,
++                name: "y18n",
++                version: "4.0.3",
++                suffix: undefined,
++              },
++            },
++            "yargs-parser": {
++              "18.1.3": {
++                full: "yargs-parser@18.1.3",
++                registry: undefined,
++                scope: undefined,
++                name: "yargs-parser",
++                version: "18.1.3",
++                suffix: undefined,
++              },
++            },
++            yargs: {
++              "15.4.1": {
++                full: "yargs@15.4.1",
++                registry: undefined,
++                scope: undefined,
++                name: "yargs",
++                version: "15.4.1",
++                suffix: undefined,
++              },
++            },
++          },
++        },
++        registry: "npm",
++      },
++      expectedValue: {
++        name: "decamelize",
++        versions: {
++          "1.2.0": {
++            version: "1.2.0",
++            dist: {
++              tarball:
++                "https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz",
++              shasum: "f6534d15148269b20352e7bee26f501f9a191290",
++              integrity:
++                "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==",
++            },
++            bin: null,
++            dependencies: {},
++            optionalDependencies: {},
++            peerDependencies: {},
++            peerDependenciesMeta: {},
++            os: [],
++            cpu: [],
++            scripts: { test: "xo && ava" },
++            deprecated: null,
++          },
++        },
++        "dist-tags": {},
++      },
++    },
++  ];
++  testFactory(
++    assertEquals,
++    (args: Args) =>
++      pruneRegistryJson(args.registryJson, args.nonJsrPackages, args.registry),
++    fixtures
++  )();
++});
+diff --git a/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
+index d0c95414d747..02de848e71b0 100644
+--- a/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
++++ b/pkgs/build-support/deno/fetch-deno-deps/prune-registries.ts
+@@ -41,24 +41,24 @@ import { walkSync } from "@std/fs/walk";
+  * ```
+  */
+ 
+-type PackageSpecifiers = {
+-  [packageIdent: `${string}:${string}`]: string;
++export type PackageSpecifiers = {
++  [packageIdent: string]: string;
+ };
+ 
+-type LockJson = {
++export type LockJson = {
+   specifiers: PackageSpecifiers;
+   version: string;
+   workspace: any;
+   [registry: string]: any;
+ };
+ 
+-type Config = {
++export type Config = {
+   lockJson: LockJson;
+   cachePath: string;
+   vendorPath: string;
+ };
+ 
+-type PackageInfo = {
++export type PackageInfo = {
+   full: string;
+   registry: string | undefined;
+   scope: string | undefined;
+@@ -67,7 +67,7 @@ type PackageInfo = {
+   suffix: string | undefined;
+ };
+ 
+-type PackagesByRegistry = {
++export type PackagesByRegistry = {
+   [registry: string]: {
+     [packageName: string]: {
+       [version: string]: PackageInfo;
+@@ -75,17 +75,17 @@ type PackagesByRegistry = {
+   };
+ };
+ 
+-type PathsByRegistry = {
++export type PathsByRegistry = {
+   [packageRegistry: string]: string[];
+ };
+ 
+-type RegistryJson = {
++export type RegistryJson = {
+   "dist-tags": any;
+   versions: { [version: string]: any };
+   name: string;
+ };
+ 
+-type MetaJson = {
++export type MetaJson = {
+   scope: string;
+   name: string;
+   latest: string;
+@@ -94,7 +94,7 @@ type MetaJson = {
+   };
+ };
+ 
+-function getConfig(): Config {
++export function getConfig(): Config {
+   const flags = parseArgs(Deno.args, {
+     string: ["lock-json", "cache-path", "vendor-path"],
+   });
+@@ -123,7 +123,9 @@ function getConfig(): Config {
+   };
  }
- ```
-@@ -1025,7 +1073,7 @@ buildDenoPackage {
-   denoDepsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-   src = pkgs.nix-gitignore.gitignoreSource [ ] ./.;
-   binaryEntrypointPath = "main.ts";
--};
+ 
+-function getAllPackageRegistries(specifiers: PackageSpecifiers): Set<string> {
++export function getAllPackageRegistries(
++  specifiers: PackageSpecifiers
++): Set<string> {
+   return Object.keys(specifiers).reduce((acc: Set<string>, v: string) => {
+     const s = v.split(":");
+     if (s.length !== 2) {
+@@ -135,7 +137,7 @@ function getAllPackageRegistries(specifiers: PackageSpecifiers): Set<string> {
+   }, new Set());
+ }
+ 
+-function parsePackageSpecifier(packageSpecifier: string): PackageInfo {
++export function parsePackageSpecifier(packageSpecifier: string): PackageInfo {
+   const match =
+     /^((?<registry>.*):)?((?<scope>@.*?)\/)?(?<name>.*?)@(?<version>.*?)(?<suffix>_.*)?$/.exec(
+       packageSpecifier
+@@ -164,14 +166,14 @@ function parsePackageSpecifier(packageSpecifier: string): PackageInfo {
+   throw "unexpected package specifier format";
+ }
+ 
+-function getScopedName(name: string, scope?: string): string {
++export function getScopedName(name: string, scope?: string): string {
+   if (scope !== undefined) {
+     return `${scope[0] === "@" ? "" : "@"}${scope}/${name}`;
+   }
+   return name;
+ }
+ 
+-function getAllPackagesByPackageRegistry(
++export function getAllPackagesByPackageRegistry(
+   lockJson: LockJson,
+   registries: Set<string>
+ ): PackagesByRegistry {
+@@ -192,7 +194,7 @@ function getAllPackagesByPackageRegistry(
+   return result;
+ }
+ 
+-function findRegistryJsonPaths(
++export function findRegistryJsonPaths(
+   cachePath: string,
+   nonJsrPackages: PackagesByRegistry
+ ): PathsByRegistry {
+@@ -207,7 +209,33 @@ function findRegistryJsonPaths(
+   return result;
+ }
+ 
+-function pruneRegistryJsonFiles(
++export function pruneRegistryJson(
++  registryJson: RegistryJson,
++  nonJsrPackages: PackagesByRegistry,
++  registry: string
++) {
++  const scopedName = registryJson.name;
++  const packageInfoByVersion = nonJsrPackages[registry][scopedName];
++  if (!packageInfoByVersion) {
++    throw `could not find key "${scopedName}" in\n${Object.keys(
++      nonJsrPackages[registry]
++    )}`;
++  }
++
++  const newRegistryJson: RegistryJson = {
++    ...registryJson,
++    "dist-tags": {},
++    versions: {},
++  };
++
++  for (const version of Object.keys(packageInfoByVersion)) {
++    newRegistryJson.versions[version] = registryJson.versions[version];
++  }
++
++  return newRegistryJson;
 +}
- ```
++
++export function pruneRegistryJsonFiles(
+   nonJsrPackages: PackagesByRegistry,
+   registryJsonPathsByRegistry: PathsByRegistry
+ ): void {
+@@ -217,23 +245,11 @@ function pruneRegistryJsonFiles(
+         new TextDecoder("utf-8").decode(Deno.readFileSync(path))
+       );
  
- :::
-@@ -1036,9 +1084,24 @@ Instead of compiling to a binary, `deno task` can be executed inside the build
- to produce some artifact, which can then be copied out in the `installPhase`.
+-      const scopedName = registryJson.name;
+-      const packageInfoByVersion = nonJsrPackages[registry][scopedName];
+-      if (!packageInfoByVersion) {
+-        throw `could not find key "${scopedName}" in\n${Object.keys(
+-          nonJsrPackages[registry]
+-        )}`;
+-      }
+-
+-      const newRegistryJson: RegistryJson = {
+-        ...registryJson,
+-        "dist-tags": {},
+-        versions: {},
+-      };
+-
+-      for (const version of Object.keys(packageInfoByVersion)) {
+-        newRegistryJson.versions[version] = registryJson.versions[version];
+-      }
++      const newRegistryJson = pruneRegistryJson(
++        registryJson,
++        nonJsrPackages,
++        registry
++      );
  
- Related options:
--* `denoTaskScript`: The task in `deno.json` that's executed with `deno task`. Defaults to `"build"`.
--* `denoTaskFlags`: Flags passed to `deno task`.
--* `denoTaskPrefix` & `denoTaskSuffix`: Unquoted strings surrounding `deno task`. For example to pipe stdout to a file.
-+
-+*`denoTaskScript`* (String; optional)
-+
-+: The task in `deno.json` that's executed with `deno task`.
-+
-+: _Default:_ `"build"`
-+
-+*`denoTaskFlags`* (Array of strings; optional)
-+
-+: The flags passed to `deno task`.
-+
-+*`denoTaskPrefix`* (String; optional)
-+
-+: An unquoted string injected before `deno task`.
-+
-+*`denoTaskSuffix`* (String; optional)
-+
-+: An unquoted string injected after `deno task` and all its flags. For example to pipe stdout to a file.
+       Deno.writeFileSync(
+         path,
+@@ -243,7 +259,7 @@ function pruneRegistryJsonFiles(
+   }
+ }
  
- :::{.example}
+-function findMetaJsonPaths(
++export function findMetaJsonPaths(
+   vendorPath: string,
+   jsrPackages: PackagesByRegistry
+ ): PathsByRegistry {
+@@ -258,7 +274,31 @@ function findMetaJsonPaths(
+   return result;
+ }
  
-@@ -1065,7 +1128,7 @@ buildDenoPackage {
-   installPhase = ''
-     cp ./out.txt $out
-   '';
--};
+-function pruneMetaJsonFiles(
++export function pruneMetaJson(
++  metaJson: MetaJson,
++  jsrPackages: PackagesByRegistry,
++  registry: string
++): MetaJson {
++  const scopedName = getScopedName(metaJson.name, metaJson.scope);
++  const packageInfoByVersion = jsrPackages[registry][scopedName];
++  if (!packageInfoByVersion) {
++    throw `could not find key "${scopedName}" in\n${Object.keys(
++      jsrPackages[registry]
++    )}`;
++  }
++  const newMetaJson: MetaJson = {
++    ...metaJson,
++    latest: "",
++    versions: {},
++  };
++
++  for (const version of Object.keys(packageInfoByVersion)) {
++    newMetaJson.versions[version] = metaJson.versions[version];
++  }
++  return newMetaJson;
 +}
- ```
- 
- :::
-@@ -1074,7 +1137,7 @@ buildDenoPackage {
- 
- Deno's workspaces are supported.
- 
--To make them work, the whole project needs to added as source, since the `deno.lock`
-+To make them work, the whole project needs to be added as source, since the `deno.lock`
- is always in the root of the project and contains all dependencies.
- 
- This means a build with only the required dependencies of a workspace is not possible.
-@@ -1088,7 +1151,10 @@ When [compiling to a binary](#javascript-buildDenoPackage-compile-to-binary),
- `binaryEntrypointPath` is prefixed by `denoWorkspacePath`.
- 
- Related options:
--  * `denoWorkspacePath`: Path to a workspace.
 +
-+*`denoWorkspacePath`* (String; optional)
++export function pruneMetaJsonFiles(
+   jsrPackages: PackagesByRegistry,
+   metaJsonPathsByRegistry: PathsByRegistry
+ ): void {
+@@ -267,22 +307,8 @@ function pruneMetaJsonFiles(
+       const metaJson: MetaJson = JSON.parse(
+         new TextDecoder("utf-8").decode(Deno.readFileSync(path))
+       );
+-      const scopedName = getScopedName(metaJson.name, metaJson.scope);
+-      const packageInfoByVersion = jsrPackages[registry][scopedName];
+-      if (!packageInfoByVersion) {
+-        throw `could not find key "${scopedName}" in\n${Object.keys(
+-          jsrPackages[registry]
+-        )}`;
+-      }
+-      const newMetaJson: MetaJson = {
+-        ...metaJson,
+-        latest: "",
+-        versions: {},
+-      };
+-
+-      for (const version of Object.keys(packageInfoByVersion)) {
+-        newMetaJson.versions[version] = metaJson.versions[version];
+-      }
 +
-+: The path to a workspace.
++      const newMetaJson = pruneMetaJson(metaJson, jsrPackages, registry);
  
- :::{.example}
- 
-@@ -1103,7 +1169,10 @@ rec {
-     denoDepsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+       Deno.writeFileSync(
+         path,
+diff --git a/pkgs/test/build-deno-package/binaries/default.nix b/pkgs/test/build-deno-package/binaries/default.nix
+index dd61288bd5be..d0f29f534f8d 100644
+--- a/pkgs/test/build-deno-package/binaries/default.nix
++++ b/pkgs/test/build-deno-package/binaries/default.nix
+@@ -3,7 +3,7 @@
+   linux = buildDenoPackage rec {
+     pname = "test-deno-build-binaries-${targetSystem}";
+     version = "0.1.0";
+-    denoDepsHash = "sha256-i+FKvKe1A38XBTk0YSuKshBpPXdAx+adWlXSCcmCJo8=";
++    denoDepsHash = "sha256-oSCeCTujkOq3dRzQlMaKfcqishgAvI9+LYZx69PR48c=";
      src = pkgs.nix-gitignore.gitignoreSource [ ] ./.;
-     denoWorkspacePath = "./sub1";
--    denoTaskFlags = ["--text" "sub1"];
-+    denoTaskFlags = [
-+      "--text"
-+      "sub1"
-+    ];
-     denoTaskSuffix = ">out.txt";
-     installPhase = ''
-       cp out.txt $out
-@@ -1125,9 +1194,19 @@ rec {
- 
- #### Other Options {#javascript-buildDenoPackage-other-options}
- 
--  * `denoDir`: Set `DENO_DIR` to this value and use it for all `deno` commands
--  * `denoFlags`: Flags passed to all `deno` commands.
--  * `denoPackage`: The Deno CLI used for all `deno` commands inside the build.
-+*`denoDir`* (String; optional)
-+
-+: `DENO_DIR` will be set to this value for all `deno` commands.
-+
-+*`denoFlags`* (Array of string; optional)
-+
-+: The flags passed to all `deno` commands.
-+
-+*`denoPackage`* (Derivation; optional)
-+
-+: The Deno CLI used for all `deno` commands inside the build.
-+
-+: _Default:_ `pkgs.deno`
- 
- ## Outside Nixpkgs {#javascript-outside-nixpkgs}
- 
+     binaryEntrypointPath = "./main.ts";
+     targetSystem = "x86_64-linux";

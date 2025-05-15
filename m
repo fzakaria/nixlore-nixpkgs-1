@@ -1,19 +1,35 @@
-From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qdiskinfo: 0.3 -> 0.3-unstable-2025-05-08
-Date: Thu, 15 May 2025 11:41:24 +0000
-Message-ID: <407327.r2843376590@nixpkgs.nixlore.dev>
-In-Reply-To: <407327@nixpkgs.nixlore.dev>
-References: <407327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debsigs: init at 0.2.2
+Date: Thu, 15 May 2025 11:42:48 +0000
+Message-ID: <407328.rc2090979257@nixpkgs.nixlore.dev>
+In-Reply-To: <407328.patch.c198aabe1033@nixpkgs.nixlore.dev>
+References: <407328@nixpkgs.nixlore.dev> <407328.patch.c198aabe1033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407327#pullrequestreview-2843376590
-X-GitHub-Login: RoyDubnium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407328#discussion_r2090979257
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/debsigs/package.nix b/pkgs/by-name/de/debsigs/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Manipulate the cryptographic signatures stored inside a .deb file";
+> +    mainProgram = "debsigs";
+> +    homepage = "https://gitlab.com/debsigs/debsigs";
+> +    changelog = "https://gitlab.com/debsigs/debsigs/-/tags/release/${version}";
+> +    license = licenses.gpl2Plus;
+> +    platforms = lib.platforms.all;
+> +    maintainers = with maintainers; [ usertam ];
 
-LGTM
-
-Reviewed-by: RoyDubnium <RoyDubnium@users.noreply.github.com>
+```suggestion
+  meta = {
+    description = "Manipulate the cryptographic signatures stored inside a .deb file";
+    mainProgram = "debsigs";
+    homepage = "https://gitlab.com/debsigs/debsigs";
+    changelog = "https://gitlab.com/debsigs/debsigs/-/tags/release/${version}";
+    license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ usertam ];
+```

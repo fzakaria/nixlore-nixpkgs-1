@@ -1,26 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 06:30:44 +0000
-Message-ID: <406825.rc2090379987@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.patch.03682f30e544@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.patch.03682f30e544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 5.11.1 -> 5.12.0
+Date: Thu, 15 May 2025 06:32:35 +0000
+Message-ID: <406752.r2842425919@nixpkgs.nixlore.dev>
+In-Reply-To: <406752@nixpkgs.nixlore.dev>
+References: <406752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2090379987
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406752#pullrequestreview-2842425919
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -307,7 +322,8 @@ in
->      singleSystem
->      combine
->      compare
-> -    # The above three are used by separate VMs in a GitHub workflow,
-> +    releaseChecks
-> +    # The above five are used by separate VMs in a GitHub workflow,
+Approved.
 
-Actually... the "above three" were correct again *by accident*. That's because `attrspathsSuperset` is not used anymore ever since we moved the attrpaths collection into each matrix job.
+Looks okay, "builds" and it looks like the server can be started.
 
-This also makes me wonder whether we still need to expose `attrpathsSuperset` at all.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406752`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

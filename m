@@ -1,59 +1,55 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] top-level: add uutils-coreutils stdenv
-Date: Thu, 15 May 2025 09:06:22 +0000
-Message-ID: <407301.patch.34fc01239ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] autoconf: patch to work with uutils-coreutils
+Date: Thu, 15 May 2025 09:06:23 +0000
+Message-ID: <407301.patch.1b9606f3b6ac@nixpkgs.nixlore.dev>
 In-Reply-To: <407301@nixpkgs.nixlore.dev>
 References: <407301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407301/commits/34fc01239ac7c81c54c8035a3f4bbfe7bccb6447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407301/commits/1b9606f3b6acd5e4ba6a42b7cab055f2e793fb7d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ pkgs/development/tools/misc/autoconf/default.nix   |  4 ++++
+ .../tools/misc/autoconf/uutils-mkdirp.patch        | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/autoconf/uutils-mkdirp.patch
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8b53c6a3e7e..a344fdb9fdf4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -91,6 +91,36 @@ with pkgs;
-   gccStdenvNoLibs = mkStdenvNoLibs gccStdenv;
-   clangStdenvNoLibs = mkStdenvNoLibs clangStdenv;
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index 6eac0fd18393..ecee7caf8c6f 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-uohcExlXjWyU1G6bDc60AUyq/iSQ5Deg28o/JwoiP1o=";
+   };
  
-+  stdenvUutilsCoreutils =
-+    let
-+      uutils-coreutils = pkgs.uutils-coreutils;
-+      bintools = wrapBintoolsWith {
-+        bintools = stdenv.cc.bintools.bintools;
-+        coreutils = uutils-coreutils;
-+      };
-+    in
-+    stdenv.override {
-+      cc = stdenv.cc.override {
-+        coreutils = uutils-coreutils;
-+        inherit bintools;
-+      };
++  patches = [
++    ./uutils-mkdirp.patch
++  ];
 +
-+      initialPath = (lib.remove coreutils stdenv.initialPath) ++ [ uutils-coreutils ];
-+      allowedRequisites = lib.mapNullable (
-+        rs:
-+        (lib.remove [
-+          bintools
-+          expand-response-params
-+          coreutils
-+        ] rs)
-+        ++ [
-+          bintools
-+          expand-response-params
-+          uutils-coreutils
-+        ]
-+      ) (stdenv.allowedRequisites or null);
-+    };
-+
-   # For convenience, allow callers to get the path to Nixpkgs.
-   path = ../..;
- 
+   strictDeps = true;
+   nativeBuildInputs = [
+     m4
+diff --git a/pkgs/development/tools/misc/autoconf/uutils-mkdirp.patch b/pkgs/development/tools/misc/autoconf/uutils-mkdirp.patch
+new file mode 100644
+index 000000000000..caecc81d6cb1
+--- /dev/null
++++ b/pkgs/development/tools/misc/autoconf/uutils-mkdirp.patch
+@@ -0,0 +1,14 @@
++diff --git a/lib/autoconf/programs.m4 b/lib/autoconf/programs.m4
++index 8226a7c..3b231b9 100644
++--- a/lib/autoconf/programs.m4
+++++ b/lib/autoconf/programs.m4
++@@ -701,7 +701,8 @@ if test -z "$MKDIR_P"; then
++ 	   case `"$as_dir$ac_prog$ac_exec_ext" --version 2>&1` in #(
++ 	     'mkdir ('*'coreutils) '* | \
++ 	     *'BusyBox '* | \
++-	     'mkdir (fileutils) '4.1*)
+++	     'mkdir (fileutils) '4.1* | \
+++       'mkdir 0.0.'*)
++ 	       ac_cv_path_mkdir=$as_dir$ac_prog$ac_exec_ext
++ 	       break 3;;
++ 	   esac

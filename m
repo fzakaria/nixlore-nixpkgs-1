@@ -1,19 +1,31 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Thu, 15 May 2025 11:31:08 +0000
-Message-ID: <407279.c2883493402@nixpkgs.nixlore.dev>
-In-Reply-To: <407279@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laze: init at 0.1.35
+Date: Thu, 15 May 2025 11:31:32 +0000
+Message-ID: <407088.rc2090961016@nixpkgs.nixlore.dev>
+In-Reply-To: <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
+References: <407088@nixpkgs.nixlore.dev> <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#issuecomment-2883493402
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407088#discussion_r2090961016
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I set the `maintainers` field to `[ ]` in the first commit and then populated it in the second commit. Is it acceptable?
+> diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
+> +
+> +  meta = {
+> +    description = "Fast, declarative meta build system for C/C++/Rust projects, based on Ninja, designed to handle large build matrices of highly modular projects.";
 
-It's not that you create an orphaned package then adopt it, but create a package with an initial maintainer.
+```suggestion
+    description = "Fast, declarative meta build system for C/C++/Rust projects, based on Ninja";
+```
 
-So please add yourself as a maintainer first. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+(Too long)

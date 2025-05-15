@@ -1,15 +1,200 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: package failing with GCC 14
-Date: Thu, 15 May 2025 09:27:43 +0000
-Message-ID: <388196.c2883164160@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 12:21:03 +0000
+Message-ID: <388196.c2883624190@nixpkgs.nixlore.dev>
 In-Reply-To: <388196@nixpkgs.nixlore.dev>
 References: <388196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2883164160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2883624190
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a huge cleanup of the list status, down to 158 packages without pr attached
+Wrote a small script to batch build all listed derivation without prs and got the following:
+```
+afpfs-ng: ❌ Failed (10s)
+apacheHttpdPackages_2_4.mod_timestamp: ❌ Failed (2s)
+ats: ❌ Failed (27s)
+axmldec: ❌ Failed (2s)
+cde: ❌ Failed (9s)
+cdesktopenv: ❌ Failed (63s)
+chickenPackages_5.chickenEggs.epoxy: ❌ Failed (39s)
+chickenPackages_5.chickenEggs.expat: ❌ Failed (1s)
+chickenPackages_5.chickenEggs.gl-math: ❌ Failed (1s)
+chickenPackages_5.chickenEggs.mdh: ❌ Failed (14s)
+clamsmtp: ❌ Failed (5s)
+clean: ❌ Failed (1s)
+convertlit: ❌ Failed (2s)
+cramfsprogs: ✅ Success (0s)
+cups-bjnp: ✅ Success (1s)
+darling-dmg: ❌ Failed (5s)
+dbench: ❌ Failed (5s)
+dd_rescue: ❌ Failed (4s)
+dillo-plus: ✅ Success (1s)
+directvnc: ❌ Failed (8s)
+drip: ✅ Success (0s)
+edbrowse: ❌ Failed (9s)
+est-sfs: ❌ Failed (1s)
+fasthenry: ❌ Failed (0s)
+fileshare: ✅ Success (1s)
+firebird_2_5: ❌ Failed (145s)
+firebird_3: ✅ Success (0s)
+freeswitch: ❌ Failed (117s)
+gdl: ✅ Success (1s)
+gerbil: ❌ Failed (94s)
+gerbil-unstable: ❌ Failed (95s)
+ggobi: ❌ Failed (35s)
+git-annex-utils: ❌ Failed (6s)
+gmnisrv: ❌ Failed (3s)
+gnu-smalltalk: ❌ Failed (51s)
+goocanvas3: ✅ Success (0s)
+gtkdialog: ❌ Failed (4s)
+gtkextra: ❌ Failed (24s)
+gwc: ❌ Failed (6s)
+gxmatcheq-lv2: ❌ Failed (2s)
+hdf5-blosc: ❌ Failed (2s)
+hfst: ✅ Success (0s)
+io: ❌ Failed (9s)
+iotools: ❌ Failed (0s)
+j: ✅ Success (1s)
+jack_rack: ❌ Failed (9s)
+jikespg: ❌ Failed (2s)
+kssd: ❌ Failed (3s)
+lasso: ❌ Failed (23s)
+lesstif: ❌ Failed (25s)
+libast: ❌ Failed (13s)
+libkkc: ❌ Failed (7s)
+liblcf: ✅ Success (1s)
+libpromhttp: ❌ Failed (1s)
+linuxKernel.packages.linux_5_4.perf: ❌ Failed (24s)
+linuxKernel.packages.linux_5_4.v86d: ❌ Failed (2s)
+linuxPackages_5_10_hardened.ajantv2: ❌ Failed (7s)
+linuxPackages_5_10_hardened.rtl8852au: ❌ Failed (23s)
+linuxPackages_5_10_hardened.rtl8852bu: ❌ Failed (27s)
+linuxPackages_5_10_hardened.tuxedo-keyboard: ❌ Failed (8s)
+linuxPackages_5_10_hardened.v86d: ❌ Failed (2s)
+linuxPackages_5_15_hardened.ajantv2: ❌ Failed (7s)
+linuxPackages_5_15_hardened.rtl8852au: ❌ Failed (24s)
+linuxPackages_5_15_hardened.rtl8852bu: ❌ Failed (27s)
+linuxPackages_5_15_hardened.v86d: ❌ Failed (2s)
+linuxPackages_6_12_hardened.system76-acpi: ❌ Failed (2s)
+linuxPackages_6_12_hardened.v86d: ❌ Failed (2s)
+linuxPackages_6_1_hardened.dddvb: ❌ Failed (10s)
+linuxPackages_6_1_hardened.v86d: ❌ Failed (2s)
+linuxPackages_6_6_hardened.system76-acpi: ❌ Failed (2s)
+linuxPackages_6_6_hardened.v86d: ❌ Failed (2s)
+linuxPackages_xanmod.v86d: ❌ Failed (2s)
+linuxPackages_zen.digimend: ✅ Success (1s)
+linuxPackages_zen.rtl8188eus-aircrack: ❌ Failed (13s)
+linuxPackages_zen.rtl8189es: ❌ Failed (35s)
+linuxPackages_zen.rtl8189fs: ❌ Failed (34s)
+linuxPackages_zen.rtw88: ❌ Failed (6s)
+lxdvdrip: ❌ Failed (0s)
+mailcore2: ❌ Failed (5s)
+mandelbulber: ✅ Success (2s)
+medusa: ✅ Success (2s)
+mkclean: ✅ Success (0s)
+mosdepth: ✅ Success (1s)
+netcdf-mpi: ✅ Success (1s)
+nfft: ❌ Failed (50s)
+nvi: ❌ Failed (14s)
+odyssey: ❌ Failed (3s)
+openvas-smb: ❌ Failed (4s)
+perl538Packages.AuthenKrb5: ❌ Failed (2s)
+perl538Packages.NetFreeDB: ✅ Success (0s)
+perl538Packages.TextUnaccent: ❌ Failed (1s)
+perl538Packages.WWWCurl: ❌ Failed (2s)
+perl538Packages.Wx: ❌ Failed (101s)
+perl538Packages.mod_perl2: ✅ Success (1s)
+perl540Packages.AuthenKrb5: ❌ Failed (1s)
+perl540Packages.MathPari: ✅ Success (0s)
+perl540Packages.NetFreeDB: ✅ Success (1s)
+perl540Packages.TextUnaccent: ❌ Failed (1s)
+perl540Packages.WWWCurl: ❌ Failed (1s)
+perl540Packages.Wx: ❌ Failed (102s)
+perl540Packages.mod_perl2: ✅ Success (0s)
+plasma5Packages.kdb: ❌ Failed (26s)
+pngnq: ❌ Failed (4s)
+pong3d: ❌ Failed (1s)
+pptpd: ❌ Failed (5s)
+prelink: ❌ Failed (8s)
+prism-model-checker: ❌ Failed (38s)
+python313Packages.cassandra-driver: ❌ Failed (0s)
+python313Packages.curve25519-donna: ❌ Failed (1s)
+python313Packages.cyclonedds-python: ❌ Failed (3s)
+python313Packages.jsonnet: ✅ Success (1s)
+python313Packages.opensfm: ❌ Failed (82s)
+python313Packages.pybullet: ❌ Failed (89s)
+python313Packages.pyfuse3: ❌ Failed (3s)
+python313Packages.pygsl: ✅ Success (1s)
+python313Packages.pyjnius: ❌ Failed (6s)
+python313Packages.pypcap: ❌ Failed (2s)
+python313Packages.pysqlcipher3: ❌ Failed (1s)
+python313Packages.streaming-form-data: ❌ Failed (1s)
+python313Packages.uamqp: ❌ Failed (26s)
+qnial: ❌ Failed (4s)
+quicksynergy: ❌ Failed (5s)
+radiance: ❌ Failed (8s)
+recoverdm: ❌ Failed (1s)
+rl_json: ✅ Success (0s)
+samplebrain: ✅ Success (2s)
+sblim-sfcc: ✅ Success (0s)
+scrounge-ntfs: ❌ Failed (5s)
+sgrep: ❌ Failed (6s)
+slrn: ❌ Failed (11s)
+socklog: ❌ Failed (1s)
+space-orbit: ❌ Failed (1s)
+streamripper: ❌ Failed (9s)
+suidChroot: ❌ Failed (0s)
+sumalibs: ❌ Failed (1s)
+sylpheed: ❌ Failed (20s)
+t1lib: ❌ Failed (6s)
+tcp-cutter: ❌ Failed (1s)
+texinfo413: ❌ Failed (15s)
+tilda: ❌ Failed (9s)
+tilem: ✅ Success (0s)
+tinyfugue: ❌ Failed (11s)
+tla: ✅ Success (0s)
+uae: ❌ Failed (13s)
+unicon-lang: ❌ Failed (9s)
+unnethack: ❌ Failed (16s)
+unzoo: ❌ Failed (1s)
+uucp: ✅ Success (0s)
+vbetool: ❌ Failed (4s)
+vobcopy: ❌ Failed (0s)
+wdt: ❌ Failed (14s)
+winhelpcgi: ❌ Failed (8s)
+xbursttools: ❌ Failed (5s)
+xcircuit: ❌ Failed (10s)
+xmlroff: ❌ Failed (17s)
+xpwn: ❌ Failed (2s)
+xtreemfs: ✅ Success (1s)
+zsync2: ✅ Success (0s)
+```
+This is quite a good surprise
+
+```sh
+#!/usr/bin/env bash
+
+rm -rf report && touch report
+
+grep "\[ \]" list \
+  | grep -v "#" \
+  | cut -d ' ' -f 4 \
+  | while read -r pkg; do
+    start=$(date +%s)
+
+    if nom-build -A "$pkg"; then
+      end=$(date +%s)
+      duration=$((end - start))
+      echo "$pkg: ✅ Success (${duration}s)" | tee -a report
+    else
+      end=$(date +%s)
+      duration=$((end - start))
+      echo "$pkg: ❌ Failed (${duration}s)" | tee -a report
+    fi
+done
+```
+(there will be some package reported as not building since there are not all meant to be built on x86, but this a good way to catch some new fixes)

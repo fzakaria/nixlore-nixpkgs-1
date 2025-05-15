@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musicpod: 2.9.0 -> 2.11.4
-Date: Thu, 15 May 2025 14:01:34 +0000
-Message-ID: <405731.merged.1747317694@nixpkgs.nixlore.dev>
-In-Reply-To: <405731@nixpkgs.nixlore.dev>
-References: <405731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
+Date: Thu, 15 May 2025 16:22:02 +0000
+Message-ID: <406044.rc2091561587@nixpkgs.nixlore.dev>
+In-Reply-To: <406044.patch.333e91d1c39f@nixpkgs.nixlore.dev>
+References: <406044@nixpkgs.nixlore.dev> <406044.patch.333e91d1c39f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405731
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2091561587
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 023831f73cf17d229e0ecab69c9741a1e4e2b4ef.
+> diff --git a/pkgs/development/python-modules/aioopenssl/default.nix b/pkgs/development/python-modules/aioopenssl/default.nix
+> @@ -19,12 +26,36 @@ buildPythonPackage rec {
+> [...]
+>  
+>    nativeCheckInputs = [ pytestCheckHook ];
+>  
+> +  disabledTests = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+> +    # address already in use
+> +    "test_renegotiate"
+> +
+> +    # network access (fails in sandbox)
+
+You can do `__darwinAllowLocalNetworking = true` instead.

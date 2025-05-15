@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Thu, 15 May 2025 16:58:05 +0000
-Message-ID: <407279.r2844430125@nixpkgs.nixlore.dev>
-In-Reply-To: <407279@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.3.2 -> 3.4.0
+Date: Thu, 15 May 2025 16:58:21 +0000
+Message-ID: <407265.c2884494248@nixpkgs.nixlore.dev>
+In-Reply-To: <407265@nixpkgs.nixlore.dev>
+References: <407265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#pullrequestreview-2844430125
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407265#issuecomment-2884494248
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+If it's that chroot test failing I think it's fine to merge this the way it is then deal with that test in a follow up.
+
+I didn't take a closer look about why it's failing tho.

@@ -1,44 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symbolicator: 25.4.0 -> 25.5.1
-Date: Thu, 15 May 2025 19:05:47 +0000
-Message-ID: <407431.patch.2f68769d7792@nixpkgs.nixlore.dev>
-In-Reply-To: <407431@nixpkgs.nixlore.dev>
-References: <407431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
+Date: Thu, 15 May 2025 19:07:02 +0000
+Message-ID: <407297.rc2091807277@nixpkgs.nixlore.dev>
+In-Reply-To: <407297.rc2091704390@nixpkgs.nixlore.dev>
+References: <407297@nixpkgs.nixlore.dev> <407297.rc2091704390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407431/commits/2f68769d77923035979f507a43cb5cfdd4927dbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#discussion_r2091807277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symbolicator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2050,6 +2050,7 @@ mapAliases {
+>    zinc = zincsearch; # Added 2023-05-28
+>    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
+>    zkg = throw "'zkg' has been replaced by 'zeek'";
+> +  zotero_7 = throw "'zotero_7' has been renamed to/replaced by 'zotero'"; # Added 2025-05-15
 
-diff --git a/pkgs/by-name/sy/symbolicator/package.nix b/pkgs/by-name/sy/symbolicator/package.nix
-index be724331796c..c0c14a024ecc 100644
---- a/pkgs/by-name/sy/symbolicator/package.nix
-+++ b/pkgs/by-name/sy/symbolicator/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "symbolicator";
--  version = "25.4.0";
-+  version = "25.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "symbolicator";
-     rev = version;
--    hash = "sha256-TMQzrwPjQnLcIveJIwHMMbglagrtH6sNqGIbUD/Q8Xs=";
-+    hash = "sha256-4w7HC4m+aoIYPYQx2bgLcB/xfqXEX4XzYU4wR44OLRg=";
-     fetchSubmodules = true;
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Q148QzBHNOty/icF8oarEOD3p8cjSMA/IdjJaE9ncn8=";
-+  cargoHash = "sha256-vKIpVe5NDyk5RurUlUN8RdMMl1EAKa8rsCHXsFW6h8I=";
- 
-   nativeBuildInputs = [
-     pkg-config
+> We need to give users an indication that it will be / is removed
+
+That's what `allowAliases = false` does.
+
+But I'm fine with either honestly.

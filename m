@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
-Date: Thu, 15 May 2025 09:16:29 +0000
-Message-ID: <405753.c2883133991@nixpkgs.nixlore.dev>
-In-Reply-To: <405753@nixpkgs.nixlore.dev>
-References: <405753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] poppler: 24.02.0 -> 25.05.0
+Date: Thu, 15 May 2025 09:26:00 +0000
+Message-ID: <405646.c2883159662@nixpkgs.nixlore.dev>
+In-Reply-To: <405646@nixpkgs.nixlore.dev>
+References: <405646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#issuecomment-2883133991
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646#issuecomment-2883159662
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TIL that `fixes https://github.com/.../pull/123#issuecomment-456` will ignore the comment anchor and close the PR
+Flagging this with the security label for traceability purposes due to the LibreOffice bumps.
+
+Fixes [CVE-2025-2866](https://www.libreoffice.org/about-us/security/advisories/cve-2025-2866/)

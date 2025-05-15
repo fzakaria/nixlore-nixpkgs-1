@@ -1,15 +1,33 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-tree: refactor impl to use `treefmt.withConfig`
-Date: Wed, 14 May 2025 19:20:54 +0000
-Message-ID: <391319.c2881304722@nixpkgs.nixlore.dev>
-In-Reply-To: <391319@nixpkgs.nixlore.dev>
-References: <391319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Thu, 15 May 2025 13:51:56 +0000
+Message-ID: <391544.c2883895653@nixpkgs.nixlore.dev>
+In-Reply-To: <391544@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391319#issuecomment-2881304722
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-2883895653
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon could this be backported to 24.11? EDIT: oops I meant https://github.com/NixOS/nixpkgs/pull/390147, but this would also be good. Also thinking about it more the branch off of 25.05 is in only a few days so it probably doesn't make sense to do a significant backport like this. Basically what I'm saying is ignore this.
+After a call with @hsjobeki, here's an alternative that I believe should work (won't break `// { merge = ...; }`, while also not breaking backwards compat):
+
+```nix
+# Merge function of types
+merge = {
+  __functor = self: loc: defs: value;
+  # New behavior, gets removed with `// { merge = ...; }`
+  v2 = { loc, defs }: { inherit value valueMeta; };
+};
+
+# Calling the merge function
+result =
+  if merge ? v2 then
+    (merge.v2 { inherit loc defs; }).value
+  else
+    merge loc defs;
+```
+
+This way the new interface only gets used if both the caller and callee support it, otherwise it falls back to the old one.

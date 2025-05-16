@@ -1,18 +1,27 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-graphics: init at 0.15.1
-Date: Fri, 16 May 2025 19:41:23 +0000
-Message-ID: <407258.c2887541958@nixpkgs.nixlore.dev>
-In-Reply-To: <407258@nixpkgs.nixlore.dev>
-References: <407258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] upsies: init at 2025.04.21
+Date: Fri, 16 May 2025 19:42:00 +0000
+Message-ID: <407500.rc2093590263@nixpkgs.nixlore.dev>
+In-Reply-To: <407500.patch.8f42d2676f04@nixpkgs.nixlore.dev>
+References: <407500@nixpkgs.nixlore.dev> <407500.patch.8f42d2676f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407258#issuecomment-2887541958
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500#discussion_r2093590263
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was experiencing slight performance issues when viewing some README.md that had images embeded in a way that md-tui was able to render those. Though since this was also present in foot terminal (slightly less significant yet still noticable) I attributed this to either sixel in general or my 2014 craptop.
-Nevertheless, those all are things I'd say belong better to the issue section at ayosec's fork, then this PR, don't they?
+> diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  ];
+> +
+> +  preCheck = ''
+> +    # `utils.is_running_in_development_environment` expects it in tests
+> +    export VIRTUAL_ENV=1
+> +  '';
+> +
+> +  # Taken from `docker/alpine/Dockerfile`
 
-Awesome you could confirm `aarch64-darwin`
+Nit: this should be next to `runtimeDeps`.

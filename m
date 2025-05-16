@@ -1,30 +1,20 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qsvlite: init at 7.1.0
-Date: Fri, 16 May 2025 11:02:18 +0000
-Message-ID: <407590.patch.6cbf9eed62de@nixpkgs.nixlore.dev>
-In-Reply-To: <407590@nixpkgs.nixlore.dev>
-References: <407590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] gst_all_1.gst-plugins-bad: Disable lcevcdecoder plugin
+Date: Fri, 16 May 2025 11:05:00 +0000
+Message-ID: <407591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407590/commits/6cbf9eed62de44ff3d0d022957396c33a9441a3e
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsvlite/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 pkgs/by-name/qs/qsvlite/package.nix
+Bot-based backport to `staging-25.05`, triggered by a label in #404716.
 
-diff --git a/pkgs/by-name/qs/qsvlite/package.nix b/pkgs/by-name/qs/qsvlite/package.nix
-new file mode 100644
-index 000000000000..9e82c69730f2
---- /dev/null
-+++ b/pkgs/by-name/qs/qsvlite/package.nix
-@@ -0,0 +1,5 @@
-+{ qsv }:
-+qsv.override {
-+  buildFeatures = [ "lite" ];
-+  mainProgram = "qsvlite";
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407591
+base-commit: f4ea382f8604885264c42e21a9e3c64e591cf9a4

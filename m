@@ -1,30 +1,30 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] [python3Packages.]uv: add bengsparks to maintainers
-Date: Fri, 16 May 2025 16:13:47 +0000
-Message-ID: <407665.patch.6766f806cfb1@nixpkgs.nixlore.dev>
-In-Reply-To: <407665@nixpkgs.nixlore.dev>
-References: <407665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.millheater: 0.12.3 -> 0.12.5
+Date: Fri, 16 May 2025 16:14:01 +0000
+Message-ID: <407659.c2887152543@nixpkgs.nixlore.dev>
+In-Reply-To: <407659@nixpkgs.nixlore.dev>
+References: <407659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665/commits/6766f806cfb1dedfb524a494f743c65029e171a3
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407659#issuecomment-2887152543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 9c57f911f356..7933b8da98d7 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -74,6 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mit
-     ];
-     maintainers = with lib.maintainers; [
-+      bengsparks
-       GaetanLepage
-       prince213
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407659`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.mill
+- python312Packages.millheater
+- python312Packages.millheater.dist
+- python313Packages.millheater
+- python313Packages.millheater.dist

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: Disable lcevcdecoder plugin
-Date: Fri, 16 May 2025 11:05:01 +0000
-Message-ID: <404716.c2886404702@nixpkgs.nixlore.dev>
-In-Reply-To: <404716@nixpkgs.nixlore.dev>
-References: <404716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wfview: init at 2.10, {libsForQt5,kdePackages}.qcustomplot: init at 2.1.1
+Date: Fri, 16 May 2025 13:37:33 +0000
+Message-ID: <404699.merged.1747402653@nixpkgs.nixlore.dev>
+In-Reply-To: <404699@nixpkgs.nixlore.dev>
+References: <404699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404716#issuecomment-2886404702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404699
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #407591
+Merged into master as 0488dafa81669361d3ba2a84d0b6212edbbf8c6a.

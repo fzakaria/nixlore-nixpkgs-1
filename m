@@ -1,49 +1,90 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-content-hub: 2.0.0 -> 2.1.0
-Date: Fri, 16 May 2025 12:29:09 +0000
-Message-ID: <407613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-content-hub: 2.0.0 -> 2.1.0
+Date: Fri, 16 May 2025 12:29:10 +0000
+Message-ID: <407613.patch.7b9e61f19fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <407613@nixpkgs.nixlore.dev>
+References: <407613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407613/commits/7b9e61f19fd528af5a172ff55e4dfc271097e710
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-content-hub/-/blob/2.1.0/ChangeLog
-
-Also add the VM test that partially tests its functionality to `.passthru.tests`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/lomiri-content-hub/default.nix   | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407613
-base-commit: 8513523e395e1191de239f2adedddc14c51a50fd
+diff --git a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+index 406022b7074e..395d1dc0c7eb 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+@@ -2,7 +2,9 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
++  fetchpatch,
+   gitUpdater,
++  nixosTests,
+   testers,
+   cmake,
+   cmake-extras,
+@@ -31,13 +33,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-content-hub";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-content-hub";
+     rev = finalAttrs.version;
+-    hash = "sha256-eA5oCoAZB7fWyWm0Sy6wXh0EW+h76bdfJ2dotr7gUC0=";
++    hash = "sha256-S/idjDdcRvqZqKmflkYJyQckz4/9k/8JY6eRDACk9Ag=";
+   };
+ 
+   outputs = [
+@@ -47,9 +49,18 @@ stdenv.mkDerivation (finalAttrs: {
+     "examples"
+   ];
+ 
++  patches = [
++    # Remove when version > 2.1.0
++    (fetchpatch {
++      name = "0001-lomiri-content-hub-treewide-Add-missing-LDM-include-dirs.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-content-hub/-/commit/cdd3371714c183d4caf166157082288c022bb98d.patch";
++      hash = "sha256-Uubd425T+0KxPR9lJW6+ejO2fFzcDwEIpJATSZ9jYD4=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace import/*/Content/CMakeLists.txt \
+-      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
++      --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
+ 
+     # Look for peer files in running system
+     substituteInPlace src/com/lomiri/content/service/registry-updater.cpp \
+@@ -101,6 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "GSETTINGS_COMPILE" true)
+     (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
+     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "ENABLE_DOC" true)
+     (lib.cmakeBool "ENABLE_UBUNTU_COMPAT" true) # in case something still depends on it
+@@ -145,7 +157,12 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++      # Tests content-hub functionality, up to the point where one app receives a content exchange request
++      # from another and changes into a mode to pick the content to send
++      vm = nixosTests.lomiri.desktop-appinteractions;
++    };
+     updateScript = gitUpdater { };
+   };
+ 

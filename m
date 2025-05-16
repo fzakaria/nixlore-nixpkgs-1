@@ -1,47 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.restore: 25.2.7-unstable-2025-04-04 -> 25.2.7-unstable-2025-04-24
-Date: Fri, 16 May 2025 13:35:06 +0000
-Message-ID: <407565.c2886747922@nixpkgs.nixlore.dev>
-In-Reply-To: <407565@nixpkgs.nixlore.dev>
-References: <407565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-pglock: 1.7.1 -> 1.7.2
+Date: Fri, 16 May 2025 13:35:12 +0000
+Message-ID: <407621.r2846663022@nixpkgs.nixlore.dev>
+In-Reply-To: <407621@nixpkgs.nixlore.dev>
+References: <407621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407565#issuecomment-2886747922
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407621#pullrequestreview-2846663022
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407565`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.restore
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.restore
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.restore
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.restore
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

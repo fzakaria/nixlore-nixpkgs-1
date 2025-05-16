@@ -1,45 +1,48 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vault: 1.19.3 -> 1.19.4
-Date: Fri, 16 May 2025 21:02:44 +0000
-Message-ID: <407729.patch.d9a74dfb6b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vault-bin: 1.19.3 -> 1.19.4
+Date: Fri, 16 May 2025 21:02:45 +0000
+Message-ID: <407729.patch.26088a9aa88b@nixpkgs.nixlore.dev>
 In-Reply-To: <407729@nixpkgs.nixlore.dev>
 References: <407729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407729/commits/d9a74dfb6b3bf74d085a0fb41a434a61b71d5862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407729/commits/26088a9aa88b4f4f4f50d4a4f92a7f43168c8e80
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/vault/compare/v1.19.3...v1.19.4
-
-Changelog: https://github.com/hashicorp/vault/blob/v1.19.4/CHANGELOG.md
 ---
- pkgs/by-name/va/vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
-index 6b946cdde4bf..eb560c67b588 100644
---- a/pkgs/by-name/va/vault/package.nix
-+++ b/pkgs/by-name/va/vault/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
+index f92e5d2b4908..cd2a50b6d2f0 100644
+--- a/pkgs/by-name/va/vault-bin/package.nix
++++ b/pkgs/by-name/va/vault-bin/package.nix
+@@ -6,7 +6,7 @@
  
- buildGoModule rec {
-   pname = "vault";
+ stdenv.mkDerivation rec {
+   pname = "vault-bin";
 -  version = "1.19.3";
 +  version = "1.19.4";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    hash = "sha256-Mh9cRSLvx//ePSI1RMcSA7s56MAw+XuAJvbP7BFNZZw=";
-+    hash = "sha256-IF67/aWBUMFjAyC0TloKOJUa3zenk47QaCTBKwOltvw=";
-   };
- 
--  vendorHash = "sha256-F86lDf9AYvVL/sNNstRINe5+O/kGA0SuRjkXM4C99TU=";
-+  vendorHash = "sha256-tVCSEqAlyogwFSBWtFEzDl5ziteoBexqQ0xaGmk8F+k=";
- 
-   proxyVendor = true;
- 
+   src =
+     let
+@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
+         aarch64-darwin = "darwin_arm64";
+       };
+       hash = selectSystem {
+-        x86_64-linux = "sha256-tdDMyvZHH9Lh4ZP0umGeWOQ01F4O7eq0n+8zz18/zlQ=";
+-        aarch64-linux = "sha256-WXRElEsmEQsk2CEno1oHk+e6UPcbE15uHrAgZkLS8Oc=";
+-        i686-linux = "sha256-+XDdrhHVLsaVqqYedp99uIKgfNiw7wHjZg6BTuiWAGw=";
+-        x86_64-darwin = "sha256-rXqAR/bnuwNjmt+KmbixV4RFC04ZRF9BNwM9uYYLGTI=";
+-        aarch64-darwin = "sha256-roHDJmgv8GfebhQnYeNrBc/pvwS2yoSB0YJwy/6eHVk=";
++        x86_64-linux = "sha256-i9BLwgaQSPprQQRSw9Df1M4XgqldBK/r4lSHrOI65uU=";
++        aarch64-linux = "sha256-f8tdRbyQpkRSoLZQ715+gApZBol/ZcFPiIpbzCaUbag=";
++        i686-linux = "sha256-6X2eR8URSqQGDgpWfx1FR4bRFDScnAsxskPBJNFWlJ8=";
++        x86_64-darwin = "sha256-u0E/uI1h1z46WRhjAydgxfSXwsXKXeLz6lSZmTWGwKU=";
++        aarch64-darwin = "sha256-VB2hanB432cPeAVx/zXJCT1Mmj4u+xjsm6jCUw0dpiE=";
+       };
+     in
+     fetchzip {

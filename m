@@ -1,30 +1,15 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] try: 0.2.0 -> 0.2.0-unstable-2025-02-25
-Date: Fri, 16 May 2025 19:49:13 +0000
-Message-ID: <407566.rc2093598131@nixpkgs.nixlore.dev>
-In-Reply-To: <407566.rc2093142612@nixpkgs.nixlore.dev>
-References: <407566@nixpkgs.nixlore.dev> <407566.rc2093142612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.validobj: 1.2 -> 1.3
+Date: Fri, 16 May 2025 19:52:06 +0000
+Message-ID: <407679.merged.1747425126@nixpkgs.nixlore.dev>
+In-Reply-To: <407679@nixpkgs.nixlore.dev>
+References: <407679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407566#discussion_r2093598131
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407679
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/try/package.nix b/pkgs/by-name/tr/try/package.nix
-> @@ -1,37 +1,76 @@
-> [...]
-> +    makeWrapper
-> +    autoreconfHook
-> +    pandoc
-> +    gcc9
-> +    pandoc
-> +    attr
-> +    util-linux
-> +    kmod
-
-attr, util-linux(provides unshare), and kmod (provides lsmod) are all used by `./configure` in build time.
-https://github.com/binpash/try/blob/main/configure.ac#L119
-https://github.com/binpash/try/blob/main/configure.ac#L134
-https://github.com/binpash/try/blob/main/configure.ac#L117
+Merged into master as f25b0edb7076d3a8a072a04ccf67bbb63e97133b.

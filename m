@@ -1,19 +1,34 @@
-From: "rkunschke" <rkunschke@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles-unwrapped: 51.17 -> 51.21
-Date: Fri, 16 May 2025 09:58:49 +0000
-Message-ID: <403938.c2886253916@nixpkgs.nixlore.dev>
-In-Reply-To: <403938@nixpkgs.nixlore.dev>
-References: <403938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] finalmouse-udev-rules: init package
+Date: Fri, 16 May 2025 10:01:40 +0000
+Message-ID: <404038.rc2092750180@nixpkgs.nixlore.dev>
+In-Reply-To: <404038.rc2092744492@nixpkgs.nixlore.dev>
+References: <404038@nixpkgs.nixlore.dev> <404038.rc2092744492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403938#issuecomment-2886253916
-X-GitHub-Login: rkunschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404038#discussion_r2092750180
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libadwaita was upgraded in that PR: [https://github.com/NixOS/nixpkgs/pull/386514](https://github.com/NixOS/nixpkgs/pull/386514)
-It's build is queued in the latest hydra build for now [https://hydra.nixos.org/build/297164540](https://hydra.nixos.org/build/297164540)
-The same is true for gtk4 [https://hydra.nixos.org/build/297141545](https://hydra.nixos.org/build/297141545)
+> diff --git a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  meta = {
+> +    homepage = "https://github.com/teamfinalmouse/xpanel-linux-permissions";
+> +    description = "udev rules that give NixOS permission to communicate with Finalmouse mice";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      emilia
+> +    ];
 
-I guess working on that might be unblocked now :) (or after a successful build of unstable)
+There is not program to be set:
+```
+result
+└── lib
+    └── udev
+        └── rules.d
+            └── 70-finalmouse.rules
+```

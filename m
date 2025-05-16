@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [24.11] varnish60: 6.0.13 -> 6.0.14, varnish{76,77}: init
-Date: Fri, 16 May 2025 09:38:04 +0000
-Message-ID: <407283.merged.1747388284@nixpkgs.nixlore.dev>
-In-Reply-To: <407283@nixpkgs.nixlore.dev>
-References: <407283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Feat/build deno package
+Date: Fri, 16 May 2025 09:40:13 +0000
+Message-ID: <407434.rc2092715242@nixpkgs.nixlore.dev>
+In-Reply-To: <407434.rc2091883283@nixpkgs.nixlore.dev>
+References: <407434@nixpkgs.nixlore.dev> <407434.rc2091883283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407283
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#discussion_r2092715242
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 389e592f9d0941a9729de02487c05580ebcbeb30.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -871,6 +871,251 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +It's possible to compile a Deno project to a single binary using `deno compile`.
+> +The binary will be named like the `.name` property in `deno.json`, if available,
+> +or the `name` attribute of the derivation.
+> +
+> +Related options:
+> +
+> +* `hostPlatform`: The [host platform](#ssec-cross-platform-parameters) the binary is built for. Defaults to `builtins.currentSystem`.
+> +Supported are `"x86_64-darwin", "aarch64-darwin", "x86_64-linux", "aarch64-linux"`.
+
+Yeah there's an issue for that.

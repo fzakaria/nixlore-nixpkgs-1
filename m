@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.postgres-websockets: fix at run-time
-Date: Fri, 16 May 2025 06:35:15 +0000
-Message-ID: <407098.c2885778677@nixpkgs.nixlore.dev>
-In-Reply-To: <407098@nixpkgs.nixlore.dev>
-References: <407098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: 0.77.5 -> 0.77.7
+Date: Fri, 16 May 2025 06:40:16 +0000
+Message-ID: <407493.r2845653277@nixpkgs.nixlore.dev>
+In-Reply-To: <407493@nixpkgs.nixlore.dev>
+References: <407493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407098#issuecomment-2885778677
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407493#pullrequestreview-2845653277
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is available in https://github.com/diogob/postgres-websockets/releases/tag/0.11.2.4.
+Approved.
 
-Shall we do another bump?
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

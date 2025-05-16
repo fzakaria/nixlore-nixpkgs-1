@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "kmjayadeep" <kmjayadeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.31543 -> 0.1.31632
-Date: Fri, 16 May 2025 13:43:48 +0000
-Message-ID: <401465.merged.1747403028@nixpkgs.nixlore.dev>
-In-Reply-To: <401465@nixpkgs.nixlore.dev>
-References: <401465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.19.1 -> 2.20.3
+Date: Fri, 16 May 2025 15:19:38 +0000
+Message-ID: <401494.c2887028779@nixpkgs.nixlore.dev>
+In-Reply-To: <401494@nixpkgs.nixlore.dev>
+References: <401494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401465
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401494#issuecomment-2887028779
+X-GitHub-Login: kmjayadeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e76103581e11c9e328b7601e5ec3c48cefa498.
+What do we do merge this? Can someone help please?

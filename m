@@ -1,30 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labels: Automatically label CI changes for backport to 25.05
-Date: Fri, 16 May 2025 18:56:26 +0000
-Message-ID: <407703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labels: Automatically label CI changes for backport to 25.05
+Date: Fri, 16 May 2025 18:56:27 +0000
+Message-ID: <407703.patch.ae32b63ccb61@nixpkgs.nixlore.dev>
+In-Reply-To: <407703@nixpkgs.nixlore.dev>
+References: <407703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407703/commits/ae32b63ccb6108898c8157316d8df2df5a28ce1c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the automatically applied backport label for 24.11 here, because this label would still be present on the 25.05 branch. Thus CI changes would be marked for backport to 25.05 on master and then for backport to 24.11 on the backport PR.
-
-Recursive backporting.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/labeler-no-sync.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407703
-base-commit: 481362d93dc5037c02967aa4ad7769d9aa4c0948
+diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+index f47b3aaece59..2d4836c58b7b 100644
+--- a/.github/labeler-no-sync.yml
++++ b/.github/labeler-no-sync.yml
+@@ -22,7 +22,7 @@
+         - doc/**/*
+         - nixos/doc/**/*
+ 
+-"backport release-24.11":
++"backport release-25.05":
+   - any:
+     - changed-files:
+       - any-glob-to-any-file:

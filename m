@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uv: 0.7.3 -> 0.7.4
-Date: Fri, 16 May 2025 14:15:49 +0000
-Message-ID: <407414.c2886850270@nixpkgs.nixlore.dev>
-In-Reply-To: <407414@nixpkgs.nixlore.dev>
-References: <407414@nixpkgs.nixlore.dev>
+Subject: Re: thunderbird: Calendar does not work
+Date: Fri, 16 May 2025 14:17:43 +0000
+Message-ID: <407300.c2886855244@nixpkgs.nixlore.dev>
+In-Reply-To: <407300@nixpkgs.nixlore.dev>
+References: <407300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407414#issuecomment-2886850270
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407300#issuecomment-2886855244
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Yes, because the patch is still not merged in icu upstream.
+
+Wondering if we should instead apply the patch to icu itself.

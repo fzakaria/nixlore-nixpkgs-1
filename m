@@ -1,48 +1,54 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {nixos/,}docs: add 25.11 redirects
-Date: Fri, 16 May 2025 18:48:14 +0000
-Message-ID: <407701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docs: init 25.11 redirects
+Date: Fri, 16 May 2025 18:48:15 +0000
+Message-ID: <407701.patch.9e74648499cc@nixpkgs.nixlore.dev>
+In-Reply-To: <407701@nixpkgs.nixlore.dev>
+References: <407701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407701/commits/9e74648499ccff6f47034fbf3148f0924cc8b2e1
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The redirects feature is a newly implemented feature in the manual. I don't think it has been added to the release wiki yet, so it was forgotten during the branch-off, which broke the manual build CI.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ doc/redirects.json | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407701
-base-commit: 481362d93dc5037c02967aa4ad7769d9aa4c0948
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 3d4b4a4c084e..87e1d49f675d 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -126,6 +126,30 @@
+   "chap-overlays": [
+     "index.html#chap-overlays"
+   ],
++  "sec-nixpkgs-release-25.11": [
++    "release-notes.html#sec-nixpkgs-release-25.11"
++  ],
++  "sec-nixpkgs-release-25.11-highlights": [
++    "release-notes.html#sec-nixpkgs-release-25.11-highlights"
++  ],
++  "sec-nixpkgs-release-25.11-incompatibilities": [
++    "release-notes.html#sec-nixpkgs-release-25.11-incompatibilities"
++  ],
++  "sec-nixpkgs-release-25.11-lib": [
++    "release-notes.html#sec-nixpkgs-release-25.11-lib"
++  ],
++  "sec-nixpkgs-release-25.11-lib-breaking": [
++    "release-notes.html#sec-nixpkgs-release-25.11-lib-breaking"
++  ],
++  "sec-nixpkgs-release-25.11-lib-deprecations": [
++    "release-notes.html#sec-nixpkgs-release-25.11-lib-deprecations"
++  ],
++  "sec-nixpkgs-release-25.11-lib-additions-improvements": [
++    "release-notes.html#sec-nixpkgs-release-25.11-lib-additions-improvements"
++  ],
++  "sec-nixpkgs-release-25.11-notable-changes": [
++    "release-notes.html#sec-nixpkgs-release-25.11-notable-changes"
++  ],
+   "sec-nixpkgs-release-25.05": [
+     "release-notes.html#sec-nixpkgs-release-25.05"
+   ],

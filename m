@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vispy: 0.14.3 -> 0.15.2
-Date: Fri, 16 May 2025 23:31:45 +0000
-Message-ID: <407762.patch.75897169ea9f@nixpkgs.nixlore.dev>
-In-Reply-To: <407762@nixpkgs.nixlore.dev>
-References: <407762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.oauth{,2}: drop
+Date: Fri, 16 May 2025 23:34:51 +0000
+Message-ID: <407672.rc2093771930@nixpkgs.nixlore.dev>
+In-Reply-To: <407672.rc2093705978@nixpkgs.nixlore.dev>
+References: <407672@nixpkgs.nixlore.dev> <407672.rc2093705978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407762/commits/75897169ea9f39e0dddf4b777615779cc5a1773d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407672#discussion_r2093771930
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vispy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10167,8 +10167,6 @@ self: super: with self; {
+>  
+>    oath = callPackage ../development/python-modules/oath { };
+>  
+> -  oauth = callPackage ../development/python-modules/oauth { };
+> -
+>    oauth2 = callPackage ../development/python-modules/oauth2 { };
 
-diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-index 875c06b5fe71..0d77d9c77373 100644
---- a/pkgs/development/python-modules/vispy/default.nix
-+++ b/pkgs/development/python-modules/vispy/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "vispy";
--  version = "0.14.3";
-+  version = "0.15.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-77u4R6kIuvfnFpq5vylhOKOTZPNn5ssKjsA61xaZ0x0=";
-+    hash = "sha256-1S0QwGl/SJkFVc6iorrT+fWncjkYVv2jZOpLvGn9B1w=";
-   };
- 
-   patches = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+I was thinking about also removing that one, but maybe it's not old enough for that.

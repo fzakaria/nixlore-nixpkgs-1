@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tableauserverclient: 0.37 -> 0.38
-Date: Fri, 16 May 2025 19:46:07 +0000
-Message-ID: <407717.patch.14b707bd259c@nixpkgs.nixlore.dev>
-In-Reply-To: <407717@nixpkgs.nixlore.dev>
-References: <407717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] try: 0.2.0 -> 0.2.0-unstable-2025-02-25
+Date: Fri, 16 May 2025 19:49:13 +0000
+Message-ID: <407566.rc2093598131@nixpkgs.nixlore.dev>
+In-Reply-To: <407566.rc2093142612@nixpkgs.nixlore.dev>
+References: <407566@nixpkgs.nixlore.dev> <407566.rc2093142612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407717/commits/14b707bd259c6b86263ed961c859f7cf7da7dd7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407566#discussion_r2093598131
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tableauserverclient/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/try/package.nix b/pkgs/by-name/tr/try/package.nix
+> @@ -1,37 +1,76 @@
+> [...]
+> +    makeWrapper
+> +    autoreconfHook
+> +    pandoc
+> +    gcc9
+> +    pandoc
+> +    attr
+> +    util-linux
+> +    kmod
 
-diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
-index b78488793a7f..0a34dd6e7dbd 100644
---- a/pkgs/development/python-modules/tableauserverclient/default.nix
-+++ b/pkgs/development/python-modules/tableauserverclient/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "tableauserverclient";
--  version = "0.37";
-+  version = "0.38";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3jQtEuKABN0P2AmQ7NEKsabbokd73RIjFvbBpa52pfg=";
-+    hash = "sha256-Td2QW10vsKojhk9eeO90QbArdIuNn+hbNk9LvCYwgyo=";
-   };
- 
-   pythonRelaxDeps = [
+attr, util-linux(provides unshare), and kmod (provides lsmod) are all used by `./configure` in build time.
+https://github.com/binpash/try/blob/main/configure.ac#L119
+https://github.com/binpash/try/blob/main/configure.ac#L134
+https://github.com/binpash/try/blob/main/configure.ac#L117

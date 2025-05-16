@@ -1,19 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molly-guard: 0.7.2 -> 0.8.5
-Date: Fri, 16 May 2025 04:43:44 +0000
-Message-ID: <405445.c2885619248@nixpkgs.nixlore.dev>
-In-Reply-To: <405445@nixpkgs.nixlore.dev>
-References: <405445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: expose update.sh under generate-dotnet-sdk
+Date: Fri, 16 May 2025 08:07:17 +0000
+Message-ID: <405282.rc2092553856@nixpkgs.nixlore.dev>
+In-Reply-To: <405282.rc2087435276@nixpkgs.nixlore.dev>
+References: <405282@nixpkgs.nixlore.dev> <405282.rc2087435276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405445#issuecomment-2885619248
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405282#discussion_r2092553856
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this, molly-guard does not work anymore. I.e. if executing `reboot` the following error message is shown:
+> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+> @@ -70,6 +70,11 @@ let
+>        // {
+>          inherit callPackage fetchNupkg buildDotnetSdk;
+>  
+> +        generateBuildDotnetInputScript = writeScript "generate-build-dotnet-input.sh" (
 
-```
-E: not a regular file:
-```
+ok, see the latest version

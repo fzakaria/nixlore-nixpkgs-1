@@ -1,102 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pygame{,-ce}: migrate to sdl2-compat
-Date: Fri, 16 May 2025 21:39:59 +0000
-Message-ID: <407732.c2887721284@nixpkgs.nixlore.dev>
-In-Reply-To: <407732@nixpkgs.nixlore.dev>
-References: <407732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackerel-agent: 0.84.3 -> 0.85.0
+Date: Fri, 16 May 2025 21:40:09 +0000
+Message-ID: <407627.r2847663982@nixpkgs.nixlore.dev>
+In-Reply-To: <407627@nixpkgs.nixlore.dev>
+References: <407627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407732#issuecomment-2887721284
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407627#pullrequestreview-2847663982
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407732`
-
----
-### `x86_64-linux`
-
-  :x: 30 packages failed to build:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.gym
-- python312Packages.gym.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.gym
-- python313Packages.gym.dist
-
-  :white_check_mark: 44 packages built:
-
-- _20kly
-- brutalmaze
-- brutalmaze.dist
-- drum-machine
-- easyabc
-- endgame-singularity
-- endgame-singularity.dist
-- frescobaldi
-- frescobaldi.dist
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- pysolfc
-- pysolfc.dist
-- python312Packages.pyautogui
-- python312Packages.pyautogui.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python313Packages.open-interpreter
-- python313Packages.open-interpreter.dist
-- python313Packages.pyautogui
-- python313Packages.pyautogui.dist
-- python313Packages.pygame
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
-- python313Packages.pygame.dist
-- python313Packages.pygetwindow
-- python313Packages.pygetwindow.dist
-- python313Packages.pyrect
-- python313Packages.pyrect.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- video2midi
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

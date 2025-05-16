@@ -1,31 +1,28 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-gemini: init
-Date: Fri, 16 May 2025 19:35:07 +0000
-Message-ID: <407649.c2887530232@nixpkgs.nixlore.dev>
-In-Reply-To: <407649@nixpkgs.nixlore.dev>
-References: <407649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/journald: drop wanted by if socket does not exist
+Date: Fri, 16 May 2025 19:36:24 +0000
+Message-ID: <407696.rc2093583610@nixpkgs.nixlore.dev>
+In-Reply-To: <407696.patch.b3fb0b249a96@nixpkgs.nixlore.dev>
+References: <407696@nixpkgs.nixlore.dev> <407696.patch.b3fb0b249a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407649#issuecomment-2887530232
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407696#discussion_r2093583610
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -127,13 +127,13 @@ in
+>          "systemd-journal-catalog-update.service"
+>          "systemd-journald-sync@.service"
+>        ]
+> -      ++ (lib.optional (!config.boot.isContainer) "systemd-journald-audit.socket")
+> +      ++ lib.optional (!config.boot.isContainer) "systemd-journald-audit.socket"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I would prefer to just remove this check instead and include `systemd-journald-audit.socket` unconditionally
 
-Command: `nixpkgs-review pr 407649`
+The unit has `ConditionSecurity=audit; ConditionSecurity=CAP_AUDIT_READ` so it will already automatically be skipped inside containers https://github.com/systemd/systemd/blob/7c087d802fa7ed68c7eb88b5b69bbdd6b93a86ae/units/systemd-journald-audit.socket#L15
 
----
-### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
-
-- diffsitter
-- python312Packages.tree-sitter-grammars.tree-sitter-gemini
-- python312Packages.tree-sitter-grammars.tree-sitter-gemini.dist
-- python313Packages.tree-sitter-grammars.tree-sitter-gemini
-- python313Packages.tree-sitter-grammars.tree-sitter-gemini.dist
-- tree-sitter-grammars.tree-sitter-gemini
+and `wantedBy` is a soft dependency so there is no harm in always including it as far as I'm aware

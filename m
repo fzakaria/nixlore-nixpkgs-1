@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare: manage the "by: package-maintainer" label
-Date: Fri, 16 May 2025 20:14:29 +0000
-Message-ID: <407465.c2887598046@nixpkgs.nixlore.dev>
-In-Reply-To: <407465@nixpkgs.nixlore.dev>
-References: <407465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixiefairy: init at 0.2.5
+Date: Fri, 16 May 2025 20:15:38 +0000
+Message-ID: <407446.r2847540900@nixpkgs.nixlore.dev>
+In-Reply-To: <407446@nixpkgs.nixlore.dev>
+References: <407446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407465#issuecomment-2887598046
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407446#pullrequestreview-2847540900
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify, the parenthetical comment about the logic was about limiting it to just single package changes, but yeah, agreed about removal.
+Changes requested.
+
+I think your are missing a runtime dependency:

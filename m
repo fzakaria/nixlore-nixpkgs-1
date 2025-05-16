@@ -1,25 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.oauth{,2}: drop
-Date: Fri, 16 May 2025 22:25:53 +0000
-Message-ID: <407672.rc2093738728@nixpkgs.nixlore.dev>
-In-Reply-To: <407672.rc2093705978@nixpkgs.nixlore.dev>
-References: <407672@nixpkgs.nixlore.dev> <407672.rc2093705978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-lynx: 0-unstable-2024-10-21 -> 0-unstable-2025-05-10
+Date: Fri, 16 May 2025 22:28:03 +0000
+Message-ID: <407745.r2847717093@nixpkgs.nixlore.dev>
+In-Reply-To: <407745@nixpkgs.nixlore.dev>
+References: <407745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407672#discussion_r2093738728
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407745#pullrequestreview-2847717093
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10167,8 +10167,6 @@ self: super: with self; {
->  
->    oath = callPackage ../development/python-modules/oath { };
->  
-> -  oauth = callPackage ../development/python-modules/oauth { };
-> -
->    oauth2 = callPackage ../development/python-modules/oauth2 { };
+Approved.
 
-So, should I do something?
-Should I maybe add a recommendation in the `throw` message to "use any of the many alternatives"
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

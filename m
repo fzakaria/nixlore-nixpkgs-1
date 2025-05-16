@@ -1,27 +1,15 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.2.1 -> 2.3.0
-Date: Fri, 16 May 2025 14:27:59 +0000
-Message-ID: <407639.c2886883679@nixpkgs.nixlore.dev>
-In-Reply-To: <407639@nixpkgs.nixlore.dev>
-References: <407639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird3: 3.0.2 -> 3.1.1
+Date: Fri, 16 May 2025 14:28:40 +0000
+Message-ID: <407612.merged.1747405720@nixpkgs.nixlore.dev>
+In-Reply-To: <407612@nixpkgs.nixlore.dev>
+References: <407612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407639#issuecomment-2886883679
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407612
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407639`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixfmt-tree
-- treefmt
+Merged into master as 590a3fac9a9c2d5a50b4a72b7de0fafa011f9076.

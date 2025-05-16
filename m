@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] teams-for-linux: 1.12.7 -> 1.13.1
-Date: Fri, 16 May 2025 14:09:05 +0000
-Message-ID: <406703.r2846760157@nixpkgs.nixlore.dev>
-In-Reply-To: <406703@nixpkgs.nixlore.dev>
-References: <406703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Fri, 16 May 2025 14:09:06 +0000
+Message-ID: <406654.c2886833293@nixpkgs.nixlore.dev>
+In-Reply-To: <406654@nixpkgs.nixlore.dev>
+References: <406654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406703#pullrequestreview-2846760157
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406654#issuecomment-2886833293
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Stable seems messed up atm... formatting failure from unrelated code and node is broken on darwin so teams doesn't build there.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Anyone know how to get this merged? It'd be great to get it in before the upcoming release.

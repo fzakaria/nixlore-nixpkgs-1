@@ -1,17 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-q-cli: 1.9.1 -> 1.10.0
-Date: Fri, 16 May 2025 14:09:32 +0000
-Message-ID: <407535.r2846761347@nixpkgs.nixlore.dev>
-In-Reply-To: <407535@nixpkgs.nixlore.dev>
-References: <407535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uv: 0.7.3 -> 0.7.4
+Date: Fri, 16 May 2025 14:13:37 +0000
+Message-ID: <407414.c2886844753@nixpkgs.nixlore.dev>
+In-Reply-To: <407414@nixpkgs.nixlore.dev>
+References: <407414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407535#pullrequestreview-2846761347
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407414#issuecomment-2886844753
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think it should target staging, I'm not sure anymore.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I don't think so. The last few update PRs all targeted master.
+
+- https://github.com/NixOS/nixpkgs/pull/405046
+- https://github.com/NixOS/nixpkgs/pull/403144
+- https://github.com/NixOS/nixpkgs/pull/403016
+- https://github.com/NixOS/nixpkgs/pull/402930
+- https://github.com/NixOS/nixpkgs/pull/401919

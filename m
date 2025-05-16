@@ -1,15 +1,17 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Fri, 16 May 2025 13:59:31 +0000
-Message-ID: <401723.c2886808832@nixpkgs.nixlore.dev>
-In-Reply-To: <401723@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
+Date: Fri, 16 May 2025 14:14:56 +0000
+Message-ID: <401770.c2886848029@nixpkgs.nixlore.dev>
+In-Reply-To: <401770@nixpkgs.nixlore.dev>
+References: <401770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#issuecomment-2886808832
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#issuecomment-2886848029
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, bumping ClickHouse one year forward could be a breaking change for users, better to include it to the next release.
+Unfortunately that change will take a few more months to land. The ecosystem just isn't in ready.
+
+If this package requires django>=5, then we can set it `meta.broken = lib.versionOlder django.version "5"`.

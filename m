@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_google-chrome_136.0.7103.59_=E2=86=92_136.0?= =?utf-8?q?.7103.113?=
-Date: Fri, 16 May 2025 22:58:55 +0000
-Message-ID: <407502.c2887813101@nixpkgs.nixlore.dev>
-In-Reply-To: <407502@nixpkgs.nixlore.dev>
-References: <407502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: accept posthog 4
+Date: Fri, 16 May 2025 23:22:02 +0000
+Message-ID: <407112.r2847756133@nixpkgs.nixlore.dev>
+In-Reply-To: <407112@nixpkgs.nixlore.dev>
+References: <407112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407502#issuecomment-2887813101
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#pullrequestreview-2847756133
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: nixpkgs-upkeep doesn't actually check if a build has succeeded before PRing, so it's not a great alternative.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,22 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zathura: Doesn't open pdf files.
-Date: Fri, 16 May 2025 07:34:47 +0000
-Message-ID: <406988.c2885899902@nixpkgs.nixlore.dev>
-In-Reply-To: <406988@nixpkgs.nixlore.dev>
-References: <406988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Fri, 16 May 2025 08:05:39 +0000
+Message-ID: <406725.rc2092551535@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-2885899902
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2092551535
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not seem to have any plugins:
-```
-zathura --version
-zathura 0.5.11
-girara 0.4.5 (runtime: 0.4.5)
-```
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -224,6 +224,8 @@
+>  
+>  - `nodePackages.copy-webpack-plugin` has been removed, as it should be installed in projects that use it instead.
+>  
+> +- [nordvpn](https://www.nordvpn.com), one of the fastest VPNs in the world.
 
-The store path suggests it *does* have plugins:  ``nix/store/qf51mssq1xi87hl9adp7703dq30zn682-zathura-with-plugins-0.5.11/bin/zathura``.
+this doesn't really sound like a changelog entry and more like an ad.

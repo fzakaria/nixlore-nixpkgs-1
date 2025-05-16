@@ -1,37 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rns: 0.9.5 -> 0.9.6
-Date: Fri, 16 May 2025 13:11:35 +0000
-Message-ID: <407508.c2886686391@nixpkgs.nixlore.dev>
-In-Reply-To: <407508@nixpkgs.nixlore.dev>
-References: <407508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.GPTModels-nvim: init at 2025-05-15
+Date: Fri, 16 May 2025 13:11:36 +0000
+Message-ID: <407458.merged.1747401096@nixpkgs.nixlore.dev>
+In-Reply-To: <407458@nixpkgs.nixlore.dev>
+References: <407458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407508#issuecomment-2886686391
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407458
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407508`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- rns (python312Packages.rns)
-- rns.dist (python312Packages.rns.dist)
-- python313Packages.lxmf
-- python313Packages.lxmf.dist
-- python313Packages.nomadnet
-- python313Packages.nomadnet.dist
-- python313Packages.rns
-- python313Packages.rns.dist
+Merged into master as 8e0ab7c192f6d25588b76abb48dddeeb811bfb78.

@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 136.0.7103.59 -> 136.0.7103.113
-Date: Fri, 16 May 2025 11:14:02 +0000
-Message-ID: <407539.c2886423357@nixpkgs.nixlore.dev>
-In-Reply-To: <407539@nixpkgs.nixlore.dev>
-References: <407539@nixpkgs.nixlore.dev>
+Subject: Re: vcv-rack: package installation is broken
+Date: Fri, 16 May 2025 11:14:03 +0000
+Message-ID: <407443.c2886423381@nixpkgs.nixlore.dev>
+In-Reply-To: <407443@nixpkgs.nixlore.dev>
+References: <407443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407539#issuecomment-2886423357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407443#issuecomment-2886423381
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #407594
+Please ping the maintainers of the package next time.
+
+@nathyong @jpotier @ddelabru 
+
+cc @liberodark as it's likely that your update (#377605) caused this.

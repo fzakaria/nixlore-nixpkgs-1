@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.186.8_=E2=86=92_0.186.9?=
-Date: Fri, 16 May 2025 21:07:25 +0000
-Message-ID: <407420.closed.1747429645@nixpkgs.nixlore.dev>
-In-Reply-To: <407420@nixpkgs.nixlore.dev>
-References: <407420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beetsPackages.filetote: 1.0.1 -> 1.0.2
+Date: Fri, 16 May 2025 21:08:02 +0000
+Message-ID: <407264.r2847626206@nixpkgs.nixlore.dev>
+In-Reply-To: <407264@nixpkgs.nixlore.dev>
+References: <407264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407420
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407264#pullrequestreview-2847626206
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

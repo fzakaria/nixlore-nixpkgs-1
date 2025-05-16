@@ -1,37 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.lxmf: 0.6.3 -> 0.7.1, python313Packages.rns: 0.9.5 -> 0.9.6
-Date: Fri, 16 May 2025 19:29:17 +0000
-Message-ID: <407106.c2887521002@nixpkgs.nixlore.dev>
-In-Reply-To: <407106@nixpkgs.nixlore.dev>
-References: <407106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: manage the "by: package-maintainer" label
+Date: Fri, 16 May 2025 19:29:59 +0000
+Message-ID: <407465.c2887522070@nixpkgs.nixlore.dev>
+In-Reply-To: <407465@nixpkgs.nixlore.dev>
+References: <407465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407106#issuecomment-2887521002
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407465#issuecomment-2887522070
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> If the author is the **only** maintainer to be pinged in this PR we add the label
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I disagree -- I'd moreso argue that this should be added if the author is *a* maintainer of the package changed, since it's still accurate even if a package has multiple maintainers.
 
-Command: `nixpkgs-review pr 407106`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- rns (python312Packages.rns)
-- rns.dist (python312Packages.rns.dist)
-- python313Packages.lxmf
-- python313Packages.lxmf.dist
-- python313Packages.nomadnet
-- python313Packages.nomadnet.dist
-- python313Packages.rns
-- python313Packages.rns.dist
+Let me look at how OfBorg does it though, for posterity, as it's still adding them (just very, very slowly).

@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.netflix: 1.23.3 -> 1.23.4
-Date: Fri, 16 May 2025 01:22:10 +0000
-Message-ID: <407275.merged.1747358530@nixpkgs.nixlore.dev>
-In-Reply-To: <407275@nixpkgs.nixlore.dev>
-References: <407275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: 2.1.2 -> 2.1.4
+Date: Fri, 16 May 2025 01:23:50 +0000
+Message-ID: <407236.merged.1747358630@nixpkgs.nixlore.dev>
+In-Reply-To: <407236@nixpkgs.nixlore.dev>
+References: <407236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407275
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407236
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81c8925ab82f05e0031848a0857ccaca3ddd9cd.
+Merged into master as cd7c1e73fb036fd82cc174065ab773bdd675000f.

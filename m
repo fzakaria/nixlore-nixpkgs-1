@@ -1,30 +1,41 @@
-From: "sehe" <sehe@users.noreply.github.com>
+From: "sehe" <github@sehe.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Roon server 1534
-Date: Fri, 16 May 2025 00:53:34 +0000
-Message-ID: <407492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] roon-server: 2.49.1525 -> 2.50.1528
+Date: Fri, 16 May 2025 00:53:35 +0000
+Message-ID: <407492.patch.330cdc27872b@nixpkgs.nixlore.dev>
+In-Reply-To: <407492@nixpkgs.nixlore.dev>
+References: <407492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407492/commits/330cdc27872b5a656535a3b688e9c495cddccb38
 X-GitHub-Login: sehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on https://github.com/NixOS/nixpkgs/pull/402667 which was twice approved but not merged 
-
-https://community.roonlabs.com/t/roon-2-51-and-arc-1-66-are-live/299274
-
-## Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-- [ x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
-Tested core functionality with clients on windows, android, iOS
-
-Reviews requested from @lovesegfault @Ramblurr @SailorSnoW and perhaps @DirectXMan12
-
+https://community.roonlabs.com/t/roon-2-50-build-1528-is-live/297986
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407492
-base-commit: 7d78e04d4d13ce0b5a97ea52d4debf052756c30d
+ pkgs/by-name/ro/roon-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
+index af110e40e417..257de8ee053a 100644
+--- a/pkgs/by-name/ro/roon-server/package.nix
++++ b/pkgs/by-name/ro/roon-server/package.nix
+@@ -16,7 +16,7 @@
+   stdenv,
+ }:
+ let
+-  version = "2.49.1525";
++  version = "2.50.1528";
+   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
+ in
+ stdenv.mkDerivation {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
+-    hash = "sha256-DYxybP7luRmR4HL6QYBeWU4ZWqlHEO2EgLeqxmFD87A=";
++    hash = "sha256-8Dxxjj/5JSuXeTxTV2l37ZAmf6BDdhykPSinmgZeEVY=";
+   };
+ 
+   dontConfigure = true;

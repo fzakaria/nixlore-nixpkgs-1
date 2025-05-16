@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knowsmore: 0.1.44 -> 0.1.45
-Date: Fri, 16 May 2025 19:05:20 +0000
-Message-ID: <407690.r2847425965@nixpkgs.nixlore.dev>
-In-Reply-To: <407690@nixpkgs.nixlore.dev>
-References: <407690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATES: update releases following 25.11's branch-off
+Date: Fri, 16 May 2025 19:06:53 +0000
+Message-ID: <407705.r2847428628@nixpkgs.nixlore.dev>
+In-Reply-To: <407705@nixpkgs.nixlore.dev>
+References: <407705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407690#pullrequestreview-2847425965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407705#pullrequestreview-2847428628
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+According to #390768, the actual release is on the 23rd. Until then, 24.11 is still the current stable, I'd say. So we should not do that before.

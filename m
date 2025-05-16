@@ -1,57 +1,47 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardware/nvidia: add prime.offload.offloadCmdMainProgram
-Date: Fri, 16 May 2025 10:59:07 +0000
-Message-ID: <407588.patch.340cd4a44555@nixpkgs.nixlore.dev>
-In-Reply-To: <407588@nixpkgs.nixlore.dev>
-References: <407588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neogit: update on 2025-05-16
+Date: Fri, 16 May 2025 11:00:47 +0000
+Message-ID: <407561.c2886395791@nixpkgs.nixlore.dev>
+In-Reply-To: <407561@nixpkgs.nixlore.dev>
+References: <407561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407588/commits/340cd4a44555ef472865d36b06a9e41b3810c72f
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407561#issuecomment-2886395791
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prime-run is the default name on arch linux. This allows me and some others I found on github to slim their config.
----
- nixos/modules/hardware/video/nvidia.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 48f8ded73c64..21a9d35a451c 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -204,11 +204,22 @@ in
- 
-       prime.offload.enableOffloadCmd = lib.mkEnableOption ''
-         adding a `nvidia-offload` convenience script to {option}`environment.systemPackages`
--        for offloading programs to an nvidia device. To work, should have also enabled
-+        for offloading programs to an nvidia device. To work, you must also enable
-         {option}`hardware.nvidia.prime.offload.enable` or {option}`hardware.nvidia.prime.reverseSync.enable`.
- 
--        Example usage `nvidia-offload sauerbraten_client`
-+        Example usage: `nvidia-offload sauerbraten_client`
-+
-+        This script can be renamed with {option}`hardware.nvidia.prime.offload.enableOffloadCmd`.
-       '';
-+      prime.offload.offloadCmdMainProgram = lib.mkOption {
-+        type = lib.types.str;
-+        description = ''
-+          Specifies the CLI name of the {option}`hardware.nvidia.prime.offload.enableOffloadCmd`
-+          convenience script for offloading programs to an nvidia device.
-+        '';
-+        default = "nvidia-offload";
-+        example = "prime-run";
-+      };
- 
-       prime.reverseSync.enable = lib.mkEnableOption ''
-         NVIDIA Optimus support using the NVIDIA proprietary driver via reverse
-@@ -558,7 +569,7 @@ in
-             lib.optional cfg.nvidiaSettings nvidia_x11.settings
-             ++ lib.optional cfg.nvidiaPersistenced nvidia_x11.persistenced
-             ++ lib.optional offloadCfg.enableOffloadCmd (
--              pkgs.writeShellScriptBin "nvidia-offload" ''
-+              pkgs.writeShellScriptBin cfg.prime.offload.offloadCmdMainProgram ''
-                 export __NV_PRIME_RENDER_OFFLOAD=1
-                 export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
-                 export __GLX_VENDOR_LIBRARY_NAME=nvidia
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407561 --package vimPlugins.neogit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neogit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neogit
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neogit
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neogit

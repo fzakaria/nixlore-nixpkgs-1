@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.gymnasium: explicitly use dummy videodriver in checkPhase
-Date: Fri, 16 May 2025 21:16:21 +0000
-Message-ID: <407732.patch.03a1fef71da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pygame-ce: migrate to sdl2-compat
+Date: Fri, 16 May 2025 21:16:22 +0000
+Message-ID: <407732.patch.225330b95d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <407732@nixpkgs.nixlore.dev>
 References: <407732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407732/commits/03a1fef71da2b5b285f6d0231ede6015881705e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407732/commits/225330b95d0bfa9302e7fe617fbc7887d0dec974
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,86 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/development/python-modules/gymnasium/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/pygame-ce/default.nix      | 20 ++++++++++---------
+ .../pygame-ce/skip-rle-tests.patch            | 20 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pygame-ce/skip-rle-tests.patch
 
-diff --git a/pkgs/development/python-modules/gymnasium/default.nix b/pkgs/development/python-modules/gymnasium/default.nix
-index c98c3d7cb119..e2a18f356ce8 100644
---- a/pkgs/development/python-modules/gymnasium/default.nix
-+++ b/pkgs/development/python-modules/gymnasium/default.nix
-@@ -89,6 +89,10 @@ buildPythonPackage rec {
-     "tests/wrappers/test_record_video.py"
+diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
+index 3df97d3af92d..386fd25c22c8 100644
+--- a/pkgs/development/python-modules/pygame-ce/default.nix
++++ b/pkgs/development/python-modules/pygame-ce/default.nix
+@@ -18,10 +18,10 @@
+   libpng,
+   libX11,
+   portmidi,
+-  SDL2_classic,
+-  SDL2_classic_image,
+-  SDL2_classic_mixer,
+-  SDL2_classic_ttf,
++  SDL2,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_ttf,
+   numpy,
+ 
+   pygame-gui,
+@@ -59,6 +59,8 @@ buildPythonPackage rec {
+         ]) buildInputs
+       );
+     })
++    # https://github.com/libsdl-org/sdl2-compat/issues/476
++    ./skip-rle-tests.patch
    ];
  
-+  preCheck = ''
-+    export SDL_VIDEODRIVER=dummy
-+  '';
-+
-   disabledTests = [
-     # Fails since jax 0.6.0
-     # Fixed on master https://github.com/Farama-Foundation/Gymnasium/commit/94019feee1a0f945b9569cddf62780f4e1a224a5
+   postPatch =
+@@ -98,10 +100,10 @@ buildPythonPackage rec {
+     libjpeg
+     libpng
+     portmidi
+-    SDL2_classic
+-    (SDL2_classic_image.override { enableSTB = false; })
+-    SDL2_classic_mixer
+-    SDL2_classic_ttf
++    SDL2
++    (SDL2_image.override { enableSTB = false; })
++    SDL2_mixer
++    SDL2_ttf
+   ];
+ 
+   nativeCheckInputs = [
+@@ -114,7 +116,7 @@ buildPythonPackage rec {
+ 
+   env =
+     {
+-      SDL_CONFIG = lib.getExe' (lib.getDev SDL2_classic) "sdl2-config";
++      SDL_CONFIG = lib.getExe' (lib.getDev SDL2) "sdl2-config";
+     }
+     // lib.optionalAttrs stdenv.cc.isClang {
+       NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
+diff --git a/pkgs/development/python-modules/pygame-ce/skip-rle-tests.patch b/pkgs/development/python-modules/pygame-ce/skip-rle-tests.patch
+new file mode 100644
+index 000000000000..d0792e0e0e92
+--- /dev/null
++++ b/pkgs/development/python-modules/pygame-ce/skip-rle-tests.patch
+@@ -0,0 +1,20 @@
++diff --git a/test/surface_test.py b/test/surface_test.py
++index 4e4b5d4..ffc7ffb 100644
++--- a/test/surface_test.py
+++++ b/test/surface_test.py
++@@ -375,6 +375,7 @@ class SurfaceTypeTest(unittest.TestCase):
++         self.assertTrue(s1.get_flags() & pygame.RLEACCELOK)
++         self.assertTrue(not s2.get_flags() & pygame.RLEACCELOK)
++ 
+++    @unittest.skipIf(True, "https://github.com/libsdl-org/sdl2-compat/issues/476")
++     def test_solarwolf_rle_usage(self):
++         """Test for error/crash when calling set_colorkey() followed
++         by convert twice in succession. Code originally taken
++@@ -403,6 +404,7 @@ class SurfaceTypeTest(unittest.TestCase):
++         finally:
++             pygame.display.quit()
++ 
+++    @unittest.skipIf(True, "https://github.com/libsdl-org/sdl2-compat/issues/476")
++     def test_solarwolf_rle_usage_2(self):
++         """Test for RLE status after setting alpha"""
++ 

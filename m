@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv #2
-Date: Fri, 16 May 2025 16:09:25 +0000
-Message-ID: <407301.r2847067469@nixpkgs.nixlore.dev>
-In-Reply-To: <407301@nixpkgs.nixlore.dev>
-References: <407301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.33.0 -> 0.33.2
+Date: Fri, 16 May 2025 16:12:06 +0000
+Message-ID: <407437.r2847077435@nixpkgs.nixlore.dev>
+In-Reply-To: <407437@nixpkgs.nixlore.dev>
+References: <407437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407301#pullrequestreview-2847067469
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407437#pullrequestreview-2847077435
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please test cross compilation of this first. It doesn't look to me like you have yet?
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] f2: 2.0.3 -> 2.1.1
-Date: Fri, 16 May 2025 14:34:41 +0000
-Message-ID: <407252.c2886902199@nixpkgs.nixlore.dev>
-In-Reply-To: <407252@nixpkgs.nixlore.dev>
-References: <407252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv #2
+Date: Fri, 16 May 2025 14:36:44 +0000
+Message-ID: <407301.c2886907885@nixpkgs.nixlore.dev>
+In-Reply-To: <407301@nixpkgs.nixlore.dev>
+References: <407301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407252#issuecomment-2886902199
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407301#issuecomment-2886907885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. I had noticed that the `--version` flag didn't show the proper result, but wasn't aware of how to fix that. Much better
+I don't plan to move coreutils, so I am currently planning to just ignore that one time 😅

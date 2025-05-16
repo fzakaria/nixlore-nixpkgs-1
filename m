@@ -1,56 +1,111 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qsv: enable all features, qsvlite: init
-Date: Fri, 16 May 2025 11:02:16 +0000
-Message-ID: <407590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qsv: enable all features
+Date: Fri, 16 May 2025 11:02:17 +0000
+Message-ID: <407590.patch.cfc1b4de701b@nixpkgs.nixlore.dev>
+In-Reply-To: <407590@nixpkgs.nixlore.dev>
+References: <407590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407590/commits/cfc1b4de701bb03ee2f6ed08ad845d06f67d35e9
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable all features by default and add the `lite` variant
-```
-# with all features
-% ls -lh /nix/store/96q86w77pq0m1pcriy7l0h1hpfi8vj02-qsv-7.1.0/bin
-total 55M
--r-xr-xr-x 1 root root 114M Jan  1  1970 qsv
-# lite
-% ls -lh /nix/store/vb0dc63mczbj1qkghmgy27nvhr5imp8i-qsv-7.1.0/bin
-total 11M
--r-xr-xr-x 1 root root 19M Jan  1  1970 qsvlite
-```
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (+ cross to riscv64-linux)
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qs/qsv/package.nix | 49 +++++++++++++++++++--------------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407590
-base-commit: ff9a77e1185e57b6023a5ea488f02fdd483cc7e8
+diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
+index 1e0f3a043df7..849f86fb4704 100644
+--- a/pkgs/by-name/qs/qsv/package.nix
++++ b/pkgs/by-name/qs/qsv/package.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   fetchFromGitHub,
+   file,
+   lib,
+@@ -7,6 +8,27 @@
+   sqlite,
+   zstd,
+   cmake,
++  python3,
++  wayland,
++  withPolars ? true,
++  withPython ? stdenv.buildPlatform == stdenv.hostPlatform,
++  withUi ? true,
++  buildFeatures ?
++    # enable all features except self_update by default
++    # https://github.com/dathere/qsv/blob/7.1.0/Cargo.toml#L370
++    [
++      "apply"
++      "feature_capable"
++      "fetch"
++      "foreach"
++      "geocode"
++      "luau"
++      "to"
++    ]
++    ++ lib.optional withPolars "polars"
++    ++ lib.optional withPython "python"
++    ++ lib.optional withUi "ui",
++  mainProgram ? "qsv",
+ }:
+ 
+ let
+@@ -14,7 +36,7 @@ let
+   version = "7.1.0";
+ in
+ rustPlatform.buildRustPackage {
+-  inherit pname version;
++  inherit pname version buildFeatures;
+ 
+   src = fetchFromGitHub {
+     owner = "dathere";
+@@ -29,30 +51,15 @@ rustPlatform.buildRustPackage {
+     file
+     sqlite
+     zstd
+-  ];
++  ]
++  ++ lib.optional (lib.elem "ui" buildFeatures && stdenv.hostPlatform.isLinux) wayland;
+ 
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
+     cmake
+-  ];
+-
+-  buildFeatures = [
+-    "apply"
+-    "feature_capable"
+-    "fetch"
+-    "foreach"
+-    "geocode"
+-    "to"
+-  ];
+-
+-  checkFeatures = [
+-    "apply"
+-    "feature_capable"
+-    "fetch"
+-    "foreach"
+-    "geocode"
+-  ];
++  ]
++  ++ lib.optional (lib.elem "python" buildFeatures) python3;
+ 
+   doCheck = false;
+ 
+@@ -69,8 +76,10 @@ rustPlatform.buildRustPackage {
+       # or
+       unlicense
+     ];
++    inherit mainProgram;
+     maintainers = with lib.maintainers; [
+       detroyejr
++      misuzu
+     ];
+   };
+ }

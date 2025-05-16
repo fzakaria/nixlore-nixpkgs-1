@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] quickjs-ng: 0.6.1 -> 0.10.0
-Date: Fri, 16 May 2025 08:49:12 +0000
-Message-ID: <407473.r2845954674@nixpkgs.nixlore.dev>
-In-Reply-To: <407473@nixpkgs.nixlore.dev>
-References: <407473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.citra: 0-unstable-2024-12-03 -> 0-unstable-2025-05-07
+Date: Fri, 16 May 2025 08:50:20 +0000
+Message-ID: <407516.r2845957733@nixpkgs.nixlore.dev>
+In-Reply-To: <407516@nixpkgs.nixlore.dev>
+References: <407516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407473#pullrequestreview-2845954674
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407516#pullrequestreview-2845957733
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

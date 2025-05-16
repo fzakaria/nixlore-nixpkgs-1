@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tiferrei" <tiferrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: use our own esbuild
-Date: Fri, 16 May 2025 15:28:03 +0000
-Message-ID: <404977.merged.1747409283@nixpkgs.nixlore.dev>
-In-Reply-To: <404977@nixpkgs.nixlore.dev>
-References: <404977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mos: 3.4.1 -> 3.5.0
+Date: Fri, 16 May 2025 16:14:33 +0000
+Message-ID: <405027.c2887153635@nixpkgs.nixlore.dev>
+In-Reply-To: <405027@nixpkgs.nixlore.dev>
+References: <405027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405027#issuecomment-2887153635
+X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9b9356ac3866ae00577163540fa48fcf81ffe7.
+Thanks for the review @kylerisse! Would you be able to merge this PR? Thanks!

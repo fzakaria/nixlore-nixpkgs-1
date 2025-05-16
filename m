@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkmm3: update homepage
-Date: Wed, 14 May 2025 18:57:55 +0000
-Message-ID: <393697.c2881227682@nixpkgs.nixlore.dev>
-In-Reply-To: <393697@nixpkgs.nixlore.dev>
-References: <393697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnick: 2025.3.3 -> 2025.5.50
+Date: Fri, 16 May 2025 00:18:06 +0000
+Message-ID: <393607.c2885325366@nixpkgs.nixlore.dev>
+In-Reply-To: <393607@nixpkgs.nixlore.dev>
+References: <393607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393697#issuecomment-2881227682
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393607#issuecomment-2885325366
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was done in https://github.com/NixOS/nixpkgs/commit/7c43885a9fcf80d666bdf1b4924dfc0db7c05d69, although missing the website update.
+Resolved by #407480
+
+libnick and parabolic must be updated in tandem.

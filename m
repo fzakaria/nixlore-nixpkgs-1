@@ -1,48 +1,15 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.19.3 -> 1.19.4
-Date: Fri, 16 May 2025 21:02:45 +0000
-Message-ID: <407729.patch.26088a9aa88b@nixpkgs.nixlore.dev>
-In-Reply-To: <407729@nixpkgs.nixlore.dev>
-References: <407729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.186.8 -> 0.186.9
+Date: Fri, 16 May 2025 21:07:24 +0000
+Message-ID: <407702.merged.1747429644@nixpkgs.nixlore.dev>
+In-Reply-To: <407702@nixpkgs.nixlore.dev>
+References: <407702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407729/commits/26088a9aa88b4f4f4f50d4a4f92a7f43168c8e80
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407702
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index f92e5d2b4908..cd2a50b6d2f0 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-tdDMyvZHH9Lh4ZP0umGeWOQ01F4O7eq0n+8zz18/zlQ=";
--        aarch64-linux = "sha256-WXRElEsmEQsk2CEno1oHk+e6UPcbE15uHrAgZkLS8Oc=";
--        i686-linux = "sha256-+XDdrhHVLsaVqqYedp99uIKgfNiw7wHjZg6BTuiWAGw=";
--        x86_64-darwin = "sha256-rXqAR/bnuwNjmt+KmbixV4RFC04ZRF9BNwM9uYYLGTI=";
--        aarch64-darwin = "sha256-roHDJmgv8GfebhQnYeNrBc/pvwS2yoSB0YJwy/6eHVk=";
-+        x86_64-linux = "sha256-i9BLwgaQSPprQQRSw9Df1M4XgqldBK/r4lSHrOI65uU=";
-+        aarch64-linux = "sha256-f8tdRbyQpkRSoLZQ715+gApZBol/ZcFPiIpbzCaUbag=";
-+        i686-linux = "sha256-6X2eR8URSqQGDgpWfx1FR4bRFDScnAsxskPBJNFWlJ8=";
-+        x86_64-darwin = "sha256-u0E/uI1h1z46WRhjAydgxfSXwsXKXeLz6lSZmTWGwKU=";
-+        aarch64-darwin = "sha256-VB2hanB432cPeAVx/zXJCT1Mmj4u+xjsm6jCUw0dpiE=";
-       };
-     in
-     fetchzip {
+Merged into master as b8237c82d73ace145c42a3393f57f94422e7de8f.

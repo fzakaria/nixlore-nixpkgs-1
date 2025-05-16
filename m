@@ -1,15 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qt5.qtsvg. Qt introduced by sdl3 dependency.
-Date: Thu, 15 May 2025 13:09:19 +0000
-Message-ID: <400479.c2883758109@nixpkgs.nixlore.dev>
-In-Reply-To: <400479@nixpkgs.nixlore.dev>
-References: <400479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kimai, nixos/kimai: 2.31.0 -> 2.32.0, fix upgrading by clearing cache earlier
+Date: Fri, 16 May 2025 09:19:58 +0000
+Message-ID: <400114.merged.1747387198@nixpkgs.nixlore.dev>
+In-Reply-To: <400114@nixpkgs.nixlore.dev>
+References: <400114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400479#issuecomment-2883758109
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400114
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/407308 fixes the qt inclusion.
+Merged into master as ac1e7c7eea0d84d74efe138be81d95b51668ab3b.

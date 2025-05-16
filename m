@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequential: init at 2.6.0
-Date: Fri, 16 May 2025 09:21:34 +0000
-Message-ID: <405429.rc2092684382@nixpkgs.nixlore.dev>
-In-Reply-To: <405429.patch.6983559ede0d@nixpkgs.nixlore.dev>
-References: <405429@nixpkgs.nixlore.dev> <405429.patch.6983559ede0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: fix validation message for agent token requirement
+Date: Fri, 16 May 2025 09:40:58 +0000
+Message-ID: <405511.r2846112553@nixpkgs.nixlore.dev>
+In-Reply-To: <405511@nixpkgs.nixlore.dev>
+References: <405511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405429#discussion_r2092684382
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405511#pullrequestreview-2846112553
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequential/package.nix b/pkgs/by-name/se/sequential/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +      hash = "sha256-tgpzMAHw266UhKo43GIHFCx/SDq/zIJkWz1TPYTeTzI=";
-> +    };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/Applications/Sequential.app
-> +    cp -R Sequential.app $out/Applications
+Approved.
 
-You can link the executable to $out/bin and set mainProgram, to make it able to run with `nix run`
+Makes sense, thanks a lot!
+
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>

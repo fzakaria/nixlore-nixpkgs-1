@@ -1,47 +1,85 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libkate: 0.4.1 -> 0.4.3
-Date: Fri, 16 May 2025 05:29:49 +0000
-Message-ID: <407531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libkate: 0.4.1 -> 0.4.3
+Date: Fri, 16 May 2025 05:29:50 +0000
+Message-ID: <407531.patch.21e7164d77ec@nixpkgs.nixlore.dev>
+In-Reply-To: <407531@nixpkgs.nixlore.dev>
+References: <407531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407531/commits/21e7164d77ec2e5c9913159a94eac7b797e4f024
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://gitlab.xiph.org/xiph/kate/-/blob/kate-0.4.3/ChangeLog?ref_type=tags
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libkate/package.nix | 38 ++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407531
-base-commit: db53807e2d3e15760a8038095f5795cbe46be2b5
+diff --git a/pkgs/by-name/li/libkate/package.nix b/pkgs/by-name/li/libkate/package.nix
+index 418e91d7ebb0..553ba6e89ce3 100644
+--- a/pkgs/by-name/li/libkate/package.nix
++++ b/pkgs/by-name/li/libkate/package.nix
+@@ -1,34 +1,50 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
++  autoreconfHook,
++  bison,
++  flex,
+   libogg,
+   libpng,
++  pkg-config,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libkate";
+-  version = "0.4.1";
++  version = "0.4.3";
+ 
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/libkate/${pname}-${version}.tar.gz";
+-    sha256 = "0s3vr2nxfxlf1k75iqpp4l78yf4gil3f0v778kvlngbchvaq23n4";
++  src = fetchFromGitLab {
++    domain = "gitlab.xiph.org/";
++    owner = "xiph";
++    repo = "kate";
++    tag = "kate-${finalAttrs.version}";
++    hash = "sha256-HwDahmjDC+O321Ba7MnHoQdHOFUMpFzaNdLHQeEg11Q=";
+   };
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++    bison
++    flex
++    pkg-config # provides macro PKG_CHECK_MODULES
++  ];
++
+   buildInputs = [
+     libogg
+     libpng
+   ];
+ 
+-  meta = with lib; {
++  enableParallelBuilding = true;
++
++  meta = {
+     description = "Library for encoding and decoding Kate streams";
+     longDescription = ''
+       This is libkate, the reference implementation of a codec for the Kate
+       bitstream format. Kate is a karaoke and text codec meant for encapsulation
+       in an Ogg container. It can carry Unicode text, images, and animate
+       them.'';
+-    homepage = "https://code.google.com/archive/p/libkate/";
+-    platforms = platforms.unix;
+-    license = licenses.bsd3;
++    homepage = "https://wiki.xiph.org/index.php/OggKate";
++    platforms = lib.platforms.unix;
++    license = lib.licenses.bsd3;
+   };
+-}
++})

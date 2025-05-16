@@ -1,101 +1,79 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.aiobtclientapi: init at 1.1.3
-Date: Fri, 16 May 2025 01:49:40 +0000
-Message-ID: <407500.patch.2b16a5886b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.countryguess: init at 0.4.5
+Date: Fri, 16 May 2025 01:49:41 +0000
+Message-ID: <407500.patch.ab4d949e6a73@nixpkgs.nixlore.dev>
 In-Reply-To: <407500@nixpkgs.nixlore.dev>
 References: <407500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500/commits/2b16a5886b947a1bfa8c0fdabf568e8534208cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500/commits/ab4d949e6a73b7f71433f2a94f39fb4b8645456d
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiobtclientapi/default.nix | 62 +++++++++++++++++++
+ .../python-modules/countryguess/default.nix   | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiobtclientapi/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/countryguess/default.nix
 
-diff --git a/pkgs/development/python-modules/aiobtclientapi/default.nix b/pkgs/development/python-modules/aiobtclientapi/default.nix
+diff --git a/pkgs/development/python-modules/countryguess/default.nix b/pkgs/development/python-modules/countryguess/default.nix
 new file mode 100644
-index 000000000000..49242150d55d
+index 000000000000..e776ba9f2717
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiobtclientapi/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/countryguess/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitea,
-+  aiobtclientrpc,
-+  async-timeout,
-+  httpx,
-+  torf,
-+  pytest-asyncio,
 +  pytest-mock,
 +  pytestCheckHook,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiobtclientapi";
-+  version = "1.1.3";
++  pname = "countryguess";
++  version = "0.4.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitea {
 +    domain = "codeberg.org";
 +    owner = "plotski";
-+    repo = "aiobtclientapi";
++    repo = "countryguess";
 +    tag = "v${version}";
-+    hash = "sha256-ZpUaMsJs1vdVGQOid7aJ+SJKaCbTtHfSw7cOwPTL0ss=";
++    hash = "sha256-JzhkXHitleQ2UIxdem8PYR5QhKGmkyfHmxG6VDP7pB0=";
 +  };
-+
-+  pythonRelaxDeps = [
-+    "async-timeout"
-+  ];
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    aiobtclientrpc
-+    async-timeout
-+    httpx
-+    torf
-+  ];
-+
 +  nativeCheckInputs = [
-+    pytest-asyncio
 +    pytest-mock
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "aiobtclientapi" ];
-+
-+  disabledTestPaths = [
-+    # AttributeError
-+    "tests/clients_test/rtorrent_test/rtorrent_api_test.py"
-+  ];
++  pythonImportsCheck = [ "countryguess" ];
 +
 +  meta = {
-+    description = "Asynchronous high-level communication with BitTorrent clients";
-+    homepage = "https://aiobtclientapi.readthedocs.io";
++    description = "Fuzzy lookup of country information";
++    homepage = "https://codeberg.org/plotski/countryguess";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ambroisie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f1bdf2f50466..6b415d8edae9 100644
+index 6b415d8edae9..a11b9b3cb876 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -221,6 +221,8 @@ self: super: with self; {
+@@ -2883,6 +2883,8 @@ self: super: with self; {
  
-   aiobroadlink = callPackage ../development/python-modules/aiobroadlink { };
+   cot = callPackage ../development/python-modules/cot { inherit (pkgs) qemu; };
  
-+  aiobtclientapi = callPackage ../development/python-modules/aiobtclientapi { };
++  countryguess = callPackage ../development/python-modules/countryguess { };
 +
-   aiobtclientrpc = callPackage ../development/python-modules/aiobtclientrpc { };
+   courlan = callPackage ../development/python-modules/courlan { };
  
-   aiocache = callPackage ../development/python-modules/aiocache { };
+   coverage = callPackage ../development/python-modules/coverage { };

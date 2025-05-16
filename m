@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udevCheckHook: init
-Date: Fri, 16 May 2025 14:12:25 +0000
-Message-ID: <407629.rc2093134281@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 14:13:06 +0000
+Message-ID: <407629.rc2093135548@nixpkgs.nixlore.dev>
 In-Reply-To: <407629.rc2093102684@nixpkgs.nixlore.dev>
 References: <407629@nixpkgs.nixlore.dev> <407629.rc2093102684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#discussion_r2093134281
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#discussion_r2093135548
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    for output in $(getAllOutputNames); do
 > +        if [ -d "${!output}/etc/udev/rules.d" ]; then
 
-You can use indirect variable access: `${!outputBin}`
+done. Should be good now!

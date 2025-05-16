@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Headscale service wait before restart
-Date: Fri, 16 May 2025 12:30:08 +0000
-Message-ID: <400053.merged.1747398608@nixpkgs.nixlore.dev>
-In-Reply-To: <400053@nixpkgs.nixlore.dev>
-References: <400053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2gokdriveclient: init at 0.0.0.1-unstable-2025-09-10
+Date: Fri, 16 May 2025 13:16:05 +0000
+Message-ID: <400046.rc2093031094@nixpkgs.nixlore.dev>
+In-Reply-To: <400046.rc2089713579@nixpkgs.nixlore.dev>
+References: <400046@nixpkgs.nixlore.dev> <400046.rc2089713579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400053
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400046#discussion_r2093031094
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d25ea431bd41e3535b9017c4f0f9c3b243b6e816.
+> diff --git a/pkgs/applications/networking/remote/x2gokdriveclient/default.nix b/pkgs/applications/networking/remote/x2gokdriveclient/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  qtbase,
+> +  qtx11extras,
+> +  qttools,
+> +  zlib,
+> +  gnumake,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+recommendation applied.

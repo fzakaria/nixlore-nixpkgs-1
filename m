@@ -1,17 +1,22 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2025.4.0 -> 2025.5.0
-Date: Fri, 16 May 2025 05:03:35 +0000
-Message-ID: <406862.r2845501218@nixpkgs.nixlore.dev>
-In-Reply-To: <406862@nixpkgs.nixlore.dev>
-References: <406862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
+Date: Fri, 16 May 2025 05:32:30 +0000
+Message-ID: <407034.rc2092351058@nixpkgs.nixlore.dev>
+In-Reply-To: <407034.rc2091898743@nixpkgs.nixlore.dev>
+References: <407034@nixpkgs.nixlore.dev> <407034.rc2091898743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406862#pullrequestreview-2845501218
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2092351058
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -0,0 +1,471 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
 
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+you're right, make sense.

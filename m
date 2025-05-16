@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: spamassassin
-Date: Fri, 16 May 2025 06:01:06 +0000
-Message-ID: <401737.c2885719800@nixpkgs.nixlore.dev>
-In-Reply-To: <401737@nixpkgs.nixlore.dev>
-References: <401737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mkspiffs: add Darwin support, modernize derivation
+Date: Fri, 16 May 2025 08:02:20 +0000
+Message-ID: <401924.merged.1747382540@nixpkgs.nixlore.dev>
+In-Reply-To: <401924@nixpkgs.nixlore.dev>
+References: <401924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-2885719800
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed again: https://hydra.nixos.org/build/297018567
-
-(And it failed for me locally with the same test set: `Failed tests:  2, 4-5, 7-9`. I keep re-building to see if/how flaky it is: 7/7 builds failing.)
+Merged into master as 71a99c4a542a880b3917c2f0c8291cde4668cc5d.

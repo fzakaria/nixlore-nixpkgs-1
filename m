@@ -1,16 +1,27 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] try: 0.2.0 -> 0.2.0-unstable-2025-02-25
-Date: Fri, 16 May 2025 19:28:12 +0000
-Message-ID: <407566.c2887519275@nixpkgs.nixlore.dev>
-In-Reply-To: <407566@nixpkgs.nixlore.dev>
-References: <407566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: init at 1.11.0
+Date: Fri, 16 May 2025 19:28:41 +0000
+Message-ID: <407691.rc2093575819@nixpkgs.nixlore.dev>
+In-Reply-To: <407691.patch.2c83accecfa8@nixpkgs.nixlore.dev>
+References: <407691@nixpkgs.nixlore.dev> <407691.patch.2c83accecfa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407566#issuecomment-2887519275
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407691#discussion_r2093575819
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haylinmoore  the build machine needs unprivileged namespaces in order to build.
-https://github.com/ezrizhu/nixpkgs-review-gha/commit/17e2eea1b02f699b6af1541c4abb0129718d563a
+> diff --git a/pkgs/by-name/mk/mkbrr/package.nix b/pkgs/by-name/mk/mkbrr/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "A tool to create, modify and inspect torrent files. Fast";
+> +    homepage = "https://github.com/autobrr/mkbrr";
+> +    license = lib.licenses.gpl2Only;
+
+Where is it documented to be GPL2+? The [`LICENSE`](https://github.com/autobrr/mkbrr/blob/main/LICENSE) does not say `or later`.

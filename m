@@ -1,26 +1,20 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: 4.4-01 -> 4.5-01
-Date: Fri, 16 May 2025 11:10:18 +0000
-Message-ID: <407584.c2886415594@nixpkgs.nixlore.dev>
-In-Reply-To: <407584@nixpkgs.nixlore.dev>
-References: <407584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] google-chrome: 136.0.7103.59 -> 136.0.7103.113
+Date: Fri, 16 May 2025 11:14:00 +0000
+Message-ID: <407594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407584#issuecomment-2886415594
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #407539.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407584`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- imager
+GitHub: https://github.com/NixOS/nixpkgs/pull/407594
+base-commit: 29f096f6a578de742b08b72db53fb366d9ea4d7c

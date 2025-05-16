@@ -1,24 +1,37 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare: manage the "by: package-maintainer" label
-Date: Fri, 16 May 2025 19:28:37 +0000
-Message-ID: <407465.rc2093575762@nixpkgs.nixlore.dev>
-In-Reply-To: <407465.rc2092433772@nixpkgs.nixlore.dev>
-References: <407465@nixpkgs.nixlore.dev> <407465.rc2092433772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.lxmf: 0.6.3 -> 0.7.1, python313Packages.rns: 0.9.5 -> 0.9.6
+Date: Fri, 16 May 2025 19:29:17 +0000
+Message-ID: <407106.c2887521002@nixpkgs.nixlore.dev>
+In-Reply-To: <407106@nixpkgs.nixlore.dev>
+References: <407106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407465#discussion_r2093575762
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407106#issuecomment-2887521002
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -114,7 +115,8 @@ let
->            # Adds "10.rebuild-*-stdenv" label if the "stdenv" attribute was changed
->            ++ lib.mapAttrsToList (kernel: _: "10.rebuild-${kernel}-stdenv") (
->              lib.filterAttrs (_: kernelRebuilds: kernelRebuilds ? "stdenv") rebuildsByKernel
-> -          );
-> +          )
-> +          ++ lib.optional (maintainers ? ${githubAuthorId}) "11.by: package-maintainer";
+## `nixpkgs-review` result
 
-It wasn't intentional, but let's discuss the benefits/drawbacks. :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407106`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- rns (python312Packages.rns)
+- rns.dist (python312Packages.rns.dist)
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

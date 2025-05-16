@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bgpq3: 0.1.36.1 -> 0.1.38
-Date: Fri, 16 May 2025 20:38:08 +0000
-Message-ID: <406749.merged.1747427888@nixpkgs.nixlore.dev>
-In-Reply-To: <406749@nixpkgs.nixlore.dev>
-References: <406749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Fri, 16 May 2025 20:39:26 +0000
+Message-ID: <406654.r2847586710@nixpkgs.nixlore.dev>
+In-Reply-To: <406654@nixpkgs.nixlore.dev>
+References: <406654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406749
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406654#pullrequestreview-2847586710
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5335b95e5c916cebe183e2a59f548856f0f9133.
+Approved.
+
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>

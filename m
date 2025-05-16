@@ -1,26 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Fri, 16 May 2025 13:56:54 +0000
-Message-ID: <407553.c2886802296@nixpkgs.nixlore.dev>
-In-Reply-To: <407553@nixpkgs.nixlore.dev>
-References: <407553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] upsies: init at 2025.04.21
+Date: Fri, 16 May 2025 13:59:01 +0000
+Message-ID: <407500.c2886807651@nixpkgs.nixlore.dev>
+In-Reply-To: <407500@nixpkgs.nixlore.dev>
+References: <407500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#issuecomment-2886802296
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500#issuecomment-2886807651
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407553`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rlama
+Ah, I used a [package alias](https://github.com/NixOS/nixpkgs/blob/71192dcdac23978f2ac6555ad9c0dfbff60a4358/pkgs/top-level/python-aliases.nix#L499) by mistake. Hence why it built locally but not in CI.

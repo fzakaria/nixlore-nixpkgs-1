@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Thu, 15 May 2025 23:08:47 +0000
-Message-ID: <402399.rc2092082029@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 00:14:11 +0000
+Message-ID: <402399.rc2092127517@nixpkgs.nixlore.dev>
 In-Reply-To: <402399.rc2091554465@nixpkgs.nixlore.dev>
 References: <402399@nixpkgs.nixlore.dev> <402399.rc2091554465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#discussion_r2092082029
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#discussion_r2092127517
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +      variables.DIRENV_CONFIG = "/etc/direnv";
 
-The code in the global direnvrc takes care of sourcing `~/.config/direnv/.direnvrc`, but not `~/.config/direnv/.direnv.toml`, so I'm still not convinced that this is actually the right thing to do.
+This is a partial reversion of #398717. this is the existing state of the direnv module in nixos. except it actually works. the direnv module currently does not work at all.
+
+ideally eventually someone could PR to direnv upstream to set `/etc/direnv` to be looked for by default along with the current default config locaion

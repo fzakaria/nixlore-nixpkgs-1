@@ -1,15 +1,27 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matchbox-keyboard: init at 5f6aa66
-Date: Fri, 16 May 2025 15:20:43 +0000
-Message-ID: <403868.closed.1747408843@nixpkgs.nixlore.dev>
-In-Reply-To: <403868@nixpkgs.nixlore.dev>
-References: <403868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles-unwrapped: 51.17 -> 51.21
+Date: Fri, 16 May 2025 17:48:04 +0000
+Message-ID: <403938.c2887340993@nixpkgs.nixlore.dev>
+In-Reply-To: <403938@nixpkgs.nixlore.dev>
+References: <403938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403868
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403938#issuecomment-2887340993
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403938`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bottles
+- bottles-unwrapped

@@ -1,49 +1,66 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter-grammars.tree-sitter-gemini: init
-Date: Fri, 16 May 2025 15:10:34 +0000
-Message-ID: <407649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter-grammars.tree-sitter-gemini: init
+Date: Fri, 16 May 2025 15:10:35 +0000
+Message-ID: <407649.patch.a9bbccf13058@nixpkgs.nixlore.dev>
+In-Reply-To: <407649@nixpkgs.nixlore.dev>
+References: <407649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407649/commits/a9bbccf1305852e70284f92b062de8db1f42e5d9
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added gemini tree sitter grammar.
-Removed redundant parantheses
-Replaced the if expression with an equivalent or expression.
-Replaced NIXPKGS_GITHUB_TOKEN with GITHUB_TOKEN in the comment documentation because that's what the script actually expects.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-gemini.json     | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gemini.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407649
-base-commit: 481362d93dc5037c02967aa4ad7769d9aa4c0948
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 293d919ef940..8b605c3c9478 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -31,6 +31,7 @@
+   tree-sitter-fish = lib.importJSON ./tree-sitter-fish.json;
+   tree-sitter-fortran = lib.importJSON ./tree-sitter-fortran.json;
+   tree-sitter-gdscript = lib.importJSON ./tree-sitter-gdscript.json;
++  tree-sitter-gemini = lib.importJSON ./tree-sitter-gemini.json;
+   tree-sitter-gleam = lib.importJSON ./tree-sitter-gleam.json;
+   tree-sitter-glimmer = lib.importJSON ./tree-sitter-glimmer.json;
+   tree-sitter-glsl = lib.importJSON ./tree-sitter-glsl.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gemini.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gemini.json
+new file mode 100644
+index 000000000000..db1db3bfb97c
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gemini.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/blessanabraham/tree-sitter-gemini",
++  "rev": "3cc5e4bdf572d5df4277fc2e54d6299bd59a54b3",
++  "date": "2023-08-26T22:20:36+03:00",
++  "path": "/nix/store/ywwyjjaps1swpzy0hndllwka4rg8hbdb-tree-sitter-gemini",
++  "sha256": "1r965z6cls7ahipf9bpvcvpv4xda7k1j64lvnwf2bkb83qpakdc2",
++  "hash": "sha256-grWpLh5ozSUct5sSI8M8qnWy72b7ruRuhOpoyswvJuU=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 37cfcf6232e2..bd6d3e51b210 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -336,6 +336,10 @@ let
+       orga = "prestonknopp";
+       repo = "tree-sitter-gdscript";
+     };
++    "tree-sitter-gemini" = {
++      orga = "blessanabraham";
++      repo = "tree-sitter-gemini";
++    };
+     "tree-sitter-godot-resource" = {
+       orga = "prestonknopp";
+       repo = "tree-sitter-godot-resource";

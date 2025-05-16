@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.tencentcloud-sdk-python: 3.0.1379 -> 3.0.1380
-Date: Fri, 16 May 2025 19:23:12 +0000
-Message-ID: <407712.patch.5c48500e2593@nixpkgs.nixlore.dev>
-In-Reply-To: <407712@nixpkgs.nixlore.dev>
-References: <407712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] kexec-tools: Set meta.mainProgram to kexec
+Date: Fri, 16 May 2025 19:23:17 +0000
+Message-ID: <407683.merged.1747423397@nixpkgs.nixlore.dev>
+In-Reply-To: <407683@nixpkgs.nixlore.dev>
+References: <407683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407712/commits/5c48500e2593a376f6d33f06874ac90b6fae4fe8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407683
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1379...refs/tags/3.0.1380
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1380/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 1a51474bd49b..d2be4744c5dd 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1379";
-+  version = "3.0.1380";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-KwnoQ5auIp2BWO/yeJJbFQ6tHjRvbJZej9/2niA1ryc=";
-+    hash = "sha256-GPgj+Hy1BCebQ4RZgZsXjNKCpPIoUCAuTJ6RNgm/gLk=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-25.05 as 3bdadfe65b1ba467553ee38818f8e655f9555d18.

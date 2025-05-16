@@ -1,31 +1,19 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-gemini: init
-Date: Fri, 16 May 2025 15:23:32 +0000
-Message-ID: <407649.c2887039249@nixpkgs.nixlore.dev>
-In-Reply-To: <407649@nixpkgs.nixlore.dev>
-References: <407649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: build against sdl2-compat
+Date: Fri, 16 May 2025 15:24:04 +0000
+Message-ID: <407574.r2846967724@nixpkgs.nixlore.dev>
+In-Reply-To: <407574@nixpkgs.nixlore.dev>
+References: <407574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407649#issuecomment-2887039249
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407574#pullrequestreview-2846967724
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I tried testing the drm backend but it core dumps with some QT errors, the classic version does the same though.
 
-Command: `nixpkgs-review pr 407649`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- diffsitter
-- python312Packages.tree-sitter-grammars.tree-sitter-gemini
-- python312Packages.tree-sitter-grammars.tree-sitter-gemini.dist
-- python313Packages.tree-sitter-grammars.tree-sitter-gemini
-- python313Packages.tree-sitter-grammars.tree-sitter-gemini.dist
-- tree-sitter-grammars.tree-sitter-gemini
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

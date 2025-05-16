@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k2pdfopt: disable tesseract support
-Date: Thu, 15 May 2025 13:35:28 +0000
-Message-ID: <369368.merged.1747316128@nixpkgs.nixlore.dev>
-In-Reply-To: <369368@nixpkgs.nixlore.dev>
-References: <369368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
+Date: Fri, 16 May 2025 10:39:15 +0000
+Message-ID: <369540.c2886350293@nixpkgs.nixlore.dev>
+In-Reply-To: <369540@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369368
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#issuecomment-2886350293
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7affb35b0f820292cb149e22c96d103379da125.
+Bump. Anyone that would like to see this merged should add a :+1: reaction to the PR, as it helps committers prioritize PRs.

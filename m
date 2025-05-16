@@ -1,19 +1,23 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta: add allowBrokenPredicate
-Date: Thu, 15 May 2025 22:10:56 +0000
-Message-ID: <340081.r2845073284@nixpkgs.nixlore.dev>
-In-Reply-To: <340081@nixpkgs.nixlore.dev>
-References: <340081@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 20:12:04 +0000
+Message-ID: <340081.rc2093623340@nixpkgs.nixlore.dev>
+In-Reply-To: <340081.patch.89e5b47cde51@nixpkgs.nixlore.dev>
+References: <340081@nixpkgs.nixlore.dev> <340081.patch.89e5b47cde51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340081#pullrequestreview-2845073284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340081#discussion_r2093623340
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -116,6 +116,21 @@ let
+>  
+>    isMarkedBroken = attrs: attrs.meta.broken or false;
+>  
+> +
 
-LGTM, but has a merge conflict
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+```suggestion
+```

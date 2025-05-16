@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapgrep: remove poppler'
-Date: Fri, 16 May 2025 07:28:15 +0000
-Message-ID: <407406.merged.1747380495@nixpkgs.nixlore.dev>
-In-Reply-To: <407406@nixpkgs.nixlore.dev>
-References: <407406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycxx: use standard include dir name
+Date: Fri, 16 May 2025 07:29:11 +0000
+Message-ID: <407387.r2845757299@nixpkgs.nixlore.dev>
+In-Reply-To: <407387@nixpkgs.nixlore.dev>
+References: <407387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407406
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407387#pullrequestreview-2845757299
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c8c51f200fae592e7981d7693c6607e4641bdc.
+Approved.
+
+Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>

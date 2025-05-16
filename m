@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mint: 0.23.2 -> 0.24.1
-Date: Fri, 16 May 2025 00:00:45 +0000
-Message-ID: <405423.closed.1747353645@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 00:11:37 +0000
+Message-ID: <405423.reopened.1747354297@nixpkgs.nixlore.dev>
 In-Reply-To: <405423@nixpkgs.nixlore.dev>
 References: <405423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,42 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.migrant-{core,sqlite-simple,hdbc,postgresql-simple}: unbreak
-Date: Fri, 16 May 2025 18:14:11 +0000
-Message-ID: <407430.rc2093493596@nixpkgs.nixlore.dev>
-In-Reply-To: <407430.patch.ca0a68187bbc@nixpkgs.nixlore.dev>
-References: <407430@nixpkgs.nixlore.dev> <407430.patch.ca0a68187bbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: fix calendar again after icu77 switch
+Date: Fri, 16 May 2025 18:16:54 +0000
+Message-ID: <407537.c2887393873@nixpkgs.nixlore.dev>
+In-Reply-To: <407537@nixpkgs.nixlore.dev>
+References: <407537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407430#discussion_r2093493596
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407537#issuecomment-2887393873
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -595,6 +595,16 @@ self: super:
-> [...]
-> +  # https://github.com/tdammers/migrant/pull/5
-> +  migrant-core = doJailbreak super.migrant-core;
-> +  migrant-sqlite-simple = doJailbreak super.migrant-sqlite-simple;
-> +  migrant-hdbc = doJailbreak super.migrant-hdbc;
-> +  migrant-postgresql-simple = addTestToolDepends [
-> +    pkgs.postgresql
-> +    pkgs.postgresqlTestHook
-> +  ] (doJailbreak super.migrant-postgresql-simple);
-
-To create databases in the tests, you need SUPERUSER privileges:
-
-```suggestion
-  migrant-postgresql-simple = lib.pipe super.migrant-postgresql-simple [
-    (overrideCabal {
-      preCheck = ''
-        postgresqlTestUserOptions="LOGIN SUPERUSER"
-      '';
-    })
-    (addTestToolDepends [
-      pkgs.postgresql
-      pkgs.postgresqlTestHook
-    ])
-    doJailbreak
-  ];
-```
+Which (nixpkgs package) attribute does this affect? I tried `nix-build -A thunderbird`, but that resolves to name "thunderbird-128.10.0esr" and seems to be unaffected by the issue (I see calendar in it on release-24.11 branch) and this PR (same Nix store path before/after this PR)?

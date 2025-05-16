@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: 30.0.10 -> 30.0.11, 31.0.4 -> 31.0.5
-Date: Fri, 16 May 2025 13:04:19 +0000
-Message-ID: <407351.c2886667934@nixpkgs.nixlore.dev>
-In-Reply-To: <407351@nixpkgs.nixlore.dev>
-References: <407351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rns: 0.9.5 -> 0.9.6
+Date: Fri, 16 May 2025 13:11:35 +0000
+Message-ID: <407508.c2886686391@nixpkgs.nixlore.dev>
+In-Reply-To: <407508@nixpkgs.nixlore.dev>
+References: <407508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407351#issuecomment-2886667934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407508#issuecomment-2886686391
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #407619
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- rns (python312Packages.rns)
+- rns.dist (python312Packages.rns.dist)
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

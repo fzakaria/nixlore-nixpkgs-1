@@ -1,21 +1,25 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deadd-notification-center
-Date: Fri, 16 May 2025 18:17:32 +0000
-Message-ID: <407249.c2887395050@nixpkgs.nixlore.dev>
-In-Reply-To: <407249@nixpkgs.nixlore.dev>
-References: <407249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: skip one more flaky test
+Date: Fri, 16 May 2025 18:25:06 +0000
+Message-ID: <407380.c2887408371@nixpkgs.nixlore.dev>
+In-Reply-To: <407380@nixpkgs.nixlore.dev>
+References: <407380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407249#issuecomment-2887395050
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407380#issuecomment-2887408371
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Newer versions of GHC provide a newer version of `mtl`. This version of `mtl` (`mtl>=2.31`) no longer has `Control.Monad.Error` exported. ConfigFile has been patched, see [jgoerzen/configfile/pull/12](https://github.com/jgoerzen/configfile/pull/12). It however has not been published to Hackage, hence nixpkgs hasn't picked up the changes.
-> 
-> We can wait around for a Hackage release or patch ConfigFile in `pkgs/development/haskell-modules/configuration-common.nix` specifically to support the newer `mtl` (just lift the specific patch from the referenced pull request above).
-
-Well it was already patched in nixpkgs
-https://github.com/NixOS/nixpkgs/blob/6d295c7e43b8ceafbac4cca8c224ed067f824835/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix#L153-L165
-and pr 12 was merged a long time ago, but version on hackage is still old, looks like need to add the same thing, but for newer ghc
+@drupol I think this is just a load-sensitive NixOS test:
+```
+headscale # 2025-05-15T17:25:22Z FTL github.com/juanfont/headscale/cmd/headscale/cli/utils.go:124 > Could not connect: context deadline exceeded error="context deadline exceeded"
+headscale: output: 
+!!! Traceback (most recent call last):
+!!!   File "<string>", line 6, in <module>
+!!!     headscale.succeed("headscale users create test")
+!!! 
+!!! RequestedAssertionFailed: command `headscale users create test` failed (exit code 1)
+```
+Do you have an idea how to improve the current state of things?

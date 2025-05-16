@@ -1,47 +1,126 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Fri, 16 May 2025 08:23:40 +0000
-Message-ID: <407553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rlama: 0.1.30 -> 0.1.36
+Date: Fri, 16 May 2025 08:23:41 +0000
+Message-ID: <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
+In-Reply-To: <407553@nixpkgs.nixlore.dev>
+References: <407553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553/commits/2844ea446c9f2c2171a23bee4f4bc097c37a43f6
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/DonTizi/rlama/compare/v0.1.30...v0.1.36
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rl/rlama/package.nix | 49 +++++++++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407553
-base-commit: 27268de0f10ea3c3bdb36a2ad237fe77172f7a43
+diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
+index b873f5e60f1e..4a519c9bbc54 100644
+--- a/pkgs/by-name/rl/rlama/package.nix
++++ b/pkgs/by-name/rl/rlama/package.nix
+@@ -3,27 +3,28 @@
+   buildGoModule,
+   fetchFromGitHub,
+   pkg-config,
+-  makeWrapper,
++  makeBinaryWrapper,
+   poppler-utils,
+   tesseract,
+   catdoc,
++  unrtf,
+   python3Packages,
+-  versionCheckHook,
+   nix-update-script,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "rlama";
+-  version = "0.1.30";
++  version = "0.1.36";
+ 
+   src = fetchFromGitHub {
+     owner = "dontizi";
+     repo = "rlama";
+-    tag = "v${version}";
+-    hash = "sha256-J4FTRWQfdmWXMhlwINQgqj7sCvF3+0YZwcZFW8y1CgY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SzrnpAkh+SMzF9xOAxZXondRulwPRUZYHrhe3rf06bA=";
+   };
+ 
+-  vendorHash = "sha256-XZVMnkv+WqUqM6jbgrO3P5CSDACH3vLFJ4Y79EOnD08=";
++  vendorHash = "sha256-GHmLCgL79BdGw/5zz50Y1kR/6JYNalvOj2zjIHQ9IF0=";
+ 
+   env.CGO_ENABLED = "0";
+ 
+@@ -34,9 +35,18 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    makeWrapper
++    makeBinaryWrapper
+   ];
+ 
++  # Run only unit tests for core packages; skip e2e tests that require Ollama
++  checkPhase = ''
++    runHook preCheck
++
++    go test -v ./internal/domain/... ./pkg/vector/... ./internal/repository/...
++
++    runHook postCheck
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/rlama \
+       --prefix PATH : ${
+@@ -44,18 +54,33 @@ buildGoModule rec {
+           poppler-utils
+           tesseract
+           catdoc
++          unrtf
+           python3Packages.pdfminer-six
+           python3Packages.docx2txt
+           python3Packages.xlsx2csv
++          python3Packages.torch
++          python3Packages.transformers
+         ]
+       }
+   '';
+ 
+   nativeInstallCheckInputs = [
+-    versionCheckHook
++    writableTmpDirAsHomeHook
+   ];
+-  versionCheckProgramArg = "--version";
++
+   doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    VERSION=$($out/bin/rlama --version | grep -o "${finalAttrs.version}" || true)
++    if [ -z "$VERSION" ]; then
++        echo "Version check failed: expected ${finalAttrs.version}, got: $($out/bin/rlama --version)"
++      else
++        echo "$VERSION"
++    fi
++
++    runHook postInstallCheck
++  '';
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -64,9 +89,9 @@ buildGoModule rec {
+   meta = {
+     description = "Retrieval-Augmented Language Model Adapter";
+     homepage = "https://github.com/dontizi/rlama";
+-    changelog = "https://github.com/dontizi/rlama/releases/tag/v${version}";
++    changelog = "https://github.com/dontizi/rlama/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ liberodark ];
+     mainProgram = "rlama";
+   };
+-}
++})

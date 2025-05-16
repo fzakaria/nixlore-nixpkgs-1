@@ -1,28 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: use more robust directory detection in Bash scripts
-Date: Fri, 16 May 2025 02:22:29 +0000
-Message-ID: <406229.c2885467356@nixpkgs.nixlore.dev>
-In-Reply-To: <406229@nixpkgs.nixlore.dev>
-References: <406229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions: fix on darwin
+Date: Fri, 16 May 2025 03:13:49 +0000
+Message-ID: <406062.rc2092249024@nixpkgs.nixlore.dev>
+In-Reply-To: <406062.rc2090696771@nixpkgs.nixlore.dev>
+References: <406062@nixpkgs.nixlore.dev> <406062.rc2090696771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406229#issuecomment-2885467356
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406062#discussion_r2092249024
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest I don't know right now.
-I bet the current code can act unexpectedly in fringe cases like symlinks.
+> diff --git a/pkgs/development/interpreters/lua-5/5.4.darwin.patch b/pkgs/development/interpreters/lua-5/5.4.darwin.patch
+> @@ -5,15 +5,15 @@
+>   TO_BIN= lua luac
+>   TO_INC= lua.h luaconf.h lualib.h lauxlib.h lua.hpp
+>  -TO_LIB= liblua.a
+> -+TO_LIB= liblua.${version}.dylib
+> ++TO_LIB= liblua.${pkgversion}.dylib
 
-On the other hand, my motivations are:
+It's because we can't get an environment variable named `version` into a derivation with `__structuredAttrs` set:
 
-- Defensive programming.
+```
+error: The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:
+  - version: in `env`: "meow"; in derivation arguments: "2.12.1"
+```
 
-  I believe we should employ a more defensive approach while programming for Bash.  
-  In this sense, even if the current code does not fail, we should employ a more robust code.
+So we set an environment variable named `pkgversion` to the value of `version`, then switch the patch from using `${version}`, as `$version` won't be set anymore.
 
-- Uniformization. 
- 
-  I have found at least three styles of "this script directory" codes spread around the repo. 
-  It would be good if one and only one implementation was used for all of them.
+So it's not a functional change, just a name change to keep the current behavior.

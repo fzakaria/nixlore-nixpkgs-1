@@ -1,78 +1,50 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixosTests.lomiri-camera-app: Fix OCR, round 2
-Date: Fri, 16 May 2025 11:51:45 +0000
-Message-ID: <407601.patch.fb195778d6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixosTests.morph-browser: Fix OCR
+Date: Fri, 16 May 2025 11:51:46 +0000
+Message-ID: <407601.patch.8ae8da2e5075@nixpkgs.nixlore.dev>
 In-Reply-To: <407601@nixpkgs.nixlore.dev>
 References: <407601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407601/commits/fb195778d6b129e2b48e3349da2db562a420f0d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407601/commits/8ae8da2e5075f591d78e5f0bf47ed18d929e6779
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/lomiri-camera-app.nix | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ nixos/tests/morph-browser.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/lomiri-camera-app.nix b/nixos/tests/lomiri-camera-app.nix
-index ec3442966982..811c0b53c9ac 100644
---- a/nixos/tests/lomiri-camera-app.nix
-+++ b/nixos/tests/lomiri-camera-app.nix
-@@ -55,6 +55,8 @@
+diff --git a/nixos/tests/morph-browser.nix b/nixos/tests/morph-browser.nix
+index d75b3444be5a..04857ceeeb10 100644
+--- a/nixos/tests/morph-browser.nix
++++ b/nixos/tests/morph-browser.nix
+@@ -36,7 +36,10 @@
+     machine.wait_for_x()
  
-       with subtest("lomiri camera launches"):
-           machine.succeed("lomiri-camera-app >&2 &")
-+          # emitted twice
-+          machine.wait_for_console_text("updateViewfinderResolution: viewfinder resolutions is not known yet")
-           machine.wait_for_console_text("updateViewfinderResolution: viewfinder resolutions is not known yet")
-           machine.sleep(10)
-           machine.send_key("alt-f10")
-@@ -73,7 +75,9 @@
+     with subtest("morph browser launches"):
+-        machine.execute("morph-browser >&2 &")
++        machine.succeed("morph-browser >&2 &")
++        machine.sleep(10)
++        machine.send_key("alt-f10")
++        machine.sleep(5)
+         machine.wait_for_text(r"Web Browser|New|sites|Bookmarks")
+         machine.screenshot("morph_open")
  
-       with subtest("lomiri camera uses camera"):
-           machine.succeed("lomiri-camera-app >&2 &")
--          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
-+          # emitted twice
-+          machine.wait_for_console_text("No flash control support")
-+          machine.wait_for_console_text("No flash control support")
-           machine.sleep(10)
-           machine.send_key("alt-f10")
-           machine.sleep(5)
-@@ -95,9 +99,16 @@
-       machine.send_key("ctrl-alt-left")
-       machine.succeed("pkill -f lomiri-camera-app")
+@@ -47,8 +50,14 @@
  
-+      # Sometimes no camera feed, GStreamer errors out with: CameraBin error: "Failed to allocate required memory."
-+      # Adding more VM memory didn't affect this. Maybe flaky in general?
-+      # Current assumption: Camera access gets requested in a weird/still-in-use state, so sleep abit
-+      machine.sleep(10)
+     machine.succeed("pkill -f morph-browser")
+ 
++    # Get rid of saved tabs, to show localised start page
++    machine.succeed("rm -r /root/.local/share/morph-browser")
 +
-       with subtest("lomiri barcode scanner uses camera"):
-           machine.succeed("lomiri-camera-app --mode=barcode-reader >&2 &")
--          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
-+          # emitted twice
-+          machine.wait_for_console_text("No flash control support")
-+          machine.wait_for_console_text("No flash control support")
-           machine.sleep(10)
-           machine.send_key("alt-f10")
-           machine.sleep(5)
-@@ -143,9 +154,16 @@
-       machine.send_key("ctrl-alt-left")
-       machine.succeed("pkill -f lomiri-camera-app")
- 
-+      # Sometimes no camera feed, GStreamer errors out with: CameraBin error: "Failed to allocate required memory."
-+      # Adding more VM memory didn't affect this. Maybe flaky in general?
-+      # Current assumption: Camera access gets requested in a weird/still-in-use state, so sleep abit
-+      machine.sleep(10)
-+
-       with subtest("lomiri camera localisation works"):
-           machine.succeed("env LANG=de_DE.UTF-8 lomiri-camera-app >&2 &")
--          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
-+          # emitted twice
-+          machine.wait_for_console_text("No flash control support")
-+          machine.wait_for_console_text("No flash control support")
-           machine.sleep(10)
-           machine.send_key("alt-f10")
-           machine.sleep(5)
+     with subtest("morph browser localisation works"):
+-        machine.execute("env LANG=de_DE.UTF-8 morph-browser >&2 &")
++        machine.succeed("env LANG=de_DE.UTF-8 morph-browser >&2 &")
++        machine.sleep(10)
++        machine.send_key("alt-f10")
++        machine.sleep(5)
+         machine.wait_for_text(r"Web-Browser|Neuer|Seiten|Lesezeichen")
+         machine.screenshot("morph_localised")
+   '';

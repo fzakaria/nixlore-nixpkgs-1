@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
-Date: Wed, 14 May 2025 17:53:07 +0000
-Message-ID: <344503.c2881068690@nixpkgs.nixlore.dev>
-In-Reply-To: <344503@nixpkgs.nixlore.dev>
-References: <344503@nixpkgs.nixlore.dev>
+Subject: Re: Add programs.chromium.package back?
+Date: Fri, 16 May 2025 17:38:53 +0000
+Message-ID: <344311.c2887322872@nixpkgs.nixlore.dev>
+In-Reply-To: <344311@nixpkgs.nixlore.dev>
+References: <344311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#issuecomment-2881068690
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344311#issuecomment-2887322872
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@remyvv merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+https://github.com/NixOS/nixpkgs/pull/394028 is trying to fix this

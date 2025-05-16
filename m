@@ -1,15 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.2.1 -> 2.3.0
-Date: Fri, 16 May 2025 15:24:34 +0000
-Message-ID: <407639.merged.1747409074@nixpkgs.nixlore.dev>
-In-Reply-To: <407639@nixpkgs.nixlore.dev>
-References: <407639@nixpkgs.nixlore.dev>
+Subject: Re: chickenPackages.chickenEggs: meta.homepage is unreachable
+Date: Fri, 16 May 2025 15:25:50 +0000
+Message-ID: <407648.c2887044946@nixpkgs.nixlore.dev>
+In-Reply-To: <407648@nixpkgs.nixlore.dev>
+References: <407648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407639
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407648#issuecomment-2887044946
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfc295362635e1952958788cf94142afa60e485e.
+The endpoint used for updating the packages,
+(https://code.call-cc.org/cgi-bin/gitweb.cgi?p=eggs-5-latest.git;a=snapshot;h=master;sf=tgz)
+is also unreachable, but in https://github.com/NixOS/nixpkgs/pull/403258 the package set was updated seemingly without encountering issues with the endpoint.
+Maybe I'm just missing something.

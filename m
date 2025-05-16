@@ -1,29 +1,30 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Fri, 16 May 2025 00:14:11 +0000
-Message-ID: <402399.rc2092127517@nixpkgs.nixlore.dev>
-In-Reply-To: <402399.rc2091554465@nixpkgs.nixlore.dev>
-References: <402399@nixpkgs.nixlore.dev> <402399.rc2091554465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dumpvdl2: init at 2.4.0
+Date: Fri, 16 May 2025 03:59:25 +0000
+Message-ID: <402481.rc2092278976@nixpkgs.nixlore.dev>
+In-Reply-To: <402481.rc2090982433@nixpkgs.nixlore.dev>
+References: <402481@nixpkgs.nixlore.dev> <402481.rc2090982433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#discussion_r2092127517
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402481#discussion_r2092278976
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -138,20 +154,11 @@ in
+> diff --git a/pkgs/by-name/du/dumpvdl2/package.nix b/pkgs/by-name/du/dumpvdl2/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> -              --set-default 'DIRENV_CONFIG' '/etc/direnv'
-> -            rm -rf "$out/share/fish"
-> -          '';
-> -        })
-> +        cfg.finalPackage
->        ];
->  
-> +      variables.DIRENV_CONFIG = "/etc/direnv";
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/szpajder/dumpvdl2";
+> +    description = "VDL Mode 2 message decoder and protocol analyzer";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = with lib.platforms; linux ++ darwin;
+> +    maintainers = [ lib.maintainers.mafo ];
 
-This is a partial reversion of #398717. this is the existing state of the direnv module in nixos. except it actually works. the direnv module currently does not work at all.
-
-ideally eventually someone could PR to direnv upstream to set `/etc/direnv` to be looked for by default along with the current default config locaion
+```suggestion
+    maintainers = [ lib.maintainers.mafo ];
+    mainProgram = "dumpvdl2";
+```

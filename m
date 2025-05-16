@@ -1,36 +1,49 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] microsoft-edge: 136.0.3240.64 -> 136.0.3240.76
-Date: Fri, 16 May 2025 12:39:21 +0000
-Message-ID: <407614.patch.75500d4f1a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: remove zanculmarktum
+Date: Fri, 16 May 2025 12:39:22 +0000
+Message-ID: <407614.patch.85c70ac44f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <407614@nixpkgs.nixlore.dev>
 References: <407614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407614/commits/75500d4f1a1e62df4939f1702aea338109711377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407614/commits/85c70ac44f2e06818201f211e9ccf5578b2a5379
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/pull/402413#issuecomment-2886577999
 ---
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix            | 6 ------
+ pkgs/by-name/mi/microsoft-edge/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e3f77dbbb64..45f4ac77d620 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27290,12 +27290,6 @@
+     githubId = 5986078;
+     name = "Zunway Liang";
+   };
+-  zanculmarktum = {
+-    name = "Azure Zanculmarktum";
+-    email = "zanculmarktum@gmail.com";
+-    github = "zanculmarktum";
+-    githubId = 16958511;
+-  };
+   zane = {
+     name = "Zane van Iperen";
+     email = "zane@zanevaniperen.com";
 diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 6f141de7474f..17f44e3b99a7 100644
+index 17f44e3b99a7..2a98eabf0032 100644
 --- a/pkgs/by-name/mi/microsoft-edge/package.nix
 +++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -174,11 +174,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "136.0.3240.64";
-+  version = "136.0.3240.76";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-zyoupNdtXK5mvI5oyp9AJVrWwYlMKOVaaBOnDOjHO0o=";
-+    hash = "sha256-biNM1exJ/xUcmhZjH7ZcFF9cYVqsPavbbtsJnRVlyFo=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+@@ -284,7 +284,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.unfree;
+     mainProgram = "microsoft-edge";
+     maintainers = with lib.maintainers; [
+-      zanculmarktum
+       kuwii
+       rhysmdnz
+     ];

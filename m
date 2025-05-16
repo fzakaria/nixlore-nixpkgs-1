@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.oauth{,2}: drop
-Date: Fri, 16 May 2025 21:42:40 +0000
-Message-ID: <407672.rc2093705978@nixpkgs.nixlore.dev>
-In-Reply-To: <407672.patch.a68fe273e7d6@nixpkgs.nixlore.dev>
-References: <407672@nixpkgs.nixlore.dev> <407672.patch.a68fe273e7d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 3.2.422 -> 3.2.424
+Date: Fri, 16 May 2025 21:42:44 +0000
+Message-ID: <407708.merged.1747431764@nixpkgs.nixlore.dev>
+In-Reply-To: <407708@nixpkgs.nixlore.dev>
+References: <407708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407672#discussion_r2093705978
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407708
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10167,8 +10167,6 @@ self: super: with self; {
->  
->    oath = callPackage ../development/python-modules/oath { };
->  
-> -  oauth = callPackage ../development/python-modules/oauth { };
-> -
->    oauth2 = callPackage ../development/python-modules/oauth2 { };
-
-This one also implements OAuth 1.0.
+Merged into master as dbfb73c11923729fcb6965ddca27a9738db27714.

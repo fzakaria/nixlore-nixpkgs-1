@@ -1,31 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerca: init at 0-unstable-2025-05-10
-Date: Fri, 16 May 2025 09:16:48 +0000
-Message-ID: <405743.rc2092675280@nixpkgs.nixlore.dev>
-In-Reply-To: <405743.patch.c0f2d8c5514a@nixpkgs.nixlore.dev>
-References: <405743@nixpkgs.nixlore.dev> <405743.patch.c0f2d8c5514a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.13.1 -> 5.14.3
+Date: Fri, 16 May 2025 09:19:13 +0000
+Message-ID: <405944.c2886145210@nixpkgs.nixlore.dev>
+In-Reply-To: <405944@nixpkgs.nixlore.dev>
+References: <405944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405743#discussion_r2092675280
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#issuecomment-2886145210
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cerca/package.nix b/pkgs/by-name/ce/cerca/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "cerca";
-> +  version = "unstable-2025-05-06";
-
-```suggestion
-  version = "0-unstable-2025-05-06";
-```
-
-Also commit message
+It was working in the past, at least when I added Darwin support in the derivation

@@ -1,33 +1,33 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-desktop: 1.11.99 -> 1.11.100
-Date: Fri, 16 May 2025 18:57:00 +0000
-Message-ID: <407704.patch.f25948845aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-web: 1.11.99 -> 1.11.100
+Date: Fri, 16 May 2025 18:57:01 +0000
+Message-ID: <407704.patch.c1ef83481f55@nixpkgs.nixlore.dev>
 In-Reply-To: <407704@nixpkgs.nixlore.dev>
 References: <407704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407704/commits/f25948845aba15048f05d9516f94debcbc695d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407704/commits/c1ef83481f55c21a750c406d1a7625928db40a50
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
+ pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 2cf6c048791f..1a72d1488ab6 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+index a795680799a2..2fb0517243dc 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
 @@ -1,7 +1,7 @@
  {
 -  "version" = "1.11.99";
 +  "version" = "1.11.100";
    "hashes" = {
--    "desktopSrcHash" = "sha256-vfbCcRd2vwdH45qDpavSJksU71S3adnK6KYS4jwKUkk=";
--    "desktopYarnHash" = "sha256-AP/qoYiOfq7Etc9TqeNjXM1nAJ1FlgzT2fPIimybeEk=";
-+    "desktopSrcHash" = "sha256-qlKZkBPWcD1eyEetCrIKsSXmodg6DYCmENfY+UT7Khc=";
-+    "desktopYarnHash" = "sha256-wuRAeb4IpA2Ihr3ohaMPvFsaMod4Bg8o9lm8yzStwmk=";
+-    "webSrcHash" = "sha256-yTOvvoTt6HnXq+QFshYjpt0q5hpcR8cjpxgoyBtS2X0=";
+-    "webYarnHash" = "sha256-kgwM1zo7/lRS2g/4fHuT/Z/fExOg6hWAJ7xoKt7vYA8=";
++    "webSrcHash" = "sha256-FiYjWOJ50Vhbs9vgEqK64HTVtwSuy4/BZAkPK4c6DXQ=";
++    "webYarnHash" = "sha256-C1yVJHU9ClTJHQfMLkdZEeRWVVu68eJp2kxnIlLinY8=";
    };
  }

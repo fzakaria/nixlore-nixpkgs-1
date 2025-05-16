@@ -1,23 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ada4a" <ada4a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: remove unneeded dependencies
-Date: Fri, 16 May 2025 21:48:35 +0000
-Message-ID: <407724.c2887732116@nixpkgs.nixlore.dev>
-In-Reply-To: <407724@nixpkgs.nixlore.dev>
-References: <407724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: cargo-public-api: add `rustup` to `buildInputs`
+Date: Fri, 16 May 2025 21:49:10 +0000
+Message-ID: <407570.c2887732827@nixpkgs.nixlore.dev>
+In-Reply-To: <407570@nixpkgs.nixlore.dev>
+References: <407570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407724#issuecomment-2887732116
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407570#issuecomment-2887732827
+X-GitHub-Login: ada4a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails to load over XWayland:
+> I think patching is the best way to go here tbh
 
-```
-Error: os error at /build/ruffle-0-nightly-2025-05-11-vendor/winit-0.30.9/src/platform_impl/linux/mod.rs:787: Failed to load one of xlib's shared libraries
-```
-
-(I'd like to add a NixOS test for this at some point, but oh well.)
-
-I'm also wondering if we can tell with higher certainty that we really don't need the gapps wrapper. I'm running on KDE with the KDE portal so e.g. the file dialog will obviously work just fine without GLib schemas, but there may be a case (say, on an environment like SwayWM, where you won't have env pollution) where some library (a message box library?) tries to invoke GTK and runs afoul of GLib schema issues. Unfortunately, it's quite a PITA to actually find situations like this, especially since env pollution commonly makes things look like they are working when they are not.
+I don't have any idea how such a patch would even work if I'm being honest. Wouldn't it require somehow reading the contents of the `rust-toolchain` file at runtime (`cargo-public-api` can be called on any random Rust project's source) and pulling the correct version of Cargo based on its contents, essentially reimplementing a non-trivial part of rustup's functionality? @winterqt would you happen to know of any examples of something like this having been done before?..

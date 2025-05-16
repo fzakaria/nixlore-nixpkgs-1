@@ -1,27 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
-Date: Fri, 16 May 2025 22:14:18 +0000
-Message-ID: <407718.rc2093731384@nixpkgs.nixlore.dev>
-In-Reply-To: <407718.rc2093696011@nixpkgs.nixlore.dev>
-References: <407718@nixpkgs.nixlore.dev> <407718.rc2093696011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] np2kai: 0.86rev22 -> 0.86rev22-unstable-2024-12-22
+Date: Fri, 16 May 2025 22:14:27 +0000
+Message-ID: <407744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718#discussion_r2093731384
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
-> @@ -1,46 +1,41 @@
-> [...]
-> -  ];
-> -
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> -
-> -  disabledTestPaths = [
-> -    # No need to test the version number
-> -    "cirq_rigetti/_version_test.py"
-> +    numpy_1
+Bot-based backport to `release-25.05`, triggered by a label in #405367.
 
-Based on https://github.com/quantumlib/Cirq/blob/main/cirq-rigetti/cirq_rigetti/deprecation.py, the actual deprecation deadline is 1.6.0. So I'm backing out to building this component as usual.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407744
+base-commit: 2e1496bf8652ff4af4e4d4737277f71e4a4f5cb2

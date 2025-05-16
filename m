@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
-Date: Fri, 16 May 2025 07:10:45 +0000
-Message-ID: <392769.c2885848685@nixpkgs.nixlore.dev>
-In-Reply-To: <392769@nixpkgs.nixlore.dev>
-References: <392769@nixpkgs.nixlore.dev>
+Subject: Re: nixos/binfmt: cannot build NixOS with boot.binfmt.preferStaticEmulators on aarch64
+Date: Fri, 16 May 2025 08:40:27 +0000
+Message-ID: <392673.c2886046774@nixpkgs.nixlore.dev>
+In-Reply-To: <392673@nixpkgs.nixlore.dev>
+References: <392673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2885848685
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392673#issuecomment-2886046774
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any `readFile` from outside the flake inputs will be considered impure. 
-
-Most nix secret management tools like sops-nix store encrypted files in the repo and store, and make the decrypted plaintext versions available in `/run/secrets` with proper permissions at nixos/home-manager profile activation time. Some other secret management tools store encrypted files the git repo, and decrypt them during repo checkout making the secrets readable at evaluation time. The strength and weakness with the latter approach is that any secret read and used at eval time _will_ be written to at least the `.drv` files in the store and become world-readable.
-
-As such, using `readFile` will not achieve your goal of hiding this token from other users on the machine. You may consider trying to punch a hole in the `fetchurl` sandbox to read the file at build time.
+@n8henrie @max06 try this for the libselinux problem https://github.com/Cryolitia/nixos-config/commit/b36b19b872bb7beec0fabe5c00c0af890ca45482#diff-782d3a16aaf6b7b9241503a981a3b987eea9bb3e1b00e3008e803647ad30ff69

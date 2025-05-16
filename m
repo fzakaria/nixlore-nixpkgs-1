@@ -1,29 +1,30 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps2patchelf: init at 1.0.0
-Date: Fri, 16 May 2025 07:48:03 +0000
-Message-ID: <406377.rc2092523505@nixpkgs.nixlore.dev>
-In-Reply-To: <406377.patch.3129e2b389b5@nixpkgs.nixlore.dev>
-References: <406377@nixpkgs.nixlore.dev> <406377.patch.3129e2b389b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaneuraou: init at 8.60
+Date: Fri, 16 May 2025 07:50:16 +0000
+Message-ID: <406363.rc2092526960@nixpkgs.nixlore.dev>
+In-Reply-To: <406363.patch.237f9242d070@nixpkgs.nixlore.dev>
+References: <406363@nixpkgs.nixlore.dev> <406363.patch.237f9242d070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406377#discussion_r2092523505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363#discussion_r2092526960
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ps/ps2patchelf/package.nix b/pkgs/by-name/ps/ps2patchelf/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/ya/yaneuraou/package.nix b/pkgs/by-name/ya/yaneuraou/package.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +
-> +  nugetDeps = ./deps.json;
-> +
-> +  projectFile = "PS2PatchElf/PS2PatchElf.csproj";
-> +
 > +  meta = {
-> +    homepage = "https://github.com/CaptainSwag101/PS2PatchElf/";
-> +    description = "A very basic tool for converting PCSX2 .pnach cheats to game executable patches";
+> +    description = "USI compliant shogi engine";
+> +    homepage = "https://github.com/yaneurao/YaneuraOu";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [
+> +      kachick
+> +    ];
+> +    mainProgram = "YaneuraOu";
 
 ```suggestion
-    description = "Very basic tool for converting PCSX2 .pnach cheats to game executable patches";
+    mainProgram = "YaneuraOu";
+    platforms = lib.platforms.unix;
 ```

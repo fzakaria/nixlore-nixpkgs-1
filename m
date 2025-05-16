@@ -1,47 +1,93 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: fix calendar again after icu77 switch
-Date: Fri, 16 May 2025 06:10:34 +0000
-Message-ID: <407537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: fix calendar again after icu77 switch
+Date: Fri, 16 May 2025 06:10:35 +0000
+Message-ID: <407537.patch.9312c4398cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <407537@nixpkgs.nixlore.dev>
+References: <407537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407537/commits/9312c4398cf365f8f7eed71bb54dbbffb81b2db7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this fixes #407300 (calendar)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/firefox/common.nix    |  2 +-
+ .../mailreaders/thunderbird/packages.nix      | 31 ++++++++++++-------
+ 2 files changed, 20 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407537
-base-commit: 44faf3c6e41a13ba78b5125bb1ccfa0999f187bf
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index f31b0a5f3971..9799f2fcfb8c 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -76,7 +76,7 @@ in
+   gnum4,
+   gtk3,
+   icu73,
+-  icu77,
++  icu77, # if you fiddle with the icu parameters, please check Thunderbird's overrides
+   libGL,
+   libGLU,
+   libevent,
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 662547f917f2..ef37195b69e2 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -5,23 +5,28 @@
+   callPackage,
+   fetchurl,
+   icu73,
++  icu77,
+   fetchpatch2,
+   config,
+ }:
+ 
+ let
+-  icu73' = icu73.overrideAttrs (attrs: {
+-    # standardize vtzone output
+-    # Work around ICU-22132 https://unicode-org.atlassian.net/browse/ICU-22132
+-    # https://bugzilla.mozilla.org/show_bug.cgi?id=1790071
+-    patches = attrs.patches ++ [
+-      (fetchpatch2 {
+-        url = "https://hg.mozilla.org/mozilla-central/raw-file/fb8582f80c558000436922fb37572adcd4efeafc/intl/icu-patches/bug-1790071-ICU-22132-standardize-vtzone-output.diff";
+-        stripLen = 3;
+-        hash = "sha256-MGNnWix+kDNtLuACrrONDNcFxzjlUcLhesxwVZFzPAM=";
+-      })
+-    ];
+-  });
++  patchICU =
++    icu:
++    icu.overrideAttrs (attrs: {
++      # standardize vtzone output
++      # Work around ICU-22132 https://unicode-org.atlassian.net/browse/ICU-22132
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1790071
++      patches = attrs.patches ++ [
++        (fetchpatch2 {
++          url = "https://hg.mozilla.org/mozilla-central/raw-file/fb8582f80c558000436922fb37572adcd4efeafc/intl/icu-patches/bug-1790071-ICU-22132-standardize-vtzone-output.diff";
++          stripLen = 3;
++          hash = "sha256-MGNnWix+kDNtLuACrrONDNcFxzjlUcLhesxwVZFzPAM=";
++        })
++      ];
++    });
++  icu73' = patchICU icu73;
++  icu77' = patchICU icu77;
+ 
+   common =
+     {
+@@ -52,6 +57,7 @@ let
+ 
+       extraPassthru = {
+         icu73 = icu73';
++        icu77 = icu77';
+       };
+ 
+       meta = with lib; {
+@@ -78,6 +84,7 @@ let
+         pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
+ 
+         icu73 = icu73';
++        icu77 = icu77';
+       };
+ 
+ in

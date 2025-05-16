@@ -1,70 +1,19 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkbrr: init at 1.11.0
-Date: Fri, 16 May 2025 18:09:59 +0000
-Message-ID: <407691.patch.2c83accecfa8@nixpkgs.nixlore.dev>
-In-Reply-To: <407691@nixpkgs.nixlore.dev>
-References: <407691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [python3Packages.]uv: Remove dependencies on `cmake` and `pkg-config`
+Date: Fri, 16 May 2025 18:17:07 +0000
+Message-ID: <407665.c2887394261@nixpkgs.nixlore.dev>
+In-Reply-To: <407665@nixpkgs.nixlore.dev>
+References: <407665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407691/commits/2c83accecfa81f56e9afa9e815241711d8ea4e6a
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665#issuecomment-2887394261
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mk/mkbrr/package.nix | 45 +++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/mk/mkbrr/package.nix
+> When adding yourself as maintainer in the same pull request, make a separate commit with the message maintainers: add \<handle\>.
+> Add the commit before those making changes to the package or module. See [Nixpkgs Maintainers](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for details.
 
-diff --git a/pkgs/by-name/mk/mkbrr/package.nix b/pkgs/by-name/mk/mkbrr/package.nix
-new file mode 100644
-index 000000000000..05d1ab72b352
---- /dev/null
-+++ b/pkgs/by-name/mk/mkbrr/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "mkbrr";
-+  version = "1.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "autobrr";
-+    repo = "mkbrr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NTkZKGoJqy7+f8dIIgLVRUQziD8QkcmoV2jEukXCqmM=";
-+  };
-+
-+  vendorHash = "sha256-iczdGnJS70Ze5eZ2gnL511Ecy6Qjp+i4I749eIroRCM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${finalAttrs.version}"
-+    "-X main.buildTime=unknown"
-+  ];
-+
-+  doCheck = true;
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = "version";
-+
-+  meta = {
-+    description = "Tool to create, modify and inspect torrent files";
-+    homepage = "https://github.com/autobrr/mkbrr";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ ambroisie ];
-+    mainProgram = "mkbrr";
-+  };
-+})
+@Prince213 I believe the convention you are referring to is about adding oneself to the maintainer-list.nix, then adding the new handle to the maintainers list of a package.
+The commit conventions clue in on this by requiring a `maintainers:` prefix, and not specifying the package at all, which would be wrong here.

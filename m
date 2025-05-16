@@ -1,23 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Fri, 16 May 2025 18:32:17 +0000
-Message-ID: <407553.rc2093513573@nixpkgs.nixlore.dev>
-In-Reply-To: <407553.rc2093263486@nixpkgs.nixlore.dev>
-References: <407553@nixpkgs.nixlore.dev> <407553.rc2093263486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 2.6.8 -> 2.6.9
+Date: Fri, 16 May 2025 18:38:26 +0000
+Message-ID: <407161.r2847378002@nixpkgs.nixlore.dev>
+In-Reply-To: <407161@nixpkgs.nixlore.dev>
+References: <407161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2093513573
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407161#pullrequestreview-2847378002
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
-> @@ -37,25 +38,29 @@ buildGoModule rec {
->      makeWrapper
->    ];
->  
-> +  # Skip tests that require Ollama
-> +  doCheck = false;
+Approved.
 
-I will see what I can do but it requires ollama to pass all the tests.
+Diff LGTM ✔️
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

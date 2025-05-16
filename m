@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gajim:_2.1.1_=E2=86=92_2.2.0;_pythonPackages.nb?= =?utf-8?q?xmpp:_6.1.1_=E2=86=92_6.2.0?=
-Date: Fri, 16 May 2025 15:05:40 +0000
-Message-ID: <407554.merged.1747407940@nixpkgs.nixlore.dev>
-In-Reply-To: <407554@nixpkgs.nixlore.dev>
-References: <407554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
+Date: Fri, 16 May 2025 15:26:25 +0000
+Message-ID: <407553.rc2093262524@nixpkgs.nixlore.dev>
+In-Reply-To: <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
+References: <407553@nixpkgs.nixlore.dev> <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407554
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2093262524
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27628750ba659084718db99ba6c91e85dcb9aebc.
+> diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
+> @@ -37,25 +38,29 @@ buildGoModule rec {
+> [...]
+>  
+> -  nativeInstallCheckInputs = [
+> -    versionCheckHook
+> -  ];
+> -  versionCheckProgramArg = "--version";
+> -  doInstallCheck = true;
+> +  # Skip version check which tries to run the program (causing HOME issues)
+> +  doInstallCheck = false;
+
+Please restore this part. If it requires `HOME`, you can use `writableTmpDirAsHomeHook`.

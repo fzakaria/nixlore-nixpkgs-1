@@ -1,19 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.klayout: fix darwin build
-Date: Fri, 16 May 2025 13:50:37 +0000
-Message-ID: <407604.c2886787217@nixpkgs.nixlore.dev>
-In-Reply-To: <407604@nixpkgs.nixlore.dev>
-References: <407604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Fri, 16 May 2025 13:50:45 +0000
+Message-ID: <407629.r2846707835@nixpkgs.nixlore.dev>
+In-Reply-To: <407629@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407604#issuecomment-2886787217
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#pullrequestreview-2846707835
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407604`
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,53 +1,50 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-user-share: build in release mode
-Date: Fri, 16 May 2025 20:54:23 +0000
-Message-ID: <407667.c2887659613@nixpkgs.nixlore.dev>
-In-Reply-To: <407667@nixpkgs.nixlore.dev>
-References: <407667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vencord: 1.12.1 -> 1.12.2
+Date: Fri, 16 May 2025 20:56:40 +0000
+Message-ID: <407725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407667#issuecomment-2887659613
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407725
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glancing at loupe, gnome-tour, gnome-podcasts, gnome-robots,
-gnome-decoder, the more common approach seems to be for a project to
-decide cargo options based on `get_option('profile')` & exposing that
-to meson_options.txt.
+Diff: https://github.com/Vendicated/Vencord/compare/v1.12.1...v1.12.2
 
-i'm actually kinda neutral as to the two approaches. i'll look more
-into it over the weekend & open some PR upstream with something that
-lets us drop the 'mesonBuildType = "release"' here though.
+This notably fix custom themes not loading and crashes on `discord-canary`.
 
-On Fri, May 16 2025 at 01:31:34 PM -07:00:00, Jan Tojnar
-***@***.***> wrote:
-> ***@***.**** approved this pull request.
->
-> In pkgs/by-name/gn/gnome-user-share/package.nix
-> <https://github.com/NixOS/nixpkgs/pull/407667#discussion_r2093642209>:
->
-> > @@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "-Dmodules_path=${apacheHttpd}/modules"
->      "-Dsystemduserunitdir=${placeholder "out"}/etc/systemd/user"
->    ];
-> +  mesonBuildType = "release";
-> Hmm, I guess, ideally, cargo would also have plain profile and the
-> build script would detect buildtype=plain and then call cargo build
-> --plain, leaving the rustc optimization-related build flags entirely
-> up to stdenv.
->
-> <https://github.com/GNOME/gnome-user-share/blob/a31d3ca987ed80e223a4003d49063ffdb91a1b17/src/meson.build#L20>
->
-> But I suppose, switching to release is fine, as there is no C code
-> built by Meson in the project, that would be affected.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/407667#pullrequestreview-2847570410>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AZOEHODKCFNCLR4XUEGUM2T26ZDKNAVCNFSM6AAAAAB5JE3HSSVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMZDQNBXGU3TANBRGA>.
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407725
+base-commit: 8ff9f3f4643995271daf91e8ffc73854d8f999cf

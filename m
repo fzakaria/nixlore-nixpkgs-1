@@ -1,15 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zathura: Doesn't open pdf files.
-Date: Fri, 16 May 2025 15:19:05 +0000
-Message-ID: <406988.c2887027307@nixpkgs.nixlore.dev>
-In-Reply-To: <406988@nixpkgs.nixlore.dev>
-References: <406988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed libmsquic build on macOS by avoiding lttng-tools
+Date: Fri, 16 May 2025 15:34:11 +0000
+Message-ID: <406867.r2846992419@nixpkgs.nixlore.dev>
+In-Reply-To: <406867@nixpkgs.nixlore.dev>
+References: <406867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-2887027307
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406867#pullrequestreview-2846992419
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure:  https://github.com/magnetophon/nixosConfig/blob/master/common.nix#L788
+Approved.
+
+Looks good!
+
+Reviewed-by: SohamG <SohamG@users.noreply.github.com>

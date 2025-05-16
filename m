@@ -1,20 +1,29 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?blender:_add_support_for_oneAPI_=E2=80=93_Intel?=
-Date: Fri, 16 May 2025 22:56:33 +0000
-Message-ID: <407755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kserve: 0.15.0 -> 0.15.1
+Date: Fri, 16 May 2025 22:59:40 +0000
+Message-ID: <407752.c2887813691@nixpkgs.nixlore.dev>
+In-Reply-To: <407752@nixpkgs.nixlore.dev>
+References: <407752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407755
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407752#issuecomment-2887813691
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blender has optional support for oneAPI rendering (see https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html#oneapi-intel).
+## `nixpkgs-review` result
 
-It seems the nixpkgs package doesn't currently support this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would love to be able to use my intel gpu to render, tnx in advance
+Command: `nixpkgs-review pr 407752`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/407755
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist

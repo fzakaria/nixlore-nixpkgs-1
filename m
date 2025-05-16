@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_google-chrome_136.0.7103.59_=E2=86=92_136.0?= =?utf-8?q?.7103.113?=
-Date: Fri, 16 May 2025 06:22:44 +0000
-Message-ID: <407502.c2885757161@nixpkgs.nixlore.dev>
-In-Reply-To: <407502@nixpkgs.nixlore.dev>
-References: <407502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amaranth: 0.5.4 -> 0.5.6
+Date: Fri, 16 May 2025 06:26:22 +0000
+Message-ID: <407388.c2885763360@nixpkgs.nixlore.dev>
+In-Reply-To: <407388@nixpkgs.nixlore.dev>
+References: <407388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407502#issuecomment-2885757161
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407388#issuecomment-2885763360
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/407539
+* closes https://github.com/NixOS/nixpkgs/pull/407115

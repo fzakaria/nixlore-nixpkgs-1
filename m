@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dumpvdl2: init at 2.4.0
-Date: Fri, 16 May 2025 04:04:35 +0000
-Message-ID: <402481.merged.1747368275@nixpkgs.nixlore.dev>
-In-Reply-To: <402481@nixpkgs.nixlore.dev>
-References: <402481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryninja-free: 4.2.6455 -> 5.0.7290
+Date: Fri, 16 May 2025 08:17:33 +0000
+Message-ID: <402302.merged.1747383453@nixpkgs.nixlore.dev>
+In-Reply-To: <402302@nixpkgs.nixlore.dev>
+References: <402302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402302
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ae8a2c046d5fa2a52fd63efcfafd9a674f57f20.
+Merged into master as e94eff6c219a7f7d1fb887ecfd68c5c5885d9bcd.

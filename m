@@ -1,61 +1,20 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csend: init at 0.1.1
-Date: Fri, 16 May 2025 10:15:55 +0000
-Message-ID: <407578.patch.071d9f93d150@nixpkgs.nixlore.dev>
-In-Reply-To: <407578@nixpkgs.nixlore.dev>
-References: <407578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libplctag: 2.6.3 -> 2.6.4
+Date: Fri, 16 May 2025 10:16:46 +0000
+Message-ID: <407579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407578/commits/071d9f93d15046c87713f68a14a96da153f86834
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407579
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/by-name/cs/csend/package.nix | 35 +++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/cs/csend/package.nix
+Bot-based backport to `release-24.11`, triggered by a label in #397851.
 
-diff --git a/pkgs/by-name/cs/csend/package.nix b/pkgs/by-name/cs/csend/package.nix
-new file mode 100644
-index 000000000000..7502077cd42b
---- /dev/null
-+++ b/pkgs/by-name/cs/csend/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "csend";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "matthewdeaves";
-+    repo = "csend";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-v0vTdbMquB4xC/8bJ8nlSaRoxUGb0LWiPD344z7ljYA=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    mv build/posix/csend_posix $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Peer-to-peer (P2P) chat application designed to run on both modern POSIX-compliant systems";
-+    longDescription = "A peer-to-peer (P2P) chat application designed to run on both modern POSIX-compliant systems (Linux, macOS) and vintage Classic Macintosh computers (System 7.5.3/MacTCP, built with Retro68). Features UDP-based peer discovery and TCP-based text messaging using a simple custom protocol. Includes Docker support for the POSIX version";
-+    homepage = "https://github.com/matthewdeaves/csend";
-+    # https://github.com/matthewdeaves/csend/issues/44
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ matthewcroughan ];
-+    mainProgram = "csend_posix";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407579
+base-commit: 29f096f6a578de742b08b72db53fb366d9ea4d7c

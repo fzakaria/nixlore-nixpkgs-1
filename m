@@ -1,29 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
-Date: Fri, 16 May 2025 12:55:14 +0000
-Message-ID: <407423.rc2092995047@nixpkgs.nixlore.dev>
-In-Reply-To: <407423.patch.11ef0602b0a7@nixpkgs.nixlore.dev>
-References: <407423@nixpkgs.nixlore.dev> <407423.patch.11ef0602b0a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 136.0.7103.59 -> 136.0.7103.113
+Date: Fri, 16 May 2025 12:58:32 +0000
+Message-ID: <407539.c2886653510@nixpkgs.nixlore.dev>
+In-Reply-To: <407539@nixpkgs.nixlore.dev>
+References: <407539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2092995047
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407539#issuecomment-2886653510
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/twomemo/default.nix b/pkgs/development/python-modules/twomemo/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    omemo
-> +    x3dh
-> +    xeddsa
-> +    protobuf
-> +    typing-extensions
-> +  ];
-> +
-> +  optional-dependencies = [
+> > Did you test this? :)
+> 
+> We usually verify whether it launches or not. That much is sufficient for this package.
 
-```suggestion
-  optional-dependencies.xml = [
-```
+I have no idea if that was the case here, as the PR template was not filled in.

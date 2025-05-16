@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.huaweicloud: 1.74.0 -> 1.74.1
-Date: Fri, 16 May 2025 21:37:43 +0000
-Message-ID: <407737.patch.46d1d3df2367@nixpkgs.nixlore.dev>
-In-Reply-To: <407737@nixpkgs.nixlore.dev>
-References: <407737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-formatter: 0.2.1 -> 0.3.0
+Date: Fri, 16 May 2025 21:38:04 +0000
+Message-ID: <407643.r2847661886@nixpkgs.nixlore.dev>
+In-Reply-To: <407643@nixpkgs.nixlore.dev>
+References: <407643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407737/commits/46d1d3df23674e70a3c6f60a149bafbbbce71629
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407643#pullrequestreview-2847661886
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d48b715ff3c7..b9ece2d41be7 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -615,11 +615,11 @@
-     "vendorHash": "sha256-SsEWNIBkgcdTlSrB4hIvRmhMv2eJ2qQaPUmiN09A+NM="
-   },
-   "huaweicloud": {
--    "hash": "sha256-0gDA6Ndc6LmRfqcujnNRf/vZpb6Bf/GV/1mXf0GWFtY=",
-+    "hash": "sha256-kNXlCtc1x9FWC5edeIv46QWCnDS2ET1Stdzn8WCkCLQ=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.74.0",
-+    "rev": "v1.74.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,31 +1,20 @@
-From: "jab" <jab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: git-jump
-Date: Fri, 16 May 2025 21:20:18 +0000
-Message-ID: <407733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] newlib: Apply patch to fix targeting MIPS
+Date: Fri, 16 May 2025 21:22:26 +0000
+Message-ID: <407734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407733
-X-GitHub-Login: jab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-25.05`, triggered by a label in #407132.
 
-Improved navigation between Git branches
-
-**Metadata**
-
-* source URL: https://github.com/mykolaharmash/git-jump
-* license: mit
-* platforms: unix, linux, darwin
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/407733
+GitHub: https://github.com/NixOS/nixpkgs/pull/407734
+base-commit: 2e1496bf8652ff4af4e4d4737277f71e4a4f5cb2

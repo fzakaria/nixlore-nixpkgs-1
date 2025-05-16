@@ -1,29 +1,19 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pykrige: init at 1.7.2
-Date: Thu, 15 May 2025 17:06:57 +0000
-Message-ID: <391955.c2884515551@nixpkgs.nixlore.dev>
-In-Reply-To: <391955@nixpkgs.nixlore.dev>
-References: <391955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix kmscon module
+Date: Fri, 16 May 2025 07:31:11 +0000
+Message-ID: <391574.c2885892154@nixpkgs.nixlore.dev>
+In-Reply-To: <391574@nixpkgs.nixlore.dev>
+References: <391574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391955#issuecomment-2884515551
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-2885892154
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm gonna get to do some testing and I'll report back.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I guess we **do** need to set the seat to master, although this should also support multiple seats?
 
-Command: `nixpkgs-review pr 391955`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pykrige
-- python312Packages.pykrige.dist
-- python313Packages.pykrige
-- python313Packages.pykrige.dist
+I should also make the hwAccel option actually work

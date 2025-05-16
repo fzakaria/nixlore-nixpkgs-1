@@ -1,38 +1,24 @@
-From: "Arsenii Zorin" <me@wrb.bz>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2025.4.0 -> 2025.5.0
-Date: Fri, 16 May 2025 07:12:53 +0000
-Message-ID: <407543.patch.1c4eeef58a24@nixpkgs.nixlore.dev>
-In-Reply-To: <407543@nixpkgs.nixlore.dev>
-References: <407543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Add option for password unlock retries + fix annoying issue
+Date: Fri, 16 May 2025 07:15:19 +0000
+Message-ID: <407078.c2885857976@nixpkgs.nixlore.dev>
+In-Reply-To: <407078@nixpkgs.nixlore.dev>
+References: <407078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407543/commits/1c4eeef58a24c2914829905d6ba4f0e8a9c18240
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407078#issuecomment-2885857976
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflared/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm talking about "not being able to reach emergency mode at all without editing cmdline", because we set tries=0, deviating from the defaults users would expect.
 
-diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
-index 6099d7ac2d46..76c098576006 100644
---- a/pkgs/by-name/cl/cloudflared/package.nix
-+++ b/pkgs/by-name/cl/cloudflared/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2025.4.0";
-+  version = "2025.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     tag = version;
--    hash = "sha256-PKF7wP/ueLLhV8k3nMUm/c5fkg+7CwRf1oLnx0qbcA0=";
-+    hash = "sha256-ZnkE9x4A9HoiSXzvYuzyW/dH08r0aJUk/q6gFVgtTjk=";
-   };
- 
-   vendorHash = null;
+And the greater proportion of users who have no idea about systemd will be **baffled** about the fact that they have to put their password right in 3 tries or else they have to reboot.
+
+This specific "quirk" (default behavior) has been grinding my gears for quite a while. I really don't like the appeal to default behavior, since not only it doesn't match the behavior with scripted initrd, it only causes confusion and frustration since this is not what the user would expect when unlocking their system in almost every single distro out there.
+
+And besides, it only sets a limit on attempts. It's only going to be useful for optional drives and if you want to unlock a machine remotely through a password (to limit bruteforce attacks, this is the only good usecase I can think of).
+
+
+If you want, we can compromise on a general attribute that, if set, will append `tries=X` to all disks. I just find this to be an avoidable issue to the greater majority of users since, again, all `tries=X ` does is make it fail if you go over an X amount of tries (except if X is 0, then it's infinite.)

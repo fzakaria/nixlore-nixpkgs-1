@@ -1,36 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "uncenter" <uncenter@uncenter.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udevCheckHook: init
+Subject: [PATCH 1/1] qsv: remove uncenter from maintainers
 Date: Fri, 16 May 2025 14:18:16 +0000
-Message-ID: <407629.r2846786279@nixpkgs.nixlore.dev>
-In-Reply-To: <407629@nixpkgs.nixlore.dev>
-References: <407629@nixpkgs.nixlore.dev>
+Message-ID: <407638.patch.b8c415e300e4@nixpkgs.nixlore.dev>
+In-Reply-To: <407638@nixpkgs.nixlore.dev>
+References: <407638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#pullrequestreview-2846786279
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407638/commits/b8c415e300e4f4432d20b8ef60f526f065fe69b1
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the shellcheck output:
+---
+ pkgs/by-name/qs/qsv/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-```
-❯ shellcheck pkgs/by-name/ud/udevCheckHook/hook.sh
-
-In pkgs/by-name/ud/udevCheckHook/hook.sh line 1:
-udevCheckHook() {
-^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.
-
-
-In pkgs/by-name/ud/udevCheckHook/hook.sh line 9:
-        if [ -d "${!outputBin}/$path/udev/rules.d" ]; then
-                 ^-----------^ SC2154 (warning): outputBin is referenced but not assigned.
-
-For more information:
-  https://www.shellcheck.net/wiki/SC2148 -- Tips depend on target shell and y...
-  https://www.shellcheck.net/wiki/SC2154 -- outputBin is referenced but not a...
-```
-
-Perhaps we could ignore[^1] those two issues with a comment?
-
-[^1]: https://github.com/koalaman/shellcheck/wiki/Ignore
+diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
+index 72a4cec72e4e..ee71ee3cd512 100644
+--- a/pkgs/by-name/qs/qsv/package.nix
++++ b/pkgs/by-name/qs/qsv/package.nix
+@@ -72,7 +72,6 @@ rustPlatform.buildRustPackage {
+     ];
+     maintainers = with lib.maintainers; [
+       detroyejr
+-      uncenter
+     ];
+   };
+ }

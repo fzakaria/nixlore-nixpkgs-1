@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.awkward: 2.8.1 -> 2.8.2
-Date: Fri, 16 May 2025 01:47:12 +0000
-Message-ID: <403892.c2885422049@nixpkgs.nixlore.dev>
-In-Reply-To: <403892@nixpkgs.nixlore.dev>
-References: <403892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.4.0 -> 2025.4.2
+Date: Fri, 16 May 2025 07:13:21 +0000
+Message-ID: <403635.c2885854049@nixpkgs.nixlore.dev>
+In-Reply-To: <403635@nixpkgs.nixlore.dev>
+References: <403635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403892#issuecomment-2885422049
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403635#issuecomment-2885854049
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, thanks for all the great work.
+Closed in favor of #407543

@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.rocq-elpi: 2.5.1 -> 2.5.2
-Date: Fri, 16 May 2025 16:34:48 +0000
-Message-ID: <407042.merged.1747413288@nixpkgs.nixlore.dev>
-In-Reply-To: <407042@nixpkgs.nixlore.dev>
-References: <407042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Fri, 16 May 2025 16:43:41 +0000
+Message-ID: <406725.rc2093374096@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.rc2093238279@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.rc2093238279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407042
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2093374096
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b965e4c283060415956ccd39eee4ca34a6a56cf8.
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +              })
+> +            ]
+> +          );
+> +      });
+> +    })
+> +  ];
+> +in
+> +buildGoModule rec {
+
+Please use finalattrs pattern. There's no need of let in.

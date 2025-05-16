@@ -1,15 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] finalmouse-udev-rules: init package
-Date: Fri, 16 May 2025 09:56:45 +0000
-Message-ID: <404038.c2886248562@nixpkgs.nixlore.dev>
-In-Reply-To: <404038@nixpkgs.nixlore.dev>
-References: <404038@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 09:57:55 +0000
+Message-ID: <404038.rc2092744492@nixpkgs.nixlore.dev>
+In-Reply-To: <404038.patch.24234fde08a2@nixpkgs.nixlore.dev>
+References: <404038@nixpkgs.nixlore.dev> <404038.patch.24234fde08a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404038#issuecomment-2886248562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404038#discussion_r2092744492
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But there's a hash mismatch in ofborg log below
+> diff --git a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  meta = {
+> +    homepage = "https://github.com/teamfinalmouse/xpanel-linux-permissions";
+> +    description = "udev rules that give NixOS permission to communicate with Finalmouse mice";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      emilia
+> +    ];
+
+missing mainProgram

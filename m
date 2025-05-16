@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.19.3 -> 2.20.0
-Date: Fri, 16 May 2025 09:42:35 +0000
-Message-ID: <407379.c2886212582@nixpkgs.nixlore.dev>
-In-Reply-To: <407379@nixpkgs.nixlore.dev>
-References: <407379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Feat/build deno package
+Date: Fri, 16 May 2025 09:44:20 +0000
+Message-ID: <407434.c2886216980@nixpkgs.nixlore.dev>
+In-Reply-To: <407434@nixpkgs.nixlore.dev>
+References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407379#issuecomment-2886212582
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#issuecomment-2886216980
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pg 14 support was removed
+Yes, and there are a couple of examples where we include rendered comments from library functions into the manual, it needs a very few lines of wiring it up. But only if you're interested taking the little detour. Having documentation at the level of detail you provide is already awesome.

@@ -1,88 +1,47 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.oauth2: drop
-Date: Fri, 16 May 2025 16:33:14 +0000
-Message-ID: <407672.patch.a68fe273e7d6@nixpkgs.nixlore.dev>
-In-Reply-To: <407672@nixpkgs.nixlore.dev>
-References: <407672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leanify: unstable-2023-12-17 -> unstable-2025-05-20
+Date: Fri, 16 May 2025 16:36:00 +0000
+Message-ID: <407673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407672/commits/a68fe273e7d6b190106b504483c2f758668accfa
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407673
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/oauth2/default.nix         | 36 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/oauth2/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/oauth2/default.nix b/pkgs/development/python-modules/oauth2/default.nix
-deleted file mode 100644
-index 17ea759ce4f5..000000000000
---- a/pkgs/development/python-modules/oauth2/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  httplib2,
--  mock,
--  coverage,
--}:
--
--buildPythonPackage rec {
--  pname = "oauth2";
--  version = "1.9.0.post1";
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "c006a85e7c60107c7cc6da1b184b5c719f6dd7202098196dfa6e55df669b59bf";
--  };
--
--  propagatedBuildInputs = [ httplib2 ];
--  buildInputs = [
--    mock
--    coverage
--  ];
--
--  # ServerNotFoundError: Unable to find the server at oauth-sandbox.sevengoslings.net
--  doCheck = false;
--
--  meta = with lib; {
--    homepage = "https://github.com/simplegeo/python-oauth2";
--    description = "Library for OAuth version 1.0";
--    license = licenses.mit;
--    maintainers = [ ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 29a578cba2fe..7495d070048a 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -456,6 +456,7 @@ mapAliases ({
-   Nuitka = nuitka; # added 2023-02-19
-   ntlm-auth = throw "ntlm-auth has been removed, because it relies on the md4 implementation provided by openssl. Use pyspnego instead.";
-   oauth = throw "oauth has been removed as it is unmaintained"; # added 2025-05-16
-+  oauth2 = throw "oauth2 has been removed as it is unmaintained"; # added 2025-05-16
-   openai-triton = triton; # added 2024-07-18
-   openai-triton-bin = triton-bin; # added 2024-07-18
-   openai-triton-cuda = triton-cuda; # added 2024-07-18
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2a8513d801c..e2ba708833a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10167,8 +10167,6 @@ self: super: with self; {
- 
-   oath = callPackage ../development/python-modules/oath { };
- 
--  oauth2 = callPackage ../development/python-modules/oauth2 { };
--
-   oauth2client = callPackage ../development/python-modules/oauth2client { };
- 
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+Update leanify to latest commit (mostly dependency updates since last version).
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407673
+base-commit: 9e966b4c32b48a3bc044368cd271a27d5dde6ba2

@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: thunderbird: Calendar does not work
-Date: Fri, 16 May 2025 14:19:23 +0000
-Message-ID: <407300.c2886859432@nixpkgs.nixlore.dev>
-In-Reply-To: <407300@nixpkgs.nixlore.dev>
-References: <407300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-q-cli: 1.9.1 -> 1.10.0
+Date: Fri, 16 May 2025 14:19:24 +0000
+Message-ID: <407535.merged.1747405164@nixpkgs.nixlore.dev>
+In-Reply-To: <407535@nixpkgs.nixlore.dev>
+References: <407535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407300#issuecomment-2886859432
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407535
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, there is a meta question of if we should continue using "upstream" ICU with patches which is not officially supported or we should just use Mozilla's (soft) fork.
+Merged into master as 04d6d96682f0c802398472657de4b08cc5c1d4e3.

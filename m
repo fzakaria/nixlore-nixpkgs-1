@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.16.5 -> 3.17.1
-Date: Fri, 16 May 2025 13:29:17 +0000
-Message-ID: <407488.merged.1747402157@nixpkgs.nixlore.dev>
-In-Reply-To: <407488@nixpkgs.nixlore.dev>
-References: <407488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sv2v: fix build and enable
+Date: Fri, 16 May 2025 13:29:26 +0000
+Message-ID: <407367.merged.1747402166@nixpkgs.nixlore.dev>
+In-Reply-To: <407367@nixpkgs.nixlore.dev>
+References: <407367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407488
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407367
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594385602883662430e0f05e27da933a1c3ab961.
+Merged into master as bc33919e63d6a69c19aea5cc850498bccaf1be97.

@@ -1,15 +1,15 @@
-From: "wgordon17" <wgordon17@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jinja2-git-dir: init at 0.5.0
-Date: Fri, 16 May 2025 00:28:53 +0000
-Message-ID: <406748.c2885338143@nixpkgs.nixlore.dev>
-In-Reply-To: <406748@nixpkgs.nixlore.dev>
-References: <406748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinit: 0.19.3 -> 0.19.4
+Date: Fri, 16 May 2025 01:22:50 +0000
+Message-ID: <406904.merged.1747358570@nixpkgs.nixlore.dev>
+In-Reply-To: <406904@nixpkgs.nixlore.dev>
+References: <406904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#issuecomment-2885338143
-X-GitHub-Login: wgordon17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406904
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolutely! Apologies for my impatience 😞 Very grateful for all that y'all do 🎉
+Merged into master as 3ba14a2f039559b74b7aab06d79a368630fd9fc4.

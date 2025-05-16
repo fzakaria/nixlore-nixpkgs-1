@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Fri, 16 May 2025 01:29:11 +0000
-Message-ID: <401723.c2885402982@nixpkgs.nixlore.dev>
-In-Reply-To: <401723@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spamassassin
+Date: Fri, 16 May 2025 06:01:06 +0000
+Message-ID: <401737.c2885719800@nixpkgs.nixlore.dev>
+In-Reply-To: <401737@nixpkgs.nixlore.dev>
+References: <401737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#issuecomment-2885402982
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-2885719800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My interpretation of "breaking changes" for the release is changes that break other packages. If nixpkgs-review is happy and any passthru.tests pass, there's nothing "broken" about it.
+It failed again: https://hydra.nixos.org/build/297018567
 
-What was meant by breaking is a change in the program that breaks the user's current workflow, not that the package is broken. The tests will not reflect a breaking change because they do not cover every possible use case/workflow.
+(And it failed for me locally with the same test set: `Failed tests:  2, 4-5, 7-9`. I keep re-building to see if/how flaky it is: 7/7 builds failing.)

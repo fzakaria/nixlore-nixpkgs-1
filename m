@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.restore: 25.2.7-unstable-2025-04-04 -> 25.2.7-unstable-2025-04-24
-Date: Fri, 16 May 2025 13:35:34 +0000
-Message-ID: <407565.merged.1747402534@nixpkgs.nixlore.dev>
-In-Reply-To: <407565@nixpkgs.nixlore.dev>
-References: <407565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen: 5.0.0 -> 5.0.1
+Date: Fri, 16 May 2025 13:38:19 +0000
+Message-ID: <407576.r2846672105@nixpkgs.nixlore.dev>
+In-Reply-To: <407576@nixpkgs.nixlore.dev>
+References: <407576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407565
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407576#pullrequestreview-2846672105
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0658f2a6bfab0c7bb4b4bbfddcc0804e0c30cdb.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,28 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: Add openusd plugin
-Date: Fri, 16 May 2025 10:53:54 +0000
-Message-ID: <407347.rc2092824576@nixpkgs.nixlore.dev>
-In-Reply-To: <407347.patch.9f25810cd546@nixpkgs.nixlore.dev>
-References: <407347@nixpkgs.nixlore.dev> <407347.patch.9f25810cd546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paho-mqtt-cpp: 1.5.2 -> 1.5.3
+Date: Fri, 16 May 2025 11:01:29 +0000
+Message-ID: <407551.r2846293402@nixpkgs.nixlore.dev>
+In-Reply-To: <407551@nixpkgs.nixlore.dev>
+References: <407551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347#discussion_r2092824576
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407551#pullrequestreview-2846293402
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-> @@ -17,6 +20,7 @@
->    fontconfig,
->    withManual ? !stdenv.hostPlatform.isDarwin,
->    withPythonBinding ? false,
-> +  withUsd ? true,
+Approved.
 
-```suggestion
-  withUsd ? openusd.meta.available,
-```
-
-considering it [takes 1h to build](https://hydra.nixos.org/build/297077604) it is no fun when it is broken. I have a vague memory of it being broken for some stretch of time as well.
-
-not a blocker
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

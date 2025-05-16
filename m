@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.migrant-{core,sqlite-simple,hdbc,postgresql-simple}: unbreak
-Date: Fri, 16 May 2025 13:26:34 +0000
-Message-ID: <407430.c2886725561@nixpkgs.nixlore.dev>
-In-Reply-To: <407430@nixpkgs.nixlore.dev>
-References: <407430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-q-cli: 1.9.1 -> 1.10.0
+Date: Fri, 16 May 2025 13:26:36 +0000
+Message-ID: <407535.r2846637644@nixpkgs.nixlore.dev>
+In-Reply-To: <407535@nixpkgs.nixlore.dev>
+References: <407535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407430#issuecomment-2886725561
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407535#pullrequestreview-2846637644
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like postgresqlTestHook provides a single database which it expects the tests to use, whereas migrant-postgresql-simple itself tries to create a new database (with a random name) for each test case in the suite. I don't think it is feasible to patch this on the Nix side here, and for the sake of unbreaking the package I propose dontChecking it. Sounds good?
+Changes requested.
 
-cc @wolfgangwalther
+Please reformat the commits correctly so I can merge this.

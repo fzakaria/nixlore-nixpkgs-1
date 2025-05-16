@@ -1,50 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JS (normalc/ea)" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parabolic: patch executable paths
-Date: Fri, 16 May 2025 18:30:02 +0000
-Message-ID: <407695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parabolic: patch out bypassing wrapped executables
+Date: Fri, 16 May 2025 18:30:03 +0000
+Message-ID: <407695.patch.e67aaa327a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <407695@nixpkgs.nixlore.dev>
+References: <407695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407695/commits/e67aaa327a4dbeca5c0384c320400e12a887acb9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves issue #406983 when launching the application from its desktop icon and does so by patching the source files to point towards the wrapped executable instead of the executable under `$out/lib` in the GNOME version.
+Resolves #406983.
 
-~~The Qt version of the application is still currently non-functional which is something that should be addressed in #407480. This separate PR isolates the wrapping issue from that in case a better solution is found in the #407480~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (only for GNOME)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Seth Flynn <getchoo@tuta.io>
 ---
+ pkgs/by-name/pa/parabolic/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407695
-base-commit: b17f634172907e996e04a77a9c41b3407324f38e
+diff --git a/pkgs/by-name/pa/parabolic/package.nix b/pkgs/by-name/pa/parabolic/package.nix
+index 093e8f024ba2..4f7c4b109e7b 100644
+--- a/pkgs/by-name/pa/parabolic/package.nix
++++ b/pkgs/by-name/pa/parabolic/package.nix
+@@ -40,6 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-B8/e5urhy5tAgHNd/PR3HlNQd0M0CxgC56nArFGlQ9c=";
+   };
+ 
++  # Patches desktop file/dbus service bypassing wrapped executable
++  postPatch = ''
++    substituteInPlace "resources/linux/org.nickvision.tubeconverter.desktop.in" \
++      --replace-fail "@CMAKE_INSTALL_FULL_LIBDIR@/@PROJECT_NAME@/@OUTPUT_NAME@" \
++                     "@PROJECT_NAME@"
++
++    substituteInPlace "resources/linux/org.nickvision.tubeconverter.service.in" \
++      --replace-fail "@CMAKE_INSTALL_FULL_LIBDIR@/@PROJECT_NAME@/@OUTPUT_NAME@" \
++                     "@CMAKE_INSTALL_FULL_BINDIR@/@PROJECT_NAME@"
++  '';
++
+   nativeBuildInputs =
+     [
+       cmake

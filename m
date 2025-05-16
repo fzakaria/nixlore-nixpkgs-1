@@ -1,21 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix search` prints warnings due to deprecated package sets
-Date: Fri, 16 May 2025 17:07:54 +0000
-Message-ID: <407398.c2887265822@nixpkgs.nixlore.dev>
-In-Reply-To: <407398@nixpkgs.nixlore.dev>
-References: <407398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.32 -> 1.33
+Date: Fri, 16 May 2025 17:14:38 +0000
+Message-ID: <407450.r2847220232@nixpkgs.nixlore.dev>
+In-Reply-To: <407450@nixpkgs.nixlore.dev>
+References: <407450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407398#issuecomment-2887265822
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407450#pullrequestreview-2847220232
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest, you could probably just call it like this and call it a day:
-```ShellSession
-$ nix search nixpkgs hello 2>/dev/null
-* legacyPackages.x86_64-linux.hello (2.12.1)
-  Program that produces a familiar, friendly greeting
-[...]
-```
+Approved.
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>

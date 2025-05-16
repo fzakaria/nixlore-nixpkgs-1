@@ -1,64 +1,78 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixosTests.{lomiri-camera-app,morph-browser,teleports}: Fix OCR
-Date: Fri, 16 May 2025 11:51:44 +0000
-Message-ID: <407601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixosTests.lomiri-camera-app: Fix OCR, round 2
+Date: Fri, 16 May 2025 11:51:45 +0000
+Message-ID: <407601.patch.fb195778d6b1@nixpkgs.nixlore.dev>
+In-Reply-To: <407601@nixpkgs.nixlore.dev>
+References: <407601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407601/commits/fb195778d6b129e2b48e3349da2db562a420f0d4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Round 2 >.>…
-
-- `nixosTests.lomiri-camera-app`:
-  The initial submission worked at the time of writing, but on a recent run, OCR got stuck on the QR scanner mode check and output had the following message:
-    ```
-    CameraBin error: "Failed to allocate required memory."
-    ```
-    This error is from GStreamer, presumably when access to the camera was attempted. I've added some maybe-placebo sleeps. Since the error only happened the second time we're launching the app with a valid camera, I'm assuming that we were just badly timing the second camera access. I'm hoping that the additional delay with fix that.
-
-  Also, the messages we were looking for all get printed twice. In the case of `updateViewfinderResolution: For target resolution`, the print amount was… random? Either 2 or 3, not sure why.
-  Look for a different message, and double up all of the checks to make sure we're not finding old ones.
-
-- `nixosTests.morph-browser`:
-  Missed this one in the previous OCR fix round, made it more reliable now.
-
-- `nixosTests.teleports`:
-  Making the app fullscreen actually makes OCR *worse* now, because the background colour gets messed up by one of the preprocessing steps and causes long OCR times.
-  IceWM background got made nicer for OCR, so keep the window at the default size.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/lomiri-camera-app.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407601
-base-commit: adec134fc27c6c2b698125c7ab3c20b864c11e51
+diff --git a/nixos/tests/lomiri-camera-app.nix b/nixos/tests/lomiri-camera-app.nix
+index ec3442966982..811c0b53c9ac 100644
+--- a/nixos/tests/lomiri-camera-app.nix
++++ b/nixos/tests/lomiri-camera-app.nix
+@@ -55,6 +55,8 @@
+ 
+       with subtest("lomiri camera launches"):
+           machine.succeed("lomiri-camera-app >&2 &")
++          # emitted twice
++          machine.wait_for_console_text("updateViewfinderResolution: viewfinder resolutions is not known yet")
+           machine.wait_for_console_text("updateViewfinderResolution: viewfinder resolutions is not known yet")
+           machine.sleep(10)
+           machine.send_key("alt-f10")
+@@ -73,7 +75,9 @@
+ 
+       with subtest("lomiri camera uses camera"):
+           machine.succeed("lomiri-camera-app >&2 &")
+-          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
++          # emitted twice
++          machine.wait_for_console_text("No flash control support")
++          machine.wait_for_console_text("No flash control support")
+           machine.sleep(10)
+           machine.send_key("alt-f10")
+           machine.sleep(5)
+@@ -95,9 +99,16 @@
+       machine.send_key("ctrl-alt-left")
+       machine.succeed("pkill -f lomiri-camera-app")
+ 
++      # Sometimes no camera feed, GStreamer errors out with: CameraBin error: "Failed to allocate required memory."
++      # Adding more VM memory didn't affect this. Maybe flaky in general?
++      # Current assumption: Camera access gets requested in a weird/still-in-use state, so sleep abit
++      machine.sleep(10)
++
+       with subtest("lomiri barcode scanner uses camera"):
+           machine.succeed("lomiri-camera-app --mode=barcode-reader >&2 &")
+-          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
++          # emitted twice
++          machine.wait_for_console_text("No flash control support")
++          machine.wait_for_console_text("No flash control support")
+           machine.sleep(10)
+           machine.send_key("alt-f10")
+           machine.sleep(5)
+@@ -143,9 +154,16 @@
+       machine.send_key("ctrl-alt-left")
+       machine.succeed("pkill -f lomiri-camera-app")
+ 
++      # Sometimes no camera feed, GStreamer errors out with: CameraBin error: "Failed to allocate required memory."
++      # Adding more VM memory didn't affect this. Maybe flaky in general?
++      # Current assumption: Camera access gets requested in a weird/still-in-use state, so sleep abit
++      machine.sleep(10)
++
+       with subtest("lomiri camera localisation works"):
+           machine.succeed("env LANG=de_DE.UTF-8 lomiri-camera-app >&2 &")
+-          machine.wait_for_console_text("updateViewfinderResolution: For target resolution")
++          # emitted twice
++          machine.wait_for_console_text("No flash control support")
++          machine.wait_for_console_text("No flash control support")
+           machine.sleep(10)
+           machine.send_key("alt-f10")
+           machine.sleep(5)

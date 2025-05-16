@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipxe: correct licensing information
-Date: Thu, 15 May 2025 13:42:59 +0000
-Message-ID: <390934.merged.1747316579@nixpkgs.nixlore.dev>
-In-Reply-To: <390934@nixpkgs.nixlore.dev>
-References: <390934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
+Date: Fri, 16 May 2025 17:30:42 +0000
+Message-ID: <390768.c2887307508@nixpkgs.nixlore.dev>
+In-Reply-To: <390768@nixpkgs.nixlore.dev>
+References: <390768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390934
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2887307508
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40a774220dc9f8918141382b6be3fe57dea9be02.
+NixOS 25.11 is Xantusia! 25.05 is now branched off.

@@ -1,17 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [python3Packages.]uv: Remove dependencies on `cmake` and `pkg-config`
-Date: Fri, 16 May 2025 17:41:57 +0000
-Message-ID: <407665.r2847273267@nixpkgs.nixlore.dev>
-In-Reply-To: <407665@nixpkgs.nixlore.dev>
-References: <407665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kexec-tools: Set meta.mainProgram to kexec
+Date: Fri, 16 May 2025 17:47:25 +0000
+Message-ID: <407682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665#pullrequestreview-2847273267
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.11`, triggered by a label in #405362.
 
-Please put the maintainer commit before rest of your changes. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407682
+base-commit: 9c9fc9566fab83a76df10dbc5d62cb30d0f9db6e

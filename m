@@ -1,224 +1,76 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] z3_4_15: rename to z3
-Date: Fri, 16 May 2025 21:01:54 +0000
-Message-ID: <407728.patch.4b9c17e546a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] z3: refactor
+Date: Fri, 16 May 2025 21:01:55 +0000
+Message-ID: <407728.patch.13c6d411e70e@nixpkgs.nixlore.dev>
 In-Reply-To: <407728@nixpkgs.nixlore.dev>
 References: <407728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407728/commits/4b9c17e546a18eeffb0182e95c6d1fbf80cf8720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407728/commits/13c6d411e70ec7f7e17d4ab37c121cdb8187ef71
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/z3/z3/package.nix      | 132 ++++++++++++++++++++++++++--
- pkgs/by-name/z3/z3_4_15/package.nix | 130 ---------------------------
- pkgs/top-level/aliases.nix          |  12 +--
- 3 files changed, 133 insertions(+), 141 deletions(-)
- delete mode 100644 pkgs/by-name/z3/z3_4_15/package.nix
+ pkgs/by-name/z3/z3/package.nix | 63 +++++++++++++++++-----------------
+ 1 file changed, 31 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/by-name/z3/z3/package.nix b/pkgs/by-name/z3/z3/package.nix
-index 035f1fe926bd..d080b8247720 100644
+index d080b8247720..3883b4d3840e 100644
 --- a/pkgs/by-name/z3/z3/package.nix
 +++ b/pkgs/by-name/z3/z3/package.nix
-@@ -1,8 +1,130 @@
--# Note: when updating to a new major version (for now), add an alias to
--# pkgs/top-level/aliases.nix
- {
--  z3_4_15,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  python3,
-+  fixDarwinDylibNames,
-+  nix-update-script,
-+  javaBindings ? false,
-+  ocamlBindings ? false,
-+  pythonBindings ? true,
-+  jdk ? null,
-+  ocaml ? null,
-+  findlib ? null,
-+  zarith ? null,
-+  versionInfo ? {
-+    regex = "^z3-(4\\.[0-9]+\\.[0-9]+)$";
-+    version = "4.15.0";
-+    hash = "sha256-fk3NyV6vIDXivhiNOW2Y0i5c+kzc7oBqaeBWj/JjpTM=";
-+  },
-   ...
--}@args:
-+}:
- 
--z3_4_15.override args
-+assert javaBindings -> jdk != null;
-+assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
+@@ -5,6 +5,8 @@
+   python3,
+   fixDarwinDylibNames,
+   nix-update-script,
++  versionCheckHook,
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "z3";
-+  inherit (versionInfo) version;
-+
-+  src = fetchFromGitHub {
-+    owner = "Z3Prover";
-+    repo = "z3";
-+    rev = "z3-${finalAttrs.version}";
-+    inherit (versionInfo) hash;
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs =
-+    [ python3 ]
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-+    ++ lib.optional javaBindings jdk
-+    ++ lib.optionals ocamlBindings [
-+      ocaml
-+      findlib
-+    ];
-+  propagatedBuildInputs = [ python3.pkgs.setuptools ] ++ lib.optionals ocamlBindings [ zarith ];
-+  enableParallelBuilding = true;
-+
-+  postPatch = lib.optionalString ocamlBindings ''
-+    export OCAMLFIND_DESTDIR=$ocaml/lib/ocaml/${ocaml.version}/site-lib
-+    mkdir -p $OCAMLFIND_DESTDIR/stublibs
-+  '';
-+
-+  configurePhase =
-+    lib.concatStringsSep " " (
-+      [ "${python3.pythonOnBuildForHost.interpreter} scripts/mk_make.py --prefix=$out" ]
-+      ++ lib.optional javaBindings "--java"
-+      ++ lib.optional ocamlBindings "--ml"
-+      ++ lib.optional pythonBindings "--python --pypkgdir=$out/${python3.sitePackages}"
-+    )
-+    + "\n"
-+    + "cd build";
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    make -j $NIX_BUILD_CORES test
-+    ./test-z3 -a
-+  '';
-+
-+  postInstall =
-+    ''
-+      mkdir -p $dev $lib
-+      mv $out/lib $lib/lib
-+      mv $out/include $dev/include
-+    ''
-+    + lib.optionalString pythonBindings ''
-+      mkdir -p $python/lib
-+      mv $lib/lib/python* $python/lib/
-+      ln -sf $lib/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} $python/${python3.sitePackages}/z3/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary}
-+    ''
-+    + lib.optionalString javaBindings ''
-+      mkdir -p $java/share/java
-+      mv com.microsoft.z3.jar $java/share/java
-+      moveToOutput "lib/libz3java.${stdenv.hostPlatform.extensions.sharedLibrary}" "$java"
-+    '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/z3 -version 2>&1 | grep -F "Z3 version $version"
-+  '';
-+
-+  outputs =
-+    [
-+      "out"
-+      "lib"
-+      "dev"
-+      "python"
-+    ]
-+    ++ lib.optional javaBindings "java"
-+    ++ lib.optional ocamlBindings "ocaml";
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs =
-+        [
-+          "--version-regex"
-+          versionInfo.regex
-+        ]
-+        ++ lib.optionals (versionInfo.autoUpdate or null != null) [
-+          "--override-filename"
-+          versionInfo.autoUpdate
-+        ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "High-performance theorem prover and SMT solver";
-+    mainProgram = "z3";
-+    homepage = "https://github.com/Z3Prover/z3";
-+    changelog = "https://github.com/Z3Prover/z3/releases/tag/z3-${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      thoughtpolice
-+      ttuegel
-+      numinit
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/z3/z3_4_15/package.nix b/pkgs/by-name/z3/z3_4_15/package.nix
-deleted file mode 100644
-index d080b8247720..000000000000
---- a/pkgs/by-name/z3/z3_4_15/package.nix
-+++ /dev/null
-@@ -1,130 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  python3,
--  fixDarwinDylibNames,
--  nix-update-script,
--  javaBindings ? false,
--  ocamlBindings ? false,
--  pythonBindings ? true,
--  jdk ? null,
--  ocaml ? null,
--  findlib ? null,
--  zarith ? null,
+   javaBindings ? false,
+   ocamlBindings ? false,
+   pythonBindings ? true,
+@@ -12,11 +14,6 @@
+   ocaml ? null,
+   findlib ? null,
+   zarith ? null,
 -  versionInfo ? {
 -    regex = "^z3-(4\\.[0-9]+\\.[0-9]+)$";
 -    version = "4.15.0";
 -    hash = "sha256-fk3NyV6vIDXivhiNOW2Y0i5c+kzc7oBqaeBWj/JjpTM=";
 -  },
--  ...
--}:
--
--assert javaBindings -> jdk != null;
--assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "z3";
+   ...
+ }:
+ 
+@@ -25,21 +22,21 @@ assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "z3";
 -  inherit (versionInfo) version;
--
--  src = fetchFromGitHub {
--    owner = "Z3Prover";
--    repo = "z3";
--    rev = "z3-${finalAttrs.version}";
++  version = "4.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Z3Prover";
+     repo = "z3";
+     rev = "z3-${finalAttrs.version}";
 -    inherit (versionInfo) hash;
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs =
--    [ python3 ]
++    hash = "sha256-fk3NyV6vIDXivhiNOW2Y0i5c+kzc7oBqaeBWj/JjpTM=";
+   };
+ 
+   strictDeps = true;
+ 
+   nativeBuildInputs =
+     [ python3 ]
 -    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
 -    ++ lib.optional javaBindings jdk
--    ++ lib.optionals ocamlBindings [
--      ocaml
--      findlib
--    ];
--  propagatedBuildInputs = [ python3.pkgs.setuptools ] ++ lib.optionals ocamlBindings [ zarith ];
--  enableParallelBuilding = true;
--
--  postPatch = lib.optionalString ocamlBindings ''
--    export OCAMLFIND_DESTDIR=$ocaml/lib/ocaml/${ocaml.version}/site-lib
--    mkdir -p $OCAMLFIND_DESTDIR/stublibs
--  '';
--
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ]
++    ++ lib.optionals javaBindings [ jdk ]
+     ++ lib.optionals ocamlBindings [
+       ocaml
+       findlib
+@@ -52,20 +49,29 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $OCAMLFIND_DESTDIR/stublibs
+   '';
+ 
 -  configurePhase =
 -    lib.concatStringsSep " " (
 -      [ "${python3.pythonOnBuildForHost.interpreter} scripts/mk_make.py --prefix=$out" ]
@@ -228,47 +80,54 @@ index d080b8247720..000000000000
 -    )
 -    + "\n"
 -    + "cd build";
--
--  doCheck = true;
--  checkPhase = ''
--    make -j $NIX_BUILD_CORES test
--    ./test-z3 -a
--  '';
--
--  postInstall =
--    ''
--      mkdir -p $dev $lib
--      mv $out/lib $lib/lib
--      mv $out/include $dev/include
--    ''
--    + lib.optionalString pythonBindings ''
--      mkdir -p $python/lib
--      mv $lib/lib/python* $python/lib/
--      ln -sf $lib/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} $python/${python3.sitePackages}/z3/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary}
--    ''
--    + lib.optionalString javaBindings ''
--      mkdir -p $java/share/java
--      mv com.microsoft.z3.jar $java/share/java
--      moveToOutput "lib/libz3java.${stdenv.hostPlatform.extensions.sharedLibrary}" "$java"
--    '';
--
--  doInstallCheck = true;
++  configurePhase = ''
++    runHook preConfigure
++
++    ${python3.pythonOnBuildForHost.interpreter} \
++      scripts/mk_make.py \
++      --prefix=$out \
++      ${lib.optionalString javaBindings "--java"} \
++      ${lib.optionalString ocamlBindings "--ml"} \
++      ${lib.optionalString pythonBindings "--python --pypkgdir=$out/${python3.sitePackages}"}
++
++    cd build
++
++    runHook postConfigure
++  '';
+ 
+   doCheck = true;
+   checkPhase = ''
++    runHook preCheck
++
+     make -j $NIX_BUILD_CORES test
+     ./test-z3 -a
++
++    runHook postCheck
+   '';
+ 
+   postInstall =
+@@ -86,9 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   doInstallCheck = true;
 -  installCheckPhase = ''
 -    $out/bin/z3 -version 2>&1 | grep -F "Z3 version $version"
 -  '';
--
--  outputs =
--    [
--      "out"
--      "lib"
--      "dev"
--      "python"
--    ]
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   outputs =
+     [
+@@ -97,20 +101,15 @@ stdenv.mkDerivation (finalAttrs: {
+       "dev"
+       "python"
+     ]
 -    ++ lib.optional javaBindings "java"
 -    ++ lib.optional ocamlBindings "ocaml";
--
--  passthru = {
--    updateScript = nix-update-script {
++    ++ lib.optionals javaBindings [ "java" ]
++    ++ lib.optionals ocamlBindings [ "ocaml" ];
+ 
+   passthru = {
+     updateScript = nix-update-script {
 -      extraArgs =
 -        [
 -          "--version-regex"
@@ -278,43 +137,10 @@ index d080b8247720..000000000000
 -          "--override-filename"
 -          versionInfo.autoUpdate
 -        ];
--    };
--  };
--
--  meta = {
--    description = "High-performance theorem prover and SMT solver";
--    mainProgram = "z3";
--    homepage = "https://github.com/Z3Prover/z3";
--    changelog = "https://github.com/Z3Prover/z3/releases/tag/z3-${finalAttrs.version}";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [
--      thoughtpolice
--      ttuegel
--      numinit
--    ];
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7a7516ccff61..2cd7990ed623 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2032,12 +2032,12 @@ mapAliases {
++      extraArgs = [
++        "--version-regex"
++        "^z3-([0-9]+\\.[0-9]+\\.[0-9]+)$"
++      ];
+     };
+   };
  
-   ### Z ###
- 
--  z3_4_11 = throw "'z3_4_11' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
--  z3_4_12 = throw "'z3_4_12' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
--  z3_4_13 = throw "'z3_4_13' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
--  z3_4_14 = throw "'z3_4_14' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
--  z3_4_8_5 = throw "'z3_4_8_5' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
--  z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Consider using 'z3' or 'z3_4_15'."; # Added 2025-05-17
-+  z3_4_11 = throw "'z3_4_11' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-+  z3_4_12 = throw "'z3_4_12' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-+  z3_4_13 = throw "'z3_4_13' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-+  z3_4_14 = throw "'z3_4_14' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-+  z3_4_8_5 = throw "'z3_4_8_5' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-+  z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-   zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
-   zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
-   zeroadPackages = recurseIntoAttrs {

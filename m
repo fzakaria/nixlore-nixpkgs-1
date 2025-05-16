@@ -1,26 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/.version: Fix version file formatting
-Date: Fri, 16 May 2025 17:54:27 +0000
-Message-ID: <407686.patch.6b782a9ebe2d@nixpkgs.nixlore.dev>
-In-Reply-To: <407686@nixpkgs.nixlore.dev>
-References: <407686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open62541: 1.4.10 -> 1.4.12
+Date: Fri, 16 May 2025 17:56:30 +0000
+Message-ID: <407676.c2887356228@nixpkgs.nixlore.dev>
+In-Reply-To: <407676@nixpkgs.nixlore.dev>
+References: <407676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407686/commits/6b782a9ebe2d0af6df01a0705f7a754a1385e84a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407676#issuecomment-2887356228
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/.version | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/lib/.version b/lib/.version
-index d0df6340623e..115ab7a6a9ae 100644
---- a/lib/.version
-+++ b/lib/.version
-@@ -1 +1 @@
--25.11
-+25.11
-\ No newline at end of file
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407676`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- open62541
+- open62541pp

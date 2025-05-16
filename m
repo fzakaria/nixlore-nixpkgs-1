@@ -1,17 +1,15 @@
-From: "pwnwriter" <pwnwriter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwalk: 0.9.0 -> 0.10.3-dev
-Date: Fri, 16 May 2025 18:51:04 +0000
-Message-ID: <407538.r2847400262@nixpkgs.nixlore.dev>
-In-Reply-To: <407538@nixpkgs.nixlore.dev>
-References: <407538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.19.3 -> 2.20.0
+Date: Fri, 16 May 2025 19:07:50 +0000
+Message-ID: <407379.closed.1747422470@nixpkgs.nixlore.dev>
+In-Reply-To: <407379@nixpkgs.nixlore.dev>
+References: <407379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407538#pullrequestreview-2847400262
-X-GitHub-Login: pwnwriter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407379
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pwnwriter <pwnwriter@users.noreply.github.com>
+Closed without merging.

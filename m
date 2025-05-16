@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zint: split library and GUI
-Date: Fri, 16 May 2025 20:45:22 +0000
-Message-ID: <407308.rc2093658162@nixpkgs.nixlore.dev>
-In-Reply-To: <407308.patch.c866bcb72751@nixpkgs.nixlore.dev>
-References: <407308@nixpkgs.nixlore.dev> <407308.patch.c866bcb72751@nixpkgs.nixlore.dev>
+Subject: Re: A gap between the window title and the window content in Firefox on Plasma 6
+Date: Fri, 16 May 2025 20:46:41 +0000
+Message-ID: <407428.c2887648180@nixpkgs.nixlore.dev>
+In-Reply-To: <407428@nixpkgs.nixlore.dev>
+References: <407428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407308#discussion_r2093658162
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407428#issuecomment-2887648180
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zint-qt/package.nix b/pkgs/by-name/zi/zint-qt/package.nix
-> @@ -8,6 +8,7 @@
->    qt6,
->    versionCheckHook,
->    zlib,
-> +  withGUI ? true,
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "zint";
-
-```suggestion
-  pname = "zint${lib.optionals withGUI "-qt"}";
-```
+Reboot/relog/firefox restart/profile refresh? Very strange.

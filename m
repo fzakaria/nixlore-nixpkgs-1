@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wfview: init at 2.10, {libsForQt5,kdePackages}.qcustomplot: init at 2.1.1
-Date: Fri, 16 May 2025 13:37:33 +0000
-Message-ID: <404699.merged.1747402653@nixpkgs.nixlore.dev>
-In-Reply-To: <404699@nixpkgs.nixlore.dev>
-References: <404699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: use our own esbuild
+Date: Fri, 16 May 2025 15:28:03 +0000
+Message-ID: <404977.merged.1747409283@nixpkgs.nixlore.dev>
+In-Reply-To: <404977@nixpkgs.nixlore.dev>
+References: <404977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404699
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0488dafa81669361d3ba2a84d0b6212edbbf8c6a.
+Merged into master as cc9b9356ac3866ae00577163540fa48fcf81ffe7.

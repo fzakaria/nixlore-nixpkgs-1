@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: fix `meta.outputsToInstall`
-Date: Thu, 15 May 2025 01:27:18 +0000
-Message-ID: <398032.c2881958027@nixpkgs.nixlore.dev>
-In-Reply-To: <398032@nixpkgs.nixlore.dev>
-References: <398032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplctag: 2.6.3 -> 2.6.4
+Date: Fri, 16 May 2025 10:15:35 +0000
+Message-ID: <397851.c2886296576@nixpkgs.nixlore.dev>
+In-Reply-To: <397851@nixpkgs.nixlore.dev>
+References: <397851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398032#issuecomment-2881958027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397851#issuecomment-2886296576
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #407222
+Fixes CVE-2025-1399 and CVE-2025-1400.

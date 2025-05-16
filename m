@@ -1,10 +1,12 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ISSUE_TEMPLATES: update releases following 25.11's branch-off
-Date: Fri, 16 May 2025 18:57:07 +0000
-Message-ID: <407705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ISSUE_TEMPLATES: update releases following 25.11's branch-off
+Date: Fri, 16 May 2025 18:57:08 +0000
+Message-ID: <407705.patch.a169967875b3@nixpkgs.nixlore.dev>
+In-Reply-To: <407705@nixpkgs.nixlore.dev>
+References: <407705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407705/commits/a169967875b3a307d961d5add49f8895a59372d1
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 25.11 is the current unstable, while 25.05 was promoted to stable and 24.11 is on its way to deprecation.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ .github/ISSUE_TEMPLATE/01_bug_report.yml        | 6 +++---
+ .github/ISSUE_TEMPLATE/02_bug_report_darwin.yml | 6 +++---
+ .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml  | 6 +++---
+ .github/ISSUE_TEMPLATE/04_build_failure.yml     | 6 +++---
+ .github/ISSUE_TEMPLATE/05_update_request.yml    | 6 +++---
+ .github/ISSUE_TEMPLATE/06_module_request.yml    | 6 +++---
+ 6 files changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407705
-base-commit: 11e0819a5c2ff8b6e1a060f9b34c2516358930f0
+diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+index 01f1a227f13c..504ff9573d77 100644
+--- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+@@ -34,9 +34,9 @@ body:
+         > If you are using an older version, please update to the latest stable version and check if the issue persists before continuing this bug report.
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+index 16be2865d977..e99882bb3bcc 100644
+--- a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
++++ b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+@@ -34,9 +34,9 @@ body:
+         > If you are using an older version, please update to the latest stable version and check if the issue persists before continuing this bug report.
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+index b285dd11cfb9..d22e9fa7a897 100644
+--- a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
++++ b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+@@ -34,9 +34,9 @@ body:
+         > If you are using an older version, please [update to the latest stable version](https://nixos.org/download) and check if the issue persists before continuing this bug report.
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+index 2dfa1b779a6d..03b4065b2389 100644
+--- a/.github/ISSUE_TEMPLATE/04_build_failure.yml
++++ b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+@@ -35,9 +35,9 @@ body:
+         > If you are purposefully trying to build an ancient version of a package in an older Nixpkgs, please coordinate with the [NixOS Archivists](https://matrix.to/#/#archivists:nixos.org).
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/05_update_request.yml b/.github/ISSUE_TEMPLATE/05_update_request.yml
+index 91944dbd9cf5..0fc3c0cd2362 100644
+--- a/.github/ISSUE_TEMPLATE/05_update_request.yml
++++ b/.github/ISSUE_TEMPLATE/05_update_request.yml
+@@ -35,9 +35,9 @@ body:
+         > If the package has been updated in unstable, but you believe the update should be backported to the stable release of Nixpkgs, please file the '**Request: backport to stable**' form instead.
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/06_module_request.yml b/.github/ISSUE_TEMPLATE/06_module_request.yml
+index 97008b8623e6..bb800bc0e087 100644
+--- a/.github/ISSUE_TEMPLATE/06_module_request.yml
++++ b/.github/ISSUE_TEMPLATE/06_module_request.yml
+@@ -34,9 +34,9 @@ body:
+         > If you are using an older or stable version, please update to the latest **unstable** version and check if the module still does not exist before continuing this request.
+       options:
+         - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
++        - "- Unstable (25.11)"
++        - "- Stable (25.05)"
++        - "- Previous Stable (24.11)"
+       default: 0
+     validations:
+       required: true

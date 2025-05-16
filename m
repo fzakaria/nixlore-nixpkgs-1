@@ -1,43 +1,87 @@
-From: "kmogged" <22965352+kmogged@users.noreply.github.com>
+From: "Sw3d15h-F1s4" <Sw3d15h-F1s4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buckets: 0.75.0 -> 0.80.0
-Date: Fri, 16 May 2025 00:29:41 +0000
-Message-ID: <407486.patch.c6707a68f242@nixpkgs.nixlore.dev>
-In-Reply-To: <407486@nixpkgs.nixlore.dev>
-References: <407486@nixpkgs.nixlore.dev>
+Subject: luminance: No GSettings schemas are installed on the system
+Date: Fri, 16 May 2025 00:31:23 +0000
+Message-ID: <407487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407486/commits/c6707a68f242197bb860ebbcf0be415aeb23548d
-X-GitHub-Login: kmogged
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407487
+X-GitHub-Login: Sw3d15h-F1s4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buckets/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bu/buckets/package.nix b/pkgs/by-name/bu/buckets/package.nix
-index 4a572cf0d0cf..c0e90904add2 100644
---- a/pkgs/by-name/bu/buckets/package.nix
-+++ b/pkgs/by-name/bu/buckets/package.nix
-@@ -18,16 +18,16 @@ let
-     .${system};
- 
-   # Get hash in sri format
--  # nix-prefetch-url <url> | xargs nix hash to-sri --type sha256 --extra-experimental-features nix-command
-+  # nix-prefetch-url <url> | xargs nix hash convert --hash-algo sha256
-   hash =
-     {
--      x86_64-linux = "sha256-Gj/VDsV+ks8bhsFwU47+oBmsYOa0lQMHZeqQ3/IHm9E=";
--      aarch64-linux = "sha256-9pIT7iiarHBtHRdX5lqdfmJLJLMkugqZdprBZm5g1A8=";
-+      x86_64-linux = "sha256-DK5+VT4+OCcJ4Bbv6GGs6R332GMsD1gNEmcz0iaJb1c=";
-+      aarch64-linux = "sha256-Qu2YHGu0EPFaXjlUwJ7On8tOA9rqX/k8UnwADuRxoUk=";
-     }
-     .${system};
- 
-   pname = "buckets";
--  version = "0.75.0";
-+  version = "0.80.0";
-   src = fetchurl {
-     url = "https://github.com/buckets/application/releases/download/v${version}/Buckets-linux-latest-${platform}-${version}.AppImage";
-     inherit hash;
+- Unstable (25.05)
+
+### Describe the bug
+
+Launching luminance's GUI fails. Command line options for luminance still work.
+
+### Steps to reproduce
+
+1. Install luminance via:
+```nix
+environment.systemPackages = [ pkgs.luminance ];
+
+hardware.i2c.enable = true;
+```
+`i2c.enable` is required for ddcutil to function.
+
+2. Launch luminance, get following result:
+```
+(com.sidevesh.Luminance:23175): GLib-GIO-ERROR **: 20:24:45.005: No GSettings schemas are installed on the system
+```
+
+### Expected behaviour
+
+GUI would launch correctly.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+(com.sidevesh.Luminance:23175): GLib-GIO-ERROR **: 20:24:45.005: No GSettings schemas are installed on the system
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.28, NixOS, 25.05 (Warbler), 25.05.20250513.adaa24f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/x9wnkly3k1gkq580m90jjn32q9f05q2v-source`
+
+### Notify maintainers
+
+@getchoo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407487

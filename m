@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rquickshare: fix darwin build
-Date: Fri, 16 May 2025 13:36:31 +0000
-Message-ID: <407529.merged.1747402591@nixpkgs.nixlore.dev>
-In-Reply-To: <407529@nixpkgs.nixlore.dev>
-References: <407529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 2.6.8 -> 2.6.9
+Date: Fri, 16 May 2025 13:36:51 +0000
+Message-ID: <407161.r2846667845@nixpkgs.nixlore.dev>
+In-Reply-To: <407161@nixpkgs.nixlore.dev>
+References: <407161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407529
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407161#pullrequestreview-2846667845
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5599f0b19bae090212d0bca5d912597fa480bf0c.
+Approved.
+
+Diff LGTM - I'll wait for the approval of @anthonyroussel
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

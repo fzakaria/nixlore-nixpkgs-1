@@ -1,50 +1,136 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JS (normalc/ea)" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruffle: remove unneeded dependencies
-Date: Fri, 16 May 2025 20:46:57 +0000
-Message-ID: <407724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruffle: refactor to correct dependencies
+Date: Fri, 16 May 2025 20:46:58 +0000
+Message-ID: <407724.patch.d18a0c4b3616@nixpkgs.nixlore.dev>
+In-Reply-To: <407724@nixpkgs.nixlore.dev>
+References: <407724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407724/commits/d18a0c4b3616e87f2941f2b3ee27ff392e17fad8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR removes unneeded dependencies for ruffle's desktop version. As of this [commit](https://github.com/ruffle-rs/ruffle/commit/c12130a5940fc55fb41b2089a4857f58ec2ed07d) in ruffle, it's more clear that ruffle only requires `alsa-lib` and `udev` development libraries as `buildInputs` for Linux.
-
-The `postInstall` phase as been adjusted accordingly with `makeBinaryWrapper` replacing `wrapGAppsHook3`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/ruffle/package.nix | 74 ++++++++++++++----------------
+ 1 file changed, 35 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407724
-base-commit: 5947cf5a65b99aa317f214231a84082ecc22dbde
+diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
+index 70276d790f80..69f03de5e5a0 100644
+--- a/pkgs/by-name/ru/ruffle/package.nix
++++ b/pkgs/by-name/ru/ruffle/package.nix
+@@ -1,16 +1,15 @@
+ {
+   lib,
+-  stdenvNoCC,
++  stdenv,
+   rustPlatform,
+   withRuffleTools ? false,
+   fetchFromGitHub,
+   jre_minimal,
+   pkg-config,
+-  wrapGAppsHook3,
++  autoPatchelfHook,
+   alsa-lib,
+-  gtk3,
+-  openssl,
+   wayland,
++  xorg,
+   vulkan-loader,
+   udev,
+   libxkbcommon,
+@@ -49,19 +48,43 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs =
+     [ jre_minimal ]
+-    ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
+       pkg-config
+-      wrapGAppsHook3
++      autoPatchelfHook
+     ]
+-    ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+ 
+-  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+-    gtk3
+-    openssl
++    udev
++    (lib.getLib stdenv.cc.cc)
++  ];
++
++  # Prevents ruffle from downloading openh264 at runtime for Linux
++  openh264-241 =
++    if stdenv.hostPlatform.isLinux then
++      openh264.overrideAttrs (_: rec {
++        version = "2.4.1";
++        src = fetchFromGitHub {
++          owner = "cisco";
++          repo = "openh264";
++          tag = "v${version}";
++          hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
++        };
++      })
++    else
++      null;
++
++  runtimeDependencies = [
+     wayland
++    xorg.libXcursor
++    xorg.libXrandr
++    xorg.libXi
++    xorg.libX11
++    xorg.libxcb
++    libxkbcommon
+     vulkan-loader
+-    udev
++    finalAttrs.openh264-241
+   ];
+ 
+   postInstall =
+@@ -70,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       install -Dm644 LICENSE.md -t $out/share/doc/ruffle
+       install -Dm644 README.md -t $out/share/doc/ruffle
+     ''
+-    + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
+       install -Dm644 desktop/packages/linux/rs.ruffle.Ruffle.desktop \
+                      -t $out/share/applications/
+ 
+@@ -81,33 +104,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+                      -t $out/share/metainfo/
+     '';
+ 
+-  # Prevents ruffle from downloading openh264 at runtime for Linux
+-  openh264-241 =
+-    if stdenvNoCC.hostPlatform.isLinux then
+-      openh264.overrideAttrs (_: rec {
+-        version = "2.4.1";
+-        src = fetchFromGitHub {
+-          owner = "cisco";
+-          repo = "openh264";
+-          tag = "v${version}";
+-          hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
+-        };
+-        postPatch = null;
+-      })
+-    else
+-      null;
+-
+-  preFixup = lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
+-    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
+-      lib.makeLibraryPath [
+-        libxkbcommon
+-        finalAttrs.openh264-241
+-        vulkan-loader
+-        wayland
+-      ]
+-    })
+-  '';
+-
+   passthru = {
+     updateScript = lib.getExe (writeShellApplication {
+       name = "ruffle-update";

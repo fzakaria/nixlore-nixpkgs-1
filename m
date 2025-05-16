@@ -1,10 +1,12 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kserve: 0.15.0 -> 0.15.1
-Date: Fri, 16 May 2025 22:46:27 +0000
-Message-ID: <407752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kserve: 0.15.0 -> 0.15.1
+Date: Fri, 16 May 2025 22:46:28 +0000
+Message-ID: <407752.patch.94571e8ad761@nixpkgs.nixlore.dev>
+In-Reply-To: <407752@nixpkgs.nixlore.dev>
+References: <407752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407752/commits/94571e8ad7616540aed59ec5861eeb63cf94266a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,73 @@ Content-Transfer-Encoding: 8bit
 changelog: https://github.com/kserve/kserve/releases/tag/v0.15.1
 
 diff: https://github.com/kserve/kserve/compare/v0.15.0...v0.15.1
-
-Fixes:
-1. Version bump
-2. Restored `vllm` use as it's fixed in this release.
-3. Enabled all disabled tests and verified which should remain disabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/kserve/default.nix            | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407752
-base-commit: c76ede329c765310f210098ea6b4741a5d7b011c
+diff --git a/pkgs/development/python-modules/kserve/default.nix b/pkgs/development/python-modules/kserve/default.nix
+index b0e06d8497e5..239a35a08963 100644
+--- a/pkgs/development/python-modules/kserve/default.nix
++++ b/pkgs/development/python-modules/kserve/default.nix
+@@ -46,6 +46,7 @@
+   avro,
+   grpcio-testing,
+   pytest-asyncio,
++  pytest-httpx,
+   pytest-xdist,
+   pytestCheckHook,
+   tomlkit,
+@@ -53,14 +54,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "kserve";
+-  version = "0.15.0";
++  version = "0.15.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kserve";
+     repo = "kserve";
+     tag = "v${version}";
+-    hash = "sha256-J2VFMHwhHpvtsywv3ixuVzpuDwq8y9w4heedYYWVBmM=";
++    hash = "sha256-k+uyOhsxWPpiA82wCCEn53W2VQgSHGgSABFipEPErRk=";
+   };
+ 
+   sourceRoot = "${src.name}/python/kserve";
+@@ -115,7 +116,7 @@ buildPythonPackage rec {
+     logging = [ asgi-logger ];
+     ray = [ ray ];
+     llm = [
+-      # vllm (broken)
++      vllm
+     ];
+   };
+ 
+@@ -123,6 +124,7 @@ buildPythonPackage rec {
+     avro
+     grpcio-testing
+     pytest-asyncio
++    pytest-httpx
+     pytest-xdist
+     pytestCheckHook
+     tomlkit
+@@ -147,17 +149,13 @@ buildPythonPackage rec {
+       "--deselect=test/test_server.py::TestRayServer::test_list_handler"
+       "--deselect=test/test_server.py::TestRayServer::test_liveness_handler"
+       "--deselect=test/test_server.py::TestRayServer::test_predict"
++      # Permission Error
++      "--deselect=test/test_server.py::TestMutiProcessServer::test_rest_server_multiprocess"
+     ];
+ 
+   disabledTestPaths = [
+     # Looks for a config file at the root of the repository
+     "test/test_inference_service_client.py"
+-
+-    # Require broken vllm
+-    "test/test_dataplane.py"
+-    "test/test_model_repository.py"
+-    "test/test_openai_completion.py"
+-    "test/test_openai_embedding.py"
+   ];
+ 
+   disabledTests =

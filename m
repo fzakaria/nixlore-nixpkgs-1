@@ -1,31 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.qgpgme: mark broken on Darwin
-Date: Fri, 16 May 2025 15:21:34 +0000
-Message-ID: <407651.patch.58a92a258b33@nixpkgs.nixlore.dev>
-In-Reply-To: <407651@nixpkgs.nixlore.dev>
-References: <407651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.25.1 -> 0.26.0, update nixos module and test accordingly
+Date: Fri, 16 May 2025 15:22:24 +0000
+Message-ID: <407644.rc2093256104@nixpkgs.nixlore.dev>
+In-Reply-To: <407644.patch.0dd5cdaa3b05@nixpkgs.nixlore.dev>
+References: <407644@nixpkgs.nixlore.dev> <407644.patch.0dd5cdaa3b05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407651/commits/58a92a258b332c18cb3bc83c9e087e547584f0e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407644#discussion_r2093256104
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gpgme/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+> @@ -406,14 +406,6 @@ in
+>                  '';
+>                  example = [ "alice@example.com" ];
+>                };
+> -
+> -              strip_email_domain = lib.mkOption {
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index a4dccb593338..25f4e6bce303 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -104,6 +104,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
-+    # fatal error: 'QtCore/qcompare.h' file not found
-+    broken = qtbase != null && stdenv.hostPlatform.isDarwin;
-     homepage = "https://gnupg.org/software/gpgme/index.html";
-     changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;f=NEWS;hb=gpgme-${version}";
-     description = "Library for making GnuPG easier to use";
+Use `lib.mkRemovedOptionModule`.

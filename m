@@ -1,19 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neogit: update on 2025-05-16
-Date: Fri, 16 May 2025 11:00:48 +0000
-Message-ID: <407561.r2846291974@nixpkgs.nixlore.dev>
-In-Reply-To: <407561@nixpkgs.nixlore.dev>
-References: <407561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: 4.4-01 -> 4.5-01
+Date: Fri, 16 May 2025 11:01:12 +0000
+Message-ID: <407584.c2886396698@nixpkgs.nixlore.dev>
+In-Reply-To: <407584@nixpkgs.nixlore.dev>
+References: <407584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407561#pullrequestreview-2846291974
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407584#issuecomment-2886396698
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 407584`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- imager

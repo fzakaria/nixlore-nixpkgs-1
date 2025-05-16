@@ -1,48 +1,75 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geminicommit: init at 0.2.7
-Date: Fri, 16 May 2025 08:37:21 +0000
-Message-ID: <407555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geminicommit: init at 0.2.7
+Date: Fri, 16 May 2025 08:37:22 +0000
+Message-ID: <407555.patch.2c3613456b53@nixpkgs.nixlore.dev>
+In-Reply-To: <407555@nixpkgs.nixlore.dev>
+References: <407555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407555/commits/2c3613456b534658810b90d8f329e97ab19600b1
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLI that generates git commit messages with Google Gemini AI.
 See: https://github.com/tfkhdyt/geminicommit
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/geminicommit/package.nix | 49 ++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ge/geminicommit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407555
-base-commit: 1850bc1678de79328c74e87af3136cb7f4a6032f
+diff --git a/pkgs/by-name/ge/geminicommit/package.nix b/pkgs/by-name/ge/geminicommit/package.nix
+new file mode 100644
+index 000000000000..c22a5d0fc0b4
+--- /dev/null
++++ b/pkgs/by-name/ge/geminicommit/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "geminicommit";
++  version = "0.2.7";
++
++  src = fetchFromGitHub {
++    owner = "tfkhdyt";
++    repo = "geminicommit";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dWJzS9vfEEvfPA5IS5WZDwoNMaXXNuVIb3p2xZvSbbQ=";
++  };
++
++  vendorHash = "sha256-+eKJLXgKuUHelUjD8MpMa+cRP+clmYK+1olcb/jmabk=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall =
++    let
++      cmd = finalAttrs.meta.mainProgram;
++    in
++    lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
++      # `geminicommit` requires write permissions to $HOME for its `config.toml`
++      # ... which is automatically initiated on startup
++      export HOME=$(mktemp -d)
++
++      for shell in bash zsh fish; do
++        installShellCompletion \
++          --cmd "${cmd}" \
++          --"$shell" <($out/bin/"${cmd}" completion "$shell")
++      done
++    '';
++
++  meta = {
++    description = "CLI that generates git commit messages with Google Gemini AI";
++    homepage = "https://github.com/tfkhdyt/geminicommit";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ bryango ];
++    mainProgram = "geminicommit";
++  };
++})

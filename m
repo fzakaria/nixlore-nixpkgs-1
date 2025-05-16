@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkly: 0.5.18 -> 0.5.19
-Date: Fri, 16 May 2025 14:24:35 +0000
-Message-ID: <407641.patch.47c983d792f3@nixpkgs.nixlore.dev>
-In-Reply-To: <407641@nixpkgs.nixlore.dev>
-References: <407641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Fri, 16 May 2025 14:25:19 +0000
+Message-ID: <407629.rc2093157649@nixpkgs.nixlore.dev>
+In-Reply-To: <407629.rc2093102684@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev> <407629.rc2093102684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407641/commits/47c983d792f3dd5514c8eed10f2d5a16cc5f17e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#discussion_r2093157649
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ud/udevCheckHook/hook.sh b/pkgs/by-name/ud/udevCheckHook/hook.sh
+> @@ -0,0 +1,18 @@
+> +udevCheckHook() {
+> +    runHook preUdevCheck
+> +    echo Executing udevCheckPhase
+> +
+> +    for output in $(getAllOutputNames); do
+> +        if [ -d "${!output}/etc/udev/rules.d" ]; then
 
-diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
-index ef6bac0bb9e7..3b2eceaa8ed6 100644
---- a/pkgs/by-name/da/darkly/package.nix
-+++ b/pkgs/by-name/da/darkly/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkly-qt${qtMajorVersion}";
--  version = "0.5.18";
-+  version = "0.5.19";
- 
-   src = fetchFromGitHub {
-     owner = "Bali10050";
-     repo = "Darkly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IwN6eZusfeGIEtdubpJpp1wrzToi0Umwi9jbXc4AF90=";
-+    hash = "sha256-hT6OHL8xLp6PZba9hPDxvdGwNkf5ROH9L7ATtnuODpk=";
-   };
- 
-   nativeBuildInputs = [
+Actually, I am not even sure why the module is looking to `bin` output in the first place. I would expect it in `out` output if:
+
+If package has daemon and `bindir` programs in separate outputs, they should be in `out` and `bin` respectively, and in that case I would expect the udev files in `out` output.
+
+**Edit:** Looks like it has been discussed on the commit that introduced the `getBin` https://github.com/NixOS/nixpkgs/commit/cd5dd9f82e141a4d7f570bf483ee5e278b188480 and a [PR was opened](https://github.com/NixOS/nixpkgs/pull/93006) but it fizzled out.

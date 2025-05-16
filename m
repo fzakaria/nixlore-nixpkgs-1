@@ -1,46 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyyaml-env-tag: 0.1 -> 1.1
-Date: Fri, 16 May 2025 19:15:16 +0000
-Message-ID: <407711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyyaml-env-tag: 0.1 -> 1.1
+Date: Fri, 16 May 2025 19:15:17 +0000
+Message-ID: <407711.patch.e6dbd46c3306@nixpkgs.nixlore.dev>
+In-Reply-To: <407711@nixpkgs.nixlore.dev>
+References: <407711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407711/commits/e6dbd46c330650f748ac96cabe22cc7a850e38db
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyyaml-env-tag/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407711
-base-commit: 6bd7b6a7d7c28f6adf95545dbde3b8b480a6ad1f
+diff --git a/pkgs/development/python-modules/pyyaml-env-tag/default.nix b/pkgs/development/python-modules/pyyaml-env-tag/default.nix
+index 8167c85c6534..8b2d70284a86 100644
+--- a/pkgs/development/python-modules/pyyaml-env-tag/default.nix
++++ b/pkgs/development/python-modules/pyyaml-env-tag/default.nix
+@@ -1,25 +1,26 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  pythonOlder,
++  setuptools,
+   pyyaml,
+   pytestCheckHook,
++  fetchPypi,
++  buildPythonPackage,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyyaml-env-tag";
+-  version = "0.1";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.6";
++  version = "1.1";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "pyyaml_env_tag";
+     inherit version;
+-    sha256 = "1nsva88jsmwn0cb9jnrfiz4dvs9xakkpgfii7g1xwkx1pmsjc2bh";
++    hash = "sha256-LrOLdaLSHuBHXW2X7BnGMoen4UAjHkIUlp0OrJI81/8=";
+   };
+ 
+-  propagatedBuildInputs = [ pyyaml ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pyyaml ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -28,7 +29,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Custom YAML tag for referencing environment variables";
+     homepage = "https://github.com/waylan/pyyaml-env-tag";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

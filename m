@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.7.1 -> 3.7.2
-Date: Fri, 16 May 2025 16:30:13 +0000
-Message-ID: <407472.c2887186601@nixpkgs.nixlore.dev>
-In-Reply-To: <407472@nixpkgs.nixlore.dev>
-References: <407472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] upsies: init at 2025.04.21
+Date: Fri, 16 May 2025 16:31:20 +0000
+Message-ID: <407500.c2887189039@nixpkgs.nixlore.dev>
+In-Reply-To: <407500@nixpkgs.nixlore.dev>
+References: <407500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407472#issuecomment-2887186601
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500#issuecomment-2887189039
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ah, good catch, I didn’t realize the eval with aliases check succeeded.

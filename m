@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.11.3 -> 5.11.4
-Date: Fri, 16 May 2025 10:28:59 +0000
-Message-ID: <404905.merged.1747391339@nixpkgs.nixlore.dev>
-In-Reply-To: <404905@nixpkgs.nixlore.dev>
-References: <404905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.8.1 -> 4.8.2
+Date: Fri, 16 May 2025 10:54:27 +0000
+Message-ID: <404914.c2886382221@nixpkgs.nixlore.dev>
+In-Reply-To: <404914@nixpkgs.nixlore.dev>
+References: <404914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404905
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404914#issuecomment-2886382221
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ac458a96d7645dfa79a0dd103a1a575273f117.
+Fixes CVE-2024-47619.

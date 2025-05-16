@@ -1,38 +1,75 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cambalache: 0.90.4 -> 0.94.1
-Date: Fri, 16 May 2025 18:35:44 +0000
-Message-ID: <399271.rc2093517324@nixpkgs.nixlore.dev>
-In-Reply-To: <399271.rc2047792961@nixpkgs.nixlore.dev>
-References: <399271@nixpkgs.nixlore.dev> <399271.rc2047792961@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 19:00:54 +0000
+Message-ID: <399271.rc2093545667@nixpkgs.nixlore.dev>
+In-Reply-To: <399271.patch.e2aca927512f@nixpkgs.nixlore.dev>
+References: <399271@nixpkgs.nixlore.dev> <399271.patch.e2aca927512f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399271#discussion_r2093517324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399271#discussion_r2093545667
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cambalache/package.nix b/pkgs/by-name/ca/cambalache/package.nix
-> @@ -60,18 +72,18 @@ python3.pkgs.buildPythonApplication rec {
->      # For extra widgets support.
+> diff --git a/pkgs/by-name/ca/casilda/package.nix b/pkgs/by-name/ca/casilda/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  wayland-scanner,
+> +  wlroots_0_18,
+> +  libxkbcommon,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "casilda";
+> +  version = "0.2.0-unstable-2025-03-24";
 
-I tried running catalog generator with libpanel and libspelling but it crashed, maybe it requires some extra flags:
+After some testing, this version causes a crash for me https://gitlab.gnome.org/jpu/casilda/-/issues/11
 
-```ShellSession
-$ nix-shell -I nixpkgs=$HOME/Projects/nixpkgs -p gobject-introspection -p libspelling -p cambalache --run 'cmb-catalog-gen --gir $(nix-build -A libspelling.dev)/share/gir-1.0/Spelling-1.gir --out foo --target-gtk4'
-Loading Spelling 1
-**
-ERROR:../lib/spelling-text-buffer-adapter.c:575:spelling_text_buffer_adapter_set_buffer: assertion failed: (GTK_SOURCE_IS_BUFFER (buffer))
-Bail out! ERROR:../lib/spelling-text-buffer-adapter.c:575:spelling_text_buffer_adapter_set_buffer: assertion failed: (GTK_SOURCE_IS_BUFFER (buffer))
-/tmp/nix-shell-2280616-0/rc: line 3: 2280656 Aborted                 (core dumped) cmb-catalog-gen --gir $(nix-build -A libspelling.dev)/share/gir-1.0/Spelling-1.gir --out foo --target-gtk4
+We will need to go back to 0.2.0 and cherry-pick the build fix.
 
-$ nix-shell -I nixpkgs=$HOME/Projects/nixpkgs -p gobject-introspection -p libpanel -p cambalache --run 'cmb-catalog-gen --gir $(nix-build -A libpanel.dev)/share/gir-1.0/Panel-1.gir --out foo --target-gtk4'
-Loading Panel 1
-
-(process:2280776): GLib-GIO-CRITICAL **: 20:33:38.500: g_settings_new_with_backend_and_path: assertion 'schema_id != NULL' failed
-
-(process:2280776): libpanel-ERROR **: 20:33:38.506: You must set PanelSettings :schema-id, :schema-id-prefix, and :path-prefix during construction
-/tmp/nix-shell-2280741-0/rc: line 3: 2280776 Trace/breakpoint trap   (core dumped) cmb-catalog-gen --gir $(nix-build -A libpanel.dev)/share/gir-1.0/Panel-1.gir --out foo --target-gtk4
+```patch
+diff --git a/pkgs/by-name/ca/casilda/package.nix b/pkgs/by-name/ca/casilda/package.nix
+index 88ca0b5f36f2..3b702edeb455 100644
+--- a/pkgs/by-name/ca/casilda/package.nix
++++ b/pkgs/by-name/ca/casilda/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -18,7 +19,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "casilda";
+-  version = "0.2.0-unstable-2025-03-24";
++  version = "0.2.0";
+ 
+   outputs = [
+     "out"
+@@ -29,10 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.gnome.org";
+     owner = "jpu";
+     repo = "casilda";
+-    rev = "9b3a497e693c85ace09f630f15cb1f9eff015c83";
+-    hash = "sha256-2X4syV9p2LdavkC4QZd2W5O57h3uWHobsx5E5cRr/xU=";
++    tag = finalAttrs.version;
++    hash = "sha256-wTYx4Wj8u52+yNc/A5Lg0zqmhKh8X0q99e+TilpUrC4=";
+   };
+ 
++  patches = [
++    # Fix missing clock_gettime function
++    # https://gitlab.gnome.org/jpu/casilda/-/merge_requests/4
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/jpu/casilda/-/commit/dcebb8e67d6dc7c47332d1c76a1d5bf60eaee7b1.patch";
++      hash = "sha256-l3zu29PPRwzDuoeoqUs4Gi3JziyZ9vDdqvRfz7GQ4Sw=";
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];
 ```
-
-Though the utility at least it does appear to be properly wrapped.

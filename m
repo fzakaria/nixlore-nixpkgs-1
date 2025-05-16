@@ -1,15 +1,21 @@
 From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A gap between the window title and the window content in Firefox on Plasma 6
-Date: Fri, 16 May 2025 17:04:49 +0000
-Message-ID: <407428.c2887260239@nixpkgs.nixlore.dev>
-In-Reply-To: <407428@nixpkgs.nixlore.dev>
-References: <407428@nixpkgs.nixlore.dev>
+Subject: Re: `nix search` prints warnings due to deprecated package sets
+Date: Fri, 16 May 2025 17:07:54 +0000
+Message-ID: <407398.c2887265822@nixpkgs.nixlore.dev>
+In-Reply-To: <407398@nixpkgs.nixlore.dev>
+References: <407398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407428#issuecomment-2887260239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407398#issuecomment-2887265822
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox shouldn't even have a native/server-side bar, just the grabbable tabbar, could you make sure you don't have any windowrules for firefox. If it persists, you could set "no titlebar and frame", but it should pick that up automatically.
+To be honest, you could probably just call it like this and call it a day:
+```ShellSession
+$ nix search nixpkgs hello 2>/dev/null
+* legacyPackages.x86_64-linux.hello (2.12.1)
+  Program that produces a familiar, friendly greeting
+[...]
+```

@@ -1,20 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-manual-build action fails after switching gears toward 25.11
-Date: Fri, 16 May 2025 18:17:07 +0000
-Message-ID: <407692@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox: dev/vboxdrv and sbin/vboxconfig missing
+Date: Fri, 16 May 2025 18:17:29 +0000
+Message-ID: <407689.c2887394974@nixpkgs.nixlore.dev>
+In-Reply-To: <407689@nixpkgs.nixlore.dev>
+References: <407689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407692
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407689#issuecomment-2887394974
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/actions/runs/15074774844/job/42379561117?pr=391574
-https://github.com/NixOS/nixpkgs/actions/runs/15074329045/job/42378074795?pr=391574
-
-
-What am I supposed to do?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/407692
+`environment.systemPackages = [ pkgs.virtualbox ]` should be removed. Afterwards reboot your system

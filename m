@@ -1,25 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/security: init lsm option
-Date: Fri, 16 May 2025 22:18:05 +0000
-Message-ID: <395855.c2887767138@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 22:21:45 +0000
+Message-ID: <395855.c2887775043@nixpkgs.nixlore.dev>
 In-Reply-To: <395855@nixpkgs.nixlore.dev>
 References: <395855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855#issuecomment-2887767138
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855#issuecomment-2887775043
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First, this default would need to be kept in sync with whatever our kernels support
+> Elaborate?
 
-I don't think this is that big of a problem since I don't think LSM's get removed or added that frequently.
-
-> and second the apparmor module would need to strictly add to that list, never override it.
-
-Elaborate? I think `lib.mkForce` and `lib.mkDefault` does cause issues but it should be expected when that happens because you're explicitly changing it rather than the default which is append. Adding a warning isn't great but we could add a note in the option's description.
-
-> With `selinux` we have a module to which we can add it, but the other three should "just work"
-
-Yeah, that's being worked on heh.
+Changing the default in https://github.com/NixOS/nixpkgs/blob/adaa24fbf46737f3f1b5497bf64bae750f82942e/nixos/modules/security/default.nix#L9 would have a lower priority than the definition in the apparmor module meaning it'd be overridden, no?

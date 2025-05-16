@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: 5.0.0 -> 5.0.1
-Date: Fri, 16 May 2025 13:57:08 +0000
-Message-ID: <407576.c2886802858@nixpkgs.nixlore.dev>
-In-Reply-To: <407576@nixpkgs.nixlore.dev>
-References: <407576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Fri, 16 May 2025 13:58:52 +0000
+Message-ID: <407629.rc2093110204@nixpkgs.nixlore.dev>
+In-Reply-To: <407629.rc2093102684@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev> <407629.rc2093102684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407576#issuecomment-2886802858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#discussion_r2093110204
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ud/udevCheckHook/hook.sh b/pkgs/by-name/ud/udevCheckHook/hook.sh
+> @@ -0,0 +1,18 @@
+> +udevCheckHook() {
+> +    runHook preUdevCheck
+> +    echo Executing udevCheckPhase
+> +
+> +    for output in $(getAllOutputNames); do
+> +        if [ -d "${!output}/etc/udev/rules.d" ]; then
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-407576-to-release-24.11 origin/release-24.11
-cd .worktree/backport-407576-to-release-24.11
-git switch --create backport-407576-to-release-24.11
-git cherry-pick -x 093210240256a91f1aa232b24a275fa614289e0f
-```
+Good catch! But for nix, both is actually valid:
+https://github.com/NixOS/nixpkgs/blob/5d736263df906c5da72ab0f372427814de2f52f8/nixos/modules/services/hardware/udev.nix#L230-L236

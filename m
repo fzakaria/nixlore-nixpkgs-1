@@ -1,19 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 136.0.7103.59 -> 136.0.7103.113
-Date: Fri, 16 May 2025 12:58:32 +0000
-Message-ID: <407539.c2886653510@nixpkgs.nixlore.dev>
-In-Reply-To: <407539@nixpkgs.nixlore.dev>
-References: <407539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grep-ast: 0.8.1 -> 0.9.0
+Date: Fri, 16 May 2025 12:59:20 +0000
+Message-ID: <407524.r2846559913@nixpkgs.nixlore.dev>
+In-Reply-To: <407524@nixpkgs.nixlore.dev>
+References: <407524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407539#issuecomment-2886653510
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407524#pullrequestreview-2846559913
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Did you test this? :)
-> 
-> We usually verify whether it launches or not. That much is sufficient for this package.
+Approved.
 
-I have no idea if that was the case here, as the PR template was not filled in.
+Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>

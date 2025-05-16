@@ -1,17 +1,15 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.django: 4.2.x -> 5.2.x (bugfixes)
-Date: Fri, 16 May 2025 13:23:28 +0000
-Message-ID: <396590.c2886717398@nixpkgs.nixlore.dev>
-In-Reply-To: <396590@nixpkgs.nixlore.dev>
-References: <396590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crackxls: update from 0.4 -> 1.0 && modernize
+Date: Fri, 16 May 2025 18:00:54 +0000
+Message-ID: <396879.closed.1747418454@nixpkgs.nixlore.dev>
+In-Reply-To: <396879@nixpkgs.nixlore.dev>
+References: <396879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590#issuecomment-2886717398
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396879
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a typo in commit message: [pytohn3Packages.django: default to django_5](https://github.com/NixOS/nixpkgs/pull/396590/commits/74dddcff5a99156ffd02e13411064c54d1ae44e8)
-
-`python3Packages` not `pytohn3Packages`
+Closed without merging.

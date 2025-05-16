@@ -1,38 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.cirq-google: add dependency on typedunits
-Date: Fri, 16 May 2025 19:52:46 +0000
-Message-ID: <407718.patch.0e6a84a5e542@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.cirq-aqt: replace broken dependency substitution with relaxed dep
+Date: Fri, 16 May 2025 19:52:47 +0000
+Message-ID: <407718.patch.7c87d328a88b@nixpkgs.nixlore.dev>
 In-Reply-To: <407718@nixpkgs.nixlore.dev>
 References: <407718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718/commits/0e6a84a5e5429a498ea15acfced1af46032340e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718/commits/7c87d328a88b1d3dfe7e94cf7b08be1aca987e04
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cirq-google/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/cirq-aqt/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cirq-google/default.nix b/pkgs/development/python-modules/cirq-google/default.nix
-index c5beb6192b74..91da79a13348 100644
---- a/pkgs/development/python-modules/cirq-google/default.nix
-+++ b/pkgs/development/python-modules/cirq-google/default.nix
-@@ -6,6 +6,7 @@
-   protobuf,
-   freezegun,
-   pytestCheckHook,
-+  typedunits,
- }:
+diff --git a/pkgs/development/python-modules/cirq-aqt/default.nix b/pkgs/development/python-modules/cirq-aqt/default.nix
+index 6e20f84d26e6..58ceb5c600b2 100644
+--- a/pkgs/development/python-modules/cirq-aqt/default.nix
++++ b/pkgs/development/python-modules/cirq-aqt/default.nix
+@@ -13,13 +13,12 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -25,6 +26,7 @@ buildPythonPackage rec {
+   sourceRoot = "${src.name}/${pname}";
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace-fail "requests~=2.18" "requests"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "requests"
++  ];
++
+   dependencies = [
      cirq-core
-     google-api-core
-     protobuf
-+    typedunits
-   ] ++ google-api-core.optional-dependencies.grpc;
- 
-   nativeCheckInputs = [
+     requests

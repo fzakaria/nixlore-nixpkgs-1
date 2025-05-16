@@ -1,48 +1,17 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsignal-ffi: 0.70.0 -> 0.72.1
-Date: Fri, 16 May 2025 12:13:36 +0000
-Message-ID: <407607.patch.9fc267977959@nixpkgs.nixlore.dev>
-In-Reply-To: <407607@nixpkgs.nixlore.dev>
-References: <407607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.27.2 -> 0.28.1
+Date: Fri, 16 May 2025 12:13:59 +0000
+Message-ID: <407603.r2846449085@nixpkgs.nixlore.dev>
+In-Reply-To: <407603@nixpkgs.nixlore.dev>
+References: <407603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407607/commits/9fc26797795970855f32979f9e789fe46d0d8910
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407603#pullrequestreview-2846449085
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsignal-ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index 3cf2722f216a..128ba1eb1f4c 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -21,14 +21,14 @@ rustPlatform.buildRustPackage rec {
-   pname = "libsignal-ffi";
-   # must match the version used in mautrix-signal
-   # see https://github.com/mautrix/signal/issues/401
--  version = "0.70.0";
-+  version = "0.72.1";
- 
-   src = fetchFromGitHub {
-     fetchSubmodules = true;
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${version}";
--    hash = "sha256-6CBhLvD0UflLzJHAMB21wSH8MWTUNx0uPdqOUo/Eq44=";
-+    hash = "sha256-A8EAHHcBFSD4ZlvFig64g4+eoZQCuqE/qv509hA3I4s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-   env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-4bSPPf16nUQTl6INa3mLhPIe8iiFfpPw1E5fpNvnKqs=";
-+  cargoHash = "sha256-+vJrywIi/RcGGGns42XlN6S63RBil3fB4XByTLsaFVc=";
- 
-   cargoBuildFlags = [
-     "-p"
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

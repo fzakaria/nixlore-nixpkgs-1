@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.16.2 -> 1.16.3
-Date: Fri, 16 May 2025 14:36:11 +0000
-Message-ID: <407633.c2886906166@nixpkgs.nixlore.dev>
-In-Reply-To: <407633@nixpkgs.nixlore.dev>
-References: <407633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: build against sdl2-compat
+Date: Fri, 16 May 2025 14:36:55 +0000
+Message-ID: <407574.c2886908430@nixpkgs.nixlore.dev>
+In-Reply-To: <407574@nixpkgs.nixlore.dev>
+References: <407574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407633#issuecomment-2886906166
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407574#issuecomment-2886908430
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linsui merge not permitted (#305350): 
-pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix is not in pkgs/by-name/
+ArchLinux builds moonlight-qt with sdl2-compat https://archlinux.org/packages/extra/x86_64/moonlight-qt/, I'm assuming moonlight-qt works with it.

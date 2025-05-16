@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/binfmt: cannot build NixOS with boot.binfmt.preferStaticEmulators on aarch64
-Date: Fri, 16 May 2025 08:40:27 +0000
-Message-ID: <392673.c2886046774@nixpkgs.nixlore.dev>
-In-Reply-To: <392673@nixpkgs.nixlore.dev>
-References: <392673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpr: init at 1.11.0
+Date: Fri, 16 May 2025 09:11:36 +0000
+Message-ID: <393020.merged.1747386696@nixpkgs.nixlore.dev>
+In-Reply-To: <393020@nixpkgs.nixlore.dev>
+References: <393020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392673#issuecomment-2886046774
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393020
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie @max06 try this for the libselinux problem https://github.com/Cryolitia/nixos-config/commit/b36b19b872bb7beec0fabe5c00c0af890ca45482#diff-782d3a16aaf6b7b9241503a981a3b987eea9bb3e1b00e3008e803647ad30ff69
+Merged into master as f700ae27dc1b09846d67122e0b4bc8dbb6a0b417.

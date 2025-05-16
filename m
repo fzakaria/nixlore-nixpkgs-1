@@ -1,20 +1,27 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Fri, 16 May 2025 19:23:54 +0000
-Message-ID: <406611.c2887512168@nixpkgs.nixlore.dev>
-In-Reply-To: <406611@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Fri, 16 May 2025 19:35:12 +0000
+Message-ID: <406725.rc2093582374@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.rc2093238279@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.rc2093238279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#issuecomment-2887512168
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2093582374
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 2.2.1.
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +              })
+> +            ]
+> +          );
+> +      });
+> +    })
+> +  ];
+> +in
+> +buildGoModule rec {
 
-- Frontend is now using qt6
-- Marked frontend as broken on everything except Linux because idc
-- Dropped the line that makes udev rules use uaccess since it's now upstream
-- Added `$out/bin` to frontend's PATH so it can find the cli
+Yes, it's ok . I deleted my previous comment, ignore it.

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openwebrx: 1.2.2 -> 1.2.82, switch to github.com/luarvique fork
-Date: Fri, 16 May 2025 20:06:30 +0000
-Message-ID: <401555.rc2093617877@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 20:06:54 +0000
+Message-ID: <401555.rc2093618236@nixpkgs.nixlore.dev>
 In-Reply-To: <401555.patch.67d074059d57@nixpkgs.nixlore.dev>
 References: <401555@nixpkgs.nixlore.dev> <401555.patch.67d074059d57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401555#discussion_r2093617877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401555#discussion_r2093618236
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cs/csdreti/package.nix b/pkgs/by-name/cs/csdreti/package.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    csdr
-> +  ];
+> +  cmake,
+> +  pkg-config,
+> +  csdr,
+> +}:
 > +
-> +  hardeningDisable = lib.optional stdenv.isAarch64 "format";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/luarvique/csdreti";
+> +stdenv.mkDerivation rec {
+> +  pname = "csdreit";
+> +  version = "0.0.11";
 
-```suggestion
-    homepage = "https://github.com/luarvique/csdr-eti";
-```
+should add the unstable suffix, since you don't fetch the tagged release

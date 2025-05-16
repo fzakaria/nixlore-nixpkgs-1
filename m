@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: 5.0.0 -> 5.1.0
-Date: Fri, 16 May 2025 11:03:53 +0000
-Message-ID: <406580.closed.1747393433@nixpkgs.nixlore.dev>
-In-Reply-To: <406580@nixpkgs.nixlore.dev>
-References: <406580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/sdl: add members, adopt and drop packages
+Date: Fri, 16 May 2025 11:08:58 +0000
+Message-ID: <407049.r2846308733@nixpkgs.nixlore.dev>
+In-Reply-To: <407049@nixpkgs.nixlore.dev>
+References: <407049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406580
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407049#pullrequestreview-2846308733
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: evysgarden <evysgarden@users.noreply.github.com>

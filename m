@@ -1,49 +1,29 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leanify: unstable-2023-12-17 -> unstable-2025-05-20
-Date: Fri, 16 May 2025 16:36:01 +0000
-Message-ID: <407673.patch.6800fbd4fe1d@nixpkgs.nixlore.dev>
-In-Reply-To: <407673@nixpkgs.nixlore.dev>
-References: <407673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-build: remove misleading `cargoBuildFlags`
+Date: Fri, 16 May 2025 16:39:27 +0000
+Message-ID: <407669.c2887206485@nixpkgs.nixlore.dev>
+In-Reply-To: <407669@nixpkgs.nixlore.dev>
+References: <407669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407673/commits/6800fbd4fe1dd76885335868fa64d94ee5732919
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407669#issuecomment-2887206485
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leanify/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
-index e54f4bc74686..11193f2dbf53 100644
---- a/pkgs/by-name/le/leanify/package.nix
-+++ b/pkgs/by-name/le/leanify/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation {
-   pname = "leanify";
--  version = "unstable-2023-12-17";
-+  version = "unstable-2025-05-15";
- 
-   src = fetchFromGitHub {
-     owner = "JayXon";
-     repo = "Leanify";
--    rev = "9daa4303cdc03f6b90b72c369e6377c6beb75c39";
--    hash = "sha256-fLazKCQnOT3bN3Kz25Q80RLk54EU5U6HCf6kPLcXn9c=";
-+    rev = "42770e600b32962e7110c24b5fcaa8c7c2144b17";
-+    hash = "sha256-njfMR2DSKeVh+ZUewall7837E9JY3nhrTxO4LOY1pEo=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-@@ -29,7 +29,9 @@ stdenv.mkDerivation {
- 
-   checkPhase = ''
-     runHook preCheck
-+
-     ./leanify /dev/null
-+
-     runHook postCheck
-   '';
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407669`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python313Packages.uv-build
+- python313Packages.uv-build.dist

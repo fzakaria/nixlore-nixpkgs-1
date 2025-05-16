@@ -1,69 +1,126 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.pyparsebluray: init at 0.1.4
-Date: Fri, 16 May 2025 01:49:43 +0000
-Message-ID: <407500.patch.bff6187159d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] upsies: init at 2025.04.21
+Date: Fri, 16 May 2025 01:49:44 +0000
+Message-ID: <407500.patch.8f42d2676f04@nixpkgs.nixlore.dev>
 In-Reply-To: <407500@nixpkgs.nixlore.dev>
 References: <407500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500/commits/bff6187159d84bb92e3d9f585f6bedbaa6eab4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407500/commits/8f42d2676f0435ad2d3dbf4477d132e73860c813
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyparsebluray/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyparsebluray/default.nix
+ pkgs/by-name/up/upsies/package.nix | 101 +++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/up/upsies/package.nix
 
-diff --git a/pkgs/development/python-modules/pyparsebluray/default.nix b/pkgs/development/python-modules/pyparsebluray/default.nix
+diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
 new file mode 100644
-index 000000000000..100e5d651ba1
+index 000000000000..14345ea5a0da
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyparsebluray/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/up/upsies/package.nix
+@@ -0,0 +1,101 @@
 +{
-+  buildPythonPackage,
 +  lib,
-+  fetchFromGitHub,
-+  setuptools,
++  fetchFromGitea,
++  fetchpatch,
++  ffmpeg-headless,
++  mediainfo,
++  oxipng,
++  python3Packages,
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "pyparsebluray";
-+  version = "0.1.4";
++let
++  # Taken from `docker/alpine/Dockerfile`
++  runtimeDeps = [
++    ffmpeg-headless
++    mediainfo
++    oxipng
++  ];
++in
++python3Packages.buildPythonApplication rec {
++  pname = "upsies";
++  version = "2025.04.21";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Ichunjo";
-+    repo = "pyparsebluray";
-+    tag = version;
-+    hash = "sha256-9G+pf4kZnj5ZkJj8qmymqdxCRVUTfGy3m9iF5BjiCxM=";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "plotski";
++    repo = "upsies";
++    tag = "v${version}";
++    hash = "sha256-gjv0HOFV1VdfhVejGbV2+bMxP9BPfB3/3p6nOAYMS34=";
 +  };
 +
-+  build-system = [
++  patches = [
++    (fetchpatch {
++      name = "use-pytest-timeout.patch";
++      url = "https://codeberg.org/plotski/upsies/commit/db6b564f8575c913a6fbabb61d5326a073c9b52c.patch";
++      hash = "sha256-UeUrZ6ogUSS0FvyNQwwwp8q+FArEK61o+Y2Uh7mrPtw=";
++      revert = true;
++    })
++  ];
++
++  build-system = with python3Packages; [
 +    setuptools
 +  ];
 +
-+  meta = {
-+    description = "Parse and extract binary data from bluray files";
-+    homepage = "https://github.com/Ichunjo/pyparsebluray";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ambroisie ];
++  dependencies = with python3Packages; [
++    aiobtclientapi
++    async-lru
++    beautifulsoup4
++    countryguess
++    guessit
++    httpx
++    langcodes
++    natsort
++    packaging
++    prompt-toolkit
++    pydantic
++    pyimgbox
++    pyparsebluray
++    pyxdg
++    term-image
++    torf
++    unidecode
++  ];
++
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytest-asyncio
++      pytest-mock
++      pytest-timeout
++      pytest-httpserver
++      pytestCheckHook
++      trustme
++    ]
++    ++ runtimeDeps;
++
++  disabledTestPaths = [
++    # DNS resolution errors in the sandbox on some of the tests
++    "tests/utils_test/http_test/http_test.py"
++    "tests/utils_test/http_test/http_tls_test.py"
++  ];
++
++  preCheck = ''
++    # `utils.is_running_in_development_environment` expects it in tests
++    export VIRTUAL_ENV=1
++  '';
++
++  makeWrapperArgs = [
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath runtimeDeps)
++  ];
++
++  meta = with lib; {
++    description = "a toolkit for collecting, generating, normalizing and sharing video metadata";
++    homepage = "https://upsies.readthedocs.io/";
++    license = with licenses; [ gpl3Plus ];
++    mainProgram = "upsies";
++    maintainers = with maintainers; [ ambroisie ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad5c8b3460ef..e17ad4610e93 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13031,6 +13031,8 @@ self: super: with self; {
- 
-   pypandoc = callPackage ../development/python-modules/pypandoc { };
- 
-+  pyparsebluray = callPackage ../development/python-modules/pyparsebluray { };
-+
-   pyparser = callPackage ../development/python-modules/pyparser { };
- 
-   pyparsing = callPackage ../development/python-modules/pyparsing { };

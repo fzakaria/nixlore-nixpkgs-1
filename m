@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/sdl: add members, adopt and drop packages
-Date: Fri, 16 May 2025 13:49:17 +0000
-Message-ID: <407049.merged.1747403357@nixpkgs.nixlore.dev>
-In-Reply-To: <407049@nixpkgs.nixlore.dev>
-References: <407049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.2.13 -> 3.3.12
+Date: Fri, 16 May 2025 13:52:27 +0000
+Message-ID: <407025.r2846712647@nixpkgs.nixlore.dev>
+In-Reply-To: <407025@nixpkgs.nixlore.dev>
+References: <407025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407049
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407025#pullrequestreview-2846712647
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11f1ef64f2dac917dc9d6a3c5cc187fadb1c34d8.
+Approved.
+
+Tested on Linux.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles-unwrapped: 51.17 -> 51.21
-Date: Fri, 16 May 2025 23:03:53 +0000
-Message-ID: <403938.r2847744642@nixpkgs.nixlore.dev>
-In-Reply-To: <403938@nixpkgs.nixlore.dev>
-References: <403938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Fri, 16 May 2025 23:04:18 +0000
+Message-ID: <404027.c2887818504@nixpkgs.nixlore.dev>
+In-Reply-To: <404027@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403938#pullrequestreview-2847744642
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#issuecomment-2887818504
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/e5d0b3efa09c89fa8562a379789474890ca04baa and https://github.com/NixOS/nixpkgs/commit/a6ac3b20fb5eff990320bf153596778be6a78059 should be squashed together, otherwise LGTM.
+@wolfgangwalther Now it builds (for real)
+
+![2025-05-16-190306_hyprshot](https://github.com/user-attachments/assets/5c9f3b3a-5ab1-4f6e-95cb-48eccfce18eb)
+
+```
+nix-build -A postgresql17Packages.omnigres
+nix-build -A postgresql17Packages.omnigres.passthru.tests
+```

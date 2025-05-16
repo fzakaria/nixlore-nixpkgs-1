@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.directv: fix build
-Date: Fri, 16 May 2025 02:38:18 +0000
-Message-ID: <406827.merged.1747363098@nixpkgs.nixlore.dev>
-In-Reply-To: <406827@nixpkgs.nixlore.dev>
-References: <406827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Fri, 16 May 2025 04:26:38 +0000
+Message-ID: <406825.c2885599254@nixpkgs.nixlore.dev>
+In-Reply-To: <406825@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2885599254
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12cf3777afbf538484fa30d66570831acb9875cf.
+I’ve gone over these commits at least twice from the last push and it looks like I didn’t screw anything up in terms of the splits/atomicness etc.
+
+So we should be good to go, unless there are any concerns about commit descriptions/documentation/etc.
+
+(I’d still hopefully like to hear from @ConnorBaker about the log thing before merge, and I’ll add the thing about the explicit event as well before merging.)

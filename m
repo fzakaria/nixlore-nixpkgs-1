@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-admin: 0.10.3 -> 0.10.4
-Date: Fri, 16 May 2025 20:34:47 +0000
-Message-ID: <406674.merged.1747427687@nixpkgs.nixlore.dev>
-In-Reply-To: <406674@nixpkgs.nixlore.dev>
-References: <406674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.doppler: 1.16.0 -> 1.17.0
+Date: Fri, 16 May 2025 20:35:03 +0000
+Message-ID: <406670.r2847579434@nixpkgs.nixlore.dev>
+In-Reply-To: <406670@nixpkgs.nixlore.dev>
+References: <406670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406670#pullrequestreview-2847579434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4aece6d6173e2d0d7556964905a662b00aaf8d9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

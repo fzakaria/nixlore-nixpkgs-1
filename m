@@ -1,21 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zathura: Doesn't open pdf files.
-Date: Fri, 16 May 2025 19:04:01 +0000
-Message-ID: <406988.c2887477395@nixpkgs.nixlore.dev>
-In-Reply-To: <406988@nixpkgs.nixlore.dev>
-References: <406988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
+Date: Fri, 16 May 2025 19:23:54 +0000
+Message-ID: <406611.c2887512168@nixpkgs.nixlore.dev>
+In-Reply-To: <406611@nixpkgs.nixlore.dev>
+References: <406611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-2887477395
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#issuecomment-2887512168
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated my system, but I get the exact same zathura (same store path).
-```
-[user@system:~]$ which zathura
-run/current-system/sw/bin/zathura
-[user@system:~]$ readlink /run/current-system/sw/bin/zathura
-/nix/store/qf51mssq1xi87hl9adp7703dq30zn682-zathura-with-plugins-0.5.11/bin/zathura
-```
+Updated to 2.2.1.
+
+- Frontend is now using qt6
+- Marked frontend as broken on everything except Linux because idc
+- Dropped the line that makes udev rules use uaccess since it's now upstream
+- Added `$out/bin` to frontend's PATH so it can find the cli

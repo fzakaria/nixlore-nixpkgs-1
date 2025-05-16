@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Fri, 16 May 2025 10:46:02 +0000
-Message-ID: <369540.rc2092813983@nixpkgs.nixlore.dev>
-In-Reply-To: <369540.patch.b21dd81c5a26@nixpkgs.nixlore.dev>
-References: <369540@nixpkgs.nixlore.dev> <369540.patch.b21dd81c5a26@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 18:49:59 +0000
+Message-ID: <369540.rc2093533475@nixpkgs.nixlore.dev>
+In-Reply-To: <369540.rc2092813983@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev> <369540.rc2092813983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r2092813983
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r2093533475
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      "-G Ninja"
 > +      "-DBUILD_SHARED_LIBS=ON"
 
-```suggestion
-      (lib.cmakeBool "BUILD_SHARED_LIBS" !stdenv.hostPlatform.isStatic)
-```
-Also, sorry to do this but I just realized this is *probably* more correct? I see both used frequently: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+BUILD_SHARED_LIBS&type=code
+tbh, I am not very experienced with the build options of NNG. I added the package to fulfill a dependency of the nanonext, mirai, and crew libraries in R - HPC tools. I'll try building those libraries with this change to confirm nothing breaks downstream.

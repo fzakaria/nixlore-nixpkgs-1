@@ -1,50 +1,40 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "ferres" <justferres@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/frigate: refactor ffmpeg dependency as option to support more presets
-Date: Fri, 16 May 2025 22:36:59 +0000
-Message-ID: <407750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/frigate: add option to configure ffmpeg for more presets
+Date: Fri, 16 May 2025 22:37:00 +0000
+Message-ID: <407750.patch.c806cd373b34@nixpkgs.nixlore.dev>
+In-Reply-To: <407750@nixpkgs.nixlore.dev>
+References: <407750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407750/commits/c806cd373b34b2b85b9eba74c9c2400cb8b4441a
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the old vaapi preset caused issues and frigate documentation adviced to switch to a more focused preset. The used ffmpeg-headless did not support preset-intel-qsv-* preset that was adviced for intel iGPU and it appeared to be due to missing ffmpeg features. Forcing frigate to use ffmpeg-full fixed the issue.
-
-@Atemu, I've skimmed the discussion around ffmpeg-full and closure size issue, I think that making this service dependency as option will meet both basic and advanced HWAccel configurations
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/video/frigate.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407750
-base-commit: 32a4cd25a2bcc12fa50ea786dad7c37183e49d16
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 6dc6bab6c036..9dd9c5d1ba91 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -156,6 +156,9 @@ in
+     enable = mkEnableOption "Frigate NVR";
+ 
+     package = mkPackageOption pkgs "frigate" { };
++    ffmpegPackage = mkPackageOption pkgs "ffmpeg-headless" {
++      extraDescription = "Custom ffmpeg to optimize HWAccel (https://docs.frigate.video/configuration/hardware_acceleration)";
++    };
+ 
+     hostname = mkOption {
+       type = str;
+@@ -688,6 +691,7 @@ in
+         [
+           # unfree:
+           # config.boot.kernelPackages.nvidiaPackages.latest.bin
++          cfg.ffmpegPackage
+           libva-utils
+           procps
+           radeontop

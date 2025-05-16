@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpr: 1.11.0 -> 1.11.2
-Date: Fri, 16 May 2025 14:26:20 +0000
-Message-ID: <407642.patch.970f7c414225@nixpkgs.nixlore.dev>
-In-Reply-To: <407642@nixpkgs.nixlore.dev>
-References: <407642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Fri, 16 May 2025 14:27:56 +0000
+Message-ID: <407629.rc2093162703@nixpkgs.nixlore.dev>
+In-Reply-To: <407629.rc2093102684@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev> <407629.rc2093102684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407642/commits/970f7c414225a95c9ced9ceeed49cf1907cbb30c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#discussion_r2093162703
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ud/udevCheckHook/hook.sh b/pkgs/by-name/ud/udevCheckHook/hook.sh
+> @@ -0,0 +1,18 @@
+> +udevCheckHook() {
+> +    runHook preUdevCheck
+> +    echo Executing udevCheckPhase
+> +
+> +    for output in $(getAllOutputNames); do
+> +        if [ -d "${!output}/etc/udev/rules.d" ]; then
 
-diff --git a/pkgs/by-name/cp/cpr/package.nix b/pkgs/by-name/cp/cpr/package.nix
-index 9a587976dc07..7e9cc4aa2b4b 100644
---- a/pkgs/by-name/cp/cpr/package.nix
-+++ b/pkgs/by-name/cp/cpr/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpr";
--  version = "1.11.0";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "libcpr";
-     repo = "cpr";
-     tag = finalAttrs.version;
--    hash = "sha256-jWyss0krj8MVFqU1LAig+4UbXO5pdcWIT+hCs9DxemM=";
-+    hash = "sha256-nKX9AYVC4e3B+vOzXWZu8S4I5BNpKnqkFJ2e8bVAUE4=";
-   };
- 
-   nativeBuildInputs = [
+(and the module might need a fix later, i too was surprised it looks in $bin first)

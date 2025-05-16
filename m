@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: thunderbird: Calendar does not work
-Date: Fri, 16 May 2025 14:17:43 +0000
-Message-ID: <407300.c2886855244@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 14:19:23 +0000
+Message-ID: <407300.c2886859432@nixpkgs.nixlore.dev>
 In-Reply-To: <407300@nixpkgs.nixlore.dev>
 References: <407300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407300#issuecomment-2886855244
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407300#issuecomment-2886859432
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, because the patch is still not merged in icu upstream.
-
-Wondering if we should instead apply the patch to icu itself.
+Yes, there is a meta question of if we should continue using "upstream" ICU with patches which is not officially supported or we should just use Mozilla's (soft) fork.

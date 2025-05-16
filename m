@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.1.14 -> 2.1.15
-Date: Fri, 16 May 2025 07:20:18 +0000
-Message-ID: <407544.merged.1747380018@nixpkgs.nixlore.dev>
-In-Reply-To: <407544@nixpkgs.nixlore.dev>
-References: <407544@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libselinux
+Date: Fri, 16 May 2025 07:20:20 +0000
+Message-ID: <407341.c2885868482@nixpkgs.nixlore.dev>
+In-Reply-To: <407341@nixpkgs.nixlore.dev>
+References: <407341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407544
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407341#issuecomment-2885868482
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0c4aaac72786b28406a48c85abf6b12f2590ebd.
+I think this might already be fixed in https://github.com/NixOS/nixpkgs/commit/615fed819cb087395330c7513f3ed4acb49d06a9, but this is only in staging so far.

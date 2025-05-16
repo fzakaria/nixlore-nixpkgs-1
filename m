@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python313Packages.pysmartthings: 3.2.1 -> 3.2.2
-Date: Fri, 16 May 2025 22:34:38 +0000
-Message-ID: <407749.patch.e0d0b2a61be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python313Packages.aiodiscover: 2.6.1 -> 2.7.0
+Date: Fri, 16 May 2025 22:34:39 +0000
+Message-ID: <407749.patch.87b22feba5a9@nixpkgs.nixlore.dev>
 In-Reply-To: <407749@nixpkgs.nixlore.dev>
 References: <407749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407749/commits/e0d0b2a61be83a6dafd4b3c435c96a2093a8ac54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407749/commits/87b22feba5a9a50b6b3a5121bdfcac7a84f82733
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andrewsayre/pysmartthings/releases/tag/v3.2.2
+https://github.com/bdraco/aiodiscover/releases/tag/v2.7.0
 ---
- pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
+ pkgs/development/python-modules/aiodiscover/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index 61453f087d00..0d5af45b0193 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
+diff --git a/pkgs/development/python-modules/aiodiscover/default.nix b/pkgs/development/python-modules/aiodiscover/default.nix
+index b3155fb04232..c4b92cbeeb6a 100644
+--- a/pkgs/development/python-modules/aiodiscover/default.nix
++++ b/pkgs/development/python-modules/aiodiscover/default.nix
 @@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "pysmartthings";
--  version = "3.2.1";
-+  version = "3.2.2";
+   pname = "aiodiscover";
+-  version = "2.6.1";
++  version = "2.7.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
+   disabled = pythonOlder "3.9";
 @@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "andrewsayre";
-     repo = "pysmartthings";
+     owner = "bdraco";
+     repo = "aiodiscover";
      tag = "v${version}";
--    hash = "sha256-KgwNXIzQWae91R0qmInlm6m+NwrSJgP9SY80WSneTY4=";
-+    hash = "sha256-tQ+AQDHwr9JO4AQ+2ZAGQbSrfnuzPUEi2F19wLijv1Y=";
+-    hash = "sha256-dgmRgokHDw0ooxD8Ksxb8QKeAdUhYj/WO85EC57MeNg=";
++    hash = "sha256-zJOsf4oZbZgaiaaPM0HfR0GNwxvGoR6fgkJB5ZFY0O8=";
    };
  
    build-system = [ poetry-core ];

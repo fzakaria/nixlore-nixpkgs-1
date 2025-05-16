@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 136.0.7103.59 -> 136.0.7103.113
-Date: Fri, 16 May 2025 10:41:41 +0000
-Message-ID: <407539.c2886355389@nixpkgs.nixlore.dev>
-In-Reply-To: <407539@nixpkgs.nixlore.dev>
-References: <407539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] f2: 2.0.3 -> 2.1.1
+Date: Fri, 16 May 2025 10:47:18 +0000
+Message-ID: <407252.c2886367155@nixpkgs.nixlore.dev>
+In-Reply-To: <407252@nixpkgs.nixlore.dev>
+References: <407252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407539#issuecomment-2886355389
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407252#issuecomment-2886367155
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you test this? :)
-
-We usually verify whether it launches or not. That much is sufficient for this package. 
-
-Package maintanence of google-chrome is almost no-op other than running the update script. We encourage more users to pick its maintanence up.
+https://github.com/ayoisaiah/f2/releases/tag/v2.1.1 just came out and builds and works fine, so we can just use the proper release.

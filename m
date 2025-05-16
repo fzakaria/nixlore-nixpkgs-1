@@ -1,52 +1,88 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "mikedlr" <mikedlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 136.0.7103.59 -> 136.0.7103.113
-Date: Fri, 16 May 2025 11:14:01 +0000
-Message-ID: <407594.patch.306cb8d81384@nixpkgs.nixlore.dev>
-In-Reply-To: <407594@nixpkgs.nixlore.dev>
-References: <407594@nixpkgs.nixlore.dev>
+Subject: chromium: program.chromium.enable doesn't install chromium despite standard expectation
+Date: Fri, 16 May 2025 11:21:42 +0000
+Message-ID: <407595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407594/commits/306cb8d813843d35f414591a875f7202e0215291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407595
+X-GitHub-Login: mikedlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09cbcfa99c7ea35f4dd8c3a070b37bdb718483b5)
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 2e3b9602e958..bcab2f1a7d9b 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -171,11 +171,11 @@ let
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "136.0.7103.59";
-+    version = "136.0.7103.113";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-dki7Ci91OpqMtgS84ynsxBWoB862t+eWFlxHvZUAUjc=";
-+      hash = "sha256-BnKKu7X34g+zg4rDqjVXT3Kx2E8Gn5ELqs3LQS3GCkg=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -274,11 +274,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "136.0.7103.49";
-+    version = "136.0.7103.114";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/dz4uae22obgiqcnhey5k6wspvu_136.0.7103.49/GoogleChrome-136.0.7103.49.dmg";
--      hash = "sha256-4eGfwVdts+tW4ouUKZg1EvnSYOu6CCBRMYie2hz2y00=";
-+      url = "http://dl.google.com/release2/chrome/iwktnyywqpn7dye3zjzgosvevq_136.0.7103.114/GoogleChrome-136.0.7103.114.dmg";
-+      hash = "sha256-myJawlgVBQlLtgBfSfCL5XfdnH8d7xd+j8JV2+2MZ/s=";
-     };
- 
-     dontPatch = true;
+- Unstable (25.05)
+
+### Describe the bug
+
+for other packages, e.g. firefox, program.*.enable causes the package to be installed. 
+
+### Steps to reproduce
+
+start with a bare configuration without chromium installed. Add the line
+
+    program.chromium.enabled = true;
+
+to configuration.nix and switch into new configuration try running 
+
+    chromium-browser
+
+
+
+### Expected behaviour
+
+chromium-browser shoulid be installed and should work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
+  /nix/store/zf280lsqj4562abhccwhwdpaswwhi9js-stdenv-linux
+copying path '/nix/store/zf280lsqj4562abhccwhwdpaswwhi9js-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.28, NixOS, 25.05 (Warbler), 25.05pre799423.adaa24fbf467`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/3g6wk26mlpsxqmin7fng91nnlkq6nsy1-nixos/nixos`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407595

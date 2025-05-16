@@ -1,26 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: use bashInteractive instead of which
-Date: Fri, 16 May 2025 03:10:42 +0000
-Message-ID: <407372.c2885520871@nixpkgs.nixlore.dev>
-In-Reply-To: <407372@nixpkgs.nixlore.dev>
-References: <407372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport staging-25.05] tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions: fix on darwin
+Date: Fri, 16 May 2025 03:15:34 +0000
+Message-ID: <407515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407372#issuecomment-2885520871
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #406062.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407372 --package nixosTests.cockpit`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
+GitHub: https://github.com/NixOS/nixpkgs/pull/407515
+base-commit: b79acb3ee3655e7357648836291cd805861b73f1

@@ -1,45 +1,77 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <code@usertam.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl-obstack: fix build on darwin
-Date: Fri, 16 May 2025 16:27:33 +0000
-Message-ID: <407671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl-obstack: fix build on darwin
+Date: Fri, 16 May 2025 16:27:34 +0000
+Message-ID: <407671.patch.dc44a14cd02c@nixpkgs.nixlore.dev>
+In-Reply-To: <407671@nixpkgs.nixlore.dev>
+References: <407671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407671/commits/dc44a14cd02c3fc662d10bc09e00e6e4d4f806d9
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (not affected)
-  - [x] aarch64-linux (not affected)
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...-ignore-obstack_free-alias-on-darwin.patch | 27 +++++++++++++++++++
+ pkgs/by-name/mu/musl-obstack/package.nix      |  6 ++++-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/mu/musl-obstack/0001-ignore-obstack_free-alias-on-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407671
-base-commit: 41099deff2b4ed3267002f6841a84361127afcf9
+diff --git a/pkgs/by-name/mu/musl-obstack/0001-ignore-obstack_free-alias-on-darwin.patch b/pkgs/by-name/mu/musl-obstack/0001-ignore-obstack_free-alias-on-darwin.patch
+new file mode 100644
+index 000000000000..a102bbf28f7b
+--- /dev/null
++++ b/pkgs/by-name/mu/musl-obstack/0001-ignore-obstack_free-alias-on-darwin.patch
+@@ -0,0 +1,27 @@
++From 44679bc1a03302aa6b1eb19220d9723e9e0e4d3f Mon Sep 17 00:00:00 2001
++From: usertam <code@usertam.dev>
++Date: Fri, 16 May 2025 23:29:41 +0800
++Subject: [PATCH] ignore obstack_free alias on darwin
++
++clang will complain "error: aliases are not supported on darwin".
++---
++ obstack.c | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/obstack.c b/obstack.c
++index 1f2f4c7..b9be9dd 100644
++--- a/obstack.c
+++++ b/obstack.c
++@@ -294,7 +294,9 @@ _obstack_free (struct obstack *h, void *obj)
++     abort ();
++ }
++ 
+++#ifndef __APPLE__
++ extern __typeof(_obstack_free) obstack_free __attribute__((alias("_obstack_free")));
+++#endif
++ 
++ _OBSTACK_SIZE_T
++ _obstack_memory_used (struct obstack *h)
++-- 
++2.48.1
++
+diff --git a/pkgs/by-name/mu/musl-obstack/package.nix b/pkgs/by-name/mu/musl-obstack/package.nix
+index edac988c36db..dfe19c50b41f 100644
+--- a/pkgs/by-name/mu/musl-obstack/package.nix
++++ b/pkgs/by-name/mu/musl-obstack/package.nix
+@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-oydS7FubUniMHAUWfg84OH9+CZ0JCrTXy7jzwOyJzC8=";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    ./0001-ignore-obstack_free-alias-on-darwin.patch
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -27,7 +31,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/void-linux/musl-obstack";
+     description = "An extraction of the obstack functions and macros from GNU libiberty for use with musl-libc";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.lgpl21Plus;
+     maintainers = [ maintainers.pjjw ];
+   };

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "chrisrnj" <chrisrnj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Fri, 16 May 2025 19:13:34 +0000
-Message-ID: <401723.c2887494675@nixpkgs.nixlore.dev>
-In-Reply-To: <401723@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Fri, 16 May 2025 21:18:03 +0000
+Message-ID: <401907.c2887693527@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#issuecomment-2887494675
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2887693527
+X-GitHub-Login: chrisrnj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branch-off has happened now, so I think you're free to do as you like.
+I have this exact same issue, but on an AMD graphics card, mesa drivers.

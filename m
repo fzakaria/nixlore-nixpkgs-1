@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Fri, 16 May 2025 19:01:47 +0000
-Message-ID: <391544.rc2093546980@nixpkgs.nixlore.dev>
-In-Reply-To: <391544@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev>
+Date: Fri, 16 May 2025 19:13:59 +0000
+Message-ID: <391544.rc2093560287@nixpkgs.nixlore.dev>
+In-Reply-To: <391544.rc2093546980@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev> <391544.rc2093546980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2093546980
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2093560287
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        print("⚠️  Skipping comparison: stats directory missing in current PR evaluation. Please make sure to rebase your PR after #404731.")
 >          exit(0)
 
-Can we please split those CI changes into a separate PR, which can also easily be backported?
+> Can we please split those CI changes into a separate PR, which can also easily be backported?
+
+Ah sorry i need to rebase this PR. These changes shouldnt be part of it. They should be in master and backported already i think.

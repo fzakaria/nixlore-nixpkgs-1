@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ell: 0.76 -> 0.77, iwd: 3.6 -> 3.8
-Date: Fri, 16 May 2025 00:47:57 +0000
-Message-ID: <406116.merged.1747356477@nixpkgs.nixlore.dev>
-In-Reply-To: <406116@nixpkgs.nixlore.dev>
-References: <406116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
+Date: Fri, 16 May 2025 00:56:42 +0000
+Message-ID: <406535.r2845266015@nixpkgs.nixlore.dev>
+In-Reply-To: <406535@nixpkgs.nixlore.dev>
+References: <406535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406116
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535#pullrequestreview-2845266015
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1afed4f08356d8265bb50a6e8063bb8b8d361b51.
+Approved.
+
+LGTM then
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

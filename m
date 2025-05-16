@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mini-redis: init at 0.4.1
-Date: Fri, 16 May 2025 08:40:57 +0000
-Message-ID: <405626.r2845932007@nixpkgs.nixlore.dev>
-In-Reply-To: <405626@nixpkgs.nixlore.dev>
-References: <405626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlockmore: 5.81 -> 5.82
+Date: Fri, 16 May 2025 08:50:49 +0000
+Message-ID: <405566.merged.1747385449@nixpkgs.nixlore.dev>
+In-Reply-To: <405566@nixpkgs.nixlore.dev>
+References: <405566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#pullrequestreview-2845932007
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405566
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please squash [mini-redis: cleanup](https://github.com/NixOS/nixpkgs/pull/405626/commits/831df19c0dc50caea6200ca9934491935dfa08dd) into [mini-redis: init at 0.4.1](https://github.com/NixOS/nixpkgs/pull/405626/commits/95cb45f5853bffd70d97d4a35cdf434283600586)
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as e0d7906ef11ba10f12acc30e8dc0079de61c299b.

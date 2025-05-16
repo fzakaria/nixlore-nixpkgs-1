@@ -1,31 +1,17 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Fri, 16 May 2025 21:44:10 +0000
-Message-ID: <407738.patch.cabe58b6d692@nixpkgs.nixlore.dev>
-In-Reply-To: <407738@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pygame{,-ce}: migrate to sdl2-compat
+Date: Fri, 16 May 2025 21:44:29 +0000
+Message-ID: <407732.c2887727059@nixpkgs.nixlore.dev>
+In-Reply-To: <407732@nixpkgs.nixlore.dev>
+References: <407732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738/commits/cabe58b6d6921a523307426616f6cd5c94d65079
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407732#issuecomment-2887727059
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Exemplary work with the reproducers and upstream reporting!
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 097b22ce5688..f37ce936293f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5363,7 +5363,7 @@ with pkgs;
-   libllvm = llvmPackages.libllvm;
-   llvm-manpages = llvmPackages.llvm-manpages;
- 
--  llvmPackages = llvmPackages_19;
-+  llvmPackages = llvmPackages_21;
- 
-   inherit
-     (rec {
+We just now had branch-off for release-25.05, but if we ask release manager we might get permission to backport a `SDL2_classic: drop` PR if we can make it in time before the first `nixos-25.05` is tagged

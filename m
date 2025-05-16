@@ -1,34 +1,19 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.cirq-regetti: relax qcs-sdk-python dep
-Date: Fri, 16 May 2025 19:52:50 +0000
-Message-ID: <407718.patch.ba1bad39d82f@nixpkgs.nixlore.dev>
-In-Reply-To: <407718@nixpkgs.nixlore.dev>
-References: <407718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.186.8 -> 0.186.9
+Date: Fri, 16 May 2025 19:59:32 +0000
+Message-ID: <407702.r2847518036@nixpkgs.nixlore.dev>
+In-Reply-To: <407702@nixpkgs.nixlore.dev>
+References: <407702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718/commits/ba1bad39d82f3ed2ba09faf725c787d927dcef00
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407702#pullrequestreview-2847518036
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cirq-rigetti/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
-index 209089bcf6b3..d78ad727a150 100644
---- a/pkgs/development/python-modules/cirq-rigetti/default.nix
-+++ b/pkgs/development/python-modules/cirq-rigetti/default.nix
-@@ -14,7 +14,10 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/${pname}";
- 
--  pythonRelaxDeps = [ "pyquil" ];
-+  pythonRelaxDeps = [
-+    "pyquil"
-+    "qcs-sdk-python"
-+  ];
- 
-   postPatch = ''
-     # Remove outdated test
+Diff LGTM - Can you please run `nixpkgs-review` ?
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

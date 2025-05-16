@@ -1,15 +1,40 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] posting: add fullmetalsheep to maintainers
-Date: Fri, 16 May 2025 09:34:37 +0000
-Message-ID: <407449.merged.1747388077@nixpkgs.nixlore.dev>
-In-Reply-To: <407449@nixpkgs.nixlore.dev>
-References: <407449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [24.11] varnish60: 6.0.13 -> 6.0.14, varnish{76,77}: init
+Date: Fri, 16 May 2025 09:37:54 +0000
+Message-ID: <407283.r2846104542@nixpkgs.nixlore.dev>
+In-Reply-To: <407283@nixpkgs.nixlore.dev>
+References: <407283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407449
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407283#pullrequestreview-2846104542
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29da76297f0c086471020060debe4856946d0286.
+Approved.
+
+Builds and tests are passing.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- varnish60
+- varnish60.dev
+- varnish60.man
+- varnish76
+- varnish76.dev
+- varnish76.man
+- varnish77
+- varnish77.dev
+- varnish77.man
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

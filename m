@@ -1,15 +1,28 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telegram-desktop: 5.13.1 -> 5.14.3
-Date: Fri, 16 May 2025 09:19:13 +0000
-Message-ID: <405944.c2886145210@nixpkgs.nixlore.dev>
-In-Reply-To: <405944@nixpkgs.nixlore.dev>
-References: <405944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tuistash: init at 0.7.1
+Date: Fri, 16 May 2025 09:22:29 +0000
+Message-ID: <405939.rc2092685925@nixpkgs.nixlore.dev>
+In-Reply-To: <405939.patch.947f4ac4f9cf@nixpkgs.nixlore.dev>
+References: <405939@nixpkgs.nixlore.dev> <405939.patch.947f4ac4f9cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#issuecomment-2886145210
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405939#discussion_r2092685925
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was working in the past, at least when I added Darwin support in the derivation
+> diff --git a/pkgs/by-name/tu/tuistash/package.nix b/pkgs/by-name/tu/tuistash/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = {
+> +    description = "Terminal User Interface for Logstash";
+> +    homepage = "https://github.com/edmocosta/tuistash";
+> +    changelog = "https://github.com/edmocosta/tuistash/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = [ lib.licenses.asl20 ];
+> +    maintainers = [ lib.maintainers.kpbaks ];
+> +    mainProgram = "tuistash";
+> +    platforms = lib.platforms.all;
+
+```suggestion
+```

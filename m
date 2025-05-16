@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix calendar again after icu77 switch
-Date: Fri, 16 May 2025 18:16:54 +0000
-Message-ID: <407537.c2887393873@nixpkgs.nixlore.dev>
-In-Reply-To: <407537@nixpkgs.nixlore.dev>
-References: <407537@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deadd-notification-center
+Date: Fri, 16 May 2025 18:17:32 +0000
+Message-ID: <407249.c2887395050@nixpkgs.nixlore.dev>
+In-Reply-To: <407249@nixpkgs.nixlore.dev>
+References: <407249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407537#issuecomment-2887393873
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407249#issuecomment-2887395050
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which (nixpkgs package) attribute does this affect? I tried `nix-build -A thunderbird`, but that resolves to name "thunderbird-128.10.0esr" and seems to be unaffected by the issue (I see calendar in it on release-24.11 branch) and this PR (same Nix store path before/after this PR)?
+> Newer versions of GHC provide a newer version of `mtl`. This version of `mtl` (`mtl>=2.31`) no longer has `Control.Monad.Error` exported. ConfigFile has been patched, see [jgoerzen/configfile/pull/12](https://github.com/jgoerzen/configfile/pull/12). It however has not been published to Hackage, hence nixpkgs hasn't picked up the changes.
+> 
+> We can wait around for a Hackage release or patch ConfigFile in `pkgs/development/haskell-modules/configuration-common.nix` specifically to support the newer `mtl` (just lift the specific patch from the referenced pull request above).
+
+Well it was already patched in nixpkgs
+https://github.com/NixOS/nixpkgs/blob/6d295c7e43b8ceafbac4cca8c224ed067f824835/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix#L153-L165
+and pr 12 was merged a long time ago, but version on hackage is still old, looks like need to add the same thing, but for newer ghc

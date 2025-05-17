@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.12.0 -> 1.13.0
-Date: Sat, 17 May 2025 21:22:08 +0000
-Message-ID: <407589.merged.1747516928@nixpkgs.nixlore.dev>
-In-Reply-To: <407589@nixpkgs.nixlore.dev>
-References: <407589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: Automatically label CI changes for backport to 25.05
+Date: Sat, 17 May 2025 21:27:36 +0000
+Message-ID: <407703.c2888591027@nixpkgs.nixlore.dev>
+In-Reply-To: <407703@nixpkgs.nixlore.dev>
+References: <407703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407589
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407703#issuecomment-2888591027
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e537cd355b478dc38f02211b4124ff95c08dee96.
+Yet, for #408128 it was helpful. I added the fix to the existing backport - the second backport then automatically included both.

@@ -1,43 +1,20 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfarer: 1.2.4 -> 1.2.4-unstable-2025-04-12
-Date: Sat, 17 May 2025 17:46:23 +0000
-Message-ID: <408067.patch.27d999ea28a2@nixpkgs.nixlore.dev>
-In-Reply-To: <408067@nixpkgs.nixlore.dev>
-References: <408067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/specialisation: escape and restrict specialisation names
+Date: Sat, 17 May 2025 17:47:52 +0000
+Message-ID: <408068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408067/commits/27d999ea28a26fb673a0ba51a22df73f8de4a39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the package build
+Bot-based backport to `release-24.11`, triggered by a label in #405393.
 
-(cherry picked from commit 5e15dfdd5634150dcb1dbba235dbcd4648515e7e)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/wa/wayfarer/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wayfarer/package.nix b/pkgs/by-name/wa/wayfarer/package.nix
-index d9d03e709e6d..21d90646be7e 100644
---- a/pkgs/by-name/wa/wayfarer/package.nix
-+++ b/pkgs/by-name/wa/wayfarer/package.nix
-@@ -17,13 +17,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayfarer";
--  version = "1.2.4";
-+  version = "1.2.4-unstable-2025-04-12";
- 
-   src = fetchFromGitHub {
-     owner = "stronnag";
-     repo = "wayfarer";
--    rev = finalAttrs.version;
--    hash = "sha256-Vuiy2SjpK2T1ekbwa/KyIFa1V4BJsnJRIj4b+Yx0VEw=";
-+    # branch development - has new gtk4 code
-+    rev = "2517004bb3c48653100f0c6a6da16fde7927755e";
-+    hash = "sha256-ULmkjyBuqVwsFbLOdvqxvsAH1EF7zXFEBhU//nsV5sU=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/408068
+base-commit: 9b5ac7ad45298d58640540d0323ca217f32a6762

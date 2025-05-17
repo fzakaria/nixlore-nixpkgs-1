@@ -1,41 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.vat-moss: disable
-Date: Sat, 17 May 2025 11:07:22 +0000
-Message-ID: <407890.patch.6fc2efa54e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <407890@nixpkgs.nixlore.dev>
-References: <407890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [python3Packages.]uv: Remove dependencies on `cmake` and `pkg-config`
+Date: Sat, 17 May 2025 11:07:57 +0000
+Message-ID: <407665.rc2094094370@nixpkgs.nixlore.dev>
+In-Reply-To: <407665.rc2093759757@nixpkgs.nixlore.dev>
+References: <407665@nixpkgs.nixlore.dev> <407665.rc2093759757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407890/commits/6fc2efa54e5e4c8f307fb35543a07310c55f96a9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665#discussion_r2094094370
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses the dead and removed cgi battery.
----
- pkgs/development/python-modules/vat-moss/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+> @@ -64,9 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      ''
+>    );
+>  
+> -  nativeInstallCheckInputs = [
+> -    versionCheckHook
+> -  ];
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-diff --git a/pkgs/development/python-modules/vat-moss/default.nix b/pkgs/development/python-modules/vat-moss/default.nix
-index a3fba68a65c0..4971df9abbdb 100644
---- a/pkgs/development/python-modules/vat-moss/default.nix
-+++ b/pkgs/development/python-modules/vat-moss/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
-+  pythonAtLeast,
-   pytestCheckHook,
- }:
- 
-@@ -11,6 +12,9 @@ buildPythonPackage rec {
-   version = "0.11.0";
-   format = "setuptools";
- 
-+  # uses the removed cgi battery
-+  disabled = pythonAtLeast "3.13";
-+
-   src = fetchFromGitHub {
-     owner = "raphaelm";
-     repo = "vat_moss-python";
+Mentally absent manual auto-format while going over the package 😄
+Would you like me to remove it?

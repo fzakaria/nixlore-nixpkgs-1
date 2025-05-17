@@ -1,45 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gssdp_1_6: Unbreak on Darwin
-Date: Sat, 17 May 2025 20:41:59 +0000
-Message-ID: <408126.patch.0ee528d2cc68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gssdp_1_6: Use finalAttrs
+Date: Sat, 17 May 2025 20:42:00 +0000
+Message-ID: <408126.patch.edd0dc6111a9@nixpkgs.nixlore.dev>
 In-Reply-To: <408126@nixpkgs.nixlore.dev>
 References: <408126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408126/commits/0ee528d2cc689dfdb639688ebe3ca73721768276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408126/commits/edd0dc6111a9c3f27dd53475471cb9dad72bec67
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only all the tests are broken:
-
-    ERROR:../tests/test-functional.c:491:test_client_creation: assertion failed (error == NULL): Failed to bind socketError binding to address 169.254.192.89:1900: Operation not permitted (g-io-error-quark, 14)
-
-But we already disable them on the old `gssdp`.
 ---
- pkgs/development/libraries/gssdp/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gssdp/1.6.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/gssdp/1.6.nix b/pkgs/development/libraries/gssdp/1.6.nix
-index caab2b7c865d..0763e0586611 100644
+index 0763e0586611..6d59e165a3e6 100644
 --- a/pkgs/development/libraries/gssdp/1.6.nix
 +++ b/pkgs/development/libraries/gssdp/1.6.nix
-@@ -60,7 +60,8 @@ stdenv.mkDerivation rec {
-     (lib.mesonBool "manpages" enableManpages)
+@@ -17,7 +17,7 @@
+   gssdp-tools,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gssdp";
+   version = "1.6.3";
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
    ];
  
--  doCheck = true;
-+  # On Darwin: Failed to bind socket, Operation not permitted
-+  doCheck = !stdenv.hostPlatform.isDarwin;
- 
-   postFixup = ''
-     # Move developer documentation to devdoc output.
-@@ -83,7 +84,6 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor finalAttrs.version}/gssdp-${finalAttrs.version}.tar.xz";
+     sha256 = "L+21r9sizxTVSYo5p3PKiXiKJQ/PcBGHg9+CHh8/NEY=";
    };
  
-   meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "GObject-based API for handling resource discovery and announcement over SSDP";
-     homepage = "http://www.gupnp.org/";
-     license = licenses.lgpl2Plus;
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       attrPath = "gssdp_1_6";
+-      packageName = pname;
++      packageName = "gssdp";
+     };
+ 
+     tests = {
+@@ -90,4 +90,4 @@ stdenv.mkDerivation rec {
+     teams = [ teams.gnome ];
+     platforms = platforms.all;
+   };
+-}
++})

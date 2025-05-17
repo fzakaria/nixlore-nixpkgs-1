@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.slimit: drop
-Date: Sat, 17 May 2025 12:58:56 +0000
-Message-ID: <407942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pretix: drop dependency on slimit
+Date: Sat, 17 May 2025 12:58:57 +0000
+Message-ID: <407942.patch.d0b619bf5074@nixpkgs.nixlore.dev>
+In-Reply-To: <407942@nixpkgs.nixlore.dev>
+References: <407942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407942/commits/d0b619bf50741aaff88efd771de4c00786df865a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407882.
+Was removed some time after 2024.10.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 78029e12b44c2f281b27416218dd7506838aa27e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407942
-base-commit: ba44c1f5e56e471cf0004297c42255da59c7aa98
+ pkgs/by-name/pr/pretix/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 0b755a72229d..9c735d4dd548 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -198,7 +198,6 @@ python.pkgs.buildPythonApplication rec {
+       requests
+       sentry-sdk
+       sepaxml
+-      slimit
+       stripe
+       text-unidecode
+       tlds

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedistar: combine frontend into main derivation
-Date: Sat, 17 May 2025 08:00:49 +0000
-Message-ID: <407162.merged.1747468849@nixpkgs.nixlore.dev>
-In-Reply-To: <407162@nixpkgs.nixlore.dev>
-References: <407162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] appium-inspector: 2024.12.1 -> 2025.3.1
+Date: Sat, 17 May 2025 09:27:50 +0000
+Message-ID: <407296.c2888249410@nixpkgs.nixlore.dev>
+In-Reply-To: <407296@nixpkgs.nixlore.dev>
+References: <407296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407162
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407296#issuecomment-2888249410
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66282ee1016501fde8dbc08e7a3c17c12f025f17.
+@ofborg build appium-inspector

@@ -1,107 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-05-17
-Date: Sat, 17 May 2025 23:25:22 +0000
-Message-ID: <408176.c2888635227@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 23:28:46 +0000
+Message-ID: <408176.r2848452321@nixpkgs.nixlore.dev>
 In-Reply-To: <408176@nixpkgs.nixlore.dev>
 References: <408176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408176#issuecomment-2888635227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408176#pullrequestreview-2848452321
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408176`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.syntax-tree-surfer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.syntax-tree-surfer
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.syntax-tree-surfer
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.syntax-tree-surfer
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

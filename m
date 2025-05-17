@@ -1,154 +1,52 @@
-From: "Julia Mertz" <info@juliamertz.dev>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aptakube: init at 1.11.10
-Date: Sat, 17 May 2025 12:17:03 +0000
-Message-ID: <407913.patch.d9797a40c8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <407913@nixpkgs.nixlore.dev>
-References: <407913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] directvnc: drop
+Date: Sat, 17 May 2025 12:17:59 +0000
+Message-ID: <407914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407913/commits/d9797a40c8f65cb1b5b4b05f35a4638f18ac2400
-X-GitHub-Login: juliamertz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407914
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/darwin.nix  | 36 +++++++++++++++++++++++
- pkgs/by-name/ap/aptakube/linux.nix   | 43 ++++++++++++++++++++++++++++
- pkgs/by-name/ap/aptakube/package.nix | 34 ++++++++++++++++++++++
- 3 files changed, 113 insertions(+)
- create mode 100644 pkgs/by-name/ap/aptakube/darwin.nix
- create mode 100644 pkgs/by-name/ap/aptakube/linux.nix
- create mode 100644 pkgs/by-name/ap/aptakube/package.nix
+The package was unmaintained upstream since 2015.
+Apart from questionable security (it does not support VNC passwords and is dead upstream), the build also started to fail since gcc 14.
 
-diff --git a/pkgs/by-name/ap/aptakube/darwin.nix b/pkgs/by-name/ap/aptakube/darwin.nix
-new file mode 100644
-index 000000000000..a01e8798cddc
---- /dev/null
-+++ b/pkgs/by-name/ap/aptakube/darwin.nix
-@@ -0,0 +1,36 @@
-+{
-+  stdenvNoCC,
-+  fetchurl,
-+  undmg,
-+
-+  pname,
-+  version,
-+  meta,
-+}:
-+stdenvNoCC.mkDerivation {
-+  inherit
-+    pname
-+    version
-+    meta
-+    ;
-+
-+  src = fetchurl {
-+    url = "https://github.com/aptakube/aptakube/releases/download/${version}/Aptakube_${version}_universal.dmg";
-+    sha256 = "sha256-ljVl490cZuIcRSP8RKmf8Eq5D4OibLfuA8SugUlf1Yw=";
-+  };
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    undmg $src
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications
-+    cp -r Aptakube.app $out/Applications/Aptakube.app
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/by-name/ap/aptakube/linux.nix b/pkgs/by-name/ap/aptakube/linux.nix
-new file mode 100644
-index 000000000000..ce14bce74e35
---- /dev/null
-+++ b/pkgs/by-name/ap/aptakube/linux.nix
-@@ -0,0 +1,43 @@
-+{
-+  stdenvNoCC,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  webkitgtk_4_1,
-+
-+  pname,
-+  version,
-+  meta,
-+}:
-+stdenvNoCC.mkDerivation {
-+  inherit
-+    pname
-+    version
-+    meta
-+    ;
-+
-+  src = fetchurl {
-+    url = "https://github.com/aptakube/aptakube/releases/download/${version}/aptakube_${version}_amd64.deb";
-+    sha256 = "sha256-lT8v2nXVfZb5W/FP/ymWjGypQLz7ONlp9+GblMKKXuw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+  ];
-+
-+  buildInputs = [ webkitgtk_4_1 ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    dpkg -X $src .
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp -r usr/share usr/bin $out
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-new file mode 100644
-index 000000000000..2ff007fed528
---- /dev/null
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  ...
-+}:
-+let
-+  pname = "aptakube";
-+  version = "1.11.10";
-+  meta = {
-+    homepage = "https://aptakube.com/";
-+    description = "Modern, lightweight and multi-cluster Kubernetes GUI";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.juliamertz ];
-+    platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+in
-+if stdenv.hostPlatform.isDarwin then
-+  callPackage ./darwin.nix {
-+    inherit
-+      pname
-+      version
-+      meta
-+      ;
-+  }
-+else
-+  callPackage ./linux.nix {
-+    inherit
-+      pname
-+      version
-+      meta
-+      ;
-+  }
+Part of https://github.com/NixOS/nixpkgs/issues/388196
+Part of https://github.com/NixOS/nixpkgs/issues/403336
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407914
+base-commit: 9f33bfe286b90eb1a176cd557b9e03f959aed6b2

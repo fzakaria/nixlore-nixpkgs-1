@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memray: cleanup, unskip working tests
-Date: Sat, 17 May 2025 21:50:10 +0000
-Message-ID: <408106.c2888599260@nixpkgs.nixlore.dev>
-In-Reply-To: <408106@nixpkgs.nixlore.dev>
-References: <408106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers: updated ohheyrj
+Date: Sat, 17 May 2025 21:51:47 +0000
+Message-ID: <408157.merged.1747518707@nixpkgs.nixlore.dev>
+In-Reply-To: <408157@nixpkgs.nixlore.dev>
+References: <408157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408106#issuecomment-2888599260
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408157
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408106`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- memray
-- memray.dist
+Merged into release-25.05 as 037f2c7692d7375a9cd8886a3d94fe73dfff4189.

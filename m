@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cde: drop
-Date: Sat, 17 May 2025 14:49:00 +0000
-Message-ID: <407998.r2848302875@nixpkgs.nixlore.dev>
-In-Reply-To: <407998@nixpkgs.nixlore.dev>
-References: <407998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapmap: drop
+Date: Sat, 17 May 2025 14:49:30 +0000
+Message-ID: <408001.r2848302987@nixpkgs.nixlore.dev>
+In-Reply-To: <408001@nixpkgs.nixlore.dev>
+References: <408001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407998#pullrequestreview-2848302875
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408001#pullrequestreview-2848302987
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Please add a notice in `pkgs/top-level/aliases.nix`

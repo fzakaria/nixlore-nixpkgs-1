@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/tauri: fix example, make openssl linux-only
-Date: Sat, 17 May 2025 09:18:00 +0000
-Message-ID: <407849.merged.1747473480@nixpkgs.nixlore.dev>
-In-Reply-To: <407849@nixpkgs.nixlore.dev>
-References: <407849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] musl-obstack: fix build on darwin
+Date: Sat, 17 May 2025 09:18:14 +0000
+Message-ID: <407846.merged.1747473494@nixpkgs.nixlore.dev>
+In-Reply-To: <407846@nixpkgs.nixlore.dev>
+References: <407846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407846
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5fca6240917016d65db9073ef810e46e24741245.
+Merged into release-25.05 as 848e7b5ee8a747c0bc5dcbf6f8f251b00cc53408.

@@ -1,35 +1,15 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] try: remove executable dependencies checking
-Date: Sat, 17 May 2025 09:14:40 +0000
-Message-ID: <407840.c2888243919@nixpkgs.nixlore.dev>
-In-Reply-To: <407840@nixpkgs.nixlore.dev>
-References: <407840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/tauri: fix example, make openssl linux-only
+Date: Sat, 17 May 2025 09:18:00 +0000
+Message-ID: <407849.merged.1747473480@nixpkgs.nixlore.dev>
+In-Reply-To: <407849@nixpkgs.nixlore.dev>
+References: <407849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407840#issuecomment-2888243919
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407849
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 407840`
-
-Logs: https://github.com/ezrizhu/nixpkgs-review-gha/actions/runs/15083758218
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- try
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- try
+Merged into release-25.05 as 5fca6240917016d65db9073ef810e46e24741245.

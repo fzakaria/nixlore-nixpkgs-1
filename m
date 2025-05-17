@@ -1,41 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python313Packages.argcomplete: 3.5.3 -> 3.6.2
-Date: Sat, 17 May 2025 22:57:05 +0000
-Message-ID: <408185.patch.2dec6976be6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python313Packages.pycryptodome: 3.21.0 -> 3.22.0
+Date: Sat, 17 May 2025 22:57:06 +0000
+Message-ID: <408185.patch.49877bdbed9e@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/2dec6976be6fbc9379e9a8bca673f9c9ba3e7c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/49877bdbed9e89d43066d5011b4f9112341b96e3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kislyuk/argcomplete/blob/v3.6.2/Changes.rst
+https://github.com/Legrandin/pycryptodome/blob/v3.22.0/Changelog.rst
 ---
- pkgs/development/python-modules/argcomplete/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pycryptodome/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
-index 7bcff5ff5d7b..9bb66f64b07b 100644
---- a/pkgs/development/python-modules/argcomplete/default.nix
-+++ b/pkgs/development/python-modules/argcomplete/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index 025faf27da32..4170ded2f6a1 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -4,6 +4,7 @@
+   callPackage,
+   fetchFromGitHub,
+   gmp,
++  setuptools,
+ }:
  
+ let
+@@ -11,21 +12,23 @@ let
+ in
  buildPythonPackage rec {
-   pname = "argcomplete";
--  version = "3.5.3";
-+  version = "3.6.2";
-   pyproject = true;
+   pname = "pycryptodome";
+-  version = "3.21.0";
+-  format = "setuptools";
++  version = "3.22.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "kislyuk";
-     repo = "argcomplete";
+   src = fetchFromGitHub {
+     owner = "Legrandin";
+     repo = "pycryptodome";
      tag = "v${version}";
--    hash = "sha256-rxo27SCOQxauMbC7GK3co/HZK8cRqbqHyk9ORQYHta4=";
-+    hash = "sha256-2o0gQtkQP9cax/8SUd9+65TwAIAjBYnI+ufuzZtrVyo=";
+-    hash = "sha256-4GnjHDYJY1W3n6lUtGfk5KDMQfe5NoKbYn94TTXYCDY=";
++    hash = "sha256-jc/o2HtpJ908NiBh9Ii5dQkQ9USHRPjRPtBHC+YqCmU=";
    };
  
-   build-system = [
+   postPatch = ''
+     substituteInPlace lib/Crypto/Math/_IntegerGMP.py \
+-      --replace 'load_lib("gmp"' 'load_lib("${gmp}/lib/libgmp.so.10"'
++      --replace-fail 'load_lib("gmp"' 'load_lib("${gmp}/lib/libgmp.so.10"'
+   '';
+ 
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ test-vectors ];
+ 
+   pythonImportsCheck = [ "Crypto" ];

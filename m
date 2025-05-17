@@ -1,25 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] feat(perlPackages): add CPAN packages required by LedgerSMB
-Date: Sat, 17 May 2025 19:09:51 +0000
-Message-ID: <404421.r2848377230@nixpkgs.nixlore.dev>
-In-Reply-To: <404421@nixpkgs.nixlore.dev>
-References: <404421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: deprecate strip
+Date: Sat, 17 May 2025 20:15:33 +0000
+Message-ID: <404512.c2888566894@nixpkgs.nixlore.dev>
+In-Reply-To: <404512@nixpkgs.nixlore.dev>
+References: <404512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404421#pullrequestreview-2848377230
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404512#issuecomment-2888566894
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Why are we removing this? If it causes a problem for some configuration, they can just disable stripping. systemd-initrd has steadily grown in size over time and I'm not exactly eager to make it even larger.
+> 
+> EDIT: Oh, I was the one who suggested disabling stripping. Goes to show how conflicted I feel about this :P I guess it's fine to just get rid of it if others feel that way.
 
-To recap what we discussed on matrix:
-
-1. Please review our [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and reword/split your commits appropriately; their titles must follow very specific patterns as defined in our documentation. Don't forget to squash your intermediate/`fixup` commits.
-    * This means that if you're adding 160 packages, we want to see 160 commits and no fixup/style/formatting commits after those.
-2. You're accidentally changing packages that cause mass rebuilds. Please remove your changes to `TermTable` and any other dependencies that aren't related to your package additions.
-    * Forgive our knee-jerk reaction to this, but Nixpkgs is part of the critical dependency path for several downstreams, and large, unexplained rebuilds are often the sign that something nefarious is afoot.
-    * You can add these mass-rebuild changes to a separate PR targeting the `staging` branch.
-4. Please add your maintainer information to maintain these packages. More information is available in the [Maintainers' README](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
-5. It might be best to remove these packages from `perl-packages.nix` and move them to `development/perl-modules`, or ideally `by-name`.
+Still think it would have been a good idea just to disable it by default and then add a warning tbh

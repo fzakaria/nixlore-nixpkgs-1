@@ -1,72 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.django_{4,5}: backport patch fixing builds on bcachefs
-Date: Sat, 17 May 2025 14:28:32 +0000
-Message-ID: <407990.patch.c92fd8804708@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python313Packages.django_4: 4.2.19 -> 4.2.20
+Date: Sat, 17 May 2025 14:28:33 +0000
+Message-ID: <407990.patch.8bc747f6c5d0@nixpkgs.nixlore.dev>
 In-Reply-To: <407990@nixpkgs.nixlore.dev>
 References: <407990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/c92fd880470861ab97eb0543daf3bd24efffec88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/8bc747f6c5d05257df4140438202f06854257828
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8c6b4d87bae81688e37fa85fca2a57cbadd93e5)
+https://docs.djangoproject.com/en/4.2/releases/4.2.20/
+https://www.djangoproject.com/weblog/2025/mar/06/security-releases
+
+Fixes: CVE-2025-26699
+(cherry picked from commit 1670c945104321e96989b2c175bf8a74b85071ac)
 ---
- pkgs/development/python-modules/django/4.nix | 8 ++++++++
- pkgs/development/python-modules/django/5.nix | 8 ++++++++
- 2 files changed, 16 insertions(+)
+ pkgs/development/python-modules/django/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index cae815811b6d..6e6c58dc590e 100644
+index 6e6c58dc590e..eac306a96bfe 100644
 --- a/pkgs/development/python-modules/django/4.nix
 +++ b/pkgs/development/python-modules/django/4.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonAtLeast,
-   pythonOlder,
-   substituteAll,
-@@ -65,6 +66,13 @@ buildPythonPackage rec {
-       # make sure the tests don't remove packages from our pythonpath
-       # and disable failing tests
-       ./django_4_tests.patch
-+
-+      # fix filename length limit tests on bcachefs
-+      # FIXME: remove if ever backported
-+      (fetchpatch {
-+        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
-+        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
-+      })
-     ]
-     ++ lib.optionals withGdal [
-       (substituteAll {
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 7cc55507944a..72a87bc47dda 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonOlder,
-   substituteAll,
+@@ -45,7 +45,7 @@
  
-@@ -65,6 +66,13 @@ buildPythonPackage rec {
-       ./django_5_tests_pythonpath.patch
-       # disable test that excpects timezone issues
-       ./django_5_disable_failing_tests.patch
-+
-+      # fix filename length limit tests on bcachefs
-+      # FIXME: remove in 5.2
-+      (fetchpatch {
-+        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
-+        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
-+      })
-     ]
-     ++ lib.optionals withGdal [
-       (substituteAll {
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "4.2.19";
++  version = "4.2.20";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-aSTrtZs8WyZ/wr01N7Mi7M3A8MlZ6rB9fBuMdCkKkok=";
++    hash = "sha256-RmClB0ntPzcUzsy1lKn3G5IUoNiXiYuM+/LLj0JyFfQ=";
+   };
+ 
+   patches =

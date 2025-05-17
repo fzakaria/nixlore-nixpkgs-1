@@ -1,49 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python313Packages.aiohttp: 3.11.15 -> 3.11.18
-Date: Sat, 17 May 2025 22:56:23 +0000
-Message-ID: <408185.patch.a3c1188c2c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python313Packages.setuptools-rust: 1.11.0 -> 1.11.1
+Date: Sat, 17 May 2025 22:56:24 +0000
+Message-ID: <408185.patch.3ee1b8aee4f8@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/a3c1188c2c5814353f5e2c07a032a66a1801ce5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/3ee1b8aee4f84ccd5a3d8504acbfeb180f91f813
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/aiohttp/blob/v3.11.18/CHANGES.rst
+https://github.com/PyO3/setuptools-rust/releases/tag/v1.11.1
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/setuptools-rust/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index ec2dc52ec18d..accf8af4f1f8 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -45,14 +45,14 @@
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index 9b3ac12d5661..802c8a8ed901 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.11.15";
-+  version = "3.11.18";
-   pyproject = true;
+   pname = "setuptools-rust";
+-  version = "1.11.0";
++  version = "1.11.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-cmPvhSnkocq87lJUtdQSs9QuJlgZB8p5m1pZs2bplh4=";
-+    hash = "sha256-+vnrYdUz1Stti9XE99InAouKN5kfTSaOuEG9Anxb3gs=";
+   disabled = pythonOlder "3.6";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "setuptools_rust";
+     inherit version;
+-    hash = "sha256-92XWbz3vb9yF4ebYicaoEq6hQwyNrc8ce2d5tF+HT7I=";
++    hash = "sha256-favEOSJSztMUuAUNYyduBf3F0yOY/H08zh9qasNbdsA=";
    };
  
-   patches = [
-@@ -115,6 +115,8 @@ buildPythonPackage rec {
-       "test_requote_redirect_url_default"
-       # don't run benchmarks
-       "test_import_time"
-+      # racy
-+      "test_uvloop_secure_https_proxy"
-     ]
-     # these tests fail with python310 but succeeds with 11+
-     ++ lib.optionals isPy310 [
+   build-system = [

@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ilyist" <ilyist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickbms: drop
-Date: Sat, 17 May 2025 12:07:41 +0000
-Message-ID: <407888.r2848262711@nixpkgs.nixlore.dev>
-In-Reply-To: <407888@nixpkgs.nixlore.dev>
-References: <407888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.18 -> 1.3.19
+Date: Sat, 17 May 2025 12:09:16 +0000
+Message-ID: <407713.c2888344622@nixpkgs.nixlore.dev>
+In-Reply-To: <407713@nixpkgs.nixlore.dev>
+References: <407713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407888#pullrequestreview-2848262711
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407713#issuecomment-2888344622
+X-GitHub-Login: ilyist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No update since init, last fix was in a previous ZHF, this doesn't seem sustainable. Drop it!
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Works without any issues

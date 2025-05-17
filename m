@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python313Packages.json5: 0.10.0 -> 0.12.0
-Date: Sat, 17 May 2025 22:57:19 +0000
-Message-ID: <408185.patch.9f684e9432c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python313Packages.python-telegram-bot: 22.0 -> 22.1
+Date: Sat, 17 May 2025 22:57:20 +0000
+Message-ID: <408185.patch.7f4190857cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/9f684e9432c38ed62f27fc6441aa1b691c74c07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/7f4190857cdcee1a74be89f099fe75e4cf0442c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dpranke/pyjson5/compare/refs/tags/v0.10.0...refs/tags/v0.12.0
+https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.1/CHANGES.rst
 ---
- pkgs/development/python-modules/json5/default.nix | 4 ++--
+ .../python-modules/python-telegram-bot/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
-index 1f6944bcd88a..aabdeb8239d9 100644
---- a/pkgs/development/python-modules/json5/default.nix
-+++ b/pkgs/development/python-modules/json5/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+index efd3f5c4bb42..fdcffd2da479 100644
+--- a/pkgs/development/python-modules/python-telegram-bot/default.nix
++++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
+@@ -24,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "json5";
--  version = "0.10.0";
-+  version = "0.12.0";
+   pname = "python-telegram-bot";
+-  version = "22.0";
++  version = "22.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dpranke";
-     repo = "pyjson5";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     owner = "python-telegram-bot";
+     repo = "python-telegram-bot";
      tag = "v${version}";
--    hash = "sha256-J5xZN6o9UwvCdrzEY6o3NxYaxbtiUhmTtCQJia4JmI4=";
-+    hash = "sha256-xBErTbC/cw+1bAVPIyN0+0aPmWblNtnsbIKEZ+XIyUQ=";
+-    hash = "sha256-/8sWlq2f71B3Y2fAsdluGqW5I07KNfFmqtXtk+7crE4=";
++    hash = "sha256-zysqE1WZCHdoJUr9+yE7L5xY5pInNUKC4qw4v3zPSRg=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [

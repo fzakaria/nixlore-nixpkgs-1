@@ -1,48 +1,48 @@
-From: "3pleX-dev" <afuadajoe@gmail.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] maturin: Sorts RECORD file in wheel archives to make them deterministic
-Date: Sat, 17 May 2025 14:27:32 +0000
-Message-ID: <407990.patch.1af9c271725d@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] libxml2: 2.13.6 -> 2.13.8
+Date: Sat, 17 May 2025 14:27:33 +0000
+Message-ID: <407990.patch.974416c22e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <407990@nixpkgs.nixlore.dev>
 References: <407990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/1af9c271725d02d21365a3b3e28fe754e2be40a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/974416c22e8af1ac646e88bbd098202a3043d034
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b88be4d80c4ebc929927b050d3e2b919db4abc8)
----
- pkgs/by-name/ma/maturin/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Fixes CVE-2025-32415 [1] and CVE-2025-32414 [2]
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 14bf7f343b71..54284893c728 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-+  fetchpatch,
-   darwin,
-   libiconv,
-   testers,
-@@ -24,6 +25,16 @@ rustPlatform.buildRustPackage rec {
+Release notes: https://gitlab.gnome.org/GNOME/libxml2/-/releases/v2.13.8
+
+[1] https://gitlab.gnome.org/GNOME/libxml2/-/issues/890
+[2] https://gitlab.gnome.org/GNOME/libxml2/-/issues/889
+
+(cherry picked from commit 038d842673811aee12b57893d168c32121235c5b)
+---
+ pkgs/development/libraries/libxml2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 021d30a84346..b1a5772ea9b0 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -31,7 +31,7 @@
  
-   cargoHash = "sha256-kLTLUkOYQPdFOXyjBoPMT/2IMC2oILK+i/jY0iDjS2o=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxml2";
+-  version = "2.13.6";
++  version = "2.13.8";
  
-+  patches = [
-+    # Sorts RECORD file in wheel archives to make them deterministic. See: https://github.com/NixOS/nixpkgs/issues/384708
-+    # Remove on next bump https://github.com/PyO3/maturin/pull/2550
-+    (fetchpatch {
-+      name = "wheel-deterministic-record.patch";
-+      url = "https://github.com/PyO3/maturin/commit/bade37e108514f4288c1dd6457119a257bf95db4.patch";
-+      hash = "sha256-jcZ/NMHKFYQuOfR+fu5UPykEljUq3l/+ZAx0Tlyu3Zw=";
-+    })
-+  ];
-+
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-     libiconv
+   outputs =
+     [
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor finalAttrs.version}/libxml2-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-9FNIAwdSSWj3oE7GXmTyqDqCWXO80mCi52kb6CrnDJY=";
++    hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
+   };
+ 
+   strictDeps = true;

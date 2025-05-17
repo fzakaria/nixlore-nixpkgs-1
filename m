@@ -1,15 +1,15 @@
-From: "gabrielhdt" <gabrielhdt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flac-metadata-bindings: init at 0.1.0
-Date: Sat, 17 May 2025 11:47:29 +0000
-Message-ID: <401222.closed.1747482449@nixpkgs.nixlore.dev>
-In-Reply-To: <401222@nixpkgs.nixlore.dev>
-References: <401222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 6.12.0.182 -> 6.14.1
+Date: Sat, 17 May 2025 14:16:25 +0000
+Message-ID: <401409.c2888421071@nixpkgs.nixlore.dev>
+In-Reply-To: <401409@nixpkgs.nixlore.dev>
+References: <401409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401222
-X-GitHub-Login: gabrielhdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401409#issuecomment-2888421071
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed merge conflicts (darwin stubs were dropped on master)

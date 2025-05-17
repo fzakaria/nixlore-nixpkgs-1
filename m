@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-3d-effect: 0.1.3 -> 0.1.4
-Date: Sat, 17 May 2025 01:48:10 +0000
-Message-ID: <407783.patch.96d61cc488a3@nixpkgs.nixlore.dev>
-In-Reply-To: <407783@nixpkgs.nixlore.dev>
-References: <407783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm.fetchDeps: allow overriding the hash using `.override`
+Date: Sat, 17 May 2025 01:48:38 +0000
+Message-ID: <407784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407783/commits/96d61cc488a360573c729e7539975c73bdd65f89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407784
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-3d-effect.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `hash` argument can't be overridden through `overrideAttrs` as it's not passed as an argument.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-3d-effect.nix b/pkgs/applications/video/obs-studio/plugins/obs-3d-effect.nix
-index 0a80098f5d1b..ff4cbf415c9d 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-3d-effect.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-3d-effect.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-3d-effect";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-3d-effect";
-     rev = version;
--    sha256 = "sha256-SgxrBhuO3IaqINwjwdtn31cIcu3hXiPZyVMZJiNsO+s=";
-+    sha256 = "sha256-5cPXfEcKIATFQktjIN5lmYjvakYe/k26aHKlJz5FqPE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Previously users would have to reconstruct `pnpmDeps`:
+
+```nix
+package.overrideAttrs (final: prev: {
+  src = ...;
+
+  pnpmDeps = pnpm_10.fetchDeps {
+    inherit (final) pname version src;
+    hash = ...;
+  };
+});
+```
+
+Whereas with this PR, they will now be able to do:
+
+```nix
+package.overrideAttrs (prev: {
+  src = ...;
+
+  pnpmDeps = prev.pnpmDeps.override {
+    hash = ...;
+  };
+});
+```
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407784
+base-commit: d52917fd52fca2795eb7c7fd5f75d04d908e1ace

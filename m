@@ -1,46 +1,74 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "FKouhai" <frandres00@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.yaml-schema-detect-nvim: init at 2025-05-15
-Date: Sat, 17 May 2025 17:33:31 +0000
-Message-ID: <408061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.yaml-schema-detect-nvim: init at 2025-05-15
+Date: Sat, 17 May 2025 17:33:32 +0000
+Message-ID: <408061.patch.cf08ae834ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <408061@nixpkgs.nixlore.dev>
+References: <408061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408061/commits/cf08ae834ca6a67b07790781eb3b6506267b1b4c
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  7 +++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408061
-base-commit: 671df469019ebda6bc6567548f28293c26c513e3
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5cba932556df..64a4a95937d1 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -21532,6 +21532,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  yaml-schema-detect-nvim = buildVimPlugin {
++    pname = "yaml-schema-detect.nvim";
++    version = "2025-05-15";
++    src = fetchFromGitHub {
++      owner = "cwrau";
++      repo = "yaml-schema-detect.nvim";
++      rev = "18b40548cb9a8c70e0d35c362e5f7150d6baef12";
++      sha256 = "1kydjk8816b2348yny3ci0dqd96syy7jsf4g577dm7d0rsskimz8";
++    };
++    meta.homepage = "https://github.com/cwrau/yaml-schema-detect.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   yanky-nvim = buildVimPlugin {
+     pname = "yanky.nvim";
+     version = "2025-04-14";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 46cf0726a1f3..478f7ce6f4b7 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3953,6 +3953,13 @@ in
+     ];
+   };
+ 
++  yaml-schema-detect-nvim = super.yaml-schema-detect-nvim.overrideAttrs {
++    dependencies = with self; [
++      plenary-nvim
++      nvim-lspconfig
++    ];
++  };
++
+   yanky-nvim = super.yanky-nvim.overrideAttrs {
+     nvimSkipModules = [
+       # Optional telescope integration
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4439981a36fc..f67ff48cfcbd 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1653,6 +1653,7 @@ https://github.com/Mythos-404/xmake.nvim/,HEAD,
+ https://github.com/drmingdrmer/xptemplate/,,
+ https://github.com/guns/xterm-color-table.vim/,,
+ https://github.com/someone-stole-my-name/yaml-companion.nvim/,HEAD,
++https://github.com/cwrau/yaml-schema-detect.nvim/,HEAD,
+ https://github.com/gbprod/yanky.nvim/,HEAD,
+ https://github.com/HerringtonDarkholme/yats.vim/,,
+ https://github.com/mikavilpas/yazi.nvim/,HEAD,

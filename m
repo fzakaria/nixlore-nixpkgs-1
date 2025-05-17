@@ -1,10 +1,12 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pngnq: fix with gcc 14
-Date: Sat, 17 May 2025 13:47:40 +0000
-Message-ID: <407972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pngnq: fix with gcc 14
+Date: Sat, 17 May 2025 13:47:41 +0000
+Message-ID: <407972.patch.f433407a6815@nixpkgs.nixlore.dev>
+In-Reply-To: <407972@nixpkgs.nixlore.dev>
+References: <407972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407972/commits/f433407a6815d61dc60bfbff381012d1feb43e46
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,61 @@ Content-Transfer-Encoding: 8bit
 Various includes are missing.
 The zlib include was being patched in before.
 The string include is now needed with gcc 14.
-
-Part of https://github.com/NixOS/nixpkgs/issues/403336
-Part of https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pn/pngnq/missing-includes.patch | 17 +++++++++++++++++
+ pkgs/by-name/pn/pngnq/package.nix            | 12 ++++++++----
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/pn/pngnq/missing-includes.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407972
-base-commit: 7dce2e7cf7bbf82cac6689b4ba194762f8c92416
+diff --git a/pkgs/by-name/pn/pngnq/missing-includes.patch b/pkgs/by-name/pn/pngnq/missing-includes.patch
+new file mode 100644
+index 000000000000..2b605a50fca7
+--- /dev/null
++++ b/pkgs/by-name/pn/pngnq/missing-includes.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/rwpng.c b/src/rwpng.c
++index aaa21fc..11d698f 100644
++--- a/src/rwpng.c
+++++ b/src/rwpng.c
++@@ -30,10 +30,12 @@
++   ---------------------------------------------------------------------------*/
++ 
++ #include <stdio.h>
+++#include <string.h>
++ #include <stdlib.h>
++ 
++ #include "png.h"        /* libpng header; includes zlib.h */
++ #include "rwpng.h"      /* typedefs, common macros, public prototypes */
+++#include <zlib.h>
++ 
++ /* future versions of libpng will provide this macro: */
++ /* GRR NOTUSED */
+diff --git a/pkgs/by-name/pn/pngnq/package.nix b/pkgs/by-name/pn/pngnq/package.nix
+index c418ecbb9ecd..23f4a6e0a248 100644
+--- a/pkgs/by-name/pn/pngnq/package.nix
++++ b/pkgs/by-name/pn/pngnq/package.nix
+@@ -16,16 +16,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1qmnnl846agg55i7h4vmrn11lgb8kg6gvs8byqz34bdkjh5gwiy1";
+   };
+ 
++  patches = [
++    ./missing-includes.patch
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=incompatible-pointer-types"
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     libpng
+     zlib
+   ];
+ 
+-  patchPhase = ''
+-    sed -i '/png.h/a \#include <zlib.h>' src/rwpng.c
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://pngnq.sourceforge.net/";
+     description = "PNG quantizer";

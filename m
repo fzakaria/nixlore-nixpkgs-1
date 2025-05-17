@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.125.1 -> 1.127.0
-Date: Sat, 17 May 2025 22:23:01 +0000
-Message-ID: <408099.r2848422283@nixpkgs.nixlore.dev>
-In-Reply-To: <408099@nixpkgs.nixlore.dev>
-References: <408099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.types-lxml: adjust inputs
+Date: Sat, 17 May 2025 22:24:03 +0000
+Message-ID: <408158.merged.1747520643@nixpkgs.nixlore.dev>
+In-Reply-To: <408158@nixpkgs.nixlore.dev>
+References: <408158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408099#pullrequestreview-2848422283
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408158
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as c92ab71b5321f7512824698c23c13d68a0942e31.

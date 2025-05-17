@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.3.3 -> 6.3.4
-Date: Sat, 17 May 2025 17:32:36 +0000
-Message-ID: <407881.r2848358920@nixpkgs.nixlore.dev>
-In-Reply-To: <407881@nixpkgs.nixlore.dev>
-References: <407881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-mailmover: 0.6.0 -> 0.7.0
+Date: Sat, 17 May 2025 17:33:21 +0000
+Message-ID: <407773.r2848359387@nixpkgs.nixlore.dev>
+In-Reply-To: <407773@nixpkgs.nixlore.dev>
+References: <407773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407881#pullrequestreview-2848358920
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407773#pullrequestreview-2848359387
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>

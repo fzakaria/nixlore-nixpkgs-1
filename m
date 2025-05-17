@@ -1,41 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantheon.elementary-gtk-theme: 8.2.0 -> 8.2.1
-Date: Sat, 17 May 2025 12:28:18 +0000
-Message-ID: <407922.patch.6906aed53df9@nixpkgs.nixlore.dev>
-In-Reply-To: <407922@nixpkgs.nixlore.dev>
-References: <407922@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_z3:_4.14.1_=E2=86=92_4.15.0,_z3=5F4=5F14:_drop?=
+Date: Sat, 17 May 2025 12:29:03 +0000
+Message-ID: <407728.c2888360923@nixpkgs.nixlore.dev>
+In-Reply-To: <407728@nixpkgs.nixlore.dev>
+References: <407728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407922/commits/6906aed53df91c0520b9e1ce51a965dd6556e4d7
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407728#issuecomment-2888360923
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/stylesheet/compare/8.2.0...8.2.1
-
-Contains style fix for epiphany 48.
----
- .../pantheon/artwork/elementary-gtk-theme/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index 7a2c36e3845b..0d2a148e2cbd 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "8.2.0";
-+  version = "8.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "stylesheet";
-     rev = version;
--    sha256 = "sha256-l7E5o7JNqfJZzKpyvsjIVd2i9fwLh4Qn8oJ/S5RlFQ8=";
-+    sha256 = "sha256-ymgSe4LKtbJVwmZJOwer1Geb/VgYltp+tSNHkWtaMlg=";
-   };
- 
-   nativeBuildInputs = [
+@FliegendeWurst All other versions were outright dropped in #374929... is a single alias for `z3_4_14` _really_ needed if other aliases don't exist? Just to be clear, I wrote that title like that for correctness, any other ordinary package would've just mentioned the version change and nothing else...

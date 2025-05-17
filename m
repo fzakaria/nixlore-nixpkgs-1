@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python313Packages.pytest-cov: 6.1.0 -> 6.1.1
-Date: Sat, 17 May 2025 22:56:58 +0000
-Message-ID: <408185.patch.5158e4b76f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python313Packages.openai: 1.78.1 -> 1.79.0
+Date: Sat, 17 May 2025 22:56:59 +0000
+Message-ID: <408185.patch.af444d6b25f0@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/5158e4b76f95d0d89e144ebd57309818787e1788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/af444d6b25f07ec22960c7155e421b7d448275f6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest-cov/blob/v6.1.1/CHANGELOG.rst
+https://github.com/openai/openai-python/blob/v1.79.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index c214e758ad4a..a7dbf32414b1 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 6f8de04bb49b..67dfdffc79ef 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -46,7 +46,7 @@
  
  buildPythonPackage rec {
-   pname = "pytest-cov";
--  version = "6.1.0";
-+  version = "6.1.1";
+   pname = "openai";
+-  version = "1.78.1";
++  version = "1.79.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "pytest_cov";
-     inherit version;
--    hash = "sha256-7FXoKMZnVeW3SiG9fMA8MDqfkoOJwFY+ULpFSm2+cds=";
-+    hash = "sha256-RpNfeq77p2DnFsLr++HCFiQLlZKWbn2pnqgpLU0+Kgo=";
+   disabled = pythonOlder "3.8";
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     tag = "v${version}";
+-    hash = "sha256-rdK4usuFVhPpDL3jnSkapJfDfLOI5EH8zeS0a7xoy/g=";
++    hash = "sha256-exOE3Ha0SB4Q7OrWVUGOgELpfyHZVdtvgxyFyFncDm4=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';

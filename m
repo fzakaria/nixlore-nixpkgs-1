@@ -1,44 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptomator: 1.16.1 -> 1.16.2
-Date: Sat, 17 May 2025 23:52:02 +0000
-Message-ID: <408201.patch.b0d1561e9375@nixpkgs.nixlore.dev>
-In-Reply-To: <408201@nixpkgs.nixlore.dev>
-References: <408201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-community: 0.3.22 -> 0.3.24
+Date: Sat, 17 May 2025 23:56:18 +0000
+Message-ID: <408199.c2888644657@nixpkgs.nixlore.dev>
+In-Reply-To: <408199@nixpkgs.nixlore.dev>
+References: <408199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408201/commits/b0d1561e93756b50ed50f5c50a5fa34d2dd05bb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408199#issuecomment-2888644657
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/cryptomator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index 8d57fe9d2531..51d690c54019 100644
---- a/pkgs/by-name/cr/cryptomator/package.nix
-+++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -17,18 +17,18 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "cryptomator";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "cryptomator";
-     repo = "cryptomator";
-     tag = version;
--    hash = "sha256-gATygecFVUOvJXtq/0R7nqLCvR2UErFlQ0oeFwBoNGM=";
-+    hash = "sha256-U/I18OtinWlk8d9OLLAzZHoN5d8KHx9CUoZsv2mrQtw=";
-   };
- 
-   mvnJdk = jdk;
-   mvnParameters = "-Dmaven.test.skip=true -Plinux";
--  mvnHash = "sha256-EmCuAn3waCDkngGca8f5ccV5aNTpE+fiNM6VbAS1D3w=";
-+  mvnHash = "sha256-uQz70epBFKTyX/PpOyWBtxHOiX0OQT3aTX6KWKwLc1I=";
- 
-   preBuild = ''
-     VERSION=${version}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408199`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist

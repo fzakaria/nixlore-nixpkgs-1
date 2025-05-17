@@ -1,27 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qrencode: fix build failure
-Date: Sat, 17 May 2025 14:44:12 +0000
-Message-ID: <407835.rc2094140513@nixpkgs.nixlore.dev>
-In-Reply-To: <407835.patch.b8246ba626f8@nixpkgs.nixlore.dev>
-References: <407835@nixpkgs.nixlore.dev> <407835.patch.b8246ba626f8@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 14:44:25 +0000
+Message-ID: <407835.r2848301696@nixpkgs.nixlore.dev>
+In-Reply-To: <407835@nixpkgs.nixlore.dev>
+References: <407835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407835#discussion_r2094140513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407835#pullrequestreview-2848301696
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qr/qrencode/package.nix b/pkgs/by-name/qr/qrencode/package.nix
-> @@ -20,21 +22,32 @@ stdenv.mkDerivation (finalAttrs: rec {
-> [...]
-> +    test -d m4 || mkdir m4
-> +    ${autoconf}/bin/autoheader
-> +    ${automake}/bin/aclocal
-> +    ${libtool}/bin/libtoolize --automake --copy
-> +    ${automake}/bin/automake --add-missing --copy
-> +    ${autoconf}/bin/autoconf
-> +  '';
-> +
-
-Have you tried autoreconfHook?
+Changes requested.

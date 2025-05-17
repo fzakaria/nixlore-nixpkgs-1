@@ -1,49 +1,170 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/signald, signald, signaldctl, purple-signald: drop
-Date: Sat, 17 May 2025 13:35:07 +0000
-Message-ID: <407959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/signald: drop
+Date: Sat, 17 May 2025 13:35:08 +0000
+Message-ID: <407959.patch.9958792cae52@nixpkgs.nixlore.dev>
+In-Reply-To: <407959@nixpkgs.nixlore.dev>
+References: <407959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959/commits/9958792cae52b1b607157697bedc0f4ddbf42b12
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the signald module and package, and all other signald-related packages (signaldctl and purple-signald).
-Signald is completely unmaintained and hasn't been compatible to the official Signal servers for a long while.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix           |   1 -
+ nixos/modules/rename.nix                |   4 +
+ nixos/modules/services/misc/signald.nix | 116 ------------------------
+ 3 files changed, 4 insertions(+), 117 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/signald.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407959
-base-commit: 7384febaef568959d03edb3766d76e3390a9c04e
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 283d022293c5..44f42c85f8f3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -904,7 +904,6 @@
+   ./services/misc/servarr/whisparr.nix
+   ./services/misc/serviio.nix
+   ./services/misc/sickbeard.nix
+-  ./services/misc/signald.nix
+   ./services/misc/siproxd.nix
+   ./services/misc/snapper.nix
+   ./services/misc/soft-serve.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 94cf7428e09d..bd2036e194b8 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -318,6 +318,10 @@ in
+       The conduwuit project has been discontinued by upstream.
+       See https://github.com/NixOS/nixpkgs/pull/397902 for more information.
+     '')
++    (mkRemovedOptionModule [ "services" "signald" ] ''
++      The signald project is unmaintained and has long been incompatible with the
++      official Signal servers.
++    '')
+ 
+     # Do NOT add any option renames here, see top of the file
+   ];
+diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
+deleted file mode 100644
+index 90b184401917..000000000000
+--- a/nixos/modules/services/misc/signald.nix
++++ /dev/null
+@@ -1,116 +0,0 @@
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-let
+-  cfg = config.services.signald;
+-  dataDir = "/var/lib/signald";
+-  defaultUser = "signald";
+-in
+-{
+-  options.services.signald = {
+-    enable = lib.mkEnableOption "signald, the unofficial daemon for interacting with Signal";
+-
+-    user = lib.mkOption {
+-      type = lib.types.str;
+-      default = defaultUser;
+-      description = "User under which signald runs.";
+-    };
+-
+-    group = lib.mkOption {
+-      type = lib.types.str;
+-      default = defaultUser;
+-      description = "Group under which signald runs.";
+-    };
+-
+-    socketPath = lib.mkOption {
+-      type = lib.types.str;
+-      default = "/run/signald/signald.sock";
+-      description = "Path to the signald socket";
+-    };
+-  };
+-
+-  config = lib.mkIf cfg.enable {
+-    users.users = lib.optionalAttrs (cfg.user == defaultUser) {
+-      ${defaultUser} = {
+-        group = cfg.group;
+-        isSystemUser = true;
+-      };
+-    };
+-
+-    users.groups = lib.optionalAttrs (cfg.group == defaultUser) {
+-      ${defaultUser} = { };
+-    };
+-
+-    systemd.services.signald = {
+-      description = "A daemon for interacting with the Signal Private Messenger";
+-      wants = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-
+-      serviceConfig = {
+-        User = cfg.user;
+-        Group = cfg.group;
+-        ExecStart = "${pkgs.signald}/bin/signald -d ${dataDir} -s ${cfg.socketPath}";
+-        ExecStartPre = "${pkgs.signald}/bin/signald -d ${dataDir} -s ${cfg.socketPath} --migrate-data";
+-        Restart = "on-failure";
+-        StateDirectory = "signald";
+-        RuntimeDirectory = "signald";
+-        StateDirectoryMode = "0750";
+-        RuntimeDirectoryMode = "0750";
+-
+-        BindReadOnlyPaths = [
+-          "/nix/store"
+-          "-/etc/resolv.conf"
+-          "-/etc/nsswitch.conf"
+-          "-/etc/hosts"
+-          "-/etc/localtime"
+-        ];
+-        CapabilityBoundingSet = "";
+-        # ProtectClock= adds DeviceAllow=char-rtc r
+-        DeviceAllow = "";
+-        # Use a static user so other applications can access the files
+-        #DynamicUser = true;
+-        LockPersonality = true;
+-        # Needed for java
+-        #MemoryDenyWriteExecute = true;
+-        NoNewPrivileges = true;
+-        PrivateDevices = true;
+-        PrivateMounts = true;
+-        # Needs network access
+-        #PrivateNetwork = true;
+-        PrivateTmp = true;
+-        PrivateUsers = true;
+-        ProcSubset = "pid";
+-        ProtectClock = true;
+-        ProtectHome = true;
+-        ProtectHostname = true;
+-        # Would re-mount paths ignored by temporary root
+-        #ProtectSystem = "strict";
+-        ProtectControlGroups = true;
+-        ProtectKernelLogs = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+-        ProtectProc = "invisible";
+-        RestrictAddressFamilies = [
+-          "AF_INET"
+-          "AF_INET6"
+-          "AF_UNIX"
+-        ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = [
+-          "@system-service"
+-          "~@privileged @resources @setuid @keyring"
+-        ];
+-        TemporaryFileSystem = "/:ro";
+-        # Does not work well with the temporary root
+-        #UMask = "0066";
+-      };
+-    };
+-  };
+-}

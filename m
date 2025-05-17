@@ -1,31 +1,33 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: fix tests on zfs
-Date: Sat, 17 May 2025 14:32:03 +0000
-Message-ID: <404279.c2888429894@nixpkgs.nixlore.dev>
-In-Reply-To: <404279@nixpkgs.nixlore.dev>
-References: <404279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] sourcehut.*: update
+Date: Sat, 17 May 2025 15:32:13 +0000
+Message-ID: <404203.c2888460081@nixpkgs.nixlore.dev>
+In-Reply-To: <404203@nixpkgs.nixlore.dev>
+References: <404203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404279#issuecomment-2888429894
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404203#issuecomment-2888460081
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+~~~bash
+# nix-build -A sourcehut --system  x86_64-linux
+/nix/store/k05sfgrv90z1d4mf8x3dqqvaxpvp7pss-python3.12-buildsrht-0.95.1
+/nix/store/gsz87jfai748qgwqklq1jkcv6i1xli91-python3.12-srht-0.76.1
+/nix/store/lhrz2q6904g8fa4vqfy8yxn7b32yh8bv-python3.12-gitsrht-0.88.10
+/nix/store/d4d275ygxn5wn1fzlrrx270rijflj2wv-python3.12-hgsrht-0.36.1
+/nix/store/n4g58bfxlnnl7fsfh6z6p1qvqprzknvr-python3.12-hubsrht-0.20.2
+/nix/store/g9qwhkkglsms17v92n891q0x0l1bkzcj-python3.12-listssrht-0.62.3
+/nix/store/k52nbj8nk8k53bhgbppph0p8dgq3c5hb-python3.12-mansrht-0.18.1
+/nix/store/8ikg2pc3sq1rabx91nnmncphd12cibaf-python3.12-metasrht-0.72.11
+/nix/store/mlqw0j3qx1d368nldwh7c1gnh9fb90ad-pagessrht-0.16.0
+/nix/store/3kwi7qp00rm8px4z3ppiw647bvxhvi72-python3.12-pastesrht-0.16.1
+/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10
+/nix/store/i82anl1wlmsqdq9cp5ycdwd123jh8vhg-python3.12-todosrht-0.77.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404279 --package cryptsetup`
-Commit: `d73558dd1ac61ee38de97b386048d103cb1f971e`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- cryptsetup
-- cryptsetup.bin (cryptsetup.bin.bin, cryptsetup.bin.debug, cryptsetup.bin.dev, cryptsetup.bin.man)
-- cryptsetup.debug (cryptsetup.debug.bin, cryptsetup.debug.debug, cryptsetup.debug.dev, cryptsetup.debug.man)
-- cryptsetup.dev (cryptsetup.dev.bin, cryptsetup.dev.debug, cryptsetup.dev.dev, cryptsetup.dev.man)
-- cryptsetup.man (cryptsetup.man.bin, cryptsetup.man.debug, cryptsetup.man.dev, cryptsetup.man.man)
+# nix-build -A nixosTests.sourcehut --system  x86_64-linux
+/nix/store/k6pvqmphzmh2xw0mlf8lm6xpjd7jbldw-vm-test-run-sourcehut
+/nix/store/m16fgf7cp81cppjhlr8g477n8g2bdfxy-vm-test-run-sourcehut
+~~~

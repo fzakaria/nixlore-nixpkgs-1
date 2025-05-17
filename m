@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python313Packages.flask: 3.1.0 -> 3.1.1
-Date: Sat, 17 May 2025 22:56:55 +0000
-Message-ID: <408185.patch.f76585cc3f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python313Packages.rich-toolkit: 0.14.1 -> 0.14.6
+Date: Sat, 17 May 2025 22:56:56 +0000
+Message-ID: <408185.patch.08ebc8189413@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/f76585cc3f121405aebdfbf47be81561e6b2c548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/08ebc81894135c3dc516fcb69dc8c561cc67c20f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://flask.palletsprojects.com/en/3.1.x/changes/#version-3-1-1
+https://github.com/patrick91/rich-toolkit/releases/tag/v0.14.6
 ---
- pkgs/development/python-modules/flask/default.nix | 4 ++--
+ pkgs/development/python-modules/rich-toolkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index ac0653a56c9b..e5b7372f0974 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -32,12 +32,12 @@
+diff --git a/pkgs/development/python-modules/rich-toolkit/default.nix b/pkgs/development/python-modules/rich-toolkit/default.nix
+index 1fe3715687a5..12a34cb96ccf 100644
+--- a/pkgs/development/python-modules/rich-toolkit/default.nix
++++ b/pkgs/development/python-modules/rich-toolkit/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "flask";
--  version = "3.1.0";
-+  version = "3.1.1";
+   pname = "rich-toolkit";
+-  version = "0.14.1";
++  version = "0.14.6";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X4c8UYTIl8jZ0bBd8ePQGxSRDOaWB6EXvTJ3CYpYNqw=";
-+    hash = "sha256-KEx7jy9Yy3N/DPHDD9fq8Mz83hlgmdJOzt4/wgBapZ4=";
+   src = fetchFromGitHub {
+     owner = "patrick91";
+     repo = "rich-toolkit";
+     tag = "v${version}";
+-    hash = "sha256-RoK84ejiJRgcs4bEJTBAGULDPDJh6rtrxrovwKWZ/Oc=";
++    hash = "sha256-SHQZ0idEx/zDEtP0xQoJg7eUT8+SqLdWljxfTgXzjkk=";
    };
  
-   build-system = [ flit-core ];
+   build-system = [

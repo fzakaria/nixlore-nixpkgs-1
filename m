@@ -1,19 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] haskellPackages: Stackage 23.19 -> 23.21
-Date: Sat, 17 May 2025 10:35:13 +0000
-Message-ID: <404362.c2888283112@nixpkgs.nixlore.dev>
-In-Reply-To: <404362@nixpkgs.nixlore.dev>
-References: <404362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: fix tests on zfs
+Date: Sat, 17 May 2025 14:26:10 +0000
+Message-ID: <404279.c2888426527@nixpkgs.nixlore.dev>
+In-Reply-To: <404279@nixpkgs.nixlore.dev>
+References: <404279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362#issuecomment-2888283112
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404279#issuecomment-2888426527
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The step name sacrificed clarity for brevity, I fear.
+## `nixpkgs-review` result
 
-I wondered about that, too. Quick fix could be to just flip the two branches, so that we get `staging master -> haskell-updates`? This should not matter for the call to `git merge-base`, right? In that case, reading too quickly would give you a merge of master into haskell-updates, which shouldn't be a problem.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If that's not enough, we can also just add another argument to the matrix and the reusable-workflow, to give a better job title.
+Command: `nixpkgs-review pr 404279 --package cryptsetup`
+Commit: `116534be392f19cda3b85a8adf9ab236ed8f7be6`
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- cryptsetup
+- cryptsetup.bin (cryptsetup.bin.bin, cryptsetup.bin.debug, cryptsetup.bin.dev, cryptsetup.bin.man)
+- cryptsetup.debug (cryptsetup.debug.bin, cryptsetup.debug.debug, cryptsetup.debug.dev, cryptsetup.debug.man)
+- cryptsetup.dev (cryptsetup.dev.bin, cryptsetup.dev.debug, cryptsetup.dev.dev, cryptsetup.dev.man)
+- cryptsetup.man (cryptsetup.man.bin, cryptsetup.man.debug, cryptsetup.man.dev, cryptsetup.man.man)

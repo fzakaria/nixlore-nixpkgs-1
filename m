@@ -1,50 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-daemon: 1.9.38 -> 1.9.40
-Date: Sat, 17 May 2025 10:24:07 +0000
-Message-ID: <407879.patch.2a456c18b20d@nixpkgs.nixlore.dev>
-In-Reply-To: <407879@nixpkgs.nixlore.dev>
-References: <407879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.buildPackages.rustc: reuse build platform compiler
+Date: Sat, 17 May 2025 10:26:42 +0000
+Message-ID: <407790.rc2094086527@nixpkgs.nixlore.dev>
+In-Reply-To: <407790.rc2094080045@nixpkgs.nixlore.dev>
+References: <407790@nixpkgs.nixlore.dev> <407790.rc2094080045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407879/commits/2a456c18b20d73e1bccdeff966ec3e4027dd87b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407790#discussion_r2094086527
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-daemon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -97,24 +98,60 @@ in
+> [...]
+> +          #
+> +          # The longer‐term fix would be to get Rust to use a more
+> +          # nuanced understanding of platforms, such as by explicitly
+> +          # constructing and passing Rust JSON target definitions that
+> +          # let us distinguish the platforms in cases like these. That
+> +          # would also let us supplant various hacks around the
+> +          # wrappers and hooks that we currently need.
+> +          if fastCross && lib.systems.equals stdenv.targetPlatform pkgsStatic.stdenv.targetPlatform then
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
-index a54bc0e3ca65..0fdf077aa2fe 100644
---- a/pkgs/by-name/ti/tideways-daemon/package.nix
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-daemon";
--  version = "1.9.38";
-+  version = "1.9.40";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -28,15 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-zQ8K0oHTZfQCEYAsnKsdgGaDTlRwEfCiJpd4lxy4Q5M=";
-+        hash = "sha256-6U6Vq908tJmR4JzZlbK/qjlfCl/iWrCIOJNvUh0Xvag=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-atRvSpc56z5Vxo5/YGz9QzCPEP79qjl2GN0vR3nkBAE=";
-+        hash = "sha256-2Yq2HvQoBPPDvEyZPjwyTjjc/bb4+zOrwknqHUnZsjc=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-+X+WbHtOFW4YGyRmj388bBH0jHezWnPfTBiiOw3LFFY=";
-+        hash = "sha256-ab7ZAUYH4Em6KuE/VlVLItf3N0yMvIRuJnf7vOGDGsY=";
-       };
-     };
-     updateScript = "${
+> I really don't want to see more uses of pkgsStatic in the package set — it's so close to being able to move to a variant.
+
++100 on that one.

@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.0 -> 0.12.1
+Subject: [PATCH 0/1] [Backport release-25.05] mautrix-whatsapp: 0.12.0 -> 0.12.1
 Date: Sat, 17 May 2025 08:10:32 +0000
-Message-ID: <407611.c2888212846@nixpkgs.nixlore.dev>
-In-Reply-To: <407611@nixpkgs.nixlore.dev>
-References: <407611@nixpkgs.nixlore.dev>
+Message-ID: <407838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407611#issuecomment-2888212846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407838
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #407838
+Bot-based backport to `release-25.05`, triggered by a label in #407611.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407838
+base-commit: 2a41154f7a775c0ce02f77241cfb8dc7da10fe90

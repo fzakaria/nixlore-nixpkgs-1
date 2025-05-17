@@ -1,170 +1,80 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/signald: drop
-Date: Sat, 17 May 2025 13:35:08 +0000
-Message-ID: <407959.patch.9958792cae52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] signaldctl: drop
+Date: Sat, 17 May 2025 13:35:09 +0000
+Message-ID: <407959.patch.1cfcd51cf141@nixpkgs.nixlore.dev>
 In-Reply-To: <407959@nixpkgs.nixlore.dev>
 References: <407959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959/commits/9958792cae52b1b607157697bedc0f4ddbf42b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959/commits/1cfcd51cf1414545089c034e7d24a49650c1be4e
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix           |   1 -
- nixos/modules/rename.nix                |   4 +
- nixos/modules/services/misc/signald.nix | 116 ------------------------
- 3 files changed, 4 insertions(+), 117 deletions(-)
- delete mode 100644 nixos/modules/services/misc/signald.nix
+ pkgs/by-name/si/signaldctl/package.nix | 42 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/si/signaldctl/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 283d022293c5..44f42c85f8f3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -904,7 +904,6 @@
-   ./services/misc/servarr/whisparr.nix
-   ./services/misc/serviio.nix
-   ./services/misc/sickbeard.nix
--  ./services/misc/signald.nix
-   ./services/misc/siproxd.nix
-   ./services/misc/snapper.nix
-   ./services/misc/soft-serve.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 94cf7428e09d..bd2036e194b8 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -318,6 +318,10 @@ in
-       The conduwuit project has been discontinued by upstream.
-       See https://github.com/NixOS/nixpkgs/pull/397902 for more information.
-     '')
-+    (mkRemovedOptionModule [ "services" "signald" ] ''
-+      The signald project is unmaintained and has long been incompatible with the
-+      official Signal servers.
-+    '')
- 
-     # Do NOT add any option renames here, see top of the file
-   ];
-diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
+diff --git a/pkgs/by-name/si/signaldctl/package.nix b/pkgs/by-name/si/signaldctl/package.nix
 deleted file mode 100644
-index 90b184401917..000000000000
---- a/nixos/modules/services/misc/signald.nix
+index 59e1984f4d71..000000000000
+--- a/pkgs/by-name/si/signaldctl/package.nix
 +++ /dev/null
-@@ -1,116 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
--  config,
 -  lib,
--  pkgs,
--  ...
+-  buildGoModule,
+-  fetchFromGitLab,
+-  gitUpdater,
 -}:
--let
--  cfg = config.services.signald;
--  dataDir = "/var/lib/signald";
--  defaultUser = "signald";
--in
--{
--  options.services.signald = {
--    enable = lib.mkEnableOption "signald, the unofficial daemon for interacting with Signal";
 -
--    user = lib.mkOption {
--      type = lib.types.str;
--      default = defaultUser;
--      description = "User under which signald runs.";
--    };
--
--    group = lib.mkOption {
--      type = lib.types.str;
--      default = defaultUser;
--      description = "Group under which signald runs.";
--    };
--
--    socketPath = lib.mkOption {
--      type = lib.types.str;
--      default = "/run/signald/signald.sock";
--      description = "Path to the signald socket";
--    };
+-buildGoModule rec {
+-  pname = "signaldctl";
+-  version = "0.6.1";
+-  src = fetchFromGitLab {
+-    owner = "signald";
+-    repo = "signald-go";
+-    rev = "v${version}";
+-    hash = "sha256-lMJyr4BPZ8V2f//CUkr7CVQ6o8nRyeLBHMDEyLcHSgQ=";
 -  };
 -
--  config = lib.mkIf cfg.enable {
--    users.users = lib.optionalAttrs (cfg.user == defaultUser) {
--      ${defaultUser} = {
--        group = cfg.group;
--        isSystemUser = true;
--      };
--    };
+-  vendorHash = "sha256-LGIWAVhDJCg6Ox7U4ZK15K8trjsvSZm4/0jNpIDmG7I=";
 -
--    users.groups = lib.optionalAttrs (cfg.group == defaultUser) {
--      ${defaultUser} = { };
--    };
+-  installPhase = ''
+-    runHook preInstall
 -
--    systemd.services.signald = {
--      description = "A daemon for interacting with the Signal Private Messenger";
--      wants = [ "network.target" ];
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
+-    mkdir -p $out/bin
+-    # install only the binary and not any intermediate artifacts like
+-    # `generators` which is only used during build
+-    cp "$GOPATH/bin/signaldctl" $out/bin
 -
--      serviceConfig = {
--        User = cfg.user;
--        Group = cfg.group;
--        ExecStart = "${pkgs.signald}/bin/signald -d ${dataDir} -s ${cfg.socketPath}";
--        ExecStartPre = "${pkgs.signald}/bin/signald -d ${dataDir} -s ${cfg.socketPath} --migrate-data";
--        Restart = "on-failure";
--        StateDirectory = "signald";
--        RuntimeDirectory = "signald";
--        StateDirectoryMode = "0750";
--        RuntimeDirectoryMode = "0750";
+-    runHook postInstall
+-  '';
 -
--        BindReadOnlyPaths = [
--          "/nix/store"
--          "-/etc/resolv.conf"
--          "-/etc/nsswitch.conf"
--          "-/etc/hosts"
--          "-/etc/localtime"
--        ];
--        CapabilityBoundingSet = "";
--        # ProtectClock= adds DeviceAllow=char-rtc r
--        DeviceAllow = "";
--        # Use a static user so other applications can access the files
--        #DynamicUser = true;
--        LockPersonality = true;
--        # Needed for java
--        #MemoryDenyWriteExecute = true;
--        NoNewPrivileges = true;
--        PrivateDevices = true;
--        PrivateMounts = true;
--        # Needs network access
--        #PrivateNetwork = true;
--        PrivateTmp = true;
--        PrivateUsers = true;
--        ProcSubset = "pid";
--        ProtectClock = true;
--        ProtectHome = true;
--        ProtectHostname = true;
--        # Would re-mount paths ignored by temporary root
--        #ProtectSystem = "strict";
--        ProtectControlGroups = true;
--        ProtectKernelLogs = true;
--        ProtectKernelModules = true;
--        ProtectKernelTunables = true;
--        ProtectProc = "invisible";
--        RestrictAddressFamilies = [
--          "AF_INET"
--          "AF_INET6"
--          "AF_UNIX"
--        ];
--        RestrictNamespaces = true;
--        RestrictRealtime = true;
--        RestrictSUIDSGID = true;
--        SystemCallArchitectures = "native";
--        SystemCallFilter = [
--          "@system-service"
--          "~@privileged @resources @setuid @keyring"
--        ];
--        TemporaryFileSystem = "/:ro";
--        # Does not work well with the temporary root
--        #UMask = "0066";
--      };
--    };
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
+-
+-  meta = with lib; {
+-    description = "Golang library for communicating with signald";
+-    mainProgram = "signaldctl";
+-    homepage = "https://signald.org/signaldctl/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ colinsane ];
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 73f376d1881a..b7dba31e48ea 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1687,6 +1687,7 @@ mapAliases {
+   shell-hist = throw "'shell-hist' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   shipyard = jumppad; # Added 2023-06-06
+   siduck76-st = st-snazzy; # Added 2024-12-24
++  signaldctl = throw "'signaldctl' has been removed due to lack of upstream maintenance"; # Added 2025-05-17
+   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
+   signal-desktop-source = lib.warnOnInstantiate "'signal-desktop-source' is now exposed at 'signal-desktop'." signal-desktop; # Added 2025-04-16
+   silc_server = throw "'silc_server' has been removed because it is unmaintained"; # Added 2025-05-12

@@ -1,17 +1,20 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{desktop,web}: 1.11.99 -> 1.11.100
-Date: Sat, 17 May 2025 09:24:04 +0000
-Message-ID: <407704.r2848201521@nixpkgs.nixlore.dev>
-In-Reply-To: <407704@nixpkgs.nixlore.dev>
-References: <407704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] acme: Add csr option
+Date: Sat, 17 May 2025 09:24:53 +0000
+Message-ID: <407854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407704#pullrequestreview-2848201521
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #376334.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407854
+base-commit: 848e7b5ee8a747c0bc5dcbf6f8f251b00cc53408

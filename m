@@ -1,54 +1,37 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.google-auth-oauthlib: 1.2.1 -> 1.2.2
-Date: Sat, 17 May 2025 22:57:36 +0000
-Message-ID: <408185.patch.ec4806c346c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python313Packages.snowballstemmer: 2.2.0 -> 3.0.1
+Date: Sat, 17 May 2025 22:57:37 +0000
+Message-ID: <408185.patch.ff32a6bd01a1@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/ec4806c346c3f8091632368e7ba5cb754aeba3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/ff32a6bd01a1530312b2e9bc191742be8bb7afe8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/googleapis/google-auth-library-python-oauthlib/releases/tag/v1.2.2
-
-diff: https://github.com/googleapis/google-auth-library-python-oauthlib/compare/v1.2.1...v1.2.2
 ---
- .../python-modules/google-auth-oauthlib/default.nix      | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/snowballstemmer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-index fb647e2dd9de..9149f83e14cb 100644
---- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-+++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/snowballstemmer/default.nix b/pkgs/development/python-modules/snowballstemmer/default.nix
+index 37a2a51390d8..e1c49af9e220 100644
+--- a/pkgs/development/python-modules/snowballstemmer/default.nix
++++ b/pkgs/development/python-modules/snowballstemmer/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "google-auth-oauthlib";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
+   pname = "snowballstemmer";
+-  version = "2.2.0";
++  version = "3.0.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-auth-library-python-oauthlib";
-     rev = "v${version}";
--    sha256 = "sha256-4r97X3N6RG51d1uVaNGM+8WKg0b9YmalhK+7Qhxkd0M=";
-+    sha256 = "sha256-nkXS1vNsq7k30EmNHclRblsmGTMYuIAaHuaVDORqRmc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09b16deb8547d3412ad7b590689584cd0fe25ec8db3be37788be3810cbf19cb1";
++    sha256 = "sha256-bV7u7I6fhNTVa4R2krrPebwsjpDH+AykRE/4tvLlKJU=";
    };
  
-   build-system = [ setuptools ];
-@@ -58,7 +58,10 @@ buildPythonPackage rec {
-     homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib";
-     changelog = "https://github.com/googleapis/google-auth-library-python-oauthlib/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ sarahec terlar ];
-+    maintainers = with lib.maintainers; [
-+      sarahec
-+      terlar
-+    ];
-     mainProgram = "google-oauthlib-tool";
-   };
- }
+   # No tests included

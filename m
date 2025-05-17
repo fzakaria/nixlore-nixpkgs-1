@@ -1,17 +1,33 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Sat, 17 May 2025 23:09:54 +0000
-Message-ID: <406611.r2848442439@nixpkgs.nixlore.dev>
-In-Reply-To: <406611@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima-bin: drop; alias to lima
+Date: Sat, 17 May 2025 23:22:48 +0000
+Message-ID: <406910.c2888634446@nixpkgs.nixlore.dev>
+In-Reply-To: <406910@nixpkgs.nixlore.dev>
+References: <406910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#pullrequestreview-2848442439
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406910#issuecomment-2888634446
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving the changes in here for a bit longer, I have some (maybe rather nitpicky) questions for some of them.
+## `nixpkgs-review` result
 
-On second thought, maybe we could/should also leave the PRs separate and get them submitted after each other, that may possibly relieve some sign-off confusion as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406910 --extra-nixpkgs-config '{  }'`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- colima
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- colima

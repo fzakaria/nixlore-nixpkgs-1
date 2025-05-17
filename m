@@ -1,82 +1,89 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] afpfs-ng: drop
-Date: Sat, 17 May 2025 13:42:44 +0000
-Message-ID: <407968.patch.95cce8cb7f78@nixpkgs.nixlore.dev>
-In-Reply-To: <407968@nixpkgs.nixlore.dev>
-References: <407968@nixpkgs.nixlore.dev>
+Subject: gxml-0.20.4 serialization test failing with GLib 2.84
+Date: Sat, 17 May 2025 13:44:37 +0000
+Message-ID: <407969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407968/commits/95cce8cb7f782637c4f074f87778fcd12770a348
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407969
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained for 10 years and broken
----
- pkgs/by-name/af/afpfs-ng/package.nix | 43 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/by-name/af/afpfs-ng/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/af/afpfs-ng/package.nix b/pkgs/by-name/af/afpfs-ng/package.nix
-deleted file mode 100644
-index 75199dda96e9..000000000000
---- a/pkgs/by-name/af/afpfs-ng/package.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fuse,
--  readline,
--  libgcrypt,
--  gmp,
--}:
--
--stdenv.mkDerivation {
--  pname = "afpfs-ng";
--  version = "0.8.2";
--
--  src = fetchFromGitHub {
--    owner = "simonvetter";
--    repo = "afpfs-ng";
--    rev = "f6e24eb73c9283732c3b5d9cb101a1e2e4fade3e";
--    sha256 = "125jx1rsqkiifcffyjb05b2s36rllckdgjaf1bay15k9gzhwwldz";
--  };
--
--  # Add workaround for -fno-common toolchains like upstream gcc-10 to
--  # avoid build failures like:
--  #   ld: afpcmd-cmdline_main.o:/build/source/cmdline/cmdline_afp.h:4: multiple definition of
--  #    `full_url'; afpcmd-cmdline_afp.o:/build/source/cmdline/cmdline_afp.c:27: first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  buildInputs = [
--    fuse
--    readline
--    libgcrypt
--    gmp
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/simonvetter/afpfs-ng";
--    description = "Client implementation of the Apple Filing Protocol";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ rnhmjoj ];
--    platforms = platforms.linux;
--  };
--
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3a439c5a67c6..8833f5e0f399 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -261,6 +261,7 @@ mapAliases {
-   addOpenGLRunpath = throw "addOpenGLRunpath has been removed. Use addDriverRunpath instead."; # Converted to throw 2024-11-17
-   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
-   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
-+  afpfs-ng = throw "'afpfs-ng' has been removed as it was broken and unmaintained for 10 years"; # Added 2025-05-17
-   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
-   ajour = throw "ajour has been removed, the project was archived upstream on 2024-09-17."; # Added 2025-03-12
-   akkoma-emoji = recurseIntoAttrs {
+- Unstable (25.05)
+
+### Steps to reproduce
+
+1. Set nixpkgs flake or channel to nixos-unstable at e06158e58f3adee28b139e9c2bcfcc41f8625b46, or a commit after adaa24fbf46737f3f1b5497bf64bae750f82942e.
+2. Build gxml or any package that depends on it, such as planify.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/297141825
+
+### Relevant log output
+
+```console
+> 10/10 serialization FAIL            0.59s   killed by signal 6 SIGABRT
+        >
+        > Ok:                 9
+        > Expected Fail:      0
+        > Fail:               1
+        > Unexpected Pass:    0
+        > Skipped:            0
+        > Timeout:            0
+        >
+        > Full log written to /build/source/build/meson-logs/testlog.txt
+         For full logs, run:
+          nix log /nix/store/y83pg129v7zxbcdg9rj7ywxz5l90df9i-gxml-0.20.4.drv
+```
+
+### Additional context
+
+This build failure only occured after updating the nixos-unstable flake input to commit e06158e58f3adee28b139e9c2bcfcc41f8625b46
+The build worked beforehand when the input was pinned at adaa24fbf46737f3f1b5497bf64bae750f82942e
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.6, NixOS, 25.05 (Warbler), 25.05.20250513.adaa24f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/x9wnkly3k1gkq580m90jjn32q9f05q2v-source`
+
+### Notify maintainers
+
+@jmarmstrong1207 
+@bobby285271 
+@hedning 
+@jtojnar 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407969

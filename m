@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fflogs: 8.17.1 -> 8.17.13
-Date: Sat, 17 May 2025 07:12:52 +0000
-Message-ID: <407828.patch.79053f72f49b@nixpkgs.nixlore.dev>
-In-Reply-To: <407828@nixpkgs.nixlore.dev>
-References: <407828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] memos: 0.13.2 -> 0.24.2, move to by-name, adopt
+Date: Sat, 17 May 2025 07:14:51 +0000
+Message-ID: <407826.merged.1747466091@nixpkgs.nixlore.dev>
+In-Reply-To: <407826@nixpkgs.nixlore.dev>
+References: <407826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407828/commits/79053f72f49bb5d8b23d0a5f6d9f2409dd6a16db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407826
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/fflogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
-index b6a470941694..ef2bc6a7c4b6 100644
---- a/pkgs/by-name/ff/fflogs/package.nix
-+++ b/pkgs/by-name/ff/fflogs/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "fflogs";
--  version = "8.17.1";
-+  version = "8.17.13";
-   src = fetchurl {
-     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
--    hash = "sha256-ky9MsRo6/wxNNHrAC8BcWkBBgJTtSmssKiU4cADW3kk=";
-+    hash = "sha256-mCHycRks9HXWhHOA/LbhjPCRjEuyGklgBuvY7e+KXnc=";
-   };
-   extracted = appimageTools.extractType2 { inherit pname version src; };
- in
+Merged into release-25.05 as 2a41154f7a775c0ce02f77241cfb8dc7da10fe90.

@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python313Packages.absl-py: 2.2.1 -> 2.2.2
-Date: Sat, 17 May 2025 22:57:18 +0000
-Message-ID: <408185.patch.4cf1a47b3a3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python313Packages.json5: 0.10.0 -> 0.12.0
+Date: Sat, 17 May 2025 22:57:19 +0000
+Message-ID: <408185.patch.9f684e9432c3@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/4cf1a47b3a3ffbc527b00fb1a8df6dd1db0b35b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/9f684e9432c38ed62f27fc6441aa1b691c74c07f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/abseil/abseil-py/blob/v2.2.2/CHANGELOG.md
+https://github.com/dpranke/pyjson5/compare/refs/tags/v0.10.0...refs/tags/v0.12.0
 ---
- pkgs/development/python-modules/absl-py/default.nix | 4 ++--
+ pkgs/development/python-modules/json5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/absl-py/default.nix b/pkgs/development/python-modules/absl-py/default.nix
-index 5c5898f1b1e1..ca12c857ca09 100644
---- a/pkgs/development/python-modules/absl-py/default.nix
-+++ b/pkgs/development/python-modules/absl-py/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
+index 1f6944bcd88a..aabdeb8239d9 100644
+--- a/pkgs/development/python-modules/json5/default.nix
++++ b/pkgs/development/python-modules/json5/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "absl-py";
--  version = "2.2.1";
-+  version = "2.2.2";
+   pname = "json5";
+-  version = "0.10.0";
++  version = "0.12.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "abseil";
-     repo = "abseil-py";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "dpranke";
+     repo = "pyjson5";
      tag = "v${version}";
--    hash = "sha256-FCmilW9/gWdlV1QA+4INVa5cDafiAl9GwO/4YyU0ZY4=";
-+    hash = "sha256-KsaFfdq6+Pc8k0gM1y+HJ1v6VrTAK7TBgh92BSFuc+Q=";
+-    hash = "sha256-J5xZN6o9UwvCdrzEY6o3NxYaxbtiUhmTtCQJia4JmI4=";
++    hash = "sha256-xBErTbC/cw+1bAVPIyN0+0aPmWblNtnsbIKEZ+XIyUQ=";
    };
  
    build-system = [ setuptools ];

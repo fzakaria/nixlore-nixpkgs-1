@@ -1,141 +1,97 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] sourcehut.metasrht: 0.69.8 -> 0.72.11
-Date: Sat, 17 May 2025 15:34:28 +0000
-Message-ID: <408022.patch.b42dae80f9df@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] sourcehut.pagessrht: 0.15.7 -> 0.16.0
+Date: Sat, 17 May 2025 15:34:29 +0000
+Message-ID: <408022.patch.8e03048ed3d8@nixpkgs.nixlore.dev>
 In-Reply-To: <408022@nixpkgs.nixlore.dev>
 References: <408022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408022/commits/b42dae80f9df137e8c6e53905e0d8084bc5f1952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408022/commits/8e03048ed3d895dd50064c989db27d55f80d1fcc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83b3f1d98c7c521396d0e254aef6f75cb3ea85fd)
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit aa9753baab0ec76768de1bca66609851ec0acfe4)
 ---
- .../version-management/sourcehut/meta.nix     | 38 ++++++++++---------
- .../core-go-update/meta/patch-deps.patch      | 26 +++++++++++++
- 2 files changed, 47 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
+ .../version-management/sourcehut/pages.nix    | 16 ++++++------
+ .../core-go-update/pages/patch-deps.patch     | 25 +++++++++++++++++++
+ 2 files changed, 32 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
 
-diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
-index ec1893968c13..356812b643d8 100644
---- a/pkgs/applications/version-management/sourcehut/meta.nix
-+++ b/pkgs/applications/version-management/sourcehut/meta.nix
-@@ -16,47 +16,44 @@
-   unzip,
-   pip,
-   pythonOlder,
--  setuptools,
-+  setuptools-scm,
- }:
- let
--  version = "0.69.8";
-+  version = "0.72.11";
-   gqlgen = import ./fix-gqlgen-trimpath.nix {
-     inherit unzip;
--    gqlgenVersion = "0.17.43";
-+    gqlgenVersion = "0.17.64";
-   };
+diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
+index 03c6ed31fee2..cd3aa0db0ce7 100644
+--- a/pkgs/applications/version-management/sourcehut/pages.nix
++++ b/pkgs/applications/version-management/sourcehut/pages.nix
+@@ -8,25 +8,23 @@
+ buildGoModule (
+   rec {
+     pname = "pagessrht";
+-    version = "0.15.7";
++    version = "0.16.0";
  
-+  patches = [ ./patches/core-go-update/meta/patch-deps.patch ];
+     src = fetchFromSourcehut {
+       owner = "~sircmpwn";
+       repo = "pages.sr.ht";
+       rev = version;
+-      hash = "sha256-Lobuf12ybSO7Y4ztOLMFW0dmPFaBSEPCy4Nmh89tylI=";
++      hash = "sha256-XnKNXYzg9wuL4U2twkAspaQJZy2HWLQQQl9AITtipVU=";
+     };
+ 
++    patches = ./patches/core-go-update/pages/patch-deps.patch;
 +
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "meta.sr.ht";
-     rev = version;
--    hash = "sha256-K7p6cytkPYgUuYr7BVfU/+sVbSr2YEmreIDnTatUMyk=";
-+    hash = "sha256-dh+9wSQLL69xZ2Elmkyb9vEwpE7U7szz62VVS/0IM7Q=";
-   };
- 
-   metasrht-api = buildGoModule (
-     {
--      inherit src version;
-+      inherit src version patches;
-       pname = "metasrht-api";
-       modRoot = "api";
--      vendorHash = "sha256-vIkUK1pigVU8vZL5xpHLeinOga5eXXHTuDkHxwUz6uM=";
-+      vendorHash = "sha256-z4gRqI05t3m7ANyDJHmBcOCW476IG/eTfLetPRPbqtg=";
-     }
-     // gqlgen
-   );
- in
- buildPythonPackage rec {
-   pname = "metasrht";
--  inherit version src;
-+  inherit version src patches;
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace "all: api" ""
--  '';
+     postPatch = ''
+       substituteInPlace Makefile \
+-        --replace "all: server" ""
 -
-   nativeBuildInputs = [
-     pip
--    setuptools
-+    setuptools-scm
-   ];
+-      # fix build failure due to unused import
+-      substituteInPlace server.go \
+-        --replace-warn '	"fmt"' ""
++        --replace-fail "all: server daily" ""
+     '';
  
-   propagatedBuildInputs = [
-@@ -71,14 +68,21 @@ buildPythonPackage rec {
-     zxcvbn
-   ];
+-    vendorHash = "sha256-9hpOkP6AYSZe7MW1mrwFEKq7TvVt6OcF6eHWY4jARuU=";
++    vendorHash = "sha256-klDROxNvR7lk79ptckulImVVwsAfcnKtJJAaevlZSWU=";
  
--  preBuild = ''
--    export PKGVER=${version}
--    export SRHT_PATH=${srht}/${python.sitePackages}/srht
-+  env = {
-+    PKGVER = version;
-+    SRHT_PATH = "${srht}/${python.sitePackages}/srht";
-+    PREFIX = placeholder "out";
-+  };
-+
-+  postBuild = ''
-+    make SASSC_INCLUDE=-I${srht}/share/sourcehut/scss/ all-share
-   '';
- 
-   postInstall = ''
-     mkdir -p $out/bin
--    ln -s ${metasrht-api}/bin/api $out/bin/metasrht-api
-+    ln -s ${metasrht-api}/bin/api $out/bin/meta.sr.ht-api
-+    install -Dm644 schema.sql $out/share/sourcehut/meta.sr.ht-schema.sql
-+    make install-share
-   '';
- 
-   pythonImportsCheck = [ "metasrht" ];
-diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
+     postInstall = ''
+       mkdir -p $out/share/sql/
+@@ -48,6 +46,6 @@ buildGoModule (
+   }
+   // import ./fix-gqlgen-trimpath.nix {
+     inherit unzip;
+-    gqlgenVersion = "0.17.42";
++    gqlgenVersion = "0.17.64";
+   }
+ )
+diff --git a/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch b/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
 new file mode 100644
-index 000000000000..7163246928a9
+index 000000000000..fad46f85377b
 --- /dev/null
-+++ b/pkgs/applications/version-management/sourcehut/patches/core-go-update/meta/patch-deps.patch
-@@ -0,0 +1,26 @@
++++ b/pkgs/applications/version-management/sourcehut/patches/core-go-update/pages/patch-deps.patch
+@@ -0,0 +1,25 @@
 +diff --git a/go.mod b/go.mod
-+index 463f022..a7dc400 100644
++index 67aa15c..baffe8e 100644
 +--- a/go.mod
 ++++ b/go.mod
-+@@ -8,7 +8,7 @@ require (
-+ 	git.sr.ht/~emersion/go-oauth2 v0.0.0-20240217160856-2e0d6e20b088
-+ 	git.sr.ht/~emersion/gqlclient v0.0.0-20230820050442-8873fe0204b9
-+ 	git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89
-+-	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e
++@@ -6,7 +6,7 @@ toolchain go1.24.0
++ 
++ require (
++ 	git.sr.ht/~adnano/go-gemini v0.2.3
++-	git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0
 ++	git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b
 + 	git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c
 + 	github.com/99designs/gqlgen v0.17.64
-+ 	github.com/Masterminds/squirrel v1.5.4
++ 	github.com/CAFxX/httpcompression v0.0.9
 +diff --git a/go.sum b/go.sum
-+index 9c08b1a..abf1a58 100644
++index ccd1f94..0945505 100644
 +--- a/go.sum
 ++++ b/go.sum
-+@@ -6,6 +6,8 @@ git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89 h1:usW1i77LjfTfNzX
-+ git.sr.ht/~sircmpwn/abused v0.0.0-20240216134550-21e8606c6f89/go.mod h1:A+FTCDOSRA0naGMcM9OenO7kMhBxj+Kbd+4nBpg6NO4=
-+ git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e h1:epi/OdTKtazVbHHn1Qunx+nSHt96+xBBiNgs+SgRGwo=
-+ git.sr.ht/~sircmpwn/core-go v0.0.0-20250311090327-1e3cd785af1e/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
++@@ -1,5 +1,7 @@
++ git.sr.ht/~adnano/go-gemini v0.2.3 h1:oJ+Y0/mheZ4Vg0ABjtf5dlmvq1yoONStiaQvmWWkofc=
++ git.sr.ht/~adnano/go-gemini v0.2.3/go.mod h1:hQ75Y0i5jSFL+FQ7AzWVAYr5LQsaFC7v3ZviNyj46dY=
 ++git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b h1:UuQxEJrh/NNdmaVcK34opEz7ypXnPyxeRcT7Aigz+7E=
 ++git.sr.ht/~sircmpwn/core-go v0.0.0-20250311210855-6ba248d8be1b/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
++ git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0 h1:jFSTrW57GbcDoW850vw95zg0pLS1pe+cD5JtAQJ54ho=
++ git.sr.ht/~sircmpwn/core-go v0.0.0-20250326085317-29a3ebfee9d0/go.mod h1:UHi3kXwgfZ/DIbMu5LeqZb3KrY/jsdUDefc8+3YWC3c=
 + git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c h1:v2opuaN0C5ZpuCifRNR9ZQ8V9IG+Ja80otK1MFj5RnI=
-+ git.sr.ht/~sircmpwn/dowork v0.0.0-20241216125407-2b00aa42322c/go.mod h1:8neHEO3503w/rNtttnR0JFpQgM/GFhaafVwvkPsFIDw=
-+ git.sr.ht/~sircmpwn/getopt v0.0.0-20191230200459-23622cc906b3/go.mod h1:wMEGFFFNuPos7vHmWXfszqImLppbc0wEhh6JBfJIUgw=

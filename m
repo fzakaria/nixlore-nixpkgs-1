@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: accept posthog 4
-Date: Fri, 16 May 2025 23:47:47 +0000
-Message-ID: <407112.c2887853907@nixpkgs.nixlore.dev>
-In-Reply-To: <407112@nixpkgs.nixlore.dev>
-References: <407112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2025.4.0 -> 2025.5.0
+Date: Sat, 17 May 2025 00:20:27 +0000
+Message-ID: <407459.r2847790136@nixpkgs.nixlore.dev>
+In-Reply-To: <407459@nixpkgs.nixlore.dev>
+References: <407459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#issuecomment-2887853907
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407459#pullrequestreview-2847790136
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #407766
+Approved.
+
+Looks good to me, builds locally for me
+
+Reviewed-by: Silver-Golden <Silver-Golden@users.noreply.github.com>

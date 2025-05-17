@@ -1,32 +1,41 @@
-From: "Atemu" <git@atemu.net>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signald: set jdkOnBuild
-Date: Sat, 17 May 2025 11:31:34 +0000
-Message-ID: <407902.patch.4541097f6767@nixpkgs.nixlore.dev>
-In-Reply-To: <407902@nixpkgs.nixlore.dev>
-References: <407902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages_5.chickenEggs.*: fix with gcc 14
+Date: Sat, 17 May 2025 11:31:54 +0000
+Message-ID: <407898.c2888321890@nixpkgs.nixlore.dev>
+In-Reply-To: <407898@nixpkgs.nixlore.dev>
+References: <407898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407902/commits/4541097f6767c015679a2df3135b20f16a742d42
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407898#issuecomment-2888321890
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required if the building jdk is a different version than what is default
-which is now 21.
----
- pkgs/by-name/si/signald/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signald/package.nix b/pkgs/by-name/si/signald/package.nix
-index 7b5a2e99025d..cc632ad2865c 100644
---- a/pkgs/by-name/si/signald/package.nix
-+++ b/pkgs/by-name/si/signald/package.nix
-@@ -25,6 +25,7 @@ let
- 
-   jre' = jre_minimal.override {
-     jdk = jdk17_headless;
-+    jdkOnBuild = jdk17_headless;
-     # from https://gitlab.com/signald/signald/-/blob/0.23.0/build.gradle#L173
-     modules = [
-       "java.base"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407898`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- chickenPackages_5.chickenEggs.hypergiant
+
+  :x: 6 packages failed to build:
+
+- chickenPackages_5.chickenEggs.epoxy
+- chickenPackages_5.chickenEggs.expat
+- chickenPackages_5.chickenEggs.gl-type
+- chickenPackages_5.chickenEggs.gl-utils
+- chickenPackages_5.chickenEggs.glls
+- chickenPackages_5.chickenEggs.noise
+
+  :white_check_mark: 3 packages built:
+
+- chickenPackages_5.chickenEggs.ezxdisp
+- chickenPackages_5.chickenEggs.gl-math
+- chickenPackages_5.chickenEggs.mdh

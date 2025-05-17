@@ -1,15 +1,20 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: broken on x86_64-darwin
-Date: Sat, 17 May 2025 23:36:21 +0000
-Message-ID: <408192.c2888639278@nixpkgs.nixlore.dev>
-In-Reply-To: <408192@nixpkgs.nixlore.dev>
-References: <408192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gnomeExtensions.applications-menu: fix GMenu import
+Date: Sat, 17 May 2025 23:40:51 +0000
+Message-ID: <408196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408192#issuecomment-2888639278
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408196
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probable root cause is purego: https://github.com/golang/go/issues/73617
+Bot-based backport to `release-25.05`, triggered by a label in #408102.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408196
+base-commit: 037f2c7692d7375a9cd8886a3d94fe73dfff4189

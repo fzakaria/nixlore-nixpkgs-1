@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.eisa01.undoredo: 0-unstable-2025-05-08 -> 25-09-2023-unstable-2025-05-14
-Date: Sat, 17 May 2025 21:28:13 +0000
-Message-ID: <408153.patch.346f4780b515@nixpkgs.nixlore.dev>
-In-Reply-To: <408153@nixpkgs.nixlore.dev>
-References: <408153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci/eval/nix: 2.24 -> ...
+Date: Sat, 17 May 2025 21:28:51 +0000
+Message-ID: <408154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408153/commits/346f4780b5157c3e62a3a582a2d956e44790037c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/eisa01.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #408130.
 
-diff --git a/pkgs/applications/video/mpv/scripts/eisa01.nix b/pkgs/applications/video/mpv/scripts/eisa01.nix
-index 508b1fdf64e4..4dd052a8f994 100644
---- a/pkgs/applications/video/mpv/scripts/eisa01.nix
-+++ b/pkgs/applications/video/mpv/scripts/eisa01.nix
-@@ -12,13 +12,13 @@ let
-     let
-       self = {
-         inherit pname;
--        version = "0-unstable-2025-05-08";
-+        version = "25-09-2023-unstable-2025-05-14";
- 
-         src = fetchFromGitHub {
-           owner = "Eisa01";
-           repo = "mpv-scripts";
--          rev = "4701419f9b9063a5425f3942ec62cc029599430d";
--          hash = "sha256-QXpuqViVXIGCDbX0OVjDW7E67odZTMbk1iXfz7bBasU=";
-+          rev = "100fea81ae8560c6fb113b1f6bb20857a41a5705";
-+          hash = "sha256-bMEKsHrJ+mgG7Vqpzj4TAr7Hehq2o2RuneowhrDCd5k=";
-           # avoid downloading screenshots and videos
-           sparseCheckout = [
-             "scripts/"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408154
+base-commit: 8378c2d3c30e5012181d5f15437555902097034b

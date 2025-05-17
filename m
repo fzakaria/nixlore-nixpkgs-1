@@ -1,89 +1,89 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] opensubdiv: fix static target path
-Date: Sat, 17 May 2025 16:30:12 +0000
-Message-ID: <408041.patch.22c320b5dc64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] osl: 1.13.11.0 -> 1.14.5.1
+Date: Sat, 17 May 2025 16:30:13 +0000
+Message-ID: <408041.patch.7660fe5ce074@nixpkgs.nixlore.dev>
 In-Reply-To: <408041@nixpkgs.nixlore.dev>
 References: <408041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041/commits/22c320b5dc6412674b0ced5098f88853410c38b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041/commits/7660fe5ce074bcfb40acc0719fc904f1f5e1fea6
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opensubdiv/cmake-config.patch | 13 +++++++++++++
- pkgs/by-name/op/opensubdiv/package.nix        | 19 ++++++++++++++++---
- 2 files changed, 29 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/op/opensubdiv/cmake-config.patch
+ pkgs/development/compilers/osl/default.nix | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix            |  6 +++---
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/op/opensubdiv/cmake-config.patch b/pkgs/by-name/op/opensubdiv/cmake-config.patch
-new file mode 100644
-index 000000000000..214482a0e4b7
---- /dev/null
-+++ b/pkgs/by-name/op/opensubdiv/cmake-config.patch
-@@ -0,0 +1,13 @@
-+diff --git a/opensubdiv-config.cmake.in b/opensubdiv-config.cmake.in
-+index 08a005aa..48fd2cdc 100644
-+--- a/opensubdiv-config.cmake.in
-++++ b/opensubdiv-config.cmake.in
-+@@ -1,6 +1,6 @@
-+ @PACKAGE_INIT@
-+ 
-+-set_and_check(OpenSubdiv_INCLUDE_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_INCLUDEDIR@")
-+-set_and_check(OpenSubdiv_LIB_DIR "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_LIBDIR@")
-++set(OpenSubdiv_INCLUDE_DIR "@CMAKE_INSTALL_FULL_INCLUDEDIR@")
-++set(OpenSubdiv_LIB_DIR "@CMAKE_INSTALL_FULL_LIBDIR@")
-+ 
-+ include("${CMAKE_CURRENT_LIST_DIR}/OpenSubdivTargets.cmake")
-diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
-index 8d42b97d3640..8fd12d64ab90 100644
---- a/pkgs/by-name/op/opensubdiv/package.nix
-+++ b/pkgs/by-name/op/opensubdiv/package.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals cudaSupport [
-       cudaPackages.cuda_nvcc
-     ];
-+
-   buildInputs =
-     lib.optionals stdenv.hostPlatform.isUnix [
-       libGLU
-@@ -55,12 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
-       xorg.libXinerama
-       xorg.libXi
-     ]
--    ++ lib.optionals (openclSupport && stdenv.hostPlatform.isLinux) [ ocl-icd ]
+diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+index 8a4f54b091c7..ad66b987c5f5 100644
+--- a/pkgs/development/compilers/osl/default.nix
++++ b/pkgs/development/compilers/osl/default.nix
+@@ -15,6 +15,7 @@
+   bison,
+   partio,
+   pugixml,
++  robin-map,
+   util-linux,
+   python3,
+ }:
+@@ -24,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "openshadinglanguage";
+-  version = "1.13.11.0";
++  version = "1.14.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "OpenShadingLanguage";
+     rev = "v${version}";
+-    hash = "sha256-E/LUTtT0ZU0SBuwtJPA0FznvOuc2a3aJn2/n3ru5l0s=";
++    hash = "sha256-dmGVCx4m2bkeKhAJbU1mrzEDAmnL++7GA5okb9wwk/Y=";
+   };
+ 
+   cmakeFlags = [
+@@ -43,11 +44,13 @@ stdenv.mkDerivation rec {
+     "-DLLVM_DIRECTORY=${llvm}"
+     "-DLLVM_CONFIG=${llvm.dev}/bin/llvm-config"
+     "-DLLVM_BC_GENERATOR=${clang}/bin/clang++"
 -
-+    ++ lib.optionals (openclSupport && stdenv.hostPlatform.isLinux) [
-+      ocl-icd
-+    ]
-     ++ lib.optionals cudaSupport [
-       cudaPackages.cuda_cudart
-     ];
+-    # Set C++11 to C++14 required for LLVM10+
+-    "-DCMAKE_CXX_STANDARD=14"
+   ];
  
-+  patches = [
-+    # Prevent CMake from generating a redundant nested path like /nix/store/.../nix/store/...
-+    ./cmake-config.patch
-+  ];
-+
-   # It's important to set OSD_CUDA_NVCC_FLAGS,
-   # because otherwise OSD might piggyback unwanted architectures:
-   # https://github.com/PixarAnimationStudios/OpenSubdiv/blob/7d0ab5530feef693ac0a920585b5c663b80773b3/CMakeLists.txt#L602
-@@ -105,9 +112,15 @@ stdenv.mkDerivation (finalAttrs: {
-       ''
-     else
-       ''
--        moveToOutput "lib/*.a" $static
-+        moveToOutput "lib/libosd*.a" $static
-       '';
- 
-+  postFixup = ''
-+    # Adjust static library path to reflect relocation to $static
-+    sed -i -E "s|\\\$\{_IMPORT_PREFIX\}/lib/(libosd.*\.a)|$static/lib/\1|" \
-+      $dev/lib/cmake/OpenSubdiv/OpenSubdivTargets-release.cmake
++  prePatch = ''
++    substituteInPlace src/cmake/modules/FindLLVM.cmake \
++      --replace-fail "NO_DEFAULT_PATH" ""
 +  '';
 +
-   meta = {
-     description = "Open-Source subdivision surface library";
-     homepage = "http://graphics.pixar.com/opensubdiv";
+   preConfigure = "patchShebangs src/liboslexec/serialize-bc.bash ";
+ 
+   nativeBuildInputs = [
+@@ -67,6 +70,7 @@ stdenv.mkDerivation rec {
+       partio
+       pugixml
+       python3.pkgs.pybind11
++      robin-map
+       util-linux # needed just for hexdump
+       zlib
+     ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6215f373cde0..a274161f2144 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4098,9 +4098,9 @@ with pkgs;
+   };
+ 
+   osl = libsForQt5.callPackage ../development/compilers/osl {
+-    libclang = llvmPackages_15.libclang;
+-    clang = clang_15;
+-    llvm = llvm_15;
++    libclang = llvmPackages_19.libclang;
++    clang = clang_19;
++    llvm = llvm_19;
+   };
+ 
+   ossec-agent = callPackage ../tools/security/ossec/agent.nix { };

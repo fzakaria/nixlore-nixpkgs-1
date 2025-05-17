@@ -1,20 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Sat, 17 May 2025 07:15:53 +0000
-Message-ID: <405187.c2888168817@nixpkgs.nixlore.dev>
-In-Reply-To: <405187@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memos: 0.13.2 -> 0.24.2, move to by-name, adopt
+Date: Sat, 17 May 2025 07:16:11 +0000
+Message-ID: <405121.c2888169011@nixpkgs.nixlore.dev>
+In-Reply-To: <405121@nixpkgs.nixlore.dev>
+References: <405121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#issuecomment-2888168817
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405121#issuecomment-2888169011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Packages with large attack surfaces (e.g. browsers) require an active committer as a maintainer
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-I see your point, but not sure i fully agree currently.
-I'd immediately agree that yes, a committer stepping up and maintaining a fast-moving target (as you do with Firefox) is good and helps keep users safe. However: Your wording prohibits someone from picking up maintainer status if there is a document basically saying they need commit bit first, and committer requires taking responsibility. This is a chicken-and-egg problem.
-
-If i were to add a point like that, I'd be very verbose that is specifically about *new* packages, as some (non-committer) maintainer stepping up is still preferable to having no listed active maintainer. As such, adoptions should explicitly be fine, even by non-committers.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-405121-to-release-24.11 origin/release-24.11
+cd .worktree/backport-405121-to-release-24.11
+git switch --create backport-405121-to-release-24.11
+git cherry-pick -x 29373c41f0bf869ef2ee45337bafb86043d66db2
+```

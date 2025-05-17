@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eloquent: init at 1.2
-Date: Sat, 17 May 2025 03:04:40 +0000
-Message-ID: <406301.rc2093856106@nixpkgs.nixlore.dev>
-In-Reply-To: <406301.patch.acc13227f63a@nixpkgs.nixlore.dev>
-References: <406301@nixpkgs.nixlore.dev> <406301.patch.acc13227f63a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/stage-2-init: support nosuid/nodev mount options for /nix/store
+Date: Sat, 17 May 2025 03:18:58 +0000
+Message-ID: <406184.rc2093864886@nixpkgs.nixlore.dev>
+In-Reply-To: <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
+References: <406184@nixpkgs.nixlore.dev> <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406301#discussion_r2093856106
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2093864886
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/eloquent/package.nix b/pkgs/by-name/el/eloquent/package.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+> @@ -61,25 +61,42 @@ else
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    appstream
-> +    blueprint-compiler
-> +    desktop-file-utils
-> +    gjs
-> +    gobject-introspection
-> +    languagetool
+> +    if ! [[ "$current_opts" =~ (^|,)"$mount_opt"(,|$) ]]; then
+> +        missing_opts+=("$mount_opt")
+>      fi
+> -fi
+> +done
+>  
+> +# only change the mount options if any need changing
+> +if [[ ${#missing_opts[@]} != 0 ]]; then
 
-used at build time?
+No need for `[[` here: `if [ ${#missing_opts[@]} -gt 0 ]; then` is sufficient

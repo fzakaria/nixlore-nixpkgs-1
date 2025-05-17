@@ -1,35 +1,68 @@
 From: "pilz0" <marie0@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pilz
-Date: Sat, 17 May 2025 15:53:46 +0000
-Message-ID: <408030.patch.07c9d3cebb16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubectl-ai: init at v0.0.9
+Date: Sat, 17 May 2025 15:53:47 +0000
+Message-ID: <408030.patch.efcebff826d9@nixpkgs.nixlore.dev>
 In-Reply-To: <408030@nixpkgs.nixlore.dev>
 References: <408030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030/commits/07c9d3cebb16e9c4d77f73f3c15dfc3d45fc6d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030/commits/efcebff826d96ceae11c4132d493a53628a8ed9a
 X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ku/kubectl-ai/package.nix | 43 ++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ku/kubectl-ai/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c7ace795b8d..eb14ca99f8af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19373,6 +19373,12 @@
-     githubId = 7536431;
-     name = "Jonas Fierlings";
-   };
-+  pilz = {
-+    name = "Pilz";
-+    email = "nix@pilz.foo";
-+    github = "pilz0";
-+    githubId = 48645439;
+diff --git a/pkgs/by-name/ku/kubectl-ai/package.nix b/pkgs/by-name/ku/kubectl-ai/package.nix
+new file mode 100644
+index 000000000000..0545b0caa33d
+--- /dev/null
++++ b/pkgs/by-name/ku/kubectl-ai/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "kubectl-ai";
++  version = "0.0.9";
++
++  src = fetchFromGitHub {
++    owner = "GoogleCloudPlatform";
++    repo = "kubectl-ai";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-zsqHRXUyRguDbY3yPCWJ9KLzF6VR/y7juzI9uaVPSAE=";
 +  };
-   pimeys = {
-     email = "julius@nauk.io";
-     github = "pimeys";
++
++  vendorHash = "sha256-VpTAq9rXDPBOdaZIXm7h4AP1YFOk7HzLiUxYaCOP/w8=";
++
++  # Build the main command
++  subPackages = [ "cmd" ];
++
++  postInstall = ''
++    mv $out/bin/{cmd,kubectl-ai}
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  # Disable the automatic subpackage detection
++  doCheck = false;
++
++  meta = {
++    description = "AI powered Kubernetes Assistant";
++    homepage = "https://github.com/GoogleCloudPlatform/kubectl-ai";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ pilz ];
++    mainProgram = "kubectl-ai";
++  };
++})

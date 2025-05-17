@@ -1,48 +1,90 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.push-receiver: drop
-Date: Sat, 17 May 2025 10:07:34 +0000
-Message-ID: <407875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.push-receiver: drop
+Date: Sat, 17 May 2025 10:07:35 +0000
+Message-ID: <407875.patch.fb937a45af20@nixpkgs.nixlore.dev>
+In-Reply-To: <407875@nixpkgs.nixlore.dev>
+References: <407875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407875/commits/fb937a45af20be7cb9f1e27fa404ca380b9dd3a1
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained for 3 years, broken.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/push-receiver/default.nix  | 37 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/push-receiver/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407875
-base-commit: 5c0c4807e49b1f5a2d2f125aaad6b3ddffa6a097
+diff --git a/pkgs/development/python-modules/push-receiver/default.nix b/pkgs/development/python-modules/push-receiver/default.nix
+deleted file mode 100644
+index d5f4732bb313..000000000000
+--- a/pkgs/development/python-modules/push-receiver/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  buildPythonPackage,
+-  fetchPypi,
+-  lib,
+-  appdirs,
+-  http-ece,
+-  oscrypto,
+-  protobuf,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "push-receiver";
+-  version = "0.1.1";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "push_receiver";
+-    hash = "sha256-Tknmra39QfA+OgrRxzKDLbkPucW8zgdHqz5FGQnzYOw=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    appdirs # required for running the bundled example
+-    http-ece # required for listening for new message
+-    oscrypto
+-    protobuf
+-  ];
+-
+-  pythonImportsCheck = [ "push_receiver" ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/Francesco149/push_receiver";
+-    description = "Subscribe to GCM/FCM and receive notifications";
+-    license = licenses.unlicense;
+-    maintainers = with maintainers; [ veehaitch ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 7c85a209d8f2..ea73bd77fde7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -510,6 +510,7 @@ mapAliases ({
+   proxy_tools = proxy-tools; # added 2023-11-05
+   pur = throw "pur has been renamed to pkgs.pur"; # added 2021-11-08
+   pushbullet = pushbullet-py; # Added 2022-10-15
++  push-receiver = throw "push-receiver has been removed since it is unmaintained for 3 years"; # added 2025-05-17
+   Pweave = pweave; # added 2023-02-19
+   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
+   pxml = throw "pxml was removed, because it was disabled on all python version since 3.8 and last updated in 2020."; # added 2024-05-13
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edb7b4e06ed4..1bc87e0e71a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11734,8 +11734,6 @@ self: super: with self; {
+ 
+   purl = callPackage ../development/python-modules/purl { };
+ 
+-  push-receiver = callPackage ../development/python-modules/push-receiver { };
+-
+   pushbullet-py = callPackage ../development/python-modules/pushbullet-py { };
+ 
+   pushover-complete = callPackage ../development/python-modules/pushover-complete { };

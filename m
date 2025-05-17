@@ -1,40 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python313Packages.packaging: 24.2 -> 25.0
-Date: Sat, 17 May 2025 22:55:59 +0000
-Message-ID: <408185.patch.f5cb1b9c250b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python313Packages.setuptools: 78.1.0 -> 80.7.1
+Date: Sat, 17 May 2025 22:56:00 +0000
+Message-ID: <408185.patch.427a4399344d@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/f5cb1b9c250b6ec4836b34c934215fd925761f95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/427a4399344d2b3cb9bc7938e84c4ee753c40ce8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/packaging/blob/25.0/CHANGELOG.rst
+https://setuptools.pypa.io/en/stable/history.html#v80-7-1
 ---
- pkgs/development/python-modules/packaging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/setuptools/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index dc014fc6a77a..368687b06fd0 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -15,14 +15,14 @@
- let
-   packaging = buildPythonPackage rec {
-     pname = "packaging";
--    version = "24.2";
-+    version = "25.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 99d3c13fea10..6590a4d126d7 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -9,20 +9,25 @@
  
-     disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "setuptools";
+-  version = "78.1.0";
++  version = "80.7.1";
+   pyproject = true;
  
-     src = fetchPypi {
-       inherit pname version;
--      hash = "sha256-wiim3F6TLTRrxXOTeRCdSeiFPdgiNXHHxbVSYO3AuX8=";
-+      hash = "sha256-1EOHLJjWd79g9qHy+MHLdI6P52LSv50xSLVZkpWw/E8=";
-     };
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "setuptools";
+     tag = "v${version}";
+-    hash = "sha256-6vJ7nzpbm34cpso21Pnh9Ej9AhJa+4/K22XrwuF0R3k=";
++    hash = "sha256-lOGvJoVwFxASI7e5fJkeS7iGOIPklGRYmmMfclqn0H4=";
+   };
  
-     nativeBuildInputs = [ flit-core ];
+   patches = [
+     ./tag-date.patch
+   ];
+ 
++  # Drop dependency on coherent.license, which in turn requires coherent.build
++  postPatch = ''
++    sed -i "/coherent.licensed/d" pyproject.toml
++  '';
++
+   preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+     export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
+   '';

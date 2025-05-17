@@ -1,112 +1,46 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman: broken on x86_64-darwin
-Date: Sat, 17 May 2025 23:32:57 +0000
-Message-ID: <408192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.98.0 -> 1.99.0
+Date: Sat, 17 May 2025 23:33:36 +0000
+Message-ID: <408193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408192
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408193
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
-
-### Describe the bug
-
-x86_64-darwin build fails (aarch64-darwin or any linux don't).
-
-### Steps to reproduce
-
-```
-$ git log --oneline | head -n 1
-ac60d61e3737 pmbootstrap: 3.3.2 -> 3.4.0 (#407265)
-
-$ nix build --file . podman --argstr system x86_64-darwin
-error: builder for '/nix/store/baiblxdqk1yaxsmrds48mqa598p99n87-podman-5.4.1.drv' failed with exit code 2;
-       last 25 log lines:
-       > ./contrib/cirrus/mac_setup.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/runner.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/mac_env.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/logcollector.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/pr-should-link-jira: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/postbuild.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/cirrus/setup_environment.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./contrib/containers-common/containers-common.sh: interpreter directive changed from "#!/usr/bin/bash -e" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash -e"
-       > ./.github/actions/check_cirrus_cron/cron_failures.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./.github/actions/check_cirrus_cron/rerun_failed_tasks.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./.github/actions/check_cirrus_cron/make_email_body.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./pkg/machine/compression/testdata/gen-testdata.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > ./pkg/machine/e2e/scripts/fake_compose: interpreter directive changed from "#!/bin/bash" to "/nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash"
-       > substituteStream() in derivation podman-5.4.1: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'Makefile')
-       > substituteStream() in derivation podman-5.4.1: WARNING: pattern /bin/bash doesn't match anything in file 'Makefile'
-       > mkdir -p bin/darwin
-       > /nix/store/1ys14sy4jzaclkfrwvnqvid0d8p0lawh-bash-5.2p37/bin/bash: line 1: git: command not found
-       > CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build \
-       >   \
-       >      -ldflags ' -X github.com/containers/podman/v5/libpod/define.buildInfo=315532800  -X github.com/containers/podman/v5/libpod/config._installPrefix=/nix/store/74afy3ck9j9gvlwb83z0nkwnk43vb416-podman-5.4.1 -X github.com/containers/podman/v5/libpod/config._etcDir=/etc -X github.com/containers/podman/v5/pkg/systemd/quadlet._binDir=/nix/store/74afy3ck9j9gvlwb83z0nkwnk43vb416-podman-5.4.1/bin -X github.com/containers/common/pkg/config.additionalHelperBinariesDir=/nix/store/74afy3ck9j9gvlwb83z0nkwnk43vb416-podman-5.4.1/libexec/podman ' \
-       >  -tags "remote exclude_graphdriver_btrfs btrfs_noversion exclude_graphdriver_devicemapper containers_image_openpgp" \
-       >    -o bin/darwin/podman ./cmd/podman
-       > # github.com/containers/podman/v5/cmd/podman
-       > link: duplicated definition of symbol dlopen, from github.com/ebitengine/purego and github.com/ebitengine/purego
-       > make: *** [Makefile:394: bin/darwin/podman] Error 1
-       For full logs, run:
-         nix log /nix/store/baiblxdqk1yaxsmrds48mqa598p99n87-podman-5.4.1.drv
-```
-
-### Expected behaviour
-
-build works
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.4.0, macOS 15.4.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/yhc8a0a2mvbp8fp53l57i3d5cnz735fc-source`
-```
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/408192
+GitHub: https://github.com/NixOS/nixpkgs/pull/408193
+base-commit: ee8dc57a2cb10649de128147ab2607e60d093c12

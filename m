@@ -1,78 +1,54 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mopidy: exclude pipewire on darwin
-Date: Sat, 17 May 2025 10:58:57 +0000
-Message-ID: <407886.patch.f369b2b8248f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mopidy-tidal: 0.3.2 -> 0.3.9; fetchPypi -> fetchFromGitHub
+Date: Sat, 17 May 2025 10:58:58 +0000
+Message-ID: <407886.patch.661d65c87107@nixpkgs.nixlore.dev>
 In-Reply-To: <407886@nixpkgs.nixlore.dev>
 References: <407886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407886/commits/f369b2b8248f8c9284428c6a8947aab541285399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407886/commits/661d65c871072ae7f7d316ce897ffd6a10cb078d
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy/mopidy.nix | 48 ++++++++++++-----------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ pkgs/applications/audio/mopidy/tidal.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
-index 6cb96daea52b..d839daaaa437 100644
---- a/pkgs/applications/audio/mopidy/mopidy.nix
-+++ b/pkgs/applications/audio/mopidy/mopidy.nix
-@@ -24,30 +24,32 @@ pythonPackages.buildPythonApplication rec {
+diff --git a/pkgs/applications/audio/mopidy/tidal.nix b/pkgs/applications/audio/mopidy/tidal.nix
+index 5548130665cb..5c1bc69a6ffd 100644
+--- a/pkgs/applications/audio/mopidy/tidal.nix
++++ b/pkgs/applications/audio/mopidy/tidal.nix
+@@ -1,20 +1,25 @@
+ {
+   lib,
+   python3Packages,
+-  fetchPypi,
++  fetchFromGitHub,
+   mopidy,
+ }:
  
-   nativeBuildInputs = [ wrapGAppsNoGuiHook ];
+ python3Packages.buildPythonApplication rec {
+   pname = "Mopidy-Tidal";
+-  version = "0.3.2";
++  version = "0.3.9";
++  pyproject = true;
  
--  buildInputs = with gst_all_1; [
--    glib-networking
--    gst-plugins-bad
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    # Required patches for the Spotify plugin (https://github.com/mopidy/mopidy-spotify/releases/tag/v5.0.0a3)
--    (gst-plugins-rs.overrideAttrs (
--      newAttrs: oldAttrs: {
--        cargoDeps = oldAttrs.cargoDeps.overrideAttrs (oldAttrs': {
--          vendorStaging = oldAttrs'.vendorStaging.overrideAttrs {
--            inherit (newAttrs) patches;
--            outputHash = "sha256-urRYH5N1laBq1/SUEmwFKAtsHAC+KWYfYp+fmb7Ey7s=";
--          };
--        });
-+  buildInputs =
-+    with gst_all_1;
-+    [
-+      glib-networking
-+      gst-plugins-bad
-+      gst-plugins-base
-+      gst-plugins-good
-+      gst-plugins-ugly
-+      # Required patches for the Spotify plugin (https://github.com/mopidy/mopidy-spotify/releases/tag/v5.0.0a3)
-+      (gst-plugins-rs.overrideAttrs (
-+        newAttrs: oldAttrs: {
-+          cargoDeps = oldAttrs.cargoDeps.overrideAttrs (oldAttrs': {
-+            vendorStaging = oldAttrs'.vendorStaging.overrideAttrs {
-+              inherit (newAttrs) patches;
-+              outputHash = "sha256-urRYH5N1laBq1/SUEmwFKAtsHAC+KWYfYp+fmb7Ey7s=";
-+            };
-+          });
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-ekqhzKyU2WqTOeRR1ZSZA9yW3UXsLBsC2Bk6FZrQgmc=";
++  src = fetchFromGitHub {
++    owner = "tehkillerbee";
++    repo = "mopidy-tidal";
++    rev = "v${version}";
++    hash = "sha256-RFhuxsb6nQPYxkaeAEABQdCwjbmnOw5pnmYnx6gNCcg=";
+   };
  
--        # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/merge_requests/1801/
--        patches = oldAttrs.patches or [ ] ++ [
--          ./spotify-access-token-auth.patch
--        ];
--      }
--    ))
--    pipewire
--  ];
-+          # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/merge_requests/1801/
-+          patches = oldAttrs.patches or [ ] ++ [
-+            ./spotify-access-token-auth.patch
-+          ];
-+        }
-+      ))
-+    ]
-+    ++ lib.optional (!stdenv.hostPlatform.isDarwin) pipewire;
- 
-   propagatedBuildInputs =
-     [ gobject-introspection ]
+-  propagatedBuildInputs = [
++  build-system = [ python3Packages.poetry-core ];
++
++  dependencies = [
+     mopidy
+     python3Packages.tidalapi
+   ];

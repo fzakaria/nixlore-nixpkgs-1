@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: use patched util-linuxMinimal
-Date: Sat, 17 May 2025 04:44:12 +0000
-Message-ID: <407810.c2888074098@nixpkgs.nixlore.dev>
-In-Reply-To: <407810@nixpkgs.nixlore.dev>
-References: <407810@nixpkgs.nixlore.dev>
+Subject: Re: Package request: git-jump
+Date: Sat, 17 May 2025 04:49:35 +0000
+Message-ID: <407733.c2888076701@nixpkgs.nixlore.dev>
+In-Reply-To: <407733@nixpkgs.nixlore.dev>
+References: <407733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407810#issuecomment-2888074098
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407733#issuecomment-2888076701
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build k3s nixosTests.k3s.airgap-images nixosTests.k3s.auto-deploy-charts nixosTests.k3s.etcd nixosTests.k3s.multi-node nixosTests.k3s.single-node nixosTests.k3s.auto-deploy nixosTests.k3s.containerd-config nixosTests.k3s.kubelet-config
+Hi @jab ! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+
+(Adapted from: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122)

@@ -1,53 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wandb: 0.19.10 -> 0.19.11
-Date: Sat, 17 May 2025 21:02:20 +0000
-Message-ID: <408139.patch.f2ee7c93b40d@nixpkgs.nixlore.dev>
-In-Reply-To: <408139@nixpkgs.nixlore.dev>
-References: <408139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: fix process job with author id argument
+Date: Sat, 17 May 2025 21:03:25 +0000
+Message-ID: <408140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408139/commits/f2ee7c93b40d5592a2297c68f502320428060454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408140
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wandb/wandb/compare/refs/tags/v0.19.10...refs/tags/v0.19.11
+Follow up to #407465.
 
-Changelog: https://github.com/wandb/wandb/raw/v0.19.11/CHANGELOG.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/wandb/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index df396b281391..e44a5f43858f 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -77,23 +77,23 @@
- }:
- 
- let
--  version = "0.19.10";
-+  version = "0.19.11";
-   src = fetchFromGitHub {
-     owner = "wandb";
-     repo = "wandb";
-     tag = "v${version}";
--    hash = "sha256-SptjImAK0hDAr7UZjUMWnAVB1bxyzoATlyrPek5Tm48=";
-+    hash = "sha256-JsciaNN1l3Ldty8dB2meRXWz62JdLRXeG09b7PNrQx4=";
-   };
- 
-   gpu-stats = rustPlatform.buildRustPackage {
-     pname = "gpu-stats";
--    version = "0.3.0";
-+    version = "0.4.0";
-     inherit src;
- 
-     sourceRoot = "${src.name}/gpu_stats";
- 
-     useFetchCargoVendor = true;
--    cargoHash = "sha256-kkWvTLduxFVIEvi4e65QQ7S0kHTRJ8XW028o430L91s=";
-+    cargoHash = "sha256-q8csheytw57C6+wPPaANkMkW1Smoo+IViiA6Cdrag4Q=";
- 
-     checkFlags = [
-       # fails in sandbox
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408140
+base-commit: c1053a2ea8740f3cdbee29f1fedfe3467d267283

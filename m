@@ -1,62 +1,48 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.optimum: update optional dependencies
-Date: Sat, 17 May 2025 20:06:15 +0000
-Message-ID: <408114.patch.c2509dc9db83@nixpkgs.nixlore.dev>
-In-Reply-To: <408114@nixpkgs.nixlore.dev>
-References: <408114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.dwd: 2024.11.0 -> 2025.5.0
+Date: Sat, 17 May 2025 20:08:38 +0000
+Message-ID: <408115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408114/commits/c2509dc9db837388da9664479b824f2dc08ea3b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408115
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/optimum/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+https://github.com/hg1337/homeassistant-dwd/compare/2024.11.0...2025.5.0
 
-diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index dd5598b2d808..3ff806860f45 100644
---- a/pkgs/development/python-modules/optimum/default.nix
-+++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -17,7 +17,6 @@
- 
-   # optional-dependencies
-   diffusers,
--  evaluate,
-   h5py,
-   onnx,
-   onnxruntime,
-@@ -56,24 +55,25 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     onnxruntime = [
-       onnx
--      onnxruntime
-       datasets
--      evaluate
-       protobuf
-+      onnxruntime
-     ];
-     exporters = [
-       onnx
--      onnxruntime
-       timm
-+      onnxruntime
-+      protobuf
-     ];
-     exporters-tf = [
--      tensorflow
--      tf2onnx
-       onnx
--      onnxruntime
-       timm
-       h5py
-+      tf2onnx
-+      onnxruntime
-       numpy
-+      datasets
-+      tensorflow
-     ];
-     diffusers = [ diffusers ];
-     intel = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408115
+base-commit: a685d683e330fce3cb520c367acee0d855c7b73d

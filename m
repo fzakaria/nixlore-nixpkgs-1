@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.yaml-schema-detect-nvim: init at 2025-05-15
-Date: Sat, 17 May 2025 19:47:11 +0000
-Message-ID: <408061.rc2094197041@nixpkgs.nixlore.dev>
-In-Reply-To: <408061.patch.cf08ae834ca6@nixpkgs.nixlore.dev>
-References: <408061@nixpkgs.nixlore.dev> <408061.patch.cf08ae834ca6@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 19:48:04 +0000
+Message-ID: <408061.rc2094197122@nixpkgs.nixlore.dev>
+In-Reply-To: <408061.rc2094197041@nixpkgs.nixlore.dev>
+References: <408061@nixpkgs.nixlore.dev> <408061.rc2094197041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408061#discussion_r2094197041
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408061#discussion_r2094197122
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  };
 
-Please format the code using `nixfmt`.
+I missed that while resolving the merge conflicts, thanks :)

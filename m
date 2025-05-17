@@ -1,58 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memray: cleanup, unskip working tests
-Date: Sat, 17 May 2025 19:29:33 +0000
-Message-ID: <408106.patch.0a7148859b53@nixpkgs.nixlore.dev>
-In-Reply-To: <408106@nixpkgs.nixlore.dev>
-References: <408106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manticore: drop
+Date: Sat, 17 May 2025 19:31:59 +0000
+Message-ID: <408107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408106/commits/0a7148859b533621df3f07b583af8da65083950e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408107
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memray/package.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+The package isn't maintained since 2020, and doesn't build since smlnj got updated to a newer version earlier this year.
 
-diff --git a/pkgs/by-name/me/memray/package.nix b/pkgs/by-name/me/memray/package.nix
-index c97d0a233013..b2a1bc80d454 100644
---- a/pkgs/by-name/me/memray/package.nix
-+++ b/pkgs/by-name/me/memray/package.nix
-@@ -28,9 +28,9 @@ python3Packages.buildPythonApplication rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    elfutils # for `-ldebuginfod`
-     libunwind
-     lz4
--    elfutils # for `-ldebuginfod`
-   ] ++ (with python3Packages; [ cython ]);
- 
-   dependencies = with python3Packages; [
-@@ -63,19 +63,14 @@ python3Packages.buildPythonApplication rec {
-   disabledTestPaths = [
-     # Very time-consuming and some tests fails (performance-related?)
-     "tests/integration/test_main.py"
--
--    # AssertionError since textual was updated to 3.1.0
--    # https://github.com/bloomberg/memray/issues/750
--    "tests/unit/test_tree_reporter.py"
--    "tests/unit/test_tui_reporter.py"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Memory profiler for Python";
-     homepage = "https://bloomberg.github.io/memray/";
--    changelog = "https://github.com/bloomberg/memray/releases/tag/${src.tag}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ fab ];
--    platforms = platforms.linux;
-+    changelog = "https://github.com/bloomberg/memray/releases/tag/v${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    platforms = lib.platforms.linux;
-   };
- }
+ZHF: https://github.com/NixOS/nixpkgs/issues/403336
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408107
+base-commit: 6b1a92f5a431e32c6ac5bd6c3a878ad84bc2d2a3

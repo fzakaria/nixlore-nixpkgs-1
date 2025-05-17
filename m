@@ -1,26 +1,31 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgvector: 0.3.6 -> 0.4.1
-Date: Sat, 17 May 2025 19:21:05 +0000
-Message-ID: <407658.rc2094192572@nixpkgs.nixlore.dev>
-In-Reply-To: <407658.rc2093357973@nixpkgs.nixlore.dev>
-References: <407658@nixpkgs.nixlore.dev> <407658.rc2093357973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1378 -> 3.0.1380
+Date: Sat, 17 May 2025 19:29:49 +0000
+Message-ID: <407712.c2888550165@nixpkgs.nixlore.dev>
+In-Reply-To: <407712@nixpkgs.nixlore.dev>
+References: <407712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407658#discussion_r2094192572
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407712#issuecomment-2888550165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
-> @@ -61,6 +65,12 @@ buildPythonPackage rec {
->      postgresqlTestUserOptions = "LOGIN SUPERUSER";
->    };
->  
-> +  disabledTestPaths = [
-> +    # DB error
-> +    "tests/test_pg8000.py"
-> +    "tests/test_sqlalchemy.py"
-> +  ];
+## `nixpkgs-review` result
 
-Setting it to `postgres` (default postgresql user) seems to work for me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407712`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

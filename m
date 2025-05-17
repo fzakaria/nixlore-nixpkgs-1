@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Sat, 17 May 2025 19:38:25 +0000
-Message-ID: <407279.r2848382449@nixpkgs.nixlore.dev>
-In-Reply-To: <407279@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.narwhals: 1.37.0 -> 1.38.2
+Date: Sat, 17 May 2025 19:40:14 +0000
+Message-ID: <407183.c2888554185@nixpkgs.nixlore.dev>
+In-Reply-To: <407183@nixpkgs.nixlore.dev>
+References: <407183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#pullrequestreview-2848382449
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407183#issuecomment-2888554185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+`spacy` is marked as broken.

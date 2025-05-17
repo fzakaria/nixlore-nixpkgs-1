@@ -1,17 +1,17 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
-Date: Sat, 17 May 2025 09:54:29 +0000
-Message-ID: <407464.c2888260527@nixpkgs.nixlore.dev>
-In-Reply-To: <407464@nixpkgs.nixlore.dev>
-References: <407464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: 1.86.0 -> 1.87.0
+Date: Sat, 17 May 2025 10:18:35 +0000
+Message-ID: <407444.c2888272172@nixpkgs.nixlore.dev>
+In-Reply-To: <407444@nixpkgs.nixlore.dev>
+References: <407444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#issuecomment-2888260527
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407444#issuecomment-2888272172
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> btw I also opened #406611
+> Good idea, though it seems like we usually don’t do that until something that requires it comes up.
 
-The `heimdall-udev-rules` package seems somewhat useful, would you mind if I pick it over? Currently, I believe the rules there are entirely covered by the `android-udev-rules` package already, but given that systemd will provide the ADB and fastboot rules rules starting with 258 that package might be obsoleted soon.
+Indeed. It doesn't seem like there's anything earth-shattering in this release that makes it particularly urgent to have this in stable (where we'd then be forced to keep it around for six months).

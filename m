@@ -1,35 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memray: cleanup, unskip working tests
-Date: Sat, 17 May 2025 19:42:42 +0000
-Message-ID: <408106.c2888555209@nixpkgs.nixlore.dev>
-In-Reply-To: <408106@nixpkgs.nixlore.dev>
-References: <408106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.yaml-schema-detect-nvim: init at 2025-05-15
+Date: Sat, 17 May 2025 19:46:06 +0000
+Message-ID: <408061.rc2094196884@nixpkgs.nixlore.dev>
+In-Reply-To: <408061.rc2094195512@nixpkgs.nixlore.dev>
+References: <408061@nixpkgs.nixlore.dev> <408061.rc2094195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408106#issuecomment-2888555209
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408061#discussion_r2094196884
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3916,6 +3916,13 @@ in
+>      ];
+>    };
+>  
+> +  yaml-schema-detect-nvim = super.yaml-schema-detect-nvim.overrideAttrs {
+> +    dependencies = [
+> +      self.plenary-nvim
+> +      self.nvim-lspconfig
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408106`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- memray
-- memray.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- memray
-- memray.dist
+yep makes sense thank you :)

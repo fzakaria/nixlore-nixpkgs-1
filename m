@@ -1,20 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/tests/vaultwarden: fix UI testing
-Date: Sat, 17 May 2025 20:23:10 +0000
-Message-ID: <408121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: replace rev = version; with tag = version;
+Date: Sat, 17 May 2025 20:23:11 +0000
+Message-ID: <408120.patch.6c3ebcd32634@nixpkgs.nixlore.dev>
+In-Reply-To: <408120@nixpkgs.nixlore.dev>
+References: <408120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408121
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408120/commits/6c3ebcd326344d51c8c2680b1766d181f9202621
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #408026.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408121
-base-commit: 4a4ef96bf66fada3c146135bfc6e40d1effbb2f7
+[nixlore: this commit changes 2685 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6c3ebcd326344d51c8c2680b1766d181f9202621.patch

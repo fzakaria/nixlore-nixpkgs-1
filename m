@@ -1,22 +1,19 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: enable frame pointers by default.
-Date: Sat, 17 May 2025 16:46:33 +0000
-Message-ID: <399014.rc2094164693@nixpkgs.nixlore.dev>
-In-Reply-To: <399014.rc2094086606@nixpkgs.nixlore.dev>
-References: <399014@nixpkgs.nixlore.dev> <399014.rc2094086606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nosql-booster: 8.1.9 -> 10.0.0
+Date: Sat, 17 May 2025 17:19:51 +0000
+Message-ID: <398820.r2848356512@nixpkgs.nixlore.dev>
+In-Reply-To: <398820@nixpkgs.nixlore.dev>
+References: <398820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399014#discussion_r2094164693
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398820#pullrequestreview-2848356512
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -767,8 +767,12 @@ stdenvNoCC.mkDerivation {
->        export hardening_unsupported_flags="${concatStringsSep " " ccHardeningUnsupportedFlags}"
->      ''
->  
-> +    + optionalString (!targetPlatform.isx86_32) ''
+Approved.
 
-Maybe not just a comment. Maybe "should enable frame pointers by default" should go in `lib.platforms`?
+The package can build and launch on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

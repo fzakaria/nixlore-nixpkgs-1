@@ -1,51 +1,57 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shibboleth-sp: fix build for Clang >=19
-Date: Sat, 17 May 2025 12:24:34 +0000
-Message-ID: <407919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shibboleth-sp: fix build for Clang >=19
+Date: Sat, 17 May 2025 12:24:35 +0000
+Message-ID: <407919.patch.4060d5dab70a@nixpkgs.nixlore.dev>
+In-Reply-To: <407919@nixpkgs.nixlore.dev>
+References: <407919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407919/commits/4060d5dab70ad9f2dcf03d8dfe7649c4470811e4
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-Depends on #407880 for the package to build successfully.
-
-Conditionally patches out the headers that provide a conflicting `char_traits` symbol, which broke compilation, as the file contains two `using namespace`'s for namespaces that export this symbol.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sh/shibboleth-sp/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407919
-base-commit: f21da74e5b454320e7b04f3e503bad9f9e20f54a
+diff --git a/pkgs/by-name/sh/shibboleth-sp/package.nix b/pkgs/by-name/sh/shibboleth-sp/package.nix
+index 8f1950d375ef..f591d69d726d 100644
+--- a/pkgs/by-name/sh/shibboleth-sp/package.nix
++++ b/pkgs/by-name/sh/shibboleth-sp/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  fetchpatch,
+   autoreconfHook,
+   boost,
+   fcgi,
+@@ -24,6 +25,26 @@ stdenv.mkDerivation rec {
+     sha256 = "1qb4dbz5gk10b9w1rf6f4vv7c2wb3a8bfzif6yiaq96ilqad7gdr";
+   };
+ 
++  # Upgrade to Clang 19 (and thereby LLVM19) causes `std::char_traits` to now be present,
++  # making `char_traits` references ambiguous due to both `std` and `xmltooling` exporting this symbol,
++  # and the file in question uses both `using namespace std;` and `using namespace xmltooling;`
++  # The patches below result in `xmltooling` being removed.
++  # As `char_traits` is a compile time construct, no runtime repercussions can stem from this.
++  # See https://shibboleth.atlassian.net/browse/SSPCPP-998 for a related discussion.
++  patches = lib.optionals (stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "19") [
++    (fetchpatch {
++      name = "char-traits-ambig-1";
++      url = "https://git.shibboleth.net/view/?p=cpp-sp.git;a=blobdiff_plain;f=shibsp/util/IPRange.cpp;h=532cf9e94c915667c091d127c696979f63939eb5;hp=d6f00bc36ea25997817a2308314bcdbea572936f;hb=49cd05fa6d9935a45069fa555db7a26ca77d23db;hpb=293ff2ab6454b0946b3b03719efa132bff461f1f";
++      hash = "sha256-ZF0jsZJoHaxaPPjVbT6Wlq+wjyPQLTnEKcUxONji/hE=";
++    })
++
++    (fetchpatch {
++      name = "char-traits-ambig-2";
++      url = "https://git.shibboleth.net/view/?p=cpp-sp.git;a=blobdiff_plain;f=shibsp/util/IPRange.cpp;h=da954870eb03c7cd054ecc5c52a6c1f011787760;hp=354010d5f5e533262cb385ea16756df53fe0c241;hb=793663a67aaa4e9a4aa9172728d924f8cec45cf6;hpb=a43814935030930c49b7a08f5515b861906525c7";
++      hash = "sha256-4iGwCGpGwAkriOwQmh5AgvHLX1o39NuQ2l4sAJbD2bc=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

@@ -1,61 +1,350 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Sat, 17 May 2025 12:10:09 +0000
-Message-ID: <407910@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] vtk: move generic.nix to default.nix
+Date: Sat, 17 May 2025 12:10:10 +0000
+Message-ID: <407910.patch.d56dedd10830@nixpkgs.nixlore.dev>
+In-Reply-To: <407910@nixpkgs.nixlore.dev>
+References: <407910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910/commits/d56dedd10830e7c0d09148365a6dbddfaee25aba
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vtk packages has been outdated for a while since upgrading the vtk packages may broke lots of package depends on it.
-Also, the current vtk package recipe is not tested, we are not sure if updating vtk source to 9.4.2 also works fine at runtime.
-
-This pr add vtk 9.4.2 that has been tested/fixed on x86-64-linux platform, it works fine with downstream pyvsita on both x86-64-linux and aarch64-darwin platform.
-
-The check depends on the newly created hooks headlessDIsplayHook that can be reused by downstream pyvista* packages in nativeCheckInputs.
-
-# added 2025-05-19
-the vtk-config.cmake requires nearly all its buildInputs as propagatedBuildInputs, for downstream package maintainers that use vtk as buildInputs, please check your buildInputs, some maybe required by the vtk-config.cmake and they are now propagated by vtk, so you should remove thouse deplicated buildInputs. e.g.
-```
-expat
-libjpeg
-utf8cpp
-...
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vtk/9.x.nix     |   5 -
+ pkgs/development/libraries/vtk/default.nix | 142 ++++++++++++++++++++
+ pkgs/development/libraries/vtk/generic.nix | 148 ---------------------
+ pkgs/top-level/all-packages.nix            |   2 +-
+ 4 files changed, 143 insertions(+), 154 deletions(-)
+ delete mode 100644 pkgs/development/libraries/vtk/9.x.nix
+ create mode 100644 pkgs/development/libraries/vtk/default.nix
+ delete mode 100644 pkgs/development/libraries/vtk/generic.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407910
-base-commit: 2a32bd9fba7a01f83ea18d307a07edd2b6a63021
+diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
+deleted file mode 100644
+index 3734c20f0e05..000000000000
+--- a/pkgs/development/libraries/vtk/9.x.nix
++++ /dev/null
+@@ -1,5 +0,0 @@
+-import ./generic.nix {
+-  majorVersion = "9.2";
+-  minorVersion = "6";
+-  sourceSha256 = "sha256-BvyNScTlb0mMQPyzilY+2NTsMTWNAQHomI8LtNU53RI=";
+-}
+diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
+new file mode 100644
+index 000000000000..d20e59c756a0
+--- /dev/null
++++ b/pkgs/development/libraries/vtk/default.nix
+@@ -0,0 +1,142 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  cmake,
++  libGLU,
++  libGL,
++  libX11,
++  xorgproto,
++  libXt,
++  libpng,
++  libtiff,
++  fetchpatch,
++  enableQt ? false,
++  qtx11extras,
++  qttools,
++  qtdeclarative,
++  qtEnv,
++  enablePython ? false,
++  python ? throw "vtk: Python support requested, but no python interpreter was given.",
++  enableEgl ? false,
++}:
++
++let
++  inherit (lib) optionalString optionals;
++
++  version = "9.2.6";
++  pythonMajor = lib.substring 0 1 python.pythonVersion;
++
++in
++stdenv.mkDerivation {
++  pname = "vtk" + optionalString enableEgl "-egl" + optionalString enableQt "-qvtk";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://www.vtk.org/files/release/9.2/VTK-9.2.6.tar.gz";
++    sha256 = "sha256-BvyNScTlb0mMQPyzilY+2NTsMTWNAQHomI8LtNU53RI=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs =
++    [
++      libpng
++      libtiff
++    ]
++    ++ optionals enableQt [
++      (qtEnv "qvtk-qt-env" [
++        qtx11extras
++        qttools
++        qtdeclarative
++      ])
++    ]
++    ++ optionals stdenv.hostPlatform.isLinux [
++      libGLU
++      xorgproto
++      libXt
++    ]
++    ++ optionals enablePython [
++      python
++    ];
++  propagatedBuildInputs = optionals stdenv.hostPlatform.isLinux [
++    libX11
++    libGL
++  ];
++  # see https://github.com/NixOS/nixpkgs/pull/178367#issuecomment-1238827254
++
++  patches = map fetchpatch patchesToFetch;
++
++  # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
++  postPatch =
++    ''
++      sed '1i#include <cstdint>' \
++        -i ThirdParty/libproj/vtklibproj/src/proj_json_streaming_writer.hpp \
++        -i IO/Image/vtkSEPReader.h
++    ''
++    + optionalString stdenv.hostPlatform.isDarwin ''
++      sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-${majorVersion}|' ./Parallel/Core/CMakeLists.txt
++      sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/' ./ThirdParty/libxml2/vtklibxml2/xmlschemas.c
++      sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/g' ./ThirdParty/libxml2/vtklibxml2/xpath.c
++    '';
++
++  dontWrapQtApps = true;
++
++  # Shared libraries don't work, because of rpath troubles with the current
++  # nixpkgs cmake approach. It wants to call a binary at build time, just
++  # built and requiring one of the shared objects.
++  # At least, we use -fPIC for other packages to be able to use this in shared
++  # objects.
++  cmakeFlags =
++    [
++      "-DCMAKE_C_FLAGS=-fPIC"
++      "-DCMAKE_CXX_FLAGS=-fPIC"
++      "-DVTK_MODULE_USE_EXTERNAL_vtkpng=ON"
++      "-DVTK_MODULE_USE_EXTERNAL_vtktiff=1"
++      "-DVTK_MODULE_ENABLE_VTK_RenderingExternal=YES"
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      "-DOPENGL_INCLUDE_DIR=${lib.getInclude libGL}/include"
++      (lib.cmakeBool "VTK_OPENGL_HAS_EGL" enableEgl)
++    ]
++    ++ [
++      "-DCMAKE_INSTALL_LIBDIR=lib"
++      "-DCMAKE_INSTALL_INCLUDEDIR=include"
++      "-DCMAKE_INSTALL_BINDIR=bin"
++      "-DVTK_VERSIONED_INSTALL=OFF"
++    ]
++    ++ optionals enableQt [
++      "-DVTK_GROUP_ENABLE_Qt:STRING=YES"
++    ]
++    ++ optionals enablePython [
++      "-DVTK_WRAP_PYTHON:BOOL=ON"
++      "-DVTK_PYTHON_VERSION:STRING=${pythonMajor}"
++    ];
++
++  env = {
++    # Lots of warnings in vendored code…
++    NIX_CFLAGS_COMPILE =
++      if stdenv.cc.isClang then
++        "-Wno-error=incompatible-function-pointer-types"
++      else
++        "-Wno-error=incompatible-pointer-types";
++  };
++
++  postInstall = optionalString enablePython ''
++    substitute \
++      ${./vtk.egg-info} \
++      $out/${python.sitePackages}/vtk-${version}.egg-info \
++      --subst-var-by VTK_VER "${version}"
++  '';
++
++  meta = with lib; {
++    description = "Open source libraries for 3D computer graphics, image processing and visualization";
++    homepage = "https://www.vtk.org/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [
++      tfmoraes
++    ];
++    platforms = platforms.unix;
++    badPlatforms = optionals enableEgl platforms.darwin;
++  };
++}
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+deleted file mode 100644
+index 60b7ae238b83..000000000000
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ /dev/null
+@@ -1,148 +0,0 @@
+-{
+-  majorVersion,
+-  minorVersion,
+-  sourceSha256,
+-  patchesToFetch ? [ ],
+-}:
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  cmake,
+-  libGLU,
+-  libGL,
+-  libX11,
+-  xorgproto,
+-  libXt,
+-  libpng,
+-  libtiff,
+-  fetchpatch,
+-  enableQt ? false,
+-  qtx11extras,
+-  qttools,
+-  qtdeclarative,
+-  qtEnv,
+-  enablePython ? false,
+-  python ? throw "vtk: Python support requested, but no python interpreter was given.",
+-  enableEgl ? false,
+-}:
+-
+-let
+-  inherit (lib) optionalString optionals;
+-
+-  version = "${majorVersion}.${minorVersion}";
+-  pythonMajor = lib.substring 0 1 python.pythonVersion;
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "vtk" + optionalString enableEgl "-egl" + optionalString enableQt "-qvtk";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "https://www.vtk.org/files/release/${majorVersion}/VTK-${version}.tar.gz";
+-    sha256 = sourceSha256;
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs =
+-    [
+-      libpng
+-      libtiff
+-    ]
+-    ++ optionals enableQt [
+-      (qtEnv "qvtk-qt-env" [
+-        qtx11extras
+-        qttools
+-        qtdeclarative
+-      ])
+-    ]
+-    ++ optionals stdenv.hostPlatform.isLinux [
+-      libGLU
+-      xorgproto
+-      libXt
+-    ]
+-    ++ optionals enablePython [
+-      python
+-    ];
+-  propagatedBuildInputs = optionals stdenv.hostPlatform.isLinux [
+-    libX11
+-    libGL
+-  ];
+-  # see https://github.com/NixOS/nixpkgs/pull/178367#issuecomment-1238827254
+-
+-  patches = map fetchpatch patchesToFetch;
+-
+-  # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
+-  postPatch =
+-    ''
+-      sed '1i#include <cstdint>' \
+-        -i ThirdParty/libproj/vtklibproj/src/proj_json_streaming_writer.hpp \
+-        -i IO/Image/vtkSEPReader.h
+-    ''
+-    + optionalString stdenv.hostPlatform.isDarwin ''
+-      sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-${majorVersion}|' ./Parallel/Core/CMakeLists.txt
+-      sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/' ./ThirdParty/libxml2/vtklibxml2/xmlschemas.c
+-      sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/g' ./ThirdParty/libxml2/vtklibxml2/xpath.c
+-    '';
+-
+-  dontWrapQtApps = true;
+-
+-  # Shared libraries don't work, because of rpath troubles with the current
+-  # nixpkgs cmake approach. It wants to call a binary at build time, just
+-  # built and requiring one of the shared objects.
+-  # At least, we use -fPIC for other packages to be able to use this in shared
+-  # objects.
+-  cmakeFlags =
+-    [
+-      "-DCMAKE_C_FLAGS=-fPIC"
+-      "-DCMAKE_CXX_FLAGS=-fPIC"
+-      "-DVTK_MODULE_USE_EXTERNAL_vtkpng=ON"
+-      "-DVTK_MODULE_USE_EXTERNAL_vtktiff=1"
+-      "-DVTK_MODULE_ENABLE_VTK_RenderingExternal=YES"
+-    ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      "-DOPENGL_INCLUDE_DIR=${lib.getInclude libGL}/include"
+-      (lib.cmakeBool "VTK_OPENGL_HAS_EGL" enableEgl)
+-    ]
+-    ++ [
+-      "-DCMAKE_INSTALL_LIBDIR=lib"
+-      "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-      "-DCMAKE_INSTALL_BINDIR=bin"
+-      "-DVTK_VERSIONED_INSTALL=OFF"
+-    ]
+-    ++ optionals enableQt [
+-      "-DVTK_GROUP_ENABLE_Qt:STRING=YES"
+-    ]
+-    ++ optionals enablePython [
+-      "-DVTK_WRAP_PYTHON:BOOL=ON"
+-      "-DVTK_PYTHON_VERSION:STRING=${pythonMajor}"
+-    ];
+-
+-  env = {
+-    # Lots of warnings in vendored code…
+-    NIX_CFLAGS_COMPILE =
+-      if stdenv.cc.isClang then
+-        "-Wno-error=incompatible-function-pointer-types"
+-      else
+-        "-Wno-error=incompatible-pointer-types";
+-  };
+-
+-  postInstall = optionalString enablePython ''
+-    substitute \
+-      ${./vtk.egg-info} \
+-      $out/${python.sitePackages}/vtk-${version}.egg-info \
+-      --subst-var-by VTK_VER "${version}"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Open source libraries for 3D computer graphics, image processing and visualization";
+-    homepage = "https://www.vtk.org/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
+-      tfmoraes
+-    ];
+-    platforms = platforms.unix;
+-    badPlatforms = optionals enableEgl platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1719cf98dbf1..8efa62cef509 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9740,7 +9740,7 @@ with pkgs;
+     wine = wineWowPackages.staging;
+   };
+ 
+-  vtk_9 = libsForQt5.callPackage ../development/libraries/vtk/9.x.nix {
++  vtk_9 = libsForQt5.callPackage ../development/libraries/vtk {
+     stdenv = if stdenv.cc.isClang then llvmPackages_17.stdenv else stdenv;
+   };
+ 

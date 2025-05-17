@@ -1,26 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: patch monado to work with vulkan-headers >= 1.4.310
-Date: Sat, 17 May 2025 10:50:22 +0000
-Message-ID: <407883.c2888291622@nixpkgs.nixlore.dev>
-In-Reply-To: <407883@nixpkgs.nixlore.dev>
-References: <407883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.3.3 -> 6.3.4
+Date: Sat, 17 May 2025 10:51:29 +0000
+Message-ID: <407881.r2848239297@nixpkgs.nixlore.dev>
+In-Reply-To: <407881@nixpkgs.nixlore.dev>
+References: <407881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407883#issuecomment-2888291622
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407881#pullrequestreview-2848239297
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407883`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wivrn
+Reviewed-by: TerryGarcia <TerryGarcia@users.noreply.github.com>

@@ -1,30 +1,15 @@
-From: "rczb" <rc-zb@outlook.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newlisp: set meta.platforms to lib.platforms.all
-Date: Sat, 17 May 2025 15:36:04 +0000
-Message-ID: <408024.patch.6b573473413b@nixpkgs.nixlore.dev>
-In-Reply-To: <408024@nixpkgs.nixlore.dev>
-References: <408024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: Fix wording of `users.users` subuid allocation note
+Date: Sat, 17 May 2025 15:36:05 +0000
+Message-ID: <408018.merged.1747496165@nixpkgs.nixlore.dev>
+In-Reply-To: <408018@nixpkgs.nixlore.dev>
+References: <408018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408024/commits/6b573473413b9b192fee4640d3935c8326330e91
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408018
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newlisp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ne/newlisp/package.nix b/pkgs/by-name/ne/newlisp/package.nix
-index c38df75a3e25..a1d4f0682593 100644
---- a/pkgs/by-name/ne/newlisp/package.nix
-+++ b/pkgs/by-name/ne/newlisp/package.nix
-@@ -42,6 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ rc-zb ];
-     mainProgram = "newlisp";
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.all;
-   };
- })
+Merged into master as 3f857e22e5792b4bcf1e048907fc701c4f9b0d01.

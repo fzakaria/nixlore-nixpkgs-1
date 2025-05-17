@@ -1,21 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directvnc: drop
-Date: Sat, 17 May 2025 12:48:52 +0000
-Message-ID: <407914.c2888369250@nixpkgs.nixlore.dev>
-In-Reply-To: <407914@nixpkgs.nixlore.dev>
-References: <407914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: remove `nix search` warning spam
+Date: Sat, 17 May 2025 12:48:53 +0000
+Message-ID: <407904.rc2094114643@nixpkgs.nixlore.dev>
+In-Reply-To: <407904.patch.62b67805d444@nixpkgs.nixlore.dev>
+References: <407904@nixpkgs.nixlore.dev> <407904.patch.62b67805d444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407914#issuecomment-2888369250
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407904#discussion_r2094114643
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/default.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/default.nix
+> @@ -6,7 +6,10 @@
+>  }:
+>  
+>  let
+> -  mkStub = callPackage ../apple-sdk/mk-stub.nix { } "12.3";
+> +  mkStub = callPackage ../apple-sdk/mk-stub.nix { } {
+> +    prefix = "apple_sdk_12_3";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 407914`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15085323814
+```suggestion
+    prefix = "darwin.apple_sdk_12_3";
+```

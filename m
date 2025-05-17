@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] annextimelog: 0.14.0 -> 0.15.0 (+tests)
-Date: Sat, 17 May 2025 07:28:15 +0000
-Message-ID: <407567.r2848133690@nixpkgs.nixlore.dev>
-In-Reply-To: <407567@nixpkgs.nixlore.dev>
-References: <407567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.oauth{,2}: drop
+Date: Sat, 17 May 2025 07:29:10 +0000
+Message-ID: <407672.merged.1747466950@nixpkgs.nixlore.dev>
+In-Reply-To: <407672@nixpkgs.nixlore.dev>
+References: <407672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407567#pullrequestreview-2848133690
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407672
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 35514adaeda27fb1d3f9880435ea77aaa9eca594.

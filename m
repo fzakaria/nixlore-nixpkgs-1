@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.optimum: 1.24.0 -> 1.25.3
-Date: Sat, 17 May 2025 20:06:14 +0000
-Message-ID: <408114.patch.ae1c56ad7fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.optimum: update optional dependencies
+Date: Sat, 17 May 2025 20:06:15 +0000
+Message-ID: <408114.patch.c2509dc9db83@nixpkgs.nixlore.dev>
 In-Reply-To: <408114@nixpkgs.nixlore.dev>
 References: <408114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408114/commits/ae1c56ad7fbcf88c9899c3c83f0db258d339ef8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408114/commits/c2509dc9db837388da9664479b824f2dc08ea3b6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/optimum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/optimum/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index 43925f8ee7ab..dd5598b2d808 100644
+index dd5598b2d808..3ff806860f45 100644
 --- a/pkgs/development/python-modules/optimum/default.nix
 +++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -29,7 +29,7 @@
+@@ -17,7 +17,6 @@
  
- buildPythonPackage rec {
-   pname = "optimum";
--  version = "1.24.0";
-+  version = "1.25.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "optimum";
-     tag = "v${version}";
--    hash = "sha256-0D/kHPUI+gM7IblA4ULs0JuGTNQVezIYg0SPD3ESukw=";
-+    hash = "sha256-SVyGtWFI5GjfxbaVKICf+QSSMYI62dDVMzphu8TngvY=";
-   };
- 
-   build-system = [ setuptools ];
+   # optional-dependencies
+   diffusers,
+-  evaluate,
+   h5py,
+   onnx,
+   onnxruntime,
+@@ -56,24 +55,25 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     onnxruntime = [
+       onnx
+-      onnxruntime
+       datasets
+-      evaluate
+       protobuf
++      onnxruntime
+     ];
+     exporters = [
+       onnx
+-      onnxruntime
+       timm
++      onnxruntime
++      protobuf
+     ];
+     exporters-tf = [
+-      tensorflow
+-      tf2onnx
+       onnx
+-      onnxruntime
+       timm
+       h5py
++      tf2onnx
++      onnxruntime
+       numpy
++      datasets
++      tensorflow
+     ];
+     diffusers = [ diffusers ];
+     intel = [

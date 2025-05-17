@@ -1,46 +1,40 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] roc: init at alpha3
-Date: Sat, 17 May 2025 01:48:19 +0000
-Message-ID: <387308.rc2093823614@nixpkgs.nixlore.dev>
-In-Reply-To: <387308.rc2093819927@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev> <387308.rc2093819927@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 01:54:53 +0000
+Message-ID: <387308.c2887954898@nixpkgs.nixlore.dev>
+In-Reply-To: <387308@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r2093823614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#issuecomment-2887954898
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    writableTmpDirAsHomeHook
-> +    valgrind
-> +    llvmPackages.clang
-> +  ];
-> +
-> +  checkPhase = ''
-> +    NIX_GLIBC_PATH=${glibcPath} NIX_LIBGCC_S_PATH=${libGccSPath} cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
-
-`nix build nixpkgs#valgrind`
+Build failure on aarch64-darwin after removing valgrind:
 ```
-       error: Package ‘valgrind-3.24.0’ in /nix/store/62012iw0p6jmw604ivhbhfk0cgq1qp2f-source/pkgs/by-name/va/valgrind/package.nix:104 is marked as broken, refusing to evaluate.
+   Compiling test_syntax v0.0.1 (/private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/test_syntax)
+error: failed to run custom build command for `roc_bitcode_bc v0.0.1 (/private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode/bc)`
 
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
+Caused by:
+  process didn't exit successfully: `/private/tmp/nix-build-roc-0-alpha3.drv-0/source/target/release/build/roc_bitcode_bc-c38b13705d847eb5/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+  Compiling host ir to: /private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode/bc/../zig-out/builtins-host.ll
+  Compiling 64-bit bitcode to: /private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode/bc/../zig-out/builtins-host.bc
 
-            $ export NIXPKGS_ALLOW_BROKEN=1
+  --- stderr
+  An internal compiler expectation was broken.
+  This is definitely a compiler bug.
+  Please file an issue here: <https://github.com/roc-lang/roc/issues/new/choose>
+  zig build ir -Drelease=true failed with:
 
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
+    error: the following build command crashed:
+  /private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode/.zig-cache/o/1123be7415387bda4b58e6b0df919c1d/build /nix/store/pjabnfvndmiqckgsw855xqw06vcagmkk-zig-0.13.0/bin/zig /private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode /private/tmp/nix-build-roc-0-alpha3.drv-0/source/crates/compiler/builtins/bitcode/.zig-cache /private/tmp/nix-build-roc-0-alpha3.drv-0/.tmpzsE88v --seed 0xfe600e80 -Z0bfa589d9f375c0b ir -Drelease=true
 
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
 
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
+  Location: crates/compiler/builtins/bitcode/bc/build.rs:115:21
+warning: build failed, waiting for other jobs to finish...
+warning: `roc_gen_dev` (lib) generated 2 warnings
 ```

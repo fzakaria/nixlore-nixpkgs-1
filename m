@@ -1,54 +1,129 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rquickshare: clean up dependencies, don't use applyPatches
-Date: Sat, 17 May 2025 01:17:06 +0000
-Message-ID: <407775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rquickshare: clean up dependencies, don't use applyPatches
+Date: Sat, 17 May 2025 01:17:07 +0000
+Message-ID: <407775.patch.8a5a277122b6@nixpkgs.nixlore.dev>
+In-Reply-To: <407775@nixpkgs.nixlore.dev>
+References: <407775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407775/commits/8a5a277122b66a4f9853ec459372b5256cc3832c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- I removed the usage of `applyPatches`:
-  - we can just pass the patches to the pnpm fetcher and instead of using `sourceRoot`, we use `postPatch` to change our directory to the `pnpmRoot`.
-  - Ideally, just passing `pnpmRoot` to the fetcher would do this automatically, but it's not supported yet.
-- I set `OPENSSL_NO_VENDOR = 1` so that the build doesn't try to compile `openssl` from source (this is why `perl` was needed previously)
-  - I could remove `perl`
-  - I could move `openssl` do be also part of the linux-only deps (the openssl crate isn't even built on darwin)
-- `pkg-config` was also not used on darwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rq/rquickshare/package.nix | 64 ++++++++++++-------------
+ 1 file changed, 32 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407775
-base-commit: bb2a8bf6bfddbe89d559952fc9cdd0bc3c5bc79b
+diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+index 6f30e1309874..0c4f9ac5edf2 100644
+--- a/pkgs/by-name/rq/rquickshare/package.nix
++++ b/pkgs/by-name/rq/rquickshare/package.nix
+@@ -3,7 +3,6 @@
+   cargo-tauri,
+   cargo-tauri_1,
+   fetchFromGitHub,
+-  applyPatches,
+   glib-networking,
+   libayatana-appindicator,
+   libsoup_2_4,
+@@ -11,7 +10,6 @@
+   nix-update,
+   nodejs,
+   openssl,
+-  perl,
+   pkg-config,
+   pnpm_9,
+   protobuf,
+@@ -42,16 +40,15 @@ rustPlatform.buildRustPackage rec {
+   pname = "rquickshare" + (app-type-either "" "-legacy");
+   version = "0.11.5";
+ 
+-  src = applyPatches {
+-    src = fetchFromGitHub {
+-      owner = "Martichou";
+-      repo = "rquickshare";
+-      tag = "v${version}";
+-      hash = "sha256-DZdzk0wqKhVa51PgQf8UsAY6EbGKvRIGru71Z8rvrwA=";
+-    };
+-    patches = [ ./fix-pnpm-outdated-lockfile.patch ];
++  src = fetchFromGitHub {
++    owner = "Martichou";
++    repo = "rquickshare";
++    tag = "v${version}";
++    hash = "sha256-DZdzk0wqKhVa51PgQf8UsAY6EbGKvRIGru71Z8rvrwA=";
+   };
+ 
++  patches = [ ./fix-pnpm-outdated-lockfile.patch ];
++
+   # from https://github.com/NixOS/nixpkgs/blob/04e40bca2a68d7ca85f1c47f00598abb062a8b12/pkgs/by-name/ca/cargo-tauri/test-app.nix#L23-L26
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+@@ -60,9 +57,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   pnpmRoot = "app/${app-type}";
+   pnpmDeps = pnpm_9.fetchDeps {
+-    inherit pname version src;
+-
+-    sourceRoot = "${src.name}/app/${app-type}";
++    inherit
++      pname
++      version
++      src
++      patches
++      ;
++    postPatch = "cd ${pnpmRoot}";
+     hash = app-type-either "sha256-V46V/VPwCKEe3sAp8zK0UUU5YigqgYh1GIOorqIAiNE=" "sha256-8QRigYNtxirXidFFnTzA6rP0+L64M/iakPqe2lZKegs=";
+   };
+ 
+@@ -83,31 +84,30 @@ rustPlatform.buildRustPackage rec {
+       nodejs
+       pnpm_9.configHook
+ 
+-      # Make sure we can find our libraries
+-      perl
+-      pkg-config
+       protobuf
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
++      pkg-config
+       wrapGAppsHook4
+     ];
+ 
+-  buildInputs =
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux (
+-      [
+-        glib-networking
+-        libayatana-appindicator
+-      ]
+-      ++ lib.optionals (app-type == "main") [
+-        webkitgtk_4_1
+-        libsoup_3
+-      ]
+-      ++ lib.optionals (app-type == "legacy") [
+-        webkitgtk_4_0
+-        libsoup_2_4
+-      ]
+-    );
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
++    [
++      glib-networking
++      libayatana-appindicator
++      openssl
++    ]
++    ++ lib.optionals (app-type == "main") [
++      libsoup_3
++      webkitgtk_4_1
++    ]
++    ++ lib.optionals (app-type == "legacy") [
++      libsoup_2_4
++      webkitgtk_4_0
++    ]
++  );
++
++  env.OPENSSL_NO_VENDOR = 1;
+ 
+   passthru =
+     # Don't set an update script for the legacy version

@@ -1,64 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python313Packages.more-itertools: 10.6.0 -> 10.7.0
-Date: Sat, 17 May 2025 22:56:38 +0000
-Message-ID: <408185.patch.db61377684aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python313Packages.exceptiongroup: 1.2.2 -> 1.3.0
+Date: Sat, 17 May 2025 22:56:39 +0000
+Message-ID: <408185.patch.896c65b7ae6b@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/db61377684aaddbbf259c0f10dea2e7ab6ec6856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/896c65b7ae6b30b9722fc79a95a9a49f626bf277
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://more-itertools.readthedocs.io/en/stable/versions.html
+https://github.com/agronholm/exceptiongroup/blob/1.3.0/CHANGES.rst
 ---
- .../python-modules/more-itertools/default.nix   | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/exceptiongroup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/more-itertools/default.nix b/pkgs/development/python-modules/more-itertools/default.nix
-index a7ce7e96d09a..45b4573620e8 100644
---- a/pkgs/development/python-modules/more-itertools/default.nix
-+++ b/pkgs/development/python-modules/more-itertools/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   flit-core,
-   pytestCheckHook,
-   six,
-@@ -10,15 +10,17 @@
+diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
+index 5094ede93be8..e60b527cfd44 100644
+--- a/pkgs/development/python-modules/exceptiongroup/default.nix
++++ b/pkgs/development/python-modules/exceptiongroup/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "more-itertools";
--  version = "10.6.0";
--  format = "pyproject";
-+  version = "10.7.0";
-+  pyproject = true;
+   pname = "exceptiongroup";
+-  version = "1.2.2";
++  version = "1.3.0";
+   pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-LNf60QCcMcyftqA1EIUJ5lR1R6enODdPEL1JoJ6z7js=";
-+  src = fetchFromGitHub {
-+    owner = "more-itertools";
-+    repo = "more-itertools";
-+    tag = "v${version}";
-+    hash = "sha256-4ZzuWVRrihhEoYRDAoYLZINR11iHs0sXF/bRm6gQoEA=";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "exceptiongroup";
+     tag = version;
+-    hash = "sha256-k88+9FpB/aBun73SnsN6GsBceSUekT8Ig1XBt3hO4ok=";
++    hash = "sha256-b3Z1NsYKp0CecUq8kaC/j3xR/ZZHDIw4MhUeadizz88=";
    };
  
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
-   propagatedBuildInputs = [ six ];
- 
-@@ -32,6 +34,7 @@ buildPythonPackage rec {
-     homepage = "https://more-itertools.readthedocs.org";
-     changelog = "https://more-itertools.readthedocs.io/en/stable/versions.html";
-     description = "Expansion of the itertools module";
-+    downloadPage = "https://github.com/more-itertools/more-itertools";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+   nativeBuildInputs = [ flit-scm ];

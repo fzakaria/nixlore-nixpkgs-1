@@ -1,50 +1,115 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manticore: drop
-Date: Sat, 17 May 2025 19:31:59 +0000
-Message-ID: <408107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manticore: drop
+Date: Sat, 17 May 2025 19:32:00 +0000
+Message-ID: <408107.patch.abcbae3cfd49@nixpkgs.nixlore.dev>
+In-Reply-To: <408107@nixpkgs.nixlore.dev>
+References: <408107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408107/commits/abcbae3cfd490b74e4ea124a6353499688c6fb1d
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package isn't maintained since 2020, and doesn't build since smlnj got updated to a newer version earlier this year.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/manticore/package.nix | 69 ---------------------------
+ pkgs/top-level/aliases.nix            |  2 +
+ 2 files changed, 2 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/manticore/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408107
-base-commit: 6b1a92f5a431e32c6ac5bd6c3a878ad84bc2d2a3
+diff --git a/pkgs/by-name/ma/manticore/package.nix b/pkgs/by-name/ma/manticore/package.nix
+deleted file mode 100644
+index 883acec4526a..000000000000
+--- a/pkgs/by-name/ma/manticore/package.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  stdenv,
+-  fetchFromGitHub,
+-  coreutils,
+-  autoreconfHook,
+-  smlnj,
+-}:
+-
+-let
+-  rev = "7376cb20ba5285a6b076a73c821e4743809c1d9d";
+-in
+-stdenv.mkDerivation {
+-  pname = "manticore";
+-  version = "2019.12.03";
+-
+-  src = fetchFromGitHub {
+-    owner = "ManticoreProject";
+-    repo = "manticore";
+-    sha256 = "17h3ar7d6145dyrm006r3gd5frk3v4apjk383n78dh4vlniv1ay2";
+-    inherit rev;
+-  };
+-
+-  enableParallelBuilding = false;
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-
+-  buildInputs = [
+-    coreutils
+-    smlnj
+-  ];
+-
+-  autoreconfFlags = [
+-    "-Iconfig"
+-    "-vfi"
+-  ];
+-
+-  unpackPhase = ''
+-    mkdir -p $out
+-    cd $out
+-    unpackFile $src
+-    mv source repo_checkout
+-    cd repo_checkout
+-    chmod u+w . -R
+-  '';
+-
+-  postPatch = ''
+-    patchShebangs .
+-    substituteInPlace configure.ac --replace 'MANTICORE_ROOT=`pwd`' 'MANTICORE_ROOT=$out/repo_checkout'
+-  '';
+-
+-  preInstall = "mkdir -p $out/bin";
+-
+-  meta = {
+-    description = "Parallel, pure variant of Standard ML";
+-    mainProgram = "pmlc";
+-
+-    longDescription = ''
+-      Manticore is a high-level parallel programming language aimed at
+-      general-purpose applications running on multi-core
+-      processors. Manticore supports parallelism at multiple levels:
+-      explicit concurrency and coarse-grain parallelism via CML-style
+-      constructs and fine-grain parallelism via various light-weight
+-      notations, such as parallel tuple expressions and NESL/Nepal-style
+-      parallel array comprehensions.
+-    '';
+-
+-    homepage = "http://manticore.cs.uchicago.edu/";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 713bd99fb021..532b0acfd853 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1126,6 +1126,7 @@ mapAliases {
+   lxd-unwrapped = lib.warnOnInstantiate "lxd-unwrapped has been renamed to lxd-unwrapped-lts" lxd-unwrapped-lts; # Added 2024-04-01
+   lzma = throw "'lzma' has been renamed to/replaced by 'xz'"; # Converted to throw 2024-10-17
+   lzwolf = throw "'lzwolf' has been removed because it's no longer maintained upstream. Consider using 'ecwolf'"; # Added 2025-03-02
++
+   ### M ###
+ 
+   ma1sd = throw "ma1sd was dropped as it is unmaintained"; # Added 2024-07-10
+@@ -1139,6 +1140,7 @@ mapAliases {
+   maligned = throw "maligned was deprecated upstream in favor of x/tools/go/analysis/passes/fieldalignment"; # Added 20204-08-24
+   manicode = throw "manicode has been renamed to codebuff"; # Added 2024-12-10
+   manta = throw "manta does not support python3, and development has been abandoned upstream"; # Added 2025-03-17
++  manticore = throw "manticore is no longer maintained since 2020, and doesn't build since smlnj-110.99.7.1"; # Added 2025-05-17
+ 
+   maple-mono-NF = throw ''
+     maple-mono-NF had been moved to maple-mono.NF.

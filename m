@@ -1,41 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python313Packages.matplotlib: 3.10.1 -> 3.10.3
-Date: Sat, 17 May 2025 22:56:54 +0000
-Message-ID: <408185.patch.2a276b78f443@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python313Packages.flask: 3.1.0 -> 3.1.1
+Date: Sat, 17 May 2025 22:56:55 +0000
+Message-ID: <408185.patch.f76585cc3f12@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/2a276b78f443e2dcbbafcdcc69f7c2bf9bcc8e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/f76585cc3f121405aebdfbf47be81561e6b2c548
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matplotlib/matplotlib/releases/tag/v3.10.3
+https://flask.palletsprojects.com/en/3.1.x/changes/#version-3-1-1
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
+ pkgs/development/python-modules/flask/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 6ef74d0c3d3a..a9cc605ee2b8 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -80,7 +80,7 @@ let
- in
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index ac0653a56c9b..e5b7372f0974 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -32,12 +32,12 @@
  
  buildPythonPackage rec {
--  version = "3.10.1";
-+  version = "3.10.3";
-   pname = "matplotlib";
+   pname = "flask";
+-  version = "3.1.0";
++  version = "3.1.1";
    pyproject = true;
- 
-@@ -88,7 +88,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-6NLQ44gbEpJoWFv0dlrT7nOkWR13uaGMIUrH46efsro=";
-+    hash = "sha256-L4LSxbt66TqqpM1CrKZdds5jdvgzBPo6YwtWmsonTfA=";
+-    hash = "sha256-X4c8UYTIl8jZ0bBd8ePQGxSRDOaWB6EXvTJ3CYpYNqw=";
++    hash = "sha256-KEx7jy9Yy3N/DPHDD9fq8Mz83hlgmdJOzt4/wgBapZ4=";
    };
  
-   env.XDG_RUNTIME_DIR = "/tmp";
+   build-system = [ flit-core ];

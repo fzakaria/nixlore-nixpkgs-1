@@ -1,40 +1,20 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] f2: enable checks
-Date: Sat, 17 May 2025 18:37:07 +0000
-Message-ID: <408089.patch.3662e580ac15@nixpkgs.nixlore.dev>
-In-Reply-To: <408089@nixpkgs.nixlore.dev>
-References: <408089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] trilium-server: fix build error
+Date: Sat, 17 May 2025 18:39:49 +0000
+Message-ID: <408090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408089/commits/3662e580ac1542144ed66d06bee56840f58b2e83
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f2/f2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408006.
 
-diff --git a/pkgs/by-name/f2/f2/package.nix b/pkgs/by-name/f2/f2/package.nix
-index b889ad542f39..52942fe78fd3 100644
---- a/pkgs/by-name/f2/f2/package.nix
-+++ b/pkgs/by-name/f2/f2/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  exiftool,
-   nix-update-script,
- }:
- 
-@@ -24,8 +25,7 @@ buildGoModule (finalAttrs: {
-     "-X=github.com/ayoisaiah/f2/v2/app.VersionString=${finalAttrs.version}"
-   ];
- 
--  # has no tests
--  doCheck = false;
-+  nativeCheckInputs = [ exiftool ];
- 
-   passthru.updateScript = nix-update-script { };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408090
+base-commit: b7e752c7d9d2ee05b14650186a6b4a3481d03108

@@ -1,55 +1,51 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lngen: fix build with GHC >=9.8.1
-Date: Sat, 17 May 2025 23:05:09 +0000
-Message-ID: <408189.patch.4f64e094ff48@nixpkgs.nixlore.dev>
-In-Reply-To: <408189@nixpkgs.nixlore.dev>
-References: <408189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.4.0 -> 1.4.1
+Date: Sat, 17 May 2025 23:05:51 +0000
+Message-ID: <408173.c2888628983@nixpkgs.nixlore.dev>
+In-Reply-To: <408173@nixpkgs.nixlore.dev>
+References: <408173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408189/commits/4f64e094ff48101590292da3c7f17af6bc1b3532
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408173#issuecomment-2888628983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #403336
----
- pkgs/by-name/ln/lngen/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ln/lngen/package.nix b/pkgs/by-name/ln/lngen/package.nix
-index 7eb065c780b2..a66fe9326cb2 100644
---- a/pkgs/by-name/ln/lngen/package.nix
-+++ b/pkgs/by-name/ln/lngen/package.nix
-@@ -6,15 +6,17 @@
- 
- haskellPackages.mkDerivation {
-   pname = "lngen";
--  version = "unstable-2024-10-22";
-+  version = "0-unstable-2024-10-22";
-   src = fetchFromGitHub {
-     owner = "plclub";
-     repo = "lngen";
-     rev = "c034c8d95264e6a5d490bc4096534ccd54f0d393";
-     hash = "sha256-XzcB/mNXure6aZRmwgUWGHSEaknrbP8Onk2CisVuhiw=";
-   };
-+
-   isLibrary = true;
-   isExecutable = true;
-+
-   libraryHaskellDepends = with haskellPackages; [
-     base
-     syb
-@@ -23,6 +25,12 @@ haskellPackages.mkDerivation {
-     mtl
-   ];
-   executableHaskellDepends = with haskellPackages; [ base ];
-+
-+  # Fix build on GHC >=9.8.1, where using partial functions was made an error with `-Werror`
-+  preBuild = ''
-+    substituteInPlace lngen.cabal --replace-fail "-Werror" "-Werror -Wwarn=x-partial"
-+  '';
-+
-   homepage = "https://github.com/plclub/lngen";
-   description = "Tool for generating Locally Nameless definitions and proofs in Coq, working together with Ott";
-   maintainers = with lib.maintainers; [ chen ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408173 --package apptainer.tests --package apptainer`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer.tests.image-hello-cowsay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer.tests.image-hello-cowsay
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apptainer
+- apptainer.tests.image-hello-cowsay
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apptainer
+- apptainer.tests.image-hello-cowsay

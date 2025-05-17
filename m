@@ -1,46 +1,62 @@
 From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd dependency cycles should be able to cause a build failure
-Date: Fri, 16 May 2025 23:11:20 +0000
-Message-ID: <360426.c2887824940@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 01:52:12 +0000
+Message-ID: <360426.c2887952067@nixpkgs.nixlore.dev>
 In-Reply-To: <360426@nixpkgs.nixlore.dev>
 References: <360426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360426#issuecomment-2887824940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360426#issuecomment-2887952067
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have a look at the patch I just attached to my previous comment. It should (if it works) still show the output of the command. That part I'm pretty confident in.
+After applying `systemd.suppressedSystemUnits = lib.mkAfter [ "systemd-journald-audit.socket" ];`, [all of my machines build properly](https://hydra.cloud.bsocat.net/build/309329#tabs-constituents), which is nice and means that false positives seem a little less likely.
 
-The way just seems kind of roundabout, especially with all the *echo*s, but that's just my opinion.
+I then took a good look at *systemd-analyze* which it turns out also has a `--user` mode which uses XDG directories.
+This unfortunately does not work though, because options like `DynamicUser` are not allowed in user mode.
+With that in mind I just patched the whole thing to make it work.
 
-> The presence of `--root` would suggest to me that it would can be made to work without /run but I haven't tried it.
+Three examples that also used bubblewrap in their build ([midas](https://github.com/NixOS/nixpkgs/blob/481362d93dc5037c02967aa4ad7769d9aa4c0948/pkgs/applications/audio/midas/generic.nix), [bitwig-studio](https://github.com/NixOS/nixpkgs/blob/481362d93dc5037c02967aa4ad7769d9aa4c0948/pkgs/applications/audio/bitwig-studio/bitwig-wrapper.nix), [pixinsight](https://github.com/NixOS/nixpkgs/blob/481362d93dc5037c02967aa4ad7769d9aa4c0948/pkgs/applications/graphics/pixinsight/default.nix)) had no indication of preventing building them when namespaces are not available, other than having their platforms set to Linux only.
+I don't think it's a good idea to make NixOS itself unbuildable on non-Linux systems (or Linux systems not supporting namespaces in the build environment), so any other solution would be appreciated.
 
-I tried that earlier today and it didn't work, but that was somewhere along the way, I can test that once more.
-Note that like all systemd tooling this one will print all the options for all the subcommands, so `--root` may not even be related to `verify`.
+Which is why I moved over to the patched systemd version instead.
+The hack is terribly hacky, so I'd prefer literally any other solution, as long as it provides the same benefits over *bubblewrap*. 
+Generally a solution not using *systemd-analyze* would also help of course.
 
-*Edit*:
+With that said, I have no intention of interacting with the upstream systemd project, so if anyone wants to upstream this, be my guest.
 
-I just reran using the option, but in retrospect I checked the systemd code earlier and the `/run` reference is absolutely hardcoded, and I see no way to change it without patching the systemd source (i.e. no envvar or such), so I would be surprised to hear otherwise.
-Either way, just confirmed that the option doesn't do anything.
-This is directly from the build logs with `set -x` above the actual invocation (not your invocation verbatim, but one that should run nonetheless).
+I then realised that we could make the whole thing less fragile by going one step further and checking for any output from *systemd-analyze* which would have the added benefit of outputting warnings too, not needing to match on ANSI sequences, and showing the full output in the build logs ([`grep ^.` fulfills all that and provides an appropriate exit code](https://github.com/benaryorg/nixpkgs/commit/efe1cf1637d2a4abe94c6bdfb59f32aab09a7b8c)).
+Note that I took extra steps to make sure that a failure of *systemd-analyze* itself would cause the build to err out too (without the info footer though), hence the weirdly written *if*.
+This *still* [doesn't "fail" on any single of my machines](https://hydra.cloud.bsocat.net/build/309544#tabs-constituents), in fact [it actually found something](https://hydra.cloud.bsocat.net/build/309544/nixlog/20) that any of the previous runs missed (when running in *bubblewrap*).
+So maybe just checking whether there's output at all is enough, and potentially beneficial over just checking for dependency cycles.
+At the same time the flake used for testing now fails like this, which I find concise and usable.
 
 ```text
-system-units> +++ env SYSTEMD_LOG_LEVEL=debug /nix/store/if9z6wmzmb07j63c02mvfkhn1mw1w5p4-systemd-257.5/bin/systemd-analyze --root=/build verify --no-pager --man=no --recursive-errors=yes /nix/store/jwvx4aa96h3v179nda2bs32xx7xgm2r5-system-units/multi-user.target
-system-units> statfs("/sys/fs/cgroup/") failed: No such file or directory
-system-units> statfs("/sys/fs/cgroup/") failed: No such file or directory
-system-units> Failed to detect cgroup namespace: No such file or directory
-system-units> Running in a pid namespace, assuming unknown container manager.
-system-units> Found container virtualization container-other.
-system-units> Starting manager...
-system-units> Failed to create directory '/run/systemd/': No such file or directory
+error: builder for '/nix/store/q0zmz5d9zwqxh0rd8mribpg2jgzbi7zf-system-units.drv' failed with exit code 1;
+       last 8 log lines:
+       > c.service: Found ordering cycle on a.service/start
+       > c.service: Found dependency on b.service/start
+       > c.service: Found dependency on c.service/start
+       > c.service: Job a.service/start deleted to break ordering cycle starting with c.service/start
+       > Failed to add a watch for /run/systemd/ask-password: No such file or directory
+       >
+       > Failed to verify systemd configuration.
+       > You can disable this check using `systemd.verifyDefaultTarget`.
+       For full logs, run 'nix log /nix/store/q0zmz5d9zwqxh0rd8mribpg2jgzbi7zf-system-units.drv'.
+error: 1 dependencies of derivation '/nix/store/vdq5jg1k68nrvlk78073i746p1qwpy2c-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5mh4sqba0q1zi3sfgifr36ccwqpnpb2r-nixos-system-nixos-25.11.20250517.dirty.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5cdgwbcsam11gg38xs72dy5b9rzk9mhh-run-nixos-vm.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/g07m77fggradk2kzhs87q6b5vlhxww5r-closure-info.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d46zq1gbc3wqnzjw3pv1s33bfmdd9y82-nixos-vm.drv' failed to build
 ```
 
-> […] just trying to avoid the issues around `systemd-journald-audit.socket` but that should probably just be fixed upstream.
+If anyone wants to use that code to make this into a PR, or as mentioned above upstream a better version of this hack into systemd, I'd be happy about getting mentioned as author or co-author, but I don't think I have the capacity to really expand this hack to something mergeable right now.
+I'll just keep monkey-patching this into nixpkgs for my own infra.
 
-I can imagine that being something on our end as well (i.e. upstream telling you to use an override file to inject one of the options since there's no reasonable default), but yes, regardless of where that originates from, it should be fixed.
-Plus we can't even ignore that error since it's a fatal one terminating execution.
+And now please excuse me, I have some unit files to fix it seems.
 
-Again, everything being an "as far as I can tell" until anyone double checks this on their end.
+---
+
+*Edit*: patched systemd also doesn't complain about *systemd-journald-audit.socket* anymore *on physical machines, and VMs probably*, (where it has a `ListenNetlink` setting). Containers (i.e. LXC) [still fail to build](https://hydra.cloud.bsocat.net/build/310019/nixlog/1). This is because [the unit is *added* on non-containers](https://github.com/NixOS/nixpkgs/blob/8126b7d5ccb711d82b3bffdffc2f542b16cff2cf/nixos/modules/system/boot/systemd/journald.nix#L130) but [the setting below that](https://github.com/NixOS/nixpkgs/blob/8126b7d5ccb711d82b3bffdffc2f542b16cff2cf/nixos/modules/system/boot/systemd/journald.nix#L136) applies to containers to, which cause the file to be created with only a *WantedBy* and no other settings. So this is a problem on our end. The exit code of *systemd-analyze* is still 0 despite finding fatal errors so.… yeah.

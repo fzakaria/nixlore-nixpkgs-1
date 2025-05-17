@@ -1,54 +1,100 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickbms: drop
-Date: Sat, 17 May 2025 11:01:11 +0000
-Message-ID: <407888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickbms: drop
+Date: Sat, 17 May 2025 11:01:12 +0000
+Message-ID: <407888.patch.8e888153c6dd@nixpkgs.nixlore.dev>
+In-Reply-To: <407888@nixpkgs.nixlore.dev>
+References: <407888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407888/commits/8e888153c6ddec3ca5030cfe76f21f51b6eb18c7
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #403336
-
-The sole package that is failing on i686-linux on zh.fail.
-Unmaintained since end of 2022, last patched during May 2023.
-```
-$ nix-build -A quickbms --system i686-linux 
-       error: 'quickbms' has been removed due to being unmaintained for many years
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/quickbms/default.nix | 48 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/tools/archivers/quickbms/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407888
-base-commit: 49b6072f109c4e147f9255ae7fb89a0997f2341e
+diff --git a/pkgs/tools/archivers/quickbms/default.nix b/pkgs/tools/archivers/quickbms/default.nix
+deleted file mode 100644
+index 15e2a2e4d91e..000000000000
+--- a/pkgs/tools/archivers/quickbms/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchzip,
+-  fetchpatch,
+-  bzip2,
+-  lzo,
+-  openssl_1_1,
+-  opensslSupport ? false,
+-  zlib,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "0.11.0";
+-  pname = "quickbms";
+-
+-  src = fetchzip {
+-    url = "https://aluigi.altervista.org/papers/quickbms-src-${version}.zip";
+-    hash = "sha256-uQKTE36pLO8uhrX794utqaDGUeyqRz6zLCQFA7DYkNc=";
+-  };
+-
+-  patches = [
+-    # Fix errors on x86_64 and _rotl definition
+-    (fetchpatch {
+-      name = "0001-fix-compile.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-compile.patch?h=quickbms&id=a2e3e4638295d7cfe39513bfef9447fb23154a6b";
+-      hash = "sha256-49fT/L4BNzMYnq1SXhFMgSDLybLkz6KSbgKmUpZZu08=";
+-      stripLen = 1;
+-    })
+-  ] ++ lib.optional (!opensslSupport) ./0002-disable-openssl.patch;
+-
+-  buildInputs = [
+-    bzip2
+-    lzo
+-    zlib
+-  ] ++ lib.optional (opensslSupport) openssl_1_1;
+-
+-  makeFlags = [ "PREFIX=$(out)" ];
+-
+-  meta = with lib; {
+-    description = "Universal script based file extractor and reimporter";
+-    homepage = "https://aluigi.altervista.org/quickbms.htm";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ ];
+-    platforms = platforms.linux;
+-    mainProgram = "quickbms";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 713bd99fb021..377d93442961 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1587,6 +1587,7 @@ mapAliases {
+   qtcurve = throw "'qtcurve' has been renamed to/replaced by 'libsForQt5.qtcurve'"; # Converted to throw 2024-10-17
+   qtile-unwrapped = python3.pkgs.qtile; # Added 2023-05-12
+   quantum-espresso-mpi = quantum-espresso; # Added 2023-11-23
++  quickbms = throw "'quickbms' has been removed due to being unmaintained for many years."; # Added 2025-05-17
+   quicklispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesABCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesCCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24c056e43231..c139b83aebb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4290,8 +4290,6 @@ with pkgs;
+ 
+   qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
+ 
+-  quickbms = pkgsi686Linux.callPackage ../tools/archivers/quickbms { };
+-
+   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { };
+ 
+   qjournalctl = libsForQt5.callPackage ../applications/system/qjournalctl { };

@@ -1,90 +1,60 @@
-From: "patka" <patka@patka.dev>
+From: "JocimSus" <JocimSus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unicap: drop
-Date: Sat, 17 May 2025 16:24:39 +0000
-Message-ID: <408039.patch.a85c0fb50415@nixpkgs.nixlore.dev>
-In-Reply-To: <408039@nixpkgs.nixlore.dev>
-References: <408039@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_msi-ec_0-unstable-2024-11-04_=E2=86=92_0-unstab?= =?utf-8?q?le-2025-05-xx?=
+Date: Sat, 17 May 2025 16:25:51 +0000
+Message-ID: <408040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408039/commits/a85c0fb50415b7aa1a24ce284bd305d94e473fd4
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408040
+X-GitHub-Login: JocimSus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Software from 2010 that doesn't build with a dead upstream.
----
- pkgs/by-name/un/unicap/package.nix | 51 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/un/unicap/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/un/unicap/package.nix b/pkgs/by-name/un/unicap/package.nix
-deleted file mode 100644
-index 4f47bf22a7a8..000000000000
---- a/pkgs/by-name/un/unicap/package.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  libusb-compat-0_1,
--  libraw1394,
--  dcraw,
--  intltool,
--  perl,
--  v4l-utils,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libunicap";
--  version = "0.9.12";
--
--  src = fetchurl {
--    url = "https://www.unicap-imaging.org/downloads/${pname}-${version}.tar.gz";
--    sha256 = "05zcnnm4dfc6idihfi0fq5xka6x86zi89wip2ca19yz768sd33s9";
--  };
--
--  nativeBuildInputs = [ intltool ];
--  buildInputs = [
--    libusb-compat-0_1
--    libraw1394
--    dcraw
--    perl
--    v4l-utils
--  ];
--
--  patches = [
--    # Debian has a patch that fixes the build.
--    (fetchurl {
--      url = "https://sources.debian.net/data/main/u/unicap/0.9.12-2/debian/patches/1009_v4l1.patch";
--      sha256 = "1lgypmhdj681m7d1nmzgvh19cz8agj2f31wlnfib0ha8i3g5hg5w";
--    })
--  ];
--
--  postPatch = ''
--    find . -type f -exec sed -e '/linux\/types\.h/d' -i '{}' ';'
--    sed -e 's@/etc/udev@'"$out"'/&@' -i data/Makefile.*
--  '';
--
--  meta = with lib; {
--    description = "Universal video capture API";
--    homepage = "https://www.unicap-imaging.org/";
--    maintainers = [ maintainers.raskin ];
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5d510ff5035d..fcd82403651f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1891,6 +1891,7 @@ mapAliases {
-   ubuntu_font_family = ubuntu-classic; # Added 2024-02-19
-   uclibc = uclibc-ng; # Added 2022-06-16
-   uclibcCross = uclibc-ng; # Added 2022-06-16
-+  unicap = "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
-   unicorn-emu = throw "'unicorn-emu' has been renamed to/replaced by 'unicorn'"; # Converted to throw 2024-10-17
-   uniffi-bindgen = throw "uniffi-bindgen has been removed since upstream no longer provides a standalone package for the CLI";
-   unifi-poller = unpoller; # Added 2022-11-24
+- Unstable (25.05)
+
+### Package name
+
+msi-ec
+
+### Upstream version
+
+0-unstable-2025-05-xx
+
+### Nixpkgs version
+
+0-unstable-2024-11-04
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@m1dugh 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/408040

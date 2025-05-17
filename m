@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] roc: init at alpha3
-Date: Sat, 17 May 2025 01:39:39 +0000
-Message-ID: <387308.rc2093819927@nixpkgs.nixlore.dev>
-In-Reply-To: <387308.patch.f0dc3caaa43a@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev> <387308.patch.f0dc3caaa43a@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 01:44:20 +0000
+Message-ID: <387308.rc2093822323@nixpkgs.nixlore.dev>
+In-Reply-To: <387308.rc2093819927@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev> <387308.rc2093819927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r2093819927
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r2093822323
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    NIX_GLIBC_PATH=${glibcPath} NIX_LIBGCC_S_PATH=${libGccSPath} cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
 
-This is probably what's causing the build to be skipped on Darwin. You can't depend on `glibc`.
+valgrind dependency seems to be causing the issue

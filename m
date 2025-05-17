@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.4 -> 20.1.5
-Date: Sat, 17 May 2025 13:29:34 +0000
-Message-ID: <407294.rc2094123820@nixpkgs.nixlore.dev>
-In-Reply-To: <407294.rc2094045688@nixpkgs.nixlore.dev>
-References: <407294@nixpkgs.nixlore.dev> <407294.rc2094045688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.6.1 -> 5.6.2
+Date: Sat, 17 May 2025 14:35:13 +0000
+Message-ID: <407518.c2888431432@nixpkgs.nixlore.dev>
+In-Reply-To: <407518@nixpkgs.nixlore.dev>
+References: <407518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407294#discussion_r2094123820
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407518#issuecomment-2888431432
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -294,7 +294,17 @@ stdenv.mkDerivation (
-> [...]
-> +        lib.optional (lib.versions.major release_version == "20")
-> +          # https://github.com/llvm/llvm-project/pull/139822 adds a commit which didn't get backported but is necessary for tests.
-> +          (
-> +            fetchpatch {
-> +              url = "https://github.com/llvm/llvm-project/pull/139822/commits/340d19927571709999c006f13b648d3e632a79fa.patch";
-> +              stripLen = 1;
-> +              hash = "sha256-CZBTZKzi4cYkZhgTB5oXIo1UdEAArg9I4vR/m0upSRk=";
-> +            }
-
-Done, didn't see this got merged heh.
+Do you mind looking into making it build with sandbox=relaxed?

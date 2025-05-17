@@ -1,50 +1,82 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afpfs-ng: drop
-Date: Sat, 17 May 2025 13:42:43 +0000
-Message-ID: <407968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afpfs-ng: drop
+Date: Sat, 17 May 2025 13:42:44 +0000
+Message-ID: <407968.patch.95cce8cb7f78@nixpkgs.nixlore.dev>
+In-Reply-To: <407968@nixpkgs.nixlore.dev>
+References: <407968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407968/commits/95cce8cb7f782637c4f074f87778fcd12770a348
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained for 10 years and broken
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/af/afpfs-ng/package.nix | 43 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/by-name/af/afpfs-ng/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407968
-base-commit: 51724280f5689fc22d763bdc8ed3529e29214ce2
+diff --git a/pkgs/by-name/af/afpfs-ng/package.nix b/pkgs/by-name/af/afpfs-ng/package.nix
+deleted file mode 100644
+index 75199dda96e9..000000000000
+--- a/pkgs/by-name/af/afpfs-ng/package.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fuse,
+-  readline,
+-  libgcrypt,
+-  gmp,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "afpfs-ng";
+-  version = "0.8.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "simonvetter";
+-    repo = "afpfs-ng";
+-    rev = "f6e24eb73c9283732c3b5d9cb101a1e2e4fade3e";
+-    sha256 = "125jx1rsqkiifcffyjb05b2s36rllckdgjaf1bay15k9gzhwwldz";
+-  };
+-
+-  # Add workaround for -fno-common toolchains like upstream gcc-10 to
+-  # avoid build failures like:
+-  #   ld: afpcmd-cmdline_main.o:/build/source/cmdline/cmdline_afp.h:4: multiple definition of
+-  #    `full_url'; afpcmd-cmdline_afp.o:/build/source/cmdline/cmdline_afp.c:27: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  buildInputs = [
+-    fuse
+-    readline
+-    libgcrypt
+-    gmp
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/simonvetter/afpfs-ng";
+-    description = "Client implementation of the Apple Filing Protocol";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ rnhmjoj ];
+-    platforms = platforms.linux;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3a439c5a67c6..8833f5e0f399 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -261,6 +261,7 @@ mapAliases {
+   addOpenGLRunpath = throw "addOpenGLRunpath has been removed. Use addDriverRunpath instead."; # Converted to throw 2024-11-17
+   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
++  afpfs-ng = throw "'afpfs-ng' has been removed as it was broken and unmaintained for 10 years"; # Added 2025-05-17
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
+   ajour = throw "ajour has been removed, the project was archived upstream on 2024-09-17."; # Added 2025-03-12
+   akkoma-emoji = recurseIntoAttrs {

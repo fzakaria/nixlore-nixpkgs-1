@@ -1,141 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.15 -> 0.12.18
-Date: Sat, 17 May 2025 12:51:38 +0000
-Message-ID: <407694.c2888370420@nixpkgs.nixlore.dev>
-In-Reply-To: <407694@nixpkgs.nixlore.dev>
-References: <407694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] kanidm: add darwin support
+Date: Sat, 17 May 2025 12:51:54 +0000
+Message-ID: <407936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407694#issuecomment-2888370420
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #402861.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 407694`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15085306971
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 24 packages built:
-
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 24 packages built:
-
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/407936
+base-commit: ba44c1f5e56e471cf0004297c42255da59c7aa98

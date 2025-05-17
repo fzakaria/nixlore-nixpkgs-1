@@ -1,48 +1,127 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chipsec: 1.10.6 -> 1.13.12
-Date: Sat, 17 May 2025 03:22:34 +0000
-Message-ID: <407805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chipsec: 1.10.6 -> 1.13.12
+Date: Sat, 17 May 2025 03:22:35 +0000
+Message-ID: <407805.patch.0aef78cb68cc@nixpkgs.nixlore.dev>
+In-Reply-To: <407805@nixpkgs.nixlore.dev>
+References: <407805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407805/commits/0aef78cb68cc50f5a37139514531b50829edcf25
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated version, removed build workarounds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/chipsec/compile-ko.diff | 13 --------
+ pkgs/tools/security/chipsec/default.nix     | 35 ++++-----------------
+ pkgs/tools/security/chipsec/ko-path.diff    | 13 --------
+ 3 files changed, 6 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/tools/security/chipsec/compile-ko.diff
+ delete mode 100644 pkgs/tools/security/chipsec/ko-path.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407805
-base-commit: 46e3b63e96cc23236ab8d2fb060d99c5b435eaf5
+diff --git a/pkgs/tools/security/chipsec/compile-ko.diff b/pkgs/tools/security/chipsec/compile-ko.diff
+deleted file mode 100644
+index 2ac6f69b4f64..000000000000
+--- a/pkgs/tools/security/chipsec/compile-ko.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index 3465765c..ae128922 100755
+---- a/setup.py
+-+++ b/setup.py
+-@@ -137,7 +137,7 @@ class build_ext(_build_ext):
+-         elif platform.system().lower() == "windows":
+-             driver_build_function = self._build_win_driver
+- 
+--        if not self.skip_driver:
+-+        if True:
+-             driver_build_function()
+- 
+-     def get_source_files(self):
+diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+index 086a59d7a781..47dd60f199d9 100644
+--- a/pkgs/tools/security/chipsec/default.nix
++++ b/pkgs/tools/security/chipsec/default.nix
+@@ -11,7 +11,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "chipsec";
+-  version = "1.10.6";
++  version = "1.13.12";
+ 
+   disabled = !stdenv.hostPlatform.isLinux;
+ 
+@@ -19,19 +19,9 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "chipsec";
+     repo = "chipsec";
+     rev = version;
+-    hash = "sha256-+pbFG1SmSO/cnt1e+kel7ereC0I1OCJKKsS0KaJDWdc=";
++    hash = "sha256-qxrwiUkKNHqQYhODpCEgrV1Z1QtcD54DVEr735pzY1U=";
+   };
+ 
+-  patches = lib.optionals withDriver [
+-    ./ko-path.diff
+-    ./compile-ko.diff
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace tests/software/util.py \
+-      --replace-fail "assertRegexpMatches" "assertRegex"
+-  '';
+-
+   KSRC = lib.optionalString withDriver "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+ 
+   nativeBuildInputs =
+@@ -43,28 +33,15 @@ python3.pkgs.buildPythonApplication rec {
+     ]
+     ++ lib.optionals withDriver kernel.moduleBuildDependencies;
+ 
++  propagatedBuildInputs = with python3.pkgs; [
++    brotli
++  ];
++
+   nativeCheckInputs = with python3.pkgs; [
+     distro
+     pytestCheckHook
+   ];
+ 
+-  preBuild = lib.optionalString withDriver ''
+-    export CHIPSEC_BUILD_LIB=$(mktemp -d)
+-    mkdir -p $CHIPSEC_BUILD_LIB/chipsec/helper/linux
+-    appendToVar setupPyBuildFlags "--build-lib=$CHIPSEC_BUILD_LIB"
+-  '';
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Needed with GCC 12
+-    "-Wno-error=dangling-pointer"
+-  ];
+-
+-  preInstall = lib.optionalString withDriver ''
+-    mkdir -p $out/${python3.pkgs.python.sitePackages}/drivers/linux
+-    mv $CHIPSEC_BUILD_LIB/chipsec/helper/linux/chipsec.ko \
+-      $out/${python3.pkgs.python.sitePackages}/drivers/linux/chipsec.ko
+-  '';
+-
+   setupPyBuildFlags = lib.optionals (!withDriver) [
+     "--skip-driver"
+   ];
+diff --git a/pkgs/tools/security/chipsec/ko-path.diff b/pkgs/tools/security/chipsec/ko-path.diff
+deleted file mode 100644
+index f7359600a8e6..000000000000
+--- a/pkgs/tools/security/chipsec/ko-path.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/chipsec/helper/linux/linuxhelper.py b/chipsec/helper/linux/linuxhelper.py
+-index 2fd65140..f3f26bcb 100644
+---- a/chipsec/helper/linux/linuxhelper.py
+-+++ b/chipsec/helper/linux/linuxhelper.py
+-@@ -153,7 +153,7 @@ class LinuxHelper(Helper):
+-             else:
+-                 a2 = f'a2=0x{phys_mem_access_prot}'
+- 
+--        driver_path = os.path.join(chipsec.file.get_main_dir(), "chipsec", "helper", "linux", "chipsec.ko")
+-+        driver_path = os.path.join(chipsec.file.get_main_dir(), "drivers", "linux", "chipsec.ko")
+-         if not os.path.exists(driver_path):
+-             driver_path += ".xz"
+-             if not os.path.exists(driver_path):

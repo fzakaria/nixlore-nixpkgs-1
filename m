@@ -1,67 +1,59 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] osl: mordernize
-Date: Sat, 17 May 2025 16:30:15 +0000
-Message-ID: <408041.patch.40d30b9ec5ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] openusd: 25.02a -> 25.05.01
+Date: Sat, 17 May 2025 16:30:16 +0000
+Message-ID: <408041.patch.cb681b5810d9@nixpkgs.nixlore.dev>
 In-Reply-To: <408041@nixpkgs.nixlore.dev>
 References: <408041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041/commits/40d30b9ec5ecadbf7189a576dec1e6b94d576a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041/commits/cb681b5810d9f6b9811f883170f1886bf193acfe
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/osl/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/openusd/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
-index 1f73cf5c6fe2..92b12ea37605 100644
---- a/pkgs/development/compilers/osl/default.nix
-+++ b/pkgs/development/compilers/osl/default.nix
-@@ -23,14 +23,14 @@
- let
-   boost_static = boost.override { enableStatic = true; };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "openshadinglanguage";
-   version = "1.14.5.1";
+diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+index ca7944fd71bc..6084cca6478e 100644
+--- a/pkgs/development/python-modules/openusd/default.nix
++++ b/pkgs/development/python-modules/openusd/default.nix
+@@ -51,14 +51,14 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "openusd";
+-  version = "25.02a";
++  version = "25.05.01";
+   pyproject = false;
  
    src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "OpenShadingLanguage";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-dmGVCx4m2bkeKhAJbU1mrzEDAmnL++7GA5okb9wwk/Y=";
+     owner = "PixarAnimationStudios";
+     repo = "OpenUSD";
+     tag = "v${version}";
+-    hash = "sha256-QFwG6kOLM+R+QIAozk/Dbldj8LRt9kCJv0W/EGHkq6Q=";
++    hash = "sha256-gxikEC4MqTkhgYaRsCVYtS/VmXClSaCMdzpQ0LmiR7Q=";
    };
  
-@@ -51,7 +51,9 @@ stdenv.mkDerivation rec {
-       --replace-fail "NO_DEFAULT_PATH" ""
-   '';
+   stdenv = python.stdenv;
+@@ -69,8 +69,8 @@ buildPythonPackage rec {
+     (fetchpatch {
+       name = "port-to-embree-4.patch";
+       # https://github.com/PixarAnimationStudios/OpenUSD/pull/2266
+-      url = "https://github.com/PixarAnimationStudios/OpenUSD/commit/a07a6b4d1da19bfc499db49641d74fb7c1a71e9b.patch?full_index=1";
+-      hash = "sha256-Gww6Ll2nKwpcxMY9lnf5BZ3eqUWz1rik9P3mPKDOf+Y=";
++      url = "https://github.com/PixarAnimationStudios/OpenUSD/commit/9ea3bc1ab550ec46c426dab04292d9667ccd2518.patch?full_index=1";
++      hash = "sha256-QjA3kjUDsSleUr+S/bQLb+QK723SNFvnmRPT+ojjgq8=";
+     })
+   ];
  
--  preConfigure = "patchShebangs src/liboslexec/serialize-bc.bash ";
-+  preConfigure = ''
-+    patchShebangs src/liboslexec/serialize-bc.bash
-+  '';
- 
-   nativeBuildInputs = [
-     bison
-@@ -83,11 +85,11 @@ stdenv.mkDerivation rec {
-       --replace '=''${exec_prefix}//' '=/'
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Advanced shading language for production GI renderers";
-     homepage = "https://opensource.imageworks.com/osl.html";
--    maintainers = with maintainers; [ hodapp ];
--    license = licenses.bsd3;
--    platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ hodapp ];
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+@@ -100,6 +100,8 @@ buildPythonPackage rec {
+       cmake
+       ninja
+       setuptools
++      opensubdiv.dev
++      opensubdiv.static
+     ]
+     ++ lib.optionals withDocs [
+       git

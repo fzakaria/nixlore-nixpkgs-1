@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] moonlight: 1.3.18 -> 1.3.19
-Date: Sat, 17 May 2025 14:01:43 +0000
-Message-ID: <407921.merged.1747490503@nixpkgs.nixlore.dev>
-In-Reply-To: <407921@nixpkgs.nixlore.dev>
-References: <407921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] dd_rescue: 1.99.8 -> 1.99.21
+Date: Sat, 17 May 2025 14:02:43 +0000
+Message-ID: <407909.merged.1747490563@nixpkgs.nixlore.dev>
+In-Reply-To: <407909@nixpkgs.nixlore.dev>
+References: <407909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407921
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407909
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 68513a31af948d433c72f889352062ea62eb8b27.
+Merged into release-25.05 as 889b6a5435f3238924950ffa8b049e59c2506d28.

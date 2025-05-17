@@ -1,55 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gssdp_1_6: Use finalAttrs
-Date: Sat, 17 May 2025 20:42:00 +0000
-Message-ID: <408126.patch.edd0dc6111a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gupnp_1_6: Unbreak on Darwin
+Date: Sat, 17 May 2025 20:42:01 +0000
+Message-ID: <408126.patch.0443142472dc@nixpkgs.nixlore.dev>
 In-Reply-To: <408126@nixpkgs.nixlore.dev>
 References: <408126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408126/commits/edd0dc6111a9c3f27dd53475471cb9dad72bec67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408126/commits/0443142472dc445dbfebede45be0e764d5f1208e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gssdp/1.6.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+All the tests except `context-filter` are broken:
 
-diff --git a/pkgs/development/libraries/gssdp/1.6.nix b/pkgs/development/libraries/gssdp/1.6.nix
-index 0763e0586611..6d59e165a3e6 100644
---- a/pkgs/development/libraries/gssdp/1.6.nix
-+++ b/pkgs/development/libraries/gssdp/1.6.nix
-@@ -17,7 +17,7 @@
-   gssdp-tools,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gssdp";
-   version = "1.6.3";
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+    ERROR:../tests/test-context.c:265:test_gupnp_context_error_when_bound: assertion failed (error == NULL): Error binding to address 127.0.0.1:0: Operation not permitted (g-io-error-quark, 14)
+
+    ERROR:../tests/test-context-manager.c:42:test_context_manager_manage: assertion failed (error == NULL): Failed to find IP of interface lo (gssdp-error, 0)
+
+But we already disable them on the old `gupnp`.
+---
+ pkgs/development/libraries/gupnp/1.6.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
+index 8cbe314e7d32..85e5b866e105 100644
+--- a/pkgs/development/libraries/gupnp/1.6.nix
++++ b/pkgs/development/libraries/gupnp/1.6.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=true"
    ];
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor finalAttrs.version}/gssdp-${finalAttrs.version}.tar.xz";
-     sha256 = "L+21r9sizxTVSYo5p3PKiXiKJQ/PcBGHg9+CHh8/NEY=";
-   };
+-  doCheck = true;
++  # On Darwin: Failed to bind socket, Operation not permitted
++  doCheck = !stdenv.hostPlatform.isDarwin;
  
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     updateScript = gnome.updateScript {
-       attrPath = "gssdp_1_6";
--      packageName = pname;
-+      packageName = "gssdp";
-     };
- 
-     tests = {
-@@ -90,4 +90,4 @@ stdenv.mkDerivation rec {
-     teams = [ teams.gnome ];
-     platforms = platforms.all;
+   postFixup = ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+@@ -73,6 +74,6 @@ stdenv.mkDerivation rec {
+     description = "Implementation of the UPnP specification";
+     mainProgram = "gupnp-binding-tool-1.6";
+     license = licenses.lgpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
--}
-+})
+ }

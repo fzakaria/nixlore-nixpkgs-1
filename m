@@ -1,17 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afpfs-ng: drop
-Date: Sat, 17 May 2025 13:45:33 +0000
-Message-ID: <407968.r2848285626@nixpkgs.nixlore.dev>
-In-Reply-To: <407968@nixpkgs.nixlore.dev>
-References: <407968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/signald, signald, signaldctl, purple-signald: drop
+Date: Sat, 17 May 2025 13:45:53 +0000
+Message-ID: <407959.c2888404821@nixpkgs.nixlore.dev>
+In-Reply-To: <407959@nixpkgs.nixlore.dev>
+References: <407959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407968#pullrequestreview-2848285626
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959#issuecomment-2888404821
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I effectively stopped using it when mautrix-signal was in the process of switching over to libsignal.
+The problem was that it took quite a while back then for the proejct to keep up with upstream signal changes (at one time my phone was stolen and I couldn't re-login on the replacement device because of that).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Also, I'm not sure if that has changed, but the gradle fod used to be a _major_ pain to maintain.
+
+So if this hasn't changed and nobody is willing to take over, I think it's perfectly reasonable.

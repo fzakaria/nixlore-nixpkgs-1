@@ -1,19 +1,33 @@
-From: "camini" <camini@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add HIP RT for using Blender smoother
-Date: Sat, 17 May 2025 14:38:59 +0000
-Message-ID: <407646.c2888433013@nixpkgs.nixlore.dev>
-In-Reply-To: <407646@nixpkgs.nixlore.dev>
-References: <407646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readexpro: init at 1.2
+Date: Sat, 17 May 2025 14:40:34 +0000
+Message-ID: <407653.rc2094139658@nixpkgs.nixlore.dev>
+In-Reply-To: <407653.r2848301102@nixpkgs.nixlore.dev>
+References: <407653@nixpkgs.nixlore.dev> <407653.r2848301102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407646#issuecomment-2888433013
-X-GitHub-Login: camini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407653#discussion_r2094139658
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GPUOpen-LibrariesAndSDKs/HIPRT
+> diff --git a/pkgs/data/fonts/readexpro/default.nix b/pkgs/data/fonts/readexpro/default.nix
+> @@ -0,0 +1,49 @@
+> +{
+> +  pkgs ? import <nixpkgs> {},
+> +  lib ? import <nixpkgs/lib>,
+> +  fetchgit ? pkgs.fetchgit,
+> +  stdenvNoCC ? pkgs.stdenvNoCC,
+> +}:
 
-Yeah it is missing in nixos.
+pkgs et al. are already available within the context of a package definition:
 
-https://github.com/user-attachments/assets/980a842b-f20a-4a00-bc4c-9660bab6940d
+```suggestion
+{
+  pkgs,
+  lib,
+  fetchgit,
+  stdenvNoCC,
+}:
+```

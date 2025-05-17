@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Sat, 17 May 2025 09:05:52 +0000
-Message-ID: <400637.c2888239629@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs.llvmPackages: document adding a patch
+Date: Sat, 17 May 2025 10:21:54 +0000
+Message-ID: <400854.merged.1747477314@nixpkgs.nixlore.dev>
+In-Reply-To: <400854@nixpkgs.nixlore.dev>
+References: <400854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#issuecomment-2888239629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400854
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #407850
+Merged into master as 941751e8cc4ea24a0d3037feae2743c5187dcce3.

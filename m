@@ -1,48 +1,224 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.tendo: fix build with python 3.13
-Date: Sat, 17 May 2025 10:46:06 +0000
-Message-ID: <407885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.tendo: fix build with python 3.13
+Date: Sat, 17 May 2025 10:46:07 +0000
+Message-ID: <407885.patch.dd5438925296@nixpkgs.nixlore.dev>
+In-Reply-To: <407885@nixpkgs.nixlore.dev>
+References: <407885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407885/commits/dd5438925296cb8940620a11661387bf64a3fff1
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tendo/default.nix          |   4 +
+ .../tendo/fix-python-313-build.patch          | 183 ++++++++++++++++++
+ 2 files changed, 187 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tendo/fix-python-313-build.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407885
-base-commit: 31ea39ffbb51f552911a843f75f624501594cba8
+diff --git a/pkgs/development/python-modules/tendo/default.nix b/pkgs/development/python-modules/tendo/default.nix
+index 89d826a9dfe2..5630c802ad43 100644
+--- a/pkgs/development/python-modules/tendo/default.nix
++++ b/pkgs/development/python-modules/tendo/default.nix
+@@ -19,6 +19,10 @@ buildPythonPackage rec {
+     hash = "sha256-ZOozMGxAKcEtmUEzHCFSojKc+9Ha+T2MOTmMvdMqNuQ=";
+   };
+ 
++  patches = [
++    ./fix-python-313-build.patch
++  ];
++
+   postPatch = ''
+     # marken broken and not required
+     sed -i '/setuptools_scm_git_archive/d' pyproject.toml
+diff --git a/pkgs/development/python-modules/tendo/fix-python-313-build.patch b/pkgs/development/python-modules/tendo/fix-python-313-build.patch
+new file mode 100644
+index 000000000000..adcc685d5ec2
+--- /dev/null
++++ b/pkgs/development/python-modules/tendo/fix-python-313-build.patch
+@@ -0,0 +1,183 @@
++From 938d220ce48859cfbb117fb8df42c94c64b88043 Mon Sep 17 00:00:00 2001
++From: Leona Maroni <dev@leona.is>
++Date: Mon, 11 Nov 2024 12:03:54 +0000
++Subject: [PATCH] Enable support for python 3.13 and 3.13 (#96)
++
++adapter from 938d220ce48859cfbb117fb8df42c94c64b88043
++
++---
++ .gitignore                |  1 +
++ pyproject.toml            | 18 ++++++-----
++ setup.cfg                 |  3 ++
++ src/tendo/tee.py          |  4 +--
++ tox.ini                   | 67 +++++++++++++++++++--------------------
++ 5 files changed, 49 insertions(+), 44 deletions(-)
++
++index 215dce7..a1f51a7 100644
++--- a/.gitignore
+++++ b/.gitignore
++@@ -29,3 +29,4 @@ test-distribute.sh
++ /.pytest_cache
++ venv/*
++ src/tendo/_version.py
+++coverage.lcov
++diff --git a/pyproject.toml b/pyproject.toml
++index ef76df7..ad86d7d 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -10,18 +10,20 @@ build-backend = "setuptools.build_meta"
++ [tool.black]
++ target-version = ["py38"]
++ 
+++[tool.coverage.report]
+++exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
+++fail_under = 100
+++skip_covered = true
+++show_missing = true
+++
++ [tool.coverage.run]
++-source_pkgs = ["tendo"]
++-branch = true
+++source = ["src"]
+++# Do not use branch until bug is fixes:
+++# https://github.com/nedbat/coveragepy/issues/605
+++branch = false
++ parallel = true
++ concurrency = ["multiprocessing", "thread"]
++ 
++-[tool.coverage.paths]
++-source = ["src", ".tox/*/site-packages"]
++-
++-[tool.coverage.report]
++-exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
++-
++ [tool.isort]
++ profile = "black"
++ add_imports = "from __future__ import annotations"
++diff --git a/setup.cfg b/setup.cfg
++index 0a6d8c0..bf97071 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -23,6 +23,8 @@ classifier =
++     Programming Language :: Python :: 3.9
++     Programming Language :: Python :: 3.10
++     Programming Language :: Python :: 3.11
+++    Programming Language :: Python :: 3.12
+++    Programming Language :: Python :: 3.13
++     Topic :: Software Development :: Libraries :: Python Modules
++     Topic :: Internet :: WWW/HTTP
++ 
++@@ -52,6 +54,7 @@ test =
++     coverage[toml]>=6.5.0
++     coveralls~=3.3.1
++     pre-commit>=3.3.3
+++    pip
++     pytest-cache~=1.0
++     pytest-cov~=3.0.0
++     pytest-html~=3.1.1
++diff --git a/src/tendo/tee.py b/src/tendo/tee.py
++index 04d21cf..5b08794 100755
++--- a/src/tendo/tee.py
+++++ b/src/tendo/tee.py
++@@ -3,7 +3,7 @@
++ import codecs
++ import logging
++ import os
++-import pipes
+++from shlex import quote
++ import subprocess
++ import sys
++ import time
++@@ -57,7 +57,7 @@ def system2(
++     # because collections.Iterable seems to be missing on Debian Python 2.5.5
++     # (but not on OS X 10.8 with Python 2.5.6)
++     if hasattr(cmd, "__iter__"):
++-        cmd = " ".join(pipes.quote(s) for s in cmd)
+++        cmd = " ".join(quote(s) for s in cmd)
++ 
++     t = time.process_time()
++     output = []
++diff --git a/tox.ini b/tox.ini
++index 5faabef..7f81e8b 100644
++--- a/tox.ini
+++++ b/tox.ini
++@@ -11,45 +11,44 @@ isolated_build = True
++ 
++ [testenv]
++ sitepackages=False
+++commands_pre =
+++  # safety measure to assure we do not accidentally run tests with broken dependencies
+++  {envpython} -m pip check
+++  # cleaning needed to prevent errors between runs
+++  sh -c "rm -f {envdir}/.coverage.* 2>/dev/null || true"
+++commands=
+++  # We add coverage options but not making them mandatory as we do not want to force
+++  # pytest users to run coverage when they just want to run a single test with `pytest -k test`
+++  coverage run -m pytest {posargs:}
+++  # needed for upload to codecov.io
+++  {py,py39,py310,py311,py312,py313}: sh -c "coverage combine -q --data-file={envdir}/.coverage {envdir}/.coverage.* && coverage xml --data-file={envdir}/.coverage -o {envdir}/coverage.xml --ignore-errors --fail-under=0 && COVERAGE_FILE={envdir}/.coverage coverage lcov --fail-under=0 --ignore-errors -q && COVERAGE_FILE={envdir}/.coverage coverage report --fail-under=0 --ignore-errors"
+++  # lcov needed for vscode integration due to https://github.com/ryanluker/vscode-coverage-gutters/issues/403
+++editable = true
+++extras = test
++ passenv =
++-    CURL_CA_BUNDLE  # https proxies, https://github.com/tox-dev/tox/issues/1437
++-    FORCE_COLOR
++-    HOME
++-    LANG
++-    LC_ALL
++-    LC_CTYPE
++-    NO_COLOR
++-    PYENV_VERSION
++-    PYTEST_*  # allows developer to define their own preferences
++-    PYTEST_REQPASS  # needed for CI
++-    PY_*
++-    PY_COLORS
++-    REQUESTS_CA_BUNDLE  # https proxies
++-    RTD_TOKEN
++-    RTOX*
++-    SSH_AUTH_SOCK
++-    SSL_CERT_FILE  # https proxies
+++  CURL_CA_BUNDLE  # https proxies, https://github.com/tox-dev/tox/issues/1437
+++  FORCE_COLOR
+++  HOME
+++  NO_COLOR
+++  PYTEST_*  # allows developer to define their own preferences
+++  PYTEST_REQPASS  # needed for CI
+++  PYTHON*  # PYTHONPYCACHEPREFIX, PYTHONIOENCODING, PYTHONBREAKPOINT,...
+++  PY_COLORS
+++  RTD_TOKEN
+++  REQUESTS_CA_BUNDLE  # https proxies
+++  SETUPTOOLS_SCM_DEBUG
+++  SSL_CERT_FILE  # https proxies
+++  SSH_AUTH_SOCK # may be needed by git
+++  LANG
+++  LC_*
++ setenv =
++-    COVERAGE_FILE={env:COVERAGE_FILE:{toxworkdir}/.coverage.{envname}}
++-    COVERAGE_PROCESS_START={toxinidir}/pyproject.toml
++-commands=
++-    coverage run -m pytest --color=yes --html={envlogdir}/report.html --self-contained-html
++-    # --pyargs tendo
+++  COVERAGE_FILE = {env:COVERAGE_FILE:{envdir}/.coverage.{envname}}
+++  COVERAGE_PROCESS_START={toxinidir}/pyproject.toml
+++  PIP_DISABLE_PIP_VERSION_CHECK = 1
++ allowlist_externals =
++     sh
++-deps =
++-    --editable .[test]
++ 
++-[testenv:coverage]
++-description = Combines and displays coverage results
++-commands =
++-  sh -c "coverage combine .tox/.coverage.*"
++-  # needed by codecov github actions:
++-  coverage xml
++-  # just for humans running it:
++-  coverage report --skip-covered --fail-under=43
++-deps =
++-  coverage[toml]>=6.5.0
+++
++ 
++ [testenv:docs]
++ changedir=docs
++

@@ -1,50 +1,76 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/vaultwarden: fix UI testing
-Date: Sat, 17 May 2025 15:37:51 +0000
-Message-ID: <408026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/vaultwarden: fix UI testing
+Date: Sat, 17 May 2025 15:37:52 +0000
+Message-ID: <408026.patch.94e7e3f35062@nixpkgs.nixlore.dev>
+In-Reply-To: <408026@nixpkgs.nixlore.dev>
+References: <408026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408026/commits/94e7e3f3506249fc65c83b9c5879799eb685e1aa
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch fixes various failures in the Selenium UI testing script by waiting between steps. This allows the Angular to render properly.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch fixes a failure in the Selenium UI testing
+script by waiting for an element to be clickable.
+This allows the Angular to render properly.
 ---
+ nixos/tests/vaultwarden.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408026
-base-commit: b2dd5153593ddf8e426be0909da32b59bd2ac4bc
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index c656e9ef1a06..ce1e1de21abe 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -36,6 +36,17 @@ let
+               from selenium.webdriver.firefox.options import Options
+               from selenium.webdriver.support.ui import WebDriverWait
+               from selenium.webdriver.support import expected_conditions as EC
++              from selenium.common.exceptions import ElementClickInterceptedException
++
++
++              def click_when_unobstructed(mark):
++                  while True:
++                      try:
++                          wait.until(EC.element_to_be_clickable(mark)).click()
++                          break
++                      except ElementClickInterceptedException:
++                          continue
++
+ 
+               options = Options()
+               options.add_argument('--headless')
+@@ -74,7 +85,7 @@ let
+               )
+               driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
+ 
+-              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'button#newItemDropdown'))).click()
++              click_when_unobstructed((By.CSS_SELECTOR, 'button#newItemDropdown'))
+               driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
+ 
+               driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+@@ -178,6 +189,8 @@ let
+             testScript
+           else
+             ''
++              import json
++
+               start_all()
+               server.wait_for_unit("vaultwarden.service")
+               server.wait_for_open_port(8080)
+@@ -202,11 +215,9 @@ let
+                   client.succeed(f"bw --nointeraction --raw --session {key} sync -f")
+ 
+               with subtest("get the password with the cli"):
+-                  password = client.wait_until_succeeds(
+-                      f"bw --nointeraction --raw --session {key} list items | ${pkgs.jq}/bin/jq -r .[].login.password",
+-                      timeout=60
+-                  )
+-                  assert password.strip() == "${storedPassword}"
++                  output = json.loads(client.succeed(f"bw --nointeraction --raw --session {key} list items"))
++
++                  assert output[0]['login']['password'] == "${storedPassword}"
+ 
+               with subtest("Check systemd unit hardening"):
+                   server.log(server.succeed("systemd-analyze security vaultwarden.service | grep -v ✓"))

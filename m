@@ -1,37 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.backtesting: 0.6.3 -> 0.6.4
-Date: Sat, 17 May 2025 12:44:21 +0000
-Message-ID: <407930.patch.584cbef20641@nixpkgs.nixlore.dev>
-In-Reply-To: <407930@nixpkgs.nixlore.dev>
-References: <407930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_z3:_4.14.1_=E2=86=92_4.15.0,_z3=5F4=5F14:_drop?=
+Date: Sat, 17 May 2025 12:44:25 +0000
+Message-ID: <407728.c2888367485@nixpkgs.nixlore.dev>
+In-Reply-To: <407728@nixpkgs.nixlore.dev>
+References: <407728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407930/commits/584cbef20641d4ed7e0c31d475e717282b86903a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407728#issuecomment-2888367485
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/backtesting/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> As does this one? What I mean is that when the other versions were dropped, nothing else was put in it's place, the packages are entirely gone, I just continued that pattern:
 
-diff --git a/pkgs/development/python-modules/backtesting/default.nix b/pkgs/development/python-modules/backtesting/default.nix
-index 162f88ef377e..4229d9cc1229 100644
---- a/pkgs/development/python-modules/backtesting/default.nix
-+++ b/pkgs/development/python-modules/backtesting/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "backtesting";
--  version = "0.6.3";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xryzvjKT+FRbF4pnniHvkRA98jrZVoCyYOmjYU93Ta4=";
-+    hash = "sha256-8Xasb7VG39XXQ/A47lgkYk5Vo4pJPE3Vghcxt0yGeq4=";
-   };
- 
-   build-system = [
+Oh right, at the moment we only ship one z3 version, yes. I checked the 24.11 package list earlier.
+I think aliases should have been added for all removed versions. Reason is that it makes updates a lot easier, since instead of "attribute z3_4_13 missing" you would get the error message specified in aliases.nix

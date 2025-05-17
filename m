@@ -1,27 +1,33 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Google Authenticator 2FA support over XRDP
-Date: Sat, 17 May 2025 20:44:17 +0000
-Message-ID: <407736.rc2094205948@nixpkgs.nixlore.dev>
-In-Reply-To: <407736.rc2094200796@nixpkgs.nixlore.dev>
-References: <407736@nixpkgs.nixlore.dev> <407736.rc2094200796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-octaviaclient: 3.10.0 -> 3.11.0
+Date: Sat, 17 May 2025 20:47:21 +0000
+Message-ID: <407871.r2848394182@nixpkgs.nixlore.dev>
+In-Reply-To: <407871@nixpkgs.nixlore.dev>
+References: <407871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407736#discussion_r2094205948
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407871#pullrequestreview-2848394182
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -634,6 +634,15 @@ let
-> [...]
-> +        forwardPass = lib.mkOption {
-> +          type = lib.types.bool;
-> +          default = false;
-> +          description = ''
-> +            The entered password is put on the stack for other
-> +            PAM modules to use.
-> +          '';
-> +        };
+Approved.
 
-Fixed.
+https://github.com/openstack/python-octaviaclient/compare/3.10.0...3.11.0
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407871`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.python-octaviaclient
+- python312Packages.python-octaviaclient.dist
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

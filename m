@@ -1,81 +1,48 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: backport buffer overflow fix
+Subject: [PATCH 0/1] google-chrome: fix com.google.Chrome.desktop
 Date: Sat, 17 May 2025 13:37:35 +0000
-Message-ID: <407963.patch.80c842b5a8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <407963@nixpkgs.nixlore.dev>
-References: <407963@nixpkgs.nixlore.dev>
+Message-ID: <407964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407963/commits/80c842b5a8b711a8e9f20912e661b7814863fe41
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407964
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file 5.46 introduced a buffer overflow issue which causes crashes for some binaries built with Yocto:
-https://bugs.astron.com/view.php?id=579
-https://bugs.astron.com/view.php?id=641
+Google Chrome now installs a new .desktop file, so we need to patch that.
 
-On our side, this made the builds for `remarkable-toolchain` and `remarkable2-toolchain` fail:
-https://hydra.nixos.org/build/297237984/nixlog/1
-https://hydra.nixos.org/build/297237985/nixlog/1
+## Things done
 
-The issue was fixed in a commit back in December 2024 (https://github.com/file/file/commit/b3384a1fbfa1fee99986e5750ab8e700de4f24ad), but no new version has been released yet. This PR backports the fix. I manually verified that the patched `file` doesn't fail for the problematic binaries anymore.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/file/default.nix             |  4 +++
- pkgs/tools/misc/file/fix-stack-overrun.patch | 31 ++++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/misc/file/fix-stack-overrun.patch
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index c9f0f0f859bf..60337c8c36c5 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -43,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-     #
-     # https://github.com/NixOS/nixpkgs/pull/402318#issuecomment-2881163359
-     ./32-bit-time_t.patch
-+
-+    # Backported fix for a buffer overflow issue. Should be removed with the next version bump.
-+    # https://github.com/file/file/commit/b3384a1fbfa1fee99986e5750ab8e700de4f24ad.patch
-+    ./fix-stack-overrun.patch
-   ];
- 
-   strictDeps = true;
-diff --git a/pkgs/tools/misc/file/fix-stack-overrun.patch b/pkgs/tools/misc/file/fix-stack-overrun.patch
-new file mode 100644
-index 000000000000..cfab0c1364f9
---- /dev/null
-+++ b/pkgs/tools/misc/file/fix-stack-overrun.patch
-@@ -0,0 +1,31 @@
-+From b3384a1fbfa1fee99986e5750ab8e700de4f24ad Mon Sep 17 00:00:00 2001
-+From: Christos Zoulas <christos@zoulas.com>
-+Date: Thu, 5 Dec 2024 18:35:40 +0000
-+Subject: [PATCH] PR/579: net147: Fix stack overrun.
-+
-+---
-+ src/readelf.c | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/src/readelf.c b/src/readelf.c
-+index fe4cf54138..d209d86dfb 100644
-+--- a/src/readelf.c
-++++ b/src/readelf.c
-+@@ -27,7 +27,7 @@
-+ #include "file.h"
-+ 
-+ #ifndef lint
-+-FILE_RCSID("@(#)$File: readelf.c,v 1.196 2024/11/11 15:49:11 christos Exp $")
-++FILE_RCSID("@(#)$File: readelf.c,v 1.197 2024/12/05 18:35:40 christos Exp $")
-+ #endif
-+ 
-+ #ifdef BUILTIN_ELF
-+@@ -1726,7 +1726,7 @@ dophn_exec(struct magic_set *ms, int clazz, int swap, int fd, off_t off,
-+ 	Elf64_Phdr ph64;
-+ 	const char *linking_style;
-+ 	unsigned char nbuf[NBUFSIZE];
-+-	char interp[128];
-++	char interp[NBUFSIZE];
-+ 	ssize_t bufsize;
-+ 	size_t offset, align, need = 0;
-+ 	int pie = 0, dynamic = 0;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407964
+base-commit: 51724280f5689fc22d763bdc8ed3529e29214ce2

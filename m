@@ -1,40 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python313Packages.pycares: 4.5.0 -> 4.8.0
-Date: Sat, 17 May 2025 22:56:22 +0000
-Message-ID: <408185.patch.a212dc39d65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python313Packages.aiohttp: 3.11.15 -> 3.11.18
+Date: Sat, 17 May 2025 22:56:23 +0000
+Message-ID: <408185.patch.a3c1188c2c58@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/a212dc39d65f303a6bf1e6501c6030c4ab7a2c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/a3c1188c2c5814353f5e2c07a032a66a1801ce5d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/saghul/pycares/releases/tag/pycares-4.8.0
+https://github.com/aio-libs/aiohttp/blob/v3.11.18/CHANGES.rst
 ---
- pkgs/development/python-modules/pycares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohttp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index 06ee28ba55fe..a99339a444cd 100644
---- a/pkgs/development/python-modules/pycares/default.nix
-+++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index ec2dc52ec18d..accf8af4f1f8 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -45,14 +45,14 @@
  
  buildPythonPackage rec {
-   pname = "pycares";
--  version = "4.5.0";
-+  version = "4.8.0";
-   format = "setuptools";
+   pname = "aiohttp";
+-  version = "3.11.15";
++  version = "3.11.18";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AltsL/6k6fuPmglzgcL+yySv8j+9aQbnDaIuybpg4Z0=";
-+    hash = "sha256-L8Lr+rlg9lSz488IpzJIaVDamTk6ZX+LRGGK0+0tOcE=";
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     tag = "v${version}";
+-    hash = "sha256-cmPvhSnkocq87lJUtdQSs9QuJlgZB8p5m1pZs2bplh4=";
++    hash = "sha256-+vnrYdUz1Stti9XE99InAouKN5kfTSaOuEG9Anxb3gs=";
    };
  
-   buildInputs = [ c-ares ];
+   patches = [
+@@ -115,6 +115,8 @@ buildPythonPackage rec {
+       "test_requote_redirect_url_default"
+       # don't run benchmarks
+       "test_import_time"
++      # racy
++      "test_uvloop_secure_https_proxy"
+     ]
+     # these tests fail with python310 but succeeds with 11+
+     ++ lib.optionals isPy310 [

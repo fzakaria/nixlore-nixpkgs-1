@@ -1,50 +1,64 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeHardcodeGsettingsPatch: Fix `schemaExistsFunction` w/o stdbool.h
-Date: Sat, 17 May 2025 17:58:33 +0000
-Message-ID: <408074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeHardcodeGsettingsPatch: Fix `schemaExistsFunction` w/o stdbool.h
+Date: Sat, 17 May 2025 17:58:34 +0000
+Message-ID: <408074.patch.5309164a9632@nixpkgs.nixlore.dev>
+In-Reply-To: <408074@nixpkgs.nixlore.dev>
+References: <408074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408074/commits/5309164a9632bbe971a3b8915f6e0164962d9be0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If project uses C and does not include `stdbool.h`, it will not have available lowercase booleans. However, since this tool targets GLib programs, we can rely on uppercase constants defined by GLib.
-
-Noticed in: https://github.com/NixOS/nixpkgs/pull/407740
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If project uses C and does not include `stdbool.h`,
+it will not have available lowercase booleans.
+However, since this tool targets GLib programs,
+we can rely on uppercase constants defined by GLib.
 ---
+ .../make-hardcode-gsettings-patch/hardcode-gsettings.cocci  | 2 +-
+ .../fixtures/example-project-patched-with-exists-fn/main.c  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408074
-base-commit: 7a7abee14596bd71d7afdd3d190002d5f3728422
+diff --git a/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings.cocci b/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings.cocci
+index ceee9a657610..a7374a117262 100644
+--- a/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings.cocci
++++ b/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings.cocci
+@@ -162,4 +162,4 @@ expression SCHEMA_ID;
+ identifier schema_exists_fn.fn;
+ @@
+ -fn(SCHEMA_ID)
+-+true
+++TRUE
+diff --git a/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-with-exists-fn/main.c b/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-with-exists-fn/main.c
+index f99324cd9c64..3ad87f34b42a 100644
+--- a/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-with-exists-fn/main.c
++++ b/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-with-exists-fn/main.c
+@@ -74,7 +74,7 @@ void schema_id_with_path() {
+ }
+ 
+ void exists_fn_guard() {
+-  if (!true) {
++  if (!TRUE) {
+     return;
+   }
+ 
+@@ -89,7 +89,7 @@ void exists_fn_guard() {
+ }
+ 
+ void exists_fn_nested() {
+-  if (true) {
++  if (TRUE) {
+     g_autoptr(GSettings) settings = NULL;
+     {
+       g_autoptr(GSettingsSchemaSource) schema_source;
+@@ -102,7 +102,7 @@ void exists_fn_nested() {
+ }
+ 
+ void exists_fn_unknown() {
+-  if (true) {
++  if (TRUE) {
+     g_autoptr(GSettings) settings = NULL;
+     {
+       g_autoptr(GSettingsSchemaSource) schema_source;

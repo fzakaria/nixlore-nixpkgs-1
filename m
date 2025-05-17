@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.1336 -> 9.1.1385
-Date: Sat, 17 May 2025 14:48:06 +0000
-Message-ID: <407180.merged.1747493286@nixpkgs.nixlore.dev>
-In-Reply-To: <407180@nixpkgs.nixlore.dev>
-References: <407180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] f2: 2.0.3 -> 2.1.1
+Date: Sat, 17 May 2025 15:24:29 +0000
+Message-ID: <407252.r2848323103@nixpkgs.nixlore.dev>
+In-Reply-To: <407252@nixpkgs.nixlore.dev>
+References: <407252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407180
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407252#pullrequestreview-2848323103
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 98d5d90f4110c9bcebad3ea8592673a5e0b055ce.
+Approved.
+
+Reviewed-by: zendo <zendo@users.noreply.github.com>

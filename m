@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/i3: enable i3lock using programs.i3lock module
-Date: Sat, 17 May 2025 22:44:06 +0000
-Message-ID: <408167.c2888617557@nixpkgs.nixlore.dev>
-In-Reply-To: <408167@nixpkgs.nixlore.dev>
-References: <408167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gruvbox-gtk-theme: 0-unstable-2024-11-06 -> 0-unstable-2025-04-24
+Date: Sat, 17 May 2025 22:44:35 +0000
+Message-ID: <408182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408167#issuecomment-2888617557
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-25.05`, triggered by a label in #396954.
 
-https://discourse.nixos.org/t/re-recent-breaking-changes-lockscreen-pam/63719/56
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408182
+base-commit: 037f2c7692d7375a9cd8886a3d94fe73dfff4189

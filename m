@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.django: 4.2.x -> 5.2.x (bugfixes)
-Date: Sat, 17 May 2025 11:42:25 +0000
-Message-ID: <396590.c2888332197@nixpkgs.nixlore.dev>
-In-Reply-To: <396590@nixpkgs.nixlore.dev>
-References: <396590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-11-06 -> 0-unstable-2025-04-24
+Date: Sat, 17 May 2025 11:49:46 +0000
+Message-ID: <396954.c2888335887@nixpkgs.nixlore.dev>
+In-Reply-To: <396954@nixpkgs.nixlore.dev>
+References: <396954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590#issuecomment-2888332197
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396954#issuecomment-2888335887
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>No, this is 25.11 material.</del>
-
-26.05
+@wegank I think this can be updated now that GNOME 48 is out on Nix repo.

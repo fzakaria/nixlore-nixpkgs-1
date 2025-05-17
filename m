@@ -1,47 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python313Packages.pydantic-core: 2.33.2 -> 2.33.2
-Date: Sat, 17 May 2025 22:56:14 +0000
-Message-ID: <408185.patch.13990d0cd59d@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python313Packages.importlib-metadata: 8.6.1 -> 8.7.0
+Date: Sat, 17 May 2025 22:56:15 +0000
+Message-ID: <408185.patch.7072ecff01b9@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/13990d0cd59d0ee6539376f9b14c170930f5f964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/7072ecff01b9d3f067e753faccb6b500c981d000
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-core/releases/tag/v2.33.2
 ---
- pkgs/development/python-modules/pydantic-core/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/importlib-metadata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-index 0463c263c4ad..081b12075ec3 100644
---- a/pkgs/development/python-modules/pydantic-core/default.nix
-+++ b/pkgs/development/python-modules/pydantic-core/default.nix
-@@ -19,20 +19,20 @@
- let
-   pydantic-core = buildPythonPackage rec {
-     pname = "pydantic-core";
--    version = "2.33.0";
-+    version = "2.33.2";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 3e1cc903fd56..2a783ab995e7 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -15,7 +15,7 @@
  
-     src = fetchFromGitHub {
-       owner = "pydantic";
-       repo = "pydantic-core";
-       tag = "v${version}";
--      hash = "sha256-F+ie8cJ1xl8i3kQSH6H24Vi5KSkRGjX/bXIfzY+ZayM=";
-+      hash = "sha256-2jUkd/Y92Iuq/A31cevqjZK4bCOp+AEC/MAnHSt2HLY=";
-     };
+ buildPythonPackage rec {
+   pname = "importlib-metadata";
+-  version = "8.6.1";
++  version = "8.7.0";
+   pyproject = true;
  
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       inherit src;
-       name = "${pname}-${version}";
--      hash = "sha256-bGhS36Fc7LUdpTHsIM1zn1vX2T/OX+fPewLxLGSZRrk=";
-+      hash = "sha256-MY6Gxoz5Q7nCptR+zvdABh2agfbpqOtfTtor4pmkb9c=";
-     };
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "importlib_metadata";
+     inherit version;
+-    hash = "sha256-MQtB11VEXXRWn5k8z8IoOCldn+AFQlCU+tlT1/FchYA=";
++    hash = "sha256-0TuBrSI7iQqhbFRx8qwwVs92xfEPgtb5KS8LQV84kAA=";
+   };
  
-     nativeBuildInputs = [
+   build-system = [

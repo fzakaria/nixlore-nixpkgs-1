@@ -1,29 +1,23 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Sat, 17 May 2025 17:30:00 +0000
-Message-ID: <407279.rc2094172812@nixpkgs.nixlore.dev>
-In-Reply-To: <407279.rc2092653060@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev> <407279.rc2092653060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: enable tests
+Date: Sat, 17 May 2025 17:34:29 +0000
+Message-ID: <407315.r2848359672@nixpkgs.nixlore.dev>
+In-Reply-To: <407315@nixpkgs.nixlore.dev>
+References: <407315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2094172812
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407315#pullrequestreview-2848359672
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  };
-> +
-> +  # The source repo doesn't provide a Cargo.lock file, so we need to create one
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  '';
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
+Changes requested.
 
-I think it's necessary. If either is removed then the package won't build.
-Also, https://nixos.org/manual/nixpkgs/unstable/#importing-a-cargo.lock-file says
-> Setting cargoLock.lockFile or cargoLock.lockFileContents will not automatically add a Cargo.lock file to src.
+Looks like a good idea.
+
+Tested after cherry-picking [the sole commit](https://github.com/NixOS/nixpkgs/pull/407315/commits/45bbb3a53d37c0ff86ea191af066c272a2b5939a) onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/commit/e06158e58f3adee28b139e9c2bcfcc41f8625b46): `rsync` itself still seems to work (just tested remote-copying some files, but I don't expect any breakage from this simple change).
+
+The build process skips many tests due to missing root privileges -- that's something we can't change.  But there is one test that says `devices (Rsync needs root/fakeroot for device tests)`; that test should be enabled by adding `fakeroot` to `nativeBuildInputs`.
+
+Besides, I support and approve that change.

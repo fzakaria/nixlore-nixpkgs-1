@@ -1,48 +1,73 @@
-From: "Liamolucko" <Liamolucko@users.noreply.github.com>
+From: "Liam Murphy" <liampm32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sv2v: ignore `base` version restriction
-Date: Sat, 17 May 2025 05:06:39 +0000
-Message-ID: <407813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sv2v: ignore version requirement
+Date: Sat, 17 May 2025 05:06:40 +0000
+Message-ID: <407813.patch.ac40f757439a@nixpkgs.nixlore.dev>
+In-Reply-To: <407813@nixpkgs.nixlore.dev>
+References: <407813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407813/commits/ac40f757439a2c07352591296b357a8cea2dc878
 X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sv2v` has a `base <4.19` version restriction (inserted by `stack upload --pvp-bounds upper`), but still builds fine with base 4.19; so, disable that restriction.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix   | 3 ---
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix   | 1 +
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
+ 4 files changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407813
-base-commit: ebd5b3e3052fdecfca1b61e16f715b7c9ef5bc8f
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index e074709a19e7..7c6439d1746e 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -157,9 +157,6 @@ self: super: {
+     }
+   );
+ 
+-  # Restrictive upper bound on base and containers
+-  sv2v = doJailbreak super.sv2v;
+-
+   # Later versions only support GHC >= 9.2
+   ghc-exactprint = self.ghc-exactprint_0_6_4;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index f13b1e866f57..c7c1a9869f82 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -73,6 +73,7 @@ self: super:
+   }) super.hevm;
+   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
+   saltine = doJailbreak super.saltine; # bytestring  && <0.12, deepseq <1.5, text > 1.2 && <1.3 || >=2.0 && <2.1
++  sv2v = doJailbreak super.sv2v; # base <4.19
+   inflections = doJailbreak super.inflections; # text >=0.2 && <2.1
+ 
+   #
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 868459725e02..ca78cb0a972a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5937,7 +5937,6 @@ broken-packages:
+   - supplemented # failure in job https://hydra.nixos.org/build/233237397 at 2023-09-02
+   - supply-chain-core # failure in job https://hydra.nixos.org/build/252715612 at 2024-03-16
+   - surjective # failure in job https://hydra.nixos.org/build/233242908 at 2023-09-02
+-  - sv2v # failure in job https://hydra.nixos.org/build/295097359 at 2025-04-22
+   - sv-core # failure in job https://hydra.nixos.org/build/233217245 at 2023-09-02
+   - SVD2HS # failure in job https://hydra.nixos.org/build/233248575 at 2023-09-02
+   - svfactor # failure in job https://hydra.nixos.org/build/233256743 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3d8eec3ddcc5..78611cc4fca5 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -641046,9 +641046,7 @@ self: {
+       ];
+       description = "SystemVerilog to Verilog conversion";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "sv2v";
+-      broken = true;
+     }
+   ) { };
+ 

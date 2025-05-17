@@ -1,62 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] maturin: 1.8.3 -> 1.8.6
-Date: Sat, 17 May 2025 22:56:12 +0000
-Message-ID: <408185.patch.aebf2917d814@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python313Packages.cryptography: 44.0.2 -> 44.0.3
+Date: Sat, 17 May 2025 22:56:13 +0000
+Message-ID: <408185.patch.622f92538c2f@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/aebf2917d814af9b03f3f803bc0ae08d3102f8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/622f92538c2f73ccf18e2e60fc82b3e370ac7ace
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyO3/maturin/blob/v1.8.6/Changelog.md
+https://cryptography.io/en/latest/changelog/#v44-0-3
 ---
- pkgs/by-name/ma/maturin/package.nix | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/cryptography/default.nix | 6 +++---
+ pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index c9f694e68cf9..140083a3e636 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  fetchpatch,
-   libiconv,
-   testers,
-   nix-update-script,
-@@ -13,27 +12,17 @@
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index c358750961a4..32ad5e2936cb 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -23,7 +23,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.8.3";
-+  version = "1.8.6";
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "44.0.2"; # Also update the hash in vectors.nix
++  version = "44.0.3"; # Also update the hash in vectors.nix
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-qMiFHoEm6Q3Pwz8Gv6U75rTKO2Pj81g9rhqdyYJKOys=";
-+    hash = "sha256-Dfq8kBg6gk1j/Y1flOb2yw9hhY40n5gi4h08znI2Yw8=";
+   disabled = pythonOlder "3.7";
+@@ -32,13 +32,13 @@ buildPythonPackage rec {
+     owner = "pyca";
+     repo = "cryptography";
+     tag = version;
+-    hash = "sha256-nXwW6v+U47/+CmjhREHcuQ7QQi/b26gagWBQ3F16DuQ=";
++    hash = "sha256-qpRr0ywGl9J+37T9C3oBRa4TtKF9UTJm++ABf1rzleY=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-7YPUTTRo9+aBmVXLq5NfU+t5VPxfEQc4+rdQnPN+AZ0=";
--
--  patches = [
--    # Sorts RECORD file in wheel archives to make them deterministic. See: https://github.com/NixOS/nixpkgs/issues/384708
--    # Remove on next bump https://github.com/PyO3/maturin/pull/2550
--    (fetchpatch {
--      name = "wheel-deterministic-record.patch";
--      url = "https://github.com/PyO3/maturin/commit/bade37e108514f4288c1dd6457119a257bf95db4.patch";
--      hash = "sha256-jcZ/NMHKFYQuOfR+fu5UPykEljUq3l/+ZAx0Tlyu3Zw=";
--    })
--  ];
-+  cargoHash = "sha256-LDVmNtpu+J8rnSlpTslwm6QcyN6E3ZlVdpmowKc/kZo=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-HbUsV+ABE89UvhCRZYXr+Q/zRDKUy+HgCVdQFHqaP4o=";
++    hash = "sha256-mino+eLi+KjZLgD5V5mFecwV1A5XVZn8lt41sXZFuL4=";
+   };
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 0c9f40976766..146e3553eba0 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "cryptography_vectors";
+     inherit version;
+-    hash = "sha256-qzLhVrbn6vbYxyejIkWWfczgSUhzAUgvyjjAxf3ITks=";
++    hash = "sha256-NA55Ddfb6BoLvsEov7SrWOThAIGwXsskqMaTgJCaOks=";
+   };
+ 
+   build-system = [ flit-core ];

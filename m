@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: fix aarch64-darwin ranlib path
-Date: Sat, 17 May 2025 15:36:00 +0000
-Message-ID: <407897.c2888461625@nixpkgs.nixlore.dev>
-In-Reply-To: <407897@nixpkgs.nixlore.dev>
-References: <407897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guacamole-server: 1.5.5 -> 1.6.0-unstable-2025-05-16
+Date: Sat, 17 May 2025 15:42:15 +0000
+Message-ID: <407726.merged.1747496535@nixpkgs.nixlore.dev>
+In-Reply-To: <407726@nixpkgs.nixlore.dev>
+References: <407726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407897#issuecomment-2888461625
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407726
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408023
+Merged into master as da303f71c4f9673a7d718396fb23f74679ae4fb0.

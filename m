@@ -1,10 +1,12 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sgrep: drop
-Date: Sat, 17 May 2025 14:33:39 +0000
-Message-ID: <407993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sgrep: drop
+Date: Sat, 17 May 2025 14:33:40 +0000
+Message-ID: <407993.patch.a160a4c3f9a3@nixpkgs.nixlore.dev>
+In-Reply-To: <407993@nixpkgs.nixlore.dev>
+References: <407993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407993/commits/a160a4c3f9a34b2858ee68885b32eaba8211c3ad
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,75 @@ Content-Transfer-Encoding: 8bit
 Fails to build with gcc 14 and unmaintained upstream since 1998 [1].
 
 [1] https://www.cs.helsinki.fi/u/jjaakkol/sgrep.html
-
-Part of https://github.com/NixOS/nixpkgs/issues/403336
-Part of https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sg/sgrep/package.nix | 48 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/by-name/sg/sgrep/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407993
-base-commit: 0d3cc1fe563717671dc148ec660a3ca25437c8d4
+diff --git a/pkgs/by-name/sg/sgrep/package.nix b/pkgs/by-name/sg/sgrep/package.nix
+deleted file mode 100644
+index 4c93b1b6954e..000000000000
+--- a/pkgs/by-name/sg/sgrep/package.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  stdenv,
+-  sgrep,
+-  fetchurl,
+-  runCommand,
+-  lib,
+-  m4,
+-  makeWrapper,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "sgrep";
+-  version = "1.94a";
+-
+-  src = fetchurl {
+-    url = "https://www.cs.helsinki.fi/pub/Software/Local/Sgrep/sgrep-${version}.tar.gz";
+-    sha256 = "sha256-1bFkeOOrRHNeJCg9LYldLJyAE5yVIo3zvbKsRGOV+vk=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/sgrep \
+-      --prefix PATH : ${lib.makeBinPath [ m4 ]}
+-  '';
+-
+-  passthru.tests.smokeTest = runCommand "test-sgrep" { } ''
+-    expr='"<foo>" __ "</foo>"'
+-    data="<foo>1</foo><bar>2</bar>"
+-    ${sgrep}/bin/sgrep "$expr" <<<$data >$out
+-    read result <$out
+-    [[ $result = 1 ]]
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.cs.helsinki.fi/u/jjaakkol/sgrep.html";
+-    description = "Grep for structured text formats such as XML";
+-    mainProgram = "sgrep";
+-    longDescription = ''
+-      sgrep (structured grep) is a tool for searching and indexing text,
+-      SGML, XML and HTML files and filtering text streams using
+-      structural criteria.
+-    '';
+-    platforms = platforms.unix;
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ eigengrau ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 34a31aee185b..8357d7f13432 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1687,6 +1687,7 @@ mapAliases {
+   session-desktop-appimage = session-desktop;
+   sequoia = sequoia-sq; # Added 2023-06-26
+   sexp = sexpp; # Added 2023-07-03
++  sgrep = throw "'sgrep' has been removed as it was unmaintained upstream since 1998 and broken with gcc 14"; # Added 2025-05-17
+   shallot = throw "'shallot' has been removed as it is broken and the upstream repository was removed. Consider using 'mkp224o'"; # Added 2025-03-16
+   inherit (libsForQt5.mauiPackages) shelf; # added 2022-05-17
+   shell-hist = throw "'shell-hist' has been removed due to lack of upstream maintenance"; # Added 2025-01-25

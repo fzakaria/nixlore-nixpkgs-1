@@ -1,40 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.piper-phonemize: fix aarch64-linux build
-Date: Sat, 17 May 2025 09:53:55 +0000
-Message-ID: <407873.patch.5cb66f8889e7@nixpkgs.nixlore.dev>
-In-Reply-To: <407873@nixpkgs.nixlore.dev>
-References: <407873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/telepathy: Remove GNOME remnants
+Date: Sat, 17 May 2025 09:56:14 +0000
+Message-ID: <407868.r2848222572@nixpkgs.nixlore.dev>
+In-Reply-To: <407868@nixpkgs.nixlore.dev>
+References: <407868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407873/commits/5cb66f8889e77a2f0fa26cb1890e9aaf65871420
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407868#pullrequestreview-2848222572
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While in the sandbox calls into onnxruntime lead to a coredump.
----
- pkgs/development/python-modules/piper-phonemize/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/piper-phonemize/default.nix b/pkgs/development/python-modules/piper-phonemize/default.nix
-index 9b8f929b4ea5..91e9380b899e 100644
---- a/pkgs/development/python-modules/piper-phonemize/default.nix
-+++ b/pkgs/development/python-modules/piper-phonemize/default.nix
-@@ -1,4 +1,6 @@
- {
-+  lib,
-+  stdenv,
-   buildPythonPackage,
-   onnxruntime-native,
-   piper-phonemize-native,
-@@ -21,7 +23,8 @@ buildPythonPackage {
-     piper-phonemize-native.espeak-ng
-   ];
- 
--  pythonImportsCheck = [ "piper_phonemize" ];
-+  # coredump in onnxruntime::logging::Logger& onnxruntime::logging::LoggingManager::DefaultLogger()
-+  pythonImportsCheck = lib.optionals stdenv.hostPlatform.isx86 [ "piper_phonemize" ];
- 
-   # no tests
-   doCheck = false;
+Diff looks fine
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python313Packages.mistune: 3.1.2 -> 3.1.3
-Date: Sat, 17 May 2025 22:57:12 +0000
-Message-ID: <408185.patch.df01bab147e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python313Packages.pydantic-settings: 2.8.1 -> 2.9.1
+Date: Sat, 17 May 2025 22:57:13 +0000
+Message-ID: <408185.patch.c12a15410d13@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/df01bab147e0a6413bfc552e53d84b46d034f0c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/c12a15410d13c5078bb46066d099e9de89c908b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lepture/mistune/blob/v3.1.3/docs/changes.rst
+https://github.com/pydantic/pydantic-settings/compare/refs/tags/v2.8.1...refs/tags/v2.9.1
 ---
- pkgs/development/python-modules/mistune/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-settings/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
-index adbe92f6f151..b6e80fe19f9a 100644
---- a/pkgs/development/python-modules/mistune/default.nix
-+++ b/pkgs/development/python-modules/mistune/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
+index 69b1b43cdf92..624daaa04a9b 100644
+--- a/pkgs/development/python-modules/pydantic-settings/default.nix
++++ b/pkgs/development/python-modules/pydantic-settings/default.nix
+@@ -14,7 +14,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "pydantic-settings";
+-    version = "2.8.1";
++    version = "2.9.1";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "mistune";
--  version = "3.1.2";
-+  version = "3.1.3";
-   pyproject = true;
+     disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ let
+       owner = "pydantic";
+       repo = "pydantic-settings";
+       tag = "v${version}";
+-      hash = "sha256-Bvdq4ATOhLjowkyR39y0Jxi+wuPbpVW30qtbsXa9+HA=";
++      hash = "sha256-KcpDOdp8qDAgTI/+r6rb21UrjkeOFfCFnON1kMSKKSE=";
+     };
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "lepture";
-     repo = "mistune";
-     tag = "v${version}";
--    hash = "sha256-XvDp+X/+s6TsUC889qjTGzrde6s/BYoXUw2AblaATnI=";
-+    hash = "sha256-aD+c41nuSmLUoYzK8adP0eLYRU0FihHEqG4e0b0GZ9k=";
-   };
- 
-   dependencies = lib.optionals (pythonOlder "3.11") [
+     build-system = [ hatchling ];

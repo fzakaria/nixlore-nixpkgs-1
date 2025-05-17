@@ -1,80 +1,50 @@
-From: "JulianFP" <JulianFP@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-desktop: Can't find any call audio devices (Regression!)
-Date: Sat, 17 May 2025 13:42:11 +0000
-Message-ID: <407967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afpfs-ng: drop
+Date: Sat, 17 May 2025 13:42:43 +0000
+Message-ID: <407968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407967
-X-GitHub-Login: JulianFP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407968
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Unmaintained for 10 years and broken
 
-- Unstable (25.05)
+ZHF: #403336
 
-### Describe the bug
+## Things done
 
-When using the signal-desktop package (signal-desktop-bin not affected!) signal calls don't have any audio (it neither records audio nor plays back audio). When going into the preferences under the "Calls" tab it says that no audio devices are available. This is not the case in signal-desktop-bin and is a regression due to https://github.com/NixOS/nixpkgs/pull/399198 (since the source version where calls are broken is the default now).
-
-This might be related to the fact that while signal uses electron-provided alsa for audio playback of video attachments etc. it uses pulseaudio for calls, see https://github.com/signalapp/Signal-Desktop/issues/6606
-
-It would be great to get this resolved before the 25.05 release since this will break signal calls for everybody migrating from 24.11.
-
-### Steps to reproduce
-
-- Start the signal-desktop package in latest nixos-unstable or 25.05 beta (not signal-desktop-bin!)
-- Go into the Calls tab in preferences or try to make a call with somebody
-
-### Expected behaviour
-
-It should list all available audio devices like signal-desktop-bin does
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/996bba7d-659a-4645-8f4f-ac34b7d6cafa)
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.6, NixOS, 25.05 (Warbler), 25.05.20250515.e06158e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/nl5ifag4sr61bn1m93cf0gng42gk6ili-126fp22lvqmnfv1p290vcpmbf8yab4a5-source`
-
-### Notify maintainers
-
-@marcin-serwin @teutat3s
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/407967
+GitHub: https://github.com/NixOS/nixpkgs/pull/407968
+base-commit: 51724280f5689fc22d763bdc8ed3529e29214ce2

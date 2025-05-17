@@ -1,30 +1,26 @@
-From: "Jappie3" <jappie3+git@jappie.dev>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add email for jappie3
-Date: Sat, 17 May 2025 11:09:54 +0000
-Message-ID: <407892.patch.785badaac0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <407892@nixpkgs.nixlore.dev>
-References: <407892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dd_rescue: 1.99.8 -> 1.99.21
+Date: Sat, 17 May 2025 11:09:56 +0000
+Message-ID: <407889.c2888303015@nixpkgs.nixlore.dev>
+In-Reply-To: <407889@nixpkgs.nixlore.dev>
+References: <407889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407892/commits/785badaac0d9a2b1a5f66d27e3002ab0225f9ce2
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407889#issuecomment-2888303015
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d60647627288..10e264725976 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11132,6 +11132,7 @@
-     name = "Jappie Klooster";
-   };
-   jappie3 = {
-+    email = "jappie3+git@jappie.dev";
-     name = "Jappie3";
-     matrix = "@jappie:jappie.dev";
-     github = "Jappie3";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407889`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dd_rescue

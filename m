@@ -1,15 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] shibboleth-sp: fix build for Clang >=19
-Date: Sat, 17 May 2025 15:06:40 +0000
-Message-ID: <407999.merged.1747494400@nixpkgs.nixlore.dev>
-In-Reply-To: <407999@nixpkgs.nixlore.dev>
-References: <407999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add rl-2511#sec-release-25.11-new-modules
+Date: Sat, 17 May 2025 15:08:19 +0000
+Message-ID: <408008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407999
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408008
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3dafab35ed1de54482d1a7a5bbe3c2153fdf7f5c.
+- Added `## New Modules`. My [PR's build is broken](https://github.com/NixOS/nixpkgs/actions/runs/15086180600/job/42408976819?pr=406725) and is pending this fix.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408008
+base-commit: 3dd8376449bb57b3e0ffece3851649c105075536

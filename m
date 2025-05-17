@@ -1,25 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: fix com.google.Chrome.desktop
-Date: Sat, 17 May 2025 15:44:07 +0000
-Message-ID: <407964.rc2094152332@nixpkgs.nixlore.dev>
-In-Reply-To: <407964.rc2094151426@nixpkgs.nixlore.dev>
-References: <407964@nixpkgs.nixlore.dev> <407964.rc2094151426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] scummvm: fix aarch64-darwin ranlib path
+Date: Sat, 17 May 2025 15:45:09 +0000
+Message-ID: <408023.merged.1747496709@nixpkgs.nixlore.dev>
+In-Reply-To: <408023@nixpkgs.nixlore.dev>
+References: <408023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407964#discussion_r2094152332
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408023
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -225,6 +225,8 @@ let
->  
->        substituteInPlace $out/share/google/$appname/google-$appname \
->          --replace-fail 'CHROME_WRAPPER' 'WRAPPER'
-> +      substituteInPlace $out/share/applications/com.google.Chrome.desktop \
-> +        --replace-fail /usr/bin/google-chrome-$dist $exe
->        substituteInPlace $out/share/applications/google-$appname.desktop \
->          --replace-fail /usr/bin/google-chrome-$dist $exe
-
-Yes. The two files are almost identical, so they both need the same fix.
+Merged into release-25.05 as dba346175290befaa1ab1563278046376ab15428.

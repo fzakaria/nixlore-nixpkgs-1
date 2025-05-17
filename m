@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: git-jump
-Date: Sat, 17 May 2025 04:49:35 +0000
-Message-ID: <407733.c2888076701@nixpkgs.nixlore.dev>
-In-Reply-To: <407733@nixpkgs.nixlore.dev>
-References: <407733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: use patched util-linuxMinimal
+Date: Sat, 17 May 2025 04:57:56 +0000
+Message-ID: <407810.c2888081058@nixpkgs.nixlore.dev>
+In-Reply-To: <407810@nixpkgs.nixlore.dev>
+References: <407810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407733#issuecomment-2888076701
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407810#issuecomment-2888081058
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jab ! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
-
-(Adapted from: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122)
+@NixOS/k3s I don't know nearly enough about k3s but it probably doesn't need systemd, NLS, or ncurses support for the 3-4 commands it runs in util-linux right? :wink:

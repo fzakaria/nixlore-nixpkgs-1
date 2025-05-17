@@ -1,15 +1,137 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mono: 6.12.0.182 -> 6.14.1
-Date: Sat, 17 May 2025 15:00:32 +0000
-Message-ID: <401409.c2888442474@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 15:39:27 +0000
+Message-ID: <401409.c2888463005@nixpkgs.nixlore.dev>
 In-Reply-To: <401409@nixpkgs.nixlore.dev>
 References: <401409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401409#issuecomment-2888442474
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401409#issuecomment-2888463005
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turns out the pointer type thing still explodes on 6.14.1... Readded that patch
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401409`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- dbus-sharp-2_0
+- dbus-sharp-glib-2_0
+- eddie
+- mono-addins
+- mono4
+- mono5
+- msbuild
+- networkminer
+- roslyn
+- spotlight-downloader
+
+  :x: 18 packages failed to build:
+
+- foundationdb
+- foundationdb.debug
+- foundationdb.dev
+- foundationdb.lib
+- foundationdb.pythonsrc
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- python312Packages.foundationdb
+- python312Packages.foundationdb.dist
+- python313Packages.foundationdb
+- python313Packages.foundationdb.dist
+
+  :white_check_mark: 78 packages built:
+
+- appindicator-sharp
+- avrdudess
+- bicep
+- ckan
+- convchain
+- dbus-sharp-1_0
+- dbus-sharp-glib-1_0
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoAddins
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit (dotnetPackages.NUnit2)
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- nuget (dotnetPackages.Nuget)
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
+- duplicati
+- edopro
+- fsharp
+- gio-sharp
+- gtk-sharp-2_0
+- gtk-sharp-3_0
+- gtk-sharp-beans
+- haxePackages.hxcs
+- hyena
+- jackett
+- keepass
+- keepass-charactercopy
+- keepass-keeagent
+- keepass-keepasshttp
+- keepass-keetraytotp
+- keepass-otpkeyprov
+- keepass-qrcodeview
+- midisheetmusic
+- mission-planner
+- mono (mono6)
+- natural-docs
+- notify-sharp
+- openraPackages_2019.engines.bleed
+- openraPackages_2019.engines.playtest
+- openra_2019 (openraPackages_2019.engines.release)
+- openraPackages_2019.mods.ca
+- openraPackages_2019.mods.d2
+- openraPackages_2019.mods.dr
+- openraPackages_2019.mods.gen
+- openraPackages_2019.mods.kknd
+- openraPackages_2019.mods.mw
+- openraPackages_2019.mods.ra2
+- openraPackages_2019.mods.raclassic
+- openraPackages_2019.mods.rv
+- openraPackages_2019.mods.sp
+- openraPackages_2019.mods.ss
+- openraPackages_2019.mods.ura
+- openraPackages_2019.mods.yr
+- owmods-cli
+- owmods-gui
+- prowlarr
+- radarr
+- slskd
+- smuxi
+- sparkleshare
+- subtitleedit
+- syntex
+- taglib-sharp
+- wavefunctioncollapse
+- webkit2-sharp
+- whisparr

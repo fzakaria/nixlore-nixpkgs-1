@@ -1,33 +1,48 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scummvm: fix aarch64-darwin ranlib path
-Date: Sat, 17 May 2025 15:36:01 +0000
-Message-ID: <408023.patch.cd972b65cc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <408023@nixpkgs.nixlore.dev>
-References: <408023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newlisp: set meta.platforms to lib.platforms.all
+Date: Sat, 17 May 2025 15:36:03 +0000
+Message-ID: <408024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408023/commits/cd972b65cc4b62a931606df89aa4accd27882093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408024
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0d202cd8dea01b0bb82fb76cea8b9a6cede2fdc)
----
- pkgs/games/scummvm/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+It is stated that newLISP builds everywhere. But the `meta.platforms` was set to `lib.platforms.linux`. So I change it.
 
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index edecf97f68d6..de9c03b89091 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
-@@ -74,8 +74,7 @@ stdenv.mkDerivation rec {
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       substituteInPlace config.mk \
--        --replace x86_64-apple-darwin-ranlib ${cctools}/bin/ranlib \
--        --replace aarch64-apple-darwin-ranlib ${cctools}/bin/ranlib
-+        --replace-fail ${stdenv.hostPlatform.config}-ranlib ${cctools}/bin/ranlib
-     '';
- 
-   NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408024
+base-commit: 3f857e22e5792b4bcf1e048907fc701c4f9b0d01

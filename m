@@ -1,15 +1,26 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cherry-studio: 1.3.4 -> 1.3.9
-Date: Sat, 17 May 2025 19:51:53 +0000
-Message-ID: <408103.c2888558819@nixpkgs.nixlore.dev>
-In-Reply-To: <408103@nixpkgs.nixlore.dev>
-References: <408103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] audiobookshelf: 2.21.0 -> 2.23.0
+Date: Sat, 17 May 2025 19:56:26 +0000
+Message-ID: <408112.c2888560473@nixpkgs.nixlore.dev>
+In-Reply-To: <408112@nixpkgs.nixlore.dev>
+References: <408112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408103#issuecomment-2888558819
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408112#issuecomment-2888560473
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic functionality seems to work on x86_64-linux.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408112`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audiobookshelf

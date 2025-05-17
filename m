@@ -1,17 +1,21 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] tbb_2021_11_0: fix static builds
-Date: Sat, 17 May 2025 03:33:36 +0000
-Message-ID: <406905.c2888026299@nixpkgs.nixlore.dev>
-In-Reply-To: <406905@nixpkgs.nixlore.dev>
-References: <406905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-24.11] wlx-overlay-s: 25.3.0 -> 25.4.2"
+Date: Sat, 17 May 2025 04:43:45 +0000
+Message-ID: <407005.c2888073928@nixpkgs.nixlore.dev>
+In-Reply-To: <407005@nixpkgs.nixlore.dev>
+References: <407005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406905#issuecomment-2888026299
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407005#issuecomment-2888073928
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 @edolstra Is this needed for https://github.com/NixOS/nix/issues/13160?
+I'm not trying to blame anyone here but please consider this in order to prevent this from happening again:
 
-I know that currently the `nixpkgs` input points to unstable but not sure if the plan is to roll back to release channel eventually or not.
+Why was this backported in the first place?
+
+If stable users can be expected to wait for the next release to get this, there was no need to backport in my eyes. The entire point of stable is to prefer stability over recency.
+
+Also please always at least verify that backports actually build before merge. As evidenced here, you never know ;)

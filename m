@@ -1,32 +1,19 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/eval: fix process job with author id argument
-Date: Sat, 17 May 2025 20:49:38 +0000
-Message-ID: <408128.patch.439253015c10@nixpkgs.nixlore.dev>
-In-Reply-To: <408128@nixpkgs.nixlore.dev>
-References: <408128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memray: cleanup, unskip working tests
+Date: Sat, 17 May 2025 20:51:38 +0000
+Message-ID: <408106.r2848395146@nixpkgs.nixlore.dev>
+In-Reply-To: <408106@nixpkgs.nixlore.dev>
+References: <408106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408128/commits/439253015c10eba3180af715380627a6145e2aff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408106#pullrequestreview-2848395146
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 57d82741184416b1ebecb2fa9627cb10b308b3cc)
----
- .github/workflows/eval.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 994bb4bbf8cf..ecb763043425 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -154,7 +154,7 @@ jobs:
-             --arg beforeResultDir ./targetResult \
-             --arg afterResultDir "$(realpath prResult)" \
-             --arg touchedFilesJson ./touched-files.json \
--            --arg githubAuthorId "$AUTHOR_ID" \
-+            --argstr githubAuthorId "$AUTHOR_ID" \
-             -o comparison
- 
-           cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+Diff LGTM.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

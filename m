@@ -1,50 +1,121 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tkgate: drop
-Date: Sat, 17 May 2025 15:58:37 +0000
-Message-ID: <408033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tkgate: drop
+Date: Sat, 17 May 2025 15:58:38 +0000
+Message-ID: <408033.patch.2418a90da99b@nixpkgs.nixlore.dev>
+In-Reply-To: <408033@nixpkgs.nixlore.dev>
+References: <408033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408033/commits/2418a90da99bcc44d0bb9fa4db42226b8983066b
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version is from 2007 and upstream is dead. [Build](https://hydra.nixos.org/build/297250289) also fails.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This version is from 2007 and upstream is dead.
 ---
+ .../science/electronics/tkgate/1.x.nix        | 68 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/science/electronics/tkgate/1.x.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408033
-base-commit: f5859e2c164e756c51ddeb64b50a08208459ca9a
+diff --git a/pkgs/applications/science/electronics/tkgate/1.x.nix b/pkgs/applications/science/electronics/tkgate/1.x.nix
+deleted file mode 100644
+index 831cc31ecad3..000000000000
+--- a/pkgs/applications/science/electronics/tkgate/1.x.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  tcl,
+-  tk,
+-  libX11,
+-  glibc,
+-  which,
+-  bison,
+-  flex,
+-  imake,
+-  xorgproto,
+-  gccmakedep,
+-}:
+-
+-let
+-  libiconvInc = lib.optionalString stdenv.hostPlatform.isLinux "${glibc.dev}/include";
+-  libiconvLib = lib.optionalString stdenv.hostPlatform.isLinux "${glibc.out}/lib";
+-in
+-stdenv.mkDerivation rec {
+-  pname = "tkgate";
+-  version = "1.8.7";
+-
+-  src = fetchurl {
+-    url = "https://www.tkgate.org/downloads/tkgate-${version}.tgz";
+-    sha256 = "1pqywkidfpdbj18i03h97f4cimld4fb3mqfy8jjsxs12kihm18fs";
+-  };
+-
+-  nativeBuildInputs = [
+-    which
+-    bison
+-    flex
+-    imake
+-    gccmakedep
+-  ];
+-  buildInputs = [
+-    tcl
+-    tk
+-    libX11
+-    xorgproto
+-  ];
+-  dontUseImakeConfigure = true;
+-
+-  patchPhase = ''
+-    sed -i config.h \
+-      -e 's|.*#define.*TKGATE_TCLTK_VERSIONS.*|#define TKGATE_TCLTK_VERSIONS "${tcl.release}"|' \
+-      -e 's|.*#define.*TKGATE_INCDIRS.*|#define TKGATE_INCDIRS "${tcl}/include ${tk}/include ${libiconvInc} ${libX11.dev}/include"|' \
+-      -e 's|.*#define.*TKGATE_LIBDIRS.*|#define TKGATE_LIBDIRS "${tcl}/lib ${tk}/lib ${libiconvLib} ${libX11.out}/lib"|' \
+-      \
+-      -e '20 i #define TCL_LIBRARY "${tcl}/lib"' \
+-      -e '20 i #define TK_LIBRARY "${tk}/lib/${tk.libPrefix}"' \
+-      -e '20 i #define USE_ICONV 1' \
+-      \
+-      -e "s|.*#define.*TKGATE_HOMEDIRBASE.*|#define TKGATE_HOMEDIRBASE \\\"$out/lib\\\"|" \
+-      -e "s|.*#define.*TKGATE_BINDIR.*|#define TKGATE_BINDIR \\\"$out/bin\\\"|" \
+-      -e "s|.*#define.*TKGATE_MANDIR.*|#define TKGATE_MANDIR \\\"$out/share/man/man1\\\"|" \
+-      -e "s|file:/usr/X11R6/lib/tkgate-|file://$out/lib/tkgate-|"
+-  '';
+-
+-  meta = {
+-    description = "Event driven digital circuit simulator with a TCL/TK-based graphical editor";
+-    mainProgram = "gmac";
+-    homepage = "https://www.tkgate.org/";
+-    license = lib.licenses.gpl2Plus;
+-    hydraPlatforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5d510ff5035d..c405b66dde07 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1840,6 +1840,7 @@ mapAliases {
+   timelens = throw "'timelens' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   tix = tclPackages.tix; # Added 2024-10-02
+   tkcvs = tkrev; # Added 2022-03-07
++  tkgate = "'tkgate' has been removed as it is unmaintained"; # Added 2025-05-17
+   tkimg = tclPackages.tkimg; # Added 2024-10-02
+   todiff = "'todiff' was removed due to lack of known users"; # Added 2025-01-25
+   toil = throw "toil was removed as it was broken and requires obsolete versions of libraries"; # Added 2024-09-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95f7a2e87cd1..a8b2b6e9dd06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4729,8 +4729,6 @@ with pkgs;
+ 
+   tweet-hs = haskell.lib.compose.justStaticExecutables haskellPackages.tweet-hs;
+ 
+-  tkgate = callPackage ../applications/science/electronics/tkgate/1.x.nix { };
+-
+   tremor-rs = callPackage ../tools/misc/tremor-rs { };
+ 
+   tremor-language-server = callPackage ../tools/misc/tremor-rs/ls.nix { };

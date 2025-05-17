@@ -1,39 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python313Packages.pyzmq: 26.3.0 -> 26.4.0
-Date: Sat, 17 May 2025 22:56:48 +0000
-Message-ID: <408185.patch.37ad7f080926@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python313Packages.snowflake-connector-python: 3.14.0 -> 3.15.0
+Date: Sat, 17 May 2025 22:56:49 +0000
+Message-ID: <408185.patch.94b14d60139e@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/37ad7f08092621965ce8b78e90bf4af6319995b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/94b14d60139e0eb2752495b87274448884b73d0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/snowflakedb/snowflake-connector-python/blob/v3.15.0/DESCRIPTION.md
 ---
- pkgs/development/python-modules/pyzmq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../snowflake-connector-python/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
-index 2be93e0b00a2..591b0df0ca2e 100644
---- a/pkgs/development/python-modules/pyzmq/default.nix
-+++ b/pkgs/development/python-modules/pyzmq/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index bb904c170db2..2bcb2cc5f969 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   asn1crypto,
+   buildPythonPackage,
++  boto3,
++  botocore,
+   certifi,
+   cffi,
+   charset-normalizer,
+@@ -30,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "pyzmq";
--  version = "26.3.0";
-+  version = "26.4.0";
+   pname = "snowflake-connector-python";
+-  version = "3.14.0";
++  version = "3.15.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8c1ouCNvqreBOKj8cD98oK1DGxej/KxpY1hgDU5iQ7M=";
-+    hash = "sha256-S9E/hfgJYvkaZRpzVv4EcnkaX3qS8ieCK1rPRHlcYm0=";
+   disabled = pythonOlder "3.8";
+@@ -39,7 +41,7 @@ buildPythonPackage rec {
+     owner = "snowflakedb";
+     repo = "snowflake-connector-python";
+     tag = "v${version}";
+-    hash = "sha256-r3g+eVVyK9t5qpAGvimapuWilAh3eHJEFUw8VBwtKw8=";
++    hash = "sha256-Dz5jxmbBfWThmd7H0MIO5+DfnjpDw9ADHg5Sc7P+DYs=";
    };
  
    build-system = [
+@@ -49,6 +51,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     asn1crypto
++    boto3
++    botocore
+     certifi
+     cffi
+     charset-normalizer
+@@ -100,6 +104,9 @@ buildPythonPackage rec {
+     "test/unit/test_ocsp.py"
+     "test/unit/test_retry_network.py"
+     "test/unit/test_s3_util.py"
++    # AssertionError: /build/source/.wiremock/wiremock-standalone.jar does not exist
++    "test/unit/test_programmatic_access_token.py"
++    "test/unit/test_oauth_token.py"
+   ];
+ 
+   disabledTests = [

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shh: rev2 enhancements to path handling, manpages, shell-completion
-Date: Sat, 17 May 2025 09:08:47 +0000
-Message-ID: <402678.c2888241050@nixpkgs.nixlore.dev>
-In-Reply-To: <402678@nixpkgs.nixlore.dev>
-References: <402678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: add darwin support
+Date: Sat, 17 May 2025 12:51:10 +0000
+Message-ID: <402861.r2848271612@nixpkgs.nixlore.dev>
+In-Reply-To: <402861@nixpkgs.nixlore.dev>
+References: <402861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402678#issuecomment-2888241050
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402861#pullrequestreview-2848271612
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #407853
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gildas: 20241201_a -> 20250401_b
-Date: Sat, 17 May 2025 14:31:50 +0000
-Message-ID: <406622.merged.1747492310@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 14:31:51 +0000
+Message-ID: <406622.c2888429805@nixpkgs.nixlore.dev>
 In-Reply-To: <406622@nixpkgs.nixlore.dev>
 References: <406622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406622#issuecomment-2888429805
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d3cc1fe563717671dc148ec660a3ca25437c8d4.
+Merge completed (#306934)

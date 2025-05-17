@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Sat, 17 May 2025 11:36:58 +0000
-Message-ID: <405187.rc2094101313@nixpkgs.nixlore.dev>
-In-Reply-To: <405187.patch.6cd1df5e5979@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev> <405187.patch.6cd1df5e5979@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 11:50:26 +0000
+Message-ID: <405187.rc2094104283@nixpkgs.nixlore.dev>
+In-Reply-To: <405187.rc2094101313@nixpkgs.nixlore.dev>
+References: <405187@nixpkgs.nixlore.dev> <405187.rc2094101313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2094101313
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2094104283
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  * Any package which does not follow upstream security policies should be considered vulnerable. In particular, packages that vendor or fork web engines like Blink, Gecko or Webkit need to keep up with the frequent updates of those projects.
 > +  * Any security-critical fast-moving package such as Chrome or Firefox (or their forks) should have at least one active committer among the maintainers. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
 
-```suggestion
-  * Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one active committer among the maintainers. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
-```
-
-"should" does not "ensure" anything.
+Alright alright *fine*, you win. Hard gatekeep criteria don't quite sit right with me, but if we can shut down all the questionable browsers then by all means... Done.

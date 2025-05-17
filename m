@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python313Packages.mako: 1.3.9 -> 1.3.10
-Date: Sat, 17 May 2025 22:57:01 +0000
-Message-ID: <408185.patch.2a759fb1bd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python313Packages.prometheus-client: 0.21.1 -> 0.22.0
+Date: Sat, 17 May 2025 22:57:02 +0000
+Message-ID: <408185.patch.e492602493a8@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/2a759fb1bd0993f05769a27f0c67276263cf62c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/e492602493a85cea2fe6265bf351beaaf3c5d469
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.makotemplates.org/en/latest/changelog.html
+https://github.com/prometheus/client_python/releases/tag/v0.22.0
 ---
- pkgs/development/python-modules/mako/default.nix | 4 ++--
+ pkgs/development/python-modules/prometheus-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
-index f2d95cfff5d3..0396086580a2 100644
---- a/pkgs/development/python-modules/mako/default.nix
-+++ b/pkgs/development/python-modules/mako/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+index 421413e71dd3..1efd9a4d9a1c 100644
+--- a/pkgs/development/python-modules/prometheus-client/default.nix
++++ b/pkgs/development/python-modules/prometheus-client/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "mako";
--  version = "1.3.9";
-+  version = "1.3.10";
+   pname = "prometheus-client";
+-  version = "0.21.1";
++  version = "0.22.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "mako";
-     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-BC1PSmMG9KzD+w8tDUW9WXJS25HNsELgwDpkTHYO9j0=";
-+    hash = "sha256-lxGlYyKbrDpr2LHcsqTow+s2l8+g+63M5j8xJt++tGo=";
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "prometheus";
+     repo = "client_python";
+     tag = "v${version}";
+-    hash = "sha256-mlgaSVJ4UHM8xw0QPnHSYiTH2v3V6BWi5Abz9aKt2qU=";
++    hash = "sha256-JLkDFciDsfjfrA7BiIq3js+UtLRA/lzcdFvqPhUJyB8=";
    };
  
    build-system = [ setuptools ];

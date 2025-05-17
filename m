@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/stage-2-init: support nosuid/nodev mount options for /nix/store
-Date: Sat, 17 May 2025 07:04:57 +0000
-Message-ID: <406184.rc2094005925@nixpkgs.nixlore.dev>
-In-Reply-To: <406184.rc2093897371@nixpkgs.nixlore.dev>
-References: <406184@nixpkgs.nixlore.dev> <406184.rc2093897371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eloquent: init at 1.2
+Date: Sat, 17 May 2025 07:20:51 +0000
+Message-ID: <406301.merged.1747466451@nixpkgs.nixlore.dev>
+In-Reply-To: <406301@nixpkgs.nixlore.dev>
+References: <406301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2094005925
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406301
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -61,25 +61,42 @@ else
-> [...]
-> -    if ! [[ "$(findmnt --direction backward --first-only --noheadings --output OPTIONS /nix/store)" =~ (^|,)ro(,|$) ]]; then
-> -        if [ -z "$container" ]; then
-> -            mount --bind /nix/store /nix/store
-> -        else
-> -            mount --rbind /nix/store /nix/store
-> -        fi
-> -        mount -o remount,ro,bind /nix/store
-> +    if ! [[ "$current_opts" =~ (^|,)"$mount_opt"(,|$) ]]; then
-
-Eh, doesn't hurt to have a comment in the code, added.
+Merged into master as 7779423bad387019862cd8674d8e76ca588e36b6.

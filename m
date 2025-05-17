@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gxml-0.20.4 serialization test failing with GLib 2.84
-Date: Sat, 17 May 2025 20:09:38 +0000
-Message-ID: <407969.c2888564785@nixpkgs.nixlore.dev>
-In-Reply-To: <407969@nixpkgs.nixlore.dev>
-References: <407969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: fix UI testing
+Date: Sat, 17 May 2025 20:23:11 +0000
+Message-ID: <408026.c2888569624@nixpkgs.nixlore.dev>
+In-Reply-To: <408026@nixpkgs.nixlore.dev>
+References: <408026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407969#issuecomment-2888564785
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408026#issuecomment-2888569624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened issue upstream https://gitlab.gnome.org/GNOME/gxml/-/issues/49
+Successfully created backport PR for `release-25.05`:
+- #408121

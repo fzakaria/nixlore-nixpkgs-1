@@ -1,17 +1,20 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: Fix wording of `users.users` subuid allocation note
-Date: Sat, 17 May 2025 15:35:55 +0000
-Message-ID: <408018.r2848333426@nixpkgs.nixlore.dev>
-In-Reply-To: <408018@nixpkgs.nixlore.dev>
-References: <408018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] scummvm: fix aarch64-darwin ranlib path
+Date: Sat, 17 May 2025 15:36:00 +0000
+Message-ID: <408023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408018#pullrequestreview-2848333426
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #407897.
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408023
+base-commit: 56787b89528e402305d2777a11f34093645c68e6

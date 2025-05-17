@@ -1,31 +1,87 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/doc/rl-2505: expand note about PAM service defaults
-Date: Sat, 17 May 2025 22:18:34 +0000
-Message-ID: <408167.patch.0ede2bc8d882@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/i3: replace extraPackages option with includeDefaultPackages
+Date: Sat, 17 May 2025 22:18:35 +0000
+Message-ID: <408167.patch.f6b4e63c331f@nixpkgs.nixlore.dev>
 In-Reply-To: <408167@nixpkgs.nixlore.dev>
 References: <408167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408167/commits/0ede2bc8d88261842169d3a241bc276a0707948f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408167/commits/f6b4e63c331f0829ed37c4c7ac4a7f7f8dff974a
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/x11/window-managers/i3.nix       | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index f0c9f28ee22f..696ca519930b 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -499,7 +499,7 @@
-   - Overriding Wayland compositor is possible using `waylandSessionCompositor` option, but you might need to take care [`xfce4-session`](https://gitlab.xfce.org/xfce/xfce4-session/-/merge_requests/49), [`dbus-update-activation-environment`](https://github.com/labwc/labwc/blob/eaf11face68ee1f1bcc7ce1498304ca8c108c8ba/src/config/session.c#L234) and [`systemctl --user import-environment`](https://github.com/labwc/labwc/blob/eaf11face68ee1f1bcc7ce1498304ca8c108c8ba/src/config/session.c#L239) on startup.
-   - For new Xfce installations, default panel layout has [changed](https://gitlab.xfce.org/xfce/xfce4-panel/-/merge_requests/158/diffs) to not include external panel plugins by default. You can still add them yourself using the "Panel Preferences" dialog.
+diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
+index 47c927b85456..8a7504ccab3b 100644
+--- a/nixos/modules/services/x11/window-managers/i3.nix
++++ b/nixos/modules/services/x11/window-managers/i3.nix
+@@ -13,6 +13,11 @@ let
+     systemctl --user import-environment PATH DISPLAY XAUTHORITY DESKTOP_SESSION XDG_CONFIG_DIRS XDG_DATA_DIRS XDG_RUNTIME_DIR XDG_SESSION_ID DBUS_SESSION_BUS_ADDRESS || true
+     dbus-update-activation-environment --systemd --all || true
+   '';
++  defaultPackages = [
++    dmenu
++    i3status
++    i3lock
++  ];
+ in
  
--- PAM services for `i3lock`/`i3lock-color`, `vlock`, `xlock`, and `xscreensaver` now default to disabled unless other corresponding NixOS options are set (`programs.i3lock.enable`, `console.enable`, `services.xserver.enable`, and `services.xscreensaver.enable`, respectively). If for some reason you want one of them back without setting the corresponding option, set, e.g., `security.pam.services.xlock.enable = true`.
-+- PAM services for `i3lock`/`i3lock-color`, `vlock`, `xlock`, and `xscreensaver` now default to disabled unless other corresponding NixOS options are set (`programs.i3lock.enable`, `console.enable`, `services.xserver.enable`, and `services.xscreensaver.enable`, respectively). If you are using one of these programs and not using its corresponding NixOS module, you will need to enable the relevant PAM services. For example, to enable the `xlock` PAM service, set `security.pam.services.xlock.enable = true`.
+ {
+@@ -47,23 +52,8 @@ in
  
- - [`system.stateVersion`](#opt-system.stateVersion) is now validated and must be in the `"YY.MM"` format, ideally corresponding to a prior NixOS release.
+     package = mkPackageOption pkgs "i3" { };
  
+-    extraPackages = mkOption {
+-      type = with types; listOf package;
+-      default = with pkgs; [
+-        dmenu
+-        i3status
+-        i3lock
+-      ];
+-      defaultText = literalExpression ''
+-        with pkgs; [
+-          dmenu
+-          i3status
+-          i3lock
+-        ]
+-      '';
+-      description = ''
+-        Extra packages to be installed system wide.
+-      '';
++    includeDefaultPackages = (mkEnableOption "extra default packages (dmenu, i3status, i3lock)") // {
++      default = true;
+     };
+   };
+ 
+@@ -81,7 +71,9 @@ in
+         '';
+       }
+     ];
+-    environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
++    environment.systemPackages = [
++      cfg.package
++    ] ++ optionals cfg.includeDefaultPackages defaultPackages;
+     environment.etc."i3/config" = mkIf (cfg.configFile != null) {
+       source = cfg.configFile;
+     };
+@@ -95,5 +87,15 @@ in
+       "i3-gaps"
+       "enable"
+     ] "i3-gaps was merged into i3. Use services.xserver.windowManager.i3.enable instead.")
++    (mkRemovedOptionModule
++      [
++        "services"
++        "xserver"
++        "windowManager"
++        "i3"
++        "extraPackages"
++      ]
++      "Move any packages you configured here to environment.systemPackages and set services.x11.window-managers.i3.includeDefaultPackages to 'false' to disable the defaults."
++    )
+   ];
+ }

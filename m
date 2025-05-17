@@ -1,27 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.4 -> 20.1.5
-Date: Sat, 17 May 2025 16:35:07 +0000
-Message-ID: <407294.rc2094162255@nixpkgs.nixlore.dev>
-In-Reply-To: <407294.rc2094045688@nixpkgs.nixlore.dev>
-References: <407294@nixpkgs.nixlore.dev> <407294.rc2094045688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
+Date: Sat, 17 May 2025 17:30:00 +0000
+Message-ID: <407279.rc2094172812@nixpkgs.nixlore.dev>
+In-Reply-To: <407279.rc2092653060@nixpkgs.nixlore.dev>
+References: <407279@nixpkgs.nixlore.dev> <407279.rc2092653060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407294#discussion_r2094162255
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2094172812
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -294,7 +294,17 @@ stdenv.mkDerivation (
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +        lib.optional (lib.versions.major release_version == "20")
-> +          # https://github.com/llvm/llvm-project/pull/139822 adds a commit which didn't get backported but is necessary for tests.
-> +          (
-> +            fetchpatch {
-> +              url = "https://github.com/llvm/llvm-project/pull/139822/commits/340d19927571709999c006f13b648d3e632a79fa.patch";
-> +              stripLen = 1;
-> +              hash = "sha256-CZBTZKzi4cYkZhgTB5oXIo1UdEAArg9I4vR/m0upSRk=";
-> +            }
+> +  };
+> +
+> +  # The source repo doesn't provide a Cargo.lock file, so we need to create one
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
 
-Gotcha, wasn't sure if it were fine or not because the patch was just a backport and I'm not sure how GH handles GC'ing commits from branches deleted but used in a PR.
+I think it's necessary. If either is removed then the package won't build.
+Also, https://nixos.org/manual/nixpkgs/unstable/#importing-a-cargo.lock-file says
+> Setting cargoLock.lockFile or cargoLock.lockFileContents will not automatically add a Cargo.lock file to src.

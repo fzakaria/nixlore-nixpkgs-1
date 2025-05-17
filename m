@@ -1,40 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python313Packages.cattrs: 24.1.2 -> 24.1.3
-Date: Sat, 17 May 2025 22:57:15 +0000
-Message-ID: <408185.patch.7accf5e8cbc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python313Packages.astroid: 3.3.8 -> 3.3.10
+Date: Sat, 17 May 2025 22:57:16 +0000
+Message-ID: <408185.patch.e7f0482cf0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/7accf5e8cbc74312ee93352e75349325012cb146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/e7f0482cf0b69936cac62a140e09c6a51a041a22
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-attrs/cattrs/blob/refs/tags/v24.1.3/HISTORY.md
+https://github.com/PyCQA/astroid/blob/v3.3.10/ChangeLog
 ---
- pkgs/development/python-modules/cattrs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/astroid/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
-index f0f94f4674f1..0eb5d3148be5 100644
---- a/pkgs/development/python-modules/cattrs/default.nix
-+++ b/pkgs/development/python-modules/cattrs/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index 01c25a4c2be6..2e82ff76ea46 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "cattrs";
--  version = "24.1.2";
-+  version = "24.1.3";
+   pname = "astroid";
+-  version = "3.3.8"; # Check whether the version is compatible with pylint
++  version = "3.3.10"; # Check whether the version is compatible with pylint
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "python-attrs";
-     repo = "cattrs";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "PyCQA";
+     repo = "astroid";
      tag = "v${version}";
--    hash = "sha256-LSP8a/JduK0h9GytfbN7/CjFlnGGChaa3VbbCHQ3AFE=";
-+    hash = "sha256-yrrb2Lvq7zMzeOLr8wwxVsKmPYEZxzDKR2mnCMNuHdE=";
+-    hash = "sha256-KKQuLomCHhVYMX1gE9WuqbXOfsf2izGlLE0Ml62gY3k=";
++    hash = "sha256-q4ZPXz2xaKJ39q6g1c9agktKSCfbRp+3INDfXg/wP8k=";
    };
  
-   patches = [
+   nativeBuildInputs = [ setuptools ];
+@@ -33,6 +33,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTestPaths = [
++    # requires mypy
++    "tests/test_raw_building.py"
++  ];
++
+   passthru.tests = {
+     inherit pylint;
+   };

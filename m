@@ -1,23 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Sat, 17 May 2025 13:41:34 +0000
-Message-ID: <402198.rc2094126075@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2086272290@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2086272290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
+Date: Sat, 17 May 2025 14:04:35 +0000
+Message-ID: <402220.r2848290325@nixpkgs.nixlore.dev>
+In-Reply-To: <402220@nixpkgs.nixlore.dev>
+References: <402220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2094126075
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#pullrequestreview-2848290325
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -511,7 +511,7 @@ let
->          DRM_AMD_DC_DCN = lib.mkIf (with stdenv.hostPlatform; isx86 || isPower64) (
->            whenBetween "5.11" "6.4" yes
->          );
-> -        DRM_AMD_DC_FP = whenAtLeast "6.4" yes;
-> +        DRM_AMD_DC_FP = lib.mkIf (!stdenv.cc.isClang) (whenAtLeast "6.4" yes);
+Approved.
 
-Added a comment to explain why.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

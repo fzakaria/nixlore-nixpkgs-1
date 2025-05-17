@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/stage-2-init: support nosuid/nodev mount options for /nix/store
-Date: Sat, 17 May 2025 04:25:15 +0000
-Message-ID: <406184.rc2093897371@nixpkgs.nixlore.dev>
-In-Reply-To: <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
-References: <406184@nixpkgs.nixlore.dev> <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
+Date: Sat, 17 May 2025 04:49:06 +0000
+Message-ID: <406184.rc2093909663@nixpkgs.nixlore.dev>
+In-Reply-To: <406184.rc2093897371@nixpkgs.nixlore.dev>
+References: <406184@nixpkgs.nixlore.dev> <406184.rc2093897371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2093897371
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2093909663
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        mount -o remount,ro,bind /nix/store
 > +    if ! [[ "$current_opts" =~ (^|,)"$mount_opt"(,|$) ]]; then
 
-This probably doesn't need a comment to be added to the code, but I would appreciate if you'd leave a github comment explaining this syntax.
+In #375257, we changed the regex to detect mount options to the above because the previous one was `ro(,|$)`. This was a false positive on things like `errors=remount-ro,foo` and resulted in the Nix store not being remounted ro. This regex instead matches any of `ro`, `ro,foo`, `foo,ro`, or `foo,ro,bar`, except with any of the given mount options instead of just ro.

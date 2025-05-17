@@ -1,60 +1,25 @@
-From: "JocimSus" <JocimSus@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_msi-ec_0-unstable-2024-11-04_=E2=86=92_0-unstab?= =?utf-8?q?le-2025-05-xx?=
-Date: Sat, 17 May 2025 16:25:51 +0000
-Message-ID: <408040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-ai: init at v0.0.9
+Date: Sat, 17 May 2025 16:26:43 +0000
+Message-ID: <408030.rc2094160910@nixpkgs.nixlore.dev>
+In-Reply-To: <408030.rc2094156286@nixpkgs.nixlore.dev>
+References: <408030@nixpkgs.nixlore.dev> <408030.rc2094156286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408040
-X-GitHub-Login: JocimSus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030#discussion_r2094160910
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ku/kubectl-ai/package.nix b/pkgs/by-name/ku/kubectl-ai/package.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-- Unstable (25.05)
-
-### Package name
-
-msi-ec
-
-### Upstream version
-
-0-unstable-2025-05-xx
-
-### Nixpkgs version
-
-0-unstable-2024-11-04
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@m1dugh 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/408040
+Fixed in https://github.com/NixOS/nixpkgs/pull/408030/commits/9bac63101a290c8c9f03e07d50f5e1153b76b00b

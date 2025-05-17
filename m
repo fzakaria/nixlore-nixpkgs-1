@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synadm: 0.47 -> 0.48
-Date: Sat, 17 May 2025 19:22:04 +0000
-Message-ID: <405211.closed.1747509724@nixpkgs.nixlore.dev>
-In-Reply-To: <405211@nixpkgs.nixlore.dev>
-References: <405211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: init at 0.0.1-alpha.5
+Date: Sat, 17 May 2025 21:04:58 +0000
+Message-ID: <405281.r2848397895@nixpkgs.nixlore.dev>
+In-Reply-To: <405281@nixpkgs.nixlore.dev>
+References: <405281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405211
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405281#pullrequestreview-2848397895
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

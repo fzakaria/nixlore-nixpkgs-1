@@ -1,45 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python313Packages.django_4: 4.2.19 -> 4.2.20
-Date: Sat, 17 May 2025 14:28:33 +0000
-Message-ID: <407990.patch.8bc747f6c5d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python312Packages.django_4: backport fix for test brokenness
+Date: Sat, 17 May 2025 14:28:34 +0000
+Message-ID: <407990.patch.edcb2376f226@nixpkgs.nixlore.dev>
 In-Reply-To: <407990@nixpkgs.nixlore.dev>
 References: <407990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/8bc747f6c5d05257df4140438202f06854257828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/edcb2376f226358a9b4f2ad3841cad458e5bd147
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/4.2/releases/4.2.20/
-https://www.djangoproject.com/weblog/2025/mar/06/security-releases
-
-Fixes: CVE-2025-26699
-(cherry picked from commit 1670c945104321e96989b2c175bf8a74b85071ac)
+(cherry picked from commit 6821263ae5bd7f1993f8411b2a5cc64fd867fc58)
 ---
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django/4.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 6e6c58dc590e..eac306a96bfe 100644
+index eac306a96bfe..20d60d6cc549 100644
 --- a/pkgs/development/python-modules/django/4.nix
 +++ b/pkgs/development/python-modules/django/4.nix
-@@ -45,7 +45,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "4.2.19";
-+  version = "4.2.20";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aSTrtZs8WyZ/wr01N7Mi7M3A8MlZ6rB9fBuMdCkKkok=";
-+    hash = "sha256-RmClB0ntPzcUzsy1lKn3G5IUoNiXiYuM+/LLj0JyFfQ=";
-   };
- 
-   patches =
+@@ -73,6 +73,14 @@ buildPythonPackage rec {
+         url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
+         hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
+       })
++
++      # backport fix for https://code.djangoproject.com/ticket/36056
++      # FIXME: remove if ever backported upstream
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/ec0e784f91b551c654f0962431cc31091926792d.patch";
++        includes = [ "django/*" ]; # tests don't apply
++        hash = "sha256-8YwdOBNJq6+GNoxzdLyN9HEEIWRXGQk9YbyfPwYVkwU=";
++      })
+     ]
+     ++ lib.optionals withGdal [
+       (substituteAll {

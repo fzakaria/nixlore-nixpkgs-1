@@ -1,27 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/common/x11.nix: Fix IceWM theme
-Date: Sat, 17 May 2025 17:30:39 +0000
-Message-ID: <406765.r2848358438@nixpkgs.nixlore.dev>
-In-Reply-To: <406765@nixpkgs.nixlore.dev>
-References: <406765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.tuxedo-drivers: 4.12.2 -> 4.13.0
+Date: Sat, 17 May 2025 18:03:31 +0000
+Message-ID: <406924.merged.1747505011@nixpkgs.nixlore.dev>
+In-Reply-To: <406924@nixpkgs.nixlore.dev>
+References: <406924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406765#pullrequestreview-2848358438
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406924
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This looks like a very good idea!
-
-I looked around within the icewm themes, but didn't find anything better than `gtk2`.
-
-Suggestion: It should suffice to just put
-
-```nix
-environment.etc."icewm/theme".text = ''Theme="gtk2/default.theme"'';
-```
-
-into `x11.nix`.  That will create a global config file that enables that theme for all user accounts, including `root`, `alice` and `bob`.
+Merged into master as 489293fffc65c3d60f7361ef67e9211dc42263bd.

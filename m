@@ -1,27 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irccat: 0.4.8 -> 0.4.11
-Date: Sat, 17 May 2025 10:24:57 +0000
-Message-ID: <407358.rc2094086106@nixpkgs.nixlore.dev>
-In-Reply-To: <407358.patch.008c1f714b58@nixpkgs.nixlore.dev>
-References: <407358@nixpkgs.nixlore.dev> <407358.patch.008c1f714b58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
+Date: Sat, 17 May 2025 10:31:21 +0000
+Message-ID: <407464.c2888281455@nixpkgs.nixlore.dev>
+In-Reply-To: <407464@nixpkgs.nixlore.dev>
+References: <407464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407358#discussion_r2094086106
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#issuecomment-2888281455
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irccat/package.nix b/pkgs/by-name/ir/irccat/package.nix
-> @@ -2,26 +2,37 @@
-> [...]
->    };
->  
-> -  vendorHash = "sha256-IRXyM000ZDiLPHX20lXlx00tkCzBe5PqvdgXAvm0EAw=";
-> +  patches = [
-> +    # predeclared any requires go1.18 or later (-lang was set to go1.16; check go.mod)
-> +    # https://github.com/irccloud/irccat/pull/38
-> +    (fetchpatch {
-> +      url = "https://github.com/irccloud/irccat/pull/38/commits/6bbe6e5762e93080f916a87a93aaeb90ec5fe12c.patch";
+> would you mind if I pick it over?
 
-Not a stable URL. Needs to be vendored as documented in pkgs/README.md.
+feel free to
+
+> but given that systemd will provide the ADB and fastboot rules rules starting with 258 that package might be obsoleted soon.
+
+does this change also include samsung download mode?

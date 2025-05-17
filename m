@@ -1,50 +1,94 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cde: drop
-Date: Sat, 17 May 2025 14:45:12 +0000
-Message-ID: <407998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cde: drop
+Date: Sat, 17 May 2025 14:45:13 +0000
+Message-ID: <407998.patch.8bc90bcf8790@nixpkgs.nixlore.dev>
+In-Reply-To: <407998@nixpkgs.nixlore.dev>
+References: <407998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407998/commits/8bc90bcf8790b050b89dd63d855b0d5942779a49
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained for 7 years and broken
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cd/cde/package.nix | 55 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/cd/cde/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407998
-base-commit: ed3936e998ec040476fa86de63b763a886e15a4d
+diff --git a/pkgs/by-name/cd/cde/package.nix b/pkgs/by-name/cd/cde/package.nix
+deleted file mode 100644
+index d61c888d482b..000000000000
+--- a/pkgs/by-name/cd/cde/package.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  libxcrypt,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "cde";
+-  version = "0.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "usnistgov";
+-    repo = "corr-CDE";
+-    rev = "v${version}";
+-    sha256 = "sha256-s375gtqBWx0GGXALXR+fN4bb3tmpvPNu/3bNz+75UWU=";
+-  };
+-
+-  # The build is small, so there should be no problem
+-  # running this locally. There is also a use case for
+-  # older systems, where modern binaries might not be
+-  # useful.
+-  preferLocalBuild = true;
+-
+-  buildInputs = [ libxcrypt ];
+-
+-  patchBuild = ''
+-    sed -i -e '/install/d' $src/Makefile
+-  '';
+-
+-  preBuild = ''
+-    patchShebangs .
+-  '';
+-
+-  # Workaround build failure on -fno-common toolchains like upstream
+-  # gcc-10. Otherwise build fails as:
+-  #   ld: ../readelf-mini/libreadelf-mini.a(dwarf.o):/build/source/readelf-mini/dwarf.c:64:
+-  #     multiple definition of `do_wide'; ../readelf-mini/libreadelf-mini.a(readelf-mini.o):/build/source/readelf-mini/readelf-mini.c:170: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  installPhase = ''
+-    install -d $out/bin
+-    install -t $out/bin cde cde-exec
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/usnistgov/corr-CDE";
+-    description = "Packaging tool for building portable packages";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.rlupton20 ];
+-    platforms = platforms.linux;
+-    # error: architecture aarch64 is not supported by bundled strace
+-    badPlatforms = [ "aarch64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e74c0cc4ecde..3678ef7fe5a7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -401,6 +401,7 @@ mapAliases {
+   cassandra_3_0 = throw "'cassandra_3_0' has been removed has it reached end-of-life"; # Added 2025-03-23
+   cassandra_3_11 = throw "'cassandra_3_11' has been removed has it reached end-of-life"; # Added 2025-03-23
+   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
++  cde = throw "'cde' has been removed as it is unmaintained and broken"; # Added 2025-05-17
+   centerim = throw "centerim has been removed due to upstream disappearing"; # Added 2025-04-18
+   certmgr-selfsigned = certmgr; # Added 2023-11-30
+   cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30

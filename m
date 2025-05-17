@@ -1,29 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Add option for password unlock retries + fix annoying issue
-Date: Sat, 17 May 2025 03:21:17 +0000
-Message-ID: <407078.c2888015582@nixpkgs.nixlore.dev>
-In-Reply-To: <407078@nixpkgs.nixlore.dev>
-References: <407078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: manage the "by: package-maintainer" label
+Date: Sat, 17 May 2025 03:22:50 +0000
+Message-ID: <407465.rc2093865906@nixpkgs.nixlore.dev>
+In-Reply-To: <407465.patch.d52066e2b12d@nixpkgs.nixlore.dev>
+References: <407465@nixpkgs.nixlore.dev> <407465.patch.d52066e2b12d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407078#issuecomment-2888015582
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407465#discussion_r2093865906
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have opened an issue upstream but I believe we have to address this somehow in the meantime.
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -114,7 +115,13 @@ let
+> [...]
+> -          );
+> +          )
+> +          ++ lib.optional (
+> +            maintainers ? ${githubAuthorId}
+> +            && lib.all (lib.flip lib.elem maintainers.${githubAuthorId}) (
+> +              lib.flatten (lib.attrValues maintainers)
+> +            )
+> +          ) "11.by: package-maintainer";
 
-Why? If the default is wrong that should be fixed upstream, not by us.
-
-> In one hand, yes, it may be considered as me pushing an opinionated default.
-
-It is.
-
->  In the other, it doesn't match the expectations of the user when using scripted initrd (which I think most distros do?)
-
-You should provide evidence that most distros do this. Because the ones I've tested (Fedora and Ubuntu) do not.
-
-> Maybe for now we could instead have an option that makes it so if it's toggled on all devices will have tries=0?
-
-I really do not see the point when it's so easy to just add it to `crypttabExtraOpts`.
+Maybe it'd be a good idea to link the part of the OfBorg source where this logic is lifted from?

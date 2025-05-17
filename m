@@ -1,17 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
-Date: Fri, 16 May 2025 22:25:27 +0000
-Message-ID: <401770.c2887781284@nixpkgs.nixlore.dev>
-In-Reply-To: <401770@nixpkgs.nixlore.dev>
-References: <401770@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spamassassin
+Date: Sat, 17 May 2025 06:27:41 +0000
+Message-ID: <401737.c2888134537@nixpkgs.nixlore.dev>
+In-Reply-To: <401737@nixpkgs.nixlore.dev>
+References: <401737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#issuecomment-2887781284
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-2888134537
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some research, I found out that the package is more broken that I thought because jcop backend of `malware_detection` in django-lasuite try to use the class variable `name` from django's `InMemoryFileNode`. But in the version of django 5 in nixpkgs, this class is broken because it do not call the `__init__` function of its super class. It has been fixed: https://github.com/django/django/pull/18453
+Hydra got it building again: https://hydra.nixos.org/build/297246261.
 
-Should we patch `django_5` for now?
+Build history: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.spamassassin.x86_64-linux

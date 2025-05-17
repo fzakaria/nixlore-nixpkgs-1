@@ -1,45 +1,20 @@
-From: "Atemu" <git@atemu.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monado: port vulkan headers bump compat fix
-Date: Sat, 17 May 2025 12:59:01 +0000
-Message-ID: <407943.patch.a026c010cdc0@nixpkgs.nixlore.dev>
-In-Reply-To: <407943@nixpkgs.nixlore.dev>
-References: <407943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.piper-phonemize: fix aarch64-linux build
+Date: Sat, 17 May 2025 12:59:08 +0000
+Message-ID: <407944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407943/commits/a026c010cdc0923c45e8b909e0bdcdfcfb1256c4
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monado/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #407873.
 
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 989de9580709..108f0cbbf246 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
-+  fetchpatch2,
-   writeText,
-   bluez,
-   cjson,
-@@ -75,6 +76,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-VxTxvw+ftqlh3qF5qWxpK1OJsRowkRXu0xEH2bDckUA=";
-   };
- 
-+  patches = [
-+    # Remove with v26
-+    (fetchpatch2 {
-+      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/2a6932d46dad9aa957205e8a47ec2baa33041076.patch";
-+      hash = "sha256-CZMbGgx7mEDcjcoRJHDZ5P6BecFW8CB4fpzxQ9bpAvE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     doxygen
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407944
+base-commit: ba44c1f5e56e471cf0004297c42255da59c7aa98

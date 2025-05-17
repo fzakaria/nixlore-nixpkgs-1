@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tomcat10: 10.1.40 -> 10.1.41
-Date: Sat, 17 May 2025 20:55:09 +0000
-Message-ID: <408131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat10: 10.1.40 -> 10.1.41
+Date: Sat, 17 May 2025 20:55:10 +0000
+Message-ID: <408131.patch.08b153d8aa6c@nixpkgs.nixlore.dev>
+In-Reply-To: <408131@nixpkgs.nixlore.dev>
+References: <408131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408131/commits/08b153d8aa6cd1498c987e75c48db294e617b89a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #407858.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 147f9b9ad953b4f3464e3f053ebe63f343b42c59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408131
-base-commit: a3552bafe05e3c2f24e6bc6482135837984f7073
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 35241d54e39e..19174c977f7f 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -65,8 +65,8 @@ in
+   };
+ 
+   tomcat10 = common {
+-    version = "10.1.40";
+-    hash = "sha256-JfHmB/F+4vqZ4ynuwjtjk6ueE5CSnGzcsx90lXa5TY4=";
++    version = "10.1.41";
++    hash = "sha256-H3zIzOLV9KzTVJHQ+iq6+m3dm7BCW1eydzEP3l/y/LM=";
+   };
+ 
+   tomcat11 = common {

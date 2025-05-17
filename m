@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python313Packages.pydantic: 2.11.1 -> 2.11.4
-Date: Sat, 17 May 2025 22:56:17 +0000
-Message-ID: <408185.patch.e3a83ef13721@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python313Packages.typer: 0.15.2 -> 0.15.4
+Date: Sat, 17 May 2025 22:56:18 +0000
+Message-ID: <408185.patch.bc4700d33d51@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/e3a83ef13721f46dc880c90d3e681d698e4812c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/bc4700d33d51ed0abba172153cae87116163d25d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic/blob/v2.11.4/HISTORY.md
+https://github.com/tiangolo/typer/releases/tag/0.15.4
 ---
- pkgs/development/python-modules/pydantic/default.nix | 4 ++--
+ pkgs/development/python-modules/typer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 5f1723538f0f..890759f08a84 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 70e8a2eccb57..2f6da0bfae78 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -25,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "pydantic";
--  version = "2.11.1";
-+  version = "2.11.4";
+   pname = "typer";
+-  version = "0.15.2";
++  version = "0.15.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "pydantic";
-     repo = "pydantic";
-     tag = "v${version}";
--    hash = "sha256-82knT2Dzm/p0dz56bH0sZ4WffgFnN5cukbipPBO65fQ=";
-+    hash = "sha256-/LMemrO01KnhDrqKbH1qBVyO/uAiqTh5+FHnrxE8BUo=";
+   src = fetchFromGitHub {
+     owner = "fastapi";
+     repo = "typer";
+     tag = version;
+-    hash = "sha256-9YukmX16fn5u7N9K9fUqZsAzKjio4bl70gHNmsYuQxo";
++    hash = "sha256-lZJKE8bxYxmDxAmnL7L/fL89gMe44voyHT20DUazd9E=";
    };
  
-   postPatch = ''
+   build-system = [ pdm-backend ];

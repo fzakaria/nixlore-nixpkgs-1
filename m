@@ -1,33 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readexpro: init at 1.2
-Date: Sat, 17 May 2025 14:40:34 +0000
-Message-ID: <407653.rc2094139658@nixpkgs.nixlore.dev>
-In-Reply-To: <407653.r2848301102@nixpkgs.nixlore.dev>
-References: <407653@nixpkgs.nixlore.dev> <407653.r2848301102@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] Memorize
+Date: Sat, 17 May 2025 14:41:11 +0000
+Message-ID: <407927.c2888434045@nixpkgs.nixlore.dev>
+In-Reply-To: <407927@nixpkgs.nixlore.dev>
+References: <407927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407653#discussion_r2094139658
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407927#issuecomment-2888434045
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/readexpro/default.nix b/pkgs/data/fonts/readexpro/default.nix
-> @@ -0,0 +1,49 @@
-> +{
-> +  pkgs ? import <nixpkgs> {},
-> +  lib ? import <nixpkgs/lib>,
-> +  fetchgit ? pkgs.fetchgit,
-> +  stdenvNoCC ? pkgs.stdenvNoCC,
-> +}:
+Hi @onny ! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
 
-pkgs et al. are already available within the context of a package definition:
-
-```suggestion
-{
-  pkgs,
-  lib,
-  fetchgit,
-  stdenvNoCC,
-}:
-```
+(Adapted from: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122)

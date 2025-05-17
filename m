@@ -1,36 +1,52 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: remove `nix search` warning spam
-Date: Sat, 17 May 2025 12:51:21 +0000
-Message-ID: <407904.rc2094115159@nixpkgs.nixlore.dev>
-In-Reply-To: <407904.patch.a249cd2ea279@nixpkgs.nixlore.dev>
-References: <407904@nixpkgs.nixlore.dev> <407904.patch.a249cd2ea279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wandb: fix x86_64-darwin
+Date: Sat, 17 May 2025 12:51:28 +0000
+Message-ID: <407935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407904#discussion_r2094115159
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407935
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-> @@ -163,7 +154,8 @@ stubs
->    ### S ###
->  
->    stdenvNoCF =
-> -    lib.warn "darwin.stdenvNoCF: use `stdenv` or `stdenvNoCC`; this will be removed in 25.11"
-> +    lib.warnOnInstantiate
-> +      "darwin.stdenvNoCF: use `stdenv` or `stdenvNoCC`; this will be removed in 25.11"
+ZHF: https://github.com/NixOS/nixpkgs/issues/403336
 
-Correctly warns the first time `darwin.stdenvNoCF.mkDerivation` is used:
+Fixes a linker issue on x86_64-darwin related to purego and dlopen
 
-```
-nix-repl> :b darwin.stdenvNoCF.mkDerivation { name = "test"; }
-evaluation warning: darwin.stdenvNoCF: use `stdenv` or `stdenvNoCC`; this will be removed in 25.11
-error: builder for '/nix/store/wn6zg4zh9as201sryrf4v15v3hra8j1v-test.drv' failed with exit code 1;
-       last 2 log lines:
-       > Running phase: unpackPhase
-       > variable $src or $srcs should point to the source
-       For full logs, run:
-         nix log /nix/store/wn6zg4zh9as201sryrf4v15v3hra8j1v-test.drv
-[0 built (1 failed)]
-```
+See https://github.com/ebitengine/purego/issues/313 and https://github.com/golang/go/issues/73617
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407935
+base-commit: ea55d7bffcef9b520c23143579eb1d17e6ab3843

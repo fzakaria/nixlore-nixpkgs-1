@@ -1,28 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/eval: fix process job with author id argument
-Date: Sat, 17 May 2025 21:03:25 +0000
-Message-ID: <408140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/eval: fix process job with author id argument
+Date: Sat, 17 May 2025 21:03:26 +0000
+Message-ID: <408140.patch.57d827411844@nixpkgs.nixlore.dev>
+In-Reply-To: <408140@nixpkgs.nixlore.dev>
+References: <408140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408140/commits/57d82741184416b1ebecb2fa9627cb10b308b3cc
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to #407465.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408140
-base-commit: c1053a2ea8740f3cdbee29f1fedfe3467d267283
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 994bb4bbf8cf..ecb763043425 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -154,7 +154,7 @@ jobs:
+             --arg beforeResultDir ./targetResult \
+             --arg afterResultDir "$(realpath prResult)" \
+             --arg touchedFilesJson ./touched-files.json \
+-            --arg githubAuthorId "$AUTHOR_ID" \
++            --argstr githubAuthorId "$AUTHOR_ID" \
+             -o comparison
+ 
+           cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"

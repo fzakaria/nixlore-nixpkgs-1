@@ -1,28 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zathura: Doesn't open pdf files.
-Date: Sat, 17 May 2025 06:34:12 +0000
-Message-ID: <406988.c2888141066@nixpkgs.nixlore.dev>
-In-Reply-To: <406988@nixpkgs.nixlore.dev>
-References: <406988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Sat, 17 May 2025 06:35:58 +0000
+Message-ID: <406725.rc2093982197@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-2888141066
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2093982197
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly enough, when I change my config to:
-```
-      # zathura
-      (zathura.override {
-        useMupdf = false;
-      })
-```
-I still get the same zathura.
-Also the same when I set ``useMupdf`` to true;.
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    "cmd/daemon"
+> +    "cmd/norduser"
+> +  ];
+> +
+> +  postInstall = ''
+> +    # rename to standard names
+> +    BIN_DIR=$out/bin
+> +    mv $BIN_DIR/daemon $BIN_DIR/nordvpnd
 
-
-When I run ``nix profile install nixpkgs#zathura``, I get a working zathura.
-
-What else can I do to troubleshoot my broken system-zathura?
+Can you use `install` with correct flags instead ?

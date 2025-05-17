@@ -1,58 +1,105 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: set correct git revision
-Date: Sat, 17 May 2025 23:34:04 +0000
-Message-ID: <408194.patch.b335f1d5dd73@nixpkgs.nixlore.dev>
-In-Reply-To: <408194@nixpkgs.nixlore.dev>
-References: <408194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildMix: use . instead of glob pattern for copying source
+Date: Sat, 17 May 2025 23:35:02 +0000
+Message-ID: <408195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408194/commits/b335f1d5dd73dd858ba216b049ce77ef055e9acb
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408195
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolphin-emu/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+buildMix currently uses $src/* when copying source files into $out, which skips hidden files, this PR simply changes that to "$src/." instead.
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index 3b945d1a564d..79e343544514 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -59,8 +59,15 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     tag = finalAttrs.version;
-+    hash = "sha256-1IqrQi2aBUFpa3n/WI7nF1wqBPyyfpv02YIFfX/911w=";
-     fetchSubmodules = true;
--    hash = "sha256-vhXiEgJO8sEv937Ed87LaS7289PLZlxQGFTZGFjs1So=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      pushd $out
-+      git rev-parse HEAD 2>/dev/null >$out/COMMIT
-+      find $out -name .git -print0 | xargs -0 rm -rf
-+      popd
-+    '';
-   };
- 
-   strictDeps = true;
-@@ -124,7 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags =
-     [
-       (lib.cmakeFeature "DISTRIBUTOR" "NixOS")
--      (lib.cmakeFeature "DOLPHIN_WC_REVISION" finalAttrs.src.rev)
-       (lib.cmakeFeature "DOLPHIN_WC_DESCRIBE" finalAttrs.version)
-       (lib.cmakeFeature "DOLPHIN_WC_BRANCH" "master")
-     ]
-@@ -138,6 +144,10 @@ stdenv.mkDerivation (finalAttrs: {
-       # Note: The updater isn't available on linux, so we don't need to disable it there.
-       (lib.cmakeBool "ENABLE_AUTOUPDATE" false)
-     ];
-+  preConfigure = ''
-+    appendToVar cmakeFlags "-DDOLPHIN_WC_REVISION=$(cat COMMIT)"
-+    rm COMMIT
-+  '';
- 
-   qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}"
+This is important for CI processes which rely on the formatter script in `.formatter.exs` for a given package, which is not currently copied over to $out/src and hence is lost in the process.
+
+An example for a format script which would be possible to write after this change is made is:
+```nix
+{
+  pkgs,
+  ...
+}:
+let
+  mixNixDeps = pkgs.callPackages ../deps.nix { };
+in
+pkgs.beamPackages.mixRelease {
+  inherit mixNixDeps;
+
+  pname = "format-check";
+  version = "0.1.0";
+
+  src = ../.;
+
+  DATABASE_URL = "";
+  SECRET_KEY_BASE = "";
+
+  nativeBuildInputs = with pkgs; [
+    elixir
+  ];
+
+  doCheck = true;
+
+  preCheck = ''
+    export HOME=$TMPDIR
+    cat > $HOME/.gitconfig <<EOF
+    [user]
+      name = Nix
+      email = nix@localhost
+    [init]
+      defaultBranch = main
+    EOF
+  '';
+
+  checkPhase = ''
+    runHook preCheck
+
+    git init --quiet
+    git add .
+    git commit -m init --quiet
+
+    mix "do" \
+      app.config --no-deps-check --no-compile, \
+      format
+
+    git status --short
+    git --no-pager diff --exit-code
+  '';
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Note: for testing that this hasn't broken any existing packages I built `pleroma` successfully and verified the presence of `.formatter.exs` inside the src directory of it's dependant package `phoenix-1.7.14-websocket-headers`.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408195
+base-commit: ac60d61e37379df7926cd9f1ae577eba774a6bc5

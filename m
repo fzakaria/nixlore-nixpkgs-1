@@ -1,50 +1,85 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] axmldec: drop
-Date: Sat, 17 May 2025 14:19:02 +0000
-Message-ID: <407985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] axmldec: drop
+Date: Sat, 17 May 2025 14:19:03 +0000
+Message-ID: <407985.patch.2f9867b09469@nixpkgs.nixlore.dev>
+In-Reply-To: <407985@nixpkgs.nixlore.dev>
+References: <407985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407985/commits/2f9867b09469d550b410fcffc3694157172024bb
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained for 8 years and broken
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ax/axmldec/package.nix | 46 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/by-name/ax/axmldec/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407985
-base-commit: 3372420652276cec7817f7428d8fac0975851fd6
+diff --git a/pkgs/by-name/ax/axmldec/package.nix b/pkgs/by-name/ax/axmldec/package.nix
+deleted file mode 100644
+index 7d8fba5a6d0d..000000000000
+--- a/pkgs/by-name/ax/axmldec/package.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  doxygen,
+-  boost,
+-  zlib,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "axmldec";
+-  version = "1.2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "ytsutano";
+-    repo = "axmldec";
+-    rev = "v${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-LFDZZbRDa8mQmglgS4DA/OqXp0HJZ2uqg1hbStdgvUw=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    doxygen
+-  ];
+-  buildInputs = [
+-    boost
+-    zlib
+-  ];
+-
+-  meta = with lib; {
+-    description = "Stand-alone binary AndroidManifest.xml decoder";
+-    longDescription = ''
+-      This tool accepts either a binary or a text XML file and prints the
+-      decoded XML to the standard output or a file. It also allows you to
+-      extract the decoded AndroidManifest.xml directly from an APK file.
+-    '';
+-    homepage = "https://github.com/ytsutano/axmldec";
+-    changelog = "https://github.com/ytsutano/axmldec/releases/tag/${src.rev}";
+-    license = licenses.isc;
+-    mainProgram = "axmldec";
+-    maintainers = with maintainers; [ franciscod ];
+-    platforms = platforms.unix ++ platforms.windows;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3a439c5a67c6..06b7a579b040 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -317,6 +317,7 @@ mapAliases {
+   autoadb = throw "'autoadb' has been removed due to lack of maintenance upstream"; # Added 2025-01-25
+   avldrums-lv2 = throw "'avldrums-lv2' has been renamed to/replaced by 'x42-avldrums'"; # Converted to throw 2024-10-17
+   avrlibcCross = avrlibc; # Added 2024-09-06
++  axmldec = throw "'axmldec' has been removed as it was broken and unmaintained for 8 years"; # Added 2025-05-17
+   awesome-4-0 = awesome; # Added 2022-05-05
+   aws-env = throw "aws-env has been removed as the upstream project was unmaintained"; # Added 2024-06-11
+   aws-google-auth = throw "aws-google-auth has been removed as the upstream project was unmaintained"; # Added 2024-07-31

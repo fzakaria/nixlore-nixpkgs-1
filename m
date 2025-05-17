@@ -1,40 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.46.0 -> 1.47.0
-Date: Sat, 17 May 2025 15:28:17 +0000
-Message-ID: <408013.c2888458409@nixpkgs.nixlore.dev>
-In-Reply-To: <408013@nixpkgs.nixlore.dev>
-References: <408013@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: arduino-ide crashes with segfault/libxkbfile
+Date: Sat, 17 May 2025 15:28:51 +0000
+Message-ID: <407966.c2888458627@nixpkgs.nixlore.dev>
+In-Reply-To: <407966@nixpkgs.nixlore.dev>
+References: <407966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408013#issuecomment-2888458409
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407966#issuecomment-2888458627
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi, can you test the version from nixos-unstable? It has been update to 2.3.6.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408013`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- luau-lsp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- luau-lsp
+Simply run `nix run --extra-experimental-features "nix-command flakes" github:NixOS/nixpkgs/nixos-unstable#arduino-ide`.

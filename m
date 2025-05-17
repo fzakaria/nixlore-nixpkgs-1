@@ -1,44 +1,27 @@
-From: "Anderson Torres" <anderson.torres.8519@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: rework imagemagick detection
-Date: Sat, 17 May 2025 17:02:59 +0000
-Message-ID: <408052.patch.5f052d07696e@nixpkgs.nixlore.dev>
-In-Reply-To: <408052@nixpkgs.nixlore.dev>
-References: <408052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: fix com.google.Chrome.desktop
+Date: Sat, 17 May 2025 17:06:08 +0000
+Message-ID: <407964.rc2094168810@nixpkgs.nixlore.dev>
+In-Reply-To: <407964.rc2094151426@nixpkgs.nixlore.dev>
+References: <407964@nixpkgs.nixlore.dev> <407964.rc2094151426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408052/commits/5f052d07696e2be18f0cc35f0f6946e12d1072a9
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407964#discussion_r2094168810
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not have Emacs 27 anymore.
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -225,6 +225,8 @@ let
+>  
+>        substituteInPlace $out/share/google/$appname/google-$appname \
+>          --replace-fail 'CHROME_WRAPPER' 'WRAPPER'
+> +      substituteInPlace $out/share/applications/com.google.Chrome.desktop \
+> +        --replace-fail /usr/bin/google-chrome-$dist $exe
+>        substituteInPlace $out/share/applications/google-$appname.desktop \
+>          --replace-fail /usr/bin/google-chrome-$dist $exe
 
-We set this as false by default because it is the previous behaviour for Emacs >
-27. Further, the test `(withX || withNS)` is migrated to an assertion.
----
- pkgs/applications/editors/emacs/make-emacs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+The Application Launcher of Plasma 6 does show both entries (as clicking on some entries works but not for the others).
 
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index 69f98acb6859..79eeddc4a549 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -82,7 +82,8 @@
-   withGTK3 ? withPgtk && !noGui,
-   withGlibNetworking ? withPgtk || withGTK3 || (withX && withXwidgets),
-   withGpm ? stdenv.hostPlatform.isLinux,
--  withImageMagick ? lib.versionOlder version "27" && (withX || withNS),
-+  # https://github.com/emacs-mirror/emacs/blob/master/etc/NEWS.27#L140-L142
-+  withImageMagick ? false,
-   # Emacs 30+ has native JSON support
-   withJansson ? lib.versionOlder version "30",
-   withMailutils ? true,
-@@ -128,6 +129,7 @@ assert noGui -> !(withX || withGTK3 || withNS || variant == "macport");
- assert withAcl -> stdenv.hostPlatform.isLinux;
- assert withAlsaLib -> stdenv.hostPlatform.isLinux;
- assert withGpm -> stdenv.hostPlatform.isLinux;
-+assert withImageMagick -> (withX || withNS);
- assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
- assert withPgtk -> withGTK3 && !withX;
- assert withXwidgets -> !noGui && (withGTK3 || withPgtk);
+Maybe we can just remove `com.google.Chrome.desktop`? It's too new to be used by anyone so it's safe to remove.

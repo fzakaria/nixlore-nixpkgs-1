@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Sat, 17 May 2025 06:39:01 +0000
-Message-ID: <406725.rc2093982717@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogdf: 2022.02 -> 2023.09
+Date: Sat, 17 May 2025 07:04:31 +0000
+Message-ID: <407001.c2888159133@nixpkgs.nixlore.dev>
+In-Reply-To: <407001@nixpkgs.nixlore.dev>
+References: <407001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2093982717
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407001#issuecomment-2888159133
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +        NonBlocking = true;
-> +        Requires = "nordvpnd.socket";
-> +        Restart = "on-failure";
-> +        RestartSec = 5;
-> +        RuntimeDirectory = "nordvpn";
-> +        RuntimeDirectoryMode = "0750";
-> +        StateDirectory = "nordvpn";
-> +        User = "nordvpn";
+## `nixpkgs-review` result
 
-Have you tried with DynamicUser ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407001`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ogdf

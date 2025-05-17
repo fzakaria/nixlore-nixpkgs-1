@@ -1,48 +1,90 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unicap: drop
-Date: Sat, 17 May 2025 16:24:38 +0000
-Message-ID: <408039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unicap: drop
+Date: Sat, 17 May 2025 16:24:39 +0000
+Message-ID: <408039.patch.a85c0fb50415@nixpkgs.nixlore.dev>
+In-Reply-To: <408039@nixpkgs.nixlore.dev>
+References: <408039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408039/commits/a85c0fb50415b7aa1a24ce284bd305d94e473fd4
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Software from 2010 that was [last built in 2019](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.unicap.x86_64-linux) with a dead upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Software from 2010 that doesn't build with a dead upstream.
 ---
+ pkgs/by-name/un/unicap/package.nix | 51 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 51 deletions(-)
+ delete mode 100644 pkgs/by-name/un/unicap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408039
-base-commit: da6638f676b5168d88bda6e0f1f294da6951fee7
+diff --git a/pkgs/by-name/un/unicap/package.nix b/pkgs/by-name/un/unicap/package.nix
+deleted file mode 100644
+index 4f47bf22a7a8..000000000000
+--- a/pkgs/by-name/un/unicap/package.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libusb-compat-0_1,
+-  libraw1394,
+-  dcraw,
+-  intltool,
+-  perl,
+-  v4l-utils,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libunicap";
+-  version = "0.9.12";
+-
+-  src = fetchurl {
+-    url = "https://www.unicap-imaging.org/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "05zcnnm4dfc6idihfi0fq5xka6x86zi89wip2ca19yz768sd33s9";
+-  };
+-
+-  nativeBuildInputs = [ intltool ];
+-  buildInputs = [
+-    libusb-compat-0_1
+-    libraw1394
+-    dcraw
+-    perl
+-    v4l-utils
+-  ];
+-
+-  patches = [
+-    # Debian has a patch that fixes the build.
+-    (fetchurl {
+-      url = "https://sources.debian.net/data/main/u/unicap/0.9.12-2/debian/patches/1009_v4l1.patch";
+-      sha256 = "1lgypmhdj681m7d1nmzgvh19cz8agj2f31wlnfib0ha8i3g5hg5w";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    find . -type f -exec sed -e '/linux\/types\.h/d' -i '{}' ';'
+-    sed -e 's@/etc/udev@'"$out"'/&@' -i data/Makefile.*
+-  '';
+-
+-  meta = with lib; {
+-    description = "Universal video capture API";
+-    homepage = "https://www.unicap-imaging.org/";
+-    maintainers = [ maintainers.raskin ];
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5d510ff5035d..fcd82403651f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1891,6 +1891,7 @@ mapAliases {
+   ubuntu_font_family = ubuntu-classic; # Added 2024-02-19
+   uclibc = uclibc-ng; # Added 2022-06-16
+   uclibcCross = uclibc-ng; # Added 2022-06-16
++  unicap = "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
+   unicorn-emu = throw "'unicorn-emu' has been renamed to/replaced by 'unicorn'"; # Converted to throw 2024-10-17
+   uniffi-bindgen = throw "uniffi-bindgen has been removed since upstream no longer provides a standalone package for the CLI";
+   unifi-poller = unpoller; # Added 2022-11-24

@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.channels: 4.2.0 -> 4.2.2
-Date: Sat, 17 May 2025 22:19:44 +0000
-Message-ID: <408161.merged.1747520384@nixpkgs.nixlore.dev>
-In-Reply-To: <408161@nixpkgs.nixlore.dev>
-References: <408161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] python313Packages.entry-points-txt: refactor
+Date: Sat, 17 May 2025 22:20:05 +0000
+Message-ID: <408169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408161
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c470a980e0c15f14e54d01d4af965cd21f6876f9.
+Bot-based backport to `release-25.05`, triggered by a label in #408146.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408169
+base-commit: 037f2c7692d7375a9cd8886a3d94fe73dfff4189

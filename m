@@ -1,129 +1,50 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-community: 0.3.22 -> 0.3.24
-Date: Sat, 17 May 2025 23:45:57 +0000
-Message-ID: <408199.patch.432767e3638d@nixpkgs.nixlore.dev>
-In-Reply-To: <408199@nixpkgs.nixlore.dev>
-References: <408199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokefinder: 4.2.0 -> 4.2.1
+Date: Sat, 17 May 2025 23:48:14 +0000
+Message-ID: <408200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408199/commits/432767e3638df4a24bb86ae336d28d93e8229c10
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408200
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes switch to new repository
----
- .../langchain-community/default.nix           | 44 +++++++++----------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.2.1
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 8de6a934e53c..95308ed3bab6 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -23,6 +23,8 @@
- 
-   # tests
-   blockbuster,
-+  duckdb,
-+  duckdb-engine,
-   httpx,
-   langchain-tests,
-   lark,
-@@ -38,14 +40,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.3.22";
-+  version = "0.3.24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
--    repo = "langchain";
--    tag = "langchain-community==${version}";
--    hash = "sha256-fotu3vUCWnAVyjFjsIUjk1If81yQ3/YLj26PksmnvGE=";
-+    repo = "langchain-community";
-+    tag = "libs/community/v${version}";
-+    hash = "sha256-4Rcczuz7tCb10HPvO15n48DBKjVBLXNPdRfD4lRKNGk=";
-   };
- 
-   sourceRoot = "${src.name}/libs/community";
-@@ -62,6 +64,10 @@ buildPythonPackage rec {
-     "tenacity"
-   ];
- 
-+  pythonRemoveDeps = [
-+    "bs4"
-+  ];
-+
-   dependencies = [
-     aiohttp
-     dataclasses-json
-@@ -76,10 +82,13 @@ buildPythonPackage rec {
-     sqlalchemy
-     tenacity
-   ];
-+
-   pythonImportsCheck = [ "langchain_community" ];
- 
-   nativeCheckInputs = [
-     blockbuster
-+    duckdb
-+    duckdb-engine
-     httpx
-     langchain-tests
-     lark
-@@ -93,29 +102,18 @@ buildPythonPackage rec {
-     toml
-   ];
- 
--  pytestFlagsArray = [ "tests/unit_tests" ];
-+  pytestFlagsArray = [
-+    "tests/unit_tests"
-+  ];
- 
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTests = [
--    # Test require network access
--    "test_ovhcloud_embed_documents"
--    "test_yandex"
--    "test_table_info"
--    "test_sql_database_run"
--    # pydantic.errors.PydanticUserError: `SQLDatabaseToolkit` is not fully defined; you should define `BaseCache`, then call `SQLDatabaseToolkit.model_rebuild()`.
--    "test_create_sql_agent"
--    # pydantic.errors.PydanticUserError: `NatBotChain` is not fully defined; you should define `BaseCache`, then call `NatBotChain.model_rebuild()`.
--    "test_proper_inputs"
--    # pydantic.errors.PydanticUserError: `NatBotChain` is not fully defined; you should define `BaseCache`, then call `NatBotChain.model_rebuild()`.
--    "test_variable_key_naming"
--    # Tests against magic values in dict
--    "test_serializable_mapping"
-+    # requires bs4, aka BeautifulSoup
-+    "test_importable_all"
-   ];
- 
-   disabledTestPaths = [
--    # ValueError: Received unsupported arguments {'strict': None}
--    "tests/unit_tests/chat_models/test_cloudflare_workersai.py"
-     # depends on Pydantic v1 notations, will not load
-     "tests/unit_tests/document_loaders/test_gitbook.py"
-   ];
-@@ -123,14 +121,14 @@ buildPythonPackage rec {
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "langchain-community==([0-9.]+)"
-+      "libs/community/v([0-9.]+)"
-     ];
-   };
- 
-   meta = {
--    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-community==${version}";
-     description = "Community contributed LangChain integrations";
--    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/community";
-+    homepage = "https://github.com/langchain-ai/langchain-community";
-+    changelog = "https://github.com/langchain-ai/langchain-community/releases/tag/libs%2Fcommunity%2fv${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       natsukium
+(....I thought r-ryantm made a PR for this.)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408200
+base-commit: c6e14ddd10f54aeecb2d2aa8d1869fb2db90f5fc

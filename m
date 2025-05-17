@@ -1,29 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-24.11 iteration 7 - 2025-05-17
-Date: Sat, 17 May 2025 14:27:12 +0000
-Message-ID: <407990@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libarchive: 3.7.7 -> 3.7.8
+Date: Sat, 17 May 2025 14:27:13 +0000
+Message-ID: <407990.patch.8c9b9534ce37@nixpkgs.nixlore.dev>
+In-Reply-To: <407990@nixpkgs.nixlore.dev>
+References: <407990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407990/commits/8c9b9534ce372f4c8bbc20db6dfbcbcbb4c5df45
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-24.11/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-24.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-24.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-24.11: https://github.com/NixOS/nixpkgs/pull/398415
-##### Important breakages
-_nothing notable so far_
-
+(cherry picked from commit 6f09460c759bb70f343a308e6264fc30b707fa85)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407990
-base-commit: 8b93ae07db3ba91d3729f76258b70a517f1b717d
+ pkgs/by-name/li/libarchive/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index 743a9a888f0b..996184b2ea79 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -33,13 +33,13 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.7.7";
++  version = "3.7.8";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-maV2+Whi4aDG1VLAYpOTxluO9I0zNiZ8fA3w7epGlDg=";
++    hash = "sha256-fjE3b9rDHf1Xubpm9guvX6I8a2loYsGHj3epLceueUw=";
+   };
+ 
+   patches = [

@@ -1,141 +1,80 @@
-From: "C0D3 M4513R" <28912031+C0D3-M4513R@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] acme: Add csr option
-Date: Sat, 17 May 2025 09:24:54 +0000
-Message-ID: <407854.patch.dcc7993ccc81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/acme: Add CSR test
+Date: Sat, 17 May 2025 09:24:55 +0000
+Message-ID: <407854.patch.6077ac74ae94@nixpkgs.nixlore.dev>
 In-Reply-To: <407854@nixpkgs.nixlore.dev>
 References: <407854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407854/commits/dcc7993ccc81d6738d37b88005d8d81ecd9b3f8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407854/commits/6077ac74ae94e7764ff79c38889bec2a5e5827ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: C0D3 M4513R <28912031+C0D3-M4513R@users.noreply.github.com>
-(cherry picked from commit 754412b4ae61dc070f015978027fc11b92e22f63)
+(cherry picked from commit eeaa42f670514faa290dcc17f1011dc5f9c4da34)
 ---
- nixos/modules/security/acme/default.nix | 60 +++++++++++++++++++------
- 1 file changed, 47 insertions(+), 13 deletions(-)
+ nixos/tests/acme/http01-builtin.nix | 44 +++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 286814eaba8e..58ab3623223d 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -236,13 +236,16 @@ let
- 
-       # Create hashes for cert data directories based on configuration
-       # Flags are separated to avoid collisions
--      hashData = with builtins; ''
--        ${lib.concatStringsSep " " data.extraLegoFlags} -
--        ${lib.concatStringsSep " " data.extraLegoRunFlags} -
--        ${lib.concatStringsSep " " data.extraLegoRenewFlags} -
--        ${toString acmeServer} ${toString data.dnsProvider}
--        ${toString data.ocspMustStaple} ${data.keyType}
--      '';
-+      hashData =
-+        with builtins;
-+        ''
-+          ${lib.concatStringsSep " " data.extraLegoFlags} -
-+          ${lib.concatStringsSep " " data.extraLegoRunFlags} -
-+          ${lib.concatStringsSep " " data.extraLegoRenewFlags} -
-+          ${toString acmeServer} ${toString data.dnsProvider}
-+          ${toString data.ocspMustStaple} ${data.keyType}
-+        ''
-+        + (lib.optionalString (data.csr != null) (" - " + data.csr));
-       certDir = mkHash hashData;
-       # TODO remove domainHash usage entirely. Waiting on go-acme/lego#1532
-       domainHash = mkHash "${lib.concatStringsSep " " extraDomains} ${data.domain}";
-@@ -286,18 +289,24 @@ let
-           "--accept-tos" # Checking the option is covered by the assertions
-           "--path"
-           "."
--          "-d"
--          data.domain
-           "--email"
-           data.email
--          "--key-type"
--          data.keyType
-         ]
-         ++ protocolOpts
-         ++ lib.optionals (acmeServer != null) [
-           "--server"
-           acmeServer
-         ]
-+        ++ lib.optionals (data.csr != null) [
-+          "--csr"
-+          data.csr
-+        ]
-+        ++ lib.optionals (data.csr == null) [
-+          "--key-type"
-+          data.keyType
-+          "-d"
-+          data.domain
-+        ]
-         ++ lib.concatMap (name: [
-           "-d"
-           name
-@@ -327,6 +336,8 @@ let
-       webroots = lib.remove null (
-         lib.unique (builtins.map (certAttrs: certAttrs.webroot) (lib.attrValues config.security.acme.certs))
-       );
+diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
+index ddc784128fbd..8589190a2667 100644
+--- a/nixos/tests/acme/http01-builtin.nix
++++ b/nixos/tests/acme/http01-builtin.nix
+@@ -99,6 +99,45 @@ in
+               "builtin-3.${domain}".listenHTTP = ":80";
+             };
+           };
 +
-+      certificateKey = if data.csrKey != null then "${data.csrKey}" else "certificates/${keyName}.key";
-     in
-     {
-       inherit accountHash cert selfsignedDeps;
-@@ -529,7 +540,7 @@ let
-           # Check if we can renew.
-           # We can only renew if the list of domains has not changed.
-           # We also need an account key. Avoids #190493
--          if cmp -s domainhash.txt certificates/domainhash.txt && [ -e 'certificates/${keyName}.key' ] && [ -e 'certificates/${keyName}.crt' ] && [ -n "$(find accounts -name '${data.email}.key')" ]; then
-+          if cmp -s domainhash.txt certificates/domainhash.txt && [ -e '${certificateKey}' ] && [ -e 'certificates/${keyName}.crt' ] && [ -n "$(find accounts -name '${data.email}.key')" ]; then
- 
-             # Even if a cert is not expired, it may be revoked by the CA.
-             # Try to renew, and silently fail if the cert is not expired.
-@@ -564,7 +575,7 @@ let
-             touch out/renewed
-             echo Installing new certificate
-             cp -vp 'certificates/${keyName}.crt' out/fullchain.pem
--            cp -vp 'certificates/${keyName}.key' out/key.pem
-+            cp -vp '${certificateKey}' out/key.pem
-             cp -vp 'certificates/${keyName}.issuer.crt' out/chain.pem
-             ln -sf fullchain.pem out/cert.pem
-             cat out/key.pem out/fullchain.pem > out/full.pem
-@@ -845,6 +856,18 @@ let
-           description = "Domain to fetch certificate for (defaults to the entry name).";
-         };
- 
-+        csr = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "Path to a certificate signing request to apply when fetching the certificate.";
-+        };
++          csr.configuration =
++            let
++              conf = pkgs.writeText "openssl.csr.conf" ''
++                [req]
++                default_bits = 2048
++                prompt = no
++                default_md = sha256
++                req_extensions = req_ext
++                distinguished_name = dn
 +
-+        csrKey = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "Path to the private key to the matching certificate signing request.";
-+        };
++                [ dn ]
++                CN = ${config.networking.fqdn}
 +
-         extraDomainNames = lib.mkOption {
-           type = lib.types.listOf lib.types.str;
-           default = [ ];
-@@ -1113,6 +1136,17 @@ in
-                 used for variables suffixed by "_FILE".
-               '';
-             }
++                [ req_ext ]
++                subjectAltName = @alt_names
 +
-+            {
-+              assertion = lib.all (
-+                certOpts:
-+                (certOpts.csr == null && certOpts.csrKey == null)
-+                || (certOpts.csr != null && certOpts.csrKey != null)
-+              ) certs;
-+              message = ''
-+                When passing a certificate signing request both `security.acme.certs.${cert}.csr` and `security.acme.certs.${cert}.csrKey` need to be set.
++                [ alt_names ]
++                DNS.1 = ${config.networking.fqdn}
 +              '';
-+            }
-           ]) cfg.certs
-         ));
++              csrData =
++                pkgs.runCommandNoCC "csr-and-key"
++                  {
++                    buildInputs = [ pkgs.openssl ];
++                  }
++                  ''
++                    mkdir -p $out
++                    openssl req -new -newkey rsa:2048 -nodes \
++                      -keyout $out/key.pem \
++                      -out $out/request.csr \
++                      -config ${conf}
++                  '';
++            in
++            {
++              security.acme.certs."${config.networking.fqdn}" = {
++                csr = "${csrData}/request.csr";
++                csrKey = "${csrData}/key.pem";
++              };
++            };
+         };
+       };
+   };
+@@ -211,5 +250,10 @@ in
  
+       with subtest("Validate permissions (self-signed)"):
+           check_permissions(builtin, cert, "acme")
++
++      with subtest("Can renew using a CSR"):
++          builtin.succeed(f"systemctl clean acme-{cert}.service --what=state")
++          switch_to(builtin, "csr")
++          check_issuer(builtin, cert, "pebble")
+     '';
+ }

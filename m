@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: qt6.qtdeclarative
-Date: Sat, 17 May 2025 13:20:34 +0000
-Message-ID: <384761.c2888389696@nixpkgs.nixlore.dev>
-In-Reply-To: <384761@nixpkgs.nixlore.dev>
-References: <384761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
+Date: Sat, 17 May 2025 14:17:26 +0000
+Message-ID: <384691.rc2094133244@nixpkgs.nixlore.dev>
+In-Reply-To: <384691.patch.b3277d1ce69c@nixpkgs.nixlore.dev>
+References: <384691@nixpkgs.nixlore.dev> <384691.patch.b3277d1ce69c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384761#issuecomment-2888389696
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#discussion_r2094133244
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hrm in this more recent diff it seems to be different differences: https://reproducible.nixos.org/diffoscope/qtdeclarative-adaa24fbf467/ce4c32b5fadfc2aecd57cac7cac737d95c59c1f9faf52af4ebc95ebda419fdab.html
+> diff --git a/pkgs/applications/networking/mumble/disable-overlay-build.patch b/pkgs/applications/networking/mumble/disable-overlay-build.patch
 
-For example symbols starting with `_ZZZNK21QmlCacheGeneratedCode68_qt_0x2d_project_0x2e_org_imports_QtQuick_Controls_Fusion_Dialog` are different between these builds
+Is this patch still needed after adding `(lib.cmakeBool "overlay" !stdenv.hostPlatform.isDarwin)` to the client build options?

@@ -1,33 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.betterthantomorrow.calva: 2.0.509 -> 2.0.512
-Date: Sat, 17 May 2025 09:02:41 +0000
-Message-ID: <407844.patch.fee23b5a416f@nixpkgs.nixlore.dev>
-In-Reply-To: <407844@nixpkgs.nixlore.dev>
-References: <407844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] feishu: add mainProgram
+Date: Sat, 17 May 2025 09:03:46 +0000
+Message-ID: <407845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407844/commits/fee23b5a416ff100ec8ef8f36b20c7f01771726a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/betterthantomorrow.calva/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407806.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/betterthantomorrow.calva/default.nix b/pkgs/applications/editors/vscode/extensions/betterthantomorrow.calva/default.nix
-index 2425d78e4874..8029ac7e7c41 100644
---- a/pkgs/applications/editors/vscode/extensions/betterthantomorrow.calva/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/betterthantomorrow.calva/default.nix
-@@ -11,8 +11,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "calva";
-     publisher = "betterthantomorrow";
--    version = "2.0.509";
--    hash = "sha256-4OTgwzLG21W3BR3EhepzhCwTnBmhDsoQ5GWN00kZqCY=";
-+    version = "2.0.512";
-+    hash = "sha256-JGk3TXeJhDMoPOVrDgxlNCAX0YCcaU7+ww2m6bPxnwo=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407845
+base-commit: 2a41154f7a775c0ce02f77241cfb8dc7da10fe90

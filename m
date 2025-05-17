@@ -1,45 +1,74 @@
-From: "bjackman" <bjackman@users.noreply.github.com>
+From: "Brendan Jackman" <bhenryj0117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docopts: Expose docopts.sh as well as docopts itself
-Date: Sat, 17 May 2025 22:18:51 +0000
-Message-ID: <408168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docopts: Expose docopts.sh as well as docopts itself
+Date: Sat, 17 May 2025 22:18:52 +0000
+Message-ID: <408168.patch.7b1044ae414f@nixpkgs.nixlore.dev>
+In-Reply-To: <408168@nixpkgs.nixlore.dev>
+References: <408168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408168/commits/7b1044ae414f60830e4d445e196fb99a9e651682
 X-GitHub-Login: bjackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Docopts also includes a shell wrapper. This can be sourced, which provides a slightly more ergonomic interface. More importantly though, this is what the examples in the docopts repository use, so it's much more accessible.
+Docopts also includes a shell wrapper. This can be sourced, which
+provides a slightly more ergonomic interface. More importantly
+though, this is what the examples in the docopts repository use, so
+it's much more accessible.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - I checked that this allows a `writeShellApplication` script to source `docopts.sh`
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Brendan Jackman <bhenryj0117@gmail.com>
 ---
+ pkgs/by-name/do/docopts/package.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408168
-base-commit: 77b1f0900f9462daee7492c4a538294caf0520db
+diff --git a/pkgs/by-name/do/docopts/package.nix b/pkgs/by-name/do/docopts/package.nix
+index f1f8f4ecffe7..e891c55097ce 100644
+--- a/pkgs/by-name/do/docopts/package.nix
++++ b/pkgs/by-name/do/docopts/package.nix
+@@ -1,4 +1,5 @@
+ {
++  pkgs,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -23,6 +24,39 @@ buildGoModule rec {
+     })
+   ];
+ 
++  postPatch =
++    let
++      path = lib.makeBinPath (
++        with pkgs;
++        [
++          gawk
++          coreutils
++          gnugrep
++        ]
++      );
++    in
++    ''
++
++      # Make docopts.sh get its dependencies from Nix.
++      # First, next to the first non-comment line, inject code to add the
++      # dependencies to the PATH.
++      awk -i inplace '!inserted && !/^#/ {
++        print "__NIX_OLD_PATH=\"$PATH\""
++        print "PATH=\"${path}:$PATH\""
++        inserted = 1
++      }
++      { print }' docopts.sh
++      # Now, since this will be sourced by the user and we don't want to clobber
++      # PATH in their scripts, add a line at the end to restore the old PATH.
++      echo 'PATH="$__NIX_OLD_PPATH"' >> docopts.sh
++    '';
++
++  # Include docopts.sh, which can be sourced for a convenient interface, see:
++  # https://github.com/docopt/docopts/blob/master/examples/arguments_example.sh
++  postInstall = ''
++    cp ./docopts.sh $out/bin/docopts.sh
++  '';
++
+   vendorHash = "sha256-+pMgaHB69itbQ+BDM7/oaJg3HrT1UN+joJL7BO/2vxE=";
+ 
+   meta = {

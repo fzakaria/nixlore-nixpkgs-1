@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python313Packages.prometheus-client: 0.21.1 -> 0.22.0
-Date: Sat, 17 May 2025 22:57:02 +0000
-Message-ID: <408185.patch.e492602493a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python313Packages.sympy: 1.13.3 -> 1.14.0
+Date: Sat, 17 May 2025 22:57:03 +0000
+Message-ID: <408185.patch.7295f23bc863@nixpkgs.nixlore.dev>
 In-Reply-To: <408185@nixpkgs.nixlore.dev>
 References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/e492602493a85cea2fe6265bf351beaaf3c5d469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185/commits/7295f23bc863f2d5d4fe71256264622587b3f955
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prometheus/client_python/releases/tag/v0.22.0
 ---
- pkgs/development/python-modules/prometheus-client/default.nix | 4 ++--
+ pkgs/development/python-modules/sympy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
-index 421413e71dd3..1efd9a4d9a1c 100644
---- a/pkgs/development/python-modules/prometheus-client/default.nix
-+++ b/pkgs/development/python-modules/prometheus-client/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
+index a4360a586c91..02a2bb572589 100644
+--- a/pkgs/development/python-modules/sympy/default.nix
++++ b/pkgs/development/python-modules/sympy/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "prometheus-client";
--  version = "0.21.1";
-+  version = "0.22.0";
-   pyproject = true;
+   pname = "sympy";
+-  version = "1.13.3";
++  version = "1.14.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "prometheus";
-     repo = "client_python";
-     tag = "v${version}";
--    hash = "sha256-mlgaSVJ4UHM8xw0QPnHSYiTH2v3V6BWi5Abz9aKt2qU=";
-+    hash = "sha256-JLkDFciDsfjfrA7BiIq3js+UtLRA/lzcdFvqPhUJyB8=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-sn/SxlMOCrOeJ1/JtoOJU2flHV2pG6qNPWTbJWX+xNk=";
++    hash = "sha256-09P+jfHloLQvDnvfUFQWl9vn0jdG6JSZDAMOKwXnJRc=";
    };
  
-   build-system = [ setuptools ];
+   nativeCheckInputs = [ glibcLocales ];

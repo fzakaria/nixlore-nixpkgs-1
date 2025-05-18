@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/tests/common/x11.nix: Fix IceWM theme
-Date: Sun, 18 May 2025 18:09:39 +0000
-Message-ID: <408446.c2889132640@nixpkgs.nixlore.dev>
-In-Reply-To: <408446@nixpkgs.nixlore.dev>
-References: <408446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.56.1 -> 0.58.0
+Date: Sun, 18 May 2025 18:10:13 +0000
+Message-ID: <408261.c2889132973@nixpkgs.nixlore.dev>
+In-Reply-To: <408261@nixpkgs.nixlore.dev>
+References: <408261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408446#issuecomment-2889132640
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408261#issuecomment-2889132973
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lomiri-calendar-app
+@NixOS/nixpkgs-merge-bot merge

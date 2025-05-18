@@ -1,34 +1,17 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.6-lqx1 -> 6.14.7-lqx1
-Date: Sun, 18 May 2025 18:51:22 +0000
-Message-ID: <408467.patch.cc7afd53ffdb@nixpkgs.nixlore.dev>
-In-Reply-To: <408467@nixpkgs.nixlore.dev>
-References: <408467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cliff: 4.9.1 -> 4.10.0
+Date: Sun, 18 May 2025 18:51:26 +0000
+Message-ID: <408423.r2849064581@nixpkgs.nixlore.dev>
+In-Reply-To: <408423@nixpkgs.nixlore.dev>
+References: <408423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408467/commits/cc7afd53ffdb26fff0b613360b3361ac8e494b22
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408423#pullrequestreview-2849064581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 10e8653a1b23..79d056d2cf91 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -23,9 +23,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.14.6"; # lqx
-+      version = "6.14.7"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "0l2k4c1jv167dxx99r62anb1jwp4hz698z6ysdaagary103x8wk3"; # lqx
-+      sha256 = "0in1ymvnac9kic974r5sqkk730fm71d49q0cgzk7lj1ykd9jzxpp"; # lqx
-       isLqx = true;
-     };
-   };
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

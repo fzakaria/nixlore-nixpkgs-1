@@ -1,13 +1,13 @@
-From: "MOZGIII" <MOZGIII@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sun, 18 May 2025 15:23:52 +0000
-Message-ID: <287923.rc2094554527@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 18:57:03 +0000
+Message-ID: <287923.rc2094601346@nixpkgs.nixlore.dev>
 In-Reply-To: <287923.rc2094539029@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev> <287923.rc2094539029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r2094554527
-X-GitHub-Login: MOZGIII
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r2094601346
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >    pulseaudio = discoverTests (import ./pulseaudio.nix);
 > +  qbittorrent = handleTest ./qbittorrent.nix { };
 
-Btw, it kinda looks like it would be enough - see https://github.com/fsnkty/nixpkgs/blob/ae375e942eef10c579ac274e503da4dc50d9629c/nixos/tests/all-tests.nix#L170
+Good point. I wrote the test initially using a somewhat dated guide. Should be fixed now: https://github.com/fsnkty/nixpkgs/pull/3/commits/a04cfe28f732ad87cef7ce34ef6f6d486f5d64e8. 
+
+Aside from removing the `handleTest` part it was also necessary to remove the `import ./make-test-python.nix ( )` part.
+
+Checked that the tests are still running with `nix-build -A nixosTests.qbittorrent`

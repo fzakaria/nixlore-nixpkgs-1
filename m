@@ -1,48 +1,78 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] est-sfs: drop
-Date: Sun, 18 May 2025 11:59:51 +0000
-Message-ID: <408357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] est-sfs: drop
+Date: Sun, 18 May 2025 11:59:52 +0000
+Message-ID: <408357.patch.337d643e8904@nixpkgs.nixlore.dev>
+In-Reply-To: <408357@nixpkgs.nixlore.dev>
+References: <408357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408357/commits/337d643e89045c129b2907a06e8be8adebd428f7
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained in Nixpkgs and broken
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unmaintained in Nixpkgs
 ---
+ pkgs/by-name/es/est-sfs/package.nix | 38 -----------------------------
+ pkgs/top-level/aliases.nix          |  2 ++
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/es/est-sfs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408357
-base-commit: 63d660c0cb586f4e41b9fd79d95eebd526222b40
+diff --git a/pkgs/by-name/es/est-sfs/package.nix b/pkgs/by-name/es/est-sfs/package.nix
+deleted file mode 100644
+index a88578d99248..000000000000
+--- a/pkgs/by-name/es/est-sfs/package.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  gsl,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "est-sfs";
+-  version = "2.03";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/est-usfs/${pname}-release-${version}.tar.gz";
+-    sha256 = "1hvamrgagz0xi89w8qafyd9mjrdpyika8zm22drddnjkp4sdj65n";
+-  };
+-
+-  buildInputs = [ gsl ];
+-
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/doc/${pname}
+-    cp est-sfs $out/bin
+-    cp est-sfs-documentation.pdf $out/share/doc/${pname}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://sourceforge.net/projects/est-usfs";
+-    description = "Estimate the unfolded site frequency spectrum and ancestral states";
+-    mainProgram = "est-sfs";
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.bzizou ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 80aaf47901f0..ee4cf78a04be 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -620,6 +620,8 @@ mapAliases {
+ 
+   erlang_language_platform = throw "erlang_language_platform has been renamed erlang-language-platform"; # added 2025-04-04
+ 
++  est-sfs = throw "'est-sfs' has been removed as it was unmaintained in Nixpkgs"; # Added 2025-05-18
++
+   ethabi = throw "ethabi has been removed due to lack of maintainence upstream and no updates in Nixpkgs"; # Added 2024-07-16
+   eww-wayland = lib.warnOnInstantiate "eww now can build for X11 and wayland simultaneously, so `eww-wayland` is deprecated, use the normal `eww` package instead." eww;
+ 

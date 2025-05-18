@@ -1,31 +1,21 @@
-From: "aleksana" <me@aleksana.moe>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluffychat: add aleksana to maintainers
-Date: Sun, 18 May 2025 14:39:26 +0000
-Message-ID: <408418.patch.341df29b3aed@nixpkgs.nixlore.dev>
-In-Reply-To: <408418@nixpkgs.nixlore.dev>
-References: <408418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: remove left-over stats.json
+Date: Sun, 18 May 2025 14:39:54 +0000
+Message-ID: <408411.r2849008005@nixpkgs.nixlore.dev>
+In-Reply-To: <408411@nixpkgs.nixlore.dev>
+References: <408411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408418/commits/341df29b3aed2ee8eb6d65a36331da287402c90a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408411#pullrequestreview-2849008005
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97e834870b1b242a5c68dfce54caa66fde9ded8d)
----
- pkgs/by-name/fl/fluffychat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-index 23eeca8e343e..3a5f6e756fb6 100644
---- a/pkgs/by-name/fl/fluffychat/package.nix
-+++ b/pkgs/by-name/fl/fluffychat/package.nix
-@@ -49,6 +49,7 @@ flutter327.buildFlutterApplication (
-       maintainers = with maintainers; [
-         mkg20001
-         tebriel
-+        aleksana
-       ];
-       platforms = [
-         "x86_64-linux"
+> This helps my work on restructuring the combine/comparison steps to squeeze out a bit more performance.
+
+Excellent.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

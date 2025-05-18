@@ -1,17 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 39.264.0 -> 40.14.4
-Date: Sun, 18 May 2025 11:44:45 +0000
-Message-ID: <405395.r2848912337@nixpkgs.nixlore.dev>
-In-Reply-To: <405395@nixpkgs.nixlore.dev>
-References: <405395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_image: 1.2.12-unstable-2025-02-13 -> 1.2.12-unstable-2025-04-27
+Date: Sun, 18 May 2025 13:44:13 +0000
+Message-ID: <405412.c2888999699@nixpkgs.nixlore.dev>
+In-Reply-To: <405412@nixpkgs.nixlore.dev>
+References: <405412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405395#pullrequestreview-2848912337
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405412#issuecomment-2888999699
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This needs a release note in the 25.11 release notes :)
+According to https://github.com/libsdl-org/SDL_image/compare/74e8d577216e3c3a969e67b68b2e4769fcbf8fdd...a5eac02dacd8a8940ffccd1b8d0783c0b5f8ec7d, only a single commit happened. The commit is a backport from SDL2 and looks fine.

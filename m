@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpm-cmake: 0.41.0 -> 0.42.0
-Date: Sun, 18 May 2025 20:37:33 +0000
-Message-ID: <408494.patch.48519415ce26@nixpkgs.nixlore.dev>
-In-Reply-To: <408494@nixpkgs.nixlore.dev>
-References: <408494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr: 128.10.0esr -> 128.10.1esr
+Date: Sun, 18 May 2025 20:40:19 +0000
+Message-ID: <408456.c2889201165@nixpkgs.nixlore.dev>
+In-Reply-To: <408456@nixpkgs.nixlore.dev>
+References: <408456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408494/commits/48519415ce26595fcb84041628050089f5a45a93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408456#issuecomment-2889201165
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpm-cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cp/cpm-cmake/package.nix b/pkgs/by-name/cp/cpm-cmake/package.nix
-index 88ac9bf9c9b9..8fac7bd37c96 100644
---- a/pkgs/by-name/cp/cpm-cmake/package.nix
-+++ b/pkgs/by-name/cp/cpm-cmake/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cpm-cmake";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "cpm-cmake";
-     repo = "cpm.cmake";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sQHDZD2/BBlBXlPeY094dNkJNw+CF00FBvezYA5zxXg=";
-+    hash = "sha256-IA13qA/b+owlrqbVAkhd4rS98/XB5RNONiJaPwjDm+A=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408456`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- eyewitness
+- firefox-esr-unwrapped (firefox-esr-128-unwrapped)
+- firefox-esr-unwrapped.debug (firefox-esr-128-unwrapped.debug)
+- firefox-esr-unwrapped.symbols (firefox-esr-128-unwrapped.symbols)

@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
-Date: Sun, 18 May 2025 01:07:21 +0000
-Message-ID: <400351.c2888688458@nixpkgs.nixlore.dev>
-In-Reply-To: <400351@nixpkgs.nixlore.dev>
-References: <400351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.4.4 -> 8.4.5, mysql-shell-innovation: 9.2.0 -> 9.3.0
+Date: Sun, 18 May 2025 08:59:03 +0000
+Message-ID: <400229.c2888868219@nixpkgs.nixlore.dev>
+In-Reply-To: <400229@nixpkgs.nixlore.dev>
+References: <400229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#issuecomment-2888688458
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229#issuecomment-2888868219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the release notes so it's for 25.11
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5479

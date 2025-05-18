@@ -1,108 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] teams-for-linux: 1.13.1 -> 2.0.7
-Date: Sun, 18 May 2025 14:46:19 +0000
-Message-ID: <408422.patch.a8f399fe8df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] teams-for-linux: 2.0.7 -> 2.0.8
+Date: Sun, 18 May 2025 14:46:20 +0000
+Message-ID: <408422.patch.cefc3e2eb37b@nixpkgs.nixlore.dev>
 In-Reply-To: <408422@nixpkgs.nixlore.dev>
 References: <408422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408422/commits/a8f399fe8df2ae4c2519bb4f3efbe7b9efd9bffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408422/commits/cefc3e2eb37b2ee615cd2c3726fc630615048c1e
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf15a7a0041032a4b9153152377ac8d79b12391b)
+(cherry picked from commit ba9ea537e6de458cae7d0ba4d811d1a71ada9cbe)
 ---
- pkgs/by-name/te/teams-for-linux/package.nix | 45 +++++++++++++--------
- 1 file changed, 28 insertions(+), 17 deletions(-)
+ pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 88d3634b3af8..6168aca7e874 100644
+index 6168aca7e874..8f3eeb84f0ab 100644
 --- a/pkgs/by-name/te/teams-for-linux/package.nix
 +++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -5,26 +5,27 @@
-   fetchFromGitHub,
-   alsa-utils,
-   copyDesktopItems,
--  electron_34,
-+  electron_35,
-   makeDesktopItem,
-   makeWrapper,
-   nix-update-script,
-   versionCheckHook,
-+  vulkan-loader,
-   which,
- }:
+@@ -16,16 +16,16 @@
  
  buildNpmPackage rec {
    pname = "teams-for-linux";
--  version = "1.13.1";
-+  version = "2.0.7";
+-  version = "2.0.7";
++  version = "2.0.8";
  
    src = fetchFromGitHub {
      owner = "IsmaelMartinez";
      repo = "teams-for-linux";
      tag = "v${version}";
--    hash = "sha256-0u5UyhRSa4gsLVQLctWMZe/oE8l9jrwCzkPtLWv2xlo=";
-+    hash = "sha256-w7KY7qxsK512YuLw0Ms+kIsuDTou+ZvJ9wPGJx4fbt0=";
+-    hash = "sha256-w7KY7qxsK512YuLw0Ms+kIsuDTou+ZvJ9wPGJx4fbt0=";
++    hash = "sha256-w5Mnn1L1qr8IrLx9IpZoiMd74qD8Gf7ODvtgApp71cQ=";
    };
  
--  npmDepsHash = "sha256-BHz1+pd88TDfTXtG0gl5kYiDeG/M94pYdpPtwBrBYzQ=";
-+  npmDepsHash = "sha256-oTS+ylkTf3a0B0pP1aEyxdTR4KL5gk8u+scEWZwyrwg=";
+-  npmDepsHash = "sha256-oTS+ylkTf3a0B0pP1aEyxdTR4KL5gk8u+scEWZwyrwg=";
++  npmDepsHash = "sha256-sUdWzVe9FbC9ayj4UrdAAGC3QbmDSSnFaVrROG6Jxjo=";
  
    nativeBuildInputs = [
      makeWrapper
-@@ -39,21 +40,31 @@ buildNpmPackage rec {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-   };
- 
--  buildPhase = ''
--    runHook preBuild
-+  makeCacheWritable = true;
- 
--    cp -r ${electron_34.dist} electron-dist
--    chmod -R u+w electron-dist
-+  buildPhase =
-+    ''
-+      runHook preBuild
- 
--    npm exec electron-builder -- \
--        --dir \
--        -c.npmRebuild=true \
--        -c.asarUnpack="**/*.node" \
--        -c.electronDist=electron-dist \
--        -c.electronVersion=${electron_34.version}
-+      cp -r ${electron_35.dist} electron-dist
-+      chmod -R u+w electron-dist
-+    ''
-+    # Electron builder complains about symlink in electron-dist
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      rm electron-dist/libvulkan.so.1
-+      cp ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 electron-dist
-+    ''
-+    + ''
-+
-+      npm exec electron-builder -- \
-+          --dir \
-+          -c.npmRebuild=true \
-+          -c.asarUnpack="**/*.node" \
-+          -c.electronDist=electron-dist \
-+          -c.electronVersion=${electron_35.version}
- 
--    runHook postBuild
--  '';
-+      runHook postBuild
-+    '';
- 
-   installPhase =
-     ''
-@@ -72,7 +83,7 @@ buildNpmPackage rec {
-       popd
- 
-       # Linux needs 'aplay' for notification sounds
--      makeWrapper '${lib.getExe electron_34}' "$out/bin/teams-for-linux" \
-+      makeWrapper '${lib.getExe electron_35}' "$out/bin/teams-for-linux" \
-         --prefix PATH : ${
-           lib.makeBinPath [
-             alsa-utils

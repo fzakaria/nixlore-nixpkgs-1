@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes: rework highlights section
-Date: Sun, 18 May 2025 10:36:58 +0000
-Message-ID: <408325.r2848877452@nixpkgs.nixlore.dev>
-In-Reply-To: <408325@nixpkgs.nixlore.dev>
-References: <408325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: add patch to fix build on x86_64-darwin
+Date: Sun, 18 May 2025 10:37:09 +0000
+Message-ID: <408217.c2888913405@nixpkgs.nixlore.dev>
+In-Reply-To: <408217@nixpkgs.nixlore.dev>
+References: <408217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408325#pullrequestreview-2848877452
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408217#issuecomment-2888913405
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers aside from a small typo, pointed out in the appropriate comment.
+> I don't think the failures from the nixpkgs-review are related, but anyone feel free to comment if they are.
+
+Yeah, I think the failures are due to `sandbox = true`.

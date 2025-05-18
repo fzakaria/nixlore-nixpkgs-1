@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] text-engine: 0.1.1 -> 0.1.1-unstable-2024-09-16
-Date: Sun, 18 May 2025 10:13:14 +0000
-Message-ID: <408034.merged.1747563194@nixpkgs.nixlore.dev>
-In-Reply-To: <408034@nixpkgs.nixlore.dev>
-References: <408034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amazon-image: remove amazon tag
+Date: Sun, 18 May 2025 10:17:24 +0000
+Message-ID: <408007.c2888903839@nixpkgs.nixlore.dev>
+In-Reply-To: <408007@nixpkgs.nixlore.dev>
+References: <408007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408034
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408007#issuecomment-2888903839
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 73eeda0809d9fcdbdd8c078c6a93c27d006ad5b8.
+https://github.com/NixOS/nixpkgs/pull/408317

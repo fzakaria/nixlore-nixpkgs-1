@@ -1,50 +1,38 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bottles: update patches, add `gamemode` to `propagatedBuildInputs`
-Date: Sun, 18 May 2025 17:32:30 +0000
-Message-ID: <408450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bottles: update `remove-unsupported-warning.patch`
+Date: Sun, 18 May 2025 17:32:31 +0000
+Message-ID: <408450.patch.400b8c420cec@nixpkgs.nixlore.dev>
+In-Reply-To: <408450@nixpkgs.nixlore.dev>
+References: <408450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408450/commits/400b8c420cec2c5127163249d2e97177599f9199
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`remove-unsupported-warning.patch` was not updated in the last bump, bottles won't compile if `removeWarningPopup = true` is used.
-
-I also added an explanation in the popup on how to disable it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../remove-unsupported-warning.patch                 | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408450
-base-commit: 6d5b860501d59fc9ab1eade18cfe70419f71b8df
+diff --git a/pkgs/by-name/bo/bottles-unwrapped/remove-unsupported-warning.patch b/pkgs/by-name/bo/bottles-unwrapped/remove-unsupported-warning.patch
+index ed0ba631d3a7..1f343ff174d6 100644
+--- a/pkgs/by-name/bo/bottles-unwrapped/remove-unsupported-warning.patch
++++ b/pkgs/by-name/bo/bottles-unwrapped/remove-unsupported-warning.patch
+@@ -1,10 +1,8 @@
+-diff --git a/bottles/frontend/windows/main_window.py b/bottles/frontend/windows/main_window.py
+-index 79bf0d72..e37ca43e 100644
+---- a/bottles/frontend/windows/main_window.py
+-index 79bf0d72..e37ca43e 100644
+---- a/bottles/frontend/windows/main_window.py
+-+++ b/bottles/frontend/windows/main_window.py
+-@@ -104,29 +104,15 @@ class MainWindow(Adw.ApplicationWindow):
++diff --git a/bottles/frontend/windows/window.py b/bottles/frontend/windows/window.py
++index 802b08b5..c4cada1d 100644
++--- a/bottles/frontend/windows/window.py
+++++ b/bottles/frontend/windows/window.py
++@@ -102,29 +102,15 @@ class BottlesWindow(Adw.ApplicationWindow):
+  
+              def response(dialog, response, *args):
+                  if response == "close":

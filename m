@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix `dev` output
-Date: Sun, 18 May 2025 18:19:52 +0000
-Message-ID: <408454.r2849058760@nixpkgs.nixlore.dev>
-In-Reply-To: <408454@nixpkgs.nixlore.dev>
-References: <408454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] nodejs_20: 20.19.1 -> 20.19.2
+Date: Sun, 18 May 2025 18:21:48 +0000
+Message-ID: <408438.merged.1747592508@nixpkgs.nixlore.dev>
+In-Reply-To: <408438@nixpkgs.nixlore.dev>
+References: <408438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408454#pullrequestreview-2849058760
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408438
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM and I don't see how this could break anything.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into staging-24.11 as 4a88dfe5c87e453635e6344de70300eb2ad68de3.

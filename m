@@ -1,36 +1,48 @@
 From: "Liam Hupfer" <liam@hpfr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] guix: Fix guile-ssh library load
-Date: Sun, 18 May 2025 23:55:01 +0000
-Message-ID: <408558.patch.8892a5dcb6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] guix: Fix guile-ssh detection
+Date: Sun, 18 May 2025 23:55:02 +0000
+Message-ID: <408558.patch.f4ad89e41e84@nixpkgs.nixlore.dev>
 In-Reply-To: <408558@nixpkgs.nixlore.dev>
 References: <408558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408558/commits/8892a5dcb6b19b304f6d1aa1dc2b0b3fba3e5b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408558/commits/f4ad89e41e840d43f75ccfb59d98772fde953eed
 X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guile-ssh ships with a foreign library loaded at runtime. Most Guile
-modules using foreign libraries template the location and substitute an
-absolute path at configure time, but guile-ssh currently does not. Set
-GUILE_EXTENSIONS_PATH in the wrapper so Guix can dlopen libguile-ssh.so.
+See the upstream patch commit message. guile-ssh 0.18 inadvertently
+changed the make-session API in a way that broke Guix’s configure-time
+version check. This means Guix was built without guile-ssh support since
+the guile-ssh upgrade, but ‘guix offload’ was broken anyway due to the
+dlopen issue fixed in the previous commit.
 ---
- pkgs/by-name/gu/guix/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/gu/guix/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-index feb26b3ea606..88d0c5ba4a5a 100644
+index 88d0c5ba4a5a..9e750cce8792 100644
 --- a/pkgs/by-name/gu/guix/package.nix
 +++ b/pkgs/by-name/gu/guix/package.nix
-@@ -146,7 +146,8 @@ stdenv.mkDerivation rec {
-     for f in $out/bin/*; do
+@@ -71,6 +71,11 @@ stdenv.mkDerivation rec {
+       patch = "security/0102-daemon-Sanitize-successful-build-outputs-prior-to-ex.patch";
+       hash = "sha256-mOnlYtpIuYL+kDvSNuXuoDLJP03AA9aI2ALhap+0NOM=";
+     })
++    (fetchpatch {
++      name = "fix-guile-ssh-detection.patch";
++      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=b8a45bd0473ab2ba9b96b7ef429a557ece9bf06c";
++      hash = "sha256-oYkgM694qPK8kqgxatkr4fj/GL73ozTNQADNyDeU6WY=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -147,7 +152,7 @@ stdenv.mkDerivation rec {
        wrapProgram $f \
          --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
--        --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
-+        --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH" \
-+        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions:$GUILE_EXTENSIONS_PATH"
+         --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH" \
+-        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions:$GUILE_EXTENSIONS_PATH"
++        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions"
      done
    '';
  

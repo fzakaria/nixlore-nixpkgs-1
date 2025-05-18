@@ -1,40 +1,45 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.5.1 -> 1.5.2
-Date: Sun, 18 May 2025 15:27:54 +0000
-Message-ID: <408389.r2849022565@nixpkgs.nixlore.dev>
-In-Reply-To: <408389@nixpkgs.nixlore.dev>
-References: <408389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i18n: Add charset related settings
+Date: Sun, 18 May 2025 15:29:03 +0000
+Message-ID: <408307.c2889054270@nixpkgs.nixlore.dev>
+In-Reply-To: <408307@nixpkgs.nixlore.dev>
+References: <408307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408389#pullrequestreview-2849022565
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408307#issuecomment-2889054270
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What happens if I set this?
+> 
+> ```
+> i18n.extraLocaleSettings.LC_TIME = "de_DE.UTF-8";
+> i18n.localeCharsets.LC_TIME = "ISO-8859-15";
+> ```
+> 
+> As far as I can tell it won't fail eval, but it will probably fail to apply properly at runtime.
+
+Nice example. It correctly fails (build, not eval) with:
 
 ```
-[obs-vkcapture] Texture GL_RGBA 2560x1440
-[obs-vkcapture] ------------------ opengl capture started ------------------
+       > Error: unsupported locales detected:
+       > de_DE.UTF-8/ISO-8859-15 \
 ```
+
+Whereas this doesn't fail:
+
+```nix
+        i18n = {
+          defaultLocale = "en_US.UTF-8";
+          extraLocaleSettings = {
+            LC_TIME = "de_DE";
+          };
+          localeCharsets = {
+            LC_TIME = "ISO-8859-1";
+          };
+        };
 ```
-[obs-vkcapture] Texture VK_FORMAT_B8G8R8A8_UNORM 500x500
-[obs-vkcapture] ------------------ vulkan capture started ------------------
-```
-Showing on OBS as expected.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408389`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-vkcapture
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+NOTE also that I had to switch to `8859-1` != `8859-15`. The above is now part of `nixosTests.i18n`.

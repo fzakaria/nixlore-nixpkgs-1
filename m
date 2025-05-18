@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.266 -> 3.0.273
-Date: Sun, 18 May 2025 11:27:10 +0000
-Message-ID: <399764.merged.1747567630@nixpkgs.nixlore.dev>
-In-Reply-To: <399764@nixpkgs.nixlore.dev>
-References: <399764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-04-08 -> 2.0.0-unstable-2025-05-13
+Date: Sun, 18 May 2025 13:32:28 +0000
+Message-ID: <399670.c2888992841@nixpkgs.nixlore.dev>
+In-Reply-To: <399670@nixpkgs.nixlore.dev>
+References: <399670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399670#issuecomment-2888992841
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f96ba8860dee36b03d0e0e4ed79596f44d7f8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399670`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sioyek

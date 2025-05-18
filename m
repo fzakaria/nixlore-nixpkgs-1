@@ -1,36 +1,20 @@
-From: "Martin Madsen" <mj@factbird.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorbis-tools: remove patch applied upstream
-Date: Sun, 18 May 2025 11:57:32 +0000
-Message-ID: <408355.patch.c529a88fcce2@nixpkgs.nixlore.dev>
-In-Reply-To: <408355@nixpkgs.nixlore.dev>
-References: <408355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] home-assistant-custom-components.dwd: 2024.11.0 -> 2025.5.0
+Date: Sun, 18 May 2025 11:57:45 +0000
+Message-ID: <408356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408355/commits/c529a88fcce23f8114c9a28b16bee408e59fa0b0
-X-GitHub-Login: martinjlowm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/vorbis-tools/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408115.
 
-diff --git a/pkgs/applications/audio/vorbis-tools/default.nix b/pkgs/applications/audio/vorbis-tools/default.nix
-index 8ff65cef581d..2632fafb6751 100644
---- a/pkgs/applications/audio/vorbis-tools/default.nix
-+++ b/pkgs/applications/audio/vorbis-tools/default.nix
-@@ -22,13 +22,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-of493Gd3vc6/a3l+ft/gQ3lUskdW/8yMa4FrY+BGDd4=";
-   };
- 
--  # ld64 on darwin doesn't support nested archives and as the nested lib
--  # (libbase64.a) is not required to build so leave it out
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace share/Makefile.am \
--      --replace-fail libpicture_a_LIBADD '#libpicture_a_LIBADD'
--  '';
--
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408356
+base-commit: dd4dcc6ef12ec9d9b571f4eb32490d1318f83092

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/signald, signald, signaldctl, purple-signald: drop
-Date: Sun, 18 May 2025 19:45:46 +0000
-Message-ID: <407959.c2889175016@nixpkgs.nixlore.dev>
-In-Reply-To: <407959@nixpkgs.nixlore.dev>
-References: <407959@nixpkgs.nixlore.dev>
+Subject: Re: dolphin-emu: netplay cannot be used with regular linux builds as revision does not match
+Date: Sun, 18 May 2025 21:13:48 +0000
+Message-ID: <408037.closed.1747602828@nixpkgs.nixlore.dev>
+In-Reply-To: <408037@nixpkgs.nixlore.dev>
+References: <408037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959#issuecomment-2889175016
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408037
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408483
+Closed.

@@ -1,76 +1,50 @@
-From: "networkException" <git@nwex.de>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] create-react-app: drop
-Date: Sun, 18 May 2025 03:41:02 +0000
-Message-ID: <408235.patch.6e9a0f103ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <408235@nixpkgs.nixlore.dev>
-References: <408235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox{,-bin}-unwrapped: 138.0.3 -> 138.0.4
+Date: Sun, 18 May 2025 03:41:32 +0000
+Message-ID: <408236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408235/commits/6e9a0f103ad7afcb4d582a860e4d67808cd789b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408236
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tool was only meant to create new projects and has
-since been deprecated upstream.
+Release notes: https://www.mozilla.org/en-US/firefox/138.0.4/releasenotes/
 
-(cherry picked from commit e3b9e54d07acac6e72dbcede4e5a5b61d80e7ef7)
+Security advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2025-36/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/cr/create-react-app/package.nix | 34 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- 2 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/cr/create-react-app/package.nix
 
-diff --git a/pkgs/by-name/cr/create-react-app/package.nix b/pkgs/by-name/cr/create-react-app/package.nix
-deleted file mode 100644
-index 2a2d2172d9f4..000000000000
---- a/pkgs/by-name/cr/create-react-app/package.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  buildNpmPackage,
--  fetchFromGitHub,
--}:
--
--buildNpmPackage rec {
--  pname = "create-react-app";
--  version = "5.0.1";
--
--  src = fetchFromGitHub {
--    owner = "facebook";
--    repo = "create-react-app";
--    rev = "v${version}";
--    hash = "sha256-nUvJRxBZ98ogSkbw8ciFYtZRQNFD6pLThoEjeDMcGm0=";
--  };
--
--  npmDepsHash = "sha256-diGu53lJi+Fs7pTAQGCXoDtP7YyKZLIN/2Wo+e1Mzc4=";
--
--  env.PUPPETEER_SKIP_DOWNLOAD = true;
--
--  npmWorkspace = "packages/create-react-app";
--
--  dontNpmBuild = true;
--
--  meta = {
--    changelog = "https://github.com/facebook/create-react-app/blob/${src.rev}/CHANGELOG.md";
--    description = "Create React apps with no build configuration";
--    homepage = "https://github.com/facebook/create-react-app";
--    license = lib.licenses.mit;
--    mainProgram = "create-react-app";
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 736cf0d42ceb..f9df7d029f3b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -462,6 +462,7 @@ mapAliases {
-   containerpilot = throw "'containerpilot' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-09
-   crack_attack = throw "'crack_attack' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
-   crackmapexec = throw "'crackmapexec' has been removed as it was unmaintained. Use 'netexec' instead"; # 2024-08-11
-+  create-react-app = throw "'create-react-app' has been removed as it was deprecated. Upstream suggests using a framework for React."; # Added 2025-05-17
-   critcl = tclPackages.critcl; # Added 2024-10-02
-   crunchy-cli = throw "'crunchy-cli' was sunset, see <https://github.com/crunchy-labs/crunchy-cli/issues/362>"; # Added 2025-03-26
-   cudaPackages_10_0 = throw "CUDA 10.0 has been removed from Nixpkgs, as it is unmaintained upstream and depends on unsupported compilers"; # Added 2024-11-20
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408236
+base-commit: b64f075d6029976ff4ab3794801a497029e75e8b

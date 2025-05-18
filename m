@@ -1,19 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{nix-gc, nix-optimise}: allow dates to be a list or str
-Date: Sun, 18 May 2025 10:38:29 +0000
-Message-ID: <405219.r2848886176@nixpkgs.nixlore.dev>
-In-Reply-To: <405219@nixpkgs.nixlore.dev>
-References: <405219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darling-dmg: fix compilation
+Date: Sun, 18 May 2025 11:34:06 +0000
+Message-ID: <405507.c2888936955@nixpkgs.nixlore.dev>
+In-Reply-To: <405507@nixpkgs.nixlore.dev>
+References: <405507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405219#pullrequestreview-2848886176
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405507#issuecomment-2888936955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #408343

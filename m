@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.solis-sensor: 3.9.2 -> 3.11.0
-Date: Sun, 18 May 2025 02:28:20 +0000
-Message-ID: <408223.patch.444d10e7b5d4@nixpkgs.nixlore.dev>
-In-Reply-To: <408223@nixpkgs.nixlore.dev>
-References: <408223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: add patch to fix build on x86_64-darwin
+Date: Sun, 18 May 2025 02:35:41 +0000
+Message-ID: <408217.rc2094322700@nixpkgs.nixlore.dev>
+In-Reply-To: <408217.patch.830ae2b830d6@nixpkgs.nixlore.dev>
+References: <408217@nixpkgs.nixlore.dev> <408217.patch.830ae2b830d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408223/commits/444d10e7b5d4912d8b289a8c130fdf4701581e92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408217#discussion_r2094322700
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/solis-sensor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+> @@ -31,7 +31,11 @@ buildGoModule rec {
+>      hash = "sha256-TNknN4Wr+SWuYWRQmfH7Xjih5WdoSC+ky70Zru1ODsw=";
+>    };
+>  
+> -  vendorHash = "sha256-ms8mHUd6AxYW/OHwwad/34rx082xDK1lh6FIvFshIHM=";
+> +  patches = [
+> +    ./purego-update.patch
+> +  ];
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-index 577f5add7df8..121691f5f577 100644
---- a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "hultenvp";
-   domain = "solis";
--  version = "3.9.2";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "hultenvp";
-     repo = "solis-sensor";
-     rev = "v${version}";
--    hash = "sha256-BtR5Obtme0s9kIsEHZ8txTy4LF4XJ4WLXl1/or3S8Vo=";
-+    hash = "sha256-PZoqS/klq58opqXofgYy7HsCQu/g4Nj60U09JSXTtMY=";
-   };
- 
-   dependencies = [ aiofiles ];
+```suggestion
+  patches = [
+    # TODO: remove after updating to 1.69.3
+    ./purego-update.patch
+  ];
+```

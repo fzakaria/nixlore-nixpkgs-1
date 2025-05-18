@@ -1,19 +1,22 @@
 From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
-Date: Sun, 18 May 2025 08:49:00 +0000
-Message-ID: <402019.c2888863841@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 09:07:12 +0000
+Message-ID: <402019.c2888873110@nixpkgs.nixlore.dev>
 In-Reply-To: <402019@nixpkgs.nixlore.dev>
 References: <402019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#issuecomment-2888863841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#issuecomment-2888873110
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nope! These are different packages and should keep their separate commits. The individual commits for each package probably should be squashed into one commit per package, but this is no means a requirement. See https://github.com/NixOS/nixpkgs/issues/347586
+There are additional points. IMHO I'd split the definition into multiple subpackages:
+- `depthai-core-minimal` (OpenCV without GTK support, optional CMake flags turned off)
+- `depthai-core` (OpenCV with GTK support, more CMake flags turned on)
+- `depthai-core-full` (turn on examples and tests, for C++ and Python)
 
-Agreed on that.
+Also there are tests but they require HW attached or available on either the USB or network. Therefore they can't be just enabled and executed as part of the derivation, right? Or is there as it's similar to GPU as they are also not available in the sandbox environment but do have test suites.
 
-Well meant just per package as each has several changes so that there's just one `depthai-core` and another for `depthai-data`. IMHO I don't see benefit in keeping both the `alpha14` and `alpha15` versions as there are alpha.
+If so could set up hardware to run the tests to see if everything is working (I just use subset of the DAI features that in my case so far work).

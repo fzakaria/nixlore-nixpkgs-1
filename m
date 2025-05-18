@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.4.4 ->4.5.0
-Date: Sun, 18 May 2025 19:34:54 +0000
-Message-ID: <408477.merged.1747596894@nixpkgs.nixlore.dev>
-In-Reply-To: <408477@nixpkgs.nixlore.dev>
-References: <408477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: mark as big-paralllel
+Date: Sun, 18 May 2025 19:35:16 +0000
+Message-ID: <408472.c2889169637@nixpkgs.nixlore.dev>
+In-Reply-To: <408472@nixpkgs.nixlore.dev>
+References: <408472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408477
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408472#issuecomment-2889169637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddd3b4c6c1d5fa1d3610951b9992ae003178d36f.
+Successfully created backport PR for `release-25.05`:
+- #408478

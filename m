@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_displaycal:_3.9.15_=E2=86=92_3.9.16?=
-Date: Sun, 18 May 2025 11:38:18 +0000
-Message-ID: <406203.merged.1747568298@nixpkgs.nixlore.dev>
-In-Reply-To: <406203@nixpkgs.nixlore.dev>
-References: <406203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.9.0 -> 2.12.0
+Date: Sun, 18 May 2025 11:43:47 +0000
+Message-ID: <406496.c2888940978@nixpkgs.nixlore.dev>
+In-Reply-To: <406496@nixpkgs.nixlore.dev>
+References: <406496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406203
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406496#issuecomment-2888940978
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f17d4dbb3e17798c288326df6902a9ba46eb0a2.
+I would prefer #403844 to be merged so the package has a maintainer again.

@@ -1,29 +1,23 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Sat, 17 May 2025 19:51:07 +0000
-Message-ID: <404027.rc2094197717@nixpkgs.nixlore.dev>
-In-Reply-To: <404027.rc2094104412@nixpkgs.nixlore.dev>
-References: <404027@nixpkgs.nixlore.dev> <404027.rc2094104412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles-unwrapped: 51.17 -> 51.21
+Date: Sun, 18 May 2025 06:39:27 +0000
+Message-ID: <403938.c2888807450@nixpkgs.nixlore.dev>
+In-Reply-To: <403938@nixpkgs.nixlore.dev>
+References: <403938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2094197717
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403938#issuecomment-2888807450
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    perl
-> +    pgWithExtensions
-> +    python3
-> +    python3Packages.build
-> +    readline
-> +    sqlite
-> +    zlib
-> +  ];
-
-> Are there any features for omnigres unlocked that way? Is performance better?
-
-I'll leave that question to @yrashk
+After the update I'm unable to lanch any bottle, any ideas ?
+```
+Traceback (most recent call last):
+  File "/nix/store/32lhm54bdmacf5g7cc1ra6sh1k2pv4r3-bottles-unwrapped-51.21/share/bottles/bottles/frontend/views/list.py", line 116, in show_details
+    self.window.page_details.view_preferences.update_combo_components()
+  File "/nix/store/32lhm54bdmacf5g7cc1ra6sh1k2pv4r3-bottles-unwrapped-51.21/share/bottles/bottles/frontend/views/bottle_preferences.py", line 381, in update_combo_components
+    self.combo_runner.handler_block_by_func(self.__set_runner)
+TypeError: nothing connected to <bound method PreferencesView.__set_runner of <bottle_preferences.PreferencesView object at 0x7fbc2a2cc140 (DetailsPreferences at 0x21cbc220)>>
+```

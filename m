@@ -1,15 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into nerdlog
-Date: Sun, 18 May 2025 08:33:04 +0000
-Message-ID: <408290.patch.19d64621d6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <408290@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev>
+Subject: Re: podman: broken on x86_64-darwin
+Date: Sun, 18 May 2025 08:36:17 +0000
+Message-ID: <408192.c2888858163@nixpkgs.nixlore.dev>
+In-Reply-To: <408192@nixpkgs.nixlore.dev>
+References: <408192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290/commits/19d64621d6ab5c16fc807aa41d4d849981b687ca
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408192#issuecomment-2888858163
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 19d64621d6ab5c16fc807aa41d4d849981b687ca is a merge and has no patch of its own.]
+https://cache.nixos.org/log/0iq7dqcxfyxwzrqv7g86hnmx8sddwz0z-podman-5.4.1.drv

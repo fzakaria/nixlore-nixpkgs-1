@@ -1,15 +1,15 @@
-From: "youwen5" <youwen5@users.noreply.github.com>
+From: "jab" <jab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprslidr: init at 0-unstable-2025-05-16
-Date: Sun, 18 May 2025 20:03:41 +0000
-Message-ID: <407819.c2889183555@nixpkgs.nixlore.dev>
-In-Reply-To: <407819@nixpkgs.nixlore.dev>
-References: <407819@nixpkgs.nixlore.dev>
+Subject: Re: Package request: git-jump
+Date: Sun, 18 May 2025 20:18:47 +0000
+Message-ID: <407733.c2889190695@nixpkgs.nixlore.dev>
+In-Reply-To: <407733@nixpkgs.nixlore.dev>
+References: <407733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407819#issuecomment-2889183555
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407733#issuecomment-2889190695
+X-GitHub-Login: jab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I am not really sure whether this is an issue with hyprslidr or my packaging.
+I'm not a git-jump user myself. I requested this package on behalf of others I know who wanted an easy way to install git-jump via nix. I'll ask if they're interested in maintaining this, but meanwhile anyone else who is interested should feel free to jump on this.

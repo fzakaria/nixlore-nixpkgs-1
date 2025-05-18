@@ -1,16 +1,28 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles-unwrapped: 51.17 -> 51.21
-Date: Sun, 18 May 2025 15:53:14 +0000
-Message-ID: <403938.c2889066950@nixpkgs.nixlore.dev>
-In-Reply-To: <403938@nixpkgs.nixlore.dev>
-References: <403938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] anki: add withAddons
+Date: Sun, 18 May 2025 16:22:07 +0000
+Message-ID: <404045.r2849036047@nixpkgs.nixlore.dev>
+In-Reply-To: <404045@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403938#issuecomment-2889066950
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#pullrequestreview-2849036047
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to run existing battle.net bottle, I've also tried to create it from scratch, same issue. Runners look good.
-Bottles are launched from nix-shell, I' haven't configured anything special, this is on NixOS machine with basic hyprland setup, 51.17 worked fine.
+Approved.
+
+I like this a lot, thank you!
+The code all makes sense, and using it for a couple of the addons I have installed on my anki worked great :smile:
+
+I also think the set of addons packaged here (most notably ankiconnect) seems like a reasonable set.
+
+Feel free to add yourself as a reviewer to the anki package too if you want btw.
+
+I think my only other sorta idle observation is that `home-manager` could have an `anki` module that actually installs the files to the user's home directory, which seems like it could accomplish a similar thing to this without needing a patch.
+
+We've got plenty of prior art for things like this in nixpkgs though, and if it were just in home-manager, it'd feel weird to add addons into the nixpkgs tree, so I feel like having it here definitely makes sense.
+
+Reviewed-by: euank <euank@users.noreply.github.com>

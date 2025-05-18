@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.16.0-rc.1 -> 0.16.0-dev.2
-Date: Sun, 18 May 2025 01:37:52 +0000
-Message-ID: <408163.c2888698500@nixpkgs.nixlore.dev>
-In-Reply-To: <408163@nixpkgs.nixlore.dev>
-References: <408163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.eisa01.undoredo: 0-unstable-2025-05-08 -> 25-09-2023-unstable-2025-05-14
+Date: Sun, 18 May 2025 01:41:17 +0000
+Message-ID: <408153.c2888699544@nixpkgs.nixlore.dev>
+In-Reply-To: <408153@nixpkgs.nixlore.dev>
+References: <408153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408163#issuecomment-2888698500
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408153#issuecomment-2888699544
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is. Weird.
+Version number is wrong, superceded by https://github.com/NixOS/nixpkgs/pull/406976

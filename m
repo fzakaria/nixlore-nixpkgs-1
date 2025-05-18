@@ -1,19 +1,38 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trgui-ng: init at 1.4.0-unstable-2025-05-18
+Subject: [PATCH 1/2] firefox-unwrapped: 138.0.3 -> 138.0.4
 Date: Sun, 18 May 2025 03:41:33 +0000
-Message-ID: <408232.c2888745390@nixpkgs.nixlore.dev>
-In-Reply-To: <408232@nixpkgs.nixlore.dev>
-References: <408232@nixpkgs.nixlore.dev>
+Message-ID: <408236.patch.8d9cdf2f6c0c@nixpkgs.nixlore.dev>
+In-Reply-To: <408236@nixpkgs.nixlore.dev>
+References: <408236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408232#issuecomment-2888745390
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408236/commits/8d9cdf2f6c0c16cba869d5dd093dcec2d014e1c7
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I wanted to build a `-web` variant for use with `TRANSMISSION_WEB_HOME`, but I'll leave that work to somebody else.~~
+Release-notes: https://www.mozilla.org/en-US/firefox/138.0.4/releasenotes/
+Security-advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2025-36/
+Fixes: CVE-2025-4920, CVE-2025-4921
+---
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-EDIT: done in the second commit, as `trgui-ng.passthru.frontend`. Not sure whether to expose e.g: `trgui-ng-web` as a top-level attribute for easier discovery.
-
-EDIT2: I've done just that in the third commit.
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 1511870a6dc6..7e728b48ad45 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "138.0.3";
++  version = "138.0.4";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "0f1c8ee05bec465b55429c18d788856574c5b2e31d911f15f76d31c00de84d8b8681961799c4101cd1540bd228afd201a4b59fd7c9a88918695040965b9dc0f1";
++    sha512 = "64d80456da8df27d7eeed7eb20c35fcf213bc948eb48739b6101e2c476ea9a9133da928477a79683c96c160f8d53bed52be487f01a8d29e38d39071f12676806";
+   };
+ 
+   meta = {

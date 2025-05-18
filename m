@@ -1,64 +1,127 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <code@usertam.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
-Date: Sun, 18 May 2025 11:19:00 +0000
-Message-ID: <408333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] e2fsprogs: support mkfs.ext4 -d with libarchive
+Date: Sun, 18 May 2025 11:19:01 +0000
+Message-ID: <408333.patch.f3f8bad8c46b@nixpkgs.nixlore.dev>
+In-Reply-To: <408333@nixpkgs.nixlore.dev>
+References: <408333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333/commits/f3f8bad8c46bc0019a8e25a82f4c01cb6e92fc79
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bundle `libarchive` in `e2fsprogs` to enable building filesystems from tarballs. To test:
-```sh
-touch file
-tar -cf archive.tar file
-dd if=/dev/zero of=block bs=10MiB count=1
-mkfs.ext4 -d archive.tar block
-```
-If `libarchive` is not available, it will throw an error:
-```
-__populate_fs_from_tar: you need libarchive to be able to process tarballs
-mkfs.ext4: Operation not permitted while populating file system
-```
-Took special care of the cyclic dependency `e2fsprogs -> libarchive -> e2fsprogs -> ...`; here `libarchive'` is compiled without `e2fsprogs`, so `e2fsprogs -> libarchive'`.
-
-The effect of this should be minimal since `e2fsprogs-devel` contains only `<ext2fs/ext2_fs.h>` which can be replaced by `<linux/ext2_fs.h>`, and `EXT2_IOC_GETFLAGS` which can be replaced by `FS_IOC_GETFLAGS`.
-
-From my test `mkfs.ext2 -d archive.tar block` also works just fine with this setup.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/e2/e2fsprogs/package.nix | 73 +++++++++++++++++++--------
+ 1 file changed, 51 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408333
-base-commit: 303760a0ddfde06af45c4d400799ecea7bd8dbc3
+diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+index 241f664111bf..f15165ed17fb 100644
+--- a/pkgs/by-name/e2/e2fsprogs/package.nix
++++ b/pkgs/by-name/e2/e2fsprogs/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPackages,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   libuuid,
+   gettext,
+@@ -12,8 +13,17 @@
+   shared ? !stdenv.hostPlatform.isStatic,
+   e2fsprogs,
+   runCommand,
++  withLibarchive ? true,
++  libarchive,
+ }:
+ 
++let
++  # Break the cyclic dependency with libarchive; will disable ext2 things during config.
++  # Remove when https://github.com/NixOS/nixpkgs/pull/420658 is merged.
++  libarchive' = libarchive.override {
++    e2fsprogs = null;
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+   version = "1.47.2";
+@@ -23,6 +33,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-CCQuZMoOgZTZwcqtSXYrGSCaBjGBmbY850rk7y105jw=";
+   };
+ 
++  # 2025-05-31: Fix libarchive, from https://github.com/tytso/e2fsprogs/pull/230
++  patches = lib.optionals withLibarchive [
++    (fetchpatch {
++      name = "0001-create_inode_libarchive.c-define-libarchive-dylib-for-darwin.patch";
++      url = "https://github.com/tytso/e2fsprogs/commit/e86c65bc7ee276cd9ca920d96e18ed0cddab3412.patch";
++      hash = "sha256-HFZAznaNl5rzgVEvYx1LDKh2jd/VEXD/o0wypIh4TR8=";
++    })
++    (fetchpatch {
++      name = "0002-mkgnutar.pl-avoid-uninitialized-username-variable.patch";
++      url = "https://github.com/tytso/e2fsprogs/commit/9217c359db1d1b6d031a0e2ca9a885634fed00da.patch";
++      hash = "sha256-iDXmLq77eJolH1mkXSbvZ9tRVtGQt2F45CdkVphUZSs=";
++    })
++  ];
++
+   # fuse2fs adds 14mb of dependencies
+   outputs = [
+     "bin"
+@@ -37,30 +61,35 @@ stdenv.mkDerivation rec {
+     pkg-config
+     texinfo
+   ];
+-  buildInputs = [
+-    libuuid
+-    gettext
+-  ] ++ lib.optionals withFuse [ fuse3 ];
++  buildInputs =
++    [
++      libuuid
++      gettext
++    ]
++    ++ lib.optionals withFuse [ fuse3 ]
++    ++ lib.optionals withLibarchive [ libarchive' ];
+ 
+   configureFlags =
+-    if stdenv.hostPlatform.isLinux then
+-      [
+-        # It seems that the e2fsprogs is one of the few packages that cannot be
+-        # build with shared and static libs.
+-        (if shared then "--enable-elf-shlibs" else "--disable-elf-shlibs")
+-        "--enable-symlink-install"
+-        "--enable-relative-symlinks"
+-        "--with-crond-dir=no"
+-        # fsck, libblkid, libuuid and uuidd are in util-linux-ng (the "libuuid" dependency)
+-        "--disable-fsck"
+-        "--disable-libblkid"
+-        "--disable-libuuid"
+-        "--disable-uuidd"
+-      ]
+-    else
+-      [
+-        "--enable-libuuid --disable-e2initrd-helper"
+-      ];
++    lib.optionals stdenv.hostPlatform.isLinux [
++      # It seems that the e2fsprogs is one of the few packages that cannot be
++      # build with shared and static libs.
++      (if shared then "--enable-elf-shlibs" else "--disable-elf-shlibs")
++      "--enable-symlink-install"
++      "--enable-relative-symlinks"
++      "--with-crond-dir=no"
++      # fsck, libblkid, libuuid and uuidd are in util-linux-ng (the "libuuid" dependency)
++      "--disable-fsck"
++      "--disable-libblkid"
++      "--disable-libuuid"
++      "--disable-uuidd"
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
++      "--enable-libuuid"
++      "--disable-e2initrd-helper"
++    ]
++    ++ lib.optionals withLibarchive [
++      "--with-libarchive=direct"
++    ];
+ 
+   nativeCheckInputs = [ buildPackages.perl ];
+   doCheck = true;

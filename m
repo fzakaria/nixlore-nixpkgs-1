@@ -1,47 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 4.12.2 -> 4.12.3
-Date: Sun, 18 May 2025 16:24:55 +0000
-Message-ID: <408437.patch.52121e5d86c1@nixpkgs.nixlore.dev>
-In-Reply-To: <408437@nixpkgs.nixlore.dev>
-References: <408437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] nodejs_20: 20.19.1 -> 20.19.2
+Date: Sun, 18 May 2025 16:27:05 +0000
+Message-ID: <408438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408437/commits/52121e5d86c12e0db7e7af32539f3ea1109a3b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408438
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d628d83ab4be86c093ef91998e94539f7689346)
----
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #407175.
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index a8fc6afebcb4..920d55d25f8e 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "plexamp";
--  version = "4.12.2";
-+  version = "4.12.3";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    hash = "sha512-qsuJv5rnw8Gprlfb3pNChMTCXDYuCd1B5Kz+TWsbjbOw8+u2mieh4gGIiPLIy2jhFBjtZUacqM6eibXL+wHGEg==";
-+    hash = "sha512-gjOjk/JtHbhEDGzWH/bBtNd7qsYS97hBlPbRw7uWH/PCXD4urUWBrlihNWAOgYClVwl7nbrx/y7mhCrI2N6c1w==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -38,7 +38,7 @@ appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "Beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/79";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/80";
-     license = licenses.unfree;
-     maintainers = with maintainers; [
-       killercup
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408438
+base-commit: f4c467ee7109fa8675c500bc857df0d600c59cc5

@@ -1,48 +1,61 @@
-From: "mtreca" <mtreca@users.noreply.github.com>
+From: =?utf-8?q?Maxime_Tr=C3=A9ca?= <16440823+mtreca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove mtreca from maintainers
-Date: Sun, 18 May 2025 22:01:25 +0000
-Message-ID: <408521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove mtreca from maintainers
+Date: Sun, 18 May 2025 22:01:26 +0000
+Message-ID: <408521.patch.b94931a3fb99@nixpkgs.nixlore.dev>
+In-Reply-To: <408521@nixpkgs.nixlore.dev>
+References: <408521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408521/commits/b94931a3fb99ca9392344af8f82fc8d708f0bdc3
 X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove mtreca from list of maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix       | 6 ------
+ pkgs/by-name/pa/pam_gnupg/package.nix | 2 +-
+ pkgs/by-name/su/sumo/package.nix      | 2 +-
+ 3 files changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408521
-base-commit: f11b80ca865427330d7cc14dfeb2921b205750b6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de2af1f94e3a..9cedee0e00e3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16818,12 +16818,6 @@
+     githubId = 72663763;
+     keys = [ { fingerprint = "DB3E A12D B291 594A 79C5 F6B3 10AB 6868 37F6 FA3F"; } ];
+   };
+-  mtreca = {
+-    email = "maxime.treca@gmail.com";
+-    github = "mtreca";
+-    githubId = 16440823;
+-    name = "Maxime Tréca";
+-  };
+   mtreskin = {
+     email = "zerthurd@gmail.com";
+     github = "Zert";
+diff --git a/pkgs/by-name/pa/pam_gnupg/package.nix b/pkgs/by-name/pa/pam_gnupg/package.nix
+index ff5546320ec2..96b0491d3ef3 100644
+--- a/pkgs/by-name/pa/pam_gnupg/package.nix
++++ b/pkgs/by-name/pa/pam_gnupg/package.nix
+@@ -37,6 +37,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/cruegge/pam-gnupg";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ mtreca ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/by-name/su/sumo/package.nix b/pkgs/by-name/su/sumo/package.nix
+index dd0549d90503..b3782c77dcc0 100644
+--- a/pkgs/by-name/su/sumo/package.nix
++++ b/pkgs/by-name/su/sumo/package.nix
+@@ -93,6 +93,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/eclipse/sumo";
+     license = licenses.epl20;
+-    maintainers = with maintainers; [ mtreca ];
++    maintainers = with maintainers; [ ];
+   };
+ }

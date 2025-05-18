@@ -1,28 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karlyriceditor: init at 3.3
-Date: Sun, 18 May 2025 00:43:52 +0000
-Message-ID: <408147.rc2094289936@nixpkgs.nixlore.dev>
-In-Reply-To: <408147.patch.0625ffaf9dce@nixpkgs.nixlore.dev>
-References: <408147@nixpkgs.nixlore.dev> <408147.patch.0625ffaf9dce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 1.0.9 -> 1.0.10
+Date: Sun, 18 May 2025 00:46:25 +0000
+Message-ID: <408127.c2888681800@nixpkgs.nixlore.dev>
+In-Reply-To: <408127@nixpkgs.nixlore.dev>
+References: <408127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408147#discussion_r2094289936
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408127#issuecomment-2888681800
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karlyriceditor/package.nix b/pkgs/by-name/ka/karlyriceditor/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      ''
-> +        mkdir -p $out/Applications
-> +        mv karlyriceditor.app $out/Applications
-> +      ''
-> +    else
-> +      ''
-> +        install -Dm755 bin/karlyriceditor $out/bin/karlyriceditor
-> +        install -Dm644 packages/karlyriceditor.desktop $out/share/applications/karlyriceditor.desktop
-
-This desktop file contains `Icon=/usr/share/pixmaps/karlyriceditor.png`
-Consider using `substituteInPlace` with `--replace-fail` to swap this value out to `Icon=karlyriceditor`
+@NixOS/nixpkgs-merge-bot merge

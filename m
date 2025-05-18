@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cubeb: add myself to maintainers
-Date: Sun, 18 May 2025 21:33:35 +0000
-Message-ID: <408510.patch.8600e6b358f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] cubeb: make derivation customizable
+Date: Sun, 18 May 2025 21:33:36 +0000
+Message-ID: <408510.patch.d33be52bb886@nixpkgs.nixlore.dev>
 In-Reply-To: <408510@nixpkgs.nixlore.dev>
 References: <408510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408510/commits/8600e6b358f42530a0fc0ef25e5a1b788d049d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408510/commits/d33be52bb886488f23c8a6b5c3b81a8383b5bfce
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/cu/cubeb/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/cu/cubeb/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/cu/cubeb/package.nix b/pkgs/by-name/cu/cubeb/package.nix
-index f736e87e8290..a85f999bbdcd 100644
+index a85f999bbdcd..1ed7df1635f9 100644
 --- a/pkgs/by-name/cu/cubeb/package.nix
 +++ b/pkgs/by-name/cu/cubeb/package.nix
-@@ -64,6 +64,9 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/mozilla/cubeb";
-     license = licenses.isc;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ zhaofengli ];
-+    maintainers = with maintainers; [
-+      zhaofengli
-+      marcin-serwin
-+    ];
-   };
- }
+@@ -10,6 +10,11 @@
+   sndio,
+   speexdsp,
+   lazyLoad ? !stdenv.hostPlatform.isDarwin,
++  alsaSupport ? !stdenv.hostPlatform.isDarwin,
++  pulseSupport ? !stdenv.hostPlatform.isDarwin,
++  jackSupport ? !stdenv.hostPlatform.isDarwin,
++  sndioSupport ? !stdenv.hostPlatform.isDarwin,
++  buildSharedLibs ? true,
+ }:
+ 
+ assert lib.assertMsg (
+@@ -17,12 +22,11 @@ assert lib.assertMsg (
+ ) "cubeb: lazyLoad is inert on Darwin";
+ 
+ let
+-  backendLibs = [
+-    alsa-lib
+-    jack2
+-    libpulseaudio
+-    sndio
+-  ];
++  backendLibs =
++    lib.optional alsaSupport alsa-lib
++    ++ lib.optional jackSupport jack2
++    ++ lib.optional pulseSupport libpulseaudio
++    ++ lib.optional sndioSupport sndio;
+ 
+ in
+ stdenv.mkDerivation {
+@@ -44,7 +48,7 @@ stdenv.mkDerivation {
+   buildInputs = [ speexdsp ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) backendLibs;
+ 
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" buildSharedLibs)
+     "-DBUILD_TESTS=OFF" # tests require an audio server
+     "-DBUNDLE_SPEEX=OFF"
+     "-DUSE_SANITIZERS=OFF"

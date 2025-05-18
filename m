@@ -1,17 +1,17 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta: add allowBrokenPredicate
-Date: Fri, 16 May 2025 20:12:38 +0000
-Message-ID: <340081.r2847540923@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 14:02:18 +0000
+Message-ID: <340081.r2848996586@nixpkgs.nixlore.dev>
 In-Reply-To: <340081@nixpkgs.nixlore.dev>
 References: <340081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340081#pullrequestreview-2847540923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340081#pullrequestreview-2848996586
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-nixfmt wants the following changes
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

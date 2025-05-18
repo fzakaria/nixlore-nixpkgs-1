@@ -1,36 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Sun, 18 May 2025 09:32:58 +0000
-Message-ID: <408290.rc2094457612@nixpkgs.nixlore.dev>
-In-Reply-To: <408290.patch.3c29d959b3e9@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev> <408290.patch.3c29d959b3e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: 2.1.1 -> 2.2.0
+Date: Sun, 18 May 2025 09:33:20 +0000
+Message-ID: <408303.c2888885445@nixpkgs.nixlore.dev>
+In-Reply-To: <408303@nixpkgs.nixlore.dev>
+References: <408303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#discussion_r2094457612
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408303#issuecomment-2888885445
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nerdlog/package.nix b/pkgs/by-name/ne/nerdlog/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    HOME=1
-> +    $out/bin/nerdlog --version | grep "${finalAttrs.version}"
-> +    runHook postInstallCheck
-> +  '';
+## `nixpkgs-review` result
 
-```suggestion
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [
-    writableTmpDirAsHomeHook
-    versionCheckHook
-  ];
-  versionCheckDontIgnoreEnvironment = true
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I haven't tested, but this should be enough.
+Command: `nixpkgs-review pr 408303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- deluge (deluge-2_x, deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- deluged
+- deluged.dist

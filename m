@@ -1,64 +1,37 @@
-From: "RafaelJust" <RafaelJust@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gnomeExtensions.gsconnect_58_=E2=86=92_62?=
-Date: Sun, 18 May 2025 20:13:53 +0000
-Message-ID: <408486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-sdk: Include man pages starting from version 15
+Date: Sun, 18 May 2025 20:15:34 +0000
+Message-ID: <408480.rc2094616492@nixpkgs.nixlore.dev>
+In-Reply-To: <408480.patch.96f3d39315bd@nixpkgs.nixlore.dev>
+References: <408480@nixpkgs.nixlore.dev> <408480.patch.96f3d39315bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408486
-X-GitHub-Login: RafaelJust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408480#discussion_r2094616492
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/split-man-pages-output.nix b/pkgs/by-name/ap/apple-sdk/common/split-man-pages-output.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +}:
+> +
+> +self: super: let
+> +  # Tricky: fetchSDK cannot be called with boot fetchurl
+> +  isBoot = stdenv.name != "bootstrap-stage0-stdenv-darwin";
 
-- Unstable (25.05)
+Not sure if this is the right solution. `fetchSDK` cannot be called with boot fetchurl. Normally this never happens, but if we try to evaluate it (triggered by `src.passthru.includeMan`) during bootstrap it fails:
 
-### Package name
+```
+       >        error: function 'anonymous lambda' called with unexpected argument 'version'
+       >        at /nix/store/d2mfmgvy694mn1fy52wpzsr4lyksij4k-source/pkgs/build-support/fetchurl/boot.nix:7:1:
+       >             6|
+       >             7| {
+       >              | ^
+       >             8|   url ? builtins.head urls,
+```
 
-gnomeExtensions.gsconnect
-
-### Upstream version
-
-62
-
-### Nixpkgs version
-
-58
-
-### Changelog
-
-https://github.com/GSConnect/gnome-shell-extension-gsconnect/releases/tag/v62
-
-### Additional context
-
-Current version of gsconnect in nixpkgs does not work with gnome 48, and makes it in effect unusable
-
-### Notify maintainers
-
-@doronbehar 
-@bobby285271 
-@hedning 
-@jtojnar 
-@dasj19
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/408486
+Edit: Oops, made a mistake in the condition. This is trickier than what I expected.

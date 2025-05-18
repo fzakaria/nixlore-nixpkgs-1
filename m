@@ -1,48 +1,74 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ggobi: 2.11.0 -> 2.12.0-unstable-2024-06-29
-Date: Sun, 18 May 2025 14:36:58 +0000
-Message-ID: <408417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ggobi: 2.11.0 -> 2.12.0-unstable-2024-06-29
+Date: Sun, 18 May 2025 14:36:59 +0000
+Message-ID: <408417.patch.00b44442b2b8@nixpkgs.nixlore.dev>
+In-Reply-To: <408417@nixpkgs.nixlore.dev>
+References: <408417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408417/commits/00b44442b2b834decf562ea1bcf66da60f54fb54
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to newest git version.
-The newest release has build error from pdflatex.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gg/ggobi/package.nix | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408417
-base-commit: fb2217f2271ec13b7eb33a8ad5073fdb8e3b9a7a
+diff --git a/pkgs/by-name/gg/ggobi/package.nix b/pkgs/by-name/gg/ggobi/package.nix
+index 14c7748c3b5b..6c317c75118b 100644
+--- a/pkgs/by-name/gg/ggobi/package.nix
++++ b/pkgs/by-name/gg/ggobi/package.nix
+@@ -1,30 +1,45 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   pkg-config,
+   libxml2,
+   gtk2,
++  autoconf,
++  automake,
++  libtool,
++  texliveFull,
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.1.11";
++  version = "2.1.12-unstable-2024-06-29";
+   pname = "ggobi";
+ 
+-  src = fetchurl {
+-    url = "http://www.ggobi.org/downloads/ggobi-${version}.tar.bz2";
+-    sha256 = "2c4ddc3ab71877ba184523e47b0637526e6f3701bd9afb6472e6dfc25646aed7";
++  src = fetchFromGitHub {
++    owner = "ggobi";
++    repo = "ggobi";
++    rev = "93a7148305778eb89bb838ea1b3228685a956f33";
++    hash = "sha256-pVzj4Q/FAGGPTt+b8U9GAock32XYBQW+HUWNHuBZiUE=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    autoconf
++    automake
++    texliveFull
++  ];
+   buildInputs = [
+     libxml2
++    libtool
+     gtk2
+   ];
+ 
+   configureFlags = [ "--with-all-plugins" ];
+ 
+   hardeningDisable = [ "format" ];
++  preConfigure = ''
++    ./bootstrap
++  '';
+ 
+   meta = with lib; {
+     description = "Visualization program for exploring high-dimensional data";

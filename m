@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnquery: 11.53.2 -> 11.54.0
-Date: Sun, 18 May 2025 21:09:21 +0000
-Message-ID: <408499.patch.ec608a6224ae@nixpkgs.nixlore.dev>
-In-Reply-To: <408499@nixpkgs.nixlore.dev>
-References: <408499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: set correct git revision
+Date: Sun, 18 May 2025 21:12:40 +0000
+Message-ID: <408194.c2889214364@nixpkgs.nixlore.dev>
+In-Reply-To: <408194@nixpkgs.nixlore.dev>
+References: <408194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408499/commits/ec608a6224aedd9f8f4a216db8bd4e30815ec703
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408194#issuecomment-2889214364
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnquery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cn/cnquery/package.nix b/pkgs/by-name/cn/cnquery/package.nix
-index de71fc682b16..b31597fcbee4 100644
---- a/pkgs/by-name/cn/cnquery/package.nix
-+++ b/pkgs/by-name/cn/cnquery/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnquery";
--  version = "11.53.2";
-+  version = "11.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnquery";
-     tag = "v${version}";
--    hash = "sha256-nqzlwBGsqGFh6yeqEWXE6MJyyiHwFh8ehaJjDbl+yd0=";
-+    hash = "sha256-w9O3uEgzSe7e6+ij3AGVOVmDemDY8D1I4UcGXKb1B3E=";
-   };
- 
-   subPackages = [ "apps/cnquery" ];
- 
--  vendorHash = "sha256-CNbpMNT9OX7lAbLugS4vUcOHhtqEQcYFYaTe+HjewdA=";
-+  vendorHash = "sha256-iGWdx4bgc4TFZ6opc/W9FfXkn6Xgff8pQjOl5SczgSE=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408194`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu

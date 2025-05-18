@@ -1,48 +1,103 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "Ezri Zhu" <me@ezrizhu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/efingerd: init
-Date: Sun, 18 May 2025 09:57:00 +0000
-Message-ID: <408311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/efingerd: init module
+Date: Sun, 18 May 2025 09:57:01 +0000
+Message-ID: <408311.patch.03b4e08a82c9@nixpkgs.nixlore.dev>
+In-Reply-To: <408311@nixpkgs.nixlore.dev>
+References: <408311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408311/commits/03b4e08a82c92a3683643e246cce81b49601be99
 X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[efingerd](https://kassiopeia.juls.savba.sk/~garabik/software/efingerd.html) is another finger daemon, giving you complete control over what are you going to display about your computer. It's similar to bsd-fingerd, however efingerd allows the user complete control over what to send via .efingerd executable in their home directory. efingerd also has the ability to use the [ident protocol](https://en.wikipedia.org/wiki/Ident_protocol) to allow the user to configure a different responses per the querier's username and host.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/efingerd.nix  | 78 +++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/networking/efingerd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408311
-base-commit: 616e38198873cd09fb52a5b2483c2981a9d0e166
+diff --git a/nixos/modules/services/networking/efingerd.nix b/nixos/modules/services/networking/efingerd.nix
+new file mode 100644
+index 000000000000..49a8083898d9
+--- /dev/null
++++ b/nixos/modules/services/networking/efingerd.nix
+@@ -0,0 +1,78 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++with lib;
++
++let
++  cfg = config.services.efingerd;
++in
++{
++  options.services.efingerd = {
++    enable = mkEnableOption "efingerd finger daemon via xinetd";
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.efingerd;
++      defaultText = "pkgs.efingerd";
++      description = "The efingerd package to use.";
++    };
++
++    user = mkOption {
++      type = types.str;
++      description = "User to run efingerd as (required).";
++    };
++
++    connectionTimeout = mkOption {
++      type = types.nullOr types.int;
++      default = null;
++      example = 25;
++      description = "Time in seconds to keep connection. If null, default behavior is used.";
++    };
++
++    noLookupAddresses = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Do not lookup addresses, use IP numbers instead.";
++    };
++
++    useIdentService = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Use ident service to query the name of the fingerer.";
++    };
++
++    hideFullNames = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Do not display users' full names.";
++    };
++
++    ignoreUserFiles = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Ignore user-specific .efingerd file.";
++    };
++  };
++
++  config = mkIf cfg.enable {
++    services.xinetd = {
++      enable = true;
++      services = singleton {
++        name = "finger";
++        user = cfg.user;
++        server = "${cfg.package}/sbin/efingerd";
++        serverArgs = concatStringsSep " " (
++          (optional (cfg.connectionTimeout != null) "-t ${toString cfg.connectionTimeout}")
++          ++ (optional cfg.noLookupAddresses "-n")
++          ++ (optional cfg.useIdentService "-i")
++          ++ (optional cfg.hideFullNames "-f")
++          ++ (optional cfg.ignoreUserFiles "-u")
++        );
++      };
++    };
++  };
++}

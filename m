@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librewolf-bin-unwrapped: 138.0.1-2 -> 138.0.3-1
-Date: Sun, 18 May 2025 17:13:33 +0000
-Message-ID: <408447.patch.1d86f262ccee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] librewolf-bin-unwrapped: 138.0.3-1 -> 138.0.4-1
+Date: Sun, 18 May 2025 17:13:34 +0000
+Message-ID: <408447.patch.a5fceb3f831c@nixpkgs.nixlore.dev>
 In-Reply-To: <408447@nixpkgs.nixlore.dev>
 References: <408447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408447/commits/1d86f262ccee61f3e879429ac34a4ace86a77c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408447/commits/a5fceb3f831c77cab064201076ab022328c56df0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 3e18103e637f..b9f5ba1932e0 100644
+index b9f5ba1932e0..72ddc32becc6 100644
 --- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
 +++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
 @@ -37,7 +37,7 @@ let
  
    pname = "librewolf-bin-unwrapped";
  
--  version = "138.0.1-2";
-+  version = "138.0.3-1";
+-  version = "138.0.3-1";
++  version = "138.0.4-1";
  in
  
  stdenv.mkDerivation {
@@ -33,12 +33,12 @@ index 3e18103e637f..b9f5ba1932e0 100644
      url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
      hash =
        {
--        i686-linux = "sha256-sr4qnFpWubAsdBr18xLSMwBCkCX6JB0VnwiJxu4b+Dc=";
--        x86_64-linux = "sha256-BW8CirLL8YJl+aXwGWo3n3RN04LWs3ca4Isy5Krrjpg=";
--        aarch64-linux = "sha256-LLUQ87HcsnxYfTvniKIHVY+pqTWpdqN1a7gRQn3Ll7Y=";
-+        i686-linux = "sha256-GlXMfSqG8z4pzGivjuEKhsL8fbkYH4feDOVtFCGLYxA=";
-+        x86_64-linux = "sha256-Pi/KIimmQTpQeksKFyZLpss20Khti9Y4Dv2I45HfMHw=";
-+        aarch64-linux = "sha256-9e8Cg5q74YT249AwzpqQzIWVtdDBvvOl7YnVGfcVWXY=";
+-        i686-linux = "sha256-GlXMfSqG8z4pzGivjuEKhsL8fbkYH4feDOVtFCGLYxA=";
+-        x86_64-linux = "sha256-Pi/KIimmQTpQeksKFyZLpss20Khti9Y4Dv2I45HfMHw=";
+-        aarch64-linux = "sha256-9e8Cg5q74YT249AwzpqQzIWVtdDBvvOl7YnVGfcVWXY=";
++        i686-linux = "sha256-9lHQQ9DGfIIjMhvtorrFTHjjt+qCFRdhgLmkDYn5/sI=";
++        x86_64-linux = "sha256-N4MmZgYtezRzofuxPreWM+MrPZbgrh/jhBtDqHndFzw=";
++        aarch64-linux = "sha256-y4wR6RgtEesvogy+fRtVwY6dMMrrC/bPjH35N/ARI2U=";
        }
        .${stdenv.hostPlatform.system} or throwSystem;
    };

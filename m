@@ -1,17 +1,24 @@
-From: "fabianhauser" <fabianhauser@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 109.6.0 -> 109.8.0
-Date: Sun, 18 May 2025 16:54:46 +0000
-Message-ID: <408330.r2849042569@nixpkgs.nixlore.dev>
-In-Reply-To: <408330@nixpkgs.nixlore.dev>
-References: <408330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-chrome: rm google-chrome.desktop
+Date: Sun, 18 May 2025 16:55:23 +0000
+Message-ID: <408304.r2849042693@nixpkgs.nixlore.dev>
+In-Reply-To: <408304@nixpkgs.nixlore.dev>
+References: <408304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408330#pullrequestreview-2849042569
-X-GitHub-Login: fabianhauser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408304#pullrequestreview-2849042693
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: fabianhauser <fabianhauser@users.noreply.github.com>
+Looks like `NoDisplay = true` is supposed to hide this desktop menu entry from the app launchers.[^1] Even though that doesn't seem to work for some reason.[^2]
+
+As long as that is there, it's safe to assume that Chrome devs are not looking to make this the default, for now, at least. If they completely deprecate `google-chrome.desktop`, we will follow suit and remove it from this package.
+
+Thanks for the inputs and PR @Prince213, blocking this PR for now.
+
+[^1]: https://wiki.archlinux.org/title/Desktop_entries
+[^2]: https://github.com/NixOS/nixpkgs/pull/407964#discussion_r2094168810

@@ -1,53 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python313Packages.pytest-rerunfailures: 15.0 -> 15.1
-Date: Sun, 18 May 2025 03:08:23 +0000
-Message-ID: <408226.patch.312ae5eae3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python313Packages.ijson: 3.3.0 -> 3.4.0
+Date: Sun, 18 May 2025 03:08:24 +0000
+Message-ID: <408226.patch.a54e3ceeebfe@nixpkgs.nixlore.dev>
 In-Reply-To: <408226@nixpkgs.nixlore.dev>
 References: <408226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/312ae5eae3a2b20ec0c5f93a5a2cf2ca78837e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/a54e3ceeebfe0e8cc00133da20a6eaec89df2121
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ICRAR/ijson/blob/v3.4.0/CHANGELOG.md
 ---
- .../pytest-rerunfailures/default.nix               | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/ijson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index dbd2d5b20171..a219cb3752f4 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   pythonOlder,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-   packaging,
-   pytest,
-@@ -11,14 +11,16 @@
+diff --git a/pkgs/development/python-modules/ijson/default.nix b/pkgs/development/python-modules/ijson/default.nix
+index c23fc8ad870f..b218535ed433 100644
+--- a/pkgs/development/python-modules/ijson/default.nix
++++ b/pkgs/development/python-modules/ijson/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "pytest-rerunfailures";
--  version = "15.0";
--  format = "pyproject";
-+  version = "15.1";
-+  pyproject = true;
+   pname = "ijson";
+-  version = "3.3.0";
++  version = "3.4.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.7";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-LZrHuvWfTBOscwtH9vqA51XRugWB2kXOMLcvs1QrRHQ=";
-+  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = "pytest-rerunfailures";
-+    tag = version;
-+    hash = "sha256-ab3n61zCf9ok2PWvKTwmaeoeGuMxl0sYE25djk/NDLk=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fxcua6G+4NTI+OvWOVd7/kKd7g8/lndaBnuLrkSS2KA=";
++    hash = "sha256-X3TcutnVksQo08o5V/cRWkJonufulBRYhgkAI2rpuxM=";
    };
  
    build-system = [ setuptools ];

@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
-Date: Sun, 18 May 2025 13:08:31 +0000
-Message-ID: <408187.rc2094519657@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 13:17:12 +0000
+Message-ID: <408187.rc2094521623@nixpkgs.nixlore.dev>
 In-Reply-To: <408187.rc2094350642@nixpkgs.nixlore.dev>
 References: <408187@nixpkgs.nixlore.dev> <408187.rc2094350642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2094519657
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2094521623
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  vendorHash = "sha256-b06wnqT88J7etNTFJ6nE9Uo0gOQOGvvs0vPNnJr6r4Q=";
 
-you okay with joint bumping @viperML?
+I didn't package the -gui just because of lack of time, so it would be nice to have the gui too.

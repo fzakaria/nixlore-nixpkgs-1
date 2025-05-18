@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/tests/common/x11.nix: Fix IceWM theme
-Date: Sun, 18 May 2025 17:09:18 +0000
-Message-ID: <408446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/common/x11.nix: Fix IceWM theme
+Date: Sun, 18 May 2025 17:09:19 +0000
+Message-ID: <408446.patch.9ac24b33ed5d@nixpkgs.nixlore.dev>
+In-Reply-To: <408446@nixpkgs.nixlore.dev>
+References: <408446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408446/commits/9ac24b33ed5d1d84af2679cb46ed97ac40810f75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #406765.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f66c4ad65f0c573033851a0776cc27380d5c7271)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408446
-base-commit: 58c34e570d82b849591e24fef9dbea7b56d5923f
+ nixos/tests/common/x11.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
+index b79cedb864de..3d4b2fb71105 100644
+--- a/nixos/tests/common/x11.nix
++++ b/nixos/tests/common/x11.nix
+@@ -14,4 +14,9 @@
+   # Don't use a desktop manager.
+   services.displayManager.defaultSession = lib.mkDefault "none+icewm";
+   services.xserver.windowManager.icewm.enable = true;
++
++  # Help with OCR
++  environment.etc."icewm/theme".text = ''
++    Theme="gtk2/default.theme"
++  '';
+ }

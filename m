@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs_20: 20.19.1 -> 20.19.2
-Date: Sun, 18 May 2025 16:27:54 +0000
-Message-ID: <407175.c2889084415@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 16:28:09 +0000
+Message-ID: <407175.c2889084557@nixpkgs.nixlore.dev>
 In-Reply-To: <407175@nixpkgs.nixlore.dev>
 References: <407175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407175#issuecomment-2889084415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407175#issuecomment-2889084557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for staging-24.11 with exitcode 1
+Successfully created backport PR for `release-25.05`:
+- #408439

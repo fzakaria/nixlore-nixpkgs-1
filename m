@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sectxt: 0.9.6 -> 0.9.7
-Date: Sun, 18 May 2025 21:40:33 +0000
-Message-ID: <408512.patch.0d060710c142@nixpkgs.nixlore.dev>
-In-Reply-To: <408512@nixpkgs.nixlore.dev>
-References: <408512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/phosh,phoc:_0.44.1_=E2=86=92_0.48.0_&_pkgs?= =?utf-8?q?/phrog:_init?=
+Date: Sun, 18 May 2025 21:40:41 +0000
+Message-ID: <408420.c2889225925@nixpkgs.nixlore.dev>
+In-Reply-To: <408420@nixpkgs.nixlore.dev>
+References: <408420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408512/commits/0d060710c14275704ab48c6ed1ab68236a47184f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408420#issuecomment-2889225925
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sectxt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have this in my config
 
-diff --git a/pkgs/development/python-modules/sectxt/default.nix b/pkgs/development/python-modules/sectxt/default.nix
-index 186ffe143690..32c41fd0d026 100644
---- a/pkgs/development/python-modules/sectxt/default.nix
-+++ b/pkgs/development/python-modules/sectxt/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "sectxt";
--  version = "0.9.6";
-+  version = "0.9.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "DigitalTrustCenter";
-     repo = "sectxt";
-     tag = version;
--    hash = "sha256-49YxhcOpi1wofKMRuNxt8esBtfaSoBrGu+yBCRFWZYY=";
-+    hash = "sha256-CDVfT3ANb4ugLEvrSRTbkZMvZA6rcEwBu2c3pnjsza8=";
-   };
- 
-   build-system = [ setuptools ];
+
+```
+    environment.systemPackages = with pkgs; [
+      (pkgs.writeShellScriptBin "frogtest" ''
+        exec ${pkgs.phoc}/bin/phoc -S -E '${pkgs.greetd.phrog}/bin/phrog --fake'
+      '')
+    ];
+```
+
+However: 
+
+```
+Running compositor on wayland display 'wayland-1'
+phoc-output-Message: 23:30:28.086: Output 'WL-1' has invalid physical size, using default scale
+phoc-output-Message: 23:30:28.098: Output 'WL-1' added ('(null)'/'(null)'/'(null)'), 0mm x 0mm
+phoc-server-Message: 23:30:28.098: Enabling shell mode
+
+(phoc:60831): phoc-idle-inhibit-WARNING **: 23:30:28.101: Failed to get screensaver session proxy: The connection is closed
+
+(phrog:60855): GLib-GIO-ERROR **: 23:30:28.188: Settings schema 'sm.puri.phosh' is not installed
+
+(phoc:60831): phoc-server-WARNING **: 23:30:28.422: Session terminated: Child process killed by signal 5 (0)
+```
+
+
+I really need help

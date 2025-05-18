@@ -1,54 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "yellowhat" <yellowhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.openusd: 25.02a -> 25.05; opensubdiv: fix static target path
-Date: Sun, 18 May 2025 04:12:58 +0000
-Message-ID: <408041.c2888754638@nixpkgs.nixlore.dev>
-In-Reply-To: <408041@nixpkgs.nixlore.dev>
-References: <408041@nixpkgs.nixlore.dev>
+Subject: Re: k3s: failed to prepare subPath
+Date: Sun, 18 May 2025 05:08:54 +0000
+Message-ID: <408044.c2888773551@nixpkgs.nixlore.dev>
+In-Reply-To: <408044@nixpkgs.nixlore.dev>
+References: <408044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041#issuecomment-2888754638
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408044#issuecomment-2888773551
+X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you for your quick response.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+After setting:
 
-Command: `nixpkgs-review pr 408041`
+```nix
+  inputs = {
+    nixpkgs.url = "github:numinit/nixpkgs/k3s/util-linux-fixes";
+  };
+```
 
----
-### `x86_64-linux`
+The test succeeds.
 
-  :x: 4 packages failed to build:
-
-- blender-hip
-- openusd
-- python312Packages.openusd
-- python313Packages.openusd
-
-  :white_check_mark: 5 packages built:
-
-- blender
-- blendfarm
-- opensubdiv
-- opensubdiv.dev
-- opensubdiv.static
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- blender
-- opensubdiv
-- opensubdiv.dev
-- opensubdiv.static
-- openusd
-- python312Packages.openusd
-- python313Packages.openusd
-
----
-
-**Update**:  Likely be an OOM error
+Does this fix also k8s?

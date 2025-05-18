@@ -1,17 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/signald, signald, signaldctl, purple-signald: drop
-Date: Sun, 18 May 2025 11:26:09 +0000
-Message-ID: <407959.rc2094494484@nixpkgs.nixlore.dev>
-In-Reply-To: <407959.rc2094463229@nixpkgs.nixlore.dev>
-References: <407959@nixpkgs.nixlore.dev> <407959.rc2094463229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-ai: init at v0.0.9
+Date: Sun, 18 May 2025 12:10:44 +0000
+Message-ID: <408030.c2888953643@nixpkgs.nixlore.dev>
+In-Reply-To: <408030@nixpkgs.nixlore.dev>
+References: <408030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407959#discussion_r2094494484
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030#issuecomment-2888953643
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+Builds and seems to work on arm too
+### `aarch64-linux`
 
-Moved to 25.05 release notes
+  :white_check_mark: 1 package built:
+
+- kubectl-ai

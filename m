@@ -1,65 +1,54 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: add patch to fix build on x86_64-darwin
-Date: Sun, 18 May 2025 03:11:23 +0000
-Message-ID: <408217.c2888735831@nixpkgs.nixlore.dev>
-In-Reply-To: <408217@nixpkgs.nixlore.dev>
-References: <408217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mp3splt and libmp3splt: drop
+Date: Sun, 18 May 2025 03:14:19 +0000
+Message-ID: <408228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408217#issuecomment-2888735831
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408228
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Per #90907, mp3splt (and its associated library libmp3splt), should be dropped as unmaintained with multiple security issues. See also the recent PR #396257, which patched multiple buffer overflows that were unfixed for at least a year (working around upstream, which has been inactive for a decade).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Cc: @bosu (maintainer)
 
-Command: `nixpkgs-review pr 408217`
+Closes: #90907 (initial issue)
+Closes: #299558 (request for gtk portion of this, not done)
+Closes: #368491 (duplicate gtk request)
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/15091646666
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- backrest
-- prometheus-restic-exporter
-- resticprofile
-- restique
-
-  :white_check_mark: 9 packages built:
-
-- git-annex-remote-rclone
-- librclone
-- python312Packages.rclone-python
-- python312Packages.rclone-python.dist
-- python313Packages.rclone-python
-- python313Packages.rclone-python.dist
-- rclone
-- rclone.man
-- restic
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- backrest
-- resticprofile
-- restique
-
-  :white_check_mark: 10 packages built:
-
-- git-annex-remote-rclone
-- librclone
-- prometheus-restic-exporter
-- python312Packages.rclone-python
-- python312Packages.rclone-python.dist
-- python313Packages.rclone-python
-- python313Packages.rclone-python.dist
-- rclone
-- rclone.man
-- restic
+GitHub: https://github.com/NixOS/nixpkgs/pull/408228
+base-commit: e91866356b5c6d0abe8e0c824e66520e52fae538

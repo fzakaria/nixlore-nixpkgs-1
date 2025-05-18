@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: 4.20.2 -> 4.20.3
-Date: Sun, 18 May 2025 03:18:54 +0000
-Message-ID: <408009.c2888738059@nixpkgs.nixlore.dev>
-In-Reply-To: <408009@nixpkgs.nixlore.dev>
-References: <408009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: 3.9.0 -> 3.10.0
+Date: Sun, 18 May 2025 03:41:29 +0000
+Message-ID: <407975.merged.1747539689@nixpkgs.nixlore.dev>
+In-Reply-To: <407975@nixpkgs.nixlore.dev>
+References: <407975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408009#issuecomment-2888738059
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407975
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408231
+Merged into master as 6437d8adfb74fff5813b5a5e9a2d28413d8331fd.

@@ -1,45 +1,19 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ducc0: 0.37.1 -> 0.38.0
-Date: Sun, 18 May 2025 12:31:20 +0000
-Message-ID: <408367.patch.f7521d1d62e6@nixpkgs.nixlore.dev>
-In-Reply-To: <408367@nixpkgs.nixlore.dev>
-References: <408367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.time-compat: always disable tests
+Date: Sun, 18 May 2025 12:32:43 +0000
+Message-ID: <408362.c2888964513@nixpkgs.nixlore.dev>
+In-Reply-To: <408362@nixpkgs.nixlore.dev>
+References: <408362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408367/commits/f7521d1d62e6deba6e0f7e433b039a913e618f1c
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408362#issuecomment-2888964513
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ducc0/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This should target staging (or haskell-updates).
 
-diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
-index 686c39eb4a3b..6c74c41c6f56 100644
---- a/pkgs/development/python-modules/ducc0/default.nix
-+++ b/pkgs/development/python-modules/ducc0/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "ducc0";
--  version = "0.37.1";
-+  version = "0.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-@@ -23,11 +23,11 @@ buildPythonPackage rec {
-     owner = "mtr";
-     repo = "ducc";
-     tag = "ducc0_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-aBKbDDUUiHIpVX7NtNJOQAH/hov7Zj5O5bE6J25ck10=";
-+    hash = "sha256-Be7lw9i1uEOY3w/Efnn7sZ4Xg5DenQuih6uReCmOI1I=";
-   };
- 
-   postPatch = ''
--    substituteInPlace pyproject.toml --replace-fail '"pybind11>=2.6.0", ' ""
-+    substituteInPlace pyproject.toml --replace-fail '"pybind11>=2.13.6", ' ""
-   '';
- 
-   DUCC0_USE_NANOBIND = "";
+Since the test suite is using tasty, we can actually just disable the precision tests via the [-p flag](https://hackage.haskell.org/package/tasty#patterns) like this, for example:
+
+https://github.com/NixOS/nixpkgs/blob/63fa397da610df64cc5fb5f1e551e2a61b638163/pkgs/development/haskell-modules/configuration-common.nix#L3161-L3181

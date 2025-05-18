@@ -1,152 +1,45 @@
 From: "kb" <kim@simple.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tree-sitter-grammars: add docs for contributors
-Date: Sun, 18 May 2025 14:31:02 +0000
-Message-ID: <408414.patch.6e22720fe708@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tree-sitter-grammars: ensure PEP 440 compatible versions
+Date: Sun, 18 May 2025 14:31:03 +0000
+Message-ID: <408414.patch.19713c71fd74@nixpkgs.nixlore.dev>
 In-Reply-To: <408414@nixpkgs.nixlore.dev>
 References: <408414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414/commits/6e22720fe7080c3dacbb7eb9d5d7c5a9c1ac839e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414/commits/19713c71fd74ff8c9131eea66cfac5b815822271
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #343758.
 ---
- .../parsing/tree-sitter/grammars/README.md    | 126 ++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/README.md
+ .../tree-sitter-grammars/default.nix             | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/README.md b/pkgs/development/tools/parsing/tree-sitter/grammars/README.md
-new file mode 100644
-index 000000000000..623763cccbad
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/README.md
-@@ -0,0 +1,126 @@
-+# Tree-sitter Grammars
-+
-+Use [grammar-sources.nix](grammar-sources.nix) to define tree-sitter grammars sources.
-+
-+Tree-sitter grammars follow a common form for compatibility with the [`tree-sitter` CLI](https://tree-sitter.github.io/tree-sitter/cli/index.html).
-+This uniformity enables consistent packaging through shared tooling.
-+
-+## Adding a Grammar
-+
-+To declare a new package, map the language name to a set of metadata required for the build.
-+At a minimum, this must include the `version` and `src`.
-+
-+You may use a shorthand [flakeref](https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-flake#url-like-syntax) style `url` and `hash` for concise declarations.
-+If the hash is not yet known, use a [fake hash placeholder](https://nixos.org/manual/nixpkgs/stable/#sec-pkgs-fetchers-updating-source-hashes).
-+
-+```nix
-+{
-+  latex = {
-+    version = "0.42.0";
-+    url = "github:vandelay-industries/tree-sitter-latex";
-+    hash = "";
-+  };
-+}
-+```
-+
-+This will expand to an element in `pkgs.tree-sitter.grammars` at build time:
-+
-+```nix
-+{
-+  tree-sitter-latex = {
-+    language = "latex";
-+    version = "0.42.0";
-+    src = fetchFromGitHub {
-+      owner = "vandelay-industries";
-+      repo = "tree-sitter-latex";
-+      ref = "v0.42.0";
-+      hash = "";
-+    };
-+  };
-+}
-+```
-+
-+Each entry is passed to [buildGrammar](../build-grammar.nix), which in turn populates `pkgs.tree-sitter-grammars`.
-+
-+Attempt to build the new grammar: `nix-build -A tree-sitter-grammars.tree-sitter-latex`.
-+This will fail due to the invalid hash.
-+Review the downloaded source then update the source definition with the printed source `hash`.
-+
-+## Pinning Grammar Sources
-+
-+To pin to a specific ref, append this to the source `url` to override the default version tag.
-+
-+```nix
-+{
-+  latex = {
-+    version = "0.42.0";
-+    url = "github:vandelay-industries/tree-sitter-latex/ccfd77db0ed799b6c22c214fe9d2937f47bc8b34";
-+    hash = "";
-+  };
-+}
-+```
-+
-+This may be either a commit hash or tag.
-+
-+## Supported sources
-+
-+The `url` field supports the following prefixes:
-+
-+- `github:` → uses `fetchFromGitHub`
-+- `gitlab:` → uses `fetchFromGitLab`
-+- `sourcehut:` → uses `fetchFromSourcehut`
-+
-+To use [other fetchers](https://nixos.org/manual/nixpkgs/unstable/#chap-pkgs-fetchers), specify the `src` attribute directly:
-+
-+```nix
-+{
-+  foolang = {
-+    version = "0.42.0";
-+    src = fetchtorrent {
-+      config = {
-+        peer-limit-global = 100;
-+      };
-+      url = "magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c";
-+      hash = "";
-+    };
-+  };
-+}
-+```
-+
-+## Modifying Build Behaviour
-+
-+Additional attributes in the grammar definition are forwarded to `buildGrammar`, and then to `mkDerivation`.
-+This includes build-related flags and metadata.
-+
-+```nix
-+{
-+  foolang = {
-+    version = "1729.0.0";
-+    url = "sourcehut:~example/tree-sitter-foolang";
-+    hash = "";
-+    generate = true;
-+    meta = {
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [
-+        kimburgess
-+      ];
-+    };
-+  };
-+}
-+```
-+
-+## Updating
-+
-+All grammar sources have a default update script defined.
-+To manually trigger an update of a specific grammar definition:
-+
-+```shell
-+nix-shell maintainers/scripts/update.nix --argstr package tree-sitter-grammars.tree-sitter-${name}
-+```
-+
-+Or, to update all grammars:
-+
-+```shell
-+nix-shell maintainers/scripts/update.nix --argstr path tree-sitter-grammars --argstr keep-going true
-+```
-+
+diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+index 8abe7bae8221..4bf53a9e134a 100644
+--- a/pkgs/development/python-modules/tree-sitter-grammars/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+@@ -12,8 +12,20 @@
+   grammarDrv,
+ }:
+ let
+-  inherit (grammarDrv) version;
+-
++  # Map nix style `0-unstable-YYYY-MM-DD` version identifiers to a PEP 440
++  # compatible form (`0+unstableYYYYMMDD`).
++  version = lib.pipe grammarDrv [
++    lib.getVersion
++    (lib.splitString "-")
++    (
++      parts:
++      let
++        version = lib.head parts;
++        metadata = lib.join "" (lib.tail parts);
++      in
++      if (metadata == "") then version else "${version}+${metadata}"
++    )
++  ];
+   snakeCaseName = lib.replaceStrings [ "-" ] [ "_" ] name;
+   drvPrefix = "python-${name}";
+   # If the name of the grammar attribute differs from the grammar's symbol name,

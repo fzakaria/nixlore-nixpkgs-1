@@ -1,41 +1,15 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akkoma-admin-fe: Fix build for x86_64-darwin
-Date: Sun, 18 May 2025 11:37:33 +0000
-Message-ID: <408346.patch.0047d6e99595@nixpkgs.nixlore.dev>
-In-Reply-To: <408346@nixpkgs.nixlore.dev>
-References: <408346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] darling-dmg: fix compilation
+Date: Sun, 18 May 2025 11:39:51 +0000
+Message-ID: <408343.merged.1747568391@nixpkgs.nixlore.dev>
+In-Reply-To: <408343@nixpkgs.nixlore.dev>
+References: <408343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408346/commits/0047d6e995959dd00505c0c30bdcc0a485e92f52
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408343
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add xcodebuild as build dependencies for both darwin platforms as
-x86_64 needs it to run xcodebuild
----
- pkgs/by-name/ak/akkoma-admin-fe/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ak/akkoma-admin-fe/package.nix b/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-index 9bfbd2295f16..e4b47dd374e9 100644
---- a/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-+++ b/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-@@ -12,6 +12,7 @@
-   pkg-config,
-   libsass,
-   nix-update-script,
-+  xcbuild,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -40,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     git
-     libsass
--  ];
-+  ] ++ lib.optional stdenv.isDarwin xcbuild;
- 
-   configurePhase = ''
-     runHook preConfigure
+Merged into release-25.05 as dd4dcc6ef12ec9d9b571f4eb32490d1318f83092.

@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] google-chrome: fix com.google.Chrome.desktop
-Date: Sun, 18 May 2025 09:12:44 +0000
-Message-ID: <408301.merged.1747559564@nixpkgs.nixlore.dev>
-In-Reply-To: <408301@nixpkgs.nixlore.dev>
-References: <408301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20250419 -> 20250513
+Date: Sun, 18 May 2025 09:14:14 +0000
+Message-ID: <408298.c2888876734@nixpkgs.nixlore.dev>
+In-Reply-To: <408298@nixpkgs.nixlore.dev>
+References: <408298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408301
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408298#issuecomment-2888876734
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c678f46ac1bee61363412d1f807656f927cc8e7c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408298`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpuid
+- hw-probe

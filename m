@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "biodranik" <biodranik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pulumiPackages: update
-Date: Sat, 17 May 2025 19:39:03 +0000
-Message-ID: <394166.c2888553752@nixpkgs.nixlore.dev>
-In-Reply-To: <394166@nixpkgs.nixlore.dev>
-References: <394166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
+Date: Sun, 18 May 2025 21:19:05 +0000
+Message-ID: <394444.c2889216815@nixpkgs.nixlore.dev>
+In-Reply-To: <394444@nixpkgs.nixlore.dev>
+References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166#issuecomment-2888553752
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-2889216815
+X-GitHub-Login: biodranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried looking at this again, but it's just too much code for me for something that I literally know nothing about. It would be good if the existing maintainers could look at this, please.
+Thanks, updated to 4.0.2

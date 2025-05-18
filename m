@@ -1,54 +1,38 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python3Packages.google-auth-oauthlib: 1.2.1 -> 1.2.2
-Date: Sun, 18 May 2025 03:08:32 +0000
-Message-ID: <408226.patch.524627f26b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] awsebcli: remove future, relax packaging
+Date: Sun, 18 May 2025 03:08:33 +0000
+Message-ID: <408226.patch.b29a9dd28b15@nixpkgs.nixlore.dev>
 In-Reply-To: <408226@nixpkgs.nixlore.dev>
 References: <408226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/524627f26b094363bcdd12500f95d1db41d0f10f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/b29a9dd28b158fc4bcc5714ff53f4c7904fb55c4
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/googleapis/google-auth-library-python-oauthlib/releases/tag/v1.2.2
-
-diff: https://github.com/googleapis/google-auth-library-python-oauthlib/compare/v1.2.1...v1.2.2
 ---
- .../python-modules/google-auth-oauthlib/default.nix      | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/aw/awsebcli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-index fb647e2dd9de..9149f83e14cb 100644
---- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-+++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-auth-oauthlib";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-auth-library-python-oauthlib";
-     rev = "v${version}";
--    sha256 = "sha256-4r97X3N6RG51d1uVaNGM+8WKg0b9YmalhK+7Qhxkd0M=";
-+    sha256 = "sha256-nkXS1vNsq7k30EmNHclRblsmGTMYuIAaHuaVDORqRmc=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -58,7 +58,10 @@ buildPythonPackage rec {
-     homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib";
-     changelog = "https://github.com/googleapis/google-auth-library-python-oauthlib/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ sarahec terlar ];
-+    maintainers = with lib.maintainers; [
-+      sarahec
-+      terlar
-+    ];
-     mainProgram = "google-oauthlib-tool";
-   };
- }
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index efdbfd342a7d..b44116000f49 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -39,6 +39,7 @@ python.pkgs.buildPythonApplication rec {
+     "botocore"
+     "colorama"
+     "pathspec"
++    "packaging"
+     "PyYAML"
+     "six"
+     "termcolor"
+@@ -52,7 +53,6 @@ python.pkgs.buildPythonApplication rec {
+     colorama
+     pathspec
+     pyyaml
+-    future
+     requests
+     semantic-version
+     setuptools

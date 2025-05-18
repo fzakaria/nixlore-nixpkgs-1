@@ -1,48 +1,61 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <anderson.torres.8519@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: remove native-comp-compiler-options-28.patch
-Date: Sun, 18 May 2025 23:36:19 +0000
-Message-ID: <408550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: remove native-comp-compiler-options-28.patch
+Date: Sun, 18 May 2025 23:36:20 +0000
+Message-ID: <408550.patch.456ab11520c7@nixpkgs.nixlore.dev>
+In-Reply-To: <408550@nixpkgs.nixlore.dev>
+References: <408550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408550/commits/456ab11520c783dcf2b80cea47e555983417a91e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reworked from https://github.com/NixOS/nixpkgs/pull/389689
+Since we do not deal with older Emacsen.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+P.S.: We can't delete native-comp-compiler-options.patch yet, because Emacs
+Macport is stuck in Emacs 29.
 ---
+ pkgs/applications/editors/emacs/make-emacs.nix   |  4 +---
+ .../emacs/native-comp-driver-options-28.patch    | 16 ----------------
+ 2 files changed, 1 insertion(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/native-comp-driver-options-28.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408550
-base-commit: d2a75ae71bf0c8c469390ec065e5fa6875073eb7
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index 841ab42f23f3..1a1211d6bf84 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -172,9 +172,7 @@ mkDerivation (finalAttrs: {
+     ++ lib.optionals withNativeCompilation [
+       (replaceVars
+         (
+-          if lib.versionOlder finalAttrs.version "29" then
+-            ./native-comp-driver-options-28.patch
+-          else if lib.versionOlder finalAttrs.version "30" then
++          if lib.versionOlder finalAttrs.version "30" then
+             ./native-comp-driver-options.patch
+           else
+             ./native-comp-driver-options-30.patch
+diff --git a/pkgs/applications/editors/emacs/native-comp-driver-options-28.patch b/pkgs/applications/editors/emacs/native-comp-driver-options-28.patch
+deleted file mode 100644
+index 98c6da305145..000000000000
+--- a/pkgs/applications/editors/emacs/native-comp-driver-options-28.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/lisp/emacs-lisp/comp.el b/lisp/emacs-lisp/comp.el
+-index a5ab12ae38..e33e71cb55 100644
+---- a/lisp/emacs-lisp/comp.el
+-+++ b/lisp/emacs-lisp/comp.el
+-@@ -178,7 +178,7 @@ native-comp-compiler-options
+-   :type '(repeat string)
+-   :version "28.1")
+- 
+--(defcustom native-comp-driver-options nil
+-+(defcustom native-comp-driver-options '(@backendPath@)
+-   "Options passed verbatim to the native compiler's back-end driver.
+- Note that not all options are meaningful; typically only the options
+- affecting the assembler and linker are likely to be useful.
+--- 
+-2.37.3
+-

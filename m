@@ -1,40 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gspread: 6.2.0 -> 6.2.1
-Date: Sun, 18 May 2025 19:53:02 +0000
-Message-ID: <408485.patch.6f2e7ccfcedb@nixpkgs.nixlore.dev>
-In-Reply-To: <408485@nixpkgs.nixlore.dev>
-References: <408485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
+Date: Sun, 18 May 2025 20:01:17 +0000
+Message-ID: <408187.rc2094614008@nixpkgs.nixlore.dev>
+In-Reply-To: <408187.rc2094350642@nixpkgs.nixlore.dev>
+References: <408187@nixpkgs.nixlore.dev> <408187.rc2094350642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408485/commits/6f2e7ccfcedb24952e150a766475812c45500284
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2094614008
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "geteduroam";
+> +    repo = "linux-app";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-Mtzt6i8vJ5M8T0vrAOxXhawlhCmCMEnDQz0Jo6uV88A=";
+> +  };
+> +
+> +  vendorHash = "sha256-b06wnqT88J7etNTFJ6nE9Uo0gOQOGvvs0vPNnJr6r4Q=";
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index 5923ce6ad2a4..201460b18868 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -13,7 +13,7 @@
+```patch
+diff --git a/pkgs/by-name/ge/geteduroam-cli/package.nix b/pkgs/by-name/ge/geteduroam-cli/package.nix
+index 082e254ce61a..c6e0ca6572cf 100644
+--- a/pkgs/by-name/ge/geteduroam-cli/package.nix
++++ b/pkgs/by-name/ge/geteduroam-cli/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  geteduroam,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "geteduroam-cli";
+@@ -31,6 +32,9 @@ buildGoModule (finalAttrs: {
  
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "6.2.0";
-+  version = "6.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "burnash";
-     repo = "gspread";
-     tag = "v${version}";
--    hash = "sha256-DTKSH8FtzOXlB7TzNqahDm8PY3ZarpZg8GYQ1kcdfdg=";
-+    hash = "sha256-j7UNti5N8c1mjw+1qTPIRCWJ6M4Ur0P9sG1uJnp170M=";
+   passthru = {
+     updateScript = nix-update-script { };
++    tests = {
++      inherit geteduroam;
++    };
    };
  
-   nativeBuildInputs = [ flit-core ];
+   meta = {
+diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
+index 5430f2cfed87..08c271bf8607 100644
+--- a/pkgs/by-name/ge/geteduroam/package.nix
++++ b/pkgs/by-name/ge/geteduroam/package.nix
+@@ -4,8 +4,10 @@
+   fetchFromGitHub,
+   symlinkJoin,
+   versionCheckHook,
++  nix-update-script,
+   makeWrapper,
+   wrapGAppsHook4,
++  geteduroam-cli,
+   cairo,
+   gdk-pixbuf,
+   glib,
+@@ -17,16 +19,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "geteduroam";
+-  version = "0.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "geteduroam";
+-    repo = "linux-app";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Mtzt6i8vJ5M8T0vrAOxXhawlhCmCMEnDQz0Jo6uV88A=";
+-  };
+-
+-  vendorHash = "sha256-b06wnqT88J7etNTFJ6nE9Uo0gOQOGvvs0vPNnJr6r4Q=";
++  inherit (geteduroam-cli) version src vendorHash;
+ 
+   subPackages = [
+     "cmd/geteduroam-gui"
+@@ -75,6 +68,12 @@ buildGoModule (finalAttrs: {
+         pango.out
+       ];
+     };
++    tests = {
++      inherit geteduroam-cli;
++    };
++    updateScript = nix-update-script {
++      attrPath = "geteduroam-cli";
++    };
+   };
+ 
+   meta = {
+```
+
+All the things have to both consider and to do to avoid the plethora of pitfalls there are in a bid to reuse the `src` IMO outweigh the gains in cleanliness. Repeating the `src` expressions will not put any extra data into the cache anyway. 
+
+Any of our attempts at trying to reuse code by joining the packages into a single file with a bunch of if-else conditionals will only lessen future agility and be outdone by the tarball compression anyway.
+
+I propose we don't merge or borrow between the packages.

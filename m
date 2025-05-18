@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saxon-he: 12.5 -> 12.6
-Date: Sun, 18 May 2025 11:39:40 +0000
-Message-ID: <404953.merged.1747568380@nixpkgs.nixlore.dev>
-In-Reply-To: <404953@nixpkgs.nixlore.dev>
-References: <404953@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: non UTF-8 locales are broken
+Date: Sun, 18 May 2025 12:04:59 +0000
+Message-ID: <404758.c2888950416@nixpkgs.nixlore.dev>
+In-Reply-To: <404758@nixpkgs.nixlore.dev>
+References: <404758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404953
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2888950416
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edd2f93d2e121ba3497cecd0a1c2703641de9270.
+But that is just moving the problem from one setting to another?
+
+Why can't we just remove the magic instead of making it even more confusing to configure?

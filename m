@@ -1,15 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wivrn
-Date: Sun, 18 May 2025 09:35:09 +0000
-Message-ID: <407781.closed.1747560909@nixpkgs.nixlore.dev>
-In-Reply-To: <407781@nixpkgs.nixlore.dev>
-References: <407781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: patch monado to work with vulkan-headers >= 1.4.310
+Date: Sun, 18 May 2025 09:35:44 +0000
+Message-ID: <407883.c2888886555@nixpkgs.nixlore.dev>
+In-Reply-To: <407883@nixpkgs.nixlore.dev>
+References: <407883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407781
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407883#issuecomment-2888886555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #408306

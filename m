@@ -1,10 +1,12 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swww: init at 0.10.0-unstable-2025-05-27
-Date: Sun, 18 May 2025 15:23:05 +0000
-Message-ID: <408429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swww: init at 0.10.0-unstable-2025-05-27
+Date: Sun, 18 May 2025 15:23:06 +0000
+Message-ID: <408429.patch.3ecf6e0309b3@nixpkgs.nixlore.dev>
+In-Reply-To: <408429@nixpkgs.nixlore.dev>
+References: <408429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408429/commits/3ecf6e0309b3f06c84e1b3949cdc4d43d32a73d1
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit eb9d84e22fba070324361c8dffa48f1157a15699)
 
-Fixes #408234
-
-Tested
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: b3nj5m1n <b3nj4m1n@gmx.net>
 ---
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/wayland/swww.nix | 29 +++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 nixos/modules/services/wayland/swww.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408429
-base-commit: 79c154a08579af695d3be4ed4ed5b329287c71bf
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4b17a2c89268..99bf66fa2116 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1498,6 +1498,7 @@
+   ./services/video/wivrn.nix
+   ./services/wayland/cage.nix
+   ./services/wayland/hypridle.nix
++  ./services/wayland/swww.nix
+   ./services/web-apps/actual.nix
+   ./services/web-apps/agorakit.nix
+   ./services/web-apps/akkoma.nix
+diff --git a/nixos/modules/services/wayland/swww.nix b/nixos/modules/services/wayland/swww.nix
+new file mode 100644
+index 000000000000..9b5f9da280a2
+--- /dev/null
++++ b/nixos/modules/services/wayland/swww.nix
+@@ -0,0 +1,29 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
++
++let
++  cfg = config.services.swww;
++in
++{
++  options.services.swww = {
++    enable = lib.mkEnableOption "wallpaper daemon";
++    package = lib.mkPackageOption pkgs "swww" { };
++  };
++
++  config.systemd.user.services.swww = lib.mkIf cfg.enable {
++    enable = true;
++    description = "swww wallpaper daemon";
++    requires = [ "graphical-session.target" ];
++    wantedBy = [ "graphical-session.target" ];
++    unitConfig = {
++      ConditionEnvironment = "WAYLAND_DISPLAY";
++    };
++    script = "${lib.getExe' cfg.package "swww-daemon"}";
++  };
++
++  meta.maintainers = with lib.maintainers; [ dtomvan ];
++}

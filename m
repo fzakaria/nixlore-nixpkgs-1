@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaver: 0.14.0 -> 0.15.0
-Date: Sun, 18 May 2025 00:29:00 +0000
-Message-ID: <408209.patch.8c10e27eb8af@nixpkgs.nixlore.dev>
-In-Reply-To: <408209@nixpkgs.nixlore.dev>
-References: <408209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
+Date: Sun, 18 May 2025 00:31:20 +0000
+Message-ID: <408187.rc2094265205@nixpkgs.nixlore.dev>
+In-Reply-To: <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
+References: <408187@nixpkgs.nixlore.dev> <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408209/commits/8c10e27eb8af6d78a06278a012405351fb296fd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2094265205
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weaver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  subPackages = [
+> +    "cmd/geteduroam-gui"
+> +    "cmd/geteduroam-notifcheck"
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/geteduroam-gui \
+> +      --prefix PUREGOTK_LIB_FOLDER : ${finalAttrs.passthru.libraryPath}/lib
 
-diff --git a/pkgs/by-name/we/weaver/package.nix b/pkgs/by-name/we/weaver/package.nix
-index 38c9fcb2767c..1c50d46d1154 100644
---- a/pkgs/by-name/we/weaver/package.nix
-+++ b/pkgs/by-name/we/weaver/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "weaver";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "weaver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zsDHVa3UqJX0dPg69hQmoTc6d+fx5zHe4+ElFByMb9s=";
-+    hash = "sha256-aAxVSk12bPaWbvCWd+ntPeozd/rtQxdu53APWXI6fTg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-30JR9dX+N8KLHeUt8VsGC9LgKUnTtwunWAaXEnzGyWw=";
-+  cargoHash = "sha256-Sc5tSK/0C8iqwb4yM6Ra2/PcdOdn1UkpUQjgmWmfVBE=";
- 
-   checkFlags = [
-     # Skip tests requiring network
+Can this env var actually be a list of colon-separated entries?
+If not, you should use `--set` or `--set-default`

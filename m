@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "LucioFranco" <LucioFranco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tomcat: 11.0.6 -> 11.0.7
-Date: Sun, 18 May 2025 18:06:10 +0000
-Message-ID: <408138.merged.1747591570@nixpkgs.nixlore.dev>
-In-Reply-To: <408138@nixpkgs.nixlore.dev>
-References: <408138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace-workspace-values.py: Update cargo.toml on only lints replace
+Date: Sun, 18 May 2025 18:18:25 +0000
+Message-ID: <408174.c2889137284@nixpkgs.nixlore.dev>
+In-Reply-To: <408174@nixpkgs.nixlore.dev>
+References: <408174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408138
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408174#issuecomment-2889137284
+X-GitHub-Login: LucioFranco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as cd28f44de0982feb77854dd7d26274307ae1a95d.
+I've appended to the current workspace test in there and verified it passes as expected. Currently, running nixpkgs-review to verify everything is good.

@@ -1,32 +1,20 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Sun, 18 May 2025 10:12:03 +0000
-Message-ID: <408290.rc2094467083@nixpkgs.nixlore.dev>
-In-Reply-To: <408290.rc2094457612@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev> <408290.rc2094457612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] monado: port vulkan headers bump compat fix
+Date: Sun, 18 May 2025 10:13:24 +0000
+Message-ID: <408319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#discussion_r2094467083
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nerdlog/package.nix b/pkgs/by-name/ne/nerdlog/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    HOME=1
-> +    $out/bin/nerdlog --version | grep "${finalAttrs.version}"
-> +    runHook postInstallCheck
-> +  '';
+Bot-based backport to `release-25.05`, triggered by a label in #407943.
 
-@drupol
-yes, followed the rust examples, found the reason:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-versionCheckDontIgnoreEnvironment (https://github.com/NixOS/nixpkgs/pull/403971) 
-
-does not even made it into master, but is still stuck in staging limbo
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408319
+base-commit: 73eeda0809d9fcdbdd8c078c6a93c27d006ad5b8

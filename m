@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: 0.40.1 -> 0.41.0
-Date: Sun, 18 May 2025 20:44:04 +0000
-Message-ID: <408386.merged.1747601044@nixpkgs.nixlore.dev>
-In-Reply-To: <408386@nixpkgs.nixlore.dev>
-References: <408386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: set correct git revision
+Date: Sun, 18 May 2025 20:52:53 +0000
+Message-ID: <408194.c2889206455@nixpkgs.nixlore.dev>
+In-Reply-To: <408194@nixpkgs.nixlore.dev>
+References: <408194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408386
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408194#issuecomment-2889206455
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11eafa95246d2fc5e5014535367bf2a1eb069bd3.
+yeah! i've been playing it for a while

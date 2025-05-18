@@ -1,15 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: 3.9.0 -> 3.10.0
-Date: Sun, 18 May 2025 03:42:20 +0000
-Message-ID: <407975.c2888745597@nixpkgs.nixlore.dev>
-In-Reply-To: <407975@nixpkgs.nixlore.dev>
-References: <407975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.openusd: 25.02a -> 25.05; opensubdiv: fix static target path
+Date: Sun, 18 May 2025 04:12:58 +0000
+Message-ID: <408041.c2888754638@nixpkgs.nixlore.dev>
+In-Reply-To: <408041@nixpkgs.nixlore.dev>
+References: <408041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407975#issuecomment-2888745597
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041#issuecomment-2888754638
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408041`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- blender-hip
+- openusd
+- python312Packages.openusd
+- python313Packages.openusd
+
+  :white_check_mark: 5 packages built:
+
+- blender
+- blendfarm
+- opensubdiv
+- opensubdiv.dev
+- opensubdiv.static
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- blender
+- opensubdiv
+- opensubdiv.dev
+- opensubdiv.static
+- openusd
+- python312Packages.openusd
+- python313Packages.openusd
+
+---
+
+**Update**:  Likely be an OOM error

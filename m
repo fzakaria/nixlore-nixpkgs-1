@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-unwrapped: 1.7.8 -> 1.7.9
-Date: Sun, 18 May 2025 19:11:59 +0000
-Message-ID: <408474.patch.83a59bb3f63f@nixpkgs.nixlore.dev>
-In-Reply-To: <408474@nixpkgs.nixlore.dev>
-References: <408474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
+Date: Sun, 18 May 2025 19:12:52 +0000
+Message-ID: <408392.r2849068450@nixpkgs.nixlore.dev>
+In-Reply-To: <408392@nixpkgs.nixlore.dev>
+References: <408392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408474/commits/83a59bb3f63f023a0ad7436460944c0fb3f0b5df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408392#pullrequestreview-2849068450
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 95597a6ee411..cb3793b782f4 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -29,14 +29,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rofi-unwrapped";
--  version = "1.7.8";
-+  version = "1.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "davatorium";
-     repo = "rofi";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-TEn3LoTUc5mxYcVkckIFTfkqQ9cUJxkXyg/5TFv5TZ0=";
-+    hash = "sha256-YI6ShRRBJ9ExkzDnI31YjtI1mWRWPzVRYQvpTAtLTeI=";
-   };
- 
-   preConfigure = ''
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

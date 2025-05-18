@@ -1,69 +1,50 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kazam: unstable-2021-06-22 -> 1.5.5-unstable-2025-01-02
-Date: Sun, 18 May 2025 14:24:59 +0000
-Message-ID: <408412.patch.4db19edbcc67@nixpkgs.nixlore.dev>
-In-Reply-To: <408412@nixpkgs.nixlore.dev>
-References: <408412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] better-control: init at 6.11.6
+Date: Sun, 18 May 2025 14:28:18 +0000
+Message-ID: <408413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408412/commits/4db19edbcc679222b124e13283174d3e02003c01
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413
+X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/niknah/kazam/compare/13f6ce124e5234348f56358b9134a87121f3438c...b6c1bddc9ac93aad50476f2c87fec9f0cf204f2a
----
- pkgs/by-name/ka/kazam/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Pkg for better-control: A sleek GTK-themed control panel for Linux 🐧
 
-diff --git a/pkgs/by-name/ka/kazam/package.nix b/pkgs/by-name/ka/kazam/package.nix
-index 4936d8305a91..46263afb0a8e 100644
---- a/pkgs/by-name/ka/kazam/package.nix
-+++ b/pkgs/by-name/ka/kazam/package.nix
-@@ -16,16 +16,16 @@
-   libgudev,
- }:
- 
--python3Packages.buildPythonApplication {
-+python3Packages.buildPythonApplication rec {
-   pname = "kazam";
--  version = "unstable-2021-06-22";
--  format = "pyproject";
-+  version = "1.5.5-unstable-2025-01-02";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niknah";
-     repo = "kazam";
--    rev = "13f6ce124e5234348f56358b9134a87121f3438c";
--    sha256 = "1jk6khwgdv3nmagdgp5ivz3156pl0ljhf7b6i4b52w1h5ywsg9ah";
-+    rev = "b6c1bddc9ac93aad50476f2c87fec9f0cf204f2a";
-+    hash = "sha256-xllpNoKeSXVWZhzlY60ZDnWIKoAW+cd08Tb1413Ldpk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -51,6 +51,7 @@ python3Packages.buildPythonApplication {
-   ];
- 
-   dependencies = with python3Packages; [
-+    distro
-     pygobject3
-     pyxdg
-     pycairo
-@@ -71,11 +72,12 @@ python3Packages.buildPythonApplication {
- 
-   pythonImportsCheck = [ "kazam" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Screencasting program created with design in mind";
-     homepage = "https://github.com/niknah/kazam";
--    license = licenses.lgpl3;
--    platforms = platforms.linux;
-+    changelog = "https://github.com/niknah/kazam/raw/${src.rev}/NEWS";
-+    license = lib.licenses.lgpl3;
-+    platforms = lib.platforms.linux;
-     maintainers = [ ];
-     mainProgram = "kazam";
-   };
+Link: https://github.com/quantumvoid0/better-control
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408413
+base-commit: 17af14c4460c409b4f3d7dd41ae957b531e73797

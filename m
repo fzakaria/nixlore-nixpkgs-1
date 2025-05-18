@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hole: 0.8.0 -> 0.9.0
-Date: Sun, 18 May 2025 08:48:40 +0000
-Message-ID: <408289.c2888863678@nixpkgs.nixlore.dev>
-In-Reply-To: <408289@nixpkgs.nixlore.dev>
-References: <408289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Sun, 18 May 2025 08:49:38 +0000
+Message-ID: <408290.c2888864124@nixpkgs.nixlore.dev>
+In-Reply-To: <408290@nixpkgs.nixlore.dev>
+References: <408290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408289#issuecomment-2888863678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#issuecomment-2888864124
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is there is way to set HOME var within versionCheckHook env? 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408289`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.pi_hole
-- python312Packages.hole
-- python312Packages.hole.dist
-- python313Packages.hole
-- python313Packages.hole.dist
+Yes and it's brand new, see https://github.com/NixOS/nixpkgs/pull/403971

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] shh: rev2 enhancements to path handling, manpages, shell-completion
-Date: Sun, 18 May 2025 04:39:14 +0000
-Message-ID: <407853.merged.1747543154@nixpkgs.nixlore.dev>
-In-Reply-To: <407853@nixpkgs.nixlore.dev>
-References: <407853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: remove unneeded dependencies
+Date: Sun, 18 May 2025 04:48:55 +0000
+Message-ID: <407724.c2888767362@nixpkgs.nixlore.dev>
+In-Reply-To: <407724@nixpkgs.nixlore.dev>
+References: <407724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407853
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407724#issuecomment-2888767362
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 346c065d05f944efc2bea87bb27dfc5e68db906e.
+I replaced `binaryWrapper` with `autoPatchElfHook` (makes the derivation better overridable) which led me to add the required `libgcc` dependency to `buildInputs` (g++ meant that of course)  I also removed the extraneous `postPatch` attribute override in `openh264-241`. 
+
+@jchv let me know if there's any additional changes to make or if any regressions appear. Otherwise, this seems ready for merging.
+
+Another question: should ruffle updates be backported to NixOS stable?

@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epiphany: Various Pantheon fixes
-Date: Sun, 18 May 2025 03:29:07 +0000
-Message-ID: <407922.c2888741538@nixpkgs.nixlore.dev>
-In-Reply-To: <407922@nixpkgs.nixlore.dev>
-References: <407922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: init at 1.11.0
+Date: Sun, 18 May 2025 03:37:14 +0000
+Message-ID: <407691.rc2094344415@nixpkgs.nixlore.dev>
+In-Reply-To: <407691.patch.2c83accecfa8@nixpkgs.nixlore.dev>
+References: <407691@nixpkgs.nixlore.dev> <407691.patch.2c83accecfa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407922#issuecomment-2888741538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407691#discussion_r2094344415
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408233
+> diff --git a/pkgs/by-name/mk/mkbrr/package.nix b/pkgs/by-name/mk/mkbrr/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  doInstallCheck = true;
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +
+
+```suggestion
+
+  versionCheckProgramArg = "version";
+
+```

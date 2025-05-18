@@ -1,10 +1,12 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpwn: 0.5.8git -> 0.5.8-unstable-2024-04-01
-Date: Sun, 18 May 2025 11:27:54 +0000
-Message-ID: <408339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpwn: 0.5.8git -> 0.5.8-unstable-2024-04-01
+Date: Sun, 18 May 2025 11:27:55 +0000
+Message-ID: <408339.patch.2963caeb13f2@nixpkgs.nixlore.dev>
+In-Reply-To: <408339@nixpkgs.nixlore.dev>
+References: <408339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408339/commits/2963caeb13f2117b457c2a818f861cbcb0cda73a
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Also fixes build on GCC 14
 ZHF #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xp/xpwn/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408339
-base-commit: a136e90645a11078b7a79bc5054cb47850f6eff6
+diff --git a/pkgs/by-name/xp/xpwn/package.nix b/pkgs/by-name/xp/xpwn/package.nix
+index 16d78b2c2f3f..24f2e9eb1e52 100644
+--- a/pkgs/by-name/xp/xpwn/package.nix
++++ b/pkgs/by-name/xp/xpwn/package.nix
+@@ -12,19 +12,25 @@
+ 
+ stdenv.mkDerivation {
+   pname = "xpwn";
+-  version = "0.5.8git";
++  version = "0.5.8-unstable-2024-04-01";
+ 
+   src = fetchFromGitHub {
+     owner = "planetbeing";
+     repo = "xpwn";
+-    rev = "ac362d4ffe4d0489a26144a1483ebf3b431da899";
+-    sha256 = "1qw9vbk463fpnvvvfgzxmn9add2p30k832s09mlycr7z1hrh3wyf";
++    rev = "20c32e5c12d1b22a9d55a59a0ff6267f539b77f4";
++    hash = "sha256-wOSIaeNjZOKoeL4padP6UWY1O75qqHuFuSMrdCOLI2s=";
+   };
+ 
+-  # Workaround build failure on -fno-common toolchains:
+-  #   ld: ../ipsw-patch/libxpwn.a(libxpwn.c.o):(.bss+0x4): multiple definition of
+-  #     `endianness'; CMakeFiles/xpwn-bin.dir/src/xpwn.cpp.o:(.bss+0x0): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Workaround build failure on -fno-common toolchains:
++    #   ld: ../ipsw-patch/libxpwn.a(libxpwn.c.o):(.bss+0x4): multiple definition of
++    #     `endianness'; CMakeFiles/xpwn-bin.dir/src/xpwn.cpp.o:(.bss+0x0): first defined here
++    "-fcommon"
++
++    # Fix build on GCC 14
++    "-Wno-implicit-int"
++    "-Wno-incompatible-pointer-types"
++  ];
+ 
+   preConfigure = ''
+     rm BUILD # otherwise `mkdir build` fails on case insensitive file systems

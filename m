@@ -1,48 +1,35 @@
 From: "Liam Hupfer" <liam@hpfr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] guix: Fix guile-ssh detection
-Date: Sun, 18 May 2025 23:55:02 +0000
-Message-ID: <408558.patch.f4ad89e41e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add hpfr
+Date: Sun, 18 May 2025 23:55:03 +0000
+Message-ID: <408558.patch.5f72371b4d50@nixpkgs.nixlore.dev>
 In-Reply-To: <408558@nixpkgs.nixlore.dev>
 References: <408558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408558/commits/f4ad89e41e840d43f75ccfb59d98772fde953eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408558/commits/5f72371b4d50fbb0a7e6b4074938e25861fa4417
 X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the upstream patch commit message. guile-ssh 0.18 inadvertently
-changed the make-session API in a way that broke Guix’s configure-time
-version check. This means Guix was built without guile-ssh support since
-the guile-ssh upgrade, but ‘guix offload’ was broken anyway due to the
-dlopen issue fixed in the previous commit.
 ---
- pkgs/by-name/gu/guix/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-index 88d0c5ba4a5a..9e750cce8792 100644
---- a/pkgs/by-name/gu/guix/package.nix
-+++ b/pkgs/by-name/gu/guix/package.nix
-@@ -71,6 +71,11 @@ stdenv.mkDerivation rec {
-       patch = "security/0102-daemon-Sanitize-successful-build-outputs-prior-to-ex.patch";
-       hash = "sha256-mOnlYtpIuYL+kDvSNuXuoDLJP03AA9aI2ALhap+0NOM=";
-     })
-+    (fetchpatch {
-+      name = "fix-guile-ssh-detection.patch";
-+      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=b8a45bd0473ab2ba9b96b7ef429a557ece9bf06c";
-+      hash = "sha256-oYkgM694qPK8kqgxatkr4fj/GL73ozTNQADNyDeU6WY=";
-+    })
-   ];
- 
-   postPatch = ''
-@@ -147,7 +152,7 @@ stdenv.mkDerivation rec {
-       wrapProgram $f \
-         --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-         --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH" \
--        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions:$GUILE_EXTENSIONS_PATH"
-+        --prefix GUILE_EXTENSIONS_PATH : "${guile-ssh}/lib/guile/3.0/extensions"
-     done
-   '';
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2bdd25f9a199..b3e7c4916e4d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10087,6 +10087,12 @@
+     githubId = 130903;
+     name = "Ana Hobden";
+   };
++  hpfr = {
++    email = "liam@hpfr.net";
++    github = "hpfr";
++    githubId = 44043764;
++    name = "Liam Hupfer";
++  };
+   hqurve = {
+     email = "hqurve@outlook.com";
+     github = "hqurve";

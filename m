@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/tests/vaultwarden: fix UI testing
-Date: Sun, 18 May 2025 11:06:59 +0000
-Message-ID: <408121.merged.1747566419@nixpkgs.nixlore.dev>
-In-Reply-To: <408121@nixpkgs.nixlore.dev>
-References: <408121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdutf: 7.0.0 -> 7.1.0
+Date: Sun, 18 May 2025 11:10:24 +0000
+Message-ID: <408098.r2848897208@nixpkgs.nixlore.dev>
+In-Reply-To: <408098@nixpkgs.nixlore.dev>
+References: <408098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408121
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408098#pullrequestreview-2848897208
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1e1873f01653a3ef86ec71b3855531b06f699fc6.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

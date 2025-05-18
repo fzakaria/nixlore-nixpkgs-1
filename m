@@ -1,17 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 138.0 -> 138.0.1
-Date: Sun, 18 May 2025 12:56:59 +0000
-Message-ID: <408354.r2848948571@nixpkgs.nixlore.dev>
-In-Reply-To: <408354@nixpkgs.nixlore.dev>
-References: <408354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpwn: 0.5.8git -> 0.5.8-unstable-2024-04-01
+Date: Sun, 18 May 2025 12:57:33 +0000
+Message-ID: <408339.r2848949287@nixpkgs.nixlore.dev>
+In-Reply-To: <408339@nixpkgs.nixlore.dev>
+References: <408339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408354#pullrequestreview-2848948571
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408339#pullrequestreview-2848949287
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

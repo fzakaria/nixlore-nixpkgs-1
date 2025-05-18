@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pythonefl: use pyproject = true, enable tests, disable for python 3.13
-Date: Sun, 18 May 2025 20:37:29 +0000
-Message-ID: <408186.r2849083668@nixpkgs.nixlore.dev>
-In-Reply-To: <408186@nixpkgs.nixlore.dev>
-References: <408186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: unconditional systemd-journald-audit.socket
+Date: Sun, 18 May 2025 21:43:25 +0000
+Message-ID: <408085.c2889226785@nixpkgs.nixlore.dev>
+In-Reply-To: <408085@nixpkgs.nixlore.dev>
+References: <408085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408186#pullrequestreview-2849083668
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408085#issuecomment-2889226785
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Alright, tests pass just fine on my end it seems.

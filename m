@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] jo: cleaning
-Date: Sun, 18 May 2025 06:20:22 +0000
-Message-ID: <408071.rc2094396480@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 06:23:28 +0000
+Message-ID: <408071.rc2094397459@nixpkgs.nixlore.dev>
 In-Reply-To: <408071.rc2094206290@nixpkgs.nixlore.dev>
 References: <408071@nixpkgs.nixlore.dev> <408071.rc2094206290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408071#discussion_r2094396480
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408071#discussion_r2094397459
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  enableParallelBuilding = true;
 
-the default value is true, so we needn't add this.
+Isn't this false by default?
+https://nixos.org/manual/nixpkgs/unstable/#sec-config-options-reference
+
+And I think you need to explicitly tell make to enable parallel building.
+https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-enableParallelBuilding

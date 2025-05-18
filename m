@@ -1,34 +1,15 @@
-From: "Atemu" <git@atemu.net>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signald: set jdkOnBuild
-Date: Sun, 18 May 2025 19:37:03 +0000
-Message-ID: <408479.patch.190ce8ef0f83@nixpkgs.nixlore.dev>
-In-Reply-To: <408479@nixpkgs.nixlore.dev>
-References: <408479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
+Date: Sun, 18 May 2025 19:37:54 +0000
+Message-ID: <408392.merged.1747597074@nixpkgs.nixlore.dev>
+In-Reply-To: <408392@nixpkgs.nixlore.dev>
+References: <408392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408479/commits/190ce8ef0f8307590e4a4d9fd6ef0d6e8745b181
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408392
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required if the building jdk is a different version than what is default
-which is now 21.
-
-(cherry picked from commit 4541097f6767c015679a2df3135b20f16a742d42)
----
- pkgs/by-name/si/signald/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/si/signald/package.nix b/pkgs/by-name/si/signald/package.nix
-index 7b5a2e99025d..cc632ad2865c 100644
---- a/pkgs/by-name/si/signald/package.nix
-+++ b/pkgs/by-name/si/signald/package.nix
-@@ -25,6 +25,7 @@ let
- 
-   jre' = jre_minimal.override {
-     jdk = jdk17_headless;
-+    jdkOnBuild = jdk17_headless;
-     # from https://gitlab.com/signald/signald/-/blob/0.23.0/build.gradle#L173
-     modules = [
-       "java.base"
+Merged into release-25.05 as 8fa6d96c9648e1e445f7861c9565cda6956dd474.

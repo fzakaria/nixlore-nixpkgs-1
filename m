@@ -1,52 +1,115 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] follow: 0.3.7 -> 0.6.3, folo: renamed from follow
-Date: Sun, 18 May 2025 12:05:31 +0000
-Message-ID: <408358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] follow: 0.3.7 -> 0.6.3 https://github.com/RSSNext/Folo/releases/tag/v0.6.3
+Date: Sun, 18 May 2025 12:05:32 +0000
+Message-ID: <408358.patch.58c39aca1cff@nixpkgs.nixlore.dev>
+In-Reply-To: <408358@nixpkgs.nixlore.dev>
+References: <408358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408358/commits/58c39aca1cffef0d112b410c4cd2f32a2e8ed19a
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RSSNext/Folo/releases/tag/v0.6.3
-
-Follow has been renamed to folo upstream.
-
-Closes #408263
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/follow/package.nix | 36 +++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408358
-base-commit: 1be1230b795a17e6aa9d44d1f0d5b2b4e2401008
+diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
+index 4d8459936084..13d7f34ac630 100644
+--- a/pkgs/by-name/fo/follow/package.nix
++++ b/pkgs/by-name/fo/follow/package.nix
+@@ -6,32 +6,32 @@
+   makeDesktopItem,
+   makeWrapper,
+   nodejs,
+-  pnpm_9,
++  pnpm_10,
+   stdenv,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "follow";
+ 
+-  version = "0.3.7";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "RSSNext";
+-    repo = "Follow";
+-    rev = "v${version}";
+-    hash = "sha256-TPzrQo6214fXQmF45p5agQ1zqLYzpmMpYb89ASPsWio=";
++    repo = "Folo";
++    tag = "v${version}";
++    hash = "sha256-huVk5KcsepDwtdWMm9pvn31GE1felbH1pR3mGqlSWRs=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+-    pnpm_9.configHook
++    pnpm_10.configHook
+     makeWrapper
+     imagemagick
+   ];
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm_10.fetchDeps {
+     inherit pname version src;
+     fetcherVersion = 1;
+-    hash = "sha256-xNGLYzEz1G5sZSqmji+ItJ9D1vvZcwkkygnDeuypcIM=";
++    hash = "sha256-6I10NSmTDd/wmL/HfAgLH+G2MDfuPmrTePNDDy08nRA=";
+   };
+ 
+   env = {
+@@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
+ 
+     # This environment variables inject the production Vite config at build time.
+     # Copy from:
+-    # 1. https://github.com/RSSNext/Follow/blob/v0.3.7/.github/workflows/build.yml#L18
+-    # 2. And logs in the corresponding GitHub Actions: https://github.com/RSSNext/Follow/actions/workflows/build.yml
++    # 1. https://github.com/RSSNext/Folo/blob/v0.4.6/.github/workflows/build-desktop.yml#L27
++    # 2. And logs in the corresponding GitHub Actions: https://github.com/RSSNext/Folo/actions/workflows/build-desktop.yml
+     VITE_WEB_URL = "https://app.follow.is";
+     VITE_API_URL = "https://api.follow.is";
+     VITE_SENTRY_DSN = "https://e5bccf7428aa4e881ed5cb713fdff181@o4507542488023040.ingest.us.sentry.io/4507570439979008";
+@@ -69,12 +69,18 @@ stdenv.mkDerivation rec {
+     mimeTypes = [ "x-scheme-handler/follow" ];
+   };
+ 
+-  icon = src + "/resources/icon.png";
++  icon = src + "/apps/desktop/resources/icon.png";
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+-    pnpm --offline electron-vite build
++    pnpm run build:packages
++
++    # Build desktop app.
++    cd apps/desktop
++    pnpm --offline --no-inline-css build:electron-vite
++    cd ../..
++
+     # Remove dev dependencies.
+     pnpm --ignore-scripts prune --prod
+     # Clean up broken symlinks left behind by `pnpm prune`
+@@ -92,8 +98,7 @@ stdenv.mkDerivation rec {
+ 
+     makeWrapper "${electron}/bin/electron" "$out/bin/follow" \
+       --inherit-argv0 \
+-      --add-flags --disable-gpu-compositing \
+-      --add-flags $out/share/follow \
++      --add-flags $out/share/follow/apps/desktop \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+     install -m 444 -D "${desktopItem}/share/applications/"* \
+@@ -109,7 +114,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Next generation information browser";
+-    homepage = "https://github.com/RSSNext/Follow";
++    homepage = "https://github.com/RSSNext/Folo";
++    changelog = "https://github.com/RSSNext/Folo/releases/tag/${src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ iosmanthus ];
+     platforms = [ "x86_64-linux" ];

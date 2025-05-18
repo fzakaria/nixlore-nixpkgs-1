@@ -1,48 +1,69 @@
-From: "ohheyrj" <ohheyrj@users.noreply.github.com>
+From: "Richard Annand" <richard@ohheyrj.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ps-remote-play: init at 8.0.0
-Date: Sun, 18 May 2025 00:08:20 +0000
-Message-ID: <408206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ps-remote-play: init at 8.0.0
+Date: Sun, 18 May 2025 00:08:21 +0000
+Message-ID: <408206.patch.50845475643b@nixpkgs.nixlore.dev>
+In-Reply-To: <408206@nixpkgs.nixlore.dev>
+References: <408206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408206/commits/50845475643bfa1a79d75672d3364cfb133ec459
 X-GitHub-Login: ohheyrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added PS Remote Play application at version 8.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ps/ps-remote-play/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ps/ps-remote-play/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408206
-base-commit: c6e14ddd10f54aeecb2d2aa8d1869fb2db90f5fc
+diff --git a/pkgs/by-name/ps/ps-remote-play/package.nix b/pkgs/by-name/ps/ps-remote-play/package.nix
+new file mode 100644
+index 000000000000..438431789ca9
+--- /dev/null
++++ b/pkgs/by-name/ps/ps-remote-play/package.nix
+@@ -0,0 +1,44 @@
++{ stdenvNoCC, fetchurl, _7zz, cpio, xar, xcbuild, versionCheckHook, writeShellScript, lib }:
++
++stdenvNoCC.mkDerivation {
++  pname = "ps-remote-play";
++  version = "8.0.0";
++  src = fetchurl {
++    url = "https://remoteplay.dl.playstation.net/remoteplay/module/mac/RemotePlayInstaller.pkg";
++    sha256 = "sha256-+iyK9RcaFLqVlRZaHMGxxlMpxkGgCuP+zzW12xOjms4=";
++  };
++  buildInputs = [
++    _7zz
++    cpio
++    xar
++  ];
++  sourceRoot = ".";
++  unpackPhase = ''
++    runHook preUnpack
++    7zz x $src -o$TMPDIR
++    cd $TMPDIR
++    cat RemotePlay.pkg/Payload | gunzip -dc | cpio -i
++    runHook postUnpack
++    '';
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    mv RemotePlay.app $out/Applications
++    runHook postInstall
++    '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = writeShellScript "version-check" ''
++    ${xcbuild}/bin/PlistBuddy -c "Print :CFBundleShortVersionString" "$1"
++  '';
++  versionCheckProgramArg = [
++    "${placeholder "out"}/Applications/RemotePlay.app/Contents/Info.plist"
++  ];
++  doInstallCheck = true;
++  meta = with lib; {
++    homepage = "https://remoteplay.dl.playstation.net/remoteplay/lang/gb/";
++    maintainers = [ maintainers.ohheyrj ];
++    description = "PS Remote Play is a free app that lets you stream and play your PS5 or PS4 games on compatible devices like smartphones, tablets, PCs, and Macs, allowing you to game remotely over Wi-Fi or mobile data.";
++    license = licenses.unfree;
++    platforms = platforms.darwin;
++  };
++}

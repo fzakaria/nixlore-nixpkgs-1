@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darling-dmg: fix compilation
-Date: Sun, 18 May 2025 11:34:06 +0000
-Message-ID: <405507.c2888936955@nixpkgs.nixlore.dev>
-In-Reply-To: <405507@nixpkgs.nixlore.dev>
-References: <405507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 39.264.0 -> 40.14.4
+Date: Sun, 18 May 2025 11:44:45 +0000
+Message-ID: <405395.r2848912337@nixpkgs.nixlore.dev>
+In-Reply-To: <405395@nixpkgs.nixlore.dev>
+References: <405395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405507#issuecomment-2888936955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405395#pullrequestreview-2848912337
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408343
+Changes requested.
+
+This needs a release note in the 25.11 release notes :)

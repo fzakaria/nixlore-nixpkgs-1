@@ -1,30 +1,29 @@
 From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
-Date: Sun, 18 May 2025 10:22:00 +0000
-Message-ID: <316110.rc2094469246@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 10:22:32 +0000
+Message-ID: <316110.rc2094469386@nixpkgs.nixlore.dev>
 In-Reply-To: <316110.patch.c649478ee981@nixpkgs.nixlore.dev>
 References: <316110@nixpkgs.nixlore.dev> <316110.patch.c649478ee981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r2094469246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r2094469386
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoolman/common.nix b/pkgs/by-name/sp/spoolman/common.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/by-name/sp/spoolman/frontend.nix b/pkgs/by-name/sp/spoolman/frontend.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +{
-> +  inherit version;
+> +buildNpmPackage {
+> +  pname = "spoolman-frontend";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Donkie";
-> +    repo = "Spoolman";
-> +    rev = "8f2cc05a7cf78ad1a5d38abd32018702b0578bce";
-> +    hash = "sha256-bQh7BQLWlQklouZh1gELNS7VbBdqL1lyX5PFK/kZR/c";
+> +  inherit (common) version;
+> +
+> +  src = "${common.src}/client";
+> +
+> +  npmDepsHash = "sha256-+DDG0/T31xNcuBQprwmgjtGWsdxGkxFln0dekL0HT2Q=";
 
 ```suggestion
-    rev = "v${version}";
-    hash = "sha256-EVGpwcjEh4u8Vtgu2LypqMqArYLZe7oh1qYhGZpgjh0=";
+  npmDepsHash = "sha256-E4DvEOSHfwwM0C+vTRMDQbCNv2IDyFOFwfqszrI+uOA=";
 ```

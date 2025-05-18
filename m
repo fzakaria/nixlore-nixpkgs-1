@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] monado: port vulkan headers bump compat fix
-Date: Sun, 18 May 2025 10:46:50 +0000
-Message-ID: <408319.merged.1747565210@nixpkgs.nixlore.dev>
-In-Reply-To: <408319@nixpkgs.nixlore.dev>
-References: <408319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riko4: drop
+Date: Sun, 18 May 2025 10:49:52 +0000
+Message-ID: <408328.c2888918604@nixpkgs.nixlore.dev>
+In-Reply-To: <408328@nixpkgs.nixlore.dev>
+References: <408328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408319
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408328#issuecomment-2888918604
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as aba0991370b27ce0b928b611b8e59a62bddae936.
+Oh and, the sdl-gpu drop with reasoning: https://github.com/NixOS/nixpkgs/pull/390204

@@ -1,54 +1,37 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Fiona Behrens" <me@kloenk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tss: disable tcti-libtpms on darwin
-Date: Sun, 18 May 2025 13:03:15 +0000
-Message-ID: <408379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tss: disable tcti-libtpms on darwin
+Date: Sun, 18 May 2025 13:03:16 +0000
+Message-ID: <408379.patch.e3c24c24fe2e@nixpkgs.nixlore.dev>
+In-Reply-To: <408379@nixpkgs.nixlore.dev>
+References: <408379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408379/commits/e3c24c24fe2eadbd05fefa65d4d984888589d50f
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add the `--disable-tcti-libtpms` config flag if build on darwin. This was already done in a pr that also introduced darwin support for tpm2-tss[0] but a earlier one was merged[1]
+Add the `--disable-tcti-libtpms` config flag if build on darwin.
+This was already done in a pr that also introduced darwin support for
+tpm2-tss[0] but a earlier one was merged[1]
 
 [0]: https://github.com/NixOS/nixpkgs/pull/370516
 [1]: https://github.com/NixOS/nixpkgs/pull/365010
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC: @baloo
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
 ---
+ pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408379
-base-commit: 626f7d77b028b00ecb954f49c755971c99e51420
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index b8b68919c807..1aa8f6344f59 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -137,6 +137,8 @@ stdenv.mkDerivation rec {
+       # uchar.h required
+       "--disable-fapi"
+       "--disable-policy"
++      # uses fallocate
++      "--disable-tcti-libtpms"
+     ];
+ 
+   postInstall = ''

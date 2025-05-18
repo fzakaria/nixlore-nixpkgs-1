@@ -1,50 +1,61 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] odyssey: fix build
-Date: Sun, 18 May 2025 10:05:47 +0000
-Message-ID: <408314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] odyssey: fix build
+Date: Sun, 18 May 2025 10:05:48 +0000
+Message-ID: <408314.patch.a4bb668ee9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <408314@nixpkgs.nixlore.dev>
+References: <408314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408314/commits/a4bb668ee9a5577ce55f3360f377e277795a7470
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This restores the package to the degree of functionality it had in 24.11 (i.e. segfaults when run without arguments, but works otherwise, see #408110).
-
-#403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/od/odyssey/fix-missing-c-header.patch | 12 ++++++++++++
+ pkgs/by-name/od/odyssey/package.nix                |  5 +++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/od/odyssey/fix-missing-c-header.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408314
-base-commit: 616e38198873cd09fb52a5b2483c2981a9d0e166
+diff --git a/pkgs/by-name/od/odyssey/fix-missing-c-header.patch b/pkgs/by-name/od/odyssey/fix-missing-c-header.patch
+new file mode 100644
+index 000000000000..f3312e5e2495
+--- /dev/null
++++ b/pkgs/by-name/od/odyssey/fix-missing-c-header.patch
+@@ -0,0 +1,12 @@
++diff --git a/third_party/kiwi/kiwi.h b/third_party/kiwi/kiwi.h
++index d3bf4113..a8a2ad6e 100644
++--- a/third_party/kiwi/kiwi.h
+++++ b/third_party/kiwi/kiwi.h
++@@ -15,6 +15,7 @@
++ #include <string.h>
++ #include <pthread.h>
++ #include <assert.h>
+++#include <ctype.h>
++ #include <machinarium.h>
++ 
++ #include "kiwi/macro.h"
+diff --git a/pkgs/by-name/od/odyssey/package.nix b/pkgs/by-name/od/odyssey/package.nix
+index 39766cf81224..b6d4217b450a 100644
+--- a/pkgs/by-name/od/odyssey/package.nix
++++ b/pkgs/by-name/od/odyssey/package.nix
+@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/yandex/odyssey/commit/01ca5b345c4483add7425785c9c33dfa2c135d63.patch";
+       sha256 = "sha256-8UPkZkiI08ZZL6GShhug/5/kOVrmdqYlsD1bcqfxg/w=";
+     })
++    # Fixes kiwi build.
++    ./fix-missing-c-header.patch
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -34,6 +36,9 @@ stdenv.mkDerivation rec {
+     libpq
+     zstd
+   ];
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int -Wno-error=incompatible-pointer-types";
++
+   cmakeFlags = [
+     "-DBUILD_COMPRESSION=ON"
+     "-DPOSTGRESQL_INCLUDE_DIR=${lib.getDev libpq}/include/postgresql/server"

@@ -1,52 +1,41 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: fix `dev` output
-Date: Sun, 18 May 2025 18:09:11 +0000
-Message-ID: <408454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: fix dev output
+Date: Sun, 18 May 2025 18:09:12 +0000
+Message-ID: <408454.patch.e76c689a3da8@nixpkgs.nixlore.dev>
+In-Reply-To: <408454@nixpkgs.nixlore.dev>
+References: <408454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408454/commits/e76c689a3da8ee876c4bbe7c6549da92e4bcf279
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, the `dev` output did not contain any C header files. This made all builds of packages with NodeJS C bindings fail if they correctly use the `dev` output of `nodejs` for compilation in case it is present.
-
-@Atemu and I considered using `moveToOutput` instead of `cp -r`. However, there is at least one package (`nextcloudPackages.apps.recognize`) that incorrectly relies on the header files being present in `out` too, so we decided to leave them in there for now.
-
-This issue was introduced with #384413 - this PR introduced a `dev` output for cross-compilation purposes without properly copying the C headers, which caused the correctly behaving reverse dependencies to check `dev` and then fail.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408454
-base-commit: 0ecde18f90ede49e5bb5f1f4ba67f36a0280314e
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index b40bfb43950a..873a333e5f38 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -479,7 +479,7 @@ let
+           ''}
+ 
+           # install the missing headers for node-gyp
+-          # TODO: add dev output and use propagatedBuildInputs instead of copying headers.
++          # TODO: use propagatedBuildInputs instead of copying headers.
+           cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
+ 
+           # assemble a static v8 library and put it in the 'libv8' output
+@@ -510,6 +510,9 @@ let
+           Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
+           Cflags: -I$libv8/include
+           EOF
++        ''
++        + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++          cp -r $out/include $dev/include
+         '';
+ 
+       passthru.tests = {

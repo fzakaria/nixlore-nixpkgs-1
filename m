@@ -1,49 +1,103 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wivrn: 0.24.1 -> 0.25
-Date: Sun, 18 May 2025 16:37:58 +0000
-Message-ID: <408442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wivrn: 0.24.1 -> 0.25
+Date: Sun, 18 May 2025 16:37:59 +0000
+Message-ID: <408442.patch.9a8c1bed1cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <408442@nixpkgs.nixlore.dev>
+References: <408442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408442/commits/9a8c1bed1cf7a43f9818f790146c2b3a1d431c85
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WiVRn/WiVRn/releases/tag/v0.25
-Updates WiVRn to 0.25 and removes unneeded patches.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../wi/wivrn/force-enable-steamvr_lh.patch    | 13 ----------
+ pkgs/by-name/wi/wivrn/package.nix             | 24 +++++++------------
+ 2 files changed, 9 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408442
-base-commit: caafc4dd97e81a9e4c15f11f23077165ba3a0cdc
+diff --git a/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch b/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
+deleted file mode 100644
+index 7ea67c738506..000000000000
+--- a/pkgs/by-name/wi/wivrn/force-enable-steamvr_lh.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 6c7956b4c..633fb6f72 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -205,6 +205,7 @@ option(BUILD_TESTING "Enable building of the test suite?" ON)
+- if(EXISTS "$ENV{HOME}/.steam/root")
+-        set(XRT_HAVE_STEAM YES)
+- endif()
+-+set(XRT_HAVE_STEAM YES)
+- 
+- if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-        set(XRT_HAVE_INTERNAL_HID ON)
+-
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index 85a0bc855272..6be3a80dbc25 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -4,7 +4,6 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchFromGitLab,
+-  fetchpatch2,
+   applyPatches,
+   autoAddDriverRunpath,
+   avahi,
+@@ -52,13 +51,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "0.24.1";
++  version = "0.25";
+ 
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-aWQcGIrBoDAO7XqWb3dQLBKg5RZYxC7JxwZ+OBSwmEs=";
++    hash = "sha256-dDf+BW0AZMWRlWl0ye5s3Muurz+CiM3U5+bYgaFIT7M=";
+   };
+ 
+   monado = applyPatches {
+@@ -66,18 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+       domain = "gitlab.freedesktop.org";
+       owner = "monado";
+       repo = "monado";
+-      rev = "848a24aa106758fd6c7afcab6d95880c57dbe450";
+-      hash = "sha256-+rax9/CG/3y8rLYwGqoWJa4FxH+Z3eREiwhuxDOUzLs=";
++      rev = "2a6932d46dad9aa957205e8a47ec2baa33041076";
++      hash = "sha256-Bus9GTNC4+nOSwN8pUsMaFsiXjlpHYioQfBLxbQEF+0=";
+     };
+ 
+-    patches = [
+-      ./force-enable-steamvr_lh.patch
+-      (fetchpatch2 {
+-        url = "https://gitlab.freedesktop.org/monado/monado/-/commit/2a6932d46dad9aa957205e8a47ec2baa33041076.patch";
+-        hash = "sha256-CZMbGgx7mEDcjcoRJHDZ5P6BecFW8CB4fpzxQ9bpAvE=";
+-      })
+-    ];
+-
+     postPatch = ''
+       ${finalAttrs.src}/patches/apply.sh ${finalAttrs.src}/patches/monado/*
+     '';
+@@ -199,9 +190,12 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "An OpenXR streaming application to a standalone headset";
+     homepage = "https://github.com/WiVRn/WiVRn/";
+-    changelog = "https://github.com/WiVRn/WiVRn/releases/";
++    changelog = "https://github.com/WiVRn/WiVRn/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ lib.maintainers.passivelemon ];
++    maintainers = with lib.maintainers; [
++      ImSapphire
++      passivelemon
++    ];
+     platforms = lib.platforms.linux;
+     mainProgram = "wivrn-server";
+     sourceProvenance = [ lib.sourceTypes.fromSource ];

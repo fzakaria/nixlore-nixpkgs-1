@@ -1,38 +1,27 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/phosh,phoc:_0.44.1_=E2=86=92_0.48.0_&_pkgs?= =?utf-8?q?/phrog:_init?=
-Date: Sun, 18 May 2025 20:23:15 +0000
-Message-ID: <408420.c2889192747@nixpkgs.nixlore.dev>
-In-Reply-To: <408420@nixpkgs.nixlore.dev>
-References: <408420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-sdk: Include man pages starting from version 15
+Date: Sun, 18 May 2025 20:24:23 +0000
+Message-ID: <408480.rc2094618140@nixpkgs.nixlore.dev>
+In-Reply-To: <408480.patch.96f3d39315bd@nixpkgs.nixlore.dev>
+References: <408480@nixpkgs.nixlore.dev> <408480.patch.96f3d39315bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408420#issuecomment-2889192747
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408480#discussion_r2094618140
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-      services.greetd.settings.default_session.command =
-        let
-          script = (
-            pkgs.writeShellScriptBin "fart" ''
-              export XDG_CURRENT_DESKTOP=Phosh:GNOME
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/split-man-pages-output.nix b/pkgs/by-name/ap/apple-sdk/common/split-man-pages-output.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +let
+> +  # Tricky: fetchSDK cannot be called with boot fetchurl
+> +  isBoot = stdenv.name != "stdenv-darwin";
+> +
+> +  passthru = super.src.passthru or { };
+> +  includeMan = passthru ? includeMan && passthru.includeMan;
+> +in
+> +if !isBoot && includeMan then
 
-              export GNOME_SESSION_AUTOSTART_DIR=/usr/share/phrog/autostart:/etc/phrog/autostart
-
-              if command -v systemd-cat >/dev/null 2>&1; then
-                exec > >(systemd-cat --identifier=phrog) 2>&1
-              elif command -v logger >/dev/null 2>&1; then
-                exec > >(logger -s -t phrog) 2>&1
-              fi
-
-              exec ${pkgs.dbus}/bin/dbus-run-session ${pkgs.phoc}/bin/phoc -S -E '${pkgs.gnome-session}/bin/gnome-session --session=phrog'
-            ''
-          );
-        in
-        "${script}/bin/fart";
-
-```
-
-Phrog is stuck at an infinite loading screen all the time. I don't know what to do.
+I apologize for not documenting this. There’s a blank `README.md` that I haven’t gotten back to writing yet. The SDK is built out of a series of overlays. The intent is they do what they do unconditionally with `package.nix` determining which overlays are applied. This condition should be moved there.

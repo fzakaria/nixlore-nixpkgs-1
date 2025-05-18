@@ -1,33 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lima-bin: drop; alias to lima
-Date: Sat, 17 May 2025 23:22:48 +0000
-Message-ID: <406910.c2888634446@nixpkgs.nixlore.dev>
-In-Reply-To: <406910@nixpkgs.nixlore.dev>
-References: <406910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Sun, 18 May 2025 04:21:18 +0000
+Message-ID: <406654.c2888757235@nixpkgs.nixlore.dev>
+In-Reply-To: <406654@nixpkgs.nixlore.dev>
+References: <406654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406910#issuecomment-2888634446
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406654#issuecomment-2888757235
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406910 --extra-nixpkgs-config '{  }'`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- colima
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- colima
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5477

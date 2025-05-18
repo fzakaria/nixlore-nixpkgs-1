@@ -1,50 +1,68 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlton: 20210117 -> 20241230
-Date: Sun, 18 May 2025 18:26:21 +0000
-Message-ID: <408460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlton: 20210117 -> 20241230
+Date: Sun, 18 May 2025 18:26:22 +0000
+Message-ID: <408460.patch.9628cd57d785@nixpkgs.nixlore.dev>
+In-Reply-To: <408460@nixpkgs.nixlore.dev>
+References: <408460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408460/commits/9628cd57d785f05f9d3ffc798199333e7ecb1f73
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mlton` is a somewhat strange derivation. I chose not to add a binary version of 20241230, and instead continue to use 20210117 for bootstrapping. This is because 20210117 has an ARM binary available, which is not the case for 20241230.
-
-(This will actually cause `smlfut` to fail its checkPhase, but that is fixed by #408459.)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/mlton/default.nix         | 7 +++++++
+ pkgs/development/compilers/mlton/from-git-source.nix | 2 ++
+ pkgs/top-level/all-packages.nix                      | 3 ++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408460
-base-commit: ab8e5cefd63027b2527b8a5a9e8e4cab21ce8dfc
+diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
+index a74d1d85455b..c95720aa1cc7 100644
+--- a/pkgs/development/compilers/mlton/default.nix
++++ b/pkgs/development/compilers/mlton/default.nix
+@@ -21,6 +21,13 @@ rec {
+     sha256 = "sha256-rqL8lnzVVR+5Hc7sWXK8dCXN92dU76qSoii3/4StODM=";
+   };
+ 
++  mlton20241230 = callPackage ./from-git-source.nix {
++    mltonBootstrap = mlton20210117Binary;
++    version = "20241230";
++    rev = "on-20241230-release";
++    sha256 = "sha256-gJUzav2xH8C4Vy5FuqN73Z6lPMSPQgJApF8LgsJXRWo=";
++  };
++
+   mltonHEAD = callPackage ./from-git-source.nix {
+     mltonBootstrap = mlton20210117Binary;
+     version = "HEAD";
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+index 922ff25c77a2..1c135d874749 100644
+--- a/pkgs/development/compilers/mlton/from-git-source.nix
++++ b/pkgs/development/compilers/mlton/from-git-source.nix
+@@ -30,6 +30,8 @@ stdenv.mkDerivation {
+   # build fails otherwise
+   enableParallelBuilding = false;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   preBuild = ''
+     find . -type f | grep -v -e '\.tgz''$' | xargs sed -i "s@/usr/bin/env bash@$(type -p bash)@"
+     sed -i "s|/tmp|$TMPDIR|" bin/regression
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43c0e54c3637..84663e45c5b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5900,10 +5900,11 @@ with pkgs;
+     mlton20180207Binary
+     mlton20180207
+     mlton20210117
++    mlton20241230
+     mltonHEAD
+     ;
+ 
+-  mlton = mlton20210117;
++  mlton = mlton20241230;
+ 
+   mono = mono6;
+ 

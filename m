@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yaneuraou: init at 8.60
-Date: Sun, 18 May 2025 07:59:12 +0000
-Message-ID: <406363.rc2094423783@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 08:15:17 +0000
+Message-ID: <406363.rc2094428462@nixpkgs.nixlore.dev>
 In-Reply-To: <406363.rc2092526960@nixpkgs.nixlore.dev>
 References: <406363@nixpkgs.nixlore.dev> <406363.rc2092526960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363#discussion_r2094423783
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363#discussion_r2094428462
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    mainProgram = "YaneuraOu";
 
-You don't know if it's broken so `broken = stdenv.hostPlatform.isWindows` is not needed. As to platforms, either way is fine.
+Thanks! Added and squashed in https://github.com/NixOS/nixpkgs/pull/406363/commits/237f9242d0705a8b282461cabdcc7030fc360eba

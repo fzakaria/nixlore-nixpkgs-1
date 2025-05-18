@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiredis: 1.2.0 -> 1.3.0
-Date: Sun, 18 May 2025 12:17:35 +0000
-Message-ID: <401130.c2888956920@nixpkgs.nixlore.dev>
-In-Reply-To: <401130@nixpkgs.nixlore.dev>
-References: <401130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20250322 -> 20250422
+Date: Sun, 18 May 2025 13:03:18 +0000
+Message-ID: <401154.c2888978448@nixpkgs.nixlore.dev>
+In-Reply-To: <401154@nixpkgs.nixlore.dev>
+References: <401154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401130#issuecomment-2888956920
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401154#issuecomment-2888978448
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaks `php84Extensions.relay`.
+@NixOS/nixpkgs-merge-bot merge

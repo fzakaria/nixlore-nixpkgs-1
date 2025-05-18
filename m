@@ -1,19 +1,32 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixiefairy: init at 0.2.5
-Date: Sun, 18 May 2025 18:55:59 +0000
-Message-ID: <407446.c2889152748@nixpkgs.nixlore.dev>
-In-Reply-To: <407446@nixpkgs.nixlore.dev>
-References: <407446@nixpkgs.nixlore.dev>
+Subject: Re: Eval stats comparisons are sometimes incorrect
+Date: Sun, 18 May 2025 21:00:42 +0000
+Message-ID: <407474.c2889209417@nixpkgs.nixlore.dev>
+In-Reply-To: <407474@nixpkgs.nixlore.dev>
+References: <407474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407446#issuecomment-2889152748
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407474#issuecomment-2889209417
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient thanks for your help and patience!
+I will look into it. This might not be a bug necessarily due to how the CI works now.
 
-I removed the `pkg_resources` dependency from the tests (v0.2.5) in favor of `importlib.metadata` (see deprecation note https://setuptools.pypa.io/en/latest/pkg_resources.html) and added the `pytestCheckHook`.
+*mean_%_change* is not an *overall % change* because we compare chunks, and then calculate the average. CPU time is especially noisy. 
 
-The tests in `pixiefairy` are really bare and only check for smoke really. I hope it's not a blocking issue for this getting merged.
+In the test we compare very noisy chunks pair-wise (t-test, https://en.wikipedia.org/wiki/Student%27s_t-test) 
+
+
+> The CPU time went up slightly, but the difference is so small and inconsistent across runs that it’s not likely a real effect.
+
+Thought i admit it is very confusing, that the results have different signs and i will try to investigate further if there is a real issue. 
+
+At the least we need to properly document how to read the stats.
+
+For example the p_value:
+p = 0.6568
+There’s a 65.68% chance we’d see a difference this big or bigger just from random variation — so we have no evidence to conclude a real effect.
+
+Usually one would define p = 0.05 as a threshold. Everything higher than that is a "random" change. And not related to the test (hence the PR)

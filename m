@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: unconditional systemd-journald-audit.socket
-Date: Sun, 18 May 2025 08:54:32 +0000
-Message-ID: <408085.c2888866256@nixpkgs.nixlore.dev>
-In-Reply-To: <408085@nixpkgs.nixlore.dev>
-References: <408085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mapmap: drop
+Date: Sun, 18 May 2025 09:35:44 +0000
+Message-ID: <408084.merged.1747560944@nixpkgs.nixlore.dev>
+In-Reply-To: <408084@nixpkgs.nixlore.dev>
+References: <408084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408085#issuecomment-2888866256
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408084
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And just double checking. The unit is indeed not started inside containers right? If so then yeh let's get this merged
+Merged into release-25.05 as 092c99a903701a6b88c9592f2cb72b07bc43c836.

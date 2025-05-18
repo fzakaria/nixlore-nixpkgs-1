@@ -1,36 +1,88 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deluge: 2.1.1 -> 2.2.0 https://git.deluge-torrent.org/deluge/tree/CHANGELOG.md\?h\=deluge-2.2.0
-Date: Sun, 18 May 2025 09:26:52 +0000
-Message-ID: <408303.patch.ad4932b3d88f@nixpkgs.nixlore.dev>
-In-Reply-To: <408303@nixpkgs.nixlore.dev>
-References: <408303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Sun, 18 May 2025 09:29:45 +0000
+Message-ID: <408290.c2888883718@nixpkgs.nixlore.dev>
+In-Reply-To: <408290@nixpkgs.nixlore.dev>
+References: <408290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408303/commits/ad4932b3d88fa866076ea236019c70f2f1f0c440
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#issuecomment-2888883718
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/deluge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@drupol 
+Because I not able to find any prior art (so I'm the first user?) maybe you are able to help out?
+I'm not sure If I understood well how https://github.com/NixOS/nixpkgs/pull/403971 is supposed to work?
 
-diff --git a/pkgs/applications/networking/p2p/deluge/default.nix b/pkgs/applications/networking/p2p/deluge/default.nix
-index 99309c0a0989..7be43c9fa944 100644
---- a/pkgs/applications/networking/p2p/deluge/default.nix
-+++ b/pkgs/applications/networking/p2p/deluge/default.nix
-@@ -21,11 +21,11 @@ let
-     { pname, withGUI }:
-     pypkgs.buildPythonPackage rec {
-       inherit pname;
--      version = "2.1.1";
-+      version = "2.2.0";
- 
-       src = fetchurl {
-         url = "http://download.deluge-torrent.org/source/${lib.versions.majorMinor version}/deluge-${version}.tar.xz";
--        hash = "sha256-do3TGYAuQkN6s3lOvnW0lxQuCO1bD7JQO61izvRC3/c=";
-+        hash = "sha256-ubonK1ukKq8caU5sKWKKuBbMGnAKN7rAiqy1JXFgas0=";
-       };
- 
-       propagatedBuildInputs =
+adding: 
+```
+env.HOME="1";
+versionCheckDontIgnoreEnvironment = true | false; 
+```
+
+dev-tree: in sync with master from 2 hours ago
+build-os: unstable-small (25.11.20250517.6315e9c)
+
+... ends up in not having a HOME env var @ versionCheck time, so check fails.
+Nerdlog does NOT need an actual home dir (eg. writableTmpDirAsHomeHook),
+just setting HOME="1" is enough to pass the config check.
+
+---
+
+adding full code as reference: package.nix
+```
+{
+  lib,
+  buildGoModule,
+  fetchFromGitHub,
+  nix-update-script,
+  versionCheckHook,
+}:
+buildGoModule (finalAttrs: {
+  pname = "nerdlog";
+  version = "1.7.2";
+
+  src = fetchFromGitHub {
+    owner = "dimonomid";
+    repo = "${finalAttrs.pname}";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-5duKO5Ep++M+I8TXhtFpWydikzMC1AQefzFQEQjbeq4=";
+  };
+
+  env = {
+    CGO_ENABLED = 0;
+    HOME = "1"; # workaround upstream bug, needed for versionCheckHook
+  };
+  subPackages = ["cmd/nerdlog"];
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X github.com/dimonomid/nerdlog/version.version=${finalAttrs.version}"
+    "-X github.com/dimonomid/nerdlog/version.commit=${finalAttrs.src.rev}"
+    "-X github.com/dimonomid/nerdlog/version.date=1970-01-01T00:00:00Z"
+    "-X github.com/dimonomid/nerdlog/version.builtBy=nix@nixpkgs"
+  ];
+
+  vendorHash = "sha256-J3u8MXUXoMttj4dVKAcuMvqCOsbYzHnulunXxprV8hA=";
+
+  passthru.updateScript = nix-update-script {};
+
+  doInstallCheck = true;
+  versionCheckDontIgnoreEnvironment = true;
+  nativeInstallCheckInputs = [versionCheckHook];
+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+  versionCheckProgramArg = "--version";
+
+    meta = {
+    changelog = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.owner}/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.owner}";
+    description = "Fast, remote-first, multi-host TUI log viewer with timeline histogram and no central server";
+    license = lib.licenses.mit;
+    mainProgram = "${finalAttrs.pname}";
+    maintainers = with lib.maintainers; [paepcke];
+  };
+})
+```

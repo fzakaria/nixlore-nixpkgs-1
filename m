@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] SDL_net: 1.2.8-unstable-2024-04-23 -> 1.2.8-unstable-2025-04-21
-Date: Sun, 18 May 2025 13:55:56 +0000
-Message-ID: <408399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL_net: 1.2.8-unstable-2024-04-23 -> 1.2.8-unstable-2025-04-21
+Date: Sun, 18 May 2025 13:55:57 +0000
+Message-ID: <408399.patch.06f07f8f7752@nixpkgs.nixlore.dev>
+In-Reply-To: <408399@nixpkgs.nixlore.dev>
+References: <408399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408399/commits/06f07f8f7752025599e8d71f524a931ba218c614
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #402504.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1955443bdafb3018d981969ecfcb5a7e748adce1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408399
-base-commit: ff9aa696076d69d997ce28cd79a42cff772bd6e5
+ pkgs/by-name/sd/SDL_net/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sd/SDL_net/package.nix b/pkgs/by-name/sd/SDL_net/package.nix
+index 46057b4b58fe..01be8499391f 100644
+--- a/pkgs/by-name/sd/SDL_net/package.nix
++++ b/pkgs/by-name/sd/SDL_net/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL_net";
+-  version = "1.2.8-unstable-2024-04-23";
++  version = "1.2.8-unstable-2025-04-21";
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+     repo = "SDL_net";
+-    rev = "0043be2e559f8d562d04bf62d6e3f4162ed8edad";
+-    hash = "sha256-/W1Mq6hzJNNwpcx+VUT4DRGP3bE06GGMbYDGHBc4XlQ=";
++    rev = "e2e041b81747bc01b2c5fb3757a082e525e5d25b";
++    hash = "sha256-Nk1OoCIrHMABHuPrJHMlLyyR73px/Xikgz40RpDfonw=";
+   };
+ 
+   nativeBuildInputs = [

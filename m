@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: use finalAttrs
-Date: Sun, 18 May 2025 08:59:04 +0000
-Message-ID: <404934.c2888868224@nixpkgs.nixlore.dev>
-In-Reply-To: <404934@nixpkgs.nixlore.dev>
-References: <404934@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: non UTF-8 locales are broken
+Date: Sun, 18 May 2025 09:36:21 +0000
+Message-ID: <404758.c2888886841@nixpkgs.nixlore.dev>
+In-Reply-To: <404758@nixpkgs.nixlore.dev>
+References: <404758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404934#issuecomment-2888868224
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2888886841
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> > * Add the `/UTF-8` suffix to locales specified in `extraLocaleSettings` and `defaultLocale`, when computing `aggregatedLocales`.
+> 
+> But it's already doing that, and that's why we have this issue in the first place.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5479
+Indeed it is doing that, but the user has faced the issue with `extraLocales`, not `extraLocaleSettings`. But never mind, I have a more versatile proposal:
+
+- https://github.com/NixOS/nixpkgs/pull/408307

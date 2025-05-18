@@ -1,57 +1,50 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lngen: fix build with GHC >=9.8.1
-Date: Sun, 18 May 2025 14:13:25 +0000
-Message-ID: <408404.patch.d76d76a3df18@nixpkgs.nixlore.dev>
-In-Reply-To: <408404@nixpkgs.nixlore.dev>
-References: <408404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml_intrinsics: fix ARM CRC32 intrinsics
+Date: Sun, 18 May 2025 14:13:28 +0000
+Message-ID: <408405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408404/commits/d76d76a3df18691534932c659eb22ee5c3c01efb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408405
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #403336
+This fixes the aarch64 build of ocaml_intrinsics. The patch is needed because of an issue with the aarch64 CRC32 intrinsics that was introduced with ocaml_intrinsics v0.17. It should be removed as soon as https://github.com/janestreet/ocaml_intrinsics/pull/11 is merged.
 
-(cherry picked from commit 4f64e094ff48101590292da3c7f17af6bc1b3532)
+#403336
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ln/lngen/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ln/lngen/package.nix b/pkgs/by-name/ln/lngen/package.nix
-index 7eb065c780b2..a66fe9326cb2 100644
---- a/pkgs/by-name/ln/lngen/package.nix
-+++ b/pkgs/by-name/ln/lngen/package.nix
-@@ -6,15 +6,17 @@
- 
- haskellPackages.mkDerivation {
-   pname = "lngen";
--  version = "unstable-2024-10-22";
-+  version = "0-unstable-2024-10-22";
-   src = fetchFromGitHub {
-     owner = "plclub";
-     repo = "lngen";
-     rev = "c034c8d95264e6a5d490bc4096534ccd54f0d393";
-     hash = "sha256-XzcB/mNXure6aZRmwgUWGHSEaknrbP8Onk2CisVuhiw=";
-   };
-+
-   isLibrary = true;
-   isExecutable = true;
-+
-   libraryHaskellDepends = with haskellPackages; [
-     base
-     syb
-@@ -23,6 +25,12 @@ haskellPackages.mkDerivation {
-     mtl
-   ];
-   executableHaskellDepends = with haskellPackages; [ base ];
-+
-+  # Fix build on GHC >=9.8.1, where using partial functions was made an error with `-Werror`
-+  preBuild = ''
-+    substituteInPlace lngen.cabal --replace-fail "-Werror" "-Werror -Wwarn=x-partial"
-+  '';
-+
-   homepage = "https://github.com/plclub/lngen";
-   description = "Tool for generating Locally Nameless definitions and proofs in Coq, working together with Ott";
-   maintainers = with lib.maintainers; [ chen ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408405
+base-commit: 250fb5acd6a3ac86cd2ba3b300b303fd82e7bd84

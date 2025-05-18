@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.prisma.prisma: 6.7.1 -> 6.8.2
-Date: Sun, 18 May 2025 17:51:51 +0000
-Message-ID: <408175.merged.1747590711@nixpkgs.nixlore.dev>
-In-Reply-To: <408175@nixpkgs.nixlore.dev>
-References: <408175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tomcat10: 10.1.40 -> 10.1.41
+Date: Sun, 18 May 2025 18:04:58 +0000
+Message-ID: <408131.merged.1747591498@nixpkgs.nixlore.dev>
+In-Reply-To: <408131@nixpkgs.nixlore.dev>
+References: <408131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408175
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408131
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f098cb2767f9d37f2b82532b022c0473aba433fa.
+Merged into release-24.11 as eb64fb523ef91036d0c001d1e93a2c9f11a5eff6.

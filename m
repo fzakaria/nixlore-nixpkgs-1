@@ -1,108 +1,115 @@
 From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nut: add override for apc_modbus feature
-Date: Sun, 18 May 2025 19:06:05 +0000
-Message-ID: <408471.patch.9d48cba3207c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ups: add package option
+Date: Sun, 18 May 2025 19:06:06 +0000
+Message-ID: <408471.patch.5d61708ef907@nixpkgs.nixlore.dev>
 In-Reply-To: <408471@nixpkgs.nixlore.dev>
 References: <408471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408471/commits/9d48cba3207c622579bda967f1423012acc73953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408471/commits/5d61708ef907707f55b432e84b86c04c08b5bda3
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nut/package.nix | 53 +++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 13 deletions(-)
+ nixos/modules/services/monitoring/ups.nix | 24 ++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/nu/nut/package.nix b/pkgs/by-name/nu/nut/package.nix
-index cbda0ad87a4a..0088afa9d34e 100644
---- a/pkgs/by-name/nu/nut/package.nix
-+++ b/pkgs/by-name/nu/nut/package.nix
-@@ -21,7 +21,31 @@
-   systemd,
-   udev,
-   gnused,
-+  withApcModbus ? false,
-+  fetchFromGitHub,
- }:
-+let
-+  # rebuild libmodbus with downstream usb patches from
-+  # https://github.com/networkupstools/libmodbus
-+  # finding the docs for this was actually relatively hard
-+  # so save them here for reference
-+  # https://github.com/networkupstools/nut/wiki/APC-UPS-with-Modbus-protocol
-+  libmodbus' = libmodbus.overrideAttrs (finalAttrs: {
-+    version = "3.1.11-withUsbRTU-NUT";
+diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+index a652d41587ee..28a573eeccfd 100644
+--- a/nixos/modules/services/monitoring/ups.nix
++++ b/nixos/modules/services/monitoring/ups.nix
+@@ -359,7 +359,7 @@ let
+           {
+             MINSUPPLIES = 1;
+             MONITOR = <generated from config.power.ups.upsmon.monitor>
+-            NOTIFYCMD = "''${pkgs.nut}/bin/upssched";
++            NOTIFYCMD = "''${cfg.package}/bin/upssched";
+             POWERDOWNFLAG = "/run/killpower";
+             SHUTDOWNCMD = "''${pkgs.systemd}/bin/shutdown now";
+           }
+@@ -396,7 +396,7 @@ let
+             type
+           ]
+         );
+-        NOTIFYCMD = lib.mkDefault "${pkgs.nut}/bin/upssched";
++        NOTIFYCMD = lib.mkDefault "${cfg.package}/bin/upssched";
+         POWERDOWNFLAG = lib.mkDefault "/run/killpower";
+         SHUTDOWNCMD = lib.mkDefault "${pkgs.systemd}/bin/shutdown now";
+       };
+@@ -459,6 +459,8 @@ in
+         Supplies, Power Distribution Units and Solar Controllers
+       '';
+ 
++      package = lib.mkPackageOption pkgs "nut" { };
 +
-+    src = fetchFromGitHub {
-+      owner = "networkupstools";
-+      repo = "libmodbus";
-+      rev = "8b9bdcde6938f85415098af74b720b7ad5ed74b4";
-+      hash = "sha256-ZimIVLKhVjknLNFB+1jGA9N/3YqxHfGX1+l1mpk5im4=";
-+    };
-+
-+    buildInputs = [
-+      libusb1
-+    ];
-+  });
-+  modbus = if withApcModbus then libmodbus' else libmodbus;
-+in
+       mode = lib.mkOption {
+         default = "standalone";
+         type = lib.types.enum [
+@@ -577,7 +579,7 @@ in
+     ];
  
- stdenv.mkDerivation rec {
-   pname = "nut";
-@@ -46,7 +70,7 @@ stdenv.mkDerivation rec {
-       libgpiod = "${libgpiod_1}/lib";
-       libusb = "${libusb1}/lib";
-       neon = "${neon}/lib";
--      libmodbus = "${libmodbus}/lib";
-+      libmodbus = "${modbus}/lib";
-       netsnmp = "${net-snmp.lib}/lib";
-     })
-   ];
-@@ -59,11 +83,11 @@ stdenv.mkDerivation rec {
-     avahi
-     freeipmi
-     libgpiod_1
--    libmodbus
-     libtool
-     i2c-tools
-     net-snmp
-     gd
-+    modbus
-   ];
+     # For interactive use.
+-    environment.systemPackages = [ pkgs.nut ];
++    environment.systemPackages = [ cfg.package ];
+     environment.variables = envVars;
  
-   nativeBuildInputs = [
-@@ -73,17 +97,20 @@ stdenv.mkDerivation rec {
-   ];
+     networking.firewall = lib.mkIf cfg.openFirewall {
+@@ -606,8 +608,8 @@ in
+         serviceConfig = {
+           Type = "forking";
+           ExecStartPre = "${createUpsmonConf}";
+-          ExecStart = "${pkgs.nut}/sbin/upsmon -u ${cfg.upsmon.user}";
+-          ExecReload = "${pkgs.nut}/sbin/upsmon -c reload";
++          ExecStart = "${cfg.package}/sbin/upsmon -u ${cfg.upsmon.user}";
++          ExecReload = "${cfg.package}/sbin/upsmon -c reload";
+           LoadCredential = lib.mapAttrsToList (
+             name: monitor: "upsmon_password_${name}:${monitor.passwordFile}"
+           ) cfg.upsmon.monitor;
+@@ -633,8 +635,8 @@ in
+           Type = "forking";
+           ExecStartPre = "${createUpsdUsers}";
+           # TODO: replace 'root' by another username.
+-          ExecStart = "${pkgs.nut}/sbin/upsd -u root";
+-          ExecReload = "${pkgs.nut}/sbin/upsd -c reload";
++          ExecStart = "${cfg.package}/sbin/upsd -u root";
++          ExecReload = "${cfg.package}/sbin/upsd -c reload";
+           LoadCredential = lib.mapAttrsToList (
+             name: user: "upsdusers_password_${name}:${user.passwordFile}"
+           ) cfg.users;
+@@ -655,7 +657,7 @@ in
+         Type = "oneshot";
+         RemainAfterExit = true;
+         # TODO: replace 'root' by another username.
+-        ExecStart = "${pkgs.nut}/bin/upsdrvctl -u root start";
++        ExecStart = "${cfg.package}/bin/upsdrvctl -u root start";
+         Slice = "system-ups.slice";
+       };
+       environment = envVars;
+@@ -677,7 +679,7 @@ in
+       environment = envVars;
+       serviceConfig = {
+         Type = "oneshot";
+-        ExecStart = "${pkgs.nut}/bin/upsdrvctl shutdown";
++        ExecStart = "${cfg.package}/bin/upsdrvctl shutdown";
+         Slice = "system-ups.slice";
+       };
+     };
+@@ -702,14 +704,14 @@ in
+       "nut/upsmon.conf".source = "/run/nut/upsmon.conf";
+     };
  
-   doInstallCheck = true;
--
--  configureFlags = [
--    "--with-all"
--    "--with-ssl"
--    "--without-powerman" # Until we have it ...
--    "--with-systemdsystempresetdir=$(out)/lib/systemd/system-preset"
--    "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
--    "--with-systemdshutdowndir=$(out)/lib/systemd/system-shutdown"
--    "--with-systemdtmpfilesdir=$(out)/lib/tmpfiles.d"
--    "--with-udev-dir=$(out)/etc/udev"
--  ];
-+  configureFlags =
-+    [
-+      "--with-all"
-+      "--with-ssl"
-+      "--without-powerman" # Until we have it ...
-+      "--with-systemdsystempresetdir=$(out)/lib/systemd/system-preset"
-+      "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
-+      "--with-systemdshutdowndir=$(out)/lib/systemd/system-shutdown"
-+      "--with-systemdtmpfilesdir=$(out)/lib/tmpfiles.d"
-+      "--with-udev-dir=$(out)/etc/udev"
-+    ]
-+    ++ (lib.lists.optionals withApcModbus [
-+      "--with-modbus+usb"
-+    ]);
+-    power.ups.schedulerRules = lib.mkDefault "${pkgs.nut}/etc/upssched.conf.sample";
++    power.ups.schedulerRules = lib.mkDefault "${cfg.package}/etc/upssched.conf.sample";
  
-   enableParallelBuilding = true;
+     systemd.tmpfiles.rules = [
+       "d /var/state/ups -"
+       "d /var/lib/nut 700"
+     ];
  
+-    services.udev.packages = [ pkgs.nut ];
++    services.udev.packages = [ cfg.package ];
+ 
+     users.users.nutmon = lib.mkIf (cfg.upsmon.user == "nutmon") {
+       isSystemUser = true;

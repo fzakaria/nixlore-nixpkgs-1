@@ -1,77 +1,58 @@
 From: "Ezri Zhu" <me@ezrizhu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] efingerd: init at 1.6.5
-Date: Sun, 18 May 2025 09:57:02 +0000
-Message-ID: <408311.patch.45358bf81040@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libident: init at 0.22
+Date: Sun, 18 May 2025 09:57:03 +0000
+Message-ID: <408311.patch.b5c1513e43c9@nixpkgs.nixlore.dev>
 In-Reply-To: <408311@nixpkgs.nixlore.dev>
 References: <408311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408311/commits/45358bf81040368354d0fa3bd2362e6af5f89017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408311/commits/b5c1513e43c9a8e418475c8b26ef313ac4b839e5
 X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ef/efingerd/package.nix | 52 ++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ef/efingerd/package.nix
+ pkgs/by-name/li/libident/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/li/libident/package.nix
 
-diff --git a/pkgs/by-name/ef/efingerd/package.nix b/pkgs/by-name/ef/efingerd/package.nix
+diff --git a/pkgs/by-name/li/libident/package.nix b/pkgs/by-name/li/libident/package.nix
 new file mode 100644
-index 000000000000..f19157fba3c3
+index 000000000000..b3ccdfa9908b
 --- /dev/null
-+++ b/pkgs/by-name/ef/efingerd/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/li/libident/package.nix
+@@ -0,0 +1,33 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchzip,
-+  libident,
-+  versionCheckHook,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "efingerd";
-+  version = "1.6.5";
++  pname = "libident";
++  version = "0.22";
 +  src = fetchzip {
-+    url = "https://kassiopeia.juls.savba.sk/~garabik/software/${pname}/${pname}_${version}.tar.gz";
-+    curlOpts = "-k";
-+    hash = "sha256-mtv6dZOHYF8EyM75R57ywS8bdkY14I1Hs1C7aP67yas=";
++    url = "https://ftp.lysator.liu.se/pub/ident/libs/${pname}-${version}.tar.gz";
++    hash = "sha256-kMh5Ch8r6k76wFLwhfICaFySIjdKG2751rZLmQ0pkoE=";
 +  };
-+  nativeBuildInputs = [
-+    libident
-+    versionCheckHook
++  buildFlags = [ "linux" ];
++  makeFlags = [
++    "INSTROOT=${placeholder "out"}"
++    "LIBDIR=${placeholder "out"}/lib"
++    "INCDIR=${placeholder "out"}/include"
++    "MANDIR=${placeholder "out"}/man"
 +  ];
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace '/usr/lib/libident.a' '${libident}/lib/libident.a'
-+
-+    substituteInPlace Makefile \
-+      --replace 'CFLAGS = -O2 -Wall -Wsurprising' 'CFLAGS = -O2 -Wall -Wsurprising -fcommon'
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/sbin
-+
-+    install -Dm755 efingerd $out/sbin/efingerd
-+
-+    runHook postInstall
-+  '';
-+  doInstallCheck = true;
-+  # The binary is silly and still prints 1.6.4
-+  preVersionCheck = ''
-+    export version=1.6.4
++  preInstall = ''
++    mkdir -p $out/lib $out/include $out/man
 +  '';
 +  meta = with lib; {
-+    homepage = "https://kassiopeia.juls.savba.sk/~garabik/software/efingerd.html";
-+    description = "finger daemon that gives you complete control over what to send";
-+    mainProgram = "efingerd";
++    homepage = "https://www.lysator.liu.se/~pen/pidentd/";
++    description = "simple RFC1413 client library";
 +    maintainers = with maintainers; [
 +      ezrizhu
 +    ];
-+    license = with licenses; [ gpl2 ];
++    license = with licenses; [ publicDomain ];
 +    platforms = platforms.linux;
 +  };
 +}

@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.dwd: 2024.11.0 -> 2025.5.0
-Date: Sun, 18 May 2025 11:57:46 +0000
-Message-ID: <408115.c2888946689@nixpkgs.nixlore.dev>
-In-Reply-To: <408115@nixpkgs.nixlore.dev>
-References: <408115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lngen: fix build with GHC >=9.8.1
+Date: Sun, 18 May 2025 14:12:27 +0000
+Message-ID: <408189.r2849001192@nixpkgs.nixlore.dev>
+In-Reply-To: <408189@nixpkgs.nixlore.dev>
+References: <408189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408115#issuecomment-2888946689
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408189#pullrequestreview-2849001192
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408356
+Approved.
+
+Diff LGTM.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408189`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lngen
+- lngen.doc
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

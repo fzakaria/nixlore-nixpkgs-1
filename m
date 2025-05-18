@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] wivrn: 0.24.1 -> 0.25
-Date: Sun, 18 May 2025 21:27:04 +0000
-Message-ID: <408506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 0.24.1 -> 0.25
+Date: Sun, 18 May 2025 21:27:05 +0000
+Message-ID: <408442.c2889220224@nixpkgs.nixlore.dev>
+In-Reply-To: <408442@nixpkgs.nixlore.dev>
+References: <408442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408442#issuecomment-2889220224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #408442.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408506
-base-commit: 31447d67ad01674c304cb01b026a033a9803010d
+Successfully created backport PR for `release-25.05`:
+- #408506

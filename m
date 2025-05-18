@@ -1,43 +1,52 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "TheButlah" <TheButlah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantheon.elementary-gtk-theme: 8.2.0 -> 8.2.1
-Date: Sun, 18 May 2025 03:29:08 +0000
-Message-ID: <408233.patch.53c646a0aba0@nixpkgs.nixlore.dev>
-In-Reply-To: <408233@nixpkgs.nixlore.dev>
-References: <408233@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/swww
+Date: Sun, 18 May 2025 03:31:56 +0000
+Message-ID: <408234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408233/commits/53c646a0aba04796163c93128b1c1d7fcc3f0df0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408234
+X-GitHub-Login: TheButlah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/stylesheet/compare/8.2.0...8.2.1
+### Nixpkgs version
 
-Contains style fix for epiphany 48.
+- Unstable (25.05)
 
-(cherry picked from commit 6906aed53df91c0520b9e1ce51a965dd6556e4d7)
+### Describe the proposed module
+
+nixpkgs has support for swww but there is no corresponding service in NixOS to run the daemon.
+
+### Additional context
+
+There is also https://github.com/LGFae/swww?tab=readme-ov-file#nix but it does not implement the service either.
+
+There is https://github.com/NixOS/nixpkgs/pull/227917 but it is now stale and doesn't seem correct anymore.
+
+### Notify maintainers
+
+Maintainers of the swww nixpkgs package are:
+@mateodd25 
+@donovanglover 
+
 ---
- .../pantheon/artwork/elementary-gtk-theme/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index 7a2c36e3845b..0d2a148e2cbd 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "8.2.0";
-+  version = "8.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "stylesheet";
-     rev = version;
--    sha256 = "sha256-l7E5o7JNqfJZzKpyvsjIVd2i9fwLh4Qn8oJ/S5RlFQ8=";
-+    sha256 = "sha256-ymgSe4LKtbJVwmZJOwer1Geb/VgYltp+tSNHkWtaMlg=";
-   };
- 
-   nativeBuildInputs = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/408234

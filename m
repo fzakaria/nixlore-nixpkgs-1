@@ -1,32 +1,47 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bees: fix option example
-Date: Sun, 18 May 2025 08:15:02 +0000
-Message-ID: <408287.patch.2e68a674bd80@nixpkgs.nixlore.dev>
-In-Reply-To: <408287@nixpkgs.nixlore.dev>
-References: <408287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] invidious: 2.20250504.0 -> 2.20250517.0
+Date: Sun, 18 May 2025 08:15:25 +0000
+Message-ID: <408222.c2888848596@nixpkgs.nixlore.dev>
+In-Reply-To: <408222@nixpkgs.nixlore.dev>
+References: <408222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408287/commits/2e68a674bd80c8ac26013552dbb7abd2bab052c6
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408222#issuecomment-2888848596
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The attribute name usually corresponds to the path of the filesystem.
----
- nixos/modules/services/misc/bees.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
-index 2815bb035cb7..96c4789f86e0 100644
---- a/nixos/modules/services/misc/bees.nix
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -87,7 +87,7 @@ in
-       default = { };
-       example = lib.literalExpression ''
-         {
--          root = {
-+          "-" = {
-             spec = "LABEL=root";
-             hashTableSizeMB = 2048;
-             verbosity = "crit";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408222`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious

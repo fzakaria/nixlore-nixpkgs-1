@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-axes: 7.1.0 -> 8.0.0
-Date: Sun, 18 May 2025 23:25:25 +0000
-Message-ID: <408547.patch.68861dcf6039@nixpkgs.nixlore.dev>
-In-Reply-To: <408547@nixpkgs.nixlore.dev>
-References: <408547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: update patches, add `gamemode` to `propagatedBuildInputs`
+Date: Sun, 18 May 2025 23:26:01 +0000
+Message-ID: <408450.c2889272063@nixpkgs.nixlore.dev>
+In-Reply-To: <408450@nixpkgs.nixlore.dev>
+References: <408450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408547/commits/68861dcf6039666560d970a8acf4010c126465cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408450#issuecomment-2889272063
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-axes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-axes/default.nix b/pkgs/development/python-modules/django-axes/default.nix
-index aaaf0c6c3b4d..9fe5294ae069 100644
---- a/pkgs/development/python-modules/django-axes/default.nix
-+++ b/pkgs/development/python-modules/django-axes/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-axes";
--  version = "7.1.0";
-+  version = "8.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = "django-axes";
-     tag = version;
--    hash = "sha256-qSXrPa49JDkcW0bmisYzZy40E3O5i6WfD0t9HXFhgqQ=";
-+    hash = "sha256-RV2/s372+yjSqYAqikH0VOJKt7fRAej32sgdOoKR/Do=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408450`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bottles
+- bottles-unwrapped

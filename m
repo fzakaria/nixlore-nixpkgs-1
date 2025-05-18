@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ente: init modules
-Date: Sun, 18 May 2025 09:39:09 +0000
-Message-ID: <406847.c2888888061@nixpkgs.nixlore.dev>
-In-Reply-To: <406847@nixpkgs.nixlore.dev>
-References: <406847@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg: enable svt-av1 on aarch64
+Date: Sun, 18 May 2025 10:45:39 +0000
+Message-ID: <406578.c2888916833@nixpkgs.nixlore.dev>
+In-Reply-To: <406578@nixpkgs.nixlore.dev>
+References: <406578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#issuecomment-2888888061
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406578#issuecomment-2888916833
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Moved release notes to 25.11
+If it works and is stable, feel free to send a PR that adjusts the cosntraints.

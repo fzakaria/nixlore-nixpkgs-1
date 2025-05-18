@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] edbrowse: drop
-Date: Sun, 18 May 2025 14:07:31 +0000
-Message-ID: <408368.merged.1747577251@nixpkgs.nixlore.dev>
-In-Reply-To: <408368@nixpkgs.nixlore.dev>
-References: <408368@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ibus: `i18n.inputMethod.ibus.engines` doesn't provide specified input sources for GNOME
+Date: Sun, 18 May 2025 14:08:07 +0000
+Message-ID: <408382.c2889012116@nixpkgs.nixlore.dev>
+In-Reply-To: <408382@nixpkgs.nixlore.dev>
+References: <408382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408368
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408382#issuecomment-2889012116
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0af09df267e81b792619cc331bdbec972a45359f.
+> Adding `i18n.inputMethod.enable = true` fixes this. This is mentioned in the NixOS manual. Maybe we can make it more clear.
+
+Ah, yes. There was an interface change in commit bcc7eff2c580649de8f8c92faf0fc64141f7f026 in PR #310708 that introduces both `i18n.inputMethods.enable` and `i18n.inputMethods.type` instead of the deprecated `i18n.inputMethods.enabled`. I thought that it were merely a renaming from `enabled` to `type`.
+
+That's a reasonable change.

@@ -1,13 +1,13 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Sun, 18 May 2025 08:45:38 +0000
-Message-ID: <408290.c2888862305@nixpkgs.nixlore.dev>
-In-Reply-To: <408290@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hole: 0.8.0 -> 0.9.0
+Date: Sun, 18 May 2025 08:48:40 +0000
+Message-ID: <408289.c2888863678@nixpkgs.nixlore.dev>
+In-Reply-To: <408289@nixpkgs.nixlore.dev>
+References: <408289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#issuecomment-2888862305
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408289#issuecomment-2888863678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408290`
+Command: `nixpkgs-review pr 408289`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- nerdlog
+- home-assistant-component-tests.pi_hole
+- python312Packages.hole
+- python312Packages.hole.dist
+- python313Packages.hole
+- python313Packages.hole.dist

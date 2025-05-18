@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] nodejs_22: 22.14.0 -> 22.15.0
-Date: Sun, 18 May 2025 21:17:08 +0000
-Message-ID: <408502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22: 22.14.0 -> 22.15.0
+Date: Sun, 18 May 2025 21:17:09 +0000
+Message-ID: <408502.patch.f3bd2b3cd471@nixpkgs.nixlore.dev>
+In-Reply-To: <408502@nixpkgs.nixlore.dev>
+References: <408502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408502/commits/f3bd2b3cd4719833ada75cf9377f544c77cd630c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #401052.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9407b1dfd1e39bf8229ead302593ab2c9fa08941)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408502
-base-commit: ee84020c6dd7156eff168fc7bdedb39fbbb63dba
+ pkgs/development/web/nodejs/v22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 64e702a527c8..651de6bd94a8 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -17,8 +17,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.14.0";
+-  sha256 = "c609946bf793b55c7954c26582760808d54c16185d79cb2fb88065e52de21914";
++  version = "22.15.0";
++  sha256 = "e7c4226d1d92f33ad854d6da4f7e519e77690b8e73f93496881f8c539174d9df";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then

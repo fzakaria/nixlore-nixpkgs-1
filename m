@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kernel updates for 2025-05-18
-Date: Sun, 18 May 2025 07:42:28 +0000
-Message-ID: <408266.merged.1747554148@nixpkgs.nixlore.dev>
-In-Reply-To: <408266@nixpkgs.nixlore.dev>
-References: <408266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lutris: migrate to the new meson build system
+Date: Sun, 18 May 2025 07:42:49 +0000
+Message-ID: <408279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408266
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0afebfe3e464cf20f0952275f8220a9502af465.
+Bot-based backport to `release-25.05`, triggered by a label in #399190.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408279
+base-commit: a7cecb9ee59dd0fdf6377680a2755de6ad1c8de9

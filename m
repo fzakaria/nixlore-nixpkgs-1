@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: add PATH wrapper
-Date: Sun, 18 May 2025 09:48:28 +0000
-Message-ID: <386768.closed.1747561708@nixpkgs.nixlore.dev>
-In-Reply-To: <386768@nixpkgs.nixlore.dev>
-References: <386768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edmarketconnector: init at 5.13.1
+Date: Sun, 18 May 2025 10:25:51 +0000
+Message-ID: <386646.rc2094470251@nixpkgs.nixlore.dev>
+In-Reply-To: <386646.rc2094059553@nixpkgs.nixlore.dev>
+References: <386646@nixpkgs.nixlore.dev> <386646.rc2094059553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386646#discussion_r2094470251
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstallPhase
+> +
+> +    install -Dm644 ${src}/io.edcd.EDMarketConnector.png $out/share/icons/hicolor/512x512/apps/io.edcd.EDMarketConnector.png
+
+Not sure if we have conventions for projects like this. It might be possible to package the app using `buildPythonPackage` even

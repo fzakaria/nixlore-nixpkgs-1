@@ -1,15 +1,26 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DXVK-NVAPI: Symbol not declated in scope
-Date: Sun, 18 May 2025 20:16:22 +0000
-Message-ID: <408466.c2889189456@nixpkgs.nixlore.dev>
-In-Reply-To: <408466@nixpkgs.nixlore.dev>
-References: <408466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: 2.0.3 -> 2.0.4
+Date: Sun, 18 May 2025 20:17:30 +0000
+Message-ID: <408440.c2889190071@nixpkgs.nixlore.dev>
+In-Reply-To: <408440@nixpkgs.nixlore.dev>
+References: <408440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408466#issuecomment-2889189456
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408440#issuecomment-2889190071
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been fixed in the latest commit to nix-gaming, this package has not been upstreamed yet and issues shouldn't be placed here.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408440`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wavelog

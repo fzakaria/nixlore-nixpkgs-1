@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usacloud: 1.14.1 -> 1.15.0
-Date: Sun, 18 May 2025 15:38:51 +0000
-Message-ID: <408431.patch.01afe9297fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <408431@nixpkgs.nixlore.dev>
-References: <408431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
+Date: Sun, 18 May 2025 15:39:30 +0000
+Message-ID: <408413.rc2094560518@nixpkgs.nixlore.dev>
+In-Reply-To: <408413.patch.c399ae314493@nixpkgs.nixlore.dev>
+References: <408413@nixpkgs.nixlore.dev> <408413.patch.c399ae314493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408431/commits/01afe9297fc7fbd1fcfb0b7758b6f83a9f183051
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#discussion_r2094560518
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usacloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "System control panel utility";
+> +    homepage = "https://github.com/quantumvoid0/better-control";
+> +    license = lib.licenses.gpl3Plus;
 
-diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
-index 3be97db466c0..2badd8c0e9af 100644
---- a/pkgs/by-name/us/usacloud/package.nix
-+++ b/pkgs/by-name/us/usacloud/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "usacloud";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "sacloud";
-     repo = "usacloud";
-     tag = "v${version}";
--    hash = "sha256-bIVC0pa+54a/OpGKOM3LH7IMZnuYDvfGOMxcIwhHI7U=";
-+    hash = "sha256-HrcUoRqjbP6E/C9PfFYw73XaA5ysNLYqsiifXVnlhe0=";
-   };
- 
--  vendorHash = "sha256-m89iw5nk34KkCh8vlnKcwoPQXprUKzETYQNzi2CtX4c=";
-+  vendorHash = "sha256-OIS0QV0t4Y06/B8L48IlftWjzahptaa0PAcxEcRdDPo=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+
+https://github.com/quantumvoid0/better-control/blob/341a5df8331f502c2994be3956a7a1bca23ca6fe/README.md?plain=1#L8
+
+Explicit mention of GPL3 besides license

@@ -1,45 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-shear: 1.2.6 -> 1.2.7
-Date: Sun, 18 May 2025 03:09:11 +0000
-Message-ID: <408227.patch.ea082d793dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <408227@nixpkgs.nixlore.dev>
-References: <408227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: add patch to fix build on x86_64-darwin
+Date: Sun, 18 May 2025 03:11:23 +0000
+Message-ID: <408217.c2888735831@nixpkgs.nixlore.dev>
+In-Reply-To: <408217@nixpkgs.nixlore.dev>
+References: <408217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408227/commits/ea082d793dbc58dcce46f7f1b8c8cfbaf4805987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408217#issuecomment-2888735831
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-shear/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-shear/package.nix b/pkgs/by-name/ca/cargo-shear/package.nix
-index 3f7fb5c9ec44..96815b728efd 100644
---- a/pkgs/by-name/ca/cargo-shear/package.nix
-+++ b/pkgs/by-name/ca/cargo-shear/package.nix
-@@ -6,7 +6,7 @@
-   cargo-shear,
- }:
- let
--  version = "1.2.6";
-+  version = "1.2.7";
- in
- rustPlatform.buildRustPackage {
-   pname = "cargo-shear";
-@@ -16,11 +16,11 @@ rustPlatform.buildRustPackage {
-     owner = "Boshen";
-     repo = "cargo-shear";
-     rev = "v${version}";
--    hash = "sha256-BLBC4L3GropYXANTKXwOYwp1my6p0L0fZ4YN9aF4HaA=";
-+    hash = "sha256-IOTlDLHSFH93tgCaF8ZOboIRkGImcT+oDfbmKKjNDlM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Fd1Rw2LeONIJCrvyNKBpTquUKAMLPcaAcWI7N8Ii6Bs=";
-+  cargoHash = "sha256-6Pu7qFOT9fPjtgjNqZ4mF37xNLuCIl1U3a23vGpRs4k=";
- 
-   # https://github.com/Boshen/cargo-shear/blob/a0535415a3ea94c86642f39f343f91af5cdc3829/src/lib.rs#L20-L23
-   SHEAR_VERSION = version;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 408217`
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/15091646666
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- backrest
+- prometheus-restic-exporter
+- resticprofile
+- restique
+
+  :white_check_mark: 9 packages built:
+
+- git-annex-remote-rclone
+- librclone
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 3 packages failed to build:
+
+- backrest
+- resticprofile
+- restique
+
+  :white_check_mark: 10 packages built:
+
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic

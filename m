@@ -1,82 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylance: 0.26.1 -> 0.27.2
-Date: Sun, 18 May 2025 09:17:02 +0000
-Message-ID: <408302.patch.0c47bd2af110@nixpkgs.nixlore.dev>
-In-Reply-To: <408302@nixpkgs.nixlore.dev>
-References: <408302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deluge: 2.1.1 -> 2.2.0
+Date: Sun, 18 May 2025 09:26:51 +0000
+Message-ID: <408303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408302/commits/0c47bd2af11001fdeca59228651075d8b3f93969
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408303
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/lancedb/lance/compare/refs/tags/v0.26.1...refs/tags/v0.27.2
+https://git.deluge-torrent.org/deluge/tree/CHANGELOG.md\?h\=deluge-2.2.0
 
-Changelog: https://github.com/lancedb/lance/releases/tag/v0.27.2
+Closes #408249
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pylance/default.nix            | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 856fcd3748ce..3ddeb5624036 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -20,6 +20,7 @@
-   torch,
- 
-   # tests
-+  datafusion,
-   duckdb,
-   ml-dtypes,
-   pandas,
-@@ -31,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylance";
--  version = "0.26.1";
-+  version = "0.27.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lance";
-     tag = "v${version}";
--    hash = "sha256-peTfrSDByfqg3jiSK8FZr7m+/Mu/mCqeZhR/902Qp4s=";
-+    hash = "sha256-fk32CnWH9wVKfTgT2Es6+tnvB+rPzkA8in0J726JHx0=";
-   };
- 
-   sourceRoot = "${src.name}/python";
-@@ -50,7 +51,7 @@ buildPythonPackage rec {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-UZ2a7bhK+rJ2jMw9hqyfHjfGRrmG/eB7thjkfguU11o=";
-+    hash = "sha256-N7ODbv+q9xX8lb4vvUzMGTul/whNw+dVrBp/YcEaREI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -83,6 +84,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "lance" ];
- 
-   nativeCheckInputs = [
-+    datafusion
-     duckdb
-     ml-dtypes
-     pandas
-@@ -101,6 +103,13 @@ buildPythonPackage rec {
-       # Writes to read-only build directory
-       "test_add_data_storage_version"
-       "test_fix_data_storage_version"
-+
-+      # AttributeError: 'SessionContext' object has no attribute 'register_table_provider'
-+      "test_table_loading"
-+
-+      # subprocess.CalledProcessError: Command ... returned non-zero exit status 1.
-+      # ModuleNotFoundError: No module named 'lance'
-+      "test_tracing"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-       # OSError: LanceError(IO): Resources exhausted: Failed to allocate additional 1245184 bytes for ExternalSorter[0]...
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408303
+base-commit: 77fda42ecd1cde5b20be1409d970c92a079651ab

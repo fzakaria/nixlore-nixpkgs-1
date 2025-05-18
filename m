@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaper: 7.38 -> 7.39
-Date: Sun, 18 May 2025 15:54:31 +0000
-Message-ID: <408435.patch.032c5e23c4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <408435@nixpkgs.nixlore.dev>
-References: <408435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ps-remote-play: init at 8.0.0
+Date: Sun, 18 May 2025 15:55:09 +0000
+Message-ID: <408206.rc2094564014@nixpkgs.nixlore.dev>
+In-Reply-To: <408206.patch.998d320b7ab2@nixpkgs.nixlore.dev>
+References: <408206@nixpkgs.nixlore.dev> <408206.patch.998d320b7ab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408435/commits/032c5e23c4b76a4a99eddb439da0ec6cdbb42894
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408206#discussion_r2094564014
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/reaper/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ps/ps-remote-play/package.nix b/pkgs/by-name/ps/ps-remote-play/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  lib,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "ps-remote-play";
+> +  version = "8.0.0";
+> +  src = fetchurl {
+> +    url = "https://remoteplay.dl.playstation.net/remoteplay/module/mac/RemotePlayInstaller.pkg";
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index 0f7988df1b6c..d53c11c00424 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -38,17 +38,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "reaper";
--  version = "7.38";
-+  version = "7.39";
- 
-   src = fetchurl {
-     url = url_for_platform version stdenv.hostPlatform.qemuArch;
-     hash =
-       if stdenv.hostPlatform.isDarwin then
--        "sha256-2DmwbOQ1sNVL3krlG27KOdhuwalZRjafuWzWFYiWpng="
-+        "sha256-Xfalo8fjNOdOBrvAHnZ7NqukDHKDNAYKxFwQSk2xRAo="
-       else
-         {
--          x86_64-linux = "sha256-GiN20Dj+kBNbOI1CASCDJFIUbOYfBc5K/bwf42Pc3Zk=";
--          aarch64-linux = "sha256-CziepFXytiMJ7eMtCziaYphYgYQJywQ9JtrLHzBU5Cw=";
-+          x86_64-linux = "sha256-Aee8gzS0gwB9IU1H5GpaL7oJ4iKyQLdpFMvQjfgBYEA=";
-+          aarch64-linux = "sha256-B+VWtGQ5pBE434pHccubHZPkNqT5nkNsuvhxKLa1Imc=";
-         }
-         .${stdenv.hostPlatform.system};
-   };
+this doesn't look like a stable url. Use archive.org please

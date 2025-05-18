@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edbrowse: drop
-Date: Sun, 18 May 2025 12:34:06 +0000
-Message-ID: <408351.merged.1747571646@nixpkgs.nixlore.dev>
-In-Reply-To: <408351@nixpkgs.nixlore.dev>
-References: <408351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] edbrowse: drop
+Date: Sun, 18 May 2025 12:34:47 +0000
+Message-ID: <408368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408351
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cda3e437369307e207b906fe849ba61e792f8d1.
+Bot-based backport to `release-25.05`, triggered by a label in #408351.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408368
+base-commit: 0aa45a927088d9e5a31c2edb21022173679db291

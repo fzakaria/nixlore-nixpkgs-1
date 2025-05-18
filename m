@@ -1,46 +1,62 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [python-updates] awsebcli: remove future, relax packaging
-Date: Sun, 18 May 2025 03:08:18 +0000
-Message-ID: <408226@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python313Packages.cryptography: 44.0.3 -> 45.0.1
+Date: Sun, 18 May 2025 03:08:19 +0000
+Message-ID: <408226.patch.a84cd5b1478c@nixpkgs.nixlore.dev>
+In-Reply-To: <408226@nixpkgs.nixlore.dev>
+References: <408226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/a84cd5b1478cb94b15a60c067031ee5cb119f766
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://cryptography.io/en/latest/changelog/#v45-0-1
 ---
+ pkgs/development/python-modules/cryptography/default.nix | 6 +++---
+ pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408226
-base-commit: 97caef418c3550d3dc50fa2fc7e92982ab69589e
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 32ad5e2936cb..a0758b9a2e48 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "44.0.3"; # Also update the hash in vectors.nix
++  version = "45.0.1"; # Also update the hash in vectors.nix
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -32,13 +32,13 @@ buildPythonPackage rec {
+     owner = "pyca";
+     repo = "cryptography";
+     tag = version;
+-    hash = "sha256-qpRr0ywGl9J+37T9C3oBRa4TtKF9UTJm++ABf1rzleY=";
++    hash = "sha256-lsZc8HH2sDB9peQSG3qXLARJamwnh5gMRqnr9drGero=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-mino+eLi+KjZLgD5V5mFecwV1A5XVZn8lt41sXZFuL4=";
++    hash = "sha256-dKwNnWBzBM9QEcRbbvkNhFJnFxFakqZ/MS7rqE8/tNQ=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 146e3553eba0..dde533ca4395 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "cryptography_vectors";
+     inherit version;
+-    hash = "sha256-NA55Ddfb6BoLvsEov7SrWOThAIGwXsskqMaTgJCaOks=";
++    hash = "sha256-3KRCBJjN01U5Ij8OELQFvmD33lLYW3mM6MjHPx+VElU=";
+   };
+ 
+   build-system = [ flit-core ];

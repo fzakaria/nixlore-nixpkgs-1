@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensmtpd: explicit permissions for /var/spool/smtpd/queue
-Date: Sun, 18 May 2025 12:55:42 +0000
-Message-ID: <406710.merged.1747572942@nixpkgs.nixlore.dev>
-In-Reply-To: <406710@nixpkgs.nixlore.dev>
-References: <406710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Sun, 18 May 2025 13:19:26 +0000
+Message-ID: <406847.c2888986151@nixpkgs.nixlore.dev>
+In-Reply-To: <406847@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406710
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#issuecomment-2888986151
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 871371a4cbb3815905584db57b6a3a6e5c2b060e.
+- automatically add CORS header to allow requests to the api server

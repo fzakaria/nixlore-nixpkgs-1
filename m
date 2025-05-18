@@ -1,51 +1,39 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "rczb" <rc-zb@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] racket[-minimal]: 8.16 -> 8.17, move to pkgs/by-name, specify meta.sourceProvenance, remove redundant patch for Darwin
-Date: Sun, 18 May 2025 04:14:26 +0000
-Message-ID: <408242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] racket, racket-minimal: 8.16 -> 8.17
+Date: Sun, 18 May 2025 04:14:27 +0000
+Message-ID: <408242.patch.31fb64851e75@nixpkgs.nixlore.dev>
+In-Reply-To: <408242@nixpkgs.nixlore.dev>
+References: <408242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408242/commits/31fb64851e752b18fc9fbda1af6b94fce7c23e1e
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Update Racket from 8.16 to 8.17 ([changlog](https://blog.racket-lang.org/2025/05/racket-v8-17.html)).
-2. Move the files to `pkgs/by-name` (partial duplicate of #392518, and fix #392174).
-3. Specify `meta.sourceProvenance` to emphasize the portable bytecode in the tarball used for bootstrapping.
-4. Remove the redundant patch for Darwin (revert #405052).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/manifest.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408242
-base-commit: 6d6b0b1dafb0545c0fbe1eb33de8b84907cd3938
+diff --git a/pkgs/development/interpreters/racket/manifest.json b/pkgs/development/interpreters/racket/manifest.json
+index 022680c991ab..e7250d32f99d 100644
+--- a/pkgs/development/interpreters/racket/manifest.json
++++ b/pkgs/development/interpreters/racket/manifest.json
+@@ -1,11 +1,11 @@
+ {
+-  "version": "8.16",
++  "version": "8.17",
+   "full": {
+-    "filename": "racket-8.16-src.tgz",
+-    "sha256": "b233a968f4a561f7b005ce06f2c4c29428562f308c1a04d28e2e2286f6b945c3"
++    "filename": "racket-8.17-src.tgz",
++    "sha256": "44431395138f7b8c5e67d416ff063b8fb6ce056f4c4f0fda27b7b1ec58bfa33b"
+   },
+   "minimal": {
+-    "filename": "racket-minimal-8.16-src.tgz",
+-    "sha256": "4e727db75574ab11d6bec7af5e5d72a084fa7f662e200c35d5bc200772f5ce96"
++    "filename": "racket-minimal-8.17-src.tgz",
++    "sha256": "4acb365869290881fa07c69588cfa8b2dc1000bdc69955d70964b0b1e76b71ba"
+   }
+ }

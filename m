@@ -1,17 +1,17 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] srm-cuarzo,louvre: disown
-Date: Sun, 18 May 2025 16:11:51 +0000
-Message-ID: <405406.c2889074971@nixpkgs.nixlore.dev>
-In-Reply-To: <405406@nixpkgs.nixlore.dev>
-References: <405406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlogoffline: drop
+Date: Sun, 18 May 2025 16:12:42 +0000
+Message-ID: <405403.r2849034236@nixpkgs.nixlore.dev>
+In-Reply-To: <405403@nixpkgs.nixlore.dev>
+References: <405403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405406#issuecomment-2889074971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405403#pullrequestreview-2849034236
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, reading this, should I just remove myself as a maintainer? These packages work and ofborg keeps updating them…
+Approved.
 
-If it still works and its getting updated just fine, you can leave it in for now.
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: failed to prepare subPath
-Date: Sat, 17 May 2025 23:37:38 +0000
-Message-ID: <408044.c2888639605@nixpkgs.nixlore.dev>
-In-Reply-To: <408044@nixpkgs.nixlore.dev>
-References: <408044@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: arduino-ide crashes with segfault/libxkbfile
+Date: Sun, 18 May 2025 01:46:55 +0000
+Message-ID: <407966.c2888701376@nixpkgs.nixlore.dev>
+In-Reply-To: <407966@nixpkgs.nixlore.dev>
+References: <407966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408044#issuecomment-2888639605
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407966#issuecomment-2888701376
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this, this will be helpful while writing a test case for the fix to this. I am a k3s noob.
+Hi @int0h, the version from nixos-unstable works without modification right? The issue can be closed if that's the case.

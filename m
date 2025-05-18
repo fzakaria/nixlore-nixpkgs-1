@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zubieta" <zubieta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] varia: 2025.1.24-1 -> 2025.4.22
-Date: Sun, 18 May 2025 04:03:16 +0000
-Message-ID: <407855.merged.1747540996@nixpkgs.nixlore.dev>
-In-Reply-To: <407855@nixpkgs.nixlore.dev>
-References: <407855@nixpkgs.nixlore.dev>
+Subject: Re: Mopidy: pipewire dependency not available in macOS
+Date: Sun, 18 May 2025 04:06:01 +0000
+Message-ID: <407759.c2888752451@nixpkgs.nixlore.dev>
+In-Reply-To: <407759@nixpkgs.nixlore.dev>
+References: <407759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407855
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407759#issuecomment-2888752451
+X-GitHub-Login: zubieta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4b9db8d947030bc1712161210e03813d598e5dc4.
+Thank you, @amadejkastelic, for creating the PR and finding out what is the reason for the `gst-plugins-bad` breakage.

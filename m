@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-9.0.2: Build failure
-Date: Sun, 18 May 2025 11:30:23 +0000
-Message-ID: <408340.closed.1747567823@nixpkgs.nixlore.dev>
-In-Reply-To: <408340@nixpkgs.nixlore.dev>
-References: <408340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] invidious: 2.20250504.0 -> 2.20250517.0
+Date: Sun, 18 May 2025 11:30:39 +0000
+Message-ID: <408222.merged.1747567839@nixpkgs.nixlore.dev>
+In-Reply-To: <408222@nixpkgs.nixlore.dev>
+References: <408222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408340
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408222
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Merged into release-25.05 as ffc785f0860889206be81a8b2b7a0880527d6f78.

@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL_net: 1.2.8-unstable-2024-04-23 -> 1.2.8-unstable-2025-04-21
-Date: Sun, 18 May 2025 13:55:57 +0000
-Message-ID: <408399.patch.06f07f8f7752@nixpkgs.nixlore.dev>
-In-Reply-To: <408399@nixpkgs.nixlore.dev>
-References: <408399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bees: fix option example
+Date: Sun, 18 May 2025 13:55:59 +0000
+Message-ID: <408287.r2848994977@nixpkgs.nixlore.dev>
+In-Reply-To: <408287@nixpkgs.nixlore.dev>
+References: <408287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408399/commits/06f07f8f7752025599e8d71f524a931ba218c614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408287#pullrequestreview-2848994977
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1955443bdafb3018d981969ecfcb5a7e748adce1)
----
- pkgs/by-name/sd/SDL_net/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sd/SDL_net/package.nix b/pkgs/by-name/sd/SDL_net/package.nix
-index 46057b4b58fe..01be8499391f 100644
---- a/pkgs/by-name/sd/SDL_net/package.nix
-+++ b/pkgs/by-name/sd/SDL_net/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_net";
--  version = "1.2.8-unstable-2024-04-23";
-+  version = "1.2.8-unstable-2025-04-21";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL_net";
--    rev = "0043be2e559f8d562d04bf62d6e3f4162ed8edad";
--    hash = "sha256-/W1Mq6hzJNNwpcx+VUT4DRGP3bE06GGMbYDGHBc4XlQ=";
-+    rev = "e2e041b81747bc01b2c5fb3757a082e525e5d25b";
-+    hash = "sha256-Nk1OoCIrHMABHuPrJHMlLyyR73px/Xikgz40RpDfonw=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

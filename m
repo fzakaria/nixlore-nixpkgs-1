@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.69.1 -> 1.69.2
-Date: Sun, 18 May 2025 10:28:10 +0000
-Message-ID: <403347.c2888909167@nixpkgs.nixlore.dev>
-In-Reply-To: <403347@nixpkgs.nixlore.dev>
-References: <403347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: fix certificateFile credential path
+Date: Sun, 18 May 2025 11:28:48 +0000
+Message-ID: <403277.c2888934596@nixpkgs.nixlore.dev>
+In-Reply-To: <403277@nixpkgs.nixlore.dev>
+References: <403277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403347#issuecomment-2888909167
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403277#issuecomment-2888934596
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed this PR had no activity for a while, and that he patch is a relatively minor one. If anyone feels merging was too "rash", feel free to comment and I'll adjust my behavior.
+Oh it's actually the same with https://github.com/NixOS/nixpkgs/pull/407128 so it doesn't apply

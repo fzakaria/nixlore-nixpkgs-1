@@ -1,34 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nvchecker: 2.16 -> 2.17
-Date: Sun, 18 May 2025 07:58:20 +0000
-Message-ID: <408274.c2888840475@nixpkgs.nixlore.dev>
-In-Reply-To: <408274@nixpkgs.nixlore.dev>
-References: <408274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] manticore: drop
+Date: Sun, 18 May 2025 08:03:23 +0000
+Message-ID: <408282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408274#issuecomment-2888840475
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #408107.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408274`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- nvchecker
-- nvchecker.dist
-- nvfetcher
-- python312Packages.nvchecker
-- python312Packages.nvchecker.dist
-- python313Packages.nvchecker
-- python313Packages.nvchecker.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/408282
+base-commit: 70d033876c768982aa623cca2490bde3615941f6

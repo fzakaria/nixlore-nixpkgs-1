@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] signald: set jdkOnBuild
-Date: Sun, 18 May 2025 19:37:02 +0000
-Message-ID: <408479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signald: set jdkOnBuild
+Date: Sun, 18 May 2025 19:37:03 +0000
+Message-ID: <408479.patch.190ce8ef0f83@nixpkgs.nixlore.dev>
+In-Reply-To: <408479@nixpkgs.nixlore.dev>
+References: <408479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408479/commits/190ce8ef0f8307590e4a4d9fd6ef0d6e8745b181
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407902.
+This is required if the building jdk is a different version than what is default
+which is now 21.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4541097f6767c015679a2df3135b20f16a742d42)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408479
-base-commit: 91e450f385c0b5b9f07d6902e7c5bcf0c6d54cdf
+ pkgs/by-name/si/signald/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/si/signald/package.nix b/pkgs/by-name/si/signald/package.nix
+index 7b5a2e99025d..cc632ad2865c 100644
+--- a/pkgs/by-name/si/signald/package.nix
++++ b/pkgs/by-name/si/signald/package.nix
+@@ -25,6 +25,7 @@ let
+ 
+   jre' = jre_minimal.override {
+     jdk = jdk17_headless;
++    jdkOnBuild = jdk17_headless;
+     # from https://gitlab.com/signald/signald/-/blob/0.23.0/build.gradle#L173
+     modules = [
+       "java.base"

@@ -1,57 +1,80 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpwn: 0.5.8git -> 0.5.8-unstable-2024-04-01
-Date: Sun, 18 May 2025 11:27:55 +0000
-Message-ID: <408339.patch.2963caeb13f2@nixpkgs.nixlore.dev>
-In-Reply-To: <408339@nixpkgs.nixlore.dev>
-References: <408339@nixpkgs.nixlore.dev>
+Subject: ghc-9.0.2: Build failure
+Date: Sun, 18 May 2025 11:28:25 +0000
+Message-ID: <408340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408339/commits/2963caeb13f2117b457c2a818f861cbcb0cda73a
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408340
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes build on GCC 14
-ZHF #403336
----
- pkgs/by-name/xp/xpwn/package.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xp/xpwn/package.nix b/pkgs/by-name/xp/xpwn/package.nix
-index 16d78b2c2f3f..24f2e9eb1e52 100644
---- a/pkgs/by-name/xp/xpwn/package.nix
-+++ b/pkgs/by-name/xp/xpwn/package.nix
-@@ -12,19 +12,25 @@
- 
- stdenv.mkDerivation {
-   pname = "xpwn";
--  version = "0.5.8git";
-+  version = "0.5.8-unstable-2024-04-01";
- 
-   src = fetchFromGitHub {
-     owner = "planetbeing";
-     repo = "xpwn";
--    rev = "ac362d4ffe4d0489a26144a1483ebf3b431da899";
--    sha256 = "1qw9vbk463fpnvvvfgzxmn9add2p30k832s09mlycr7z1hrh3wyf";
-+    rev = "20c32e5c12d1b22a9d55a59a0ff6267f539b77f4";
-+    hash = "sha256-wOSIaeNjZOKoeL4padP6UWY1O75qqHuFuSMrdCOLI2s=";
-   };
- 
--  # Workaround build failure on -fno-common toolchains:
--  #   ld: ../ipsw-patch/libxpwn.a(libxpwn.c.o):(.bss+0x4): multiple definition of
--  #     `endianness'; CMakeFiles/xpwn-bin.dir/src/xpwn.cpp.o:(.bss+0x0): first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # Workaround build failure on -fno-common toolchains:
-+    #   ld: ../ipsw-patch/libxpwn.a(libxpwn.c.o):(.bss+0x4): multiple definition of
-+    #     `endianness'; CMakeFiles/xpwn-bin.dir/src/xpwn.cpp.o:(.bss+0x0): first defined here
-+    "-fcommon"
-+
-+    # Fix build on GCC 14
-+    "-Wno-implicit-int"
-+    "-Wno-incompatible-pointer-types"
-+  ];
- 
-   preConfigure = ''
-     rm BUILD # otherwise `mkdir build` fails on case insensitive file systems
+- Unstable (25.05)
+
+### Describe the bug
+
+GHC 9.0.2 fails to build on Darwin when using nixpkgs 25.05
+
+### Steps to reproduce
+
+`nix shell nixpkgs#ghc-9.0.2`
+
+### Expected behaviour
+
+The package get downloaded from the binary cache
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+https://hydra.nixos.org/build/297685870
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.4`
+ - channels(root): `""`
+ - nixpkgs: `not found`
+
+### Are you using nix-darwin?
+
+No, I am not using nix-darwin.
+
+### Notify maintainers
+
+@guibou @cdepillabout @maralorn @sternenseemann @wolfgangwalther
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/408340

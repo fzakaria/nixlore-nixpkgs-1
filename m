@@ -1,21 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: remove native-comp-compiler-options-28.patch
-Date: Sun, 18 May 2025 23:41:05 +0000
-Message-ID: <408550.r2849123839@nixpkgs.nixlore.dev>
-In-Reply-To: <408550@nixpkgs.nixlore.dev>
-References: <408550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] flashinfer: init at 0.2.5
+Date: Sun, 18 May 2025 23:41:28 +0000
+Message-ID: <408555.c2889279188@nixpkgs.nixlore.dev>
+In-Reply-To: <408555@nixpkgs.nixlore.dev>
+References: <408555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408550#pullrequestreview-2849123839
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408555#issuecomment-2889279188
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `nixpkgs-review` is running. Will update once it is finished.
 
-LGTM, thanks!
-
-nit: I would use only one commit for this.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Actually, since nothing is depending on this new package, I am not sure whether `nixpkgs-review` is relevant.

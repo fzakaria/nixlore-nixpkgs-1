@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.4.4 -> 8.4.5, mysql-shell-innovation: 9.2.0 -> 9.3.0
-Date: Sun, 18 May 2025 08:59:03 +0000
-Message-ID: <400229.c2888868219@nixpkgs.nixlore.dev>
-In-Reply-To: <400229@nixpkgs.nixlore.dev>
-References: <400229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
+Date: Sun, 18 May 2025 10:19:55 +0000
+Message-ID: <400408.c2888905065@nixpkgs.nixlore.dev>
+In-Reply-To: <400408@nixpkgs.nixlore.dev>
+References: <400408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229#issuecomment-2888868219
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2888905065
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5479
+(moved release notes addition from the nixos release notes to the nixpkgs release notes)

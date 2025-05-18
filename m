@@ -1,19 +1,19 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: unconditional systemd-journald-audit.socket
-Date: Sun, 18 May 2025 20:27:31 +0000
-Message-ID: <408085.c2889194843@nixpkgs.nixlore.dev>
-In-Reply-To: <408085@nixpkgs.nixlore.dev>
-References: <408085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pythonefl: use pyproject = true, enable tests, disable for python 3.13
+Date: Sun, 18 May 2025 20:37:29 +0000
+Message-ID: <408186.r2849083668@nixpkgs.nixlore.dev>
+In-Reply-To: <408186@nixpkgs.nixlore.dev>
+References: <408186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408085#issuecomment-2889194843
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408186#pullrequestreview-2849083668
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You mind adding a test similar to #384924 that makes sure the unit isn't running in containers?
+Approved.
 
-Shamelessly cherry-picked the commit fixing the tests in general, then copied most of the new tests from that commit (adding a co-authored-by) and added it into the main commit.
-Also rebased on master.
-Tests passed before rebase just fine, but after rebase it's building the kernel because Hydra hasn't caught up yet, so that'll take a bit.
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

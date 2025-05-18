@@ -1,25 +1,15 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: fix x86_64-darwin
-Date: Sun, 18 May 2025 07:00:18 +0000
-Message-ID: <407935.rc2094406228@nixpkgs.nixlore.dev>
-In-Reply-To: <407935.rc2094220813@nixpkgs.nixlore.dev>
-References: <407935@nixpkgs.nixlore.dev> <407935.rc2094220813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickbms: 0.11.0 -> 0.12.0
+Date: Sun, 18 May 2025 07:06:56 +0000
+Message-ID: <407585.c2888819046@nixpkgs.nixlore.dev>
+In-Reply-To: <407585@nixpkgs.nixlore.dev>
+References: <407585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407935#discussion_r2094406228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407585#issuecomment-2888819046
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-> @@ -118,6 +119,23 @@ let
->  
->      sourceRoot = "${src.name}/core";
->  
-> +    # x86_64-darwin fails with:
-> +    # "link: duplicated definition of symbol dlopen, from github.com/ebitengine/purego and github.com/ebitengine/purego"
-> +    # This is fixed in purego 0.8.3, but wandb-core uses 0.8.2, so we pull in the fix here.
-> +    patches = lib.optionals (stdenv.hostPlatform.system == "x86_64-darwin") [
-
-Done
+The package was dropped in #407888

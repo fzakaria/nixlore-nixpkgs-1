@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setserial: drop
-Date: Sun, 18 May 2025 12:35:30 +0000
-Message-ID: <408365.merged.1747571730@nixpkgs.nixlore.dev>
-In-Reply-To: <408365@nixpkgs.nixlore.dev>
-References: <408365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] setserial: drop
+Date: Sun, 18 May 2025 12:36:09 +0000
+Message-ID: <408369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408365
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38dd5f364bfc78b6b4adcd8c7c721ca0bbd98743.
+Bot-based backport to `release-25.05`, triggered by a label in #408365.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408369
+base-commit: 42ef2213ef86f590426dc29d772c1d5e0b074278

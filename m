@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.76.2 -> 0.76.3
-Date: Sun, 18 May 2025 22:48:50 +0000
-Message-ID: <408538.patch.6b04d873a547@nixpkgs.nixlore.dev>
-In-Reply-To: <408538@nixpkgs.nixlore.dev>
-References: <408538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_ttf: fix version string
+Date: Sun, 18 May 2025 22:49:04 +0000
+Message-ID: <408511.merged.1747608544@nixpkgs.nixlore.dev>
+In-Reply-To: <408511@nixpkgs.nixlore.dev>
+References: <408511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408538/commits/6b04d873a5478a77a0e6d97aa1df14fce8a457b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408511
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index ee2b9cc6a976..12123603ca29 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -34,11 +34,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.76.2";
-+  version = "0.76.3";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-Kb57COhAYOTZvRNriPw6ZGKczENz+RCnWs+P8rtJyeY=";
-+    hash = "sha256-HbmNIRKNV1vmDX6PdjBvBNfyLP/pqtRCZRBHNADyiqM=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 07cfbb7185995b9d1667b52037c1cc8f7c53aff6.

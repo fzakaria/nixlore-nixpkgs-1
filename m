@@ -1,17 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] SDL_image: 1.2.12-unstable-2025-02-13 -> 1.2.12-unstable-2025-04-27
-Date: Sun, 18 May 2025 14:15:35 +0000
-Message-ID: <408393.r2849001905@nixpkgs.nixlore.dev>
-In-Reply-To: <408393@nixpkgs.nixlore.dev>
-References: <408393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Sun, 18 May 2025 14:15:39 +0000
+Message-ID: <408290.rc2094538532@nixpkgs.nixlore.dev>
+In-Reply-To: <408290.rc2094457612@nixpkgs.nixlore.dev>
+References: <408290@nixpkgs.nixlore.dev> <408290.rc2094457612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408393#pullrequestreview-2849001905
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#discussion_r2094538532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/nerdlog/package.nix b/pkgs/by-name/ne/nerdlog/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    HOME=1
+> +    $out/bin/nerdlog --version | grep "${finalAttrs.version}"
+> +    runHook postInstallCheck
+> +  '';
 
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+If you don't mind waiting for it, it's fine for me.

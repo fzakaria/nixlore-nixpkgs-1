@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: 1.9.1 -> 1.10.0
-Date: Sat, 17 May 2025 22:56:44 +0000
-Message-ID: <400980.merged.1747522604@nixpkgs.nixlore.dev>
-In-Reply-To: <400980@nixpkgs.nixlore.dev>
-References: <400980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kine: 0.13.13 -> 0.13.15
+Date: Sun, 18 May 2025 12:43:49 +0000
+Message-ID: <401018.c2888969507@nixpkgs.nixlore.dev>
+In-Reply-To: <401018@nixpkgs.nixlore.dev>
+References: <401018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401018#issuecomment-2888969507
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee522457a8ea3012725135aed1e65d5275f4e5f8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401018`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kine

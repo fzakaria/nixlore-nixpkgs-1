@@ -1,15 +1,18 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlogoffline: drop
-Date: Sun, 18 May 2025 16:13:29 +0000
-Message-ID: <405403.merged.1747584809@nixpkgs.nixlore.dev>
-In-Reply-To: <405403@nixpkgs.nixlore.dev>
-References: <405403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 39.264.0 -> 40.14.4
+Date: Sun, 18 May 2025 16:24:54 +0000
+Message-ID: <405395.c2889083057@nixpkgs.nixlore.dev>
+In-Reply-To: <405395@nixpkgs.nixlore.dev>
+References: <405395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405403
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405395#issuecomment-2889083057
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a319d6be078a5eda30470a9d9811772c024e0b82.
+The change should be listed under backwards incompatibilites and I would prefer a wording like in the last update:
+```
+`renovate` was updated to v40. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/40.0.0) for breaking changes.
+```

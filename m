@@ -1,34 +1,20 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.19.1 -> 20.19.2
-Date: Sun, 18 May 2025 16:27:06 +0000
-Message-ID: <408438.patch.120e26fb6587@nixpkgs.nixlore.dev>
-In-Reply-To: <408438@nixpkgs.nixlore.dev>
-References: <408438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_20: 20.19.1 -> 20.19.2
+Date: Sun, 18 May 2025 16:28:08 +0000
+Message-ID: <408439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408438/commits/120e26fb658749a133b72867b1466980c5dbde30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408439
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e14cbb3d8448aa51d9a8e7b511e2bf1419b2582)
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407175.
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index a9ba7efe7ae5..d5c93f3bb3c2 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -18,8 +18,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.19.1";
--  sha256 = "5587b23e907d0c7af2ea8a8deb33ec50010453b46dbb3df5987c5678eee5ed51";
-+  version = "20.19.2";
-+  sha256 = "4a7ff611d5180f4e420204fa6f22f9f9deb2ac5e98619dd9a4de87edf5b03b6e";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408439
+base-commit: 8e1439fe0f0eddf819c839be5151cbda1851d14d

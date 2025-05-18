@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] nodejs_22: 22.14.0 -> 22.15.0
-Date: Sun, 18 May 2025 21:30:12 +0000
-Message-ID: <408502.merged.1747603812@nixpkgs.nixlore.dev>
-In-Reply-To: <408502@nixpkgs.nixlore.dev>
-References: <408502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.8.2 -> 4.8.3
+Date: Sun, 18 May 2025 21:30:22 +0000
+Message-ID: <408430.r2849093535@nixpkgs.nixlore.dev>
+In-Reply-To: <408430@nixpkgs.nixlore.dev>
+References: <408430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408502
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408430#pullrequestreview-2849093535
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 2ea7f6adc4efe89572bc86bad765aecead7426b6.
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

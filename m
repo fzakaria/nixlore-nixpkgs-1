@@ -1,19 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: remove unneeded dependencies
-Date: Sun, 18 May 2025 04:48:55 +0000
-Message-ID: <407724.c2888767362@nixpkgs.nixlore.dev>
-In-Reply-To: <407724@nixpkgs.nixlore.dev>
-References: <407724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: fix x86_64-darwin
+Date: Sun, 18 May 2025 07:00:18 +0000
+Message-ID: <407935.rc2094406228@nixpkgs.nixlore.dev>
+In-Reply-To: <407935.rc2094220813@nixpkgs.nixlore.dev>
+References: <407935@nixpkgs.nixlore.dev> <407935.rc2094220813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407724#issuecomment-2888767362
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407935#discussion_r2094406228
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I replaced `binaryWrapper` with `autoPatchElfHook` (makes the derivation better overridable) which led me to add the required `libgcc` dependency to `buildInputs` (g++ meant that of course)  I also removed the extraneous `postPatch` attribute override in `openh264-241`. 
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -118,6 +119,23 @@ let
+>  
+>      sourceRoot = "${src.name}/core";
+>  
+> +    # x86_64-darwin fails with:
+> +    # "link: duplicated definition of symbol dlopen, from github.com/ebitengine/purego and github.com/ebitengine/purego"
+> +    # This is fixed in purego 0.8.3, but wandb-core uses 0.8.2, so we pull in the fix here.
+> +    patches = lib.optionals (stdenv.hostPlatform.system == "x86_64-darwin") [
 
-@jchv let me know if there's any additional changes to make or if any regressions appear. Otherwise, this seems ready for merging.
-
-Another question: should ruffle updates be backported to NixOS stable?
+Done

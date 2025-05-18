@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scummvm: 2.9.0 -> 2.9.1
-Date: Sun, 18 May 2025 18:22:23 +0000
-Message-ID: <408457.patch.1c6aef598561@nixpkgs.nixlore.dev>
-In-Reply-To: <408457@nixpkgs.nixlore.dev>
-References: <408457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lasso: fix build with gcc14
+Date: Sun, 18 May 2025 18:24:03 +0000
+Message-ID: <408458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408457/commits/1c6aef598561284c4003bc22f444606c96c2210e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scummvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407938.
 
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index de9c03b89091..5cf9d4d00150 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scummvm";
--  version = "2.9.0";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "scummvm";
-     repo = "scummvm";
-     rev = "v${version}";
--    hash = "sha256-4/h1bzauYWNvG7skn6afF79t0KEdgYLZoeqeqRudH7I=";
-+    hash = "sha256-+MM47piuXuIBmAQd0g/cAg5t02qSQ0sw/DwFrMUSIAA=";
-   };
- 
-   nativeBuildInputs = [ nasm ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408458
+base-commit: 50c4e1db258ce462e5c20469762514d728433672

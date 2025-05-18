@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foliate: 3.2.1 -> 3.3.0
-Date: Sun, 18 May 2025 04:03:01 +0000
-Message-ID: <408240.patch.7620586ee921@nixpkgs.nixlore.dev>
-In-Reply-To: <408240@nixpkgs.nixlore.dev>
-References: <408240@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_code-cursor_0.49.6_=E2=86=92_0.50.4?=
+Date: Sun, 18 May 2025 04:05:32 +0000
+Message-ID: <408238.c2888752257@nixpkgs.nixlore.dev>
+In-Reply-To: <408238@nixpkgs.nixlore.dev>
+References: <408238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408240/commits/7620586ee921da04ae4c1ed621a831407cf37024
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408238#issuecomment-2888752257
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5ce85d8c6d1764adca93846fad1b72545830314)
----
- pkgs/by-name/fo/foliate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fo/foliate/package.nix b/pkgs/by-name/fo/foliate/package.nix
-index 178a7b70f64f..d48cede3b2be 100644
---- a/pkgs/by-name/fo/foliate/package.nix
-+++ b/pkgs/by-name/fo/foliate/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "foliate";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "johnfactotum";
-     repo = "foliate";
-     tag = version;
--    hash = "sha256-NU4lM+J5Tpd9Fl+eVbBy7WnCQ6LJ7oeWVkBxp6euTHU=";
-+    hash = "sha256-QpWJDwatT4zOAPF+dn+Sm5xivk9SIZOvexj0M/Nyu24=";
-     fetchSubmodules = true;
-   };
- 
+I'm no longer maintaining code-cursor. There's an automated update that picks up the latest stable version. If patch 4 is still "prerelease", then perhaps patch 5 will be stable.

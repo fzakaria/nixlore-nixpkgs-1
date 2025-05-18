@@ -1,18 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freerdp: drop freerdp 2.x, move to by-name
-Date: Fri, 16 May 2025 21:12:48 +0000
-Message-ID: <392754.c2887686037@nixpkgs.nixlore.dev>
-In-Reply-To: <392754@nixpkgs.nixlore.dev>
-References: <392754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle: 2.4.1 -> 2.5
+Date: Sun, 18 May 2025 08:30:18 +0000
+Message-ID: <392748.c2888855253@nixpkgs.nixlore.dev>
+In-Reply-To: <392748@nixpkgs.nixlore.dev>
+References: <392748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392754#issuecomment-2887686037
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392748#issuecomment-2888855253
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Working on a fix @ #407726
-
-Thanks, fixes are preferred over reintroducing a 1-year-old version of a library that had security fixes.
-If it doesn't work out, #407731 is an option too, basically only needs undraft and merge. But i'd rather not if at all possible.
+Not a regression, 2.4.1 is broken on darwin as well: https://hydra.nixos.org/build/297481895

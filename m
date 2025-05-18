@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2_classic: 2.32.4 -> 2.32.6; fix update script; fix tests
-Date: Sun, 18 May 2025 20:22:42 +0000
-Message-ID: <404500.c2889192476@nixpkgs.nixlore.dev>
-In-Reply-To: <404500@nixpkgs.nixlore.dev>
-References: <404500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.125.1 -> 0.126.1
+Date: Sun, 18 May 2025 20:53:34 +0000
+Message-ID: <404189.merged.1747601614@nixpkgs.nixlore.dev>
+In-Reply-To: <404189@nixpkgs.nixlore.dev>
+References: <404189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404500#issuecomment-2889192476
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404189
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while ofborg seems to struggle with pygame-ce i got everything to build on both darwins :+1: with https://github.com/NixOS/nixpkgs/pull/404500#discussion_r2094615306 this should be ready to go
+Merged into master as 8b77b31f2cc503feb7b9c2ff8043e466de7c8bc5.

@@ -1,37 +1,20 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3-ttf: fix update script
-Date: Sun, 18 May 2025 14:12:14 +0000
-Message-ID: <408403.patch.3d98784fb30a@nixpkgs.nixlore.dev>
-In-Reply-To: <408403@nixpkgs.nixlore.dev>
-References: <408403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lngen: fix build with GHC >=9.8.1
+Date: Sun, 18 May 2025 14:13:24 +0000
+Message-ID: <408404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408403/commits/3d98784fb30a17e5f2bc8ec6eb9c175e456203e8
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script otherwise sets version string to `release-3.x.x`, which is wrong.
----
- pkgs/by-name/sd/sdl3-ttf/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408189.
 
-diff --git a/pkgs/by-name/sd/sdl3-ttf/package.nix b/pkgs/by-name/sd/sdl3-ttf/package.nix
-index 1dc4596bdcc0..c3ccf66b346a 100644
---- a/pkgs/by-name/sd/sdl3-ttf/package.nix
-+++ b/pkgs/by-name/sd/sdl3-ttf/package.nix
-@@ -49,7 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "release-(3\\..*)"
-+      ];
-+    };
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408404
+base-commit: 0af09df267e81b792619cc331bdbec972a45359f

@@ -1,31 +1,36 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc/rl-2511: document removal of google-chrome.desktop
-Date: Sun, 18 May 2025 09:30:18 +0000
-Message-ID: <408304.patch.792214d25304@nixpkgs.nixlore.dev>
-In-Reply-To: <408304@nixpkgs.nixlore.dev>
-References: <408304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Sun, 18 May 2025 09:32:58 +0000
+Message-ID: <408290.rc2094457612@nixpkgs.nixlore.dev>
+In-Reply-To: <408290.patch.3c29d959b3e9@nixpkgs.nixlore.dev>
+References: <408290@nixpkgs.nixlore.dev> <408290.patch.3c29d959b3e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408304/commits/792214d253045316b4c3c5d23a9d973a944cb824
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#discussion_r2094457612
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/ne/nerdlog/package.nix b/pkgs/by-name/ne/nerdlog/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    HOME=1
+> +    $out/bin/nerdlog --version | grep "${finalAttrs.version}"
+> +    runHook postInstallCheck
+> +  '';
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 2eeaff371d16..957561b8abca 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -16,6 +16,8 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- `google-chrome`: `google-chrome.desktop` has been removed in favor of `com.google.Chrome.desktop`, which matches the application ID used by XDG desktop portal.
-+
- - The `services.polipo` module has been removed as `polipo` is unmaintained and archived upstream.
- 
- ## Other Notable Changes {#sec-release-25.11-notable-changes}
+```suggestion
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    writableTmpDirAsHomeHook
+    versionCheckHook
+  ];
+  versionCheckDontIgnoreEnvironment = true
+```
+
+I haven't tested, but this should be enough.

@@ -1,22 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/stage-2-init: support nosuid/nodev mount options for /nix/store
-Date: Sun, 18 May 2025 10:22:12 +0000
-Message-ID: <406184.rc2094469278@nixpkgs.nixlore.dev>
-In-Reply-To: <406184.rc2094204644@nixpkgs.nixlore.dev>
-References: <406184@nixpkgs.nixlore.dev> <406184.rc2094204644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtg-tools: fix path to core executables for hap.py.
+Date: Sun, 18 May 2025 10:23:11 +0000
+Message-ID: <406276.r2848869111@nixpkgs.nixlore.dev>
+In-Reply-To: <406276@nixpkgs.nixlore.dev>
+References: <406276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2094469278
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406276#pullrequestreview-2848869111
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
-> @@ -51,14 +61,21 @@ in
->          '';
->        };
->  
-> -      readOnlyNixStore = mkOption {
+Approved.
 
-Ah, right, I looked over it!
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

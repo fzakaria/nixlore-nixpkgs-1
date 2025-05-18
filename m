@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: fix com.google.Chrome.desktop
-Date: Sun, 18 May 2025 16:36:33 +0000
-Message-ID: <407964.c2889088676@nixpkgs.nixlore.dev>
-In-Reply-To: <407964@nixpkgs.nixlore.dev>
-References: <407964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: refactor
+Date: Sun, 18 May 2025 16:54:25 +0000
+Message-ID: <408029.c2889096249@nixpkgs.nixlore.dev>
+In-Reply-To: <408029@nixpkgs.nixlore.dev>
+References: <408029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407964#issuecomment-2889088676
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408029#issuecomment-2889096249
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Interesting, those two PRs happening on the same day is just a coincidence then?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-407964-to-release-25.05 origin/release-25.05
-cd .worktree/backport-407964-to-release-25.05
-git switch --create backport-407964-to-release-25.05
-git cherry-pick -x 6759d61d8d692082a2175cec397f2a7c511d4058
-```
+I also wonder: how big is the demand for this package, if it at all exists?
+
+At least the change looks good, builds, works fine (although I haven't tested the update script but it just looks like a reformat). We can merge this right now at least and discuss whether or not to drop in the other PR I guess.
+
+Why the `optional` -> `optionals` though? Is it another one of those #387072's? It's all the same to me though.

@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: fix x86_64-darwin
-Date: Sun, 18 May 2025 20:29:53 +0000
-Message-ID: <407935.c2889196379@nixpkgs.nixlore.dev>
-In-Reply-To: <407935@nixpkgs.nixlore.dev>
-References: <407935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.types.attrNamesToTrue: add
+Date: Sun, 18 May 2025 20:35:46 +0000
+Message-ID: <407575.r2849083335@nixpkgs.nixlore.dev>
+In-Reply-To: <407575@nixpkgs.nixlore.dev>
+References: <407575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407935#issuecomment-2889196379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407575#pullrequestreview-2849083335
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408491
+I have to admit i am not a big fan of polymorphism, but that might be subjective to taste ... 
+I recently had the same idea with `attrNamesToSubmodule` but rejected it because it confuses people. Other than that this PR looks good to me.
+
+Unfortunately i didn't see the original one (due to the title)

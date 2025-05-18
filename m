@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] foliate: 3.2.1 -> 3.3.0
-Date: Sun, 18 May 2025 04:03:00 +0000
-Message-ID: <408240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foliate: 3.2.1 -> 3.3.0
+Date: Sun, 18 May 2025 04:03:01 +0000
+Message-ID: <408240.patch.7620586ee921@nixpkgs.nixlore.dev>
+In-Reply-To: <408240@nixpkgs.nixlore.dev>
+References: <408240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408240/commits/7620586ee921da04ae4c1ed621a831407cf37024
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407818.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b5ce85d8c6d1764adca93846fad1b72545830314)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408240
-base-commit: 43a4459b086583fd76ad88c30a9bc1eebe085e35
+ pkgs/by-name/fo/foliate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fo/foliate/package.nix b/pkgs/by-name/fo/foliate/package.nix
+index 178a7b70f64f..d48cede3b2be 100644
+--- a/pkgs/by-name/fo/foliate/package.nix
++++ b/pkgs/by-name/fo/foliate/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "foliate";
+-  version = "3.2.1";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "johnfactotum";
+     repo = "foliate";
+     tag = version;
+-    hash = "sha256-NU4lM+J5Tpd9Fl+eVbBy7WnCQ6LJ7oeWVkBxp6euTHU=";
++    hash = "sha256-QpWJDwatT4zOAPF+dn+Sm5xivk9SIZOvexj0M/Nyu24=";
+     fetchSubmodules = true;
+   };
+ 

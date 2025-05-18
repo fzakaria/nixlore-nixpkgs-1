@@ -1,28 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Sun, 18 May 2025 10:56:59 +0000
-Message-ID: <408290.rc2094485001@nixpkgs.nixlore.dev>
-In-Reply-To: <408290.rc2094457612@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev> <408290.rc2094457612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/efingerd: init
+Date: Sun, 18 May 2025 10:57:21 +0000
+Message-ID: <408311.c2888921604@nixpkgs.nixlore.dev>
+In-Reply-To: <408311@nixpkgs.nixlore.dev>
+References: <408311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#discussion_r2094485001
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408311#issuecomment-2888921604
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nerdlog/package.nix b/pkgs/by-name/ne/nerdlog/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    HOME=1
-> +    $out/bin/nerdlog --version | grep "${finalAttrs.version}"
-> +    runHook postInstallCheck
-> +  '';
-
-this problem will solve itself, just by sitting here and wait, that's the best kind of problems :)  
-[latest deadline will be: 23.05.2025]
+This is software from 2013 (and libident from 1998) and seems unmaintained. I'm also unable to find other people wanting to use this software, which leads me to believe this is too niche (see [pkgs readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)) for nixpkgs inclusion.

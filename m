@@ -1,50 +1,127 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-productivity: 12.0.5 -> 13.0.10
-Date: Sun, 18 May 2025 20:18:42 +0000
-Message-ID: <408487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-productivity: 12.0.5 -> 13.0.10
+Date: Sun, 18 May 2025 20:18:43 +0000
+Message-ID: <408487.patch.712e1a622e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <408487@nixpkgs.nixlore.dev>
+References: <408487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408487/commits/712e1a622e7dd630d8c3b4e71ad9a6bfa4fd8c51
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Updates super-productivity to 13.0.10.
-This addresses the changes in the build process and cleans some files in the output that were not used.
-I have found that this app only needs the `app.asar` file to run, so many files were cleaned in this commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This addresses the changes in the build process and cleans some files in
+the output that were not used.
+I have found that this app only needs the `app.asar` file to run, so
+many files were cleaned in this commit.
 ---
+ .../by-name/su/super-productivity/package.nix | 43 +++++++------------
+ 1 file changed, 15 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408487
-base-commit: d78486f4f78e51d12d1bd57abf8e645b479d9798
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index 78fe7df51084..787b57039a6e 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -7,27 +7,25 @@
+   makeDesktopItem,
+   nix-update-script,
+   npm-lockfile-fix,
+-  python3,
+   stdenv,
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "super-productivity";
+-  version = "12.0.5";
++  version = "13.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "johannesjo";
+     repo = "super-productivity";
+     tag = "v${version}";
+-    hash = "sha256-+Xw1WZXvZUOdA/ZpLdLCQAy8cmQ9QTiSDRMgj5+jeNw=";
++    hash = "sha256-2K/6T4f9tLlrKimT/DPSdoz8LHij5nsaF6BWSQf6u7U=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} -r $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-SAmSvdPlJFDE6TQCr932MfPzlwDtGcm4YdHesVA6j8c=";
+-  npmFlags = [ "--legacy-peer-deps" ];
++  npmDepsHash = "sha256-l9P11ZvLYiTu/cVPQIw391ZTJ0K+cNPUzoVMsdze2uo=";
+   makeCacheWritable = true;
+ 
+   env = {
+@@ -36,19 +34,11 @@ buildNpmPackage rec {
+     CSC_IDENTITY_AUTO_DISCOVERY = "false";
+   };
+ 
+-  nativeBuildInputs =
+-    [ copyDesktopItems ]
+-    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+-      (python3.withPackages (ps: [ ps.setuptools ]))
+-    ];
++  nativeBuildInputs = [ copyDesktopItems ];
+ 
+-  # package.json does not include `core-js` and the comment suggests
+-  # it is only needed on some mobile platforms
+   postPatch = ''
+     substituteInPlace electron-builder.yaml \
+       --replace-fail "notarize: true" "notarize: false"
+-    substituteInPlace src/polyfills.ts \
+-      --replace-fail "import 'core-js/es/object';" ""
+   '';
+ 
+   buildPhase = ''
+@@ -58,8 +48,8 @@ buildNpmPackage rec {
+     cp -r ${electron.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+-    npm run buildFrontend:prod:es6
+-    npm run electron:build
++    npm run prepare
++    npm run build
+     npm exec electron-builder -- --dir \
+       -c.electronDist=electron-dist \
+       -c.electronVersion=${electron.version}
+@@ -79,18 +69,12 @@ buildNpmPackage rec {
+         ''
+       else
+         ''
+-          mkdir -p $out/share/super-productivity/{app,defaults,static/plugins,static/resources/plugins}
+-          cp -r app-builds/*-unpacked/{locales,resources{,.pak}} "$out/share/super-productivity/app"
+-
+-          for size in 16 32 48 64 128 256 512 1024; do
+-            local sizexsize="''${size}x''${size}"
+-            mkdir -p $out/share/icons/hicolor/$sizexsize/apps
+-            cp -v build/icons/$sizexsize.png \
+-              $out/share/icons/hicolor/$sizexsize/apps/super-productivity.png
+-          done
++          mkdir -p $out/share/{super-productivity,icons/hicolor/scalable/apps}
++          cp -r app-builds/*-unpacked/resources/app.asar $out/share/super-productivity
++          cp electron/assets/icons/ico-circled.svg $out/share/icons/hicolor/scalable/apps/super-productivity.svg
+ 
+           makeWrapper '${lib.getExe electron}' "$out/bin/super-productivity" \
+-            --add-flags "$out/share/super-productivity/app/resources/app.asar" \
++            --add-flags "$out/share/super-productivity/app.asar" \
+             --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+             --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+             --inherit-argv0
+@@ -110,8 +94,11 @@ buildNpmPackage rec {
+       type = "Application";
+       icon = "super-productivity";
+       startupWMClass = "superProductivity";
+-      comment = builtins.replaceStrings [ "\n" ] [ " " ] meta.longDescription;
+-      categories = [ "Utility" ];
++      comment = "ToDo list and Time Tracking";
++      categories = [
++        "Office"
++        "ProjectManagement"
++      ];
+     })
+   ];
+ 

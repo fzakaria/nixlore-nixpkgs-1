@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clamsmtp: drop
-Date: Sun, 18 May 2025 13:45:12 +0000
-Message-ID: <408043.c2889000245@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 13:51:36 +0000
+Message-ID: <408043.c2889003535@nixpkgs.nixlore.dev>
 In-Reply-To: <408043@nixpkgs.nixlore.dev>
 References: <408043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408043#issuecomment-2889000245
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408043#issuecomment-2889003535
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```diff
-> +++ b/nixos/doc/manual/release-notes/rl-1803.section.md
-> ```
+> Why do we care about 18.03?
 
-Why do we care about 18.03?
+we shouldn't, and that patch luckily didn't make it into the PR diff :+1:

@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.12.2 -> 4.12.3
-Date: Sun, 18 May 2025 16:25:01 +0000
-Message-ID: <407911.c2889083108@nixpkgs.nixlore.dev>
-In-Reply-To: <407911@nixpkgs.nixlore.dev>
-References: <407911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt-tree: remove `tree-root-file` default
+Date: Sun, 18 May 2025 16:30:48 +0000
+Message-ID: <407681.rc2094571860@nixpkgs.nixlore.dev>
+In-Reply-To: <407681.rc2093588649@nixpkgs.nixlore.dev>
+References: <407681@nixpkgs.nixlore.dev> <407681.rc2093588649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407911#issuecomment-2889083108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407681#discussion_r2094571860
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+> diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
+> @@ -122,49 +121,63 @@ treefmtWithConfig.overrideAttrs {
+> [...]
+> +          cp ../unformatted.nix a.nix
+> +          cp ../unformatted.nix dir/b.nix
+> +
+> +          git init
+> +          git add .
+> +          git commit -m "Initial commit"
+> +
+> +          treefmt dir
+
+When `--walk=auto` (default) how does this line behave? https://github.com/numtide/treefmt/blob/60f791c3eab687018be002e470c8c119cc55c275/config/config.go#L294
+
+Does if evaluate to `false` because `"auto" != "git"`? Or does `"auto"` get coerced to whatever value it ends up _actually_ being?

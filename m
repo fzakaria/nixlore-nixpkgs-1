@@ -1,41 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Sun, 18 May 2025 12:52:20 +0000
-Message-ID: <404027.c2888973479@nixpkgs.nixlore.dev>
-In-Reply-To: <404027@nixpkgs.nixlore.dev>
-References: <404027@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 12:55:24 +0000
+Message-ID: <404027.rc2094516626@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2094104412@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2094104412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#issuecomment-2888973479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2094516626
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +    perl
+> +    pgWithExtensions
+> +    python3
+> +    python3Packages.build
+> +    readline
+> +    sqlite
+> +    zlib
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404027`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.omnigres
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.omnigres
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+Especially interested in what `libcap` is needed for - this is unavailable on darwin and prevents those extensions from building there. Otherwise they seem to build fine.

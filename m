@@ -1,15 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
-Date: Fri, 16 May 2025 19:51:02 +0000
-Message-ID: <347566.closed.1747425062@nixpkgs.nixlore.dev>
-In-Reply-To: <347566@nixpkgs.nixlore.dev>
-References: <347566@nixpkgs.nixlore.dev>
+Subject: Re: Improve guidelines on commit separation
+Date: Sun, 18 May 2025 14:08:49 +0000
+Message-ID: <347586.c2889012452@nixpkgs.nixlore.dev>
+In-Reply-To: <347586@nixpkgs.nixlore.dev>
+References: <347586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347586#issuecomment-2889012452
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should be addressed by https://github.com/NixOS/nixpkgs/pull/400934?

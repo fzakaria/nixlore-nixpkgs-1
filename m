@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.5.2 -> 1.6.0
-Date: Sun, 18 May 2025 17:56:30 +0000
-Message-ID: <402468.merged.1747590990@nixpkgs.nixlore.dev>
-In-Reply-To: <402468@nixpkgs.nixlore.dev>
-References: <402468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.25.1 -> 1.25.2
+Date: Sun, 18 May 2025 18:42:25 +0000
+Message-ID: <402085.merged.1747593745@nixpkgs.nixlore.dev>
+In-Reply-To: <402085@nixpkgs.nixlore.dev>
+References: <402085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402085
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db9bbcf8ce73e11593aead47032b65b59443ec4.
+Merged into master as 560c6df96a9ed0e59b02a96854fd3a5c97e9f20f.

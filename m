@@ -1,45 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python313Packages.pycurl: 7.45.3-unstable-2024-10-17 -> 7.45.6
-Date: Sun, 18 May 2025 03:08:25 +0000
-Message-ID: <408226.patch.ffa2853e159f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python313Packages.humanize: 4.12.2 -> 4.12.3
+Date: Sun, 18 May 2025 03:08:26 +0000
+Message-ID: <408226.patch.9e55bcac09d9@nixpkgs.nixlore.dev>
 In-Reply-To: <408226@nixpkgs.nixlore.dev>
 References: <408226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/ffa2853e159fd8b32ceb4327870833aed5331d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408226/commits/9e55bcac09d9c12531bb9a87fbb4496eb978e36e
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pycurl/pycurl/blob/REL_7_45_6/ChangeLog
+https://github.com/python-humanize/humanize/releases/tag/4.12.3
 ---
- pkgs/development/python-modules/pycurl/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/humanize/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index 40aa79a8a7e9..7b37d9261877 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+index d9e166c9b2f9..f5d98902e2e3 100644
+--- a/pkgs/development/python-modules/humanize/default.nix
++++ b/pkgs/development/python-modules/humanize/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pycurl";
--  version = "7.45.3-unstable-2024-10-17";
-+  version = "7.45.6";
-   pyproject = true;
+   pname = "humanize";
+-  version = "4.12.2";
++  version = "4.12.3";
+   format = "pyproject";
  
-   disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
-@@ -23,10 +23,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pycurl";
-     repo = "pycurl";
--    # Pinned to newer commit, since the release cadence is not keeping up with curl itself
--    #rev = "refs/tags/REL_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    rev = "885d08b4d3cbc59547b8b80fbd13ab5fc6f27238";
--    hash = "sha256-WnrQhv6xiA+/Uz0hUmQxmEUasxtvlIV2EjlO+ZOUgI8=";
-+    tag = "REL_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    hash = "sha256-M4rO0CaI2SmjdJVS7hWnJZrL72WvayB4aKn707KoNiQ=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "python-humanize";
+     repo = "humanize";
+     tag = version;
+-    hash = "sha256-MGWjh7C9JXTwH+eLyrjU0pjcZ2+oH925eiqHgBS8198=";
++    hash = "sha256-VsB59tS2KRZ0JKd1FzA+RTEzpkUyj9RhhSopseHg+m8=";
    };
  
-   preConfigure = ''
+   nativeBuildInputs = [

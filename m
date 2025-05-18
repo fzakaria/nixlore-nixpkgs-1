@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramalama: init at 0.11.3
-Date: Sun, 18 May 2025 03:44:19 +0000
-Message-ID: <405945.rc2094345600@nixpkgs.nixlore.dev>
-In-Reply-To: <405945.patch.bb1101507aae@nixpkgs.nixlore.dev>
-References: <405945@nixpkgs.nixlore.dev> <405945.patch.bb1101507aae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pluginupdate.py: GITHUB_API_TOKEN -> GITHUB_TOKEN; nvim-treesitter/update.py: source from nurr; vimPlugins.nvim-treesitter: update grammars
+Date: Sun, 18 May 2025 05:28:46 +0000
+Message-ID: <405955.c2888780287@nixpkgs.nixlore.dev>
+In-Reply-To: <405955@nixpkgs.nixlore.dev>
+References: <405955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405945#discussion_r2094345600
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405955#issuecomment-2888780287
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +  buildInputs =
-> +    lib.optionals withPodman [
-> +      podman
-> +    ]
-> +    ++ lib.optionals withDocker [
-> +      docker
-> +    ];
-
-Is this enough and you don't have to add them to PATH of wrapper?
+Got a few throwing this atm
+```bash
+> src/scanner.c:4:10: fatal error: 'tree_sitter/parser.h' file not found
+       >     4 | #include <tree_sitter/parser.h>
+       >       |          ^~~~~~~~~~~~~~~~~~~~~~
+       > 1 error generated.
+``

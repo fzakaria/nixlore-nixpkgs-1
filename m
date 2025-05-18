@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.85.2 -> 1.85.3
-Date: Sun, 18 May 2025 13:06:40 +0000
-Message-ID: <408381.patch.f1643a6b3ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <408381@nixpkgs.nixlore.dev>
-References: <408381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
+Date: Sun, 18 May 2025 13:08:31 +0000
+Message-ID: <408187.rc2094519657@nixpkgs.nixlore.dev>
+In-Reply-To: <408187.rc2094350642@nixpkgs.nixlore.dev>
+References: <408187@nixpkgs.nixlore.dev> <408187.rc2094350642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408381/commits/f1643a6b3ed60927da1cfe18dff5356ef6ff0cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2094519657
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "geteduroam";
+> +    repo = "linux-app";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-Mtzt6i8vJ5M8T0vrAOxXhawlhCmCMEnDQz0Jo6uV88A=";
+> +  };
+> +
+> +  vendorHash = "sha256-b06wnqT88J7etNTFJ6nE9Uo0gOQOGvvs0vPNnJr6r4Q=";
 
-diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
-index d547c407651a..c2b38588ce33 100644
---- a/pkgs/by-name/tb/tbls/package.nix
-+++ b/pkgs/by-name/tb/tbls/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.85.2";
-+  version = "1.85.3";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     tag = "v${version}";
--    hash = "sha256-dUOQKKtUaWIMgm2IA2qj67AuyAvL5ifXnGq6kBuj+zw=";
-+    hash = "sha256-07Xx/BoBXCQuZHveH00Wn65POnTpfDx8rfIcbqSoQLg=";
-   };
- 
--  vendorHash = "sha256-XIMC2976vLbvl6O2Xq9VhOLFRb/3IUgspqsrVNLofHg=";
-+  vendorHash = "sha256-Sqr5UiT4NNiFKNEqZRDbS92AYa9SKWqYTYl4Ljx/raY=";
- 
-   excludedPackages = [ "scripts/jsonschema" ];
- 
+you okay with joint bumping @viperML?

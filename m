@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pygame{,-ce}: migrate to sdl2-compat
-Date: Sun, 18 May 2025 00:30:31 +0000
-Message-ID: <407732.merged.1747528231@nixpkgs.nixlore.dev>
-In-Reply-To: <407732@nixpkgs.nixlore.dev>
-References: <407732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epiphany: Various Pantheon fixes
+Date: Sun, 18 May 2025 02:12:34 +0000
+Message-ID: <407922.c2888711320@nixpkgs.nixlore.dev>
+In-Reply-To: <407922@nixpkgs.nixlore.dev>
+References: <407922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407732
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407922#issuecomment-2888711320
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91457891b31e98a855e0c4ad626c636701ee393a.
+Both MRs are merged upstream now.

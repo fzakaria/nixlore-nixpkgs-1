@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] invidious: 2.20250504.0 -> 2.20250517.0
-Date: Sun, 18 May 2025 11:30:39 +0000
-Message-ID: <408222.merged.1747567839@nixpkgs.nixlore.dev>
-In-Reply-To: <408222@nixpkgs.nixlore.dev>
-References: <408222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clean: drop
+Date: Sun, 18 May 2025 11:30:58 +0000
+Message-ID: <408335.merged.1747567858@nixpkgs.nixlore.dev>
+In-Reply-To: <408335@nixpkgs.nixlore.dev>
+References: <408335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408222
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408335
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ffc785f0860889206be81a8b2b7a0880527d6f78.
+Merged into master as e529af50836c3cf58c0d1c7edd96e6a4b556a777.

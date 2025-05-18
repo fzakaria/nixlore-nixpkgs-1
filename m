@@ -1,50 +1,61 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cubeb: add myself to maintainers and make more cusomizable, signal-desktop.ringrtc: use cubeb from nixpkgs
-Date: Sun, 18 May 2025 21:33:32 +0000
-Message-ID: <408510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] signal-desktop.webrtc: patch in absolute lib paths for dynamic loader
+Date: Sun, 18 May 2025 21:33:33 +0000
+Message-ID: <408510.patch.e7bc7a0e4a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <408510@nixpkgs.nixlore.dev>
+References: <408510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408510/commits/e7bc7a0e4a3db07ba357deaf5583ee2b16c5263b
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #407967
-
-The `cubeb` derivation needs to be updated and modernized, but I kept the changes in this PR to minimum to avoid breaking changes when backporting to 25.05.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/si/signal-desktop/webrtc.nix | 24 +++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408510
-base-commit: 0549624996c760b983e30751926ebf2f181222e0
+diff --git a/pkgs/by-name/si/signal-desktop/webrtc.nix b/pkgs/by-name/si/signal-desktop/webrtc.nix
+index 4b36523276b4..320a9ee0c156 100644
+--- a/pkgs/by-name/si/signal-desktop/webrtc.nix
++++ b/pkgs/by-name/si/signal-desktop/webrtc.nix
+@@ -19,14 +19,6 @@ stdenv.mkDerivation (finalAttrs: {
+   gclientDeps = gclient2nix.importGclientDeps ./webrtc-sources.json;
+   sourceRoot = "src";
+ 
+-  preConfigure = ''
+-    echo "$SOURCE_DATE_EPOCH" > build/util/LASTCHANGE.committime
+-    echo "generate_location_tags = true" >> build/config/gclient_args.gni
+-    substituteInPlace build/toolchain/linux/BUILD.gn \
+-      --replace-fail 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
+-    patchShebangs build/mac/should_use_hermetic_xcode.py
+-  '';
+-
+   nativeBuildInputs = [
+     gn
+     ninja
+@@ -44,6 +36,22 @@ stdenv.mkDerivation (finalAttrs: {
+     pulseaudio
+   ];
+ 
++  postPatch = ''
++    substituteInPlace build/toolchain/linux/BUILD.gn \
++      --replace-fail 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
++    patchShebangs build/mac/should_use_hermetic_xcode.py
++
++    substituteInPlace modules/audio_device/linux/pulseaudiosymboltable_linux.cc \
++      --replace-fail "libpulse.so.0" "${pulseaudio}/lib/libpulse.so.0"
++    substituteInPlace modules/audio_device/linux/alsasymboltable_linux.cc \
++      --replace-fail "libasound.so.2" "${alsa-lib}/lib/libasound.so.2"
++  '';
++
++  preConfigure = ''
++    echo "$SOURCE_DATE_EPOCH" > build/util/LASTCHANGE.committime
++    echo "generate_location_tags = true" >> build/config/gclient_args.gni
++  '';
++
+   gnFlags = [
+     ''target_os="linux"''
+     "use_sysroot=false"

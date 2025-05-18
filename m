@@ -1,18 +1,20 @@
-From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: set correct git revision
-Date: Sun, 18 May 2025 13:31:14 +0000
-Message-ID: <408194.c2888992295@nixpkgs.nixlore.dev>
-In-Reply-To: <408194@nixpkgs.nixlore.dev>
-References: <408194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird-lg: disable frontend checks on darwin
+Date: Sun, 18 May 2025 13:33:41 +0000
+Message-ID: <408384.c2888993514@nixpkgs.nixlore.dev>
+In-Reply-To: <408384@nixpkgs.nixlore.dev>
+References: <408384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408194#issuecomment-2888992295
-X-GitHub-Login: TheAwesome98-Real
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408384#issuecomment-2888993514
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you don't have flakes on, you need to run it like this:
-```console
-[lily@dawn:~]$ nix --extra-experimental-features nix-command --extra-experimental-features flakes run github:nixos/nixpkgs/refs/pull/408194/merge#dolphin-emu
-```
+I don't think it's a good idea to skip all tests just because of one.
+
+At the time, I reported the issue to the bird-lg maintainer and he was reactive to adapt the code to meet nix requirements 
+https://github.com/xddxdd/bird-lg-go/issues/46
+
+I would suggest having the same approach here

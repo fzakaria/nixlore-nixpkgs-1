@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edbrowse: drop
-Date: Sun, 18 May 2025 12:34:49 +0000
-Message-ID: <408351.c2888965490@nixpkgs.nixlore.dev>
-In-Reply-To: <408351@nixpkgs.nixlore.dev>
-References: <408351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setserial: drop
+Date: Sun, 18 May 2025 12:35:30 +0000
+Message-ID: <408365.merged.1747571730@nixpkgs.nixlore.dev>
+In-Reply-To: <408365@nixpkgs.nixlore.dev>
+References: <408365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408351#issuecomment-2888965490
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408365
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408368
+Merged into master as 38dd5f364bfc78b6b4adcd8c7c721ca0bbd98743.

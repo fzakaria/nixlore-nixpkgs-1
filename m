@@ -1,27 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaneuraou: init at 8.60
-Date: Sun, 18 May 2025 08:15:17 +0000
-Message-ID: <406363.rc2094428462@nixpkgs.nixlore.dev>
-In-Reply-To: <406363.rc2092526960@nixpkgs.nixlore.dev>
-References: <406363@nixpkgs.nixlore.dev> <406363.rc2092526960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: Run OCR tasks in parallel
+Date: Sun, 18 May 2025 09:16:22 +0000
+Message-ID: <406517.c2888877623@nixpkgs.nixlore.dev>
+In-Reply-To: <406517@nixpkgs.nixlore.dev>
+References: <406517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363#discussion_r2094428462
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406517#issuecomment-2888877623
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yaneuraou/package.nix b/pkgs/by-name/ya/yaneuraou/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  meta = {
-> +    description = "USI compliant shogi engine";
-> +    homepage = "https://github.com/yaneurao/YaneuraOu";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [
-> +      kachick
-> +    ];
-> +    mainProgram = "YaneuraOu";
+@tfc would you mind either pushing that onto the branch yourself or doing that in a follow-up PR? I was really only trying to make OCR reliable again for my failing VM tests, and this seemed like an easy workaround for the long sequential runtimes. I've now resolved my issues via other PRs, so my interest in pushing this further is quite low.
 
-Thanks! Added and squashed in https://github.com/NixOS/nixpkgs/pull/406363/commits/237f9242d0705a8b282461cabdcc7030fc360eba
+I also don't want to stare at Python stuff to figure out how to (in general / best) rip the OCR stuff out into a separate module. This is not a language that I particularly enjoy working in…

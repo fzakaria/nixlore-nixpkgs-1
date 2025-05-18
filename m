@@ -1,81 +1,100 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] signaldctl: drop
-Date: Sun, 18 May 2025 19:45:47 +0000
-Message-ID: <408483.patch.8e140286aad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] purple-signald: drop
+Date: Sun, 18 May 2025 19:45:48 +0000
+Message-ID: <408483.patch.ee21fc2e6919@nixpkgs.nixlore.dev>
 In-Reply-To: <408483@nixpkgs.nixlore.dev>
 References: <408483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408483/commits/8e140286aad4116134c7ae36288af4276bcaf848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408483/commits/ee21fc2e6919a3310dbcf549a5e13b2d87b09ddc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1cfcd51cf1414545089c034e7d24a49650c1be4e)
+(cherry picked from commit 0f842e0540cd17e9a9e980dadbded478d6482e7c)
 ---
- pkgs/by-name/si/signaldctl/package.nix | 42 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/by-name/si/signaldctl/package.nix
+ .../pidgin/pidgin-plugins/default.nix         |  2 -
+ .../pidgin-plugins/purple-signald/default.nix | 39 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +-
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-signald/default.nix
 
-diff --git a/pkgs/by-name/si/signaldctl/package.nix b/pkgs/by-name/si/signaldctl/package.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+index 6652781c75fc..05a4272a053f 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+@@ -63,8 +63,6 @@ lib.makeScope newScope (
+ 
+     purple-plugin-pack = callPackage ./purple-plugin-pack { };
+ 
+-    purple-signald = callPackage ./purple-signald { };
+-
+     purple-slack = callPackage ./purple-slack { };
+ 
+     purple-vk-plugin = callPackage ./purple-vk-plugin { };
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-signald/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-signald/default.nix
 deleted file mode 100644
-index 59e1984f4d71..000000000000
---- a/pkgs/by-name/si/signaldctl/package.nix
+index ed295055c2be..000000000000
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-signald/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
--  fetchFromGitLab,
--  gitUpdater,
+-  stdenv,
+-  fetchFromGitHub,
+-  pidgin,
+-  json-glib,
+-  signald,
 -}:
 -
--buildGoModule rec {
--  pname = "signaldctl";
--  version = "0.6.1";
--  src = fetchFromGitLab {
--    owner = "signald";
--    repo = "signald-go";
+-stdenv.mkDerivation rec {
+-  pname = "purple-signald";
+-  version = "0.11.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "hoehermann";
+-    repo = "libpurple-signald";
 -    rev = "v${version}";
--    hash = "sha256-lMJyr4BPZ8V2f//CUkr7CVQ6o8nRyeLBHMDEyLcHSgQ=";
+-    hash = "sha256-2LiHjVRBwdPbfravIVM+gvsh3Gq4bhjtRD6eWAbkWmc=";
+-    fetchSubmodules = true;
 -  };
 -
--  vendorHash = "sha256-LGIWAVhDJCg6Ox7U4ZK15K8trjsvSZm4/0jNpIDmG7I=";
+-  buildInputs = [
+-    pidgin
+-    json-glib
+-    signald
+-  ];
 -
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    # install only the binary and not any intermediate artifacts like
--    # `generators` which is only used during build
--    cp "$GOPATH/bin/signaldctl" $out/bin
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--  };
+-  PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
+-  PKG_CONFIG_PURPLE_DATADIR = "${placeholder "out"}/share";
+-  PKG_CONFIG_PIDGIN_DATADIR = "${placeholder "out"}/share";
 -
 -  meta = with lib; {
--    description = "Golang library for communicating with signald";
--    mainProgram = "signaldctl";
--    homepage = "https://signald.org/signaldctl/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ colinsane ];
+-    homepage = "https://github.com/hoehermann/libpurple-signald";
+-    description = "Signal support for Pidgin / libpurple";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ hufman ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ebedfa043039..453337a04aef 100644
+index 453337a04aef..bd0c409479fd 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1698,6 +1698,7 @@ mapAliases {
-   shell-hist = throw "'shell-hist' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-   shipyard = jumppad; # Added 2023-06-06
-   siduck76-st = st-snazzy; # Added 2024-12-24
-+  signaldctl = throw "'signaldctl' has been removed due to lack of upstream maintenance"; # Added 2025-05-17
-   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
-   signal-desktop-source = lib.warnOnInstantiate "'signal-desktop-source' is now exposed at 'signal-desktop'." signal-desktop; # Added 2025-04-16
-   silc_server = throw "'silc_server' has been removed because it is unmaintained"; # Added 2025-05-12
+@@ -1569,6 +1569,7 @@ mapAliases {
+   psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+   psstop = throw "'psstop' has been removed because the upstream repo has been archived"; # Added 2025-05-10
+   ptask = throw "'ptask' has been removed because its upstream is unavailable"; # Added 2025-05-10
++  purple-signald = throw "'purple-signald' has been removed due to lack of upstream maintenance"; # Added 2025-05-17
+   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
+   pxlib = throw "pxlib has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+   pxview = throw "pxview has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+@@ -2120,7 +2121,6 @@ mapAliases {
+     purple-matrix
+     purple-mm-sms
+     purple-plugin-pack
+-    purple-signald
+     purple-slack
+     purple-vk-plugin
+     purple-xmpp-http-upload

@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [python3Packages.]uv: Remove dependencies on `cmake` and `pkg-config`
-Date: Sun, 18 May 2025 08:29:10 +0000
-Message-ID: <407665.r2848817319@nixpkgs.nixlore.dev>
+Date: Sun, 18 May 2025 08:29:51 +0000
+Message-ID: <407665.merged.1747556991@nixpkgs.nixlore.dev>
 In-Reply-To: <407665@nixpkgs.nixlore.dev>
 References: <407665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665#pullrequestreview-2848817319
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 455782de23c28bc33eeb2b93cc290eb4c71102a5.

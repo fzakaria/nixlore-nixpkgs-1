@@ -1,93 +1,162 @@
-From: "jordan-bravo" <jordan-bravo@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: element-desktop: Can't log in
-Date: Mon, 19 May 2025 17:09:57 +0000
-Message-ID: <408795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.144 -> 570.153.02
+Date: Mon, 19 May 2025 17:11:33 +0000
+Message-ID: <408782.c2891732378@nixpkgs.nixlore.dev>
+In-Reply-To: <408782@nixpkgs.nixlore.dev>
+References: <408782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408795
-X-GitHub-Login: jordan-bravo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408782#issuecomment-2891732378
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-### Steps to reproduce
-
-I'm experiencing the following bug on both the flatpak installation (`im.riot.Riot`) as well as the installation from `nixpkgs` on NixOS.
-
-
-After entering in my login credentials and clicking `Continue`, nothing happens.
-
-### Steps to reproduce
-
-1. Do a fresh install.
-2. Open the app. Click `Continue` on the sign in screen.
-3. A tab is opened up in my default browser. I have tested this with both Firefox and Gnome Web (aka Epiphany) browsers.
-4. When I try to sign in with my username and password, I'm taking to the following screen in the browser (see screenshot)
-5. I click `Continue`.
-
-### Expected behaviour
-
-It should log me into my account.
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/9f7c2f8f-2ab2-401b-a446-bad3d6d660f5)
-
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-I filed a [bug report on the upstream element-desktop repo](https://github.com/element-hq/element-desktop/issues/2328) and they said they won't investigate because they don't support the nixpkgs version or the flatpak.
-
-I have also filed a [bug report on the flathub repo for im.riot.Riot](https://github.com/flathub/im.riot.Riot/issues/523).
-
-### System metadata
-
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
-  /nix/store/nivcx63drxqzm6pic6vm2wbkxl368w83-stdenv-linux
-copying path '/nix/store/nivcx63drxqzm6pic6vm2wbkxl368w83-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.28, NixOS, 25.05 (Warbler), 25.05.20250515.e06158e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/126fp22lvqmnfv1p290vcpmbf8yab4a5-source`
-```
-
-### Notify maintainers
-
-@Ma27 @fadenb @mguentner @dali99 @NickCao @teutat3s
+Command: `nixpkgs-review pr 408782 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 5 packages marked as broken and skipped:
 
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_latest_open
 
-### I assert that this issue is relevant for Nixpkgs
+  :x: 8 packages failed to build:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_latest_open
+- monitor
+- xpraWithNvenc
+- xpraWithNvenc.dist
 
-### Is this issue important to you?
+  :white_check_mark: 118 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/408795
+- bottles
+- bottles-unwrapped
+- bumblebee
+- gl-gsync-demo
+- gwe
+- heroic
+- libvibrant
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_12.nvidia_x11
+- linuxKernel.packages.linux_6_12.nvidia_x11.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_latest_open
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_latest_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_latest_open)
+- linuxKernel.packages.linux_6_13.nvidia_x11
+- linuxKernel.packages.linux_6_13.nvidia_x11.bin
+- linuxKernel.packages.linux_6_13.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_13.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_13.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_14.nvidia_x11
+- linuxKernel.packages.linux_6_14.nvidia_x11.bin
+- linuxKernel.packages.linux_6_14.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_14.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_14.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_6.nvidia_x11
+- linuxKernel.packages.linux_6_6.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_latest_open
+- linuxKernel.packages.linux_ham.nvidia_x11
+- linuxKernel.packages.linux_ham.nvidia_x11.bin
+- linuxKernel.packages.linux_ham.nvidia_x11.firmware
+- linuxKernel.packages.linux_ham.nvidia_x11.lib32
+- linuxKernel.packages.linux_ham.nvidia_x11_latest_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_latest_open
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_latest_open
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_latest_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_latest_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_latest_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_latest_open)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_latest_open
+- mangohud
+- mangohud.doc
+- mangohud.man
+- mangojuice
+- nvfancontrol
+- primus
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins-with-unfree
+- vibrantlinux
+- xfce.xfce4-sensors-plugin

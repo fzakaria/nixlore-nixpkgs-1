@@ -1,24 +1,19 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
-Date: Mon, 19 May 2025 06:09:23 +0000
-Message-ID: <408413.c2889732505@nixpkgs.nixlore.dev>
-In-Reply-To: <408413@nixpkgs.nixlore.dev>
-References: <408413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.11.10 -> 1.11.11
+Date: Mon, 19 May 2025 06:10:02 +0000
+Message-ID: <408445.r2849491143@nixpkgs.nixlore.dev>
+In-Reply-To: <408445@nixpkgs.nixlore.dev>
+References: <408445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#issuecomment-2889732505
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408445#pullrequestreview-2849491143
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved.
 
-Command: `nixpkgs-review pr 408413`
+Diff LGTM
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- better-control
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

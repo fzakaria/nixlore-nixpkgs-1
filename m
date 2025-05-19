@@ -1,22 +1,25 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "RastislavKish" <RastislavKish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/users-groups: don't allocate coinciding subuid ranges with autoSubUidGidRange
-Date: Sat, 17 May 2025 15:22:24 +0000
-Message-ID: <386501.rc2094148405@nixpkgs.nixlore.dev>
-In-Reply-To: <386501.rc2083536125@nixpkgs.nixlore.dev>
-References: <386501@nixpkgs.nixlore.dev> <386501.rc2083536125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
+Date: Mon, 19 May 2025 23:20:56 +0000
+Message-ID: <386514.c2892495839@nixpkgs.nixlore.dev>
+In-Reply-To: <386514@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386501#discussion_r2094148405
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#issuecomment-2892495839
+X-GitHub-Login: RastislavKish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -259,6 +259,8 @@
->    to review the new defaults and description of
->    [](#opt-services.nextcloud.poolSettings).
->  
-> +- In `users.users` allocation on systems with multiple users it could happen that collided with others. Now these users get new subuid ranges assigned. When this happens, a warning is issued on the first activation. If the subuids were used (e.g. with rootless container managers like podman), please change the ownership of affected files accordingly.
+I'm not sure where is currently the right place to report this, but one issue I've found with the new GNOME 48 package is that I'm unable to start Orca in the greeter using the Alt+Super+S shortcut. This shortcut should be toggling the screenreader on and off, accompanied by the respective spoken alerts.
 
-Opened https://github.com/NixOS/nixpkgs/pull/408018 – thank you!
+One common reason for this is audio access issue, i.e. the shortcut actually works, but the screenreader is unable to produce sound under the greeter.
+
+After logging in, everything seems to be okay.
+
+Note this works as expected in Fedora workstation and Arch, so should be packaging related.
+
+Would it be possible to fix this issue?
+
+Amazing job btw, I'm testing the 25.05 beta and it works really nice!

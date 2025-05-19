@@ -1,79 +1,25 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: rm empty inherit
-Date: Mon, 19 May 2025 02:57:27 +0000
-Message-ID: <408584.patch.43ce4eae1b65@nixpkgs.nixlore.dev>
-In-Reply-To: <408584@nixpkgs.nixlore.dev>
-References: <408584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rm empty inherit
+Date: Mon, 19 May 2025 02:59:05 +0000
+Message-ID: <408584.rc2094758929@nixpkgs.nixlore.dev>
+In-Reply-To: <408584.patch.43ce4eae1b65@nixpkgs.nixlore.dev>
+References: <408584@nixpkgs.nixlore.dev> <408584.patch.43ce4eae1b65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408584/commits/43ce4eae1b653c2b1a984a417d82e87174c38f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408584#discussion_r2094758929
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/geany/with-vte.nix   | 12 +++++++++++-
- pkgs/by-name/rp/rpcemu/package.nix             |  4 +---
- pkgs/desktops/mate/caja/with-extensions.nix    |  2 +-
- pkgs/desktops/mate/mate-panel/with-applets.nix |  2 +-
- 4 files changed, 14 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/rp/rpcemu/package.nix b/pkgs/by-name/rp/rpcemu/package.nix
+> @@ -59,9 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        using them with RPCEmu.
+>      '';
+>      license = lib.licenses.gpl2Plus;
+> -    maintainers = builtins.attrValues {
+> -      inherit (lib.maintainers) ;
+> -    };
+> +    maintainers = with lib.maintainers; [ ];
 
-diff --git a/pkgs/applications/editors/geany/with-vte.nix b/pkgs/applications/editors/geany/with-vte.nix
-index c896cb8df25e..30a7862e5c66 100644
---- a/pkgs/applications/editors/geany/with-vte.nix
-+++ b/pkgs/applications/editors/geany/with-vte.nix
-@@ -24,5 +24,15 @@ symlinkJoin {
-       --prefix LD_LIBRARY_PATH : ${vte}/lib
-   '';
- 
--  inherit (geany.meta) ;
-+  meta = {
-+    inherit (geany.meta)
-+      description
-+      longDescription
-+      homepage
-+      license
-+      maintainers
-+      platforms
-+      mainProgram
-+      ;
-+  };
- }
-diff --git a/pkgs/by-name/rp/rpcemu/package.nix b/pkgs/by-name/rp/rpcemu/package.nix
-index 390dc873b913..aa6c5e4f9d89 100644
---- a/pkgs/by-name/rp/rpcemu/package.nix
-+++ b/pkgs/by-name/rp/rpcemu/package.nix
-@@ -59,9 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-       using them with RPCEmu.
-     '';
-     license = lib.licenses.gpl2Plus;
--    maintainers = builtins.attrValues {
--      inherit (lib.maintainers) ;
--    };
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
-   };
- })
-diff --git a/pkgs/desktops/mate/caja/with-extensions.nix b/pkgs/desktops/mate/caja/with-extensions.nix
-index b3ccc7c00c35..6c1e7c873174 100644
---- a/pkgs/desktops/mate/caja/with-extensions.nix
-+++ b/pkgs/desktops/mate/caja/with-extensions.nix
-@@ -63,5 +63,5 @@ stdenv.mkDerivation {
-     )
-   '';
- 
--  inherit (caja.meta) ;
-+  inherit (caja) meta;
- }
-diff --git a/pkgs/desktops/mate/mate-panel/with-applets.nix b/pkgs/desktops/mate/mate-panel/with-applets.nix
-index 422f60e5d84c..98aa4ecd39ea 100644
---- a/pkgs/desktops/mate/mate-panel/with-applets.nix
-+++ b/pkgs/desktops/mate/mate-panel/with-applets.nix
-@@ -62,5 +62,5 @@ stdenv.mkDerivation {
-     )
-   '';
- 
--  inherit (mate-panel.meta) ;
-+  inherit (mate-panel) meta;
- }
+This was introduced in https://github.com/NixOS/nixpkgs/commit/cab2a1296e683e21f6aa43e048eb9d6f8b89a408#diff-e34b09f53caa0dcf521a30958db3b6f8bd06d3f174558bd4e3a5247ab0f13acf.

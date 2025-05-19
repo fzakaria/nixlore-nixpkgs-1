@@ -1,88 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] linux/hardened/patches/6.14: init at v6.14.6-hardened1
-Date: Mon, 19 May 2025 12:50:29 +0000
-Message-ID: <408709.patch.28ea08fde964@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] linux/hardened/patches/6.6: v6.6.83-hardened1 -> v6.6.90-hardened1
+Date: Mon, 19 May 2025 12:50:30 +0000
+Message-ID: <408709.patch.43bfaecca6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <408709@nixpkgs.nixlore.dev>
 References: <408709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408709/commits/28ea08fde964003d2ac8b6e796f98c7f3bc23ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408709/commits/43bfaecca6ba600c7fe457030c961ac9d3c110ea
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabián Heredia Montiel <fabianhjr@protonmail.com>
 ---
- nixos/tests/kernel-generic.nix                      |  1 +
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
- pkgs/top-level/all-packages.nix                     |  2 ++
- pkgs/top-level/linux-kernels.nix                    |  2 ++
- 4 files changed, 15 insertions(+)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 2a1ab38267a3..34e0597777a6 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -42,6 +42,7 @@ let
-       linux_6_6_hardened
-       linux_6_12_hardened
-       linux_6_13_hardened
-+      linux_6_14_hardened
-       linux_rt_5_4
-       linux_rt_5_10
-       linux_rt_5_15
 diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 8826923a34cf..a8827cdb2ea2 100644
+index a8827cdb2ea2..1acd79c2ca82 100644
 --- a/pkgs/os-specific/linux/kernel/hardened/patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -59,6 +59,16 @@
-         "sha256": "0hhj49k3ksjcp0dg5yiahqzryjfdpr9c1a9ph6j9slzmkikbn7v1",
-         "version": "6.13.12"
-     },
-+    "6.14": {
-+        "patch": {
-+            "extra": "-hardened1",
-+            "name": "linux-hardened-v6.14.6-hardened1.patch",
-+            "sha256": "0ph6kkgbc0pk83xisggk7xsacryqlzkxgc1nxx590lg285bh33ld",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.14.6-hardened1/linux-hardened-v6.14.6-hardened1.patch"
-+        },
-+        "sha256": "1acpjxscw5nvgp19jzd29zhl1c6wdzx0bxp4yy0hy8z2k0cpz091",
-+        "version": "6.14.6"
-+    },
+@@ -72,11 +72,11 @@
      "6.6": {
          "patch": {
              "extra": "-hardened1",
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ba7ce5705b1..d16657a0a59b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11200,6 +11200,8 @@ with pkgs;
-   linux_6_12_hardened = linuxKernel.kernels.linux_6_12_hardened;
-   linuxPackages_6_13_hardened = linuxKernel.packages.linux_6_13_hardened;
-   linux_6_13_hardened = linuxKernel.kernels.linux_6_13_hardened;
-+  linuxPackages_6_14_hardened = linuxKernel.packages.linux_6_14_hardened;
-+  linux_6_14_hardened = linuxKernel.kernels.linux_6_14_hardened;
- 
-   # GNU Linux-libre kernels
-   linuxPackages-libre = linuxKernel.packages.linux_libre;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 900ef2f76a26..a700297a9c97 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -327,6 +327,7 @@ in
-         linux_6_6_hardened = hardenedKernelFor kernels.linux_6_6 { };
-         linux_6_12_hardened = hardenedKernelFor kernels.linux_6_12 { };
-         linux_6_13_hardened = hardenedKernelFor kernels.linux_6_13 { };
-+        linux_6_14_hardened = hardenedKernelFor kernels.linux_6_14 { };
- 
-       }
-       // lib.optionalAttrs config.allowAliases {
-@@ -793,6 +794,7 @@ in
-       linux_6_6_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_6_hardened);
-       linux_6_12_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_12_hardened);
-       linux_6_13_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_13_hardened);
-+      linux_6_14_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_14_hardened);
- 
-       linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
-       linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+-            "name": "linux-hardened-v6.6.83-hardened1.patch",
+-            "sha256": "0wzgkj4ypa3clbzq40jkm3qjhbnj8wj48wc9vxx8v15gl4rppgga",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.83-hardened1/linux-hardened-v6.6.83-hardened1.patch"
++            "name": "linux-hardened-v6.6.90-hardened1.patch",
++            "sha256": "0w43dv0179drcg7w7j6gq8l6di0aj4rhfphyz7xlkx6x54jlxbvv",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.90-hardened1/linux-hardened-v6.6.90-hardened1.patch"
+         },
+-        "sha256": "0262q81mwhy8plql8hnnfvagp460vfl127kaayya113l7gkbnjw9",
+-        "version": "6.6.83"
++        "sha256": "0kh1ax0j0vl0n267cpij5lf170ab1fg0j6gjzvzc2a8ncx46g1gz",
++        "version": "6.6.90"
+     }
+ }

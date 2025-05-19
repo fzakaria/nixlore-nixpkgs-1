@@ -1,15 +1,16 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] xmlroff: mark as broken
-Date: Mon, 19 May 2025 08:31:48 +0000
-Message-ID: <408385.merged.1747643508@nixpkgs.nixlore.dev>
-In-Reply-To: <408385@nixpkgs.nixlore.dev>
-References: <408385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes: rework highlights section
+Date: Mon, 19 May 2025 08:32:52 +0000
+Message-ID: <408325.c2890119978@nixpkgs.nixlore.dev>
+In-Reply-To: <408325@nixpkgs.nixlore.dev>
+References: <408325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408385
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408325#issuecomment-2890119978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f995684de2600ae6905673a1e7a5fcc641709d1b.
+Successfully created backport PR for `release-25.05`:
+- #408646

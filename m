@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] botan: various improvements
-Date: Mon, 19 May 2025 15:27:04 +0000
-Message-ID: <408391.merged.1747668424@nixpkgs.nixlore.dev>
-In-Reply-To: <408391@nixpkgs.nixlore.dev>
-References: <408391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
+Date: Mon, 19 May 2025 16:25:56 +0000
+Message-ID: <408413.c2891611086@nixpkgs.nixlore.dev>
+In-Reply-To: <408413@nixpkgs.nixlore.dev>
+References: <408413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408391
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#issuecomment-2891611086
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de7d7073223f15b2a7a47b35105d5ac34f46248.
+@Aleksanaa this should not have been merged, [version doesn't match nixpkgs standards](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning). Pr incoming

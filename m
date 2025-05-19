@@ -1,47 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250514 -> 1.0.2.20250519
-Date: Mon, 19 May 2025 15:47:49 +0000
-Message-ID: <408738.c2891506506@nixpkgs.nixlore.dev>
-In-Reply-To: <408738@nixpkgs.nixlore.dev>
-References: <408738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: add zsh completion
+Date: Mon, 19 May 2025 15:47:53 +0000
+Message-ID: <408749.rc2096034616@nixpkgs.nixlore.dev>
+In-Reply-To: <408749.rc2096016383@nixpkgs.nixlore.dev>
+References: <408749@nixpkgs.nixlore.dev> <408749.rc2096016383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408738#issuecomment-2891506506
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408749#discussion_r2096034616
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+> @@ -79,6 +79,8 @@ buildNpmPackage rec {
+>      # leave dangling symlinks behind. They can be safely removed, because their source is
+>      # bundled via webpack and thus not needed at run-time.
+>      rm -rf $out/lib/node_modules/@bitwarden/clients/node_modules/{@bitwarden,.bin}
+> +    # Generate shell compeltion
+> +    installShellCompletion --cmd bw --zsh <($out/bin/bw completion --shell zsh)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+zsh the only supported shell for `bw completion`
+```text
+$ bw completion --help
 
-Command: `nixpkgs-review pr 408738`
+bw completion --help
+Usage: bw completion [options]
 
----
-### `x86_64-linux`
+Generate shell completions.
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Options:
+  --shell <shell>  Shell to generate completions for.
+  -h, --help       display help for command
 
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-- python313Packages.parsedmarc
-- python313Packages.parsedmarc.dist
+  Notes:
 
-  :white_check_mark: 15 packages built:
+    Valid shells are `zsh`.
 
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+  Examples:
+
+    bw completion --shell zsh
+
+
+```

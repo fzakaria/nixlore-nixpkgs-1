@@ -1,27 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
-Date: Mon, 19 May 2025 13:35:23 +0000
-Message-ID: <408187.rc2095731680@nixpkgs.nixlore.dev>
-In-Reply-To: <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
-References: <408187@nixpkgs.nixlore.dev> <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i18n: Add charset related settings
+Date: Mon, 19 May 2025 13:52:07 +0000
+Message-ID: <408307.rc2095766018@nixpkgs.nixlore.dev>
+In-Reply-To: <408307.patch.cbbd59e14e18@nixpkgs.nixlore.dev>
+References: <408307@nixpkgs.nixlore.dev> <408307.patch.cbbd59e14e18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2095731680
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408307#discussion_r2095766018
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +    # copy notifcheck service
-> +    mkdir -p $out/lib/systemd/system/
-> +    cp -v systemd/user/geteduroam/* $out/lib/systemd/system/
-> +    substituteInPlace $out/lib/systemd/system/geteduroam-notifs.service \
-> +      --replace-fail \
-> +        "ExecStart=/usr/bin/geteduroam-notifcheck" \
-> +        "ExecStart=$out/bin/geteduroam-notifcheck"
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -994,6 +994,7 @@ in
+>    orthanc = runTest ./orthanc.nix;
+>    owncast = handleTest ./owncast.nix { };
+>    outline = handleTest ./outline.nix { };
+> +  i18n = handleTest ./i18n.nix { };
 
-There are desktop file and icons in https://github.com/geteduroam/linux-app/tree/main/cmd/geteduroam-gui/resources/share which are not installed
+This could be converted to runTest (#386873) by
+
+- replacing handleTest → runTest
+- dropping `{ }`
+- deleting the first and last line in i18n.nix

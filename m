@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.13.0 -> 3.14.0
-Date: Mon, 19 May 2025 10:46:37 +0000
-Message-ID: <408674.merged.1747651597@nixpkgs.nixlore.dev>
-In-Reply-To: <408674@nixpkgs.nixlore.dev>
-References: <408674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib60870: 2.3.4 -> 2.3.5
+Date: Mon, 19 May 2025 10:46:49 +0000
+Message-ID: <408605.r2850311295@nixpkgs.nixlore.dev>
+In-Reply-To: <408605@nixpkgs.nixlore.dev>
+References: <408605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408674
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408605#pullrequestreview-2850311295
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0898cf5dac940d27b1e4801efea77d26b295efa8.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

@@ -1,49 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 14.5.1 -> 14.5.2
-Date: Mon, 19 May 2025 23:40:00 +0000
-Message-ID: <408896.patch.28db8de818b7@nixpkgs.nixlore.dev>
-In-Reply-To: <408896@nixpkgs.nixlore.dev>
-References: <408896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.gradio: 5.29.0 -> 5.29.1
+Date: Mon, 19 May 2025 23:40:05 +0000
+Message-ID: <408890.c2892517144@nixpkgs.nixlore.dev>
+In-Reply-To: <408890@nixpkgs.nixlore.dev>
+References: <408890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408896/commits/28db8de818b7e19a78f631d58041317dc9b5d8c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408890#issuecomment-2892517144
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index b2ba58b54f47..90ae73bf531e 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -109,7 +109,7 @@ lib.warnIf (useHardenedMalloc != null)
-         ++ lib.optionals mediaSupport [ ffmpeg ]
-       );
- 
--      version = "14.5.1";
-+      version = "14.5.2";
- 
-       sources = {
-         x86_64-linux = fetchurl {
-@@ -119,7 +119,7 @@ lib.warnIf (useHardenedMalloc != null)
-             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-           ];
--          hash = "sha256-XmJsHPnzu7Sk1LeOQG2KN+s8YGeTI/Z7pa+OrkEIaIQ=";
-+          hash = "sha256-ZvNje6LtrjS8gURyp38eLzPD7ji2DlOkkphW4KBmus0=";
-         };
- 
-         i686-linux = fetchurl {
-@@ -129,7 +129,7 @@ lib.warnIf (useHardenedMalloc != null)
-             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-           ];
--          hash = "sha256-68kqhHAwCBAxFnXW1MbMdG//AB3TI/luomVH3v26DkM=";
-+          hash = "sha256-+Dt1uDZeUV65jbJ5pYv8v/P8UxTy37cHjIqmPd8SuGg=";
-         };
-       };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408890 --extra-nixpkgs-config '{  }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- rembg
+- rembg.dist

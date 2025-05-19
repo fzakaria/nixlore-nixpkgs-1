@@ -1,86 +1,99 @@
 From: "iofq" <cjriddz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.kivymd: init at 1.1.1
-Date: Mon, 19 May 2025 04:16:18 +0000
-Message-ID: <408590.patch.140e2f3cd372@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] katrain: init at 1.17
+Date: Mon, 19 May 2025 04:16:19 +0000
+Message-ID: <408590.patch.7c16f41f1005@nixpkgs.nixlore.dev>
 In-Reply-To: <408590@nixpkgs.nixlore.dev>
 References: <408590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590/commits/140e2f3cd37297e082fa0b6f4c4044c0894bda2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590/commits/7c16f41f1005f5a157eb81394e75d429c7137ed3
 X-GitHub-Login: iofq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kivymd/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/kivymd/default.nix
+ pkgs/by-name/ka/katrain/package.nix | 74 +++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ka/katrain/package.nix
 
-diff --git a/pkgs/development/python-modules/kivymd/default.nix b/pkgs/development/python-modules/kivymd/default.nix
+diff --git a/pkgs/by-name/ka/katrain/package.nix b/pkgs/by-name/ka/katrain/package.nix
 new file mode 100644
-index 000000000000..672579b10cb3
+index 000000000000..e797138abc09
 --- /dev/null
-+++ b/pkgs/development/python-modules/kivymd/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/ka/katrain/package.nix
+@@ -0,0 +1,74 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  pythonOlder,
 +  fetchFromGitHub,
-+  setuptools,
-+  kivy,
-+  pillow,
-+  materialyoucolor,
-+  asynckivy,
++  python3,
++  stdenv,
 +}:
-+buildPythonPackage rec {
-+  pname = "kivymd";
-+  version = "1.1.1";
++let
++  kivymd_0_104_1 = python3.pkgs.kivymd.overridePythonAttrs (old: {
++    src = (
++      old.src.override {
++        rev = "0.104.1";
++        hash = "sha256-qWiZ5bKw4gQtTvhe4w0Cadk17TbFFQWC0hvSFz9K4xA=";
++      }
++    );
++  });
++in
++with python3.pkgs;
++buildPythonApplication rec {
++  pname = "katrain";
++  version = "v1.17.1.1";
 +  pyproject = true;
-+  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "kivymd";
-+    repo = "KivyMD";
-+    rev = version;
-+    hash = "sha256-svCBtdqGTW9aIG/MEZEsZ/w6nRiL/uP4Wh6TUlmj+do=";
++    owner = "sanderland";
++    repo = "katrain";
++    tag = version;
++    hash = "sha256-rc8tU0DnHEp2WmFROkETIMU9/iGDAL5W9fLxRa1jJDM=";
 +  };
 +
++  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
++
 +  build-system = [
-+    setuptools
++    hatchling
++    uv-dynamic-versioning
 +  ];
 +
 +  dependencies = [
++    chardet
++    docutils
++    ffpyplayer
 +    kivy
-+    pillow
-+    materialyoucolor
-+    asynckivy
-+  ];
-+
-+  # Ensure kivy does not try to create files on disk when imported during check
-+  KIVY_NO_CONFIG = 1;
-+  KIVY_NO_FILELOG = 1;
-+  pythonImportsCheck = [ "kivymd" ];
++    kivymd_0_104_1
++    urllib3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ pygame ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ screeninfo ];
 +
 +  meta = with lib; {
-+    description = "A collection of Material Design compliant widgets for use with Kivy, a framework for cross-platform, touch-enabled graphical applications.";
-+    homepage = "https://kivymd.readthedocs.io/";
-+    license = licenses.mit;
++    homepage = "https://github.com/sanderland/katrain";
++    description = "Improve your Baduk skills by training with KataGo!";
++    longDescription = ''
++      Katrain is a Baduk (Go) GUI built around the KataGo GTP engine.
++
++      To fully utilize it, you should have:
++      - `xclip`: For clipboard integration with SGF files.
++      - `katago`: The actual AI engine that powers the analysis.
++
++      Both can be installed separately as:
++      pkgs.xclip (or pkgs.wl-clipboard-x11 for Wayland)
++      pkgs.katago
++
++      You'll need to point the katrain config file at katago yourself.
++
++      Alternatively, you can use the nixos module:
++      programs.katrain = {
++        enable = true;
++        withXClip = true; # or withWlClipboard for wayland
++      }
++    '';
++    mainProgram = "katrain";
++    license = "https://github.com/sanderland/katrain/blob/master/LICENSE";
 +    maintainers = with maintainers; [ iofq ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 235c6c2028bd..c7117b9f6981 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8186,6 +8186,8 @@ self: super: with self; {
- 
-   kivy-garden = callPackage ../development/python-modules/kivy-garden { };
- 
-+  kivymd = callPackage ../development/python-modules/kivymd { };
-+
-   kiwiki-client = callPackage ../development/python-modules/kiwiki-client { };
- 
-   kiwisolver = callPackage ../development/python-modules/kiwisolver { };

@@ -1,29 +1,37 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-tree: remove `tree-root-file` default
-Date: Mon, 19 May 2025 08:09:19 +0000
-Message-ID: <407681.rc2095109648@nixpkgs.nixlore.dev>
-In-Reply-To: <407681.rc2093588649@nixpkgs.nixlore.dev>
-References: <407681@nixpkgs.nixlore.dev> <407681.rc2093588649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 3.2.0 -> 3.3.2
+Date: Mon, 19 May 2025 08:18:30 +0000
+Message-ID: <407645.r2849852284@nixpkgs.nixlore.dev>
+In-Reply-To: <407645@nixpkgs.nixlore.dev>
+References: <407645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407681#discussion_r2095109648
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407645#pullrequestreview-2849852284
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
-> @@ -122,49 +121,63 @@ treefmtWithConfig.overrideAttrs {
-> [...]
-> +          cp ../unformatted.nix a.nix
-> +          cp ../unformatted.nix dir/b.nix
-> +
-> +          git init
-> +          git add .
-> +          git commit -m "Initial commit"
-> +
-> +          treefmt dir
+Approved.
 
-Yeah, it's not being coerced yet, which is why you needed to set `walk` to `git`. 
+## `nixpkgs-review` result
 
-I need to have a think about the correct way to handle things when `walk` is `auto`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407645`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

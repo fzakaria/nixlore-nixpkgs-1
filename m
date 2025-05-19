@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydralauncher: 3.4.7 -> 3.5.1
-Date: Mon, 19 May 2025 02:34:05 +0000
-Message-ID: <408580.patch.4658d216f313@nixpkgs.nixlore.dev>
-In-Reply-To: <408580@nixpkgs.nixlore.dev>
-References: <408580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.eisa01.smart-copy-paste-2: 0-unstable-2025-05-08 -> 25-09-2023-unstable-2025-05-14
+Date: Mon, 19 May 2025 02:36:32 +0000
+Message-ID: <408567.c2889446652@nixpkgs.nixlore.dev>
+In-Reply-To: <408567@nixpkgs.nixlore.dev>
+References: <408567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408580/commits/4658d216f313d50682fb088527e864b7109958ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408567#issuecomment-2889446652
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index e777159e3499..5306ec860f10 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "3.4.7";
-+  version = "3.5.1";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-EZk3nXmq5IohOhTcWBahUqJ8yp3Uqb0E9ybQ4uPtacA=";
-+    hash = "sha256-uDlxEtWo/8cOLP+ebHN5YZpZESkYHj9+8lqTIsj9qKA=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
+Version number is wrong, superceded by https://github.com/NixOS/nixpkgs/pull/406976

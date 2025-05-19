@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop: Can't log in
-Date: Mon, 19 May 2025 19:01:48 +0000
-Message-ID: <408795.c2892003301@nixpkgs.nixlore.dev>
-In-Reply-To: <408795@nixpkgs.nixlore.dev>
-References: <408795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-1 -> GE-Proton10-2
+Date: Mon, 19 May 2025 19:02:32 +0000
+Message-ID: <408697.r2851736682@nixpkgs.nixlore.dev>
+In-Reply-To: <408697@nixpkgs.nixlore.dev>
+References: <408697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408795#issuecomment-2892003301
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408697#pullrequestreview-2851736682
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which DE do you use? Gnome, KDE, or something else? `element-desktop` may need a running dbus secret service.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib60870: 2.3.4 -> 2.3.5
-Date: Mon, 19 May 2025 10:46:59 +0000
-Message-ID: <408605.c2890549514@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 10:47:15 +0000
+Message-ID: <408605.merged.1747651635@nixpkgs.nixlore.dev>
 In-Reply-To: <408605@nixpkgs.nixlore.dev>
 References: <408605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408605#issuecomment-2890549514
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408605
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b1105f62b48d566bc3c710514357fa9583e6ed14.

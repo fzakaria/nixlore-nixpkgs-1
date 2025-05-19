@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3-mono: fix compile error with mono 6.14
-Date: Mon, 19 May 2025 14:37:08 +0000
-Message-ID: <408559.merged.1747665428@nixpkgs.nixlore.dev>
-In-Reply-To: <408559@nixpkgs.nixlore.dev>
-References: <408559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] release-notes: rework highlights section
+Date: Mon, 19 May 2025 14:40:51 +0000
+Message-ID: <408646.merged.1747665651@nixpkgs.nixlore.dev>
+In-Reply-To: <408646@nixpkgs.nixlore.dev>
+References: <408646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408559
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408646
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5184e40ce550524231dd51a000e90e84dcdcbe41.
+Merged into release-25.05 as 84b9a3019a15352a3826c132355ea68741aeca35.

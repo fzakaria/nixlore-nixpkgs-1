@@ -1,42 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.denonavr: 1.1.0 -> 1.1.1
-Date: Mon, 19 May 2025 06:30:01 +0000
-Message-ID: <408613.patch.07d31d08c557@nixpkgs.nixlore.dev>
-In-Reply-To: <408613@nixpkgs.nixlore.dev>
-References: <408613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-files: fix tests involving io-uring
+Date: Mon, 19 May 2025 06:31:14 +0000
+Message-ID: <408602.rc2094933910@nixpkgs.nixlore.dev>
+In-Reply-To: <408602.rc2094927244@nixpkgs.nixlore.dev>
+References: <408602@nixpkgs.nixlore.dev> <408602.rc2094927244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408613/commits/07d31d08c5570a9898131d026706f3b5acf58b73
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408602#discussion_r2094933910
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ol-iver/denonavr/compare/refs/tags/1.1.0...refs/tags/1.1.1
+> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+> @@ -33,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeBuildInputs = [
+>      just
+>      libcosmicAppHook
+> +    jq
+> +    gnused
 
-Changelog: https://github.com/ol-iver/denonavr/releases/tag/1.1.1
----
- pkgs/development/python-modules/denonavr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
-index 0692bead753c..4e24a4f1419e 100644
---- a/pkgs/development/python-modules/denonavr/default.nix
-+++ b/pkgs/development/python-modules/denonavr/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "denonavr";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ol-iver";
-     repo = "denonavr";
-     tag = version;
--    hash = "sha256-6aEivDQQlLOGURUvaGxHHALgE9aA0r2dPvq8S0XFcAg=";
-+    hash = "sha256-7fUHSnhqY5nAAAniAHs6qjuc8iYuxcg1CzPD+WyUCZQ=";
-   };
- 
-   pythonRelaxDeps = [ "defusedxml" ];
+Unfortunately, `nativeCheckInputs` doesn't exist for [`buildRustPackage`](https://github.com/NixOS/nixpkgs/blob/7cf0473ccda2ba2ba73d10027eab556c61db5569/pkgs/build-support/rust/build-rust-package/default.nix#L46-L47).

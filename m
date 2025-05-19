@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/tests: don't explicitly set meta.platforms
-Date: Mon, 19 May 2025 07:33:10 +0000
-Message-ID: <408629.merged.1747639990@nixpkgs.nixlore.dev>
-In-Reply-To: <408629@nixpkgs.nixlore.dev>
-References: <408629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linuxPackages.rtl8821au: {unstable-2024-03-16 -> unstable-2025-04-08, fix meta.homepage}
+Date: Mon, 19 May 2025 07:35:28 +0000
+Message-ID: <408630.merged.1747640128@nixpkgs.nixlore.dev>
+In-Reply-To: <408630@nixpkgs.nixlore.dev>
+References: <408630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408629
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408630
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e33fd8ac58d5a7ba3819e19c856fe460ae2da079.
+Merged into release-25.05 as 4b026ac8a9e62a6e5ad42ce565a8f12855b32790.

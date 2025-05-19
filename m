@@ -1,15 +1,429 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] thunderbird-esr(-bin): 128.10.0 -> 128.10.1, thunderbird-latest: 138.0 -> 138.0.1
-Date: Mon, 19 May 2025 14:56:41 +0000
-Message-ID: <408640.c2891345450@nixpkgs.nixlore.dev>
-In-Reply-To: <408640@nixpkgs.nixlore.dev>
-References: <408640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-pytz: 2025.2.0.20250326 -> 2025.2.0.20250516
+Date: Mon, 19 May 2025 14:59:51 +0000
+Message-ID: <408668.c2891355574@nixpkgs.nixlore.dev>
+In-Reply-To: <408668@nixpkgs.nixlore.dev>
+References: <408668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408640#issuecomment-2891345450
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408668#issuecomment-2891355574
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither me nor [LeSuisse could not build `thunderbird-latest`on `master` due to memory shortage](https://github.com/NixOS/nixpkgs/pull/408465#issue-3071980232). Is it normal or something wrong? I haven't build Thunderbird/Firefox for long.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408668`
+Commit: `22bdef776e9efdc55755ebea70a5b422a6307e68`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :white_check_mark: 111 packages built:
+
+- glitchtip
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.simplisafe
+- python312Packages.aioridwell
+- python312Packages.aioridwell.dist
+- python312Packages.django-autoslug
+- python312Packages.django-autoslug.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-organizations
+- python312Packages.django-organizations.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.simplisafe-python
+- python312Packages.simplisafe-python.dist
+- python312Packages.swh-auth
+- python312Packages.swh-auth.dist
+- python312Packages.swh-core
+- python312Packages.swh-core.dist
+- python312Packages.swh-export
+- python312Packages.swh-export.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-model
+- python312Packages.swh-model.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python312Packages.swh-web-client
+- python312Packages.swh-web-client.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.types-pytz
+- python312Packages.types-pytz.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.aioridwell
+- python313Packages.aioridwell.dist
+- python313Packages.django-autoslug
+- python313Packages.django-autoslug.dist
+- python313Packages.django-modeltranslation
+- python313Packages.django-modeltranslation.dist
+- python313Packages.django-organizations
+- python313Packages.django-organizations.dist
+- python313Packages.django-stubs
+- python313Packages.django-stubs.dist
+- python313Packages.djangorestframework-stubs
+- python313Packages.djangorestframework-stubs.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyngo
+- python313Packages.pyngo.dist
+- python313Packages.simplisafe-python
+- python313Packages.simplisafe-python.dist
+- python313Packages.swh-auth
+- python313Packages.swh-auth.dist
+- python313Packages.swh-core
+- python313Packages.swh-core.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-model
+- python313Packages.swh-model.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- python313Packages.swh-web-client
+- python313Packages.swh-web-client.dist
+- python313Packages.types-pytz
+- python313Packages.types-pytz.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- swh
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :white_check_mark: 102 packages built:
+
+- glitchtip
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.simplisafe
+- python312Packages.aioridwell
+- python312Packages.aioridwell.dist
+- python312Packages.django-autoslug
+- python312Packages.django-autoslug.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-organizations
+- python312Packages.django-organizations.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.simplisafe-python
+- python312Packages.simplisafe-python.dist
+- python312Packages.swh-auth
+- python312Packages.swh-auth.dist
+- python312Packages.swh-core
+- python312Packages.swh-core.dist
+- python312Packages.swh-export
+- python312Packages.swh-export.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-model
+- python312Packages.swh-model.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python312Packages.swh-web-client
+- python312Packages.swh-web-client.dist
+- python312Packages.types-pytz
+- python312Packages.types-pytz.dist
+- python313Packages.aioridwell
+- python313Packages.aioridwell.dist
+- python313Packages.django-autoslug
+- python313Packages.django-autoslug.dist
+- python313Packages.django-modeltranslation
+- python313Packages.django-modeltranslation.dist
+- python313Packages.django-organizations
+- python313Packages.django-organizations.dist
+- python313Packages.django-stubs
+- python313Packages.django-stubs.dist
+- python313Packages.djangorestframework-stubs
+- python313Packages.djangorestframework-stubs.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyngo
+- python313Packages.pyngo.dist
+- python313Packages.simplisafe-python
+- python313Packages.simplisafe-python.dist
+- python313Packages.swh-auth
+- python313Packages.swh-auth.dist
+- python313Packages.swh-core
+- python313Packages.swh-core.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-model
+- python313Packages.swh-model.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- python313Packages.swh-web-client
+- python313Packages.swh-web-client.dist
+- python313Packages.types-pytz
+- python313Packages.types-pytz.dist
+- swh
+- tocpdf
+- tocpdf.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- glitchtip
+- python312Packages.django-organizations
+- python312Packages.django-organizations.dist
+- python313Packages.django-organizations
+- python313Packages.django-organizations.dist
+
+  :white_check_mark: 67 packages built:
+
+- python312Packages.aioridwell
+- python312Packages.aioridwell.dist
+- python312Packages.django-autoslug
+- python312Packages.django-autoslug.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.simplisafe-python
+- python312Packages.simplisafe-python.dist
+- python312Packages.swh-model
+- python312Packages.swh-model.dist
+- python312Packages.types-pytz
+- python312Packages.types-pytz.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.aioridwell
+- python313Packages.aioridwell.dist
+- python313Packages.django-autoslug
+- python313Packages.django-autoslug.dist
+- python313Packages.django-modeltranslation
+- python313Packages.django-modeltranslation.dist
+- python313Packages.django-stubs
+- python313Packages.django-stubs.dist
+- python313Packages.djangorestframework-stubs
+- python313Packages.djangorestframework-stubs.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyngo
+- python313Packages.pyngo.dist
+- python313Packages.simplisafe-python
+- python313Packages.simplisafe-python.dist
+- python313Packages.swh-model
+- python313Packages.swh-model.dist
+- python313Packages.types-pytz
+- python313Packages.types-pytz.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- glitchtip
+- python312Packages.django-organizations
+- python312Packages.django-organizations.dist
+- python313Packages.django-organizations
+- python313Packages.django-organizations.dist
+
+  :white_check_mark: 67 packages built:
+
+- python312Packages.aioridwell
+- python312Packages.aioridwell.dist
+- python312Packages.django-autoslug
+- python312Packages.django-autoslug.dist
+- python312Packages.django-modeltranslation
+- python312Packages.django-modeltranslation.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.simplisafe-python
+- python312Packages.simplisafe-python.dist
+- python312Packages.swh-model
+- python312Packages.swh-model.dist
+- python312Packages.types-pytz
+- python312Packages.types-pytz.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.aioridwell
+- python313Packages.aioridwell.dist
+- python313Packages.django-autoslug
+- python313Packages.django-autoslug.dist
+- python313Packages.django-modeltranslation
+- python313Packages.django-modeltranslation.dist
+- python313Packages.django-stubs
+- python313Packages.django-stubs.dist
+- python313Packages.djangorestframework-stubs
+- python313Packages.djangorestframework-stubs.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyngo
+- python313Packages.pyngo.dist
+- python313Packages.simplisafe-python
+- python313Packages.simplisafe-python.dist
+- python313Packages.swh-model
+- python313Packages.swh-model.dist
+- python313Packages.types-pytz
+- python313Packages.types-pytz.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api

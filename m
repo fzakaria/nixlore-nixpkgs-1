@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] mono: 6.12.0.182 -> 6.14.1
-Date: Mon, 19 May 2025 14:54:21 +0000
-Message-ID: <408492.merged.1747666461@nixpkgs.nixlore.dev>
-In-Reply-To: <408492@nixpkgs.nixlore.dev>
-References: <408492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] est-sfs: drop
+Date: Mon, 19 May 2025 14:57:48 +0000
+Message-ID: <408408.merged.1747666668@nixpkgs.nixlore.dev>
+In-Reply-To: <408408@nixpkgs.nixlore.dev>
+References: <408408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408492
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408408
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 16c3d05d9af4dc4bfb7f6c6661a66e1eb69603f1.
+Merged into release-25.05 as 3fc18e2cff0b1927bde84b32882466dadbbd9397.

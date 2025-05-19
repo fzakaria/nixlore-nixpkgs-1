@@ -1,48 +1,48 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 39.264.0 -> 40.17.0
-Date: Mon, 19 May 2025 16:01:34 +0000
-Message-ID: <408768.patch.efa1b641b567@nixpkgs.nixlore.dev>
-In-Reply-To: <408768@nixpkgs.nixlore.dev>
-References: <408768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.cubical: 0.7 -> 0.8
+Date: Mon, 19 May 2025 16:02:16 +0000
+Message-ID: <408769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408768/commits/efa1b641b5673006606f3495a978febbff74628e
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408769
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/renovatebot/renovate/compare/39.264.0...40.17.0
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/agda/cubical/releases/tag/v0.8
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index e84299018587..968a99774ab3 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "39.264.0";
-+  version = "40.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-ACeZ0RAIplcaRKyoEXFCwA/zu96CaLxTwjV0ok3TQ8w=";
-+    hash = "sha256-zXBZdkE+FO5jAP+d0AxhJhN9N7Ye20rLN3X2plpp7a4=";
-   };
- 
-   postPatch = ''
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-2F4vcdu2f0yh+hvs1WWM6MsWv2mmUUhzFVWN3BQvfNk=";
-+    hash = "sha256-ZWjWEHxPWGRSnNJufpoiRpmyITn9RDk5kKXdMFZlAos=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408769
+base-commit: 8de7d7073223f15b2a7a47b35105d5ac34f46248

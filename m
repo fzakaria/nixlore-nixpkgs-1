@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opentelemetry: 1.1.2 -> 1.1.3
-Date: Mon, 19 May 2025 06:00:23 +0000
-Message-ID: <408553.merged.1747634423@nixpkgs.nixlore.dev>
-In-Reply-To: <408553@nixpkgs.nixlore.dev>
-References: <408553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_22: 22.15.0 -> 22.15.1
+Date: Mon, 19 May 2025 06:05:03 +0000
+Message-ID: <408523.merged.1747634703@nixpkgs.nixlore.dev>
+In-Reply-To: <408523@nixpkgs.nixlore.dev>
+References: <408523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408553
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408523
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a06e0f97256ec6089b81b0fe9f6ca896b3071c7d.
+Merged into release-24.11 as 8c5957c1e422413f2cf550aa84ce3509e0bc73d8.

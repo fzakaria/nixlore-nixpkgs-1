@@ -1,25 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ibus: don't check meta.isIbusEngine for ibus.engines elements
-Date: Mon, 19 May 2025 17:46:05 +0000
-Message-ID: <408518.rc2096225642@nixpkgs.nixlore.dev>
-In-Reply-To: <408518.rc2094646798@nixpkgs.nixlore.dev>
-References: <408518@nixpkgs.nixlore.dev> <408518.rc2094646798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlton: 20210117 -> 20241230
+Date: Mon, 19 May 2025 18:04:40 +0000
+Message-ID: <408460.c2891854163@nixpkgs.nixlore.dev>
+In-Reply-To: <408460@nixpkgs.nixlore.dev>
+References: <408460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408518#discussion_r2096225642
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408460#issuecomment-2891854163
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-
-> isIbusEngine feels like a meta info
-
-I kinda agree.
-
-> the type of meta.isIbusEngine can be checked with checkMeta (does checkPassthru exist?)
-
-Still, we have 45 languages and frameworks and 27 special packages documented in the Nixpkgs Reference Manual, and quite some of them have their own sets of modules or plugins. Are we going to register a meta-attribute for each of them?
-
-BTW, attribute checking is one of the issue drv-parts (packages defined with modules) aim to address.
+`smlfut` is best fixed by merging https://github.com/NixOS/nixpkgs/pull/408459. I don't know about those Darwin packages.

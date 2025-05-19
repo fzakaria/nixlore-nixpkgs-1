@@ -1,19 +1,20 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magika: correct meta.mainProgram
-Date: Mon, 19 May 2025 17:46:01 +0000
-Message-ID: <408789.r2851583303@nixpkgs.nixlore.dev>
-In-Reply-To: <408789@nixpkgs.nixlore.dev>
-References: <408789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] open62541: 1.4.10 -> 1.4.12
+Date: Mon, 19 May 2025 17:47:16 +0000
+Message-ID: <408808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408789#pullrequestreview-2851583303
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #407676.
 
-Thank you! (maintainer, but not write bits, so you'll need a separate review too)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: mihaimaruseac <mihaimaruseac@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408808
+base-commit: 72841a4a8761d1aed92ef6169a636872c986c76d

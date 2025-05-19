@@ -1,23 +1,15 @@
-From: "galderz" <galderz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
-Date: Mon, 19 May 2025 12:33:37 +0000
-Message-ID: <403247.rc2095608853@nixpkgs.nixlore.dev>
-In-Reply-To: <403247.rc2088283953@nixpkgs.nixlore.dev>
-References: <403247@nixpkgs.nixlore.dev> <403247.rc2088283953@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 16:33:31 +0000
+Message-ID: <403247.c2891631688@nixpkgs.nixlore.dev>
+In-Reply-To: <403247@nixpkgs.nixlore.dev>
+References: <403247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#discussion_r2095608853
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#issuecomment-2891631688
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1791,6 +1791,8 @@ mapAliases {
->    temurin-bin-16 = throw "Temurin 16 has been removed as it has reached its end of life"; # Added 2024-08-01
->    temurin-jre-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
->    temurin-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
-> +  temurin-jre-bin-23 = throw "Temurin 23 has been removed as it has reached its end of life"; # Added 2025-05-01
-> +  temurin-bin-23 = throw "Temurin 23 has been removed as it has reached its end of life"; # Added 2025-05-01
-
-Added them
+`openjfx23` needs to be dropped in favor of `openjfx24`. In fact this should have been done as part of the update to JDK 24 already (the part where the default is moved).

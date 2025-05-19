@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] nodejs: fix `dev` output
-Date: Mon, 19 May 2025 09:01:26 +0000
-Message-ID: <408660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: fix dev output
+Date: Mon, 19 May 2025 09:01:27 +0000
+Message-ID: <408660.patch.b1d942ad4349@nixpkgs.nixlore.dev>
+In-Reply-To: <408660@nixpkgs.nixlore.dev>
+References: <408660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408660/commits/b1d942ad4349fe72d22113d376e86319371d3189
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #408454.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e76c689a3da8ee876c4bbe7c6549da92e4bcf279)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408660
-base-commit: 648d121a913a965be24117982c617e52ca2d01da
+ pkgs/development/web/nodejs/nodejs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index b40bfb43950a..873a333e5f38 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -479,7 +479,7 @@ let
+           ''}
+ 
+           # install the missing headers for node-gyp
+-          # TODO: add dev output and use propagatedBuildInputs instead of copying headers.
++          # TODO: use propagatedBuildInputs instead of copying headers.
+           cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
+ 
+           # assemble a static v8 library and put it in the 'libv8' output
+@@ -510,6 +510,9 @@ let
+           Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
+           Cflags: -I$libv8/include
+           EOF
++        ''
++        + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++          cp -r $out/include $dev/include
+         '';
+ 
+       passthru.tests = {

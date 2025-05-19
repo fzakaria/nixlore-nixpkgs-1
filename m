@@ -1,27 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "iacore" <iacore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
-Date: Mon, 19 May 2025 19:49:33 +0000
-Message-ID: <407718.rc2096390630@nixpkgs.nixlore.dev>
-In-Reply-To: <407718.rc2093836469@nixpkgs.nixlore.dev>
-References: <407718@nixpkgs.nixlore.dev> <407718.rc2093836469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixivfe: init at 3.0.1
+Date: Mon, 19 May 2025 20:02:59 +0000
+Message-ID: <407928.c2892137848@nixpkgs.nixlore.dev>
+In-Reply-To: <407928@nixpkgs.nixlore.dev>
+References: <407928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718#discussion_r2096390630
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407928#issuecomment-2892137848
+X-GitHub-Login: iacore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  protobuf,
-> +  pyparsing,
-> +  pytestCheckHook,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "typedunits";
-> +  version = "0-unstable-2025-05-09";
+This is a new package. Do we need to merge this into `staging` first?
 
-No response. How would you like to proceed?
+Another PR related to pixivfe has more files: https://github.com/NixOS/nixpkgs/pull/308720/files.
+
+P.S. I don't know Nix at all.

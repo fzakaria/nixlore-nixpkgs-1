@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencryptoki: 3.23.0 -> 3.24.0
-Date: Mon, 19 May 2025 20:25:14 +0000
-Message-ID: <408851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencryptoki: 3.23.0 -> 3.24.0
+Date: Mon, 19 May 2025 20:25:15 +0000
+Message-ID: <408851.patch.997fedf514a5@nixpkgs.nixlore.dev>
+In-Reply-To: <408851@nixpkgs.nixlore.dev>
+References: <408851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408851/commits/997fedf514a5daa0e2886e23d54760fb91947be8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,73 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/opencryptoki/opencryptoki/compare/v3.23.0...v3.24.0
 
 Changelog: https://github.com/opencryptoki/opencryptoki/blob/v3.24.0/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opencryptoki/package.nix | 26 +++++++++++++-----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408851
-base-commit: 389c8cec6ba42a5fdb38acd8570da4e345b8a101
+diff --git a/pkgs/by-name/op/opencryptoki/package.nix b/pkgs/by-name/op/opencryptoki/package.nix
+index 45e90cc1a346..5870a23d823e 100644
+--- a/pkgs/by-name/op/opencryptoki/package.nix
++++ b/pkgs/by-name/op/opencryptoki/package.nix
+@@ -9,23 +9,25 @@
+   openssl,
+   trousers,
+   libcap,
++  getent,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "opencryptoki";
+-  version = "3.23.0";
++  version = "3.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencryptoki";
+     repo = "opencryptoki";
+-    rev = "v${version}";
+-    hash = "sha256-5FcvwGTzsL0lYrSYGlbSY89s6OKzg+2TRlwHlJjdzXo=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GIcUI5Gjk+whwlD9dBiB2N7q6sPYFnhj5VvyQvc2Z2A=";
+   };
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
+     flex
++    getent
+   ];
+ 
+   buildInputs = [
+@@ -37,6 +39,8 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace configure.ac \
++      --replace-fail "/usr/sbin/" "" \
++      --replace-fail "/bin/" "" \
+       --replace-fail "usermod" "true" \
+       --replace-fail "useradd" "true" \
+       --replace-fail "groupadd" "true" \
+@@ -53,16 +57,14 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  installFlags = [
+-    "DESTDIR=${placeholder "out"}"
+-  ];
++  installFlags = [ "DESTDIR=${placeholder "out"}" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/opencryptoki/opencryptoki/blob/${src.rev}/ChangeLog";
++  meta = {
++    changelog = "https://github.com/opencryptoki/opencryptoki/blob/v${finalAttrs.version}/ChangeLog";
+     description = "PKCS#11 implementation for Linux";
+     homepage = "https://github.com/opencryptoki/opencryptoki";
+-    license = licenses.cpl10;
++    license = lib.licenses.cpl10;
+     maintainers = [ ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

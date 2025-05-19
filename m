@@ -1,41 +1,30 @@
 From: "Xano-verse" <alexcdelg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] Revert "Merge branch 'add-sxwm' of github.com:Xano-verse/nixpkgs into add-sxwm"
-Date: Mon, 19 May 2025 12:09:53 +0000
-Message-ID: <408696.patch.d9384b158ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] nixos/.../sxwm.nix: re-added "with lib" since things seemed to break after that change
+Date: Mon, 19 May 2025 12:09:54 +0000
+Message-ID: <408696.patch.89b647709117@nixpkgs.nixlore.dev>
 In-Reply-To: <408696@nixpkgs.nixlore.dev>
 References: <408696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696/commits/d9384b158ff9c61f2b024740f8e77f88542e9e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696/commits/89b6477091176813f54cba36a03122e1df7ffc14
 X-GitHub-Login: xan-verse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6a9f834bcc11cc4ec70bd7d397787959fdff71f6, reversing
-changes made to 53226e97f9d8b406dabe8231d2a86db98054d3ee.
 ---
- pkgs/by-name/sx/sxwm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/window-managers/sxwm.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/sx/sxwm/package.nix b/pkgs/by-name/sx/sxwm/package.nix
-index 931b09adf52a..4eff62d1cd05 100644
---- a/pkgs/by-name/sx/sxwm/package.nix
-+++ b/pkgs/by-name/sx/sxwm/package.nix
-@@ -7,14 +7,14 @@
-   libXcursor,
+diff --git a/nixos/modules/services/x11/window-managers/sxwm.nix b/nixos/modules/services/x11/window-managers/sxwm.nix
+index 84d76207fe6c..9492c9c11ddc 100644
+--- a/nixos/modules/services/x11/window-managers/sxwm.nix
++++ b/nixos/modules/services/x11/window-managers/sxwm.nix
+@@ -5,6 +5,7 @@
+   ...
  }:
  
--stdenv.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation rec {
-   pname = "sxwm";
-   version = "1.5";
++with lib;
  
-   src = fetchFromGitHub {
-     owner = "uint23";
-     repo = "sxwm";
--    tag = "v${finalAttrs.version}";
-+    rev = "v${version}";
-     sha256 = "sha256-CMqVAHrW5oluTmB/DHg65wf8NCSX5fksH/L+GQXZV+o=";
-   };
+ let
  

@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] botan: various improvements
-Date: Mon, 19 May 2025 11:52:41 +0000
-Message-ID: <408391.c2890727355@nixpkgs.nixlore.dev>
-In-Reply-To: <408391@nixpkgs.nixlore.dev>
-References: <408391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.CopilotChat-nvim: add tiktoken dependency
+Date: Mon, 19 May 2025 12:08:00 +0000
+Message-ID: <408473.c2890771215@nixpkgs.nixlore.dev>
+In-Reply-To: <408473@nixpkgs.nixlore.dev>
+References: <408473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408391#issuecomment-2890727355
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408473#issuecomment-2890771215
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last changes fix cross compilation
+> We can probably just include it as a convenience downstream.
+
+We always include only required dependencies, I don't see why we should break this rule rn

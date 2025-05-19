@@ -1,31 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.automower-ble: 0.2.0 -> 0.2.1
-Date: Mon, 19 May 2025 15:50:37 +0000
-Message-ID: <408612.c2891514116@nixpkgs.nixlore.dev>
-In-Reply-To: <408612@nixpkgs.nixlore.dev>
-References: <408612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: fix eval
+Date: Mon, 19 May 2025 16:01:10 +0000
+Message-ID: <408649.c2891544031@nixpkgs.nixlore.dev>
+In-Reply-To: <408649@nixpkgs.nixlore.dev>
+References: <408649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408612#issuecomment-2891514116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408649#issuecomment-2891544031
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408612`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.husqvarna_automower_ble
-- python312Packages.automower-ble
-- python312Packages.automower-ble.dist
-- python313Packages.automower-ble
-- python313Packages.automower-ble.dist
+Ugh, sorry. I had this change before I pushed but I forgot to amend the commit:
+```diff
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 30496a51e1..6c7b97d055 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -651,7 +651,7 @@
+         # put global maintainers here, individuals go into makeInstallerTest fkt call
+         maintainers = (meta.maintainers or [ ]);
+         # non-EFI tests can only run on x86
+-        platforms = lib.mkIf (!isEfi) [
++        platforms = mkIf (!isEfi) [
+           "x86_64-linux"
+           "x86_64-darwin"
+           "i686-linux"
+```

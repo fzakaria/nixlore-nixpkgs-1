@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fiona Behrens" <me@kloenk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] tpm2-tss: disable tcti-libtpms on darwin
-Date: Mon, 19 May 2025 04:43:57 +0000
-Message-ID: <408593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tss: disable tcti-libtpms on darwin
+Date: Mon, 19 May 2025 04:43:58 +0000
+Message-ID: <408593.patch.f81d7d1b861c@nixpkgs.nixlore.dev>
+In-Reply-To: <408593@nixpkgs.nixlore.dev>
+References: <408593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408593/commits/f81d7d1b861c896d1e7e62ee8a2a6f15f9758d19
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #408379.
+Add the `--disable-tcti-libtpms` config flag if build on darwin.
+This was already done in a pr that also introduced darwin support for
+tpm2-tss[0] but a earlier one was merged[1]
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+[0]: https://github.com/NixOS/nixpkgs/pull/370516
+[1]: https://github.com/NixOS/nixpkgs/pull/365010
 
+(cherry picked from commit e3c24c24fe2eadbd05fefa65d4d984888589d50f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408593
-base-commit: ca49c4304acf0973078db0a9d200fd2bae75676d
+ pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index b8b68919c807..1aa8f6344f59 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -137,6 +137,8 @@ stdenv.mkDerivation rec {
+       # uchar.h required
+       "--disable-fapi"
+       "--disable-policy"
++      # uses fallocate
++      "--disable-tcti-libtpms"
+     ];
+ 
+   postInstall = ''

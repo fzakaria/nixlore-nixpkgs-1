@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixivfe: init at 3.0.1
-Date: Mon, 19 May 2025 02:48:26 +0000
-Message-ID: <407928.r2849259513@nixpkgs.nixlore.dev>
-In-Reply-To: <407928@nixpkgs.nixlore.dev>
-References: <407928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aiven: 4.39.0 -> 4.40.0
+Date: Mon, 19 May 2025 03:40:21 +0000
+Message-ID: <407581.merged.1747626021@nixpkgs.nixlore.dev>
+In-Reply-To: <407581@nixpkgs.nixlore.dev>
+References: <407581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407928#pullrequestreview-2849259513
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407581
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 3c21915d2278387234be0ceae3b7ac0dd348acd9.

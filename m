@@ -1,19 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babl: 0.1.112 -> 0.1.114
-Date: Mon, 19 May 2025 23:15:05 +0000
-Message-ID: <408870.r2852161486@nixpkgs.nixlore.dev>
-In-Reply-To: <408870@nixpkgs.nixlore.dev>
-References: <408870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.36.0 -> 0.37.0
+Date: Mon, 19 May 2025 23:15:09 +0000
+Message-ID: <408887.c2892489077@nixpkgs.nixlore.dev>
+In-Reply-To: <408887@nixpkgs.nixlore.dev>
+References: <408887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408870#pullrequestreview-2852161486
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408887#issuecomment-2892489077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-[Upstream diff](https://gitlab.gnome.org/GNOME/babl/-/compare/BABL_0_1_112...BABL_0_1_114) looks okay, mostly windows related build system fixes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Command: `nixpkgs-review pr 408887 --extra-nixpkgs-config '{  }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harper

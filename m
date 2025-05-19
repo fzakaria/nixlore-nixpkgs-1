@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swww: init at 0.10.0-unstable-2025-05-27
-Date: Mon, 19 May 2025 09:27:55 +0000
-Message-ID: <408429.c2890306224@nixpkgs.nixlore.dev>
-In-Reply-To: <408429@nixpkgs.nixlore.dev>
-References: <408429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
+Date: Mon, 19 May 2025 09:31:11 +0000
+Message-ID: <408413.r2850086964@nixpkgs.nixlore.dev>
+In-Reply-To: <408413@nixpkgs.nixlore.dev>
+References: <408413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408429#issuecomment-2890306224
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#pullrequestreview-2850086964
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, you are right... 😆
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

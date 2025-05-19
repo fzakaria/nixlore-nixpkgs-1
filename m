@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] sdl3: 3.2.12 -> 3.2.14
-Date: Mon, 19 May 2025 13:49:55 +0000
-Message-ID: <408728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl3: 3.2.12 -> 3.2.14
+Date: Mon, 19 May 2025 13:49:56 +0000
+Message-ID: <408728.patch.c29b6234317a@nixpkgs.nixlore.dev>
+In-Reply-To: <408728@nixpkgs.nixlore.dev>
+References: <408728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408728/commits/c29b6234317a86dc6686f65ef417190e1a109434
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #407485.
+https://github.com/libsdl-org/SDL/releases/tag/release-3.2.14
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
+(cherry picked from commit ea1ea5efa36e1fd52173380e31d09ada2beed5b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408728
-base-commit: e280c95fdf46fa24b6300ead10bf409cd2c0e441
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index eb06643b1326..c7712ef91382 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -56,7 +56,7 @@ assert lib.assertMsg (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.2.12";
++  version = "3.2.14";
+ 
+   outputs = [
+     "lib"
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-CPCbbVbi0gwSUkaEBOQPJwCU2NN9Lex2Z4hqBfIjn+o=";
++    hash = "sha256-+CcbvF1nxxsVwuO5g50sBVGth0sr5WTFojSfT6B6bok=";
+   };
+ 
+   postPatch =

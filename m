@@ -1,87 +1,53 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.home-connect-async: init at 0.8.2
-Date: Mon, 19 May 2025 18:06:04 +0000
-Message-ID: <408816.patch.06edb5eb1564@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant-custom-components.home_connect_alt: init at 1.2.1
+Date: Mon, 19 May 2025 18:06:05 +0000
+Message-ID: <408816.patch.84e0264997e7@nixpkgs.nixlore.dev>
 In-Reply-To: <408816@nixpkgs.nixlore.dev>
 References: <408816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/06edb5eb15644ed368daad5adfe380ac10fe17b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/84e0264997e77ddb699b4a0ba8d49da92af60785
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-connect-async/default.nix            | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/home-connect-async/default.nix
+ .../home_connect_alt/package.nix              | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
 
-diff --git a/pkgs/development/python-modules/home-connect-async/default.nix b/pkgs/development/python-modules/home-connect-async/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix b/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
 new file mode 100644
-index 000000000000..dec2083d0248
+index 000000000000..6cea05d62fa6
 --- /dev/null
-+++ b/pkgs/development/python-modules/home-connect-async/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
+@@ -0,0 +1,28 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
-+  aiohttp,
-+  aiohttp-sse-client,
-+  charset-normalizer,
-+  dataclasses-json,
-+  oauth2-client,
++  fetchFromGitHub,
++  buildHomeAssistantComponent,
++  home-connect-async,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "home-connect-async";
-+  version = "0.8.2";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "ekutner";
++  domain = "home_connect_alt";
++  version = "1.2.1";
 +
-+  src = fetchPypi {
-+    pname = "home_connect_async";
-+    inherit version;
-+    hash = "sha256-npVMEiwclKr9HR2M03GNkyJULeLEE9BAnIw8Zoy98nQ=";
++  src = fetchFromGitHub {
++    owner = "ekutner";
++    repo = "home-connect-hass";
++    tag = version;
++    hash = "sha256-v/C4KV/WddaXQIO709nHP4DJM/K3J3WQSrJnVaXQDSY=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
++  dependencies = [ home-connect-async ];
 +
-+  dependencies = [
-+    aiohttp
-+    aiohttp-sse-client
-+    charset-normalizer
-+    dataclasses-json
-+    oauth2-client
-+  ];
-+
-+  pythonImportsCheck = [
-+    "home_connect_async"
-+  ];
-+
-+  meta = {
-+    description = "Async SDK for BSH Home Connect API";
-+    homepage = "https://pypi.org/project/home-connect-async";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kranzes ];
++  meta = with lib; {
++    description = "Alternative (and improved) Home Connect integration for Home Assistant";
++    homepage = "https://github.com/ekutner/home-connect-hass";
++    maintainers = with maintainers; [ kranzes ];
++    license = licenses.mit;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ab8a8b3658c..4d67e5e32e0d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6390,6 +6390,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/home-assistant-chip-wheels { }
-   );
- 
-+  home-connect-async = callPackage ../development/python-modules/home-connect-async { };
-+
-   homeassistant-stubs = callPackage ../servers/home-assistant/stubs.nix { };
- 
-   homeconnect = callPackage ../development/python-modules/homeconnect { };

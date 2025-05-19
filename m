@@ -1,73 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.uart-devices: 0.1.0 -> 0.1.1
-Date: Mon, 19 May 2025 15:58:47 +0000
-Message-ID: <408764.patch.db4cc957a05b@nixpkgs.nixlore.dev>
-In-Reply-To: <408764@nixpkgs.nixlore.dev>
-References: <408764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.speechrecognition: 3.14.2 -> 3.14.3
+Date: Mon, 19 May 2025 15:59:01 +0000
+Message-ID: <408765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408764/commits/db4cc957a05b543394481ea90040f8fa0425e148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/uart-devices/compare/refs/tags/v0.1.0...refs/tags/v0.1.1
+Diff: https://github.com/Uberi/speech_recognition/compare/refs/tags/3.14.2...refs/tags/3.14.3
 
-Changelog: https://github.com/bdraco/uart-devices/blob/v0.1.1/CHANGELOG.md
+Changelog: https://github.com/Uberi/speech_recognition/releases/tag/3.14.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/uart-devices/default.nix    | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uart-devices/default.nix b/pkgs/development/python-modules/uart-devices/default.nix
-index a8ae51c93c63..c2081edc3c58 100644
---- a/pkgs/development/python-modules/uart-devices/default.nix
-+++ b/pkgs/development/python-modules/uart-devices/default.nix
-@@ -4,33 +4,27 @@
-   fetchFromGitHub,
-   poetry-core,
-   pytest-asyncio,
--  pythonOlder,
-+  pytest-cov-stub,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "uart-devices";
--  version = "0.1.0";
-+  version = "0.1.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "uart-devices";
-     tag = "v${version}";
--    hash = "sha256-rmOWyTdOwnlr8Rwsvd2oeZq79LuGVJDAkIW2/9gGrKQ=";
-+    hash = "sha256-vBwQXeXw9y7eETtlC4dcqGytIgrAm7iomnvoaxhl6JI=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "-Wdefault --cov=uart_devices --cov-report=term-missing:skip-covered" ""
--  '';
--
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-   ];
- 
-@@ -39,7 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "UART Devices for Linux";
-     homepage = "https://github.com/bdraco/uart-devices";
--    changelog = "https://github.com/bdraco/uart-devices/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/bdraco/uart-devices/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     platforms = platforms.linux;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408765
+base-commit: 8de7d7073223f15b2a7a47b35105d5ac34f46248

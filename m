@@ -1,17 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "rskew" <rskew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dprint: 0.49.1 -> 0.50.0 and remove test util
-Date: Mon, 19 May 2025 04:47:44 +0000
-Message-ID: <408578.r2849365863@nixpkgs.nixlore.dev>
-In-Reply-To: <408578@nixpkgs.nixlore.dev>
-References: <408578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logging-tree: Init at 1.10
+Date: Mon, 19 May 2025 04:57:43 +0000
+Message-ID: <408583.c2889615275@nixpkgs.nixlore.dev>
+In-Reply-To: <408583@nixpkgs.nixlore.dev>
+References: <408583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408578#pullrequestreview-2849365863
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408583#issuecomment-2889615275
+X-GitHub-Login: rskew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408583`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.logging-tree
+- python312Packages.logging-tree.dist
+- python313Packages.logging-tree
+- python313Packages.logging-tree.dist

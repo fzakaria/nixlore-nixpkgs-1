@@ -1,23 +1,25 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Mon, 19 May 2025 07:00:04 +0000
-Message-ID: <402320.rc2094977377@nixpkgs.nixlore.dev>
-In-Reply-To: <402320.patch.05401247c609@nixpkgs.nixlore.dev>
-References: <402320@nixpkgs.nixlore.dev> <402320.patch.05401247c609@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 07:00:58 +0000
+Message-ID: <402320.rc2094978699@nixpkgs.nixlore.dev>
+In-Reply-To: <402320.patch.bd9a7896d1e9@nixpkgs.nixlore.dev>
+References: <402320@nixpkgs.nixlore.dev> <402320.patch.bd9a7896d1e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2094977377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2094978699
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitSetupHook/gitSetupHook.sh b/pkgs/by-name/gi/gitSetupHook/gitSetupHook.sh
-> @@ -0,0 +1,12 @@
-> +# shellcheck shell=bash
-> +# This script is a hook that sets up a minimal git configuration
-> +
-> +gitSetup () {
-> +    echo "Setting up minimal git configuration..."
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -622,6 +622,11 @@
+> 
+>  - A toggle has been added under `users.users.<name>.enable` to allow toggling individual users conditionally. If set to false, the user account will not be created.
+> 
+> +- New hooks were added:
+> +  - `writableTmpDirAsHomeHook`: This setup hook ensures that the directory specified by the `HOME` environment variable is writable.
+> +  - `addBinToPathHook`: This setup hook checks if the `bin/` directory exists in the `$out` output path and, if so, adds it to the `PATH` environment variable.
+> +  - `gitSetupHook`: This setup hook sets up a valid Git configuration, including the `user.name` and `user.email` fields.
 
-Nor this tbh, but we definitely are inconsistent in this area.
+I'm not sure if we should add this to the changelog at this point -- we're already very close to release. cc @leona-ya

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.72 -> 0.73
-Date: Mon, 19 May 2025 22:50:13 +0000
-Message-ID: <408876.c2892457648@nixpkgs.nixlore.dev>
-In-Reply-To: <408876@nixpkgs.nixlore.dev>
-References: <408876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiocomelit: 0.12.1 -> 0.12.3
+Date: Mon, 19 May 2025 22:51:24 +0000
+Message-ID: <408882.c2892459193@nixpkgs.nixlore.dev>
+In-Reply-To: <408882@nixpkgs.nixlore.dev>
+References: <408882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408876#issuecomment-2892457648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408882#issuecomment-2892459193
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408876`
+Command: `nixpkgs-review pr 408882`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 5 packages built:
 
-- arelle (python312Packages.arelle)
-- arelle.dist (python312Packages.arelle.dist)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.holidays
-- python313Packages.holidays.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
+- home-assistant-component-tests.comelit
+- python312Packages.aiocomelit
+- python312Packages.aiocomelit.dist
+- python313Packages.aiocomelit
+- python313Packages.aiocomelit.dist

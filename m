@@ -1,27 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Mon, 19 May 2025 13:19:59 +0000
-Message-ID: <406611.rc2095701016@nixpkgs.nixlore.dev>
-In-Reply-To: <406611.rc2094232607@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev> <406611.rc2094232607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.cuda.db: init
+Date: Mon, 19 May 2025 14:16:51 +0000
+Message-ID: <406740.rc2095821077@nixpkgs.nixlore.dev>
+In-Reply-To: <406740@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2095701016
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2095821077
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    (libusb1.override { withStatic = stdenv.hostPlatform.isWindows; })
-> +  ] ++ lib.optional enableGUI qt6.qtbase;
-> +
-> +  postFixup = lib.optional enableGUI ''
-> +    # heimdall cli looked up from PATH by gui
-> +    wrapProgram $out/bin/heimdall-frontend \
-> +      --prefix PATH : $out/bin
-> +  '';
+> diff --git a/pkgs/development/cuda-modules/db/static.nix b/pkgs/development/cuda-modules/db/static.nix
 
-I would prefer simply patching in the full path to the binaries rather than wrapping with all its uglyness.
+@ConnorBaker this is meant to correspond to `data.nix` from https://github.com/NixOS/nixpkgs/pull/406531; let's sync on layout and location

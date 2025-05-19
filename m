@@ -1,21 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-language-server-fhs: Can't build on darwin
-Date: Mon, 19 May 2025 11:35:54 +0000
-Message-ID: <408666.c2890680914@nixpkgs.nixlore.dev>
-In-Reply-To: <408666@nixpkgs.nixlore.dev>
-References: <408666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecad: build with netgen enabled (fixes #382847)
+Date: Mon, 19 May 2025 11:38:44 +0000
+Message-ID: <408577.c2890688866@nixpkgs.nixlore.dev>
+In-Reply-To: <408577@nixpkgs.nixlore.dev>
+References: <408577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408666#issuecomment-2890680914
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408577#issuecomment-2890688866
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unfamiliar with Darwin, and there are some naming changes for Apple systems which are not handled gracefully. Let's see if we can fix it somehow with this package :)
+Thanks for the credit! It's not necessary to use the commit, though, it's not formatted right for nixpkgs anyway. Plus it's clear from the followups that I missed several things. Thanks for following up on this bug!
 
-I just pushed a change in my flake repo with the only major change being to switch from `stdenvNoCC` to `stdenv`. It seems like your system configuration is not supported by the `NoCC` version, but maybe going to `stdenv` will solve the issue.
+Most of this will still be necessary with an update to 1.0.1.
 
-Btw, this doesn't seem to be a problem with the package itself, but with changes being done in nixpkgs itself, or at least that is my best guess so far.
-
-You can try out to build it with `nix build github:arunoruto/flake#copilot-language-server-fhs -L` and post the result here. On linux it still builds without issues so far, so it could be contained to darwin systems or even newer darwin systems.
+I'm not a nixpkgs developer either, but I think the title of this PR should be a bit different. Something like "freecad: build with netgen enabled (#382847)" would likely be appropriate. I'd probably squash all the commits into one commit with the same title, too. Take a look at some recent commits to the repo to see the general idea.

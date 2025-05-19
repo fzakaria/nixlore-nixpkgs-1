@@ -1,50 +1,135 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.vdom:_0.2_=E2=86=92_0.3_(renamed_from?= =?utf-8?q?_ocaml-vdom)?=
-Date: Mon, 19 May 2025 20:19:37 +0000
-Message-ID: <408850@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.vdom:_0.2_=E2=86=92_0.3_(renamed_from?= =?utf-8?q?_ocaml-vdom)?=
+Date: Mon, 19 May 2025 20:19:38 +0000
+Message-ID: <408850.patch.1d08bc17dd7c@nixpkgs.nixlore.dev>
+In-Reply-To: <408850@nixpkgs.nixlore.dev>
+References: <408850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408850/commits/1d08bc17dd7c8fa78055ce05f61d0fcef937eb99
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/ocaml-vdom/default.nix      | 40 -------------------
+ .../ocaml-modules/vdom/default.nix            | 39 ++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 +-
+ 3 files changed, 42 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/vdom/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408850
-base-commit: 6bd7ba77ef6015853d67a89bd59f01b2880e9050
+diff --git a/pkgs/development/ocaml-modules/ocaml-vdom/default.nix b/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+deleted file mode 100644
+index e34feb49f0d3..000000000000
+--- a/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  buildDunePackage,
+-  js_of_ocaml-compiler,
+-  gen_js_api,
+-  ojs,
+-}:
+-
+-buildDunePackage rec {
+-  pname = "ocaml-vdom";
+-  version = "0.2";
+-  minimalOCamlVersion = "4.08";
+-  duneVersion = "3";
+-
+-  src = fetchurl {
+-    url = "https://github.com/LexiFi/ocaml-vdom/archive/refs/tags/v${version}.tar.gz";
+-    sha256 = "sha256-FVR0WubW9VJBGVtVaXdJ+O/ghq0w5+BuItFWXkuVYL8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gen_js_api
+-  ];
+-
+-  buildInputs = [
+-    gen_js_api
+-  ];
+-
+-  propagatedBuildInputs = [
+-    js_of_ocaml-compiler
+-    ojs
+-  ];
+-
+-  meta = {
+-    homepage = "https://github.com/LexiFi/ocaml-vdom";
+-    description = "Elm architecture and (V)DOM for OCaml";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ jayesh-bhoot ];
+-  };
+-}
+diff --git a/pkgs/development/ocaml-modules/vdom/default.nix b/pkgs/development/ocaml-modules/vdom/default.nix
+new file mode 100644
+index 000000000000..918e086397e0
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/vdom/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchzip,
++  buildDunePackage,
++  js_of_ocaml-compiler,
++  gen_js_api,
++  ojs,
++}:
++
++buildDunePackage rec {
++  pname = "vdom";
++  version = "0.3";
++  minimalOCamlVersion = "4.08";
++
++  src = fetchzip {
++    url = "https://github.com/LexiFi/ocaml-vdom/archive/refs/tags/${version}.tar.gz";
++    hash = "sha256-mlXOb+KCdHWNL9PAppan7m7JaP83JEjq+tu14JI+NJo=";
++  };
++
++  nativeBuildInputs = [
++    gen_js_api
++  ];
++
++  buildInputs = [
++    gen_js_api
++  ];
++
++  propagatedBuildInputs = [
++    js_of_ocaml-compiler
++    ojs
++  ];
++
++  meta = {
++    homepage = "https://github.com/LexiFi/ocaml-vdom";
++    description = "Elm architecture and (V)DOM for OCaml";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jayesh-bhoot ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 087745078bc6..27d54dfe05a4 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1467,7 +1467,7 @@ let
+ 
+         ocaml-version = callPackage ../development/ocaml-modules/ocaml-version { };
+ 
+-        ocaml-vdom = callPackage ../development/ocaml-modules/ocaml-vdom { };
++        ocaml-vdom = throw "2023-10-09: ocamlPackages.ocaml-vdom was renamed to ocamlPackages.vdom";
+ 
+         ocamlbuild =
+           if lib.versionOlder "4.03" ocaml.version then
+@@ -2122,6 +2122,8 @@ let
+ 
+         vchan = callPackage ../development/ocaml-modules/vchan { };
+ 
++        vdom = callPackage ../development/ocaml-modules/vdom { };
++
+         vector = callPackage ../development/ocaml-modules/vector { };
+ 
+         vg = callPackage ../development/ocaml-modules/vg { };

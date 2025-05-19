@@ -1,17 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2025-05-18
-Date: Mon, 19 May 2025 02:43:52 +0000
-Message-ID: <408546.c2889456119@nixpkgs.nixlore.dev>
-In-Reply-To: <408546@nixpkgs.nixlore.dev>
-References: <408546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
+Date: Mon, 19 May 2025 02:47:13 +0000
+Message-ID: <408461.rc2094751474@nixpkgs.nixlore.dev>
+In-Reply-To: <408461.r2849258599@nixpkgs.nixlore.dev>
+References: <408461@nixpkgs.nixlore.dev> <408461.r2849258599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408546#issuecomment-2889456119
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2094751474
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> substituteStream() in derivation lua5.1-fzf-lua-0.0.1896-1: ERROR: pattern 111 doesn't match anything in file 'tests/screenshots/tests-file-ui_spec.lua---files()---executable---1-+-args-{-'fd'-}'
+> diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "y-cruncher";
+> +  version = "0.8.6.9545";
+> +
+> +  src = fetchurl {
+> +    url = "https://cdn.numberworld.org/y-cruncher-downloads/y-cruncher%20v${version}-static.tar.xz";
+> +    sha256 = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
 
-Oh, looks like something changed in their test suite. I'll take a look.
+```suggestion
+    hash = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
+```

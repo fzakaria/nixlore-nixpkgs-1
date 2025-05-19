@@ -1,68 +1,36 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] freecad: clean up dependencies
-Date: Mon, 19 May 2025 21:49:12 +0000
-Message-ID: <408873.patch.dd009f4a82e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] freecad: link doc path
+Date: Mon, 19 May 2025 21:49:13 +0000
+Message-ID: <408873.patch.1b8c739322e5@nixpkgs.nixlore.dev>
 In-Reply-To: <408873@nixpkgs.nixlore.dev>
 References: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873/commits/dd009f4a82e86d4a417ac5db59c5244b1c688742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873/commits/1b8c739322e5fa4cd38133db978b4b6fcae3a4bc
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- libf2c: It was removed upstream in 2012 [1]. It was added to the nix package in 2011 in 60844f748802b546d1efb19ac0f4b3b501d4e203 and is no longer required.
-- swig: move to nativeBuildInputs. `swig` is an interface compiler and is not required at runtime.
-- doxygen: move to nativeBuildInputs. `doxygen` is required to build docs, but is unnecessary at runtime.
+`freecad` expects doc to exist in `$out/share/doc`,
+or else the `About FreeCAD` menu complains:
 
-[1] https://github.com/FreeCAD/FreeCAD/commit/4af0ca1401716d47faec5d7111ffcd5281899f2c
+```
+10:49:34  QTextBrowser: No document for file:////nix/store/fspwhlqvj876sw05292780clfsphx1zj-freecad-1.0.0/share/doc/FreeCAD//ThirdPartyLibraries.html
+```
 ---
- pkgs/by-name/fr/freecad/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/fr/freecad/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index cc7c7138ad4b..c31e52cdd9f4 100644
+index c31e52cdd9f4..8f7c0e80556d 100644
 --- a/pkgs/by-name/fr/freecad/package.nix
 +++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -10,7 +10,6 @@
-   gfortran,
-   gts,
-   hdf5,
--  libf2c,
-   libGLU,
-   libredwg,
-   libsForQt5,
-@@ -81,6 +80,8 @@ freecad-utils.makeCustomizable (
-         ninja
-         pkg-config
-         gfortran
-+        swig
-+        doxygen
-         wrapGAppsHook3
-       ]
-       ++ lib.optionals (qtVersion == 5) [
-@@ -93,7 +94,6 @@ freecad-utils.makeCustomizable (
-       [
-         boost
-         coin3d
--        doxygen
-         eigen
-         fmt
-         gitpython # for addon manager
-@@ -101,7 +101,6 @@ freecad-utils.makeCustomizable (
-         hdf5
-         libGLU
-         libXmu
--        libf2c
-         matplotlib
-         medfile
-         mpi
-@@ -115,7 +114,6 @@ freecad-utils.makeCustomizable (
-         python
-         pyyaml # (at least for) PyrateWorkbench
-         scipy
--        swig
-         vtk
-         xercesc
-         yaml-cpp
+@@ -205,6 +205,7 @@ freecad-utils.makeCustomizable (
+ 
+     postFixup = ''
+       mv $out/share/doc $out
++      ln -s $out/doc $out/share/doc
+       ln -s $out/bin/FreeCAD $out/bin/freecad
+       ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
+     '';

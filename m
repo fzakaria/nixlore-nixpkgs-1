@@ -1,59 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iterfzf: 1.6.0.60.3 -> 1.8.0.62.0
-Date: Mon, 19 May 2025 20:04:57 +0000
-Message-ID: <408845.patch.560e00c88bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <408845@nixpkgs.nixlore.dev>
-References: <408845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixStatic: fix outputs and remove unit-tests
+Date: Mon, 19 May 2025 20:05:54 +0000
+Message-ID: <408846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408845/commits/560e00c88bbede14cafeb0660d1140a6826c8167
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408846
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dahlia/iterfzf/compare/refs/tags/1.6.0.60.3...refs/tags/1.8.0.62.0
+Adds conditionals to the man and doc outputs.
 
-Changelog: https://github.com/dahlia/iterfzf/releases/tag/1.8.0.62.0
+Note: lots of failures on aarch64-linux
+
+## Things done
+- uses "enableStatic" to condition behavior or inputs and multiple-outputs
+- override curl to remove pslSupport
+- remove test binaries (or should remove in a postInstall phase?)
+- place man output into $out.
+
+## Checklist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
 ---
- pkgs/development/python-modules/iterfzf/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
-index 83b6cb5c0077..ab25c02a5852 100644
---- a/pkgs/development/python-modules/iterfzf/default.nix
-+++ b/pkgs/development/python-modules/iterfzf/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "iterfzf";
--  version = "1.6.0.60.3";
-+  version = "1.8.0.62.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "dahlia";
-     repo = "iterfzf";
-     tag = version;
--    hash = "sha256-M6ri90GNHOmr0HtQ/tGxqpG7f+D5rsH/SAlbaVtmTwU=";
-+    hash = "sha256-eLgF+9p+sqxWR1VkSoeL0NPDMamzUYbql4gMeG8fyNY=";
-   };
- 
-   postPatch = ''
-@@ -53,11 +53,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "iterfzf" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Pythonic interface to fzf, a CLI fuzzy finder";
-     homepage = "https://github.com/dahlia/iterfzf";
-     changelog = "https://github.com/dahlia/iterfzf/releases/tag/${version}";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+    platforms = lib.platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/408846
+base-commit: 686de0437e981a66669f4fd4c75d5c08f731cffd

@@ -1,42 +1,17 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: fix dev output
-Date: Mon, 19 May 2025 09:01:27 +0000
-Message-ID: <408660.patch.b1d942ad4349@nixpkgs.nixlore.dev>
-In-Reply-To: <408660@nixpkgs.nixlore.dev>
-References: <408660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 9.3.1 -> 9.3.2
+Date: Mon, 19 May 2025 09:10:59 +0000
+Message-ID: <408587.r2850022103@nixpkgs.nixlore.dev>
+In-Reply-To: <408587@nixpkgs.nixlore.dev>
+References: <408587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408660/commits/b1d942ad4349fe72d22113d376e86319371d3189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408587#pullrequestreview-2850022103
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e76c689a3da8ee876c4bbe7c6549da92e4bcf279)
----
- pkgs/development/web/nodejs/nodejs.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index b40bfb43950a..873a333e5f38 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -479,7 +479,7 @@ let
-           ''}
- 
-           # install the missing headers for node-gyp
--          # TODO: add dev output and use propagatedBuildInputs instead of copying headers.
-+          # TODO: use propagatedBuildInputs instead of copying headers.
-           cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
- 
-           # assemble a static v8 library and put it in the 'libv8' output
-@@ -510,6 +510,9 @@ let
-           Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
-           Cflags: -I$libv8/include
-           EOF
-+        ''
-+        + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-+          cp -r $out/include $dev/include
-         '';
- 
-       passthru.tests = {
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>

@@ -2,15 +2,14 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open62541: 1.4.10 -> 1.4.12
 Date: Mon, 19 May 2025 17:47:33 +0000
-Message-ID: <407676.c2891816534@nixpkgs.nixlore.dev>
+Message-ID: <407676.c2891816536@nixpkgs.nixlore.dev>
 In-Reply-To: <407676@nixpkgs.nixlore.dev>
 References: <407676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407676#issuecomment-2891816534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407676#issuecomment-2891816536
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408809
+Git push to origin failed for release-25.05 with exitcode 1

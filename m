@@ -1,29 +1,23 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-files: fix tests involving io-uring
-Date: Mon, 19 May 2025 06:33:33 +0000
-Message-ID: <408602.rc2094937776@nixpkgs.nixlore.dev>
-In-Reply-To: <408602.rc2094927244@nixpkgs.nixlore.dev>
-References: <408602@nixpkgs.nixlore.dev> <408602.rc2094927244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luv: fix `installCheckPhase` on Darwin
+Date: Mon, 19 May 2025 06:40:52 +0000
+Message-ID: <408569.c2889798078@nixpkgs.nixlore.dev>
+In-Reply-To: <408569@nixpkgs.nixlore.dev>
+References: <408569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408602#discussion_r2094937776
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408569#issuecomment-2889798078
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-> @@ -33,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    nativeBuildInputs = [
->      just
->      libcosmicAppHook
-> +    jq
-> +    gnused
-
-We could manually override `PATH` in `checkPhase` like so:
-
+It's good that only specific tests were disabled. But on my PC (x86_64-linux) there are test failures in tty and thread tests that were re-enabled here without patches.
+To look at tty failures try building `luajitPackages.luv`. For other lua versions there is a "Skipped test-tty: LuaJIT FFI not found" message in the logs. That's why they don't fail.
+Also there is an
 ```
-# Since `nativeCheckInputs` doesn't exist, this is a temporary workaround
-PATH=$PATH:${jq}/bin:${gnused}/bin
-export PATH
+Uncaught Error: Error: thread arg not support type 'table' at 1
+stack traceback:
+        [C]: in ?
 ```
+somewhere in the 'test-thread.lua' tests.

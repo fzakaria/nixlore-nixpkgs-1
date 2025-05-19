@@ -1,24 +1,32 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add instructions to load development utilities
-Date: Mon, 19 May 2025 22:00:52 +0000
-Message-ID: <405658.rc2096543132@nixpkgs.nixlore.dev>
-In-Reply-To: <405658.rc2082516728@nixpkgs.nixlore.dev>
-References: <405658@nixpkgs.nixlore.dev> <405658.rc2082516728@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 22:09:39 +0000
+Message-ID: <405658.rc2096549905@nixpkgs.nixlore.dev>
+In-Reply-To: <405658.patch.6d76a4ff8551@nixpkgs.nixlore.dev>
+References: <405658@nixpkgs.nixlore.dev> <405658.patch.6d76a4ff8551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405658#discussion_r2096543132
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405658#discussion_r2096549905
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-> @@ -17,6 +17,10 @@ There's also [a convenient development daemon](https://nixos.org/manual/nixpkgs/
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -34,7 +34,27 @@ $ nix-build doc
+> [...]
+>  If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.html`.
 >  
->  The above instructions don't deal with the appendix of available `configuration.nix` options, and the manual pages related to NixOS. These are built, and written in a different location and in a different format, as explained in the next sections.
->  
-> +## Shell utilities {#sec-contributing-shell}
+> -### devmode
+> +### Development environment
 > +
-> +Check the instructions provided in the [Nixpkgs manual docs README](../../../doc/README.md#shell-utilities).
+> +In order to reduce repetition, consider using tools from the provided development environment:
+> +
+> +Load it from the Nixpkgs documentation directory with:
 
-Got you. I applied this and already squashed the commits with the previous suggestions applied.
+```suggestion
+In order to reduce repetition, consider using tools from the provided development environment.
+Load it from the Nixpkgs documentation directory with:
+```
+
+Double colon? Seems to be an editing artifact

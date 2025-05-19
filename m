@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pystatgrab: disable tests on darwin (seg fault)
-Date: Mon, 19 May 2025 22:54:26 +0000
-Message-ID: <408860.c2892463079@nixpkgs.nixlore.dev>
-In-Reply-To: <408860@nixpkgs.nixlore.dev>
-References: <408860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.4.3 -> 3.4.4
+Date: Mon, 19 May 2025 22:57:38 +0000
+Message-ID: <408794.r2852144632@nixpkgs.nixlore.dev>
+In-Reply-To: <408794@nixpkgs.nixlore.dev>
+References: <408794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408860#issuecomment-2892463079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408794#pullrequestreview-2852144632
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 408860`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pystatgrab
-- python312Packages.pystatgrab.dist
-- python313Packages.pystatgrab
-- python313Packages.pystatgrab.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxflat: 1.30.0 -> 1.30.1
-Date: Mon, 19 May 2025 02:39:16 +0000
-Message-ID: <408581.patch.f1233a18eb12@nixpkgs.nixlore.dev>
-In-Reply-To: <408581@nixpkgs.nixlore.dev>
-References: <408581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] teleport: modernize
+Date: Mon, 19 May 2025 02:40:52 +0000
+Message-ID: <408582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408581/commits/f1233a18eb124426d666efdba1894b30421235ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boxflat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #403721.
 
-diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
-index 195165bacb38..e41ca1994904 100644
---- a/pkgs/by-name/bo/boxflat/package.nix
-+++ b/pkgs/by-name/bo/boxflat/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "boxflat";
--  version = "1.30.0";
-+  version = "1.30.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lawstorant";
-     repo = "boxflat";
-     tag = "v${version}";
--    hash = "sha256-6fzz3pq9fHoeGMT1Vz5Y8pKLdrprQEV5kLiZt7uJ1KI=";
-+    hash = "sha256-5P6To0VRnvdu316bPIL7gDRuZLRjXLFbOpB9wZKs/t8=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408582
+base-commit: ca49c4304acf0973078db0a9d200fd2bae75676d

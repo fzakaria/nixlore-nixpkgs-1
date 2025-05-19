@@ -1,15 +1,15 @@
-From: "wohanley" <wohanley@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goimapnotify: 2.4 -> 2.5
-Date: Mon, 19 May 2025 21:34:53 +0000
-Message-ID: <408758.c2892312594@nixpkgs.nixlore.dev>
-In-Reply-To: <408758@nixpkgs.nixlore.dev>
-References: <408758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sticky-notes: 0.2.6 -> 0.2.7
+Date: Mon, 19 May 2025 21:44:06 +0000
+Message-ID: <408863.merged.1747691046@nixpkgs.nixlore.dev>
+In-Reply-To: <408863@nixpkgs.nixlore.dev>
+References: <408863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408758#issuecomment-2892312594
-X-GitHub-Login: wohanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408863
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #408865.
+Merged into release-25.05 as 948081783168ffa7b5000c056a57219e5cab3cbc.

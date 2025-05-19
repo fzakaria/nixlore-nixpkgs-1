@@ -1,94 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python312Packages.llama-index-core: 0.12.23 -> 0.12.35
+Subject: [PATCH 0/1] sticky-notes: 0.2.6 -> 0.2.7
 Date: Mon, 19 May 2025 10:07:41 +0000
-Message-ID: <408669.patch.a60bad2b58c6@nixpkgs.nixlore.dev>
-In-Reply-To: <408669@nixpkgs.nixlore.dev>
-References: <408669@nixpkgs.nixlore.dev>
+Message-ID: <408670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408669/commits/a60bad2b58c6fdeb74f78c294d7e02103b6e3acc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408670
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/run-llama/llama_index/blob/v0.12.35/CHANGELOG.md
-(cherry picked from commit 2d72f28a381e9c71ecc7aee25ee77ef7b520fd84)
----
- .../python-modules/llama-index-core/default.nix  | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Fixes an issue where the application segfaults on launch.
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 33c01cac7a97..b5b77dc0b4d6 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -1,6 +1,8 @@
- {
-   lib,
-   aiohttp,
-+  aiosqlite,
-+  banks,
-   buildPythonPackage,
-   dataclasses-json,
-   deprecated,
-@@ -8,17 +10,17 @@
-   fetchFromGitHub,
-   filetype,
-   fsspec,
-+  hatchling,
-   jsonpath-ng,
-   llamaindex-py-client,
-   nest-asyncio,
-   networkx,
--  nltk,
-   nltk-data,
-+  nltk,
-   numpy,
-   openai,
-   pandas,
-   pillow,
--  poetry-core,
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
-@@ -36,7 +38,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.12.23";
-+  version = "0.12.35";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -45,7 +47,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     tag = "v${version}";
--    hash = "sha256-GFzaorzjeQGreyUjRXP7v7djbSq2boLWZjwO4R2W9E4=";
-+    hash = "sha256-qBLCuQjkUNER70wJiWH6pEN4D2J9L8emGQukdlWAAYU=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
-@@ -66,10 +68,12 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [ "tenacity" ];
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
-+    aiosqlite
-+    banks
-     dataclasses-json
-     deprecated
-     dirtyjson
-@@ -139,6 +143,8 @@ buildPythonPackage rec {
-     # asyncio.exceptions.InvalidStateError: invalid state
-     "test_workflow_context_to_dict_mid_run"
-     "test_SimpleDirectoryReader"
-+    # RuntimeError
-+    "test_str"
-   ];
- 
-   meta = with lib; {
+https://github.com/vixalien/sticky/releases/tag/v0.2.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408670
+base-commit: 2615e4f75c4f2157ea15f1197fdd6bdb04677695

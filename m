@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosMinimal: init - nixos with minimal modules
-Date: Mon, 19 May 2025 07:40:45 +0000
-Message-ID: <401751.rc2095053358@nixpkgs.nixlore.dev>
-In-Reply-To: <401751.rc2094787919@nixpkgs.nixlore.dev>
-References: <401751@nixpkgs.nixlore.dev> <401751.rc2094787919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
+Date: Mon, 19 May 2025 07:57:26 +0000
+Message-ID: <401973.c2890005815@nixpkgs.nixlore.dev>
+In-Reply-To: <401973@nixpkgs.nixlore.dev>
+References: <401973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401751#discussion_r2095053358
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401973#issuecomment-2890005815
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/minimal.nix b/nixos/modules/minimal.nix
-
-It's like a profile, an actually good one. Maybe `modules/profiles/minimal/baseline.nix` or something?
+I will do a manual backport to 24.11 later today.

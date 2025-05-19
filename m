@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.88.29 -> 3.88.30
-Date: Mon, 19 May 2025 15:46:59 +0000
-Message-ID: <408736.c2891504159@nixpkgs.nixlore.dev>
-In-Reply-To: <408736@nixpkgs.nixlore.dev>
-References: <408736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250514 -> 1.0.2.20250519
+Date: Mon, 19 May 2025 15:47:49 +0000
+Message-ID: <408738.c2891506506@nixpkgs.nixlore.dev>
+In-Reply-To: <408738@nixpkgs.nixlore.dev>
+References: <408738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408736#issuecomment-2891504159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408738#issuecomment-2891506506
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408736`
+Command: `nixpkgs-review pr 408738`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- trufflehog
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

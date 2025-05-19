@@ -1,15 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton: 20210117 -> 20241230
-Date: Mon, 19 May 2025 22:48:33 +0000
-Message-ID: <408460.c2892455367@nixpkgs.nixlore.dev>
-In-Reply-To: <408460@nixpkgs.nixlore.dev>
-References: <408460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-community: 0.3.22 -> 0.3.24
+Date: Mon, 19 May 2025 22:50:53 +0000
+Message-ID: <408199.rc2096579909@nixpkgs.nixlore.dev>
+In-Reply-To: <408199.rc2094372365@nixpkgs.nixlore.dev>
+References: <408199@nixpkgs.nixlore.dev> <408199.rc2094372365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408460#issuecomment-2892455367
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408199#discussion_r2096579909
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look at what happens with the tests today, please stand by if you don't mind waiting a bit. 🙏 I have a Mac. (BTW folks in the community may get access to Darwin community builders if needed; it's one of the ways to get hands on Mac without owning one, for packaging needs.)
+> diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+> @@ -62,6 +64,10 @@ buildPythonPackage rec {
+>      "tenacity"
+>    ];
+>  
+> +  pythonRemoveDeps = [
+> +    "bs4"
+
+https://github.com/langchain-ai/langchain-community/issues/67

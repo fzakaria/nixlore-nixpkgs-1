@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumo: 1.22.0 -> 1.23.1
-Date: Mon, 19 May 2025 08:15:38 +0000
-Message-ID: <405106.merged.1747642538@nixpkgs.nixlore.dev>
-In-Reply-To: <405106@nixpkgs.nixlore.dev>
-References: <405106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
+Date: Mon, 19 May 2025 08:19:33 +0000
+Message-ID: <405187.r2849855318@nixpkgs.nixlore.dev>
+In-Reply-To: <405187@nixpkgs.nixlore.dev>
+References: <405187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405106
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#pullrequestreview-2849855318
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810f7c2789411487eb158f14c8f4fd07b12bc8fa.
+Approved.
+
+The pull request has been open for 10 days, has received multiple approvals, and the described set of expectations has not been significantly challenged in the last few days.
+
+I think we can merge at this point. We can still readjust later if needed and/or go the RFC route if a more authoritative document becomes necessary.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

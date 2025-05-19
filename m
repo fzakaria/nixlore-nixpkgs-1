@@ -1,30 +1,19 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fim: remove obsolete libpng-config override
-Date: Mon, 19 May 2025 16:38:40 +0000
-Message-ID: <408783.patch.516e7d4fb559@nixpkgs.nixlore.dev>
-In-Reply-To: <408783@nixpkgs.nixlore.dev>
-References: <408783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: 0.7 -> 0.8
+Date: Mon, 19 May 2025 16:39:57 +0000
+Message-ID: <408769.r2851421173@nixpkgs.nixlore.dev>
+In-Reply-To: <408769@nixpkgs.nixlore.dev>
+References: <408769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408783/commits/516e7d4fb5598bbeeec6e4cda84f4758a2763441
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408769#pullrequestreview-2851421173
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fim/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/fi/fim/package.nix b/pkgs/by-name/fi/fim/package.nix
-index d31448da9c88..799f706118b0 100644
---- a/pkgs/by-name/fi/fim/package.nix
-+++ b/pkgs/by-name/fi/fim/package.nix
-@@ -85,7 +85,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   env.LIBAA_CONFIG = lib.getExe' (lib.getDev aalib) "aalib-config";
--  env.LIBPNG_CONFIG = lib.getExe' (lib.getDev libpng) "libpng-config";
-   env.NIX_CFLAGS_COMPILE = lib.optionalString x11Support "-lSDL";
- 
-   meta = with lib; {
+Built locally and files look fine
+
+Reviewed-by: alexarice <alexarice@users.noreply.github.com>

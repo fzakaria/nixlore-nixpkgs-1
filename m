@@ -1,46 +1,148 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "Daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seanime: init at 2.8.4
-Date: Mon, 19 May 2025 16:08:40 +0000
-Message-ID: <408772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seanime: init at 2.8.4
+Date: Mon, 19 May 2025 16:08:41 +0000
+Message-ID: <408772.patch.1efdb2091bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <408772@nixpkgs.nixlore.dev>
+References: <408772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408772/commits/1efdb2091bd31d4084f69d693c1f0b3453e46af7
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/seanime/package.nix | 123 ++++++++++++++++++++++++++++
+ 1 file changed, 123 insertions(+)
+ create mode 100644 pkgs/by-name/se/seanime/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408772
-base-commit: f340e1b51f994c198c0b5a3ef1d0b8ab932e8008
+diff --git a/pkgs/by-name/se/seanime/package.nix b/pkgs/by-name/se/seanime/package.nix
+new file mode 100644
+index 000000000000..556e42b1827d
+--- /dev/null
++++ b/pkgs/by-name/se/seanime/package.nix
+@@ -0,0 +1,123 @@
++{
++  stdenvNoCC,
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  buildNpmPackage,
++  nix-update-script,
++  google-fonts,
++}:
++let
++  pname = "seanime";
++  version = "2.8.4";
++
++  src = fetchFromGitHub {
++    owner = "5rahim";
++    repo = "seanime";
++    tag = "v${version}";
++    hash = "sha256-SgKWr2AtTbY1/TmLIQXKWh+mDnLndWB6v59Gq3vD+2A=";
++  };
++
++  seanime-web = buildNpmPackage {
++    pname = "seanime-web";
++
++    inherit version src;
++
++    npmDepsHash = "sha256-wwRQpr+czJ225RReGLy/EqLa9Hqn6VlLDmI78U09HiE=";
++
++    sourceRoot = "${src.name}/seanime-web";
++
++    dontNpmBuild = true;
++
++    postPatch = ''
++      mkdir -p src/
++
++      cp "${
++        google-fonts.override { fonts = [ "Inter" ]; }
++      }/share/fonts/truetype/Inter[opsz,wght].ttf" src/app/Inter.ttf
++
++      substituteInPlace ./src/app/layout.tsx \
++        --replace-quiet 'import { Inter } from "next/font/google"' 'import localFont from "next/font/local"' \
++        --replace-quiet 'const inter = Inter({ subsets: ["latin"] })' 'const inter = localFont({ src: "./Inter.ttf" })'
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      npm run build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/web
++
++      cp -r out/* $out/web
++
++      runHook postInstall
++    '';
++  };
++
++  seanime-server = buildGoModule {
++    pname = "seanime-server";
++
++    inherit src version;
++
++    vendorHash = "sha256-TeEPAzVb8g5ONSKvsfe9IVHf9sri9xqqsR+yYFW9wc4=";
++
++    preBuild = ''
++      mkdir web
++
++      cp -R ${seanime-web}/web/** web/
++
++      #  .github scripts redeclare main
++      rm -rf .github
++    '';
++
++    doCheck = false;
++
++    ldflags = [
++      "-s"
++      "-w"
++    ];
++  };
++in
++stdenvNoCC.mkDerivation {
++  inherit pname version src;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++
++    install -Dm775 ${seanime-server}/bin/seanime $out/bin/seanime
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    web = seanime-web;
++    server = seanime-server;
++  };
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--subpackage"
++      "web"
++      "--subpackage"
++      "server"
++    ];
++  };
++
++  meta = {
++    description = "Open-source media server with a web interface and desktop app for anime and manga";
++    homepage = "https://github.com/5rahim/seanime";
++    changelog = "https://github.com/5rahim/seanime/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ daru-san ];
++    platforms = lib.platforms.linux;
++    mainProgram = "seanime";
++  };
++}

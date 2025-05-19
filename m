@@ -1,20 +1,29 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-slicer-beta: 2.5.60.0 -> 2.7.61.6
-Date: Mon, 19 May 2025 12:15:53 +0000
-Message-ID: <407822.c2890793320@nixpkgs.nixlore.dev>
-In-Reply-To: <407822@nixpkgs.nixlore.dev>
-References: <407822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.buildPackages.rustc: reuse build platform compiler
+Date: Mon, 19 May 2025 12:52:30 +0000
+Message-ID: <407790.rc2095645923@nixpkgs.nixlore.dev>
+In-Reply-To: <407790.rc2094080045@nixpkgs.nixlore.dev>
+References: <407790@nixpkgs.nixlore.dev> <407790.rc2094080045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407822#issuecomment-2890793320
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407790#discussion_r2095645923
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/46bc176c-6bfd-445c-9160-af8baadbaa5f)
-![image](https://github.com/user-attachments/assets/ed1db4f9-c847-4c2c-971f-5cea773e2fd6)
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -97,24 +98,60 @@ in
+> [...]
+> +          #
+> +          # The longer‐term fix would be to get Rust to use a more
+> +          # nuanced understanding of platforms, such as by explicitly
+> +          # constructing and passing Rust JSON target definitions that
+> +          # let us distinguish the platforms in cases like these. That
+> +          # would also let us supplant various hacks around the
+> +          # wrappers and hooks that we currently need.
+> +          if fastCross && lib.systems.equals stdenv.targetPlatform pkgsStatic.stdenv.targetPlatform then
 
-Everything appears to be working though. My system is on f675531bc7e6657c10a18b565cfebd8aa9e24c14.
+Okay, I made this just do a direct comparison on the Rust target names instead, since `pkgsStatic` doesn’t currently handle the case where there’s other weird platform configuration anyway.
 
-Maybe some GL version mismatch in your system?
+However, I realized that we can do something simpler here, because the linker for the target platform shouldn’t be used by the build at all. Please take a look at https://github.com/NixOS/nixpkgs/pull/408710, which I personally find nicer.

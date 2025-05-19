@@ -1,21 +1,20 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: remove
-Date: Mon, 19 May 2025 11:37:57 +0000
-Message-ID: <407617.r2850444806@nixpkgs.nixlore.dev>
-In-Reply-To: <407617@nixpkgs.nixlore.dev>
-References: <407617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] super-slicer-beta: 2.5.60.0 -> 2.7.61.6
+Date: Mon, 19 May 2025 12:15:53 +0000
+Message-ID: <407822.c2890793320@nixpkgs.nixlore.dev>
+In-Reply-To: <407822@nixpkgs.nixlore.dev>
+References: <407822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407617#pullrequestreview-2850444806
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407822#issuecomment-2890793320
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+![image](https://github.com/user-attachments/assets/46bc176c-6bfd-445c-9160-af8baadbaa5f)
+![image](https://github.com/user-attachments/assets/ed1db4f9-c847-4c2c-971f-5cea773e2fd6)
 
-The bot being the primary contributor was intentional. Since most updates a minor changes that just bump the version.
+Everything appears to be working though. My system is on f675531bc7e6657c10a18b565cfebd8aa9e24c14.
 
-But yeah I've drifted away from using it and as such maintaining it so not as actively maintaining it as I once was. So I'm in favour of removing with the note someone more active can bring it back
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Maybe some GL version mismatch in your system?

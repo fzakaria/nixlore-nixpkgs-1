@@ -1,19 +1,31 @@
-From: "dyfrgi" <dyfrgi@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: build with netgen enabled (fixes #382847)
-Date: Mon, 19 May 2025 11:38:44 +0000
-Message-ID: <408577.c2890688866@nixpkgs.nixlore.dev>
-In-Reply-To: <408577@nixpkgs.nixlore.dev>
-References: <408577@nixpkgs.nixlore.dev>
+Subject: Re: copilot-language-server-fhs: Can't build on darwin
+Date: Mon, 19 May 2025 11:56:53 +0000
+Message-ID: <408666.c2890738190@nixpkgs.nixlore.dev>
+In-Reply-To: <408666@nixpkgs.nixlore.dev>
+References: <408666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408577#issuecomment-2890688866
-X-GitHub-Login: dyfrgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408666#issuecomment-2890738190
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the credit! It's not necessary to use the commit, though, it's not formatted right for nixpkgs anyway. Plus it's clear from the followups that I missed several things. Thanks for following up on this bug!
+```session
+$ nix build github:arunoruto/flake#copilot-language-server-fhs -L
+do you want to allow configuration setting 'extra-substituters' to be set to 'https://nix-community.cachix.org https://colmena.cachix.org' (y/N)? n
+do you want to permanently mark this value as untrusted (y/N)? 
+warning: ignoring untrusted flake configuration setting 'extra-substituters'.
+Pass '--accept-flake-config' to trust it
+do you want to allow configuration setting 'extra-trusted-public-keys' to be set to 'nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= colmena.cachix.org-1:7BzpDnjjH8ki2CT3f6GdOk7QAzPOl+1t3LvTLXqYcSg=' (y/N)? 
+do you want to permanently mark this value as untrusted (y/N)? 
+warning: ignoring untrusted flake configuration setting 'extra-trusted-public-keys'.
+Pass '--accept-flake-config' to trust it
+error: flake 'github:arunoruto/flake' does not provide attribute 'packages.aarch64-darwin.copilot-language-server-fhs', 'legacyPackages.aarch64-darwin.copilot-language-server-fhs' or 'copilot-language-server-fhs'
 
-Most of this will still be necessary with an update to 1.0.1.
+$ nix build github:arunoruto/flake#copilot-language-server-fhs -L --accept-flake-config
+error: flake 'github:arunoruto/flake' does not provide attribute 'packages.aarch64-darwin.copilot-language-server-fhs', 'legacyPackages.aarch64-darwin.copilot-language-server-fhs' or 'copilot-language-server-fhs'
+```
 
-I'm not a nixpkgs developer either, but I think the title of this PR should be a bit different. Something like "freecad: build with netgen enabled (#382847)" would likely be appropriate. I'd probably squash all the commits into one commit with the same title, too. Take a look at some recent commits to the repo to see the general idea.
+Instead of asking me to build your `flake` repo, what about trying to build a fork of nixpkgs?

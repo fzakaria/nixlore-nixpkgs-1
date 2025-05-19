@@ -1,32 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-leaflet: drop support for python 3.7-3.8
-Date: Mon, 19 May 2025 12:46:48 +0000
-Message-ID: <408707.patch.7610f15ab83b@nixpkgs.nixlore.dev>
-In-Reply-To: <408707@nixpkgs.nixlore.dev>
-References: <408707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Add sxwm window manager as a new package
+Date: Mon, 19 May 2025 12:47:57 +0000
+Message-ID: <408696.rc2095637250@nixpkgs.nixlore.dev>
+In-Reply-To: <408696.patch.81c5a3493250@nixpkgs.nixlore.dev>
+References: <408696@nixpkgs.nixlore.dev> <408696.patch.81c5a3493250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408707/commits/7610f15ab83ba89e1d91c1c25962b8887e802511
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696#discussion_r2095637250
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
----
- pkgs/development/python-modules/django-leaflet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sx/sxwm/package.nix b/pkgs/by-name/sx/sxwm/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://github.com/uint23/sxwm";
+> +    description = "Minimal. Fast. Configurable. Tiling Window Manager for X11";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.Xano-verse ];
+> +    platforms = platforms.unix;
+> +  };
+> +}
 
-diff --git a/pkgs/development/python-modules/django-leaflet/default.nix b/pkgs/development/python-modules/django-leaflet/default.nix
-index 4ddb93f5bcee..d68a6f15d084 100644
---- a/pkgs/development/python-modules/django-leaflet/default.nix
-+++ b/pkgs/development/python-modules/django-leaflet/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-   version = "0.32.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     pname = "django_leaflet";
+```suggestion
+})
+```

@@ -1,19 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.mkDerivation: correct requiredSystemFeatures gccarch condition
-Date: Mon, 19 May 2025 03:39:56 +0000
-Message-ID: <403960.r2849301570@nixpkgs.nixlore.dev>
-In-Reply-To: <403960@nixpkgs.nixlore.dev>
-References: <403960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Mon, 19 May 2025 06:20:04 +0000
+Message-ID: <404027.rc2094917905@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2094104412@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2094104412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403960#pullrequestreview-2849301570
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2094917905
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +    perl
+> +    pgWithExtensions
+> +    python3
+> +    python3Packages.build
+> +    readline
+> +    sqlite
+> +    zlib
+> +  ];
 
-LGTM
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Cool, then let's remove libcap and bzip2 and keep brotli.

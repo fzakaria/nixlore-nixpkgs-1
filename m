@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/amazon-image: remove amazon tag
-Date: Mon, 19 May 2025 11:12:46 +0000
-Message-ID: <408317.closed.1747653166@nixpkgs.nixlore.dev>
-In-Reply-To: <408317@nixpkgs.nixlore.dev>
-References: <408317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-latest-bin-unwrapped: 138.0 -> 138.0.1
+Date: Mon, 19 May 2025 11:40:32 +0000
+Message-ID: <408377.merged.1747654832@nixpkgs.nixlore.dev>
+In-Reply-To: <408377@nixpkgs.nixlore.dev>
+References: <408377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408317
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408377
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-24.11 as cb47423297d65c510bb33329e92b2760ba6e7435.

@@ -1,25 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Mon, 19 May 2025 15:04:07 +0000
-Message-ID: <402320.rc2095922988@nixpkgs.nixlore.dev>
-In-Reply-To: <402320.rc2094978699@nixpkgs.nixlore.dev>
-References: <402320@nixpkgs.nixlore.dev> <402320.rc2094978699@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 18:47:15 +0000
+Message-ID: <402320.merged.1747680435@nixpkgs.nixlore.dev>
+In-Reply-To: <402320@nixpkgs.nixlore.dev>
+References: <402320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2095922988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -622,6 +622,11 @@
-> 
->  - A toggle has been added under `users.users.<name>.enable` to allow toggling individual users conditionally. If set to false, the user account will not be created.
-> 
-> +- New hooks were added:
-> +  - `writableTmpDirAsHomeHook`: This setup hook ensures that the directory specified by the `HOME` environment variable is writable.
-> +  - `addBinToPathHook`: This setup hook checks if the `bin/` directory exists in the `$out` output path and, if so, adds it to the `PATH` environment variable.
-> +  - `gitSetupHook`: This setup hook sets up a valid Git configuration, including the `user.name` and `user.email` fields.
-
-Fair enough, planning to merge this today by the end of the day, so 2505 is still fine.
+Merged into master as d7546e3a39561845dd79cf467e01c4a656a02540.

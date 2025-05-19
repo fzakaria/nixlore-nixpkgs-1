@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier (using markdown lists)
-Date: Mon, 19 May 2025 18:18:18 +0000
-Message-ID: <406256.c2891909913@nixpkgs.nixlore.dev>
-In-Reply-To: <406256@nixpkgs.nixlore.dev>
-References: <406256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.1 -> 4.39.3
+Date: Mon, 19 May 2025 18:27:59 +0000
+Message-ID: <406417.r2851669916@nixpkgs.nixlore.dev>
+In-Reply-To: <406417@nixpkgs.nixlore.dev>
+References: <406417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256#issuecomment-2891909913
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406417#pullrequestreview-2851669916
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh cool, perfect! How did you do that?
+Approved.
 
-I duplicated the PR https://github.com/NixOS/nixpkgs/pull/400369 and modified the commit related to definition lists. Then I just replaced them with lists... nothing fancy...
+Reviewed-by: nicomem <nicomem@users.noreply.github.com>

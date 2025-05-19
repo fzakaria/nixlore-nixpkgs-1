@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.wandb: fix x86_64-darwin
-Date: Mon, 19 May 2025 10:29:49 +0000
-Message-ID: <408491.merged.1747650589@nixpkgs.nixlore.dev>
-In-Reply-To: <408491@nixpkgs.nixlore.dev>
-References: <408491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uproot: 5.6.1 -> 5.6.2
+Date: Mon, 19 May 2025 10:30:44 +0000
+Message-ID: <408540.r2850268042@nixpkgs.nixlore.dev>
+In-Reply-To: <408540@nixpkgs.nixlore.dev>
+References: <408540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408491
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408540#pullrequestreview-2850268042
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9d22b3e6f6c8a5fe08b9b569fe5cb46814ef9385.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

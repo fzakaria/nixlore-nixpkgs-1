@@ -1,27 +1,19 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add support for secure boot through sbctl
-Date: Mon, 19 May 2025 18:23:18 +0000
-Message-ID: <408387.rc2096273978@nixpkgs.nixlore.dev>
-In-Reply-To: <408387.rc2096154146@nixpkgs.nixlore.dev>
-References: <408387@nixpkgs.nixlore.dev> <408387.rc2096154146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ibus: don't check meta.isIbusEngine for ibus.engines elements
+Date: Mon, 19 May 2025 18:37:12 +0000
+Message-ID: <408518.rc2096291688@nixpkgs.nixlore.dev>
+In-Reply-To: <408518.rc2094646798@nixpkgs.nixlore.dev>
+References: <408518@nixpkgs.nixlore.dev> <408518.rc2094646798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408387#discussion_r2096273978
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408518#discussion_r2096291688
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -353,6 +353,14 @@ def main():
-> [...]
-> +        if config('secureBoot'):
-> +            print('signing limine...')
-> +            try:
-> +                subprocess.run([os.path.join(config('additionalData')['sbctl'], 'bin', 'sbctl'), 'sign', '-s', dest_path])
-> +            except:
-> +                print('error: failed to sign limine', file=sys.stderr)
-> +                sys.exit(1)
-> +
+> diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
 
-fwupd is now getting signed
+> To sum up, I think it is good to add some check, regardless of whether it is in the form of meta.isIbusEngine or not.
+
+the check could be done at build time (instead of eval time): if the derivation output does not have the right subfolder under `$out/share` then build fails.

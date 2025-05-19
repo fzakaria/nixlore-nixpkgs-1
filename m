@@ -1,52 +1,48 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] logseq: 0.10.9-unstable-2025-03-11 -> 0.10.11
-Date: Mon, 19 May 2025 15:48:47 +0000
-Message-ID: <408760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] logseq: 0.10.9-unstable-2025-03-11 -> 0.10.10
+Date: Mon, 19 May 2025 15:48:48 +0000
+Message-ID: <408760.patch.c0d47ce03775@nixpkgs.nixlore.dev>
+In-Reply-To: <408760@nixpkgs.nixlore.dev>
+References: <408760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408760/commits/c0d47ce0377589df018cb130052bdafa79fe71e0
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Todo right now, as the tag is not in place yet. Fairly certain it will be set to https://github.com/logseq/logseq/commit/f9834d95c61574cff7b6fa800ea2adeb8740815c, so I assumed that while testing.
-
-Builds and runs correctly.
-
-Changelog: https://github.com/logseq/logseq/compare/0.10.9...f9834d95c61574cff7b6fa800ea2adeb8740815c
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/logseq/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408760
-base-commit: 8de7d7073223f15b2a7a47b35105d5ac34f46248
+diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
+index dccb3963563e..5500de17f9e5 100644
+--- a/pkgs/by-name/lo/logseq/package.nix
++++ b/pkgs/by-name/lo/logseq/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "logseq";
+-  version = "0.10.9-unstable-2025-03-11";
++  version = "0.10.10";
+ 
+   src = fetchFromGitHub {
+     owner = "logseq";
+     repo = "logseq";
+-    rev = "ac0a0dae727c46b348d0f1410138d5e49d446692";
+-    hash = "sha256-esCB51BeWnni/JFL4yMKcJj5lka2+hLpcvWGify0T2o=";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-eqs6yTooN40b30jwftXMXpIt6JA9zghVb39XXXsh3Ps=";
+   };
+ 
+   patches = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+   yarnOfflineCacheRoot = fetchYarnDeps {
+     name = "logseq-${finalAttrs.version}-yarn-deps-root";
+     inherit (finalAttrs) src;
+-    hash = "sha256-z4G675kxfpmG2AJlbK5bfeUUgX7jz1ys2FlMNHJqrQ4=";
++    hash = "sha256-bPhBvVFN7Vii5p2v3aBOkan6lsqWeYGhs4LnBdN/ETc=";
+   };
+ 
+   # ./static and ./resources are combined into ./static by the build process

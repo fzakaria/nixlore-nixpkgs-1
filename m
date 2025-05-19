@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib60870: 2.3.4 -> 2.3.5
-Date: Mon, 19 May 2025 10:47:16 +0000
-Message-ID: <408605.c2890550205@nixpkgs.nixlore.dev>
-In-Reply-To: <408605@nixpkgs.nixlore.dev>
-References: <408605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turnon: 2.3.4 -> 2.6.3
+Date: Mon, 19 May 2025 10:52:24 +0000
+Message-ID: <408680.r2850325236@nixpkgs.nixlore.dev>
+In-Reply-To: <408680@nixpkgs.nixlore.dev>
+References: <408680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408605#issuecomment-2890550205
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408680#pullrequestreview-2850325236
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: mksafavi <mksafavi@users.noreply.github.com>

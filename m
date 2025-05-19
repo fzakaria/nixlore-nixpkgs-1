@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] linuxPackages.system76-acpi: fix build
-Date: Mon, 19 May 2025 07:40:51 +0000
-Message-ID: <408633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.system76-acpi: fix build
+Date: Mon, 19 May 2025 07:40:52 +0000
+Message-ID: <408633.patch.00500fe01f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <408633@nixpkgs.nixlore.dev>
+References: <408633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408633/commits/00500fe01f7a1fb99ef4aaeda240703d9d63add7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407169.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3b24475288d182cdfe708cabba0f3277ab015caa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408633
-base-commit: 4b026ac8a9e62a6e5ad42ce565a8f12855b32790
+ pkgs/os-specific/linux/system76-acpi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/system76-acpi/default.nix b/pkgs/os-specific/linux/system76-acpi/default.nix
+index 299129a7f025..06335791ed13 100644
+--- a/pkgs/os-specific/linux/system76-acpi/default.nix
++++ b/pkgs/os-specific/linux/system76-acpi/default.nix
+@@ -34,6 +34,9 @@ stdenv.mkDerivation {
+     mv lib/udev/hwdb.d/* $out/lib/udev/hwdb.d
+   '';
+ 
++  # GCC 14 makes this an error by default, remove when fixed upstream
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
+   meta = with lib; {
+     maintainers = with lib.maintainers; [ ahoneybun ];
+     license = [ licenses.gpl2Only ];

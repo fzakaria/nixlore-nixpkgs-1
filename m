@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: build against sdl2-compat
-Date: Sun, 18 May 2025 23:18:35 +0000
-Message-ID: <407574.merged.1747610315@nixpkgs.nixlore.dev>
-In-Reply-To: <407574@nixpkgs.nixlore.dev>
-References: <407574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixivfe: init at 3.0.1
+Date: Mon, 19 May 2025 02:48:26 +0000
+Message-ID: <407928.r2849259513@nixpkgs.nixlore.dev>
+In-Reply-To: <407928@nixpkgs.nixlore.dev>
+References: <407928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407574
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407928#pullrequestreview-2849259513
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c64a7e595cb54748e69ea18d4bd52b5ac5245dcb.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

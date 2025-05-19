@@ -1,37 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kew: 3.2.0 -> 3.3.2
-Date: Mon, 19 May 2025 08:18:30 +0000
-Message-ID: <407645.r2849852284@nixpkgs.nixlore.dev>
-In-Reply-To: <407645@nixpkgs.nixlore.dev>
-References: <407645@nixpkgs.nixlore.dev>
+Subject: Re: mold 2.39 segfault on darwin
+Date: Mon, 19 May 2025 08:23:32 +0000
+Message-ID: <407674.c2890091910@nixpkgs.nixlore.dev>
+In-Reply-To: <407674@nixpkgs.nixlore.dev>
+References: <407674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407645#pullrequestreview-2849852284
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407674#issuecomment-2890091910
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Had some more time to look into this during the weekend:
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407645`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+- Using the bundled `tbb` with `-DMOLD_USE_SYSTEM_TBB:BOOL=OFF` (2022.0) also works fine. So to me it seems like it's only an issue with dynamic linking
+- Placed a debugger on `global_control_release` and it only gets called once, so I don't think we're double freeing or anything like that. However the segfault does happen when freeing memory.
+- Checked that `global_control_acquire` gets called so memory is initialised in the first place. It is.

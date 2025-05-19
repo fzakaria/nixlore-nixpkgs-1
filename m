@@ -1,61 +1,61 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Martin Wimpress" <martin@wimpress.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.4.10 -> 1.5.2
-Date: Mon, 19 May 2025 14:41:20 +0000
-Message-ID: <408741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-vertical-canvas: 1.4.10 -> 1.5.2
+Date: Mon, 19 May 2025 14:41:21 +0000
+Message-ID: <408741.patch.d118ad08c369@nixpkgs.nixlore.dev>
+In-Reply-To: <408741@nixpkgs.nixlore.dev>
+References: <408741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408741/commits/d118ad08c369aa7ecaae8602b6285a25fce6b46a
 X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the obs-vertical-canvas plugin to 1.5.2, including a patch to fix FTBFS caused by a change in the OBS Studio `find_package` syntax.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ .../obs-studio/plugins/obs-vertical-canvas.nix  | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-vertical-canvas
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408741
-base-commit: 2a5aa7469bede76ff661d5e10f531232aa7d64c6
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
+index 41f1b34f6daf..4d509c654750 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "obs-vertical-canvas";
+-  version = "1.4.10";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Aitum";
+     repo = "obs-vertical-canvas";
+     rev = version;
+-    sha256 = "sha256-0XfJ8q8n2ANO0oDtLZhZjRunZ5S1EouQ6Ak/pxEQYOQ=";
++    sha256 = "sha256-rwIhmrkj+jLjSOAmFqD/hZ9/BPL5npGehSdumBoWows=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -27,16 +27,15 @@ stdenv.mkDerivation rec {
+     qtbase
+   ];
+ 
+-  cmakeFlags = [
+-    "-DBUILD_OUT_OF_TREE=On"
+-    ''-DCMAKE_CXX_FLAGS="-Wno-error=deprecated-declarations"''
+-  ];
+-
+   dontWrapQtApps = true;
+ 
++  # Fix CMakeLists.txt to use new find_package syntax
++  preConfigure = ''
++    sed -i 's|find_qt(|find_package(Qt6 |' CMakeLists.txt
++  '';
++
+   postInstall = ''
+-    rm -rf $out/data
+-    rm -rf $out/obs-plugins
++    rm -rf $out/data $out/obs-plugins
+   '';
+ 
+   meta = {

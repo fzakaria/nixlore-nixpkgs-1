@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Mon, 19 May 2025 14:40:31 +0000
-Message-ID: <402320.rc2095872477@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 15:04:07 +0000
+Message-ID: <402320.rc2095922988@nixpkgs.nixlore.dev>
 In-Reply-To: <402320.rc2094978699@nixpkgs.nixlore.dev>
 References: <402320@nixpkgs.nixlore.dev> <402320.rc2094978699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2095872477
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2095922988
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  - `addBinToPathHook`: This setup hook checks if the `bin/` directory exists in the `$out` output path and, if so, adds it to the `PATH` environment variable.
 > +  - `gitSetupHook`: This setup hook sets up a valid Git configuration, including the `user.name` and `user.email` fields.
 
-This depends on what the first release that this changes reaches it. If it gets merged before release to 25.05, I'd say 25.05 changelog, otherwise 25.11
+Fair enough, planning to merge this today by the end of the day, so 2505 is still fine.

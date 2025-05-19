@@ -1,28 +1,15 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: build with netgen enabled (fixes #382847)
-Date: Mon, 19 May 2025 20:32:26 +0000
-Message-ID: <408577.c2892197285@nixpkgs.nixlore.dev>
-In-Reply-To: <408577@nixpkgs.nixlore.dev>
-References: <408577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sticky-notes: 0.2.6 -> 0.2.7
+Date: Mon, 19 May 2025 20:54:54 +0000
+Message-ID: <408670.merged.1747688094@nixpkgs.nixlore.dev>
+In-Reply-To: <408670@nixpkgs.nixlore.dev>
+References: <408670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408577#issuecomment-2892197285
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408670
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408577`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- freecad
-- freecad-qt6
-- freecad-wayland
+Merged into master as d4242a644067517c2b7196ccd6988f8cf7588625.

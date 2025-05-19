@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: fix Joplin Backup plugin failing to creating archive
-Date: Mon, 19 May 2025 09:36:47 +0000
-Message-ID: <407820.merged.1747647407@nixpkgs.nixlore.dev>
-In-Reply-To: <407820@nixpkgs.nixlore.dev>
-References: <407820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/journald: drop wanted by if socket does not exist
+Date: Mon, 19 May 2025 09:53:53 +0000
+Message-ID: <407696.c2890393198@nixpkgs.nixlore.dev>
+In-Reply-To: <407696@nixpkgs.nixlore.dev>
+References: <407696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407820
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407696#issuecomment-2890393198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84eab9684744505a610f53fce098f255539d2485.
+Thanks for opening a proper fix PR.

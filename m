@@ -1,15 +1,16 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.gitsigns-nvim: missing `plugin` directory
-Date: Mon, 19 May 2025 12:55:17 +0000
-Message-ID: <407318.c2890910998@nixpkgs.nixlore.dev>
-In-Reply-To: <407318@nixpkgs.nixlore.dev>
-References: <407318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {overlayed,veloren,weylus,rustdesk-server,xplorer,doctave}: don't vendor Cargo.lock
+Date: Mon, 19 May 2025 12:56:04 +0000
+Message-ID: <407192.c2890914138@nixpkgs.nixlore.dev>
+In-Reply-To: <407192@nixpkgs.nixlore.dev>
+References: <407192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407318#issuecomment-2890910998
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407192#issuecomment-2890914138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which begs the question, is this only a problem with `gitsigns.nvim` or do other rockspecs have the same discrepancy? Or is that for upstream plugin authors to figure out?
+Successfully created backport PR for `release-25.05`:
+- #408715

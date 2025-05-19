@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_miot: 1.0.18 -> 1.0.19
-Date: Mon, 19 May 2025 23:48:56 +0000
-Message-ID: <408756.merged.1747698536@nixpkgs.nixlore.dev>
-In-Reply-To: <408756@nixpkgs.nixlore.dev>
-References: <408756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 5311 -> 5416
+Date: Mon, 19 May 2025 23:56:17 +0000
+Message-ID: <408688.merged.1747698977@nixpkgs.nixlore.dev>
+In-Reply-To: <408688@nixpkgs.nixlore.dev>
+References: <408688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408688
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d178deb5a4afa203479cc07d754d63679c93ba33.
+Merged into master as c10873a406682a3460a68de98344960be0c98eb2.

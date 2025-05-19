@@ -1,65 +1,17 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_linux=5Ftesting_6.15-rc6_=E2=86=92_6.15-rc7?=
-Date: Mon, 19 May 2025 12:50:51 +0000
-Message-ID: <408711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins: include all source in lua-based plugins, updates
+Date: Mon, 19 May 2025 12:51:45 +0000
+Message-ID: <408700.c2890898641@nixpkgs.nixlore.dev>
+In-Reply-To: <408700@nixpkgs.nixlore.dev>
+References: <408700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408711
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408700#issuecomment-2890898641
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Ah, okay, thank you for the explanation. I guess bet on #344320 then? Or also too hacky?
 
-- Unstable (25.05)
-
-### Package name
-
-linux_testing
-
-### Upstream version
-
-6.15-rc7
-
-### Nixpkgs version
-
-6.15-rc6
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-- @thoughtpolice
-- @TredwellGit
-- @K900
-- @Ma27
-- @NeQuissimus
-- @alyssais
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/408711
+In any case, I think reporter's bug still exists after that. Could the luarocks package filter get toned down a bit then?

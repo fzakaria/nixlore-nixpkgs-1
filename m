@@ -1,47 +1,55 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.oauth2-client: init at 1.4.2
-Date: Mon, 19 May 2025 18:06:02 +0000
-Message-ID: <408816.patch.1d0a5c25fcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.aiohttp-sse-client: init at 0.2.1
+Date: Mon, 19 May 2025 18:06:03 +0000
+Message-ID: <408816.patch.241245c764d5@nixpkgs.nixlore.dev>
 In-Reply-To: <408816@nixpkgs.nixlore.dev>
 References: <408816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/1d0a5c25fcc440425af096e0996e04866d9c3f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/241245c764d5e7a6a085209db95ca42fa805f7f0
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oauth2-client/default.nix  | 39 +++++++++++++++++++
+ .../aiohttp-sse-client/default.nix            | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/oauth2-client/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiohttp-sse-client/default.nix
 
-diff --git a/pkgs/development/python-modules/oauth2-client/default.nix b/pkgs/development/python-modules/oauth2-client/default.nix
+diff --git a/pkgs/development/python-modules/aiohttp-sse-client/default.nix b/pkgs/development/python-modules/aiohttp-sse-client/default.nix
 new file mode 100644
-index 000000000000..956d8be427fe
+index 000000000000..c5812c22c870
 --- /dev/null
-+++ b/pkgs/development/python-modules/oauth2-client/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/aiohttp-sse-client/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
 +  wheel,
-+  requests,
++  aiohttp,
++  attrs,
++  multidict,
++  yarl,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oauth2-client";
-+  version = "1.4.2";
++  pname = "aiohttp-sse-client";
++  version = "0.2.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-U4GQBEj/Gudi63xlxQEALqxGu1yi9JR3/f6vnplp8oQ=";
++    hash = "sha256-UATiknFiSvWGFY3HFmywaHp6WZeqtbgI9LU0AOG3Ljs=";
 +  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "pytest-runner" ""
++  '';
 +
 +  build-system = [
 +    setuptools
@@ -49,30 +57,33 @@ index 000000000000..956d8be427fe
 +  ];
 +
 +  dependencies = [
-+    requests
++    aiohttp
++    attrs
++    multidict
++    yarl
 +  ];
 +
 +  pythonImportsCheck = [
-+    "oauth2_client"
++    "aiohttp_sse_client"
 +  ];
 +
 +  meta = {
-+    description = "A client library for OAuth2";
-+    homepage = "https://pypi.org/project/oauth2-client/";
++    description = "A Server-Sent Event python client base on aiohttp";
++    homepage = "https://pypi.org/project/aiohttp-sse-client/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kranzes ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16b2f3110776..e453da4382ed 100644
+index e453da4382ed..3ab8a8b3658c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10183,6 +10183,8 @@ self: super: with self; {
+@@ -317,6 +317,8 @@ self: super: with self; {
  
-   oath = callPackage ../development/python-modules/oath { };
+   aiohttp-sse = callPackage ../development/python-modules/aiohttp-sse { };
  
-+  oauth2-client = callPackage ../development/python-modules/oauth2-client { };
++  aiohttp-sse-client = callPackage ../development/python-modules/aiohttp-sse-client { };
 +
-   oauth2client = callPackage ../development/python-modules/oauth2client { };
+   aiohttp-sse-client2 = callPackage ../development/python-modules/aiohttp-sse-client2 { };
  
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };

@@ -1,41 +1,46 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpng: add a hook for libpng-config users
-Date: Mon, 19 May 2025 16:38:38 +0000
-Message-ID: <408783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpng: add a hook for libpng-config users
+Date: Mon, 19 May 2025 16:38:39 +0000
+Message-ID: <408783.patch.1f0895a6cd1e@nixpkgs.nixlore.dev>
+In-Reply-To: <408783@nixpkgs.nixlore.dev>
+References: <408783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408783/commits/1f0895a6cd1e76d039658849ab21eb3ac451ba96
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes most cross-compilation scenarios much easier.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux: libpng, fim
-  - [ ] aarch64-linux (cross): libpng, fim. Still running
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This makes cross-compilation scenarios much easier.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/408783
-base-commit: 6cf64b3f1b3bd96762e615ce77c660b550c74ac1
+ pkgs/development/libraries/libpng/default.nix   | 4 ++++
+ pkgs/development/libraries/libpng/setup-hook.sh | 4 ++++
+ 2 files changed, 8 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpng/setup-hook.sh
+
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 42846a114cb5..987143922c3c 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -44,6 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  # package consumers may want to run @dev@/bin/libpng-config,
++  # so add that directory to $PATH using a hook
++  setupHook = ./setup-hook.sh;
++
+   passthru = {
+     inherit zlib;
+ 
+diff --git a/pkgs/development/libraries/libpng/setup-hook.sh b/pkgs/development/libraries/libpng/setup-hook.sh
+new file mode 100644
+index 000000000000..eb918eb69920
+--- /dev/null
++++ b/pkgs/development/libraries/libpng/setup-hook.sh
+@@ -0,0 +1,4 @@
++libpngConfigToPATH() {
++    PATH="@dev@/bin:$PATH"
++}
++postHooks+=(libpngConfigToPATH)

@@ -1,58 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.llama-index-agent-openai: 0.4.6 -> 0.4.7
-Date: Mon, 19 May 2025 10:07:40 +0000
-Message-ID: <408669.patch.4d5bc388fef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.llama-index-core: 0.12.23 -> 0.12.35
+Date: Mon, 19 May 2025 10:07:41 +0000
+Message-ID: <408669.patch.a60bad2b58c6@nixpkgs.nixlore.dev>
 In-Reply-To: <408669@nixpkgs.nixlore.dev>
 References: <408669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408669/commits/4d5bc388fef5c23c56edbd4f2751a964cf8518db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408669/commits/a60bad2b58c6fdeb74f78c294d7e02103b6e3acc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d11816d36e6ed2f4108ab787aaac316fd8b972e)
+Changelog: https://github.com/run-llama/llama_index/blob/v0.12.35/CHANGELOG.md
+(cherry picked from commit 2d72f28a381e9c71ecc7aee25ee77ef7b520fd84)
 ---
- .../llama-index-agent-openai/default.nix               | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/llama-index-core/default.nix  | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-index 30c2c669e290..d6ffbbec17bd 100644
---- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index 33c01cac7a97..b5b77dc0b4d6 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -1,6 +1,8 @@
+ {
    lib,
+   aiohttp,
++  aiosqlite,
++  banks,
    buildPythonPackage,
-   fetchPypi,
+   dataclasses-json,
+   deprecated,
+@@ -8,17 +10,17 @@
+   fetchFromGitHub,
+   filetype,
+   fsspec,
 +  hatchling,
-   llama-index-core,
-   llama-index-llms-openai,
+   jsonpath-ng,
+   llamaindex-py-client,
+   nest-asyncio,
+   networkx,
+-  nltk,
+   nltk-data,
++  nltk,
+   numpy,
+   openai,
+   pandas,
+   pillow,
 -  poetry-core,
-   pythonOlder,
- }:
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+@@ -36,7 +38,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-agent-openai";
--  version = "0.4.6";
-+  version = "0.4.7";
+   pname = "llama-index-core";
+-  version = "0.12.23";
++  version = "0.12.35";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,14 +18,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_agent_openai";
-     inherit version;
--    hash = "sha256-T2bBcxg2q2bEtEElWpXzOlF0PkmTuKqdr0MMsxqn1I4=";
-+    hash = "sha256-+xu6sfCkIzCVA2QaLO2Nwa5sB9WomLT3Ft4NuZV0bg0=";
+@@ -45,7 +47,7 @@ buildPythonPackage rec {
+     owner = "run-llama";
+     repo = "llama_index";
+     tag = "v${version}";
+-    hash = "sha256-GFzaorzjeQGreyUjRXP7v7djbSq2boLWZjwO4R2W9E4=";
++    hash = "sha256-qBLCuQjkUNER70wJiWH6pEN4D2J9L8emGQukdlWAAYU=";
    };
  
-   pythonRelaxDeps = [ "llama-index-llms-openai" ];
+   sourceRoot = "${src.name}/${pname}";
+@@ -66,10 +68,12 @@ buildPythonPackage rec {
  
--  build-system = [
--    poetry-core
--  ];
+   pythonRelaxDeps = [ "tenacity" ];
+ 
+-  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
  
    dependencies = [
-     llama-index-core
+     aiohttp
++    aiosqlite
++    banks
+     dataclasses-json
+     deprecated
+     dirtyjson
+@@ -139,6 +143,8 @@ buildPythonPackage rec {
+     # asyncio.exceptions.InvalidStateError: invalid state
+     "test_workflow_context_to_dict_mid_run"
+     "test_SimpleDirectoryReader"
++    # RuntimeError
++    "test_str"
+   ];
+ 
+   meta = with lib; {

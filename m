@@ -1,56 +1,46 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] logseq: 0.10.10 -> 0.10.11
-Date: Mon, 19 May 2025 15:48:51 +0000
-Message-ID: <408760.patch.d4d3e2473c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <408760@nixpkgs.nixlore.dev>
-References: <408760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomadnet: init alias
+Date: Mon, 19 May 2025 15:49:39 +0000
+Message-ID: <408761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408760/commits/d4d3e2473c5e12751e2b9ef9b0a65362592366f5
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408761
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logseq/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
-index 0a328e5b13b4..0dbb35f7fcd8 100644
---- a/pkgs/by-name/lo/logseq/package.nix
-+++ b/pkgs/by-name/lo/logseq/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "logseq";
--  version = "0.10.10";
-+  version = "0.10.11";
- 
-   src = fetchFromGitHub {
-     owner = "logseq";
-     repo = "logseq";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-eqs6yTooN40b30jwftXMXpIt6JA9zghVb39XXXsh3Ps=";
-+    hash = "sha256-FtS+G+EyQYTZMj1ZEhd51xMWl67Xi5JW5JHokPTWQxE=";
-   };
- 
-   patches = [
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-   yarnOfflineCacheRoot = fetchYarnDeps {
-     name = "logseq-${finalAttrs.version}-yarn-deps-root";
-     inherit (finalAttrs) src;
--    hash = "sha256-bPhBvVFN7Vii5p2v3aBOkan6lsqWeYGhs4LnBdN/ETc=";
-+    hash = "sha256-Lz63rtah5DHkxJhXgSSwsLlrPVTHm1OuT5TeTuTvp+I=";
-   };
- 
-   # ./static and ./resources are combined into ./static by the build process
-@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
-     name = "logseq-${finalAttrs.version}-yarn-deps-static-resources";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/static";
--    hash = "sha256-xuZj2EKHxvkiDPKMLh3ZSvLT54k+buHqg9lRTFv8rNI=";
-+    hash = "sha256-BXQu+j6RsoMsKQt4GI0V1RO4sLGJzcG46UtNCRsjsY0=";
-   };
- 
-   yarnOfflineCacheAmplify = fetchYarnDeps {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408761
+base-commit: 8de7d7073223f15b2a7a47b35105d5ac34f46248

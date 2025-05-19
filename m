@@ -1,48 +1,91 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numcpp: 2.13.0 -> 2.14.1
-Date: Mon, 19 May 2025 19:31:30 +0000
-Message-ID: <408834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numcpp: 2.13.0 -> 2.14.1
+Date: Mon, 19 May 2025 19:31:31 +0000
+Message-ID: <408834.patch.dfd3a4fa2aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <408834@nixpkgs.nixlore.dev>
+References: <408834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408834/commits/dfd3a4fa2aa3781927a3bdbce12610203054528a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dpilger26/NumCpp/compare/Version_2.13.0...Version_2.14.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nu/numcpp/package.nix             | 18 ++++++++++--------
+ pkgs/by-name/nu/numcpp/pytest-CMakeLists.patch | 18 ++++++++++++++++++
+ 2 files changed, 28 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/nu/numcpp/pytest-CMakeLists.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408834
-base-commit: 36ecfe6216f0aa7f2a1ffe5aafc2c0eae6c8cdcf
+diff --git a/pkgs/by-name/nu/numcpp/package.nix b/pkgs/by-name/nu/numcpp/package.nix
+index d0a495e4d6e3..c5972f050cc0 100644
+--- a/pkgs/by-name/nu/numcpp/package.nix
++++ b/pkgs/by-name/nu/numcpp/package.nix
+@@ -9,15 +9,17 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "numcpp";
+-  version = "2.13.0";
++  version = "2.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dpilger26";
+     repo = "NumCpp";
+-    rev = "Version_${finalAttrs.version}";
+-    hash = "sha256-+2xd8GNMSKPz801lfMAcHIkmidKd+xM8YblkdFj3HZk=";
++    tag = "Version_${finalAttrs.version}";
++    hash = "sha256-8ghHTRneLeiFgzF9zHFjFu46qopc3l2Svku1H06XQTw=";
+   };
+ 
++  patches = [ ./pytest-CMakeLists.patch ];
++
+   nativeCheckInputs = [
+     gtest
+     python3
+@@ -36,16 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postInstall = ''
+     substituteInPlace $out/share/NumCpp/cmake/NumCppConfig.cmake \
+-      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
++      --replace-fail "\''${PACKAGE_PREFIX_DIR}/" ""
+   '';
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Templatized Header Only C++ Implementation of the Python NumPy Library";
+     homepage = "https://github.com/dpilger26/NumCpp";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ spalf ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ spalf ];
++    platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/nu/numcpp/pytest-CMakeLists.patch b/pkgs/by-name/nu/numcpp/pytest-CMakeLists.patch
+new file mode 100644
+index 000000000000..33bdb11e106a
+--- /dev/null
++++ b/pkgs/by-name/nu/numcpp/pytest-CMakeLists.patch
+@@ -0,0 +1,18 @@
++add --embed to $PYTHON_LD_FLAGS and strip a preceding whitespace to conform to CMP0004
++
++--- a/test/pytest/src/CMakeLists.txt
+++++ b/test/pytest/src/CMakeLists.txt
++@@ -56,11 +56,12 @@ find_package(Python 3.11 REQUIRED
++ if(UNIX)
++     execute_process(
++         COMMAND 
++-            python3-config --ldflags 
+++            python3-config --embed --ldflags
++         OUTPUT_VARIABLE 
++             PYTHON_LD_FLAGS 
++         OUTPUT_STRIP_TRAILING_WHITESPACE
++     )
+++    string(STRIP ${PYTHON_LD_FLAGS} PYTHON_LD_FLAGS)
++ endif()
++ 
++ target_link_libraries(${TARGET_NAME} PRIVATE 

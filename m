@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] conky: 1.19.6 -> 1.22.1, fix cross and docs, and modernize
-Date: Mon, 19 May 2025 18:58:01 +0000
-Message-ID: <400497.rc2096318345@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 18:59:08 +0000
+Message-ID: <400497.rc2096319774@nixpkgs.nixlore.dev>
 In-Reply-To: <400497.rc2096256411@nixpkgs.nixlore.dev>
 References: <400497@nixpkgs.nixlore.dev> <400497.rc2096256411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#discussion_r2096318345
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#discussion_r2096319774
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -  # src/conky.cc:137:23: fatal error: defconfig.h: No such file or directory
 > -  enableParallelBuilding = false;
 
-i'm recompiling it with `enableParallelBuilding = false` a few more times and seeing the same type of errors even with that: https://gist.github.com/uninsane/293d4352faf5c80af972b7ed3c901d42
+That doesn't look like a `enableParallelBuilding` issue as such to me; last time I had these kinds of errors in builds (not in conky) during a large nixpkgs bisection my PC was just kind of melting and I had to do a BIOS update to resolve it.
 
-so i'm not sure what's up. if you're not able to repro, could be a problem on my end. for example i lost power this morning: maybe i've got some truncated outputs in my /nix/store or something like that.
+Could you try a large rebuild of something (like libreoffice, firefox or thunderbird maybe) and see if you get similar issues?

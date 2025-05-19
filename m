@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-03-31 -> 0.1-unstable-2025-05-18
-Date: Mon, 19 May 2025 07:58:47 +0000
-Message-ID: <408551.r2849794423@nixpkgs.nixlore.dev>
-In-Reply-To: <408551@nixpkgs.nixlore.dev>
-References: <408551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
+Date: Mon, 19 May 2025 08:08:46 +0000
+Message-ID: <408187.r2849824510@nixpkgs.nixlore.dev>
+In-Reply-To: <408187@nixpkgs.nixlore.dev>
+References: <408187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408551#pullrequestreview-2849794423
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#pullrequestreview-2849824510
+X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+I haven't tried building it yet and running it myself but from an initial look this looks really good thank you. Please let me know if I can do anything upstream (`geteduroam` itself or `puregotk`) to make packaging this easier
+
+Reviewed-by: jwijenbergh <jwijenbergh@users.noreply.github.com>

@@ -1,41 +1,95 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.production: 570.144 -> 570.153.02
-Date: Mon, 19 May 2025 16:35:32 +0000
-Message-ID: <408782.patch.515ae33fe7e8@nixpkgs.nixlore.dev>
-In-Reply-To: <408782@nixpkgs.nixlore.dev>
-References: <408782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.15.1 -> 0.16.0
+Date: Mon, 19 May 2025 16:37:23 +0000
+Message-ID: <408771.c2891641680@nixpkgs.nixlore.dev>
+In-Reply-To: <408771@nixpkgs.nixlore.dev>
+References: <408771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408782/commits/515ae33fe7e8911046f6efdd38918ec0ccd3660c
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408771#issuecomment-2891641680
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 30e9884ddac8..5c8fca50ea56 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -64,12 +64,12 @@ rec {
-   stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else production;
- 
-   production = generic {
--    version = "570.144";
--    sha256_64bit = "sha256-wLjX7PLiC4N2dnS6uP7k0TI9xVWAJ02Ok0Y16JVfO+Y=";
--    sha256_aarch64 = "sha256-6kk2NLeKvG88QH7/YIrDXW4sgl324ddlAyTybvb0BP0=";
--    openSha256 = "sha256-PATw6u6JjybD2OodqbKrvKdkkCFQPMNPjrVYnAZhK/E=";
--    settingsSha256 = "sha256-VcCa3P/v3tDRzDgaY+hLrQSwswvNhsm93anmOhUymvM=";
--    persistencedSha256 = "sha256-hx4w4NkJ0kN7dkKDiSOsdJxj9+NZwRsZEuhqJ5Rq3nM=";
-+    version = "570.153.02";
-+    sha256_64bit = "sha256-FIiG5PaVdvqPpnFA5uXdblH5Cy7HSmXxp6czTfpd4bY=";
-+    sha256_aarch64 = "sha256-FKhtEVChfw/1sV5FlFVmia/kE1HbahDJaxTlpNETlrA=";
-+    openSha256 = "sha256-2DpY3rgQjYFuPfTY4U/5TcrvNqsWWnsOSX0f2TfVgTs=";
-+    settingsSha256 = "sha256-5m6caud68Owy4WNqxlIQPXgEmbTe4kZV2vZyTWHWe+M=";
-+    persistencedSha256 = "sha256-OSo4Od7NmezRdGm7BLLzYseWABwNGdsomBCkOsNvOxA=";
-   };
- 
-   latest = selectHighestVersion production (generic {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 408771`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15117893476
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-408771-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dvsjgzl7ndg7pi733b1j3i4yxdjfs4h1-uiua-0.16.0 \
+  /nix/store/wv85v3nvj5vzxiv99f2lxvyn7m4qbqni-uiua386-0.16.0 \
+  /nix/store/ipxx0acnjcyz2if5qlwll06ypf5mk2z3-vscode-extension-uiua-lang-uiua-vscode-0.0.64
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-408771-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/pnn0n7c3yvpk17i9zs1i5iqc9l0fhh07-uiua-0.16.0 \
+  /nix/store/0l1qmk7am0s7qxiy856b71430zj2lxbh-uiua386-0.16.0 \
+  /nix/store/jaaswfgpg6iv5848bzd44fy5b41khbnm-vscode-extension-uiua-lang-uiua-vscode-0.0.64
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-408771-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/061qjqykib2y89h1bp8cb0xp4v527h0g-uiua-0.16.0 \
+  /nix/store/a9qilc90qs9k3dl6r26pp8z2bgv7m635-uiua386-0.16.0 \
+  /nix/store/cd7f2n5nr69x9is9djy47rkxlcclip2b-vscode-extension-uiua-lang-uiua-vscode-0.0.64
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

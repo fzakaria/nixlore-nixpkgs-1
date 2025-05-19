@@ -1,24 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Mon, 19 May 2025 14:37:54 +0000
-Message-ID: <406531.rc2095866697@nixpkgs.nixlore.dev>
-In-Reply-To: <406531.rc2092013964@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev> <406531.rc2092013964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] burpsuite 2025.2.3 -> 2025.4.2, add yechielw as a maintainer
+Date: Mon, 19 May 2025 15:13:15 +0000
+Message-ID: <406090.r2851137088@nixpkgs.nixlore.dev>
+In-Reply-To: <406090@nixpkgs.nixlore.dev>
+References: <406090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2095866697
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406090#pullrequestreview-2851137088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/lib/default.nix b/pkgs/development/cuda-modules/lib/default.nix
-> @@ -0,0 +1,13 @@
-> +let
-> +  lib = import ../../../../lib;
-> +in
-> +lib.fixedPoints.makeExtensible (final: {
+Approved.
 
-I meant the top-level lambda args ("auto-called" as in nix-build/nix-shell applying `{}` to lambdas).
-
-Basically, the question is, do we benefit from import cache in case of `{ foobar ? ... }:`, or only in case of `let foobar = ...; in`?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

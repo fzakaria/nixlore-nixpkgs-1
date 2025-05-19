@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tuf: 5.1.0 -> 6.0.0
-Date: Sat, 17 May 2025 18:13:34 +0000
-Message-ID: <390047.closed.1747505614@nixpkgs.nixlore.dev>
-In-Reply-To: <390047@nixpkgs.nixlore.dev>
-References: <390047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove references to older emacsen
+Date: Mon, 19 May 2025 01:38:10 +0000
+Message-ID: <389689.c2889381384@nixpkgs.nixlore.dev>
+In-Reply-To: <389689@nixpkgs.nixlore.dev>
+References: <389689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390047
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389689#issuecomment-2889381384
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think that this PR can be closed after #408550, since the commits not depending on Emacs > 28 passed.
+
+In the future anyone can grab this again.

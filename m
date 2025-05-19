@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
-Date: Mon, 19 May 2025 21:55:28 +0000
-Message-ID: <408873.c2892381474@nixpkgs.nixlore.dev>
-In-Reply-To: <408873@nixpkgs.nixlore.dev>
-References: <408873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add tahlonbrahic
+Date: Mon, 19 May 2025 21:57:37 +0000
+Message-ID: <408874.r2852077966@nixpkgs.nixlore.dev>
+In-Reply-To: <408874@nixpkgs.nixlore.dev>
+References: <408874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#issuecomment-2892381474
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408874#pullrequestreview-2852077966
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/408686
+Changes requested.
+
+Welcome to nixpkgs! In order to follow the commit conventions, please rename your commit to: "maintainers: add tahlonbrahic"

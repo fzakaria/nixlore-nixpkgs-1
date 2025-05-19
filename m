@@ -1,81 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maigret: refactor
-Date: Mon, 19 May 2025 17:21:29 +0000
-Message-ID: <408798.patch.676d2f074ed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maigret: mark as broken on darwin
+Date: Mon, 19 May 2025 17:21:30 +0000
+Message-ID: <408798.patch.f218242aa97e@nixpkgs.nixlore.dev>
 In-Reply-To: <408798@nixpkgs.nixlore.dev>
 References: <408798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408798/commits/676d2f074ed297c46db1aded226d8e91517020cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408798/commits/f218242aa97ec50563b6c8d39aba72edd5881032
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maigret/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/ma/maigret/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ma/maigret/package.nix b/pkgs/by-name/ma/maigret/package.nix
-index ec4f2103295b..02783588293e 100644
+index 02783588293e..cdea13a209a5 100644
 --- a/pkgs/by-name/ma/maigret/package.nix
 +++ b/pkgs/by-name/ma/maigret/package.nix
-@@ -9,11 +9,11 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "maigret";
-   version = "0.4.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "soxoj";
--    repo = pname;
-+    repo = "maigret";
-     tag = "v${version}";
-     hash = "sha256-Z8SnA7Z5+oKW0AOaNf+c/zR30lrPFmXaxxKkbnDXNNs=";
-   };
-@@ -27,7 +27,9 @@ python3.pkgs.buildPythonApplication rec {
-     })
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-     aiodns
-     aiohttp
-     aiohttp-socks
-@@ -68,8 +70,6 @@ python3.pkgs.buildPythonApplication rec {
-     yarl
-   ];
- 
--  __darwinAllowLocalNetworking = true;
--
-   nativeCheckInputs = with python3.pkgs; [
-     pytest-httpserver
-     pytest-asyncio
-@@ -77,6 +77,7 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   pythonRelaxDeps = true;
-+
-   pythonRemoveDeps = [ "future-annotations" ];
- 
-   pytestFlagsArray = [
-@@ -100,14 +101,12 @@ python3.pkgs.buildPythonApplication rec {
-       "test_asyncio_progressbar_executor"
-     ];
- 
--  pythonImportsCheck = [
--    "maigret"
--  ];
-+  pythonImportsCheck = [ "maigret" ];
- 
-   meta = with lib; {
-     description = "Tool to collect details about an username";
+@@ -108,5 +108,6 @@ python3.pkgs.buildPythonApplication rec {
      homepage = "https://maigret.readthedocs.io";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
+     license = licenses.mit;
      maintainers = with maintainers; [ fab ];
++    broken = stdenv.hostPlatform.isDarwin;
    };
  }

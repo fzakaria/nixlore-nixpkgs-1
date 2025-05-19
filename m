@@ -1,28 +1,19 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: build with netgen enabled (fixes #382847)
-Date: Mon, 19 May 2025 21:04:07 +0000
-Message-ID: <408577.c2892259364@nixpkgs.nixlore.dev>
-In-Reply-To: <408577@nixpkgs.nixlore.dev>
-References: <408577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.garth: 0.5.7 -> 0.5.10
+Date: Mon, 19 May 2025 22:59:33 +0000
+Message-ID: <408635.r2852146497@nixpkgs.nixlore.dev>
+In-Reply-To: <408635@nixpkgs.nixlore.dev>
+References: <408635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408577#issuecomment-2892259364
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408635#pullrequestreview-2852146497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 408577`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- freecad
-- freecad-qt6
-- freecad-wayland
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: 0.5.0 -> 0.6.0
-Date: Mon, 19 May 2025 23:05:10 +0000
-Message-ID: <408877.c2892477082@nixpkgs.nixlore.dev>
-In-Reply-To: <408877@nixpkgs.nixlore.dev>
-References: <408877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
+Date: Mon, 19 May 2025 23:05:55 +0000
+Message-ID: <408873.c2892477953@nixpkgs.nixlore.dev>
+In-Reply-To: <408873@nixpkgs.nixlore.dev>
+References: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408877#issuecomment-2892477082
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#issuecomment-2892477953
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408877`
+Command: `nixpkgs-review pr 408873`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- air-formatter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- air-formatter
+- freecad
+- freecad-qt6
+- freecad-wayland

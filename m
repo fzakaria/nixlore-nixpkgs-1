@@ -1,17 +1,17 @@
-From: "sandptel" <sandptel@users.noreply.github.com>
+From: "rustikus" <rustikus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
-Date: Sat, 17 May 2025 06:58:19 +0000
-Message-ID: <389441.c2888155109@nixpkgs.nixlore.dev>
-In-Reply-To: <389441@nixpkgs.nixlore.dev>
-References: <389441@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers.containers: podman rootless not working
+Date: Mon, 19 May 2025 14:53:00 +0000
+Message-ID: <389088.c2891333669@nixpkgs.nixlore.dev>
+In-Reply-To: <389088@nixpkgs.nixlore.dev>
+References: <389088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389441#issuecomment-2888155109
-X-GitHub-Login: sandptel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389088#issuecomment-2891333669
+X-GitHub-Login: rustikus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please check https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions for commit naming conventions
+@nicomem : Thanks a lot for the links to the discussions and the example you provided for home-manager. 🙏
 
-Fixed, Sorry about that.
+I will try the workaround running this as a user service. Thanks again!

@@ -1,19 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixosTests.installer.simpleUefiSystemdBoot` fails on darwin
-Date: Mon, 19 May 2025 07:50:02 +0000
-Message-ID: <408618.c2889982685@nixpkgs.nixlore.dev>
-In-Reply-To: <408618@nixpkgs.nixlore.dev>
-References: <408618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] thunderbird-esr(-bin): 128.10.0 -> 128.10.1, thunderbird-latest: 138.0 -> 138.0.1
+Date: Mon, 19 May 2025 07:50:45 +0000
+Message-ID: <408638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408618#issuecomment-2889982685
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what is or isn't substituted. That could be part of what happened, or it could be that a remote builder did a fallback build or had a negative cache entry. Basically whenever you have multiple stores interacting in a build, you have opportunities for frankenbuilds.
+Bot-based backport to `release-25.05`, triggered by a label in #408465.
 
-As for this error, all I really know is that others have shown this kind of thing to happen with `closureInfo` in situations they've had.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-The Nixpkgs version only affects what `.drv`s are generated. The frankenbuild hypothesis is only about the effects of an impurity that is caused by a derivation, not an impurity caused by evaluation, resulting in distinct `.drv`s. The latter would tend to cause distinct builds as the input-addressed output hashes are different. Although that doesn't preclude the additional existence of build level impurities, it would not be the cause of this particular error.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408638
+base-commit: a7fb7dd2ed45746fe48409828d332fa1c6570496

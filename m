@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-bug: 0.9.0 -> 0.10.1
-Date: Mon, 19 May 2025 15:07:16 +0000
-Message-ID: <408520.merged.1747667236@nixpkgs.nixlore.dev>
-In-Reply-To: <408520@nixpkgs.nixlore.dev>
-References: <408520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i18n: Add charset related settings
+Date: Mon, 19 May 2025 15:10:12 +0000
+Message-ID: <408307.c2891390078@nixpkgs.nixlore.dev>
+In-Reply-To: <408307@nixpkgs.nixlore.dev>
+References: <408307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408520
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408307#issuecomment-2891390078
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3a1927b7561f14a3e6bea56b652cf4cb1f2818.
+Thanks for the review @FliegendeWurst . Both comments were addressed. I think this should be ready now.

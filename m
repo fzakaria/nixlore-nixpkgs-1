@@ -1,22 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limine: 9.3.1 -> 9.3.2
-Date: Mon, 19 May 2025 07:40:47 +0000
-Message-ID: <408587.rc2095053418@nixpkgs.nixlore.dev>
-In-Reply-To: <408587.rc2095022190@nixpkgs.nixlore.dev>
-References: <408587@nixpkgs.nixlore.dev> <408587.rc2095022190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linuxPackages.system76-acpi: fix build
+Date: Mon, 19 May 2025 07:40:51 +0000
+Message-ID: <408633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408587#discussion_r2095053418
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -113,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
->      maintainers = with lib.maintainers; [
->        lzcunt
->        phip1611
-> +      prince213
+Bot-based backport to `release-25.05`, triggered by a label in #407169.
 
-Hi @phip1611, maintainer status itself doesn't grant much power and based on my experience it's unlikely an issue. Still, I'm open about this and let's see others' opinions.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408633
+base-commit: 4b026ac8a9e62a6e5ad42ce565a8f12855b32790

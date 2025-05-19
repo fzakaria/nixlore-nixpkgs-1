@@ -1,27 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: update patches, add `gamemode` to `propagatedBuildInputs`
-Date: Mon, 19 May 2025 10:19:10 +0000
-Message-ID: <408450.rc2095377806@nixpkgs.nixlore.dev>
-In-Reply-To: <408450.patch.bb8327b825d9@nixpkgs.nixlore.dev>
-References: <408450@nixpkgs.nixlore.dev> <408450.patch.bb8327b825d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.wandb: fix x86_64-darwin
+Date: Mon, 19 May 2025 10:29:49 +0000
+Message-ID: <408491.merged.1747650589@nixpkgs.nixlore.dev>
+In-Reply-To: <408491@nixpkgs.nixlore.dev>
+References: <408491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408450#discussion_r2095377806
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bottles-unwrapped/warn-unsupported.patch b/pkgs/by-name/bo/bottles-unwrapped/warn-unsupported.patch
-> @@ -15,15 +15,15 @@ index 79bf0d72..e3a15cb5 100644
-> [...]
->  +            bugtracker_url = "github.com/NixOS/nixpkgs/issues"
-> ++
-> 
->               error_dialog = Adw.AlertDialog.new(
->                   _("Unsupported Environment"),
->  -                f"{body} <a href='https://{download_url}' title='https://{download_url}'>{download_url}.</a>",
-> -+                f"{body} <a href='https://{bugtracker_url}' title='https://{bugtracker_url}'>{bugtracker_url}.</a>",
-> ++                f"{body} <a href='https://{bugtracker_url}' title='https://{bugtracker_url}'>{bugtracker_url}.</a> \nThis warning can be disabled by overriding the package: `(pkgs.bottles.override {{ removeWarningPopup = false; }})`",
-
-nothing critical, it shoud say `removeWarningPopup = true` not `false`,
+Merged into release-25.05 as 9d22b3e6f6c8a5fe08b9b569fe5cb46814ef9385.

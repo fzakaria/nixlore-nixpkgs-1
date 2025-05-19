@@ -1,41 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python312Packages.llama-index-llms-openai: 0.3.33 -> 0.3.38
-Date: Mon, 19 May 2025 10:07:37 +0000
-Message-ID: <408669.patch.55d63b73853e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python312Packages.llama-index-graph-stores-neptune: 0.3.2 -> 0.3.3
+Date: Mon, 19 May 2025 10:07:38 +0000
+Message-ID: <408669.patch.8188112c7237@nixpkgs.nixlore.dev>
 In-Reply-To: <408669@nixpkgs.nixlore.dev>
 References: <408669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408669/commits/55d63b73853e112e342b388f151cf648afbb567e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408669/commits/8188112c7237de3dbc996cd7e7666db3db48ea36
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7efba6d0f69daf0de192626c72627bb002813027)
+(cherry picked from commit f9aa2ca7fff52f1619ae52cf2e61bb3128cc6e11)
 ---
- .../python-modules/llama-index-llms-openai/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-graph-stores-neptune/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index c4c506a436fe..933ec25e387a 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
+index e2d995905121..98bf1e735e19 100644
+--- a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
++++ b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
+@@ -1,16 +1,16 @@
+ {
+   lib,
++  boto3,
+   buildPythonPackage,
+   fetchPypi,
+-  boto3,
++  hatchling,
+   llama-index-core,
+-  poetry-core,
+   pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-llms-openai";
--  version = "0.3.33";
-+  version = "0.3.38";
+   pname = "llama-index-graph-stores-neptune";
+-  version = "0.3.2";
++  version = "0.3.3";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -18,10 +18,10 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_llms_openai";
+     pname = "llama_index_graph_stores_neptune";
      inherit version;
--    hash = "sha256-ESlCyiIcIjPtLPmV/a8IZfK3+SldmwHFp/yu83PBrIc=";
-+    hash = "sha256-vNHVISv3yUgwGVhxmh3zYb5is3tWIHMuTJzoBLwHi3c=";
+-    hash = "sha256-jSZ86qdK5KklPFtgyruPtYhJ2Yesd8C1QufhojhKO0A=";
++    hash = "sha256-IqY4dEWcbM9371vuZ7C9NlDux9O/j6wF7Hcc4aiBiIE=";
    };
  
-   pythonRemoveDeps = [
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     boto3

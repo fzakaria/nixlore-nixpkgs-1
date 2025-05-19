@@ -1,22 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deliantra-server: mark broken
-Date: Mon, 19 May 2025 15:54:02 +0000
-Message-ID: <408754.rc2096044948@nixpkgs.nixlore.dev>
-In-Reply-To: <408754.patch.b8a2f7fff97f@nixpkgs.nixlore.dev>
-References: <408754@nixpkgs.nixlore.dev> <408754.patch.b8a2f7fff97f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/limine: always add efi entry if possible
+Date: Mon, 19 May 2025 15:55:31 +0000
+Message-ID: <408763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408754#discussion_r2096044948
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408763
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/deliantra/server.nix b/pkgs/games/deliantra/server.nix
-> @@ -89,5 +89,6 @@ stdenv.mkDerivation rec {
->      ];
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ ToxicFrog ];
-> +    broken = true; # Depends on pngnq
+With this patch, the limine module always adds the efi boot entry if `boot.loader.efi.canTouchEfiVariables` is set to `true`.
 
-The dependency is not the reason it is broken, is it?
+## Things done
+
+- Tested on own machine
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408763
+base-commit: 1bc34e690768334bf85673fb8dd556a180de1e08

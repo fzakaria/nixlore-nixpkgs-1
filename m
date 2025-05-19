@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_webkitgtk=5F6=5F0:_2.4?= =?utf-8?q?8.1_=E2=86=92_2.48.2?=
-Date: Mon, 19 May 2025 11:04:22 +0000
-Message-ID: <408078.merged.1747652662@nixpkgs.nixlore.dev>
-In-Reply-To: <408078@nixpkgs.nixlore.dev>
-References: <408078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: unconditional systemd-journald-audit.socket
+Date: Mon, 19 May 2025 11:35:38 +0000
+Message-ID: <408085.c2890680181@nixpkgs.nixlore.dev>
+In-Reply-To: <408085@nixpkgs.nixlore.dev>
+References: <408085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408078
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408085#issuecomment-2890680181
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 3e4562d0dce217dca77ada57c2f15dc8c19f9fc4.
+Looks good.  I guess we can close the other PRs then; but I should open up an issue about the confusing behaviour of `security.audit.enable = false;`

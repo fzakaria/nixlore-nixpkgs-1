@@ -1,31 +1,62 @@
 From: "Xano-verse" <alexcdelg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] sxwm: removed callPackage and package reference altogether This package is now in pkgs/by-name/sx as recommended by the error in my previous PR
-Date: Mon, 19 May 2025 12:09:46 +0000
-Message-ID: <408696.patch.d476cf85a667@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] sxwm: removed sxwm package This package is now in pkgs/by-name/sx as recommended by the error in my previous PR
+Date: Mon, 19 May 2025 12:09:47 +0000
+Message-ID: <408696.patch.f4569c616955@nixpkgs.nixlore.dev>
 In-Reply-To: <408696@nixpkgs.nixlore.dev>
 References: <408696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696/commits/d476cf85a6679a569f9532a5a674b51140d130b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696/commits/f4569c6169552940ad848ed75df8653f1e5fae68
 X-GitHub-Login: xan-verse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../window-managers/sxwm/default.nix          | 37 -------------------
+ 1 file changed, 37 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/sxwm/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 009e6abb8aa5..1ba7ce5705b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14076,8 +14076,6 @@ with pkgs;
-     waylandSupport = true;
-   };
- 
--  sxwm = callPackage ../applications/window-managers/sxwm { };
+diff --git a/pkgs/applications/window-managers/sxwm/default.nix b/pkgs/applications/window-managers/sxwm/default.nix
+deleted file mode 100644
+index 4d17cae1a9b0..000000000000
+--- a/pkgs/applications/window-managers/sxwm/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-	lib,
+-	stdenv,
+-	fetchFromGitHub,
+-	libX11,
+-	libXinerama,
+-	libXcursor,
+-}:
 -
-   syncplay = python3.pkgs.callPackage ../applications/networking/syncplay { };
- 
-   syncplay-nogui = syncplay.override { enableGUI = false; };
+-stdenv.mkDerivation rec {
+-	pname = "sxwm";
+-	version = "1.5";
+-
+-	src = fetchFromGitHub {
+-		owner = "uint23";
+-		repo = "sxwm";
+-		rev = "v${version}";
+-		sha256 = "sha256-CMqVAHrW5oluTmB/DHg65wf8NCSX5fksH/L+GQXZV+o=";
+-	};
+-
+-	buildInputs = [
+-		libX11
+-		libXinerama
+-		libXcursor
+-	];
+-
+-	installPhase = "make install PREFIX=$out";
+-
+-	meta = with lib; {
+-		homepage = "https://github.com/uint23/sxwm";
+-		description = "Minimal. Fast. Configurable. Tiling Window Manager for X11";
+-		license = licenses.mit;
+-		maintainers = [ maintainers.Xano-verse ];
+-		platforms = platforms.unix;
+-	};
+-}	
+-	

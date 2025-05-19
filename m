@@ -1,38 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot-node-agent: 1.23.22 -> 1.23.23
-Date: Mon, 19 May 2025 20:26:30 +0000
-Message-ID: <408852.patch.261ddf9a1cef@nixpkgs.nixlore.dev>
-In-Reply-To: <408852@nixpkgs.nixlore.dev>
-References: <408852@nixpkgs.nixlore.dev>
+Subject: winbox4: crashes on Wayland du to missing dependencies
+Date: Mon, 19 May 2025 20:27:23 +0000
+Message-ID: <408853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408852/commits/261ddf9a1cef688b6a4910e8fa003a940b69e236
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408853
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot-node-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
-index a39951cb1c1d..467b7ed05b15 100644
---- a/pkgs/by-name/co/coroot-node-agent/package.nix
-+++ b/pkgs/by-name/co/coroot-node-agent/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "coroot-node-agent";
--  version = "1.23.22";
-+  version = "1.23.23";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot-node-agent";
-     rev = "v${version}";
--    hash = "sha256-1VWSujptMYsbzdjF2H2gKvNhE+hIXY/NDGWvcTvQIQM=";
-+    hash = "sha256-LLRAKmtHDsYzo17NW2/fkUu7z4dr3OlXe/QyUDypQOM=";
-   };
- 
-   vendorHash = "sha256-11gj+s1fG6uOUTiezNk+/eS4g/bdth09Gl5jcOa9joo=";
+- Unstable (25.05)
+
+### Describe the bug
+
+```
+❯ NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#winbox4
+NixOS: Probing WinBox 3 data path at /home/pavel/.wine...
+NixOS: Probing WinBox 3 data path at /home/pavel/.local/share/winbox/wine...
+NixOS: WinBox 3 data not found. Skipping automatic migration.
+Warning: Could not find the Qt platform plugin "wayland" in "" (:0, )
+Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: xcb.
+ (:0, )
+```
+
+### Steps to reproduce
+
+```
+❯ env|grep XDG_SESS
+XDG_SESSION_CLASS=user
+XDG_SESSION_DESKTOP=gnome
+XDG_SESSION_TYPE=wayland
+
+❯ NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#winbox4
+```
+
+### Expected behaviour
+
+The app should work on wayland
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.12, NixOS, 25.05 (Warbler), 25.05.20250426.707f5c1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.2`
+ - nixpkgs: `/nix/store/q2n6l7hn15nafj4pm5x91ix5cadkn49b-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/408853

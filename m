@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: add allowBrokenPredicate
-Date: Sun, 18 May 2025 14:02:18 +0000
-Message-ID: <340081.r2848996586@nixpkgs.nixlore.dev>
-In-Reply-To: <340081@nixpkgs.nixlore.dev>
-References: <340081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passky-desktop: bump electron version 29 -> 31
+Date: Mon, 19 May 2025 09:26:30 +0000
+Message-ID: <340353.c2890296953@nixpkgs.nixlore.dev>
+In-Reply-To: <340353@nixpkgs.nixlore.dev>
+References: <340353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340081#pullrequestreview-2848996586
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340353#issuecomment-2890296953
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Closing because the package got removed with #384809.

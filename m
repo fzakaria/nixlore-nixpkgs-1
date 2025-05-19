@@ -1,27 +1,18 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "dhwisema" <dhwisema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pickledb python package
-Date: Mon, 19 May 2025 18:09:33 +0000
-Message-ID: <405922.rc2096256375@nixpkgs.nixlore.dev>
-In-Reply-To: <405922.patch.7e7e8b034d89@nixpkgs.nixlore.dev>
-References: <405922@nixpkgs.nixlore.dev> <405922.patch.7e7e8b034d89@nixpkgs.nixlore.dev>
+Subject: Re: calibre-web: kobo support broken
+Date: Mon, 19 May 2025 20:04:40 +0000
+Message-ID: <405974.c2892140988@nixpkgs.nixlore.dev>
+In-Reply-To: <405974@nixpkgs.nixlore.dev>
+References: <405974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405922#discussion_r2096256375
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405974#issuecomment-2892140988
+X-GitHub-Login: dhwisema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pickledb/default.nix b/pkgs/development/python-modules/pickledb/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    wheel
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    orjson
-> +    aiofiles
-> +  ];
-> +
+I know a workaround already exists but since kobo support is listed as an optional feature you can look at the optional requirements.txt and do something like in your services.calibre-web config.
 
-Any reason we're not running unit tests? https://github.com/patx/pickledb/blob/master/tests.py
+package = pkgs.calibre-web.overrideAttrs ({ propagatedBuildInputs ? [ ], ... }: {
+    propagatedBuildInputs = propagatedBuildInputs ++ [ pkgs.python312Packages.jsonschema ];});

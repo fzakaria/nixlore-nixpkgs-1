@@ -1,15 +1,17 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: add zsh completion
-Date: Mon, 19 May 2025 16:45:24 +0000
-Message-ID: <408749.c2891660819@nixpkgs.nixlore.dev>
-In-Reply-To: <408749@nixpkgs.nixlore.dev>
-References: <408749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] better-control: remove v from version
+Date: Mon, 19 May 2025 16:45:58 +0000
+Message-ID: <408779.r2851433787@nixpkgs.nixlore.dev>
+In-Reply-To: <408779@nixpkgs.nixlore.dev>
+References: <408779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408749#issuecomment-2891660819
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408779#pullrequestreview-2851433787
+X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Approved.
+
+Reviewed-by: Rishabh5321 <Rishabh5321@users.noreply.github.com>

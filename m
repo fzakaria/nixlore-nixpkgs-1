@@ -1,71 +1,95 @@
-From: "Rowan Skewes" <rowan.skewes@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.logging-tree: init at 1.10
-Date: Mon, 19 May 2025 02:48:05 +0000
-Message-ID: <408583.patch.06b8eafa8ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <408583@nixpkgs.nixlore.dev>
-References: <408583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dprint: 0.49.1 -> 0.50.0 and remove test util
+Date: Mon, 19 May 2025 02:50:57 +0000
+Message-ID: <408578.c2889466207@nixpkgs.nixlore.dev>
+In-Reply-To: <408578@nixpkgs.nixlore.dev>
+References: <408578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408583/commits/06b8eafa8ebc4137b6f794ba6ab786af2882a299
-X-GitHub-Login: rskew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408578#issuecomment-2889466207
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/logging-tree/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/logging-tree/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/logging-tree/default.nix b/pkgs/development/python-modules/logging-tree/default.nix
-new file mode 100644
-index 000000000000..884b0056f371
---- /dev/null
-+++ b/pkgs/development/python-modules/logging-tree/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  unittestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "logging-tree";
-+  version = "1.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "brandon-rhodes";
-+    repo = "logging_tree";
-+    tag = version;
-+    hash = "sha256-9MeCx708EUe5dmFkol+HISzdBX+yar1HjKIAwmg1msA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  pythonImportsCheck = [ "logging_tree" ];
-+
-+  meta = {
-+    description = "Debug Python logging problems by printing out the tree of handlers you have defined";
-+    homepage = "https://github.com/brandon-rhodes/logging_tree";
-+    license = [ lib.licenses.bsd2 ];
-+    maintainers = [ lib.maintainers.rskew ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b091dda03be..1318b805fd1d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8492,6 +8492,8 @@ self: super: with self; {
- 
-   logging-journald = callPackage ../development/python-modules/logging-journald { };
- 
-+  logging-tree = callPackage ../development/python-modules/logging-tree { };
-+
-   logical-unification = callPackage ../development/python-modules/logical-unification { };
- 
-   logilab-common = callPackage ../development/python-modules/logilab/common.nix {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408578`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml

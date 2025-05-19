@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] notmuch-mailmover: 0.6.0 -> 0.7.0
-Date: Mon, 19 May 2025 07:00:46 +0000
-Message-ID: <408063.merged.1747638046@nixpkgs.nixlore.dev>
-In-Reply-To: <408063@nixpkgs.nixlore.dev>
-References: <408063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wandb: 0.19.10 -> 0.19.11
+Date: Mon, 19 May 2025 08:34:39 +0000
+Message-ID: <408139.r2849903773@nixpkgs.nixlore.dev>
+In-Reply-To: <408139@nixpkgs.nixlore.dev>
+References: <408139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408063
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408139#pullrequestreview-2849903773
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f362501e322208638b6700b13be7628e11580842.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

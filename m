@@ -1,15 +1,27 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dependency-track: 4.12.7 -> 4.13.2
-Date: Mon, 19 May 2025 12:17:48 +0000
-Message-ID: <408692.merged.1747657068@nixpkgs.nixlore.dev>
-In-Reply-To: <408692@nixpkgs.nixlore.dev>
-References: <408692@nixpkgs.nixlore.dev>
+Subject: feature request: be able to specify cockpit extensions in `services.cockpit.packages`
+Date: Mon, 19 May 2025 12:18:13 +0000
+Message-ID: <408699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408692
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408699
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f9b1b35fbd88ba38f48616dae63d4d16295d0ddb.
+it would be useful if we could do something like this:
+```nix
+  services.cockpit = {
+    enable = true;
+    port = 9090;
+    openFirewall = true;
+    packages = with pkgs; [
+      cockpit-files
+    ];
+  };
+```
+this would be so that you would be able to declaratively install cockpit extensions, and also so that they can be installed globally instead of in each user's `~/.local/share/cockpit` directory
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/408699

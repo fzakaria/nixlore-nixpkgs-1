@@ -1,27 +1,23 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] katrain: init at v1.17.0
-Date: Mon, 19 May 2025 12:08:21 +0000
-Message-ID: <408590.rc2095563749@nixpkgs.nixlore.dev>
-In-Reply-To: <408590.patch.f641798a1a79@nixpkgs.nixlore.dev>
-References: <408590@nixpkgs.nixlore.dev> <408590.patch.f641798a1a79@nixpkgs.nixlore.dev>
+Subject: Re: copilot-language-server-fhs: Can't build on darwin
+Date: Mon, 19 May 2025 12:16:56 +0000
+Message-ID: <408666.c2890796512@nixpkgs.nixlore.dev>
+In-Reply-To: <408666@nixpkgs.nixlore.dev>
+References: <408666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590#discussion_r2095563749
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408666#issuecomment-2890796512
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffpyplayer/default.nix b/pkgs/development/python-modules/ffpyplayer/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  stdenv
-> +}:
-> +buildPythonPackage {
-> +  pname = "ffpyplayer";
-> +  version = "v4.5.2";
-> +  format = "wheel";
-> +
-> +  src = fetchurl {
+> Instead of asking me to build your `flake` repo
 
-I think it would be better to use the packages directly from their github: https://github.com/matham/ffpyplayer/releases/tag/v4.5.2
+It was my usual way of helping people debugging stuff on their systems, if they differ from my own. I can try to add more system types for my custom packages, but it will take some time, since I have to tweak a few things in my `flake.nix`.
+
+> what about trying to build a fork of nixpkgs?
+
+Not sure what you mean with this?
+
+I am always open for new ways of helping ppl :)

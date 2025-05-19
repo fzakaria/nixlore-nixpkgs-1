@@ -1,21 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.CopilotChat-nvim: add tiktoken dependency
-Date: Mon, 19 May 2025 13:16:16 +0000
-Message-ID: <408473.c2891001102@nixpkgs.nixlore.dev>
-In-Reply-To: <408473@nixpkgs.nixlore.dev>
-References: <408473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam: init at 0.10
+Date: Mon, 19 May 2025 13:35:23 +0000
+Message-ID: <408187.rc2095731680@nixpkgs.nixlore.dev>
+In-Reply-To: <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
+References: <408187@nixpkgs.nixlore.dev> <408187.patch.65888ccba939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408473#issuecomment-2891001102
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408187#discussion_r2095731680
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I have no idea what are we talking about due to English grammar understanding issues (I am not a native speaker)
+> diff --git a/pkgs/by-name/ge/geteduroam/package.nix b/pkgs/by-name/ge/geteduroam/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +
+> +    # copy notifcheck service
+> +    mkdir -p $out/lib/systemd/system/
+> +    cp -v systemd/user/geteduroam/* $out/lib/systemd/system/
+> +    substituteInPlace $out/lib/systemd/system/geteduroam-notifs.service \
+> +      --replace-fail \
+> +        "ExecStart=/usr/bin/geteduroam-notifcheck" \
+> +        "ExecStart=$out/bin/geteduroam-notifcheck"
 
-Np, we were agreeing we don't package optional deps here. The terms I used were more of describing dependencies in path of being consumed. 
-
-1. Upstream (Neovim plugin)
-2. Here (Packaging plugin)
-3. Downstream (Consumers of nixpkgs (nixcats,nixvim,nvf,etc))
+There are desktop file and icons in https://github.com/geteduroam/linux-app/tree/main/cmd/geteduroam-gui/resources/share which are not installed

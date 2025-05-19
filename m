@@ -1,35 +1,20 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.6-lqx1 -> 6.14.7-lqx1
-Date: Mon, 19 May 2025 12:31:33 +0000
-Message-ID: <408702.patch.48435eb30725@nixpkgs.nixlore.dev>
-In-Reply-To: <408702@nixpkgs.nixlore.dev>
-References: <408702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linuxKernel.kernels.linux_zen: 6.14.6-zen1 -> 6.14.7-zen1, linuxKernel.kernels.linux_lqx: 6.14.6-lqx1 -> 6.14.7-lqx1
+Date: Mon, 19 May 2025 12:31:42 +0000
+Message-ID: <408703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408702/commits/48435eb30725a2d1027190e7bd0de7c06c76db2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408703
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 190577598af2ee3e00ca35697f8fd8562130d28d)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408467.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 0dc474514e0a..de3cf27bfdd3 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -19,9 +19,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.14.6"; # lqx
-+      version = "6.14.7"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "0l2k4c1jv167dxx99r62anb1jwp4hz698z6ysdaagary103x8wk3"; # lqx
-+      sha256 = "0in1ymvnac9kic974r5sqkk730fm71d49q0cgzk7lj1ykd9jzxpp"; # lqx
-       isLqx = true;
-     };
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408703
+base-commit: 9fe036b6aba7ad3589fccfbfb04448783adabaf5

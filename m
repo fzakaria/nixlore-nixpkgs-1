@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vice-x128: 0-unstable-2025-05-08 -> 0-unstable-2025-05-16
-Date: Mon, 19 May 2025 23:22:24 +0000
-Message-ID: <408895.patch.c64cc694e430@nixpkgs.nixlore.dev>
-In-Reply-To: <408895@nixpkgs.nixlore.dev>
-References: <408895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
+Date: Mon, 19 May 2025 23:34:33 +0000
+Message-ID: <408893.c2892510889@nixpkgs.nixlore.dev>
+In-Reply-To: <408893@nixpkgs.nixlore.dev>
+References: <408893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408895/commits/c64cc694e430e33c2d2f0e5b5743b372dbd5e6f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408893#issuecomment-2892510889
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/vice.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/vice.nix b/pkgs/applications/emulators/libretro/cores/vice.nix
-index 7a97782a9443..56567ff86376 100644
---- a/pkgs/applications/emulators/libretro/cores/vice.nix
-+++ b/pkgs/applications/emulators/libretro/cores/vice.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "vice-${type}";
--  version = "0-unstable-2025-05-08";
-+  version = "0-unstable-2025-05-16";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vice-libretro";
--    rev = "5f094cfb57d1f656027a9d26bda681b6ecc46419";
--    hash = "sha256-XqWAh3e2Q/i7c8nxqDP+sJHGdYWCyqdk2pwJ+JPsdVk=";
-+    rev = "86bcfa8c4839236f70e31c656d220c074ff1dfb0";
-+    hash = "sha256-Dw+dY1IsR5cIzXa61bWO+2GhrYqgC2ASMjxQe2MVeco=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408893`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-mediapackagev2
+- python312Packages.mypy-boto3-mediapackagev2.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-mediapackagev2
+- python313Packages.mypy-boto3-mediapackagev2.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

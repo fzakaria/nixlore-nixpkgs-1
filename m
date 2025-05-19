@@ -1,20 +1,26 @@
-From: "dstengele" <dstengele@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zeronsd: fix acl permissions
-Date: Sat, 17 May 2025 11:46:34 +0000
-Message-ID: <391231.r2848258121@nixpkgs.nixlore.dev>
-In-Reply-To: <391231@nixpkgs.nixlore.dev>
-References: <391231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kanidm: fix unixd config v2 support
+Date: Mon, 19 May 2025 15:38:49 +0000
+Message-ID: <391085.rc2096017107@nixpkgs.nixlore.dev>
+In-Reply-To: <391085.patch.0923c8012183@nixpkgs.nixlore.dev>
+References: <391085@nixpkgs.nixlore.dev> <391085.patch.0923c8012183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391231#pullrequestreview-2848258121
-X-GitHub-Login: dstengele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391085#discussion_r2096017107
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -383,8 +378,9 @@ in
+>        };
+>        description = ''
+>          Configure Kanidm unix daemon.
+> -        See [the documentation](https://kanidm.github.io/kanidm/stable/integrations/pam_and_nsswitch.html#the-unix-daemon)
+> -        and [example configuration](https://github.com/kanidm/kanidm/blob/master/examples/unixd)
+> +        See [the documentation](https://kanidm.github.io/kanidm/stable/integrations/pam_and_nsswitch.html#the-unix-daemon),
+> +        [example configuration](https://github.com/kanidm/kanidm/blob/master/examples/unixd)
+> +        and the [source](https://github.com/kanidm/kanidm/blob/master/unix_integration/resolver/src/unix_config.rs)
 
-I had to read up on the mask parameter for ACLs, but according to the [docs](https://man7.org/linux/man-pages/man5/acl.5.html#ACL_TEXT_FORMS:~:text=tag%20type%20ACL_GROUP%29.-,mask,-A%20mask%20ACL) this should fix the issue. LGTM.
-I have to say though that I don't actively use Zerotier anymore since I switched to Tailscale.
-
-Reviewed-by: dstengele <dstengele@users.noreply.github.com>
+This link is dead. They moved the files around.

@@ -1,19 +1,15 @@
-From: "szkiba" <szkiba@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 0.19.2 -> 0.20.1
-Date: Mon, 19 May 2025 08:03:54 +0000
-Message-ID: <408637.r2849811256@nixpkgs.nixlore.dev>
-In-Reply-To: <408637@nixpkgs.nixlore.dev>
-References: <408637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot3-mono: fix compile error with mono 6.14
+Date: Mon, 19 May 2025 08:06:59 +0000
+Message-ID: <408559.c2890045747@nixpkgs.nixlore.dev>
+In-Reply-To: <408559@nixpkgs.nixlore.dev>
+References: <408559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408637#pullrequestreview-2849811256
-X-GitHub-Login: szkiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408559#issuecomment-2890045747
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: szkiba <szkiba@users.noreply.github.com>
+Would you mind vendoring the patch until this is integrated upstream? We cannot guarantee that the PR won't be forced pushed.

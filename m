@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.pvr-hdhomerun: 21.0.1 -> 21.0.2
-Date: Mon, 19 May 2025 23:13:41 +0000
-Message-ID: <408665.merged.1747696421@nixpkgs.nixlore.dev>
-In-Reply-To: <408665@nixpkgs.nixlore.dev>
-References: <408665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luv: fix `installCheckPhase` on Darwin
+Date: Mon, 19 May 2025 23:50:53 +0000
+Message-ID: <408569.c2892528790@nixpkgs.nixlore.dev>
+In-Reply-To: <408569@nixpkgs.nixlore.dev>
+References: <408569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408665
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408569#issuecomment-2892528790
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 773e5ce5fa399a57134a48c58ce416ccdfd804db.
+Thanks for the pointer. I forgot to try `luajitPackages.luv` which is why I missed the tty tests. I updated the patch to remove the failing case in the `tty normal` test.

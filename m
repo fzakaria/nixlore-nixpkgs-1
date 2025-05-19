@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xk6: 0.19.2 -> 0.20.1
-Date: Mon, 19 May 2025 07:48:03 +0000
-Message-ID: <408637.patch.4aafbce5765e@nixpkgs.nixlore.dev>
-In-Reply-To: <408637@nixpkgs.nixlore.dev>
-References: <408637@nixpkgs.nixlore.dev>
+Subject: Re: `nixosTests.installer.simpleUefiSystemdBoot` fails on darwin
+Date: Mon, 19 May 2025 07:50:02 +0000
+Message-ID: <408618.c2889982685@nixpkgs.nixlore.dev>
+In-Reply-To: <408618@nixpkgs.nixlore.dev>
+References: <408618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408637/commits/4aafbce5765e623883f43d2f00895450ca4258a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408618#issuecomment-2889982685
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xk6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have no idea what is or isn't substituted. That could be part of what happened, or it could be that a remote builder did a fallback build or had a negative cache entry. Basically whenever you have multiple stores interacting in a build, you have opportunities for frankenbuilds.
 
-diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
-index 95969856fa4d..19ea1a1e4499 100644
---- a/pkgs/by-name/xk/xk6/package.nix
-+++ b/pkgs/by-name/xk/xk6/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "xk6";
--  version = "0.19.2";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "xk6";
-     tag = "v${version}";
--    hash = "sha256-yDPF53hmKvUZB9tu6s20jSDfXKyahkpJ8t6lmz6WzvQ=";
-+    hash = "sha256-RVuHGvoXQ9tAUEYTGK03Qjkgl3WCbFqbqt2rkPP6MYs=";
-   };
- 
-   vendorHash = null;
+As for this error, all I really know is that others have shown this kind of thing to happen with `closureInfo` in situations they've had.
+
+The Nixpkgs version only affects what `.drv`s are generated. The frankenbuild hypothesis is only about the effects of an impurity that is caused by a derivation, not an impurity caused by evaluation, resulting in distinct `.drv`s. The latter would tend to cause distinct builds as the input-addressed output hashes are different. Although that doesn't preclude the additional existence of build level impurities, it would not be the cause of this particular error.

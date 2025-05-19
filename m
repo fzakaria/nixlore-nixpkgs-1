@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.xdebug: 3.4.2 -> 3.4.3
-Date: Mon, 19 May 2025 06:01:26 +0000
-Message-ID: <408575.merged.1747634486@nixpkgs.nixlore.dev>
-In-Reply-To: <408575@nixpkgs.nixlore.dev>
-References: <408575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qt6Packages.qgpgme: mark broken on Darwin
+Date: Mon, 19 May 2025 06:03:49 +0000
+Message-ID: <408608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408575
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c970222744b6dbdede95871d836b4d0103fefbf7.
+Bot-based backport to `release-25.05`, triggered by a label in #407651.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408608
+base-commit: a1ddb5de1940c2c62f8c52bb7c543a47cda78d12

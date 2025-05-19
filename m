@@ -1,59 +1,37 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfs mount failure on nixos 25.05 & 25.05 live cd
-Date: Mon, 19 May 2025 12:46:07 +0000
-Message-ID: <408631.c2890882179@nixpkgs.nixlore.dev>
-In-Reply-To: <408631@nixpkgs.nixlore.dev>
-References: <408631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-manager: add a test to track upstream's packaging
+Date: Mon, 19 May 2025 12:46:18 +0000
+Message-ID: <408653.rc2095634142@nixpkgs.nixlore.dev>
+In-Reply-To: <408653.rc2095399096@nixpkgs.nixlore.dev>
+References: <408653@nixpkgs.nixlore.dev> <408653.rc2095399096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408631#issuecomment-2890882179
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408653#discussion_r2095634142
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added "nofail" flag and disabled services depending on this volume.
+> diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
+> @@ -79,8 +79,27 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +        Otherwise we might have to modify ours accordingly.
+> +        This is a fixed-output derivation triggered by version bumps.
+> +      */
+> +      upstreamPackaging =
+> +        runCommand "home-manager-${finalAttrs.version}.nix"
+> +          {
+> +            outputHashMode = "recursive";
+> +            outputHash = "sha256-O290IaZj50YwuCPtzyeAK9pMSseZpBwgXHG/lpVfzFY=";
 
-nix 25.05 beta
+> Where is this hash coming from?!
 
-```
-$ btrfs fi show
-...
-warning, device 2 is missing
-warning, device 1 is missing
-ERROR: cannot read chunk root
+This is the hash of https://github.com/nix-community/home-manager/blob/master/home-manager/default.nix.
 
-Label: 'HDDPool-data'  uuid: ...
-        Total devices 3 FS bytes used 9.72TiB
-        devid    3 size 10.91TiB used 6.64TiB path /dev/sdd
-        *** Some devices missing
-```
+> Should it be updated from time to time?
 
-```
-$ sudo dmesg|grep BTRFS
-[   12.090369] BTRFS: device label HDDPool-data devid 3 transid 1372764 /dev/sde (8:64) scanned by btrfs (208)
-[   12.090565] BTRFS: device label Rescue3 devid 1 transid 229796 /dev/sdb (8:16) scanned by btrfs (208)
-[   12.090765] BTRFS: device label Rescue3 devid 2 transid 229796 /dev/sdf (8:80) scanned by btrfs (208)
-```
-devid 1 2 missing in dmesg
+Yes! It forms a fixed-output derivation that will fail (by design) as soon as https://github.com/nix-community/home-manager/blob/master/home-manager/default.nix is changed upstream, which serves as an indicator that we should probably change the `package.nix` in here as well. I think it is maintainable because:
+- this is from `passthru.tests` so it would not fail the original package, and
+- from [the history](https://github.com/nix-community/home-manager/commits/master/home-manager/default.nix) it doesn't change very often so we don't actually need to update the hash too frequently.
 
-nixos24.11
-
-```
-
-Label: 'HDDPool-data'  uuid: ...
-	Total devices 3 FS bytes used 9.72TiB
-	devid    1 size 9.09TiB used 6.48TiB path /dev/sdc
-	devid    2 size 9.09TiB used 6.48TiB path /dev/sdf
-	devid    3 size 10.91TiB used 6.64TiB path /dev/sdd
-```
-
-```
-
-user@nixnas ~> sudo dmesg|grep BTRFS
-[   12.841557] BTRFS: device label HDDPool-data devid 2 transid 1372764 /dev/sdc (8:32) scanned by btrfs (210)
-[   12.841735] BTRFS: device label HDDPool-data devid 3 transid 1372764 /dev/sde (8:64) scanned by btrfs (210)
-[   12.841897] BTRFS: device label HDDPool-data devid 1 transid 1372764 /dev/sdd (8:48) scanned by btrfs (210)
-[   12.842054] BTRFS: device label Rescue3 devid 1 transid 229796 /dev/sdb (8:16) scanned by btrfs (210)
-[   12.842261] BTRFS: device label Rescue3 devid 2 transid 229796 /dev/sdf (8:80) scanned by btrfs (210)
-```
+Still, maybe this is too radical? If so, I am willing to remove this test.

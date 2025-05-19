@@ -1,29 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GsakuL" <GsakuL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
-Date: Mon, 19 May 2025 09:32:23 +0000
-Message-ID: <408413.rc2095283650@nixpkgs.nixlore.dev>
-In-Reply-To: <408413.patch.c399ae314493@nixpkgs.nixlore.dev>
-References: <408413@nixpkgs.nixlore.dev> <408413.patch.c399ae314493@nixpkgs.nixlore.dev>
+Subject: Re: render/ui problems with Librewolf
+Date: Mon, 19 May 2025 09:34:32 +0000
+Message-ID: <408400.c2890333336@nixpkgs.nixlore.dev>
+In-Reply-To: <408400@nixpkgs.nixlore.dev>
+References: <408400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#discussion_r2095283650
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408400#issuecomment-2890333336
+X-GitHub-Login: GsakuL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    bash
-> +    gtk3
-> +  ];
-> +
-> +  # dbus is called by pydbus. pipewire is unused (it uses pactl, which goes through pulse compatibility layer of pipewire).
+i checked out the other issue, without updating my flake/config:
+- using ` thunderbin-bin` lets me open Thunderbird menu
+- but using ` librewolf-bin` still has the exact same issues
+  - and it even closed/removed all tabs in all windows except the pinned ones
 
-```suggestion
-  # Check src/utils/dependencies.py
-```
+this leads me to believe, its indeed unrelated, and possibly a problem with the app itself (and not window/displaymanager related) be it Librewolf or the Firefox codebase.
+I.e. something got refactored/changed, and it messed up the profile - but that does not really explain why it "fixes" itslef if going back far enough, until it breaks again.
+
+I did not have time yet to try to reset my librewolf default profile. I'd need to go back and backup the extensions (to avoid broken extension-folders) and potentially other stuff that is not nix-/dotfile-configurable

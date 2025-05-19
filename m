@@ -1,29 +1,29 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.aiohttp-sse-client: init at 0.2.1
-Date: Mon, 19 May 2025 18:06:03 +0000
-Message-ID: <408816.patch.241245c764d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.home-connect-async: init at 0.8.2
+Date: Mon, 19 May 2025 18:06:04 +0000
+Message-ID: <408816.patch.06edb5eb1564@nixpkgs.nixlore.dev>
 In-Reply-To: <408816@nixpkgs.nixlore.dev>
 References: <408816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/241245c764d5e7a6a085209db95ca42fa805f7f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408816/commits/06edb5eb15644ed368daad5adfe380ac10fe17b3
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aiohttp-sse-client/default.nix            | 50 +++++++++++++++++++
+ .../home-connect-async/default.nix            | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-sse-client/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/home-connect-async/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-sse-client/default.nix b/pkgs/development/python-modules/aiohttp-sse-client/default.nix
+diff --git a/pkgs/development/python-modules/home-connect-async/default.nix b/pkgs/development/python-modules/home-connect-async/default.nix
 new file mode 100644
-index 000000000000..c5812c22c870
+index 000000000000..dec2083d0248
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-sse-client/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/home-connect-async/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,25 +31,22 @@ index 000000000000..c5812c22c870
 +  setuptools,
 +  wheel,
 +  aiohttp,
-+  attrs,
-+  multidict,
-+  yarl,
++  aiohttp-sse-client,
++  charset-normalizer,
++  dataclasses-json,
++  oauth2-client,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp-sse-client";
-+  version = "0.2.1";
++  pname = "home-connect-async";
++  version = "0.8.2";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-UATiknFiSvWGFY3HFmywaHp6WZeqtbgI9LU0AOG3Ljs=";
++    pname = "home_connect_async";
++    inherit version;
++    hash = "sha256-npVMEiwclKr9HR2M03GNkyJULeLEE9BAnIw8Zoy98nQ=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "pytest-runner" ""
-+  '';
 +
 +  build-system = [
 +    setuptools
@@ -58,32 +55,33 @@ index 000000000000..c5812c22c870
 +
 +  dependencies = [
 +    aiohttp
-+    attrs
-+    multidict
-+    yarl
++    aiohttp-sse-client
++    charset-normalizer
++    dataclasses-json
++    oauth2-client
 +  ];
 +
 +  pythonImportsCheck = [
-+    "aiohttp_sse_client"
++    "home_connect_async"
 +  ];
 +
 +  meta = {
-+    description = "A Server-Sent Event python client base on aiohttp";
-+    homepage = "https://pypi.org/project/aiohttp-sse-client/";
-+    license = lib.licenses.asl20;
++    description = "Async SDK for BSH Home Connect API";
++    homepage = "https://pypi.org/project/home-connect-async";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kranzes ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e453da4382ed..3ab8a8b3658c 100644
+index 3ab8a8b3658c..4d67e5e32e0d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -317,6 +317,8 @@ self: super: with self; {
+@@ -6390,6 +6390,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/home-assistant-chip-wheels { }
+   );
  
-   aiohttp-sse = callPackage ../development/python-modules/aiohttp-sse { };
- 
-+  aiohttp-sse-client = callPackage ../development/python-modules/aiohttp-sse-client { };
++  home-connect-async = callPackage ../development/python-modules/home-connect-async { };
 +
-   aiohttp-sse-client2 = callPackage ../development/python-modules/aiohttp-sse-client2 { };
+   homeassistant-stubs = callPackage ../servers/home-assistant/stubs.nix { };
  
-   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
+   homeconnect = callPackage ../development/python-modules/homeconnect { };

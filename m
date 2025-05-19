@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] azure-cli-extensions.k8s-runtime: 1.0.4 -> 2.0.0
-Date: Mon, 19 May 2025 06:42:51 +0000
-Message-ID: <408616.patch.fd77d2986eaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] azure-cli-extensions.nsp: 1.0.0b3 -> 1.0.0
+Date: Mon, 19 May 2025 06:42:52 +0000
+Message-ID: <408616.patch.ffbdca4fa4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <408616@nixpkgs.nixlore.dev>
 References: <408616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408616/commits/fd77d2986eaad1da8cb3bf49dffcb015c4447720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408616/commits/ffbdca4fa4cd6406946e35727db4f11c12ab3069
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 1eb55d41bac0..9bbb801304b4 100644
+index 9bbb801304b4..f248e0be9fa2 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -596,9 +596,9 @@
+@@ -771,9 +771,9 @@
    },
-   "k8s-runtime": {
-     "pname": "k8s-runtime",
--    "version": "1.0.4",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_runtime-1.0.4-py3-none-any.whl",
--    "hash": "sha256-ruLTAI2BjXg0IUnm8dLHkiq7vkPzI9UebNWMc7HGezo=",
-+    "version": "2.0.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_runtime-2.0.0-py3-none-any.whl",
-+    "hash": "sha256-SSW6qtKarGtCPsi88PWG4IWX5YzTQ9WoyNqiKbx8mok=",
-     "description": "Microsoft Azure Command-Line Tools K8sRuntime Extension"
+   "nsp": {
+     "pname": "nsp",
+-    "version": "1.0.0b3",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/nsp-1.0.0b3-py3-none-any.whl",
+-    "hash": "sha256-Nsxf4BMEWkvx5od7YsLwQLZdULc5glwtcDC7qClx5T8=",
++    "version": "1.0.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/nsp-1.0.0-py3-none-any.whl",
++    "hash": "sha256-nlRya9v8U6q/sjGV5XNgsSLDBeVPPSF/to4KIvvckvE=",
+     "description": "Microsoft Azure Command-Line Tools Nsp Extension"
    },
-   "kusto": {
+   "offazure": {

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Mon, 19 May 2025 18:47:15 +0000
-Message-ID: <402320.merged.1747680435@nixpkgs.nixlore.dev>
-In-Reply-To: <402320@nixpkgs.nixlore.dev>
-References: <402320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
+Date: Mon, 19 May 2025 22:17:48 +0000
+Message-ID: <402112.c2892413623@nixpkgs.nixlore.dev>
+In-Reply-To: <402112@nixpkgs.nixlore.dev>
+References: <402112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2892413623
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7546e3a39561845dd79cf467e01c4a656a02540.
+@SuperSandro2000 Sorry about the delay, just addressed the last of your feedback! Ty again for the review

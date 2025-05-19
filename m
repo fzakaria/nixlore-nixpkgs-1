@@ -1,67 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pystatgrab: disable tests on darwin (seg fault)
-Date: Mon, 19 May 2025 20:48:06 +0000
-Message-ID: <408860.patch.9943b7280719@nixpkgs.nixlore.dev>
-In-Reply-To: <408860@nixpkgs.nixlore.dev>
-References: <408860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.72.0 -> 2.73.0
+Date: Mon, 19 May 2025 20:49:59 +0000
+Message-ID: <408847.r2851966678@nixpkgs.nixlore.dev>
+In-Reply-To: <408847@nixpkgs.nixlore.dev>
+References: <408847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408860/commits/9943b72807196b1ec7eee942adc010fbabd4cf44
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408847#pullrequestreview-2851966678
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pystatgrab/default.nix          | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pystatgrab/default.nix b/pkgs/development/python-modules/pystatgrab/default.nix
-index 620552507729..904de7a783ca 100644
---- a/pkgs/development/python-modules/pystatgrab/default.nix
-+++ b/pkgs/development/python-modules/pystatgrab/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   cython,
-   fetchFromGitHub,
-@@ -8,7 +9,6 @@
-   pythonOlder,
-   setuptools,
-   unittestCheckHook,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-@@ -25,24 +25,22 @@ buildPythonPackage rec {
-     hash = "sha256-0FDhkIK8jy3/SFmCzrl9l4RTeIKDjO0o5UoODx6Wnfs=";
-   };
- 
--  build-system = [
--    setuptools
--    wheel
--  ];
-+  build-system = [ setuptools ];
- 
-   nativeBuildInputs = [
-     cython
-     pkg-config
-   ];
- 
--  buildInputs = [
--    libstatgrab
--  ];
-+  buildInputs = [ libstatgrab ];
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   pythonImportsCheck = [ "statgrab" ];
- 
-+  # Tests don't work on darwin due to seg fault
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-   meta = with lib; {
-     description = "Python bindings for libstatgrab";
-     homepage = "https://github.com/libstatgrab/pystatgrab";
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

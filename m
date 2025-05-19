@@ -1,46 +1,106 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencsg: 1.7.0 -> 1.8.1
-Date: Mon, 19 May 2025 20:35:07 +0000
-Message-ID: <408854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencsg: 1.7.0 -> 1.8.1
+Date: Mon, 19 May 2025 20:35:08 +0000
+Message-ID: <408854.patch.748d64c23c97@nixpkgs.nixlore.dev>
+In-Reply-To: <408854@nixpkgs.nixlore.dev>
+References: <408854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408854/commits/748d64c23c97816964cedbfa348c55a6a79bac3e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/opencsg/default.nix | 30 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 14 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408854
-base-commit: b91b532f82871f6456f19f8d94b58136a5a80ed3
+diff --git a/pkgs/development/libraries/opencsg/default.nix b/pkgs/development/libraries/opencsg/default.nix
+index df7ef53e02f5..160398456550 100644
+--- a/pkgs/development/libraries/opencsg/default.nix
++++ b/pkgs/development/libraries/opencsg/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  cmake,
+   libGLU,
+   libGL,
+   libglut,
+@@ -9,19 +10,19 @@
+   libXmu,
+   libXext,
+   libX11,
+-  qmake,
+   fixDarwinDylibNames,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "1.7.0";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "opencsg";
++  version = "1.8.1";
++
+   src = fetchurl {
+-    url = "http://www.opencsg.org/OpenCSG-${version}.tar.gz";
+-    hash = "sha256-uJLezIGp5nwsTSXFOZ1XbY93w7DAUmBgZ0MkPIZTnfg=";
++    url = "http://www.opencsg.org/OpenCSG-${finalAttrs.version}.tar.gz";
++    hash = "sha256-r8wASontO8R4qeS6ObIPPVibJOI+J1tzg/kaWQ1NV8U=";
+   };
+ 
+-  nativeBuildInputs = [ qmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+   buildInputs =
+     [ glew ]
+@@ -36,14 +37,9 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
+-  preConfigure = ''
+-    rm example/Makefile src/Makefile
+-    qmakeFlags=("''${qmakeFlags[@]}" "INSTALLDIR=$out")
+-  '';
+-
+   postInstall =
+     ''
+-      install -D copying.txt "$out/share/doc/opencsg/copying.txt"
++      install -D ../copying.txt "$out/share/doc/opencsg/copying.txt"
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications
+@@ -61,12 +57,12 @@ stdenv.mkDerivation rec {
+       $app
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Constructive Solid Geometry library";
+     mainProgram = "opencsgexample";
+     homepage = "http://www.opencsg.org/";
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.raskin ];
+-    license = licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.raskin ];
++    license = lib.licenses.gpl2Plus;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e36badfce8b..78aad68d49b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9202,9 +9202,7 @@ with pkgs;
+     };
+   };
+ 
+-  opencsg = callPackage ../development/libraries/opencsg {
+-    inherit (qt5) qmake;
+-  };
++  opencsg = callPackage ../development/libraries/opencsg { };
+ 
+   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
+     pythonPackages = python3Packages;

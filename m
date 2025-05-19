@@ -1,15 +1,71 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coulomb: init at 0.6.1
-Date: Sun, 18 May 2025 04:22:11 +0000
-Message-ID: <396789.closed.1747542131@nixpkgs.nixlore.dev>
-In-Reply-To: <396789@nixpkgs.nixlore.dev>
-References: <396789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.pysigma: 0.11.19 -> 0.11.23
+Date: Mon, 19 May 2025 22:33:03 +0000
+Message-ID: <396771.c2892434324@nixpkgs.nixlore.dev>
+In-Reply-To: <396771@nixpkgs.nixlore.dev>
+References: <396771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396789
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396771#issuecomment-2892434324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396771`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- python312Packages.pysigma
+- python312Packages.pysigma-backend-elasticsearch
+- python312Packages.pysigma-backend-elasticsearch.dist
+- python312Packages.pysigma-backend-insightidr
+- python312Packages.pysigma-backend-insightidr.dist
+- python312Packages.pysigma-backend-loki
+- python312Packages.pysigma-backend-loki.dist
+- python312Packages.pysigma-backend-opensearch
+- python312Packages.pysigma-backend-opensearch.dist
+- python312Packages.pysigma-backend-qradar
+- python312Packages.pysigma-backend-qradar.dist
+- python312Packages.pysigma-backend-splunk
+- python312Packages.pysigma-backend-splunk.dist
+- python312Packages.pysigma-backend-sqlite
+- python312Packages.pysigma-backend-sqlite.dist
+- python312Packages.pysigma-pipeline-crowdstrike
+- python312Packages.pysigma-pipeline-crowdstrike.dist
+- python312Packages.pysigma-pipeline-sysmon
+- python312Packages.pysigma-pipeline-sysmon.dist
+- python312Packages.pysigma-pipeline-windows
+- python312Packages.pysigma-pipeline-windows.dist
+- python312Packages.pysigma.dist
+- python313Packages.pysigma
+- python313Packages.pysigma-backend-elasticsearch
+- python313Packages.pysigma-backend-elasticsearch.dist
+- python313Packages.pysigma-backend-insightidr
+- python313Packages.pysigma-backend-insightidr.dist
+- python313Packages.pysigma-backend-loki
+- python313Packages.pysigma-backend-loki.dist
+- python313Packages.pysigma-backend-opensearch
+- python313Packages.pysigma-backend-opensearch.dist
+- python313Packages.pysigma-backend-qradar
+- python313Packages.pysigma-backend-qradar.dist
+- python313Packages.pysigma-backend-splunk
+- python313Packages.pysigma-backend-splunk.dist
+- python313Packages.pysigma-backend-sqlite
+- python313Packages.pysigma-backend-sqlite.dist
+- python313Packages.pysigma-pipeline-crowdstrike
+- python313Packages.pysigma-pipeline-crowdstrike.dist
+- python313Packages.pysigma-pipeline-sysmon
+- python313Packages.pysigma-pipeline-sysmon.dist
+- python313Packages.pysigma-pipeline-windows
+- python313Packages.pysigma-pipeline-windows.dist
+- python313Packages.pysigma.dist
+- sigma-cli
+- sigma-cli.dist

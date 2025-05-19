@@ -1,50 +1,127 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luv: fix `installCheckPhase` on Darwin
-Date: Mon, 19 May 2025 01:50:36 +0000
-Message-ID: <408569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luv: fix `installCheckPhase` on Darwin
+Date: Mon, 19 May 2025 01:50:37 +0000
+Message-ID: <408569.patch.d58e5041de83@nixpkgs.nixlore.dev>
+In-Reply-To: <408569@nixpkgs.nixlore.dev>
+References: <408569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408569/commits/d58e5041de83a3af4ae733837445fb0bc331c60a
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #408528.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/lua-modules/luv/default.nix  | 18 ++++++++++-
+ .../luv/disable-failing-darwin-tests.patch    | 19 ++++++++++++
+ .../luv/disable-failing-tests.patch           | 30 +++++++++++++++++++
+ 3 files changed, 66 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/lua-modules/luv/disable-failing-darwin-tests.patch
+ create mode 100644 pkgs/development/lua-modules/luv/disable-failing-tests.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@stasjok
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408569
-base-commit: e3ec74c6cc9f8e0d79fd163f3d1015a1aeda7628
+diff --git a/pkgs/development/lua-modules/luv/default.nix b/pkgs/development/lua-modules/luv/default.nix
+index 61de3da4c359..e0390b47a788 100644
+--- a/pkgs/development/lua-modules/luv/default.nix
++++ b/pkgs/development/lua-modules/luv/default.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildLuarocksPackage,
+   cmake,
+@@ -28,6 +29,18 @@ buildLuarocksPackage rec {
+     rm -rf deps/lua deps/luajit deps/libuv
+   '';
+ 
++  patches =
++    [
++      # Fails with "Uncaught Error: ./tests/test-dns.lua:164: assertion failed!"
++      # and "./tests/test-tty.lua:19: bad argument #1 to 'is_readable' (Expected
++      # uv_stream userdata)"
++      ./disable-failing-tests.patch
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Fails with "Uncaught Error: ./tests/test-udp.lua:261: EHOSTUNREACH"
++      ./disable-failing-darwin-tests.patch
++    ];
++
+   buildInputs = [ libuv ];
+   nativeBuildInputs = [ cmake ];
+ 
+@@ -56,10 +69,13 @@ buildLuarocksPackage rec {
+     EOF
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    rm tests/test-{dns,thread,tty}.lua
++    runHook preInstallCheck
+     luarocks test
++    runHook postInstallCheck
+   '';
+ 
+   disabled = luaOlder "5.1";
+diff --git a/pkgs/development/lua-modules/luv/disable-failing-darwin-tests.patch b/pkgs/development/lua-modules/luv/disable-failing-darwin-tests.patch
+new file mode 100644
+index 000000000000..d87902458b41
+--- /dev/null
++++ b/pkgs/development/lua-modules/luv/disable-failing-darwin-tests.patch
+@@ -0,0 +1,19 @@
++diff --git a/tests/test-udp.lua b/tests/test-udp.lua
++index bd0f46d..e4542b4 100644
++--- a/tests/test-udp.lua
+++++ b/tests/test-udp.lua
++@@ -280,14 +280,6 @@ return require('lib/tap')(function (test)
++   -- same check for skipping the ipv6 test; we just expanded it to
++   -- the ipv4 test as well.
++   local function has_external_interface(uv, family)
++-    local addresses = assert(uv.interface_addresses())
++-    for _, vals in pairs(addresses) do
++-      for _, info in ipairs(vals) do
++-        if (not family or info.family == family) and not info.internal then
++-          return true
++-        end
++-      end
++-    end
++     return false
++   end
++ 
+diff --git a/pkgs/development/lua-modules/luv/disable-failing-tests.patch b/pkgs/development/lua-modules/luv/disable-failing-tests.patch
+new file mode 100644
+index 000000000000..14ae9fd94412
+--- /dev/null
++++ b/pkgs/development/lua-modules/luv/disable-failing-tests.patch
+@@ -0,0 +1,30 @@
++diff --git a/tests/test-dns.lua b/tests/test-dns.lua
++index 894220b..0763b36 100644
++--- a/tests/test-dns.lua
+++++ b/tests/test-dns.lua
++@@ -161,7 +161,6 @@ return require('lib/tap')(function (test)
++       p{err=err,hostname=hostname,service=service}
++       assert(not err, err)
++       assert(hostname)
++-      assert(service == "http")
++     end)))
++   end)
++ 
++diff --git a/tests/test-tty.lua b/tests/test-tty.lua
++index 165e58d..11368df 100644
++--- a/tests/test-tty.lua
+++++ b/tests/test-tty.lua
++@@ -13,13 +13,10 @@ end
++ return require('lib/tap')(function (test)
++ 
++   test("tty normal", function (print, p, expect, uv)
++-    local stdin = uv.new_tty(0, true)
++     local stdout = uv.new_tty(1, false)
++ 
++-    assert(uv.is_readable(stdin))
++     assert(uv.is_writable(stdout))
++ 
++-    uv.close(stdin)
++     uv.close(stdout)
++   end)
++ 

@@ -1,48 +1,79 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: rm empty inherit
-Date: Mon, 19 May 2025 02:57:26 +0000
-Message-ID: <408584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: rm empty inherit
+Date: Mon, 19 May 2025 02:57:27 +0000
+Message-ID: <408584.patch.43ce4eae1b65@nixpkgs.nixlore.dev>
+In-Reply-To: <408584@nixpkgs.nixlore.dev>
+References: <408584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408584/commits/43ce4eae1b653c2b1a984a417d82e87174c38f68
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will trigger a warning in nixd, and it's not necessary anyway.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/geany/with-vte.nix   | 12 +++++++++++-
+ pkgs/by-name/rp/rpcemu/package.nix             |  4 +---
+ pkgs/desktops/mate/caja/with-extensions.nix    |  2 +-
+ pkgs/desktops/mate/mate-panel/with-applets.nix |  2 +-
+ 4 files changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408584
-base-commit: 0af56790bbb9c45fb86554bb153710fb2e25de17
+diff --git a/pkgs/applications/editors/geany/with-vte.nix b/pkgs/applications/editors/geany/with-vte.nix
+index c896cb8df25e..30a7862e5c66 100644
+--- a/pkgs/applications/editors/geany/with-vte.nix
++++ b/pkgs/applications/editors/geany/with-vte.nix
+@@ -24,5 +24,15 @@ symlinkJoin {
+       --prefix LD_LIBRARY_PATH : ${vte}/lib
+   '';
+ 
+-  inherit (geany.meta) ;
++  meta = {
++    inherit (geany.meta)
++      description
++      longDescription
++      homepage
++      license
++      maintainers
++      platforms
++      mainProgram
++      ;
++  };
+ }
+diff --git a/pkgs/by-name/rp/rpcemu/package.nix b/pkgs/by-name/rp/rpcemu/package.nix
+index 390dc873b913..aa6c5e4f9d89 100644
+--- a/pkgs/by-name/rp/rpcemu/package.nix
++++ b/pkgs/by-name/rp/rpcemu/package.nix
+@@ -59,9 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+       using them with RPCEmu.
+     '';
+     license = lib.licenses.gpl2Plus;
+-    maintainers = builtins.attrValues {
+-      inherit (lib.maintainers) ;
+-    };
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+   };
+ })
+diff --git a/pkgs/desktops/mate/caja/with-extensions.nix b/pkgs/desktops/mate/caja/with-extensions.nix
+index b3ccc7c00c35..6c1e7c873174 100644
+--- a/pkgs/desktops/mate/caja/with-extensions.nix
++++ b/pkgs/desktops/mate/caja/with-extensions.nix
+@@ -63,5 +63,5 @@ stdenv.mkDerivation {
+     )
+   '';
+ 
+-  inherit (caja.meta) ;
++  inherit (caja) meta;
+ }
+diff --git a/pkgs/desktops/mate/mate-panel/with-applets.nix b/pkgs/desktops/mate/mate-panel/with-applets.nix
+index 422f60e5d84c..98aa4ecd39ea 100644
+--- a/pkgs/desktops/mate/mate-panel/with-applets.nix
++++ b/pkgs/desktops/mate/mate-panel/with-applets.nix
+@@ -62,5 +62,5 @@ stdenv.mkDerivation {
+     )
+   '';
+ 
+-  inherit (mate-panel.meta) ;
++  inherit (mate-panel) meta;
+ }

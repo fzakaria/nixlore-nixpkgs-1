@@ -1,47 +1,54 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wealthfolio: 1.0.24 -> 1.1.0
-Date: Mon, 19 May 2025 07:43:56 +0000
-Message-ID: <408636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wealthfolio: 1.0.24 -> 1.1.0
+Date: Mon, 19 May 2025 07:43:57 +0000
+Message-ID: <408636.patch.c5d1a6c51908@nixpkgs.nixlore.dev>
+In-Reply-To: <408636@nixpkgs.nixlore.dev>
+References: <408636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408636/commits/c5d1a6c51908868dc6ef59b1efdf6f92c1b6bb80
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/afadil/wealthfolio/releases/tag/v1.1.0
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wealthfolio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408636
-base-commit: b9194dda1cda2fb6516fcbad421730d09020e0c0
+diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
+index c7ce95234a5a..d0891565c790 100644
+--- a/pkgs/by-name/we/wealthfolio/package.nix
++++ b/pkgs/by-name/we/wealthfolio/package.nix
+@@ -18,18 +18,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wealthfolio";
+-  version = "1.0.24";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "afadil";
+     repo = "wealthfolio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-3EuZXP4CTUcc9tlIdfAQfvwK5RZXcBe/8YkyjL/ZOVg=";
++    hash = "sha256-GDIZML/Hr491wzfxsKDEdR7JhZHsW4XvbfbvukPags4=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-0mjflUoqVJzshgpmyk32+Br61nkvcSjmjN7nf+7ZXJE=";
++    hash = "sha256-yrSZ84IOm6v5Vk2AsAoijAtGBVXvVMbCgiiuuFvr1mA=";
+   };
+ 
+   cargoRoot = "src-tauri";
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
+-    hash = "sha256-QFIDiuoT4J4pv1VrU5twrcb9Eqo77bgsWQl1DURpghE=";
++    hash = "sha256-b9aqKMRkBvGsAs5sxWwKJ3ApGMN9r9Je4BRgx303Yn4=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,12 +1,12 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picture-of-the-day: init at 1.4.3
-Date: Mon, 19 May 2025 01:03:45 +0000
-Message-ID: <405768.rc2094691612@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 02:08:16 +0000
+Message-ID: <405768.rc2094728406@nixpkgs.nixlore.dev>
 In-Reply-To: <405768.rc2094428974@nixpkgs.nixlore.dev>
 References: <405768@nixpkgs.nixlore.dev> <405768.rc2094428974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405768#discussion_r2094691612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405768#discussion_r2094728406
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-hmm seems like they don't use a real build system and just rely on things being in the path.
+so it seems like they use a combination of just and `build.rs`, I have made some progress on getting the stuff in `$out/share` installed but the bin has gone missing.

@@ -1,82 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.apache-beam: 2.63.0 -> 2.65.0
-Date: Mon, 19 May 2025 10:41:37 +0000
-Message-ID: <408537.c2890535763@nixpkgs.nixlore.dev>
-In-Reply-To: <408537@nixpkgs.nixlore.dev>
-References: <408537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lms: 3.66.0 -> 3.66.1
+Date: Mon, 19 May 2025 10:50:37 +0000
+Message-ID: <408481.c2890559054@nixpkgs.nixlore.dev>
+In-Reply-To: <408481@nixpkgs.nixlore.dev>
+References: <408481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408537#issuecomment-2890535763
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408481#issuecomment-2890559054
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408537`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
+@NixOS/nixpkgs-merge-bot merge

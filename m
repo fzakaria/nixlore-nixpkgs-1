@@ -1,19 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.11.10 -> 1.11.11
-Date: Mon, 19 May 2025 06:10:02 +0000
-Message-ID: <408445.r2849491143@nixpkgs.nixlore.dev>
-In-Reply-To: <408445@nixpkgs.nixlore.dev>
-References: <408445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] better-control: init at 6.11.6
+Date: Mon, 19 May 2025 06:12:54 +0000
+Message-ID: <408413.rc2094909761@nixpkgs.nixlore.dev>
+In-Reply-To: <408413.rc2094559778@nixpkgs.nixlore.dev>
+References: <408413@nixpkgs.nixlore.dev> <408413.rc2094559778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408445#pullrequestreview-2849491143
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408413#discussion_r2094909761
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    bluez
+> +    pipewire
+> +    brightnessctl
+> +    power-profiles-daemon
+> +    gammastep
+> +    usbguard
+> +    upower
+> +  ];
 
-Diff LGTM
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Please preserve my comment for further reference.

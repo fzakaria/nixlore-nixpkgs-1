@@ -1,34 +1,58 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oama: 0.19.0 -> 0.20.1
-Date: Mon, 19 May 2025 21:49:03 +0000
-Message-ID: <408872.r2852066362@nixpkgs.nixlore.dev>
-In-Reply-To: <408872@nixpkgs.nixlore.dev>
-References: <408872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
+Date: Mon, 19 May 2025 21:49:09 +0000
+Message-ID: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408872#pullrequestreview-2852066362
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+- add update script
+- add grimmauld to maintainers
+- clean up dependencies
+    - libf2c: It was removed upstream in 2012 [[1](https://github.com/FreeCAD/FreeCAD/commit/4af0ca1401716d47faec5d7111ffcd5281899f2)]. It was added to the nix package in 2011 in 60844f748802b546d1efb19ac0f4b3b501d4e203 and is no longer required.
+    - swig: move to nativeBuildInputs. `swig` is an interface compiler and is not required at runtime.
+    - doxygen: move to nativeBuildInputs. `doxygen` is required to build docs, but is unnecessary at runtime.
+- update 1.0.0 -> 1.0.1
+    - Upstream release notes: https://github.com/FreeCAD/FreeCAD/releases/tag/1.0.1
+    - Upstream diff: https://github.com/FreeCAD/FreeCAD/compare/1.0.0...1.0.1
+    - The previously vendored patch didn't apply anymore.
+    However, the upstream PR was merged to main [[2](https://github.com/FreeCAD/FreeCAD/pull/17660/commits/45056377f4bc575801f36a128c47100d618c9fc7)], so we can fetch that instead.
 
-This PR upgrades oama from version 0.19.0 to 0.20.1 and adjusts the package build to compile against GHC 9.12 by switching to the appropriate haskell package set. The changes include updating package version and source details, switching the package call from haskellPackages to haskell.packages.ghc912, and removing a patch that is no longer needed.
+## Things done
 
-### Reviewed Changes
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
+---
 
-| File                                                      | Description                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------- |
-| pkgs/by-name/oa/oama/package.nix                           | Updated to reference haskell.packages.ghc912 and removed patch reference |
-| pkgs/by-name/oa/oama/generated-package.nix                  | Updated version, revision, and sha256 for the new release       |
-| pkgs/by-name/oa/oama/0001-Downgrade-cabal-version-for-ghc-9.6-compat.patch | Removed obsolete patch file                                       |
+Add a :+1: [reaction] to [pull requests you find important].
 
-Comments suppressed due to low confidence (1)
-**pkgs/by-name/oa/oama/package.nix:10**
-* There appears to be a spelling inconsistency in the description. Consider changing 'MAnager' to 'Manager'.
-```
-description = "OAuth credential MAnager";
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408873
+base-commit: 3e4e32e60d0496996c6a76fdfd3bc8e35be9bb35

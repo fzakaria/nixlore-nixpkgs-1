@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1380 -> 3.0.1381
-Date: Mon, 19 May 2025 18:40:53 +0000
-Message-ID: <408774.merged.1747680053@nixpkgs.nixlore.dev>
-In-Reply-To: <408774@nixpkgs.nixlore.dev>
-References: <408774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.pure: update project homepage
+Date: Mon, 19 May 2025 18:41:06 +0000
+Message-ID: <408822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408774
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408822
+X-GitHub-Login: edouard-lopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aa963409a3f8ca15e40474c438097f4679be818.
+related 
+Simple link update (see decision to migrate the project to an organization: https://github.com/pure-fish/pure/issues/249#issuecomment-751510259)
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408822
+base-commit: 9b5ac7ad45298d58640540d0323ca217f32a6762

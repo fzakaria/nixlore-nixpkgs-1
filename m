@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqids: 0.5.1 -> 0.5.2
-Date: Mon, 19 May 2025 22:30:24 +0000
-Message-ID: <408858.c2892430723@nixpkgs.nixlore.dev>
-In-Reply-To: <408858@nixpkgs.nixlore.dev>
-References: <408858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
+Date: Mon, 19 May 2025 22:30:44 +0000
+Message-ID: <408873.c2892431198@nixpkgs.nixlore.dev>
+In-Reply-To: <408873@nixpkgs.nixlore.dev>
+References: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408858#issuecomment-2892430723
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#issuecomment-2892431198
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408858`
+Command: `nixpkgs-review pr 408873`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python312Packages.sqids
-- python312Packages.sqids.dist
-- python313Packages.sqids
-- python313Packages.sqids.dist
+- freecad
+- freecad-qt6
+- freecad-wayland

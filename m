@@ -1,17 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking bug: Update google Python libraries
-Date: Mon, 19 May 2025 19:43:19 +0000
-Message-ID: <407693.c2892100101@nixpkgs.nixlore.dev>
-In-Reply-To: <407693@nixpkgs.nixlore.dev>
-References: <407693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
+Date: Mon, 19 May 2025 19:49:33 +0000
+Message-ID: <407718.rc2096390630@nixpkgs.nixlore.dev>
+In-Reply-To: <407718.rc2093836469@nixpkgs.nixlore.dev>
+References: <407718@nixpkgs.nixlore.dev> <407718.rc2093836469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407693#issuecomment-2892100101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718#discussion_r2096390630
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I updated the OP. `google-cloud-*` might have outdated repo details.
+> diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  protobuf,
+> +  pyparsing,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "typedunits";
+> +  version = "0-unstable-2025-05-09";
 
-Thank you.
+No response. How would you like to proceed?

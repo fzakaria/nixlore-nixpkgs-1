@@ -1,46 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routersploit: unstable-2021-02-06 -> 3.4.1-unstable-2025-04-24
-Date: Mon, 19 May 2025 18:40:16 +0000
-Message-ID: <408821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routersploit: unstable-2021-02-06 -> 3.4.1-unstable-2025-04-24
+Date: Mon, 19 May 2025 18:40:17 +0000
+Message-ID: <408821.patch.f969f27fa598@nixpkgs.nixlore.dev>
+In-Reply-To: <408821@nixpkgs.nixlore.dev>
+References: <408821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408821/commits/f969f27fa5980f4406b66d52987953cf1e9cf60e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/routersploit/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408821
-base-commit: 8e87036de9fa4db8138e02c6989b09c68c411de0
+diff --git a/pkgs/by-name/ro/routersploit/package.nix b/pkgs/by-name/ro/routersploit/package.nix
+index 0ff779a6de1d..1bb8da28873a 100644
+--- a/pkgs/by-name/ro/routersploit/package.nix
++++ b/pkgs/by-name/ro/routersploit/package.nix
+@@ -6,25 +6,31 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "routersploit";
+-  version = "unstable-2021-02-06";
+-  format = "setuptools";
++  version = "3.4.1-unstable-2025-04-24";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "threat9";
+-    repo = pname;
+-    rev = "3fd394637f5566c4cf6369eecae08c4d27f93cda";
++    repo = "routersploit";
++    rev = "0bf837f67ed2131077c4192c21909104aab9f13d";
+     hash = "sha256-IET0vL0VVP9ZNn75hKdTCiEmOZRHHYICykhzW2g3LEg=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
+     future
+     paramiko
+     pycryptodome
+     pysnmp
+     requests
+     setuptools
++    standard-telnetlib
+   ];
+ 
++  # Tests are out-dated and support for newer pysnmp is not implemented yet
++  doCheck = false;
++
+   nativeCheckInputs = with python3.pkgs; [
+     pytest-xdist
+     pytestCheckHook
+@@ -35,9 +41,7 @@ python3.pkgs.buildPythonApplication rec {
+     mv $out/bin/rsf.py $out/bin/rsf
+   '';
+ 
+-  pythonImportsCheck = [
+-    "routersploit"
+-  ];
++  pythonImportsCheck = [ "routersploit" ];
+ 
+   pytestFlagsArray = [
+     # Run the same tests as upstream does in the first round
+@@ -49,7 +53,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Exploitation Framework for Embedded Devices";
+     homepage = "https://github.com/threat9/routersploit";
+-    license = with licenses; [ bsd3 ];
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+     mainProgram = "rsf";
+   };

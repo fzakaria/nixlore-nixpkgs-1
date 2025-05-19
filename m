@@ -1,17 +1,15 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-3d-effect: 0.1.3 -> 0.1.4
-Date: Mon, 19 May 2025 09:31:19 +0000
-Message-ID: <407783.r2850087370@nixpkgs.nixlore.dev>
-In-Reply-To: <407783@nixpkgs.nixlore.dev>
-References: <407783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: init at 1.11.0
+Date: Mon, 19 May 2025 09:32:01 +0000
+Message-ID: <407691.merged.1747647121@nixpkgs.nixlore.dev>
+In-Reply-To: <407691@nixpkgs.nixlore.dev>
+References: <407691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407783#pullrequestreview-2850087370
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407691
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+Merged into master as 3a5e3712c8d1b393f3bdf679608b630eaa3a9b20.

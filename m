@@ -1,19 +1,19 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avizo: 1.3 -> 1.3-unstable-2024-11-03
-Date: Mon, 19 May 2025 14:26:49 +0000
-Message-ID: <408694.r2850973690@nixpkgs.nixlore.dev>
-In-Reply-To: <408694@nixpkgs.nixlore.dev>
-References: <408694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-terminal-bin: init at 1.0.223
+Date: Mon, 19 May 2025 14:27:24 +0000
+Message-ID: <408724.r2850975582@nixpkgs.nixlore.dev>
+In-Reply-To: <408724@nixpkgs.nixlore.dev>
+References: <408724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408694#pullrequestreview-2850973690
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408724#pullrequestreview-2850975582
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Tested on x86_64-linux.
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

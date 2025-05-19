@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _4ti2: 1.6.10 -> 1.6.11
-Date: Sun, 18 May 2025 20:43:09 +0000
-Message-ID: <403502.merged.1747600989@nixpkgs.nixlore.dev>
-In-Reply-To: <403502@nixpkgs.nixlore.dev>
-References: <403502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.systems: raise minimum loongarch64 feature support
+Date: Mon, 19 May 2025 02:57:21 +0000
+Message-ID: <403201.r2849267041@nixpkgs.nixlore.dev>
+In-Reply-To: <403201@nixpkgs.nixlore.dev>
+References: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403502
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201#pullrequestreview-2849267041
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9440cb5b00c808a25050b1868d6ab75a061501d2.
+Approved.
+
+Generally looks fine, there's a couple things we'll have to change when I work on the CPU model optimizations refactor PR but it's fine until then.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

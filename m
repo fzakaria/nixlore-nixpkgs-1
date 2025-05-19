@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiocomelit: 0.12.1 -> 0.12.3
-Date: Mon, 19 May 2025 22:51:24 +0000
-Message-ID: <408882.c2892459193@nixpkgs.nixlore.dev>
-In-Reply-To: <408882@nixpkgs.nixlore.dev>
-References: <408882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyatmo: 9.0.0 -> 9.2.1
+Date: Mon, 19 May 2025 22:52:43 +0000
+Message-ID: <408883.c2892460886@nixpkgs.nixlore.dev>
+In-Reply-To: <408883@nixpkgs.nixlore.dev>
+References: <408883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408882#issuecomment-2892459193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408883#issuecomment-2892460886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 408882`
+Command: `nixpkgs-review pr 408883`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- home-assistant-component-tests.comelit
-- python312Packages.aiocomelit
-- python312Packages.aiocomelit.dist
-- python313Packages.aiocomelit
-- python313Packages.aiocomelit.dist
+- home-assistant-component-tests.netatmo
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyatmo
+- python312Packages.pyatmo.dist
+- python313Packages.pyatmo
+- python313Packages.pyatmo.dist

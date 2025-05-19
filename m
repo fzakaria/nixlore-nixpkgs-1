@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.gitsigns-nvim: missing `plugin` directory
-Date: Mon, 19 May 2025 16:25:46 +0000
-Message-ID: <407318.c2891610674@nixpkgs.nixlore.dev>
-In-Reply-To: <407318@nixpkgs.nixlore.dev>
-References: <407318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11.persistenced: remove dates from man pages
+Date: Mon, 19 May 2025 16:43:48 +0000
+Message-ID: <407298.r2851429215@nixpkgs.nixlore.dev>
+In-Reply-To: <407298@nixpkgs.nixlore.dev>
+References: <407298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407318#issuecomment-2891610674
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407298#pullrequestreview-2851429215
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this only a problem with `gitsigns.nvim` or do other rockspecs have the same discrepancy?
+Approved.
 
-I checked out contents of `neorg` and `luasnip`, they have their vimdirs intact.
+Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>

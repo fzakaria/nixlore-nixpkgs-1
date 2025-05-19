@@ -1,15 +1,23 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magika: 0.6.1 -> 0.6.2
-Date: Mon, 19 May 2025 06:31:27 +0000
-Message-ID: <406805.c2889778168@nixpkgs.nixlore.dev>
-In-Reply-To: <406805@nixpkgs.nixlore.dev>
-References: <406805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.magika: 0.6.1 -> 0.6.2
+Date: Mon, 19 May 2025 06:33:01 +0000
+Message-ID: <406931.c2889781310@nixpkgs.nixlore.dev>
+In-Reply-To: <406931@nixpkgs.nixlore.dev>
+References: <406931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406805#issuecomment-2889778168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406931#issuecomment-2889781310
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same update is done in #406931
+```
+WARNING: you have attempted to run `$ magika` (the Rust client), but this is not
+available in the python package you installed, likely because magika pipeline
+does not currently build binary wheels compatible with your platform settings.
+If you think this is a problem worth solving, please open an issue at
+https://github.com/google/magika.
+In the meantime, you can use the old python magika client with `$ magika-python-client`.
+```
+Bit of an odd error message but it makes sense for the Python module, I guess.

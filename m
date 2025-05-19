@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.5.6 -> 2.5.7
-Date: Mon, 19 May 2025 16:48:49 +0000
-Message-ID: <408787.patch.7e523ba6e893@nixpkgs.nixlore.dev>
-In-Reply-To: <408787@nixpkgs.nixlore.dev>
-References: <408787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] librewolf-unwrapped: 138.0.1-2 -> 138.0.4-1
+Date: Mon, 19 May 2025 16:48:58 +0000
+Message-ID: <408744.c2891671250@nixpkgs.nixlore.dev>
+In-Reply-To: <408744@nixpkgs.nixlore.dev>
+References: <408744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408787/commits/7e523ba6e89307672cf4fe3ac4797ce7b8f34aa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408744#issuecomment-2891671250
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyenv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyenv/package.nix b/pkgs/by-name/py/pyenv/package.nix
-index a43b4b469625..94c56ae89c57 100644
---- a/pkgs/by-name/py/pyenv/package.nix
-+++ b/pkgs/by-name/py/pyenv/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyenv";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     tag = "v${version}";
--    hash = "sha256-WdjzogV9+cF9UuSuDxDwYvpDRBLRhbF7Jr61xtZ4N00=";
-+    hash = "sha256-JTD++YQzO84zFVhp9BMBqA8Hln990tAFpfZ8YjmrhvU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408744`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librewolf-unwrapped
+- librewolf-unwrapped.debug

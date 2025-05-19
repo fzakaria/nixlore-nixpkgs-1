@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irccat: 0.4.8 -> 0.4.11
-Date: Mon, 19 May 2025 10:31:21 +0000
-Message-ID: <407358.c2890508115@nixpkgs.nixlore.dev>
-In-Reply-To: <407358@nixpkgs.nixlore.dev>
-References: <407358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {overlayed,veloren,weylus,rustdesk-server,xplorer,doctave}: don't vendor Cargo.lock
+Date: Mon, 19 May 2025 12:22:30 +0000
+Message-ID: <407192.merged.1747657350@nixpkgs.nixlore.dev>
+In-Reply-To: <407192@nixpkgs.nixlore.dev>
+References: <407192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407358#issuecomment-2890508115
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407192
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/irccloud/irccat/pull/38 got merged upstream, so we don't need to vendor the patch anymore.
+Merged into master as 93decbb869808bea91756a3f4053909e22dd2fa4.

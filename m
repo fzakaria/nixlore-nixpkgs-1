@@ -1,19 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] treewide: use `gitSetupHook`
-Date: Mon, 19 May 2025 19:21:22 +0000
-Message-ID: <406679.r2851773136@nixpkgs.nixlore.dev>
-In-Reply-To: <406679@nixpkgs.nixlore.dev>
-References: <406679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.116.0 -> 1.117.1
+Date: Mon, 19 May 2025 22:03:08 +0000
+Message-ID: <406559.r2852085058@nixpkgs.nixlore.dev>
+In-Reply-To: <406559@nixpkgs.nixlore.dev>
+References: <406559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679#pullrequestreview-2851773136
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406559#pullrequestreview-2852085058
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM when rebased.
+lgtm.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+you might want to rebase on the latest master to unbreak the nixfmt check. there was an issue merged on master (and fixed in the meantime)
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

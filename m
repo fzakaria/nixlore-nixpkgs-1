@@ -1,34 +1,15 @@
-From: "phaer" <hello@phaer.org>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] amazon-image: Increase diskSize 3 -> 4GB
-Date: Mon, 19 May 2025 10:59:14 +0000
-Message-ID: <408682.patch.813d0ba1fb07@nixpkgs.nixlore.dev>
-In-Reply-To: <408682@nixpkgs.nixlore.dev>
-References: <408682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 24.11] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
+Date: Mon, 19 May 2025 11:00:26 +0000
+Message-ID: <408675.merged.1747652426@nixpkgs.nixlore.dev>
+In-Reply-To: <408675@nixpkgs.nixlore.dev>
+References: <408675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408682/commits/813d0ba1fb07fd344d89f09bb53bc941b1af0442
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408675
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disk usage of the image has risen considerably since last release. We
-still need to investigate the cause in detail. Increasing it for now
-prevents build failures at least.
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 5b852599d6cf..a192b91196de 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -83,7 +83,7 @@ in
- 
-   # Use a priority just below mkOptionDefault (1500) instead of lib.mkDefault
-   # to avoid breaking existing configs using that.
--  config.virtualisation.diskSize = lib.mkOverride 1490 (3 * 1024);
-+  config.virtualisation.diskSize = lib.mkOverride 1490 (4 * 1024);
-   config.virtualisation.diskSizeAutoSupported = !config.ec2.zfs.enable;
- 
-   config.system.nixos.tags = [ "amazon" ];
+Merged into release-24.11 as 4064bfc364570d013b5156fb1ed019db1942e44e.

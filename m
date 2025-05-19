@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastembed: 0.6.1 -> 0.7.0
-Date: Mon, 19 May 2025 18:34:08 +0000
-Message-ID: <408655.merged.1747679648@nixpkgs.nixlore.dev>
-In-Reply-To: <408655@nixpkgs.nixlore.dev>
-References: <408655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.denonavr: 1.1.0 -> 1.1.1
+Date: Mon, 19 May 2025 18:42:13 +0000
+Message-ID: <408613.merged.1747680133@nixpkgs.nixlore.dev>
+In-Reply-To: <408613@nixpkgs.nixlore.dev>
+References: <408613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408655
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e87036de9fa4db8138e02c6989b09c68c411de0.
+Merged into master as ab58813294b35c23fce5a1b9aa6cae6b1e1daf7a.

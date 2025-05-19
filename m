@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kapp: 0.64.1 -> 0.64.2
-Date: Mon, 19 May 2025 13:49:07 +0000
-Message-ID: <408727.patch.0ac4dd8272b4@nixpkgs.nixlore.dev>
-In-Reply-To: <408727@nixpkgs.nixlore.dev>
-References: <408727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] sdl3: 3.2.12 -> 3.2.14
+Date: Mon, 19 May 2025 13:49:55 +0000
+Message-ID: <408728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408727/commits/0ac4dd8272b49c7f1f074981dc3f009304f52ced
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #407485.
 
-diff --git a/pkgs/by-name/ka/kapp/package.nix b/pkgs/by-name/ka/kapp/package.nix
-index cefc16d1036f..cd8d895fd631 100644
---- a/pkgs/by-name/ka/kapp/package.nix
-+++ b/pkgs/by-name/ka/kapp/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "kapp";
--  version = "0.64.1";
-+  version = "0.64.2";
- 
-   src = fetchFromGitHub {
-     owner = "carvel-dev";
-     repo = "kapp";
-     rev = "v${version}";
--    hash = "sha256-vgb4VtMKYncO4TPlMj2HrgZvjoOsOc2cYy+EBDKnGcM=";
-+    hash = "sha256-XIbKhJBGw+0TuRakZCBZ1d6MjNPpy252MgCDpPNEo3c=";
-   };
- 
-   vendorHash = null;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408728
+base-commit: e280c95fdf46fa24b6300ead10bf409cd2c0e441

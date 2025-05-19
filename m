@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Mon, 19 May 2025 01:32:55 +0000
-Message-ID: <361571.c2889375569@nixpkgs.nixlore.dev>
+Date: Mon, 19 May 2025 01:51:12 +0000
+Message-ID: <361571.c2889395688@nixpkgs.nixlore.dev>
 In-Reply-To: <361571@nixpkgs.nixlore.dev>
 References: <361571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2889375569
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2889395688
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@williamvds Here is my config: https://gist.github.com/jwiegley/c2e3237dc37110afb89edb564903a54e
+Does it have maybe to do with the pihole oci container at the bottom?

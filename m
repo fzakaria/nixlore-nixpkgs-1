@@ -1,42 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Jasper Orschulko" <jasper@fancydomain.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] nixos/i18n: Remove special handling of LANGUAGE
-Date: Tue, 20 May 2025 17:53:28 +0000
-Message-ID: <409137.patch.c2923363d9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] doctoc: remove dangling symlinks
+Date: Tue, 20 May 2025 17:53:29 +0000
+Message-ID: <409137.patch.16465e7384df@nixpkgs.nixlore.dev>
 In-Reply-To: <409137@nixpkgs.nixlore.dev>
 References: <409137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409137/commits/c2923363d9daafb57d39876a4bab29bb962ec031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409137/commits/16465e7384dfe7fe2848b43c1dcae719508dcefa
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partially revert #179194 which first filtered
-`extraLocaleSettings.LANGUAGE`. Indeed this environment variable is
-given precedence according to:
-
-https://www.gnu.org/software/gettext/manual/html_node/Locale-Environment-Variables.html
-
-So using it will simply make all other `extraLocaleSettings` be ignored
-in practice, but the OS shouldn't ignore it when aggregating the locales
-required in general, as this setup should still be legitimate, and it
-may even be useful if you wish to set it by default and use `env -u
-LANGUAGE` for some programs.
+Fixes https://github.com/NixOS/nixpkgs/issues/409046
 ---
- nixos/modules/config/i18n.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/do/doctoc/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 02498dd15363..22a47d5bdffa 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -12,8 +12,6 @@ let
-       "${config.i18n.defaultLocale}/${config.i18n.defaultCharset}"
-     ]
-     ++ lib.pipe config.i18n.extraLocaleSettings [
--      # TODO: Explain why is this filter added here...
--      (lib.filterAttrs (n: v: n != "LANGUAGE"))
-       (lib.mapAttrs (n: v: (sanitizeUTF8Capitalization v)))
-       (lib.mapAttrsToList (LCRole: lang: lang + "/" + (config.i18n.localeCharsets.${LCRole} or "UTF-8")))
-     ]
+diff --git a/pkgs/by-name/do/doctoc/package.nix b/pkgs/by-name/do/doctoc/package.nix
+index faded51f4431..1f7bde794ff3 100644
+--- a/pkgs/by-name/do/doctoc/package.nix
++++ b/pkgs/by-name/do/doctoc/package.nix
+@@ -18,6 +18,10 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-TbAnFpiN/v6xjQQznL/B180f0W48HPRqW21cO9XZhYA=";
+ 
++  postInstall = ''
++    find $out/lib/node_modules -xtype l -delete
++  '';
++
+   dontNpmBuild = true;
+ 
+   passthru.tests = {

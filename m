@@ -1,43 +1,47 @@
-From: "kuglimon" <kuglimon@users.noreply.github.com>
+From: "Tatu Argillander" <tatu.argillander@kouralabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vtsls: 0.2.8 -> 0.2.9
-Date: Tue, 20 May 2025 18:12:37 +0000
-Message-ID: <409143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vtsls: 0.2.8 -> 0.2.9
+Date: Tue, 20 May 2025 18:12:38 +0000
+Message-ID: <409143.patch.6703f40d9150@nixpkgs.nixlore.dev>
+In-Reply-To: <409143@nixpkgs.nixlore.dev>
+References: <409143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409143/commits/6703f40d915030b4260530319addd22e96f81928
 X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update vtsls to latest.
-
-Refactor use of `src.rev` to `src.tag` and use `gitSetupHook` for initializing git user details.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409143
-base-commit: 9af27f1cb5bc2a33c37846f2d5985989079fbe18
+ pkgs/by-name/vt/vtsls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
+index a86289d68745..849d11b58a81 100644
+--- a/pkgs/by-name/vt/vtsls/package.nix
++++ b/pkgs/by-name/vt/vtsls/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vtsls";
+-  version = "0.2.8";
++  version = "0.2.9";
+ 
+   src = fetchFromGitHub {
+     owner = "yioneko";
+     repo = "vtsls";
+     rev = "server-v${finalAttrs.version}";
+-    hash = "sha256-Ng+aOBnxFRbMjoUy6+DvIk2yVpvJT+AMsbvDb+IlYpY=";
++    hash = "sha256-vlw84nigvQqRB9OQBxOmrR9CClU9M4dNgF/nrvGN+sk=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       version
+       ;
+-    hash = "sha256-xenPpKsIjEIyVeZDjwjLaBbpWLqWQDBaLLfyzxtrsTI=";
++    hash = "sha256-SdqeTYRH60CyU522+nBo0uCDnzxDP48eWBAtGTL/pqg=";
+   };
+ 
+   # Patches to get submodule sha from file instead of 'git submodule status'

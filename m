@@ -1,29 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add bootloadhid
-Date: Tue, 20 May 2025 16:45:56 +0000
-Message-ID: <409104.rc2098443997@nixpkgs.nixlore.dev>
-In-Reply-To: <409104.patch.d6fa60faf1e9@nixpkgs.nixlore.dev>
-References: <409104@nixpkgs.nixlore.dev> <409104.patch.d6fa60faf1e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: Make Bash a runtime dependency to fix clear-docker-cache.
+Date: Tue, 20 May 2025 16:47:17 +0000
+Message-ID: <409109.r2854934428@nixpkgs.nixlore.dev>
+In-Reply-To: <409109@nixpkgs.nixlore.dev>
+References: <409109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409104#discussion_r2098443997
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409109#pullrequestreview-2854934428
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bootloadhid/package.nix b/pkgs/by-name/bo/bootloadhid/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    cd commandline/
-> +    make
-> +
-> +    runHook postBuild
-> +  '';
+Approved.
 
-```suggestion
-  setSourceRoot = "sourceRoot=$(echo */commandline)"
-```
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

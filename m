@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
-Date: Tue, 20 May 2025 16:44:39 +0000
-Message-ID: <405607.rc2098442134@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 16:46:08 +0000
+Message-ID: <405607.rc2098444272@nixpkgs.nixlore.dev>
 In-Reply-To: <405607.rc2098364893@nixpkgs.nixlore.dev>
 References: <405607@nixpkgs.nixlore.dev> <405607.rc2098364893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098442134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098444272
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,6 @@ Content-Transfer-Encoding: 8bit
 >          };
 > +        phpPackage = lib.mkDefault cfg.package.passthru.php;
 
-~~Humm... I still think this option is unnecessary because PHP package can be overridden at davis package and `services.phpfpm.pools.davis.phpPackage` in case you want PHP versions differently. But:~~
+> I don't know how much you know about PHP apps,
 
-I'm not of a strong opinion on this. I was mostly checking if it made sense.
-If you want to go ahead, I would not mind.
+Last time I used PHP, files had a number 2 or 3. `.php2` and `.php3`. And year was likely 2000 (round).

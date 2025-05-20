@@ -1,19 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.v86d: fix build
-Date: Mon, 19 May 2025 23:10:30 +0000
-Message-ID: <407173.r2852157054@nixpkgs.nixlore.dev>
-In-Reply-To: <407173@nixpkgs.nixlore.dev>
-References: <407173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_google-chrome_136.0.7103.59_=E2=86=92_136.0?= =?utf-8?q?.7103.113?=
+Date: Tue, 20 May 2025 04:23:52 +0000
+Message-ID: <407502.c2892897020@nixpkgs.nixlore.dev>
+In-Reply-To: <407502@nixpkgs.nixlore.dev>
+References: <407502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407173#pullrequestreview-2852157054
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407502#issuecomment-2892897020
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also: nixpkgs-upkeep doesn't actually check if a build has succeeded before PRing, so it's not a great alternative.
 
-LGTM
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+nixpkgs-upkeep creates a draft PR first and then upgrades it to a normal PR if the build succeeds

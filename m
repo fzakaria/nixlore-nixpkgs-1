@@ -1,27 +1,15 @@
 From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torch: Remove built-in composable_kernel headers search path
-Date: Tue, 20 May 2025 22:36:23 +0000
-Message-ID: <406716.rc2098976059@nixpkgs.nixlore.dev>
-In-Reply-To: <406716.rc2098534978@nixpkgs.nixlore.dev>
-References: <406716@nixpkgs.nixlore.dev> <406716.rc2098534978@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 22:47:08 +0000
+Message-ID: <406716.c2895997632@nixpkgs.nixlore.dev>
+In-Reply-To: <406716@nixpkgs.nixlore.dev>
+References: <406716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406716#discussion_r2098976059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406716#issuecomment-2895997632
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-> @@ -323,20 +324,23 @@ buildPythonPackage rec {
-> [...]
-> +        --replace-fail "\''$ENV{ROCM_SOURCE_DIR}" "${rocmtoolkit_joined}"
->  
->        # Strangely, this is never set in cmake
->        substituteInPlace cmake/public/LoadHIP.cmake \
->          --replace "set(ROCM_PATH \$ENV{ROCM_PATH})" \
->            "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitVersion rocmPackages.clr.version))})"
-> +
-> +      # Use composable kernel as dependency, rather then built-in third-party
-
-Thanks, renamed.
+Basically, everything been merged. The only concern is ATen might use composable kernel from third_party rather than from a package. This PR removes hardcoded cmake search path entirely.

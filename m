@@ -1,56 +1,88 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python313Packages.totalsegmentator: init at 2.5.0
-Date: Tue, 20 May 2025 19:10:38 +0000
-Message-ID: <409156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python314Packages.fft-conv-pytorch: init at 1.2.0
+Date: Tue, 20 May 2025 19:10:39 +0000
+Message-ID: <409156.patch.851b2ec823b9@nixpkgs.nixlore.dev>
+In-Reply-To: <409156@nixpkgs.nixlore.dev>
+References: <409156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/851b2ec823b98b6dc0e9580a4cbd634b292b69ae
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python313Packages.nnunetv2: init at 2.6.2
-python313Packages.dynamic-network-architectures: init at 0.4.2
-python313Packages.acvl-utils: init at 0.2.5
-python313Packages.fft-conv-pytorch: init at 1.2.0
-python313Packages.batchgeneratorsv2: init at 0.3.0
-
-Init [totalsegmentator](https://github.com/wasserth/TotalSegmentator), a Python application/API for automatic segmentation of medical images, [nnunetv2](https://github.com/MIC-DKFZ/nnUNet), a well-known Python package/CLI tool for semantic segmentation of medical images via optimized deep learning architectures/training plans, and its remaining previously unpackaged dependencies.
-
-I had to disable the totalsegmentator tests since it tries to download data. NN-UNet has no unit tests and the integration tests are a bit tedious to set up due to data requirements but I have run a number of the more important scripts such as `nnUNetv2_plan_and_preprocess`, `nnUNetv2_train`, `nnUNetv2_convert_MSD_dataset`, `nnUNetv2_accumulate_crossval_results`, `nnUNetv2_extract_fingerprint` to completion on datasets from the medical segmentation decathlon and elsewhere, without issue. Note however that I have only tested datasets composed of NIfTI files; it's certainly possible that the removal of the `imagecodecs` dependency has removed the ability to train/infer on certain DICOM or other datasets.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fft-conv-pytorch/default.nix              | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fft-conv-pytorch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409156
-base-commit: f546191b374d2b92ef5b213d1ec3e30568d4dfae
+diff --git a/pkgs/development/python-modules/fft-conv-pytorch/default.nix b/pkgs/development/python-modules/fft-conv-pytorch/default.nix
+new file mode 100644
+index 000000000000..1b0777e71870
+--- /dev/null
++++ b/pkgs/development/python-modules/fft-conv-pytorch/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  numpy,
++  torch,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fft-conv-pytorch";
++  version = "1.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fkodom";
++    repo = "fft-conv-pytorch";
++    tag = version;
++    hash = "sha256-SPoGmJ3cooztDsJl9jTzcSREhAHA8W4AIeHWbj9w8oM=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++    torch
++  ];
++
++  env.FFT_CONV_PYTORCH_VERSION = version;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "fft_conv_pytorch"
++  ];
++
++  meta = {
++    description = "Implementation of 1D, 2D, and 3D FFT convolutions in PyTorch";
++    homepage = "https://github.com/fkodom/fft-conv-pytorch";
++    changelog = "https://github.com/fkodom/fft-conv-pytorch/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 694a431febfc..7ea5854874b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6173,6 +6173,8 @@ self: super: with self; {
+ 
+   ffpyplayer = callPackage ../development/python-modules/ffpyplayer { };
+ 
++  fft-conv-pytorch = callPackage ../development/python-modules/fft-conv-pytorch { };
++
+   fhirpy = callPackage ../development/python-modules/fhirpy { };
+ 
+   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };

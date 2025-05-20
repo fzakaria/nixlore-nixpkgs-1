@@ -1,20 +1,20 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Tue, 20 May 2025 07:47:25 +0000
-Message-ID: <407910.rc2097233745@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 07:52:27 +0000
+Message-ID: <407910.rc2097244374@nixpkgs.nixlore.dev>
 In-Reply-To: <407910.rc2097216456@nixpkgs.nixlore.dev>
 References: <407910@nixpkgs.nixlore.dev> <407910.rc2097216456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2097233745
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2097244374
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/vt/vtk/package.nix b/pkgs/by-name/vt/vtk/package.nix
 
-this package.nix is a fully rewrite of generic.nix,  and we can migrate vtk to pkgs/by-name while keep the old vtk_9 packages.
-If in the future, a versioned vtk is required, just  add pkgs/by-name/vtk/9.4.nix  and call it.
+If you want a versioned vtk, then add a 9.4.nix, and remove this package.nix.
+If you don't, then remove files in pkgs/development/libraries/vtk.
 
-Also, i dont like the way we call the package.nix with libsForQt5.callPackages, which add extra lines in already large all-packages.nix and makes it hard to override the vtk packages.
+You current approach to the problem is confusing.  vtk will become 9.4.2 but vtk_9 refers to 9.2.6.

@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cables: 0.5.13 -> 0.5.14
-Date: Tue, 20 May 2025 07:58:36 +0000
-Message-ID: <408989.patch.989e1fe8359f@nixpkgs.nixlore.dev>
-In-Reply-To: <408989@nixpkgs.nixlore.dev>
-References: <408989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.argilla: 2.6.0 -> 2.8.0
+Date: Tue, 20 May 2025 07:59:10 +0000
+Message-ID: <408979.c2893344718@nixpkgs.nixlore.dev>
+In-Reply-To: <408979@nixpkgs.nixlore.dev>
+References: <408979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408989/commits/989e1fe8359f7e87c48bf5d83c5af8e1c5151f57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408979#issuecomment-2893344718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cables/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
-index 0de3899cbaf0..fcb7de1bd203 100644
---- a/pkgs/by-name/ca/cables/package.nix
-+++ b/pkgs/by-name/ca/cables/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "cables";
--  version = "0.5.13";
-+  version = "0.5.14";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cables-gl/cables_electron/releases/download/v${version}/cables-${version}-linux-x64.AppImage";
--    sha256 = "sha256-I1dS254xOJk+4mVpYkDAM1w5ynTEU5RH8tBRU2rqKds=";
-+    sha256 = "sha256-kgTVIrWFrG47bApFUthCkkL3RdtjIrZkL8sXi8sKxaU=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408979`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.argilla
+- python312Packages.argilla.dist
+- python313Packages.argilla
+- python313Packages.argilla.dist

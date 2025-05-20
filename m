@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: use unshare on Linux
-Date: Tue, 29 Apr 2025 14:35:33 +0000
-Message-ID: <361051.c2839172597@nixpkgs.nixlore.dev>
-In-Reply-To: <361051@nixpkgs.nixlore.dev>
-References: <361051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coredns: allow specifying position for externalPlugins
+Date: Tue, 20 May 2025 07:02:20 +0000
+Message-ID: <360798.rc2097138153@nixpkgs.nixlore.dev>
+In-Reply-To: <360798.patch.b2b51acb41c3@nixpkgs.nixlore.dev>
+References: <360798@nixpkgs.nixlore.dev> <360798.patch.b2b51acb41c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361051#issuecomment-2839172597
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798#discussion_r2097138153
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+> @@ -53,7 +34,35 @@ buildGoModule rec {
+> [...]
+> +      (lib.concatMapStringsSep "\n" (
+> +        plugin:
+> +        let
+> +          position = plugin.position or "end-of-file";
+> +          formatPlugin = { name, repo, ... }: "${name}:${repo}";
+> +        in
+> +        if position == "end-of-file" then
+> +          "echo ${formatPlugin plugin} >> plugin.cfg"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5429
+```suggestion
+          "echo '${formatPlugin plugin}' >> plugin.cfg"
+```
+not sure if this would be a problem in practice

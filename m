@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jxscout: init at 0.8.2
-Date: Tue, 20 May 2025 06:32:10 +0000
-Message-ID: <403921.c2893120580@nixpkgs.nixlore.dev>
-In-Reply-To: <403921@nixpkgs.nixlore.dev>
-References: <403921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.56.0 -> 1.57.0
+Date: Tue, 20 May 2025 08:34:11 +0000
+Message-ID: <403822.c2893463930@nixpkgs.nixlore.dev>
+In-Reply-To: <403822@nixpkgs.nixlore.dev>
+References: <403822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403921#issuecomment-2893120580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403822#issuecomment-2893463930
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like that `npm`, `prettier` and `bun` should be provided by `jxscout` to skip their installation during runtime.
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+glab
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403822`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab

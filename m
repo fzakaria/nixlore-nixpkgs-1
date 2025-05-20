@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
-Date: Fri, 16 May 2025 13:22:20 +0000
-Message-ID: <380005.c2886714703@nixpkgs.nixlore.dev>
-In-Reply-To: <380005@nixpkgs.nixlore.dev>
-References: <380005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Tue, 20 May 2025 16:17:40 +0000
+Message-ID: <379731.c2895084881@nixpkgs.nixlore.dev>
+In-Reply-To: <379731@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#issuecomment-2886714703
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2895084881
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However I realize that would be a considerably bigger change to disentangle all this stuff.
-
-It would. I'm still exploring the idea lately, thus I haven't acted here, yet.
+As someone who makes daily use of gnome-keyring's SSH support, I'd love to help get this PR to the finish line. What do you need, @nezia1 and reviewers?

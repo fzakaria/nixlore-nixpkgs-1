@@ -1,17 +1,15 @@
-From: "dotboris" <dotboris@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CoreDNS externalPlugins: ordering of `plugin.cfg`
-Date: Mon, 19 May 2025 15:23:36 +0000
-Message-ID: <354869.c2891433624@nixpkgs.nixlore.dev>
-In-Reply-To: <354869@nixpkgs.nixlore.dev>
-References: <354869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Tue, 20 May 2025 16:01:16 +0000
+Message-ID: <354755.c2895034400@nixpkgs.nixlore.dev>
+In-Reply-To: <354755@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354869#issuecomment-2891433624
-X-GitHub-Login: dotboris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-2895034400
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been quite a while since this issue was opened and that PRs were started (about 6 months now). Considering that we have 3 PRs trying to achieve this, I think that there's a fair bit of interest for this feature.
-
-With that in mind, here's a friendly ping to the maintainers @rushmorem @rtreffer @DeltaEvo in hopes of getting some attention.
+Any news on this?

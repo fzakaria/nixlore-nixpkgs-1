@@ -1,15 +1,17 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] tbb_2021_11_0: fix static builds
-Date: Tue, 20 May 2025 03:24:27 +0000
-Message-ID: <406905.closed.1747711467@nixpkgs.nixlore.dev>
-In-Reply-To: <406905@nixpkgs.nixlore.dev>
-References: <406905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add guideline to verify package upstreams
+Date: Tue, 20 May 2025 06:30:15 +0000
+Message-ID: <406722.r2852791318@nixpkgs.nixlore.dev>
+In-Reply-To: <406722@nixpkgs.nixlore.dev>
+References: <406722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406905
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406722#pullrequestreview-2852791318
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

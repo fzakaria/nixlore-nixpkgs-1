@@ -1,27 +1,20 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemat: init at 0.4.0
-Date: Mon, 19 May 2025 21:21:24 +0000
-Message-ID: <401101.rc2096504680@nixpkgs.nixlore.dev>
-In-Reply-To: <401101.rc2096503994@nixpkgs.nixlore.dev>
-References: <401101@nixpkgs.nixlore.dev> <401101.rc2096503994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runemaster: init at 1.0.0
+Date: Tue, 20 May 2025 02:46:39 +0000
+Message-ID: <401228.c2892748943@nixpkgs.nixlore.dev>
+In-Reply-To: <401228@nixpkgs.nixlore.dev>
+References: <401228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401101#discussion_r2096504680
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401228#issuecomment-2892748943
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schemat/package.nix b/pkgs/by-name/sc/schemat/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    hash = "sha256-LFUXohgQQObuyXv0dVzaok922x0G6zd2vqxDvJU506U=";
-> +  };
-> +
-> +  cargoHash = "sha256-YdeeFYETvgWQFkjERRaP3NsqBNLdtWqo67spxrhuYDk=";
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-
-This should work as an update script.
+hmm fails to launch with
+```
+(gjs-console:868638): Gjs-CRITICAL **: 19:42:46.276: JS ERROR: Error: Requiring Gtk, version 4.0: Typelib file for namespace 'Gtk', version '4.0' not found
+require@resource:///org/gnome/gjs/modules/esm/gi.js:16:28
+@gi://Gtk:3:25
+```

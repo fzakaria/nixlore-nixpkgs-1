@@ -1,40 +1,63 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton: 20210117 -> 20241230
-Date: Tue, 20 May 2025 00:08:25 +0000
-Message-ID: <408460.c2892547639@nixpkgs.nixlore.dev>
-In-Reply-To: <408460@nixpkgs.nixlore.dev>
-References: <408460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 30.2 -> 31.0
+Date: Tue, 20 May 2025 00:10:24 +0000
+Message-ID: <408535.c2892549976@nixpkgs.nixlore.dev>
+In-Reply-To: <408535@nixpkgs.nixlore.dev>
+References: <408535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408460#issuecomment-2892547639
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408535#issuecomment-2892549976
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `real` failure shouldn't affect the result and it's a [known](https://github.com/MLton/mlton/issues/597#issuecomment-2566409633) issue in upstream due to a difference in IEEE-754 interpretation (the test is [whitelisted](https://github.com/MLton/mlton/blob/on-20241230-release/regression/whitelist)).
+## `nixpkgs-review` result
 
-The `socket` failure is due to sandbox enabled on the community builder (I was able to build the package on my own laptop where the sandbox is not enabled). You can work around this issue with the following patch:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```diff
-diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
-index 922ff25c77a2..1c135d874749 100644
---- a/pkgs/development/compilers/mlton/from-git-source.nix
-+++ b/pkgs/development/compilers/mlton/from-git-source.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation {
-   # build fails otherwise
-   enableParallelBuilding = false;
+Command: `nixpkgs-review pr 408535 --package protobuf --package protobuf.tests`
 
-+  __darwinAllowLocalNetworking = true;
-+
-   preBuild = ''
-     find . -type f | grep -v -e '\.tgz''$' | xargs sed -i "s@/usr/bin/env bash@$(type -p bash)@"
-     sed -i "s|/tmp|$TMPDIR|" bin/regression
-```
+---
+### `x86_64-linux`
 
-With the patch, I am able to build the package on the community builder machine too.
+  :white_check_mark: 5 packages built:
 
-```
-$ ./result/bin/mlton
-MLton 20241230 on-20241230-release
-```
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version

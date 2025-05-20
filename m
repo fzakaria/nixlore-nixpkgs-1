@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.io: 2.6.4 -> 2.7.0
-Date: Tue, 20 May 2025 13:06:41 +0000
-Message-ID: <404899.merged.1747746401@nixpkgs.nixlore.dev>
-In-Reply-To: <404899@nixpkgs.nixlore.dev>
-References: <404899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opencloud: init at 2.3.0
+Date: Tue, 20 May 2025 13:39:22 +0000
+Message-ID: <404891.rc2098004137@nixpkgs.nixlore.dev>
+In-Reply-To: <404891.patch.b504cc1362f6@nixpkgs.nixlore.dev>
+References: <404891@nixpkgs.nixlore.dev> <404891.patch.b504cc1362f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404899
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891#discussion_r2098004137
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf33c290c28c375d9539d0afd4d7ba09a444e7a1.
+> diff --git a/nixos/modules/services/web-apps/opencloud.md b/nixos/modules/services/web-apps/opencloud.md
+
+Don't you need to add a new entry to `nixos/doc/manual/redirects.json` in order to actually add this to the manual?

@@ -1,48 +1,89 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pageedit: 2.0.0 -> 2.4.0
-Date: Tue, 20 May 2025 20:31:40 +0000
-Message-ID: <409180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pageedit: 2.0.0 -> 2.4.0
+Date: Tue, 20 May 2025 20:31:41 +0000
+Message-ID: <409180.patch.47ad31e33a5a@nixpkgs.nixlore.dev>
+In-Reply-To: <409180@nixpkgs.nixlore.dev>
+References: <409180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409180/commits/47ad31e33a5a5bf49723e0a8e62c130612519d95
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/Sigil-Ebook/pageedit/compare/2.0.0...2.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/PageEdit/default.nix | 22 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409180
-base-commit: 7cbb56ffe0298a6d55233b9ccb857eff3e65509d
+diff --git a/pkgs/applications/office/PageEdit/default.nix b/pkgs/applications/office/PageEdit/default.nix
+index fc2d43bb2fb2..d090520684db 100644
+--- a/pkgs/applications/office/PageEdit/default.nix
++++ b/pkgs/applications/office/PageEdit/default.nix
+@@ -9,15 +9,15 @@
+   qttools,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pageedit";
+-  version = "2.0.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Sigil-Ebook";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-zwOSt1eyvuuqfQ1G2bCB4yj6GgixFRc2FLOgcCrdg3Q=";
++    repo = "pageedit";
++    tag = finalAttrs.version;
++    hash = "sha256-BsK+agn8O2WeftiEHfT5B1hzsP5Av4DkIZqVKoQxb70=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,10 +25,12 @@ stdenv.mkDerivation rec {
+     wrapQtAppsHook
+     qttools
+   ];
++
+   propagatedBuildInputs = [
+     qtsvg
+     qtwebengine
+   ];
++
+   cmakeFlags = [ "-DINSTALL_BUNDLED_DICTS=0" ];
+ 
+   installPhase =
+@@ -45,12 +47,12 @@ stdenv.mkDerivation rec {
+     else
+       null;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "ePub XHTML Visual Editor";
+     mainProgram = "pageedit";
+     homepage = "https://sigil-ebook.com/pageedit/";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.pasqui23 ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.pasqui23 ];
++    platforms = lib.platforms.all;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 198ea1b474a6..5bf54b47ca36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4093,7 +4093,7 @@ with pkgs;
+ 
+   padthv1 = libsForQt5.callPackage ../applications/audio/padthv1 { };
+ 
+-  pageedit = libsForQt5.callPackage ../applications/office/PageEdit { };
++  pageedit = qt6Packages.callPackage ../applications/office/PageEdit { };
+ 
+   pagefind = libsForQt5.callPackage ../applications/misc/pagefind { };
+ 

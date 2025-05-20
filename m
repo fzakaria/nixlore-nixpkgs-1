@@ -1,53 +1,66 @@
 From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jazz2: 3.2.0 -> 3.3.0
-Date: Tue, 20 May 2025 17:38:03 +0000
-Message-ID: <409133.patch.3bf8940c4ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jazz2: sort and enable strictDeps
+Date: Tue, 20 May 2025 17:38:04 +0000
+Message-ID: <409133.patch.f0bee9da80d0@nixpkgs.nixlore.dev>
 In-Reply-To: <409133@nixpkgs.nixlore.dev>
 References: <409133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409133/commits/3bf8940c4ac0ba38dc145ebb7938f6fbd87e760f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409133/commits/f0bee9da80d0a461df1ddac9c7cc3bef2681bbe0
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jazz2/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ja/jazz2/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index a5e97f26f2d5..f3520349b13a 100644
+index f3520349b13a..d7781911b0f5 100644
 --- a/pkgs/by-name/ja/jazz2/package.nix
 +++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
+@@ -1,18 +1,18 @@
+ {
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
    cmake,
-   jazz2-content,
-+  curl,
+-  jazz2-content,
+   curl,
++  fetchFromGitHub,
++  gitUpdater,
++  jazz2-content,
++  lib,
++  libGL,
    libopenmpt,
    libvorbis,
    openal,
-@@ -16,19 +17,20 @@
+   SDL2,
+-  libGL,
+-  zlib,
++  stdenv,
+   versionCheckHook,
+-  gitUpdater,
++  zlib,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "deathkiller";
-     repo = "jazz2-native";
-     tag = finalAttrs.version;
--    hash = "sha256-9Fsm4hiNIEi5OVZLOLccSUkFmHnQ+ZUoBor+DZ9edVo=";
-+    hash = "sha256-dj+BEAx626vSPy26+Ip3uaj3SBE1SWkfbh5P8U0iXsg=";
-   };
+@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    patches = [ ./nocontent.patch ];
  
++  strictDeps = true;
    nativeBuildInputs = [ cmake ];
    buildInputs = [
-+    curl
-     libGL
-     libopenmpt
-     libvorbis
+     curl
+@@ -40,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeFeature "LIBOPENMPT_INCLUDE_DIR" "${lib.getDev libopenmpt}/include/libopenmpt")
+     (lib.cmakeBool "NCINE_DOWNLOAD_DEPENDENCIES" false)
++    (lib.cmakeFeature "LIBOPENMPT_INCLUDE_DIR" "${lib.getDev libopenmpt}/include/libopenmpt")
+     (lib.cmakeFeature "NCINE_OVERRIDE_CONTENT_PATH" "${jazz2-content}")
+   ];
+ 

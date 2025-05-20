@@ -1,17 +1,16 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] proton-ge-bin: GE-Proton10-1 -> GE-Proton10-2, GE-Proton10-2 -> GE-Proton10-3 , add myself as maintainer
-Date: Tue, 20 May 2025 18:54:00 +0000
-Message-ID: <409149.r2855274209@nixpkgs.nixlore.dev>
-In-Reply-To: <409149@nixpkgs.nixlore.dev>
-References: <409149@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: brscan, udev rules in general
+Date: Tue, 20 May 2025 19:00:33 +0000
+Message-ID: <409151.c2895503448@nixpkgs.nixlore.dev>
+In-Reply-To: <409151@nixpkgs.nixlore.dev>
+References: <409151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409149#pullrequestreview-2855274209
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409151#issuecomment-2895503448
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Fixed in https://github.com/NixOS/nixpkgs/pull/332311
+Duplicate of https://github.com/NixOS/nixpkgs/issues/332307#issuecomment-2884363315 (hence closing)

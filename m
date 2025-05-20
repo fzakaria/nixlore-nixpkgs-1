@@ -1,49 +1,50 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python314Packages.fft-conv-pytorch: init at 1.2.0
-Date: Tue, 20 May 2025 19:10:39 +0000
-Message-ID: <409156.patch.851b2ec823b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python314Packages.batchgeneratorsv2: init at 0.3.0
+Date: Tue, 20 May 2025 19:10:40 +0000
+Message-ID: <409156.patch.57b3c3932b01@nixpkgs.nixlore.dev>
 In-Reply-To: <409156@nixpkgs.nixlore.dev>
 References: <409156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/851b2ec823b98b6dc0e9580a4cbd634b292b69ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/57b3c3932b01a10b10c9cb3b4d56f4b289229468
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fft-conv-pytorch/default.nix              | 49 +++++++++++++++++++
+ .../batchgeneratorsv2/default.nix             | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/fft-conv-pytorch/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/batchgeneratorsv2/default.nix
 
-diff --git a/pkgs/development/python-modules/fft-conv-pytorch/default.nix b/pkgs/development/python-modules/fft-conv-pytorch/default.nix
+diff --git a/pkgs/development/python-modules/batchgeneratorsv2/default.nix b/pkgs/development/python-modules/batchgeneratorsv2/default.nix
 new file mode 100644
-index 000000000000..1b0777e71870
+index 000000000000..87e9e24f6224
 --- /dev/null
-+++ b/pkgs/development/python-modules/fft-conv-pytorch/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/batchgeneratorsv2/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  batchgenerators,
++  fft-conv-pytorch,
 +  numpy,
 +  torch,
-+  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fft-conv-pytorch";
-+  version = "1.2.0";
++  pname = "batchgeneratorsv2";
++  version = "0.3.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "fkodom";
-+    repo = "fft-conv-pytorch";
-+    tag = version;
-+    hash = "sha256-SPoGmJ3cooztDsJl9jTzcSREhAHA8W4AIeHWbj9w8oM=";
++    owner = "MIC-DKFZ";
++    repo = "batchgeneratorsv2";
++    tag = "v${version}";
++    hash = "sha256-bHzNXR42gkYUHCy5d/LI3/LYqFDIpRe5nC3Jb4nSx6U=";
 +  };
 +
 +  build-system = [
@@ -51,38 +52,33 @@ index 000000000000..1b0777e71870
 +  ];
 +
 +  dependencies = [
++    batchgenerators
++    fft-conv-pytorch
 +    numpy
 +    torch
 +  ];
 +
-+  env.FFT_CONV_PYTORCH_VERSION = version;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
 +  pythonImportsCheck = [
-+    "fft_conv_pytorch"
++    "batchgeneratorsv2"
 +  ];
 +
 +  meta = {
-+    description = "Implementation of 1D, 2D, and 3D FFT convolutions in PyTorch";
-+    homepage = "https://github.com/fkodom/fft-conv-pytorch";
-+    changelog = "https://github.com/fkodom/fft-conv-pytorch/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
++    description = "2D and 3D image data augmentation for deep learning";
++    homepage = "https://github.com/MIC-DKFZ/batchgeneratorsv2";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 694a431febfc..7ea5854874b1 100644
+index 7ea5854874b1..e4801bfe54e1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6173,6 +6173,8 @@ self: super: with self; {
+@@ -2275,6 +2275,8 @@ self: super: with self; {
  
-   ffpyplayer = callPackage ../development/python-modules/ffpyplayer { };
+   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
  
-+  fft-conv-pytorch = callPackage ../development/python-modules/fft-conv-pytorch { };
++  batchgeneratorsv2 = callPackage ../development/python-modules/batchgeneratorsv2 { };
 +
-   fhirpy = callPackage ../development/python-modules/fhirpy { };
+   batchspawner = callPackage ../development/python-modules/batchspawner { };
  
-   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
+   batinfo = callPackage ../development/python-modules/batinfo { };

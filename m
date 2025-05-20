@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Tue, 20 May 2025 07:38:30 +0000
-Message-ID: <407910.r2853042366@nixpkgs.nixlore.dev>
-In-Reply-To: <407910@nixpkgs.nixlore.dev>
-References: <407910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: disable import check for aarch64-linux
+Date: Tue, 20 May 2025 07:40:11 +0000
+Message-ID: <407952.r2853047540@nixpkgs.nixlore.dev>
+In-Reply-To: <407952@nixpkgs.nixlore.dev>
+References: <407952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#pullrequestreview-2853042366
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407952#pullrequestreview-2853047540
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

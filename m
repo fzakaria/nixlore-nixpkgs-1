@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow customizing fetchurl hashedMirrors
-Date: Tue, 20 May 2025 12:48:56 +0000
-Message-ID: <409010.c2894284409@nixpkgs.nixlore.dev>
-In-Reply-To: <409010@nixpkgs.nixlore.dev>
-References: <409010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 0.7.14 -> 0.7.15
+Date: Tue, 20 May 2025 12:59:54 +0000
+Message-ID: <408997.merged.1747745994@nixpkgs.nixlore.dev>
+In-Reply-To: <408997@nixpkgs.nixlore.dev>
+References: <408997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409010#issuecomment-2894284409
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408997
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I just looked at the mirrors list again and got annoyed so I’m going to tackle trimming it down myself. Hopefully you can look at the resulting PR and let me know if it will fix your issue here.
+Merged into master as d82d72aff24dfbc315d0c06bc5568c0c7b8018da.

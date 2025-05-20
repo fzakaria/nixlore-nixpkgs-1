@@ -1,48 +1,137 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pan: 0.158 -> 0.162
-Date: Tue, 20 May 2025 20:50:01 +0000
-Message-ID: <409192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pan: 0.158 -> 0.162
+Date: Tue, 20 May 2025 20:50:02 +0000
+Message-ID: <409192.patch.522d23c200cb@nixpkgs.nixlore.dev>
+In-Reply-To: <409192@nixpkgs.nixlore.dev>
+References: <409192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409192/commits/522d23c200cb52e28c1f597c1ab8cc3c028f8683
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-copy from #350245
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/pan/package.nix | 60 ++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409192
-base-commit: 89d5efb5896215846ad3edabdf1303a1b7f58a84
+diff --git a/pkgs/by-name/pa/pan/package.nix b/pkgs/by-name/pa/pan/package.nix
+index f6f84067dcc3..401426f34205 100644
+--- a/pkgs/by-name/pa/pan/package.nix
++++ b/pkgs/by-name/pa/pan/package.nix
+@@ -1,12 +1,11 @@
+ {
+-  spellChecking ? true,
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  autoreconfHook,
++  cmake,
+   pkg-config,
+   gtk3,
+-  gtkspell3,
++  gspell,
+   gmime3,
+   gettext,
+   intltool,
+@@ -14,33 +13,34 @@
+   libxml2,
+   libnotify,
+   gnutls,
+-  makeWrapper,
++  wrapGAppsHook3,
+   gnupg,
++  spellChecking ? true,
+   gnomeSupport ? true,
+   libsecret,
+   gcr,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pan";
+-  version = "0.158";
++  version = "0.162";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "pan";
+-    rev = "v${version}";
+-    hash = "sha256-gcs3TsUzZAW8PhNPMzyOfwu+2SNynjRgfxdGIfAHrpA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YXZA0WguDAV/CCqjdkNWB2bnkBwDN7AfWtaSaJ1ztmM=";
+   };
+ 
+   nativeBuildInputs = [
+-    autoreconfHook
++    cmake
+     pkg-config
+     gettext
+     intltool
+     itstool
+     libxml2
+-    makeWrapper
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs =
+@@ -50,37 +50,37 @@ stdenv.mkDerivation rec {
+       libnotify
+       gnutls
+     ]
+-    ++ lib.optional spellChecking gtkspell3
++    ++ lib.optionals spellChecking [ gspell ]
+     ++ lib.optionals gnomeSupport [
+       libsecret
+       gcr
+     ];
+ 
+-  configureFlags =
+-    [
+-      "--with-dbus"
+-      "--with-gtk3"
+-      "--with-gnutls"
+-      "--enable-libnotify"
+-    ]
+-    ++ lib.optional spellChecking "--with-gtkspell"
+-    ++ lib.optional gnomeSupport "--enable-gkr";
++  cmakeFlags = [
++    (lib.cmakeBool "WANT_GSPELL" spellChecking)
++    (lib.cmakeBool "WANT_GKR" gnomeSupport)
++    (lib.cmakeBool "ENABLE_MANUAL" true)
++    (lib.cmakeBool "WANT_GMIME_CRYPTO" true)
++    (lib.cmakeBool "WANT_WEBKIT" false) # We don't have webkitgtk_3_0
++    (lib.cmakeBool "WANT_NOTIFY" true)
++  ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/pan --suffix PATH : ${gnupg}/bin
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ gnupg ]})
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
++  meta = {
+     description = "GTK-based Usenet newsreader good at both text and binaries";
+     mainProgram = "pan";
+-    homepage = "http://pan.rebelbase.com/";
+-    maintainers = with maintainers; [ aleksana ];
+-    platforms = platforms.linux;
+-    license = with licenses; [
++    homepage = "http://pan.rebelbase.com";
++    maintainers = with lib.maintainers; [
++      aleksana
++      emaryn
++    ];
++    platforms = lib.platforms.linux;
++    license = with lib.licenses; [
+       gpl2Only
+       fdl11Only
+     ];
+   };
+-}
++})

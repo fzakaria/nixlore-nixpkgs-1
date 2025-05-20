@@ -1,17 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd-boot:_improve_error_message_if_no_previ?= =?utf-8?q?ous_systemd_boot_is_fo=E2=80=A6?=
-Date: Tue, 20 May 2025 13:44:03 +0000
-Message-ID: <409073.r2854259293@nixpkgs.nixlore.dev>
-In-Reply-To: <409073@nixpkgs.nixlore.dev>
-References: <409073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins/hyprland-plugins: 0.49.0 -> 0.49.0-fix
+Date: Tue, 20 May 2025 13:48:58 +0000
+Message-ID: <409061.merged.1747748938@nixpkgs.nixlore.dev>
+In-Reply-To: <409061@nixpkgs.nixlore.dev>
+References: <409061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409073#pullrequestreview-2854259293
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409061
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+Merged into master as 6565ff05a7068e222c6b30ce6d8f5567d2fc7dc0.

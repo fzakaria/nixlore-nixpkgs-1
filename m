@@ -1,29 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: clean up dependencies, don't use applyPatches
-Date: Tue, 20 May 2025 19:00:39 +0000
-Message-ID: <407775.rc2098671128@nixpkgs.nixlore.dev>
-In-Reply-To: <407775.rc2098439087@nixpkgs.nixlore.dev>
-References: <407775@nixpkgs.nixlore.dev> <407775.rc2098439087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.labelbox: 6.6.0 -> 6.10.0
+Date: Tue, 20 May 2025 19:05:26 +0000
+Message-ID: <407797.rc2098677417@nixpkgs.nixlore.dev>
+In-Reply-To: <407797.rc2097791032@nixpkgs.nixlore.dev>
+References: <407797@nixpkgs.nixlore.dev> <407797.rc2097791032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407775#discussion_r2098671128
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407797#discussion_r2098677417
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-> @@ -60,9 +57,13 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+> @@ -29,19 +28,37 @@
 > [...]
-> -    sourceRoot = "${src.name}/app/${app-type}";
-> +    inherit
-> +      pname
-> +      version
-> +      src
-> +      patches
-> +      ;
-> +    postPatch = "cd ${pnpmRoot}";
+>      owner = "Labelbox";
+>      repo = "labelbox-python";
+>      tag = "v.${version}";
+> -    hash = "sha256-aMJJZ9ONnjFK/J4pyLTFQox/cC8ij85IYNlJTFrfV2I=";
+> +    hash = "sha256-EstHsY9yFeUhQAx3pgvKk/o3EMkr3JeHDDg/p6meDIE=";
+> +  };
+> +
+> +  lbox-clients = buildPythonPackage {
 
-Oh, probably that is why `applyPatches` was used originally
-
-Anyway, I would resolve this conversation, but I don't have a button (thanks github)
+Done. Thanks for catching this.

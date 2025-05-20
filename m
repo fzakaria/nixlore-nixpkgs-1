@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: 3.0.5 -> 3.1.2
-Date: Tue, 20 May 2025 04:37:11 +0000
-Message-ID: <408940.c2892913431@nixpkgs.nixlore.dev>
-In-Reply-To: <408940@nixpkgs.nixlore.dev>
-References: <408940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 668 -> 678
+Date: Tue, 20 May 2025 04:47:31 +0000
+Message-ID: <408930.r2852592263@nixpkgs.nixlore.dev>
+In-Reply-To: <408930@nixpkgs.nixlore.dev>
+References: <408930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408940#issuecomment-2892913431
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408930#pullrequestreview-2852592263
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

@@ -1,21 +1,15 @@
-From: "Hartmnt" <Hartmnt@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
-Date: Tue, 20 May 2025 15:54:14 +0000
-Message-ID: <384691.c2895008254@nixpkgs.nixlore.dev>
-In-Reply-To: <384691@nixpkgs.nixlore.dev>
-References: <384691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] radarr: build from source
+Date: Tue, 20 May 2025 15:55:35 +0000
+Message-ID: <384974.c2895017143@nixpkgs.nixlore.dev>
+In-Reply-To: <384974@nixpkgs.nixlore.dev>
+References: <384974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#issuecomment-2895008254
-X-GitHub-Login: Hartmnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974#issuecomment-2895017143
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Not sure, if this is the right place at the right time to add this:
-
-I have toyed around with NixOS a little bit myself and noticed that both mumble and mumble-server (aka murmur) are built without the ``-DBUILD_NUMBER`` cmake flag.
-This is not a huge problem, but both the client UI as well as the network protocol messages report ``1.5.0`` for both packages. While this does not break anything, it would be nice to be able to know the patch level servers and clients are on.
-Since you are refactoring the package structure and hard-coding the source version (``1.5.735``) anyway, would it be possible to use the "build" component of that version string as ``-D BUILD_NUMBER=735``? Is there a utility function to parse semver strings by any chance?
+AFAIK it's general nixpkgs policy to always build from source when possible, even if that compromises official support, so I'm personally in favour of this PR. But if I've misunderstood that policy then I'm happy to be corrected. Regarding the bundled `ffprobe`, I can imagine there might be version compatibility constraints, but I can't find a repo for it, nor evidence that it is a fork or compiled with unusual options, so I'd expect that the nixpkgs `ffmpeg` version of `ffprobe` would generally be fine, again at the potential expense of upstream support.

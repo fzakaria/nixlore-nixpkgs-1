@@ -1,22 +1,23 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-server: don't depend on nix
-Date: Tue, 20 May 2025 13:07:55 +0000
-Message-ID: <409022.r2854116171@nixpkgs.nixlore.dev>
-In-Reply-To: <409022@nixpkgs.nixlore.dev>
-References: <409022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: Minor fixes to .desktop file
+Date: Tue, 20 May 2025 13:14:29 +0000
+Message-ID: <408735.c2894370169@nixpkgs.nixlore.dev>
+In-Reply-To: <408735@nixpkgs.nixlore.dev>
+References: <408735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409022#pullrequestreview-2854116171
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408735#issuecomment-2894370169
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I approve the changes :+1: 
-Only one thing: do we want to factor out `(lib.elem "attic-client" crates)` adding a let expression at the beginning with something like:
-```nix
-isClient = (lib.elem "attic-client" crates);
-```
-and perhaps also adding a comment saying that this derivation is used to build the server too? (with the needed overrides)
+The AUR package has `anytype.desktop` in lowercase: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=anytype-bin
 
-Not a strong opinion, I just want to collect ideas.
+Because we can't control the Wayland app ID, we should name the .desktop file to be equal to it instead. Here's some links about related topics:
+
+https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html
+
+https://wayland.app/protocols/xdg-shell#xdg_toplevel:request:set_app_id
+
+https://nicolasfella.de/posts/importance-of-desktop-file-mapping/

@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] opencloud: init at 2.3.0
-Date: Tue, 20 May 2025 15:31:22 +0000
-Message-ID: <404891.rc2098284494@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 15:36:30 +0000
+Message-ID: <404891.rc2098294591@nixpkgs.nixlore.dev>
 In-Reply-To: <404891.rc2098006671@nixpkgs.nixlore.dev>
 References: <404891@nixpkgs.nixlore.dev> <404891.rc2098006671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891#discussion_r2098284494
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891#discussion_r2098294591
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          Type = "simple";
 > +          ExecStart = "${lib.getExe cfg.package} server";
 
-That doesn't make any sense.
+I'm dumb, I had read `"${lib.getExe' cfg.package "server"}"`, my bad.

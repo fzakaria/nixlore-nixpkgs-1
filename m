@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conky build is incorrect
-Date: Mon, 19 May 2025 19:38:55 +0000
-Message-ID: <371064.closed.1747683535@nixpkgs.nixlore.dev>
-In-Reply-To: <371064@nixpkgs.nixlore.dev>
-References: <371064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
+Date: Tue, 20 May 2025 23:20:06 +0000
+Message-ID: <371092.c2896044462@nixpkgs.nixlore.dev>
+In-Reply-To: <371092@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371064
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-2896044462
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lzcunt please rebase.

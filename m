@@ -1,41 +1,30 @@
-From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn3: 24 -> 24.1
-Date: Tue, 20 May 2025 16:34:18 +0000
-Message-ID: <409119.patch.7dad80a62649@nixpkgs.nixlore.dev>
-In-Reply-To: <409119@nixpkgs.nixlore.dev>
-References: <409119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bootloadhid
+Date: Tue, 20 May 2025 16:36:31 +0000
+Message-ID: <409104.rc2098425436@nixpkgs.nixlore.dev>
+In-Reply-To: <409104.patch.d6fa60faf1e9@nixpkgs.nixlore.dev>
+References: <409104@nixpkgs.nixlore.dev> <409104.patch.d6fa60faf1e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409119/commits/7dad80a62649ac5c9b470dc822db7f1a8a93fabc
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409104#discussion_r2098425436
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-3908.
+> diff --git a/pkgs/by-name/bo/bootloadhid/package.nix b/pkgs/by-name/bo/bootloadhid/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "USB boot loader for AVR microcontrollers with at least 2 kB of boot load section, e.g. ATMega8";
+> +    homepage = "https://www.obdev.at/products/vusb/bootloadhid.html";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ thetaoofsu ];
+> +    mainProgram = "bootloadHID";
+> +    platforms = lib.platforms.unix;
 
-https://github.com/OpenVPN/openvpn3-linux/releases/tag/v24.1
----
- pkgs/by-name/op/openvpn3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-index c690a37a1da8..cf25ba7abce8 100644
---- a/pkgs/by-name/op/openvpn3/package.nix
-+++ b/pkgs/by-name/op/openvpn3/package.nix
-@@ -28,13 +28,13 @@
- stdenv.mkDerivation rec {
-   pname = "openvpn3";
-   # also update openvpn3-core
--  version = "24";
-+  version = "24.1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenVPN";
-     repo = "openvpn3-linux";
-     tag = "v${version}";
--    hash = "sha256-e3NRLrznTEolTzMO+kGEh48MCrcEr8p7JG3hG889aK4=";
-+    hash = "sha256-E6SBVPHmejXB18RuNCNq62yWOJslZfIjVbNUdRIk5Sw=";
-     # `openvpn3-core` is a submodule.
-     # TODO: make it into a separate package
-     fetchSubmodules = true;
+Doesn't build on darwin
+```suggestion
+    platforms = lib.platforms.linux;
+```

@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.turrishw: fix changelog entry
-Date: Tue, 20 May 2025 06:36:29 +0000
-Message-ID: <408859.merged.1747722989@nixpkgs.nixlore.dev>
-In-Reply-To: <408859@nixpkgs.nixlore.dev>
-References: <408859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] librespeed-cli: refactor and mark as broken on darwin
+Date: Tue, 20 May 2025 06:36:55 +0000
+Message-ID: <408956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408859
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd7ab47560653e0ccdf3a4112cab6448bf243621.
+Bot-based backport to `release-25.05`, triggered by a label in #408831.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408956
+base-commit: 3e1e848be4f9b2ff165d4b79773f86b48af320c6

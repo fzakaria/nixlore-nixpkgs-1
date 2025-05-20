@@ -1,23 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
-Date: Tue, 20 May 2025 18:04:36 +0000
-Message-ID: <405607.rc2098581382@nixpkgs.nixlore.dev>
-In-Reply-To: <405607.rc2098500030@nixpkgs.nixlore.dev>
-References: <405607@nixpkgs.nixlore.dev> <405607.rc2098500030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.9 -> 1.4.0
+Date: Tue, 20 May 2025 18:16:02 +0000
+Message-ID: <406034.r2855170436@nixpkgs.nixlore.dev>
+In-Reply-To: <406034@nixpkgs.nixlore.dev>
+References: <406034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098581382
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406034#pullrequestreview-2855170436
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-> @@ -18,13 +18,13 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "gpxsee";
-> -  version = "13.40";
-> +  version = "13.42";
+Approved.
 
-*sigh* this happens when you do a `git rebase -i`  to squash or reword commits, and then forget to do a `git rebase upstream/master` afterwards. Fixed!
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

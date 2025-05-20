@@ -1,50 +1,55 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python314Packages.batchgeneratorsv2: init at 0.3.0
-Date: Tue, 20 May 2025 19:10:40 +0000
-Message-ID: <409156.patch.57b3c3932b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python314Packages.acvl-utils: init at 0.2.7
+Date: Tue, 20 May 2025 19:10:41 +0000
+Message-ID: <409156.patch.ac11d8122b6a@nixpkgs.nixlore.dev>
 In-Reply-To: <409156@nixpkgs.nixlore.dev>
 References: <409156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/57b3c3932b01a10b10c9cb3b4d56f4b289229468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/ac11d8122b6a1417397dddc6847128ceb85d5ad1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../batchgeneratorsv2/default.nix             | 45 +++++++++++++++++++
+ .../python-modules/acvl-utils/default.nix     | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/batchgeneratorsv2/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/acvl-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/batchgeneratorsv2/default.nix b/pkgs/development/python-modules/batchgeneratorsv2/default.nix
+diff --git a/pkgs/development/python-modules/acvl-utils/default.nix b/pkgs/development/python-modules/acvl-utils/default.nix
 new file mode 100644
-index 000000000000..87e9e24f6224
+index 000000000000..bd2e14e6d816
 --- /dev/null
-+++ b/pkgs/development/python-modules/batchgeneratorsv2/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/acvl-utils/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  batchgenerators,
-+  fft-conv-pytorch,
++  blosc2,
++  connected-components-3d,
 +  numpy,
++  scikit-image,
++  simpleitk,
 +  torch,
++  tqdm,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "batchgeneratorsv2";
-+  version = "0.3.8";
++  pname = "acvl-utils";
++  version = "0.2.7";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "MIC-DKFZ";
-+    repo = "batchgeneratorsv2";
++    repo = "acvl_utils";
 +    tag = "v${version}";
-+    hash = "sha256-bHzNXR42gkYUHCy5d/LI3/LYqFDIpRe5nC3Jb4nSx6U=";
++    hash = "sha256-lIKglZXHgJcWt0f6hu4Xq7PIUB5c9ERCB/cINwd7A8I=";
 +  };
 +
 +  build-system = [
@@ -53,32 +58,39 @@ index 000000000000..87e9e24f6224
 +
 +  dependencies = [
 +    batchgenerators
-+    fft-conv-pytorch
++    blosc2
++    connected-components-3d
 +    numpy
++    scikit-image
++    simpleitk
 +    torch
++    tqdm
 +  ];
 +
-+  pythonImportsCheck = [
-+    "batchgeneratorsv2"
-+  ];
++  pythonImportsCheck = [ "acvl_utils" ];
++
++  enabledTestPaths = [ "tests" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "2D and 3D image data augmentation for deep learning";
-+    homepage = "https://github.com/MIC-DKFZ/batchgeneratorsv2";
++    description = "Utilities for medical imaging and deep learning from the ACVL lab";
++    homepage = "https://github.com/MIC-DKFZ/acvl_utils";
++    changelog = "https://github.com/MIC-DKFZ/acvl_utils/releases/tag/${src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ea5854874b1..e4801bfe54e1 100644
+index e4801bfe54e1..a60d6fb460c1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2275,6 +2275,8 @@ self: super: with self; {
+@@ -65,6 +65,8 @@ self: super: with self; {
  
-   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+   acunetix = callPackage ../development/python-modules/acunetix { };
  
-+  batchgeneratorsv2 = callPackage ../development/python-modules/batchgeneratorsv2 { };
++  acvl-utils = callPackage ../development/python-modules/acvl-utils { };
 +
-   batchspawner = callPackage ../development/python-modules/batchspawner { };
+   adafruit-board-toolkit = callPackage ../development/python-modules/adafruit-board-toolkit { };
  
-   batinfo = callPackage ../development/python-modules/batinfo { };
+   adafruit-io = callPackage ../development/python-modules/adafruit-io { };

@@ -1,53 +1,64 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tree-sitter-language-pack: 0.6.1 -> 0.7.3
-Date: Tue, 20 May 2025 10:00:07 +0000
-Message-ID: <409016.patch.501b5b8fe3d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tree-sitter-language-pack: add check and update script
+Date: Tue, 20 May 2025 10:00:08 +0000
+Message-ID: <409016.patch.17d13f690634@nixpkgs.nixlore.dev>
 In-Reply-To: <409016@nixpkgs.nixlore.dev>
 References: <409016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409016/commits/501b5b8fe3d5f5ec39fbace761ea9c8ddce43f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409016/commits/17d13f6906348c954d540e3a0d73108e59d9aac8
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter-language-pack/default.nix              | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../tree-sitter-language-pack/default.nix     | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
-index c63bd83f8df0..d1e099c82654 100644
+index d1e099c82654..2bdfbf2efca4 100644
 --- a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
 +++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
-@@ -17,7 +17,7 @@
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  python,
++  nix-update-script,
  
- buildPythonPackage rec {
-   pname = "tree-sitter-language-pack";
--  version = "0.6.1";
-+  version = "0.7.3";
-   pyproject = true;
- 
-   # Using the GitHub sources necessitates fetching the treesitter grammar parsers by using a vendored script:
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tree_sitter_language_pack";
-     inherit version;
--    hash = "sha256-pGNfW2ubZCVi2QHk6qJfyClJ1mDIi5R1Pm1GfZY0Ark=";
-+    hash = "sha256-SROctgfYE1LTOtGOV1IPwQV6AJlVyczO1WYHzBjmo/0=";
-   };
- 
-   build-system = [
-@@ -42,6 +42,12 @@ buildPythonPackage rec {
-     tree-sitter-yaml
+   # build-system
+   cython,
+@@ -53,8 +55,30 @@ buildPythonPackage rec {
+     "tree_sitter_language_pack.bindings"
    ];
  
-+  prePatch = ''
-+    # Remove the packaged bindings, which only work on Linux and prevent the build from succeeding
-+    # https://github.com/Goldziher/tree-sitter-language-pack/issues/46
-+    rm -rf tree_sitter_language_pack/bindings/*.so
+-  # No tests in the pypi archive
+-  doCheck = false;
++  # No tests in the pypi archive, we add a test to check that all bindings can be imported
++  checkPhase = ''
++    runHook preCheck
++
++    cat <<EOF > test-import-bindings.py
++    import sys
++    import os
++    if (cwd := os.getcwd()) in sys.path:
++      # remove current working directory from sys.path, use PYTHONPATH instead
++      sys.path.remove(cwd)
++
++    from typing import get_args
++    from tree_sitter_language_pack import SupportedLanguage, get_binding
++
++    for lang in get_args(SupportedLanguage):
++      get_binding(lang)
++    EOF
++
++    ${python.interpreter} test-import-bindings.py
++
++    runHook postCheck
 +  '';
 +
-   pythonImportsCheck = [
-     "tree_sitter_language_pack"
-     "tree_sitter_language_pack.bindings"
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Comprehensive collection of tree-sitter languages";

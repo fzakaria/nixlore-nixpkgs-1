@@ -1,34 +1,38 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Marius Kleidl" <marius@transloadit.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.tusd: Fix network race condition
-Date: Tue, 20 May 2025 10:23:26 +0000
-Message-ID: <409019.patch.502cb8d79314@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tusd: embed version in binary
+Date: Tue, 20 May 2025 10:23:27 +0000
+Message-ID: <409019.patch.8218b99b746d@nixpkgs.nixlore.dev>
 In-Reply-To: <409019@nixpkgs.nixlore.dev>
 References: <409019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409019/commits/502cb8d7931460cdc4f6fd5e26f60ceea35835b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409019/commits/8218b99b746d4c30a16b990746a513bf89fc0866
 X-GitHub-Login: Acconut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes error:
+Currently, tusd reports 'n/a' when its version is queried using `tusd -version`.
+This change embeds the current version during the build process, so it correctly
+reports the value.
 
-    client # curl: (7) Failed to connect to server port 1080 after 8 ms: Could not connect to server
-    client # [    5.621267] network-addresses-eth1-start[795]: adding address 192.168.1.1/24... done
+See https://github.com/tus/tusd/blob/8e66333a019e500eb1c5a0b9843342606382ef5e/scripts/build_funcs.sh#L20
 ---
- nixos/tests/tusd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/tu/tusd/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/tusd/default.nix b/nixos/tests/tusd/default.nix
-index 3ef7544dd22f..ec188dee56ca 100644
---- a/nixos/tests/tusd/default.nix
-+++ b/nixos/tests/tusd/default.nix
-@@ -43,6 +43,7 @@ in
-     client.succeed("${pkgs.coreutils}/bin/truncate --size=100M file-100M.bin")
+diff --git a/pkgs/by-name/tu/tusd/package.nix b/pkgs/by-name/tu/tusd/package.nix
+index 5cc36513d403..2e0febe8adaf 100644
+--- a/pkgs/by-name/tu/tusd/package.nix
++++ b/pkgs/by-name/tu/tusd/package.nix
+@@ -18,6 +18,10 @@ buildGoModule rec {
  
-     # Upload it.
-+    client.wait_for_unit("network.target")
-     client.succeed("${./tus-curl-upload.sh} file-100M.bin http://server:${toString port}/files/")
+   vendorHash = "sha256-YununGyB72zE0tmqO3BREJeMTjCuy/1fhPHC5r8OLjg=";
  
-     print("Upload succeeded")
++  ldflags = [
++    "-X github.com/tus/tusd/v2/cmd/tusd/cli.VersionName=v${version}"
++  ];
++
+   # Tests need the path to the binary:
+   # https://github.com/tus/tusd/blob/0e52ad650abed02ec961353bb0c3c8bc36650d2c/internal/e2e/e2e_test.go#L37
+   preCheck = ''

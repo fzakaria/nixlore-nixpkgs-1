@@ -1,19 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkcon: init at 2.8
-Date: Mon, 19 May 2025 01:41:49 +0000
-Message-ID: <387843.c2889385423@nixpkgs.nixlore.dev>
-In-Reply-To: <387843@nixpkgs.nixlore.dev>
-References: <387843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 9.10.0 -> 10.2.1
+Date: Tue, 20 May 2025 16:33:41 +0000
+Message-ID: <387744.c2895132984@nixpkgs.nixlore.dev>
+In-Reply-To: <387744@nixpkgs.nixlore.dev>
+References: <387744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387843#issuecomment-2889385423
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387744#issuecomment-2895132984
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a shame this got closed
+@wegank tagging you since you merged the last rocksdb update.
 
-The author/maintainer was permanently banned, so it was somewhat of a necessity.
+@adevress 
 
-If you’d like to take over the PR and maintain the package, it could definitely be merged with some small modifications — feel free to pick the commits from this branch and open a new PR.
+what is the plan for the rocksdb 10.X update, are we waiting for some dependent crates to start using it ?
+I was checking rust-rocksdb and they still don't have a stable release with 10.x
+Am planning to come back here once a stable release of rust-rocksdb has been made and one of the packages in nixpkgs has an update that targets it (stalwart mail for example).
+Please post if you disagree.

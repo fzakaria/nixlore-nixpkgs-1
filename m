@@ -1,50 +1,36 @@
-From: "Sh3Rm4n" <Sh3Rm4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_Vi=C3=B6l?= <f.vioel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] litra: init at 2.3.1
-Date: Tue, 20 May 2025 07:52:55 +0000
-Message-ID: <408988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add sh3rm4n
+Date: Tue, 20 May 2025 07:52:56 +0000
+Message-ID: <408988.patch.b6fb40e436a7@nixpkgs.nixlore.dev>
+In-Reply-To: <408988@nixpkgs.nixlore.dev>
+References: <408988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988/commits/b6fb40e436a7ada40d3846d42cb522802195ca7a
 X-GitHub-Login: Sh3Rm4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [litra-rs](https://github.com/timrogers/litra-rs), [litra-autotoggle](https://github.com/timrogers/litra-autotoggle) and add a basic service, which configures a systemd service, so that litra-autotoggle automatically starts as configured.
-
-First time contribution! :) If I've overlooked anything regarding adding a new package, please feel free to point out!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408988
-base-commit: a8eb7c646aae0ed8dc13aba393a52ade3be300e0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 116bd6799bda..d3e1eb7bde25 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23338,6 +23338,13 @@
+     githubId = 5512096;
+     name = "Sébastien Guimmara";
+   };
++  sh3rm4n = {
++    name = "Fabian Viöl";
++    email = "f.vioel@gmail.com";
++    matrix = "@Sh3Rm4n:matrix.org";
++    github = "Sh3Rm4n";
++    githubId = 29653149;
++  };
+   shackra = {
+     name = "Jorge Javier Araya Navarro";
+     email = "jorge@esavara.cr";

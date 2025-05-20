@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
-Date: Tue, 20 May 2025 17:28:11 +0000
-Message-ID: <409075.rc2098514010@nixpkgs.nixlore.dev>
-In-Reply-To: <409075.rc2098451573@nixpkgs.nixlore.dev>
-References: <409075@nixpkgs.nixlore.dev> <409075.rc2098451573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: 0.8.11 -> 0.8.12
+Date: Tue, 20 May 2025 17:30:39 +0000
+Message-ID: <409123.r2855048849@nixpkgs.nixlore.dev>
+In-Reply-To: <409123@nixpkgs.nixlore.dev>
+References: <409123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2098514010
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409123#pullrequestreview-2855048849
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ms/ms-edit/package.nix b/pkgs/by-name/ms/ms-edit/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  cargoHash = "sha256-DEzjfrXSmum/GJdYanaRDKxG4+eNPWf5echLhStxcIg=";
-> +  # Requires nightly features
-> +  env.RUSTC_BOOTSTRAP = 1;
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgram = "${placeholder "out"}/bin/edit";
-> +  versionCheckProgramArg = "--version";
+Approved.
 
-True. Thanks. I've just had reviewers ask me to remove it before.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

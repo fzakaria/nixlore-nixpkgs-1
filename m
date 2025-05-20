@@ -1,61 +1,84 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Martin Wimpress" <martin@wimpress.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-vnc: init at 0.6.1
-Date: Tue, 20 May 2025 13:31:16 +0000
-Message-ID: <409071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-vnc: init at 0.6.1
+Date: Tue, 20 May 2025 13:31:17 +0000
+Message-ID: <409071.patch.b8c58d3003da@nixpkgs.nixlore.dev>
+In-Reply-To: <409071@nixpkgs.nixlore.dev>
+References: <409071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409071/commits/b8c58d3003da09a7ec2a13482297ba724417037c
 X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add obs-vnc plugin 0.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ .../video/obs-studio/plugins/default.nix      |  2 +
+ .../video/obs-studio/plugins/obs-vnc.nix      | 45 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vnc.nix
 
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-vnc
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409071
-base-commit: 4df0b7d8ca0cba1232a7acd678d918924737784c
+diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
+index 8019aa4a8b3a..5cd0148fa9dd 100644
+--- a/pkgs/applications/video/obs-studio/plugins/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/default.nix
+@@ -84,6 +84,8 @@
+     obs-vkcapture32 = pkgsi686Linux.obs-studio-plugins.obs-vkcapture;
+   };
+ 
++  obs-vnc = callPackage ./obs-vnc.nix { };
++
+   obs-websocket = qt6Packages.callPackage ./obs-websocket.nix { }; # Websocket 4.x compatibility for OBS Studio 28+
+ 
+   obs-webkitgtk = callPackage ./obs-webkitgtk.nix { };
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vnc.nix b/pkgs/applications/video/obs-studio/plugins/obs-vnc.nix
+new file mode 100644
+index 000000000000..b502735cf32f
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-vnc.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  obs-studio,
++  pkg-config,
++  libvncserver,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "obs-vnc";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "norihiro";
++    repo = "obs-vnc";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-eTvKACeVFFw6DOFAiWaG/m14jYyzZc61e79S8oVWrCs=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    libvncserver
++    obs-studio
++  ];
++
++  postInstall = ''
++    mkdir $out/lib $out/share
++    mv $out/obs-plugins/64bit $out/lib/obs-plugins
++    rm -rf $out/obs-plugins
++    mv $out/data $out/share/obs
++  '';
++
++  meta = {
++    description = "VNC viewer integrated into OBS Studio as a source plugin";
++    homepage = "https://github.com/norihiro/obs-vnc";
++    maintainers = with lib.maintainers; [ flexiondotorg ];
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++  };
++})

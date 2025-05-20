@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab-runner: Make Bash a runtime dependency to fix clear-docker-cache.
-Date: Tue, 20 May 2025 16:48:27 +0000
-Message-ID: <409109.c2895182495@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 16:48:35 +0000
+Message-ID: <409109.c2895182863@nixpkgs.nixlore.dev>
 In-Reply-To: <409109@nixpkgs.nixlore.dev>
 References: <409109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409109#issuecomment-2895182495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409109#issuecomment-2895182863
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,60 +1,61 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Crdr0122" <Crdr0122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attic-server: don't depend on nix
-Date: Tue, 20 May 2025 10:38:43 +0000
-Message-ID: <409022.patch.4673e3b79ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <409022@nixpkgs.nixlore.dev>
-References: <409022@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zotero-beta_7.0.0-beta.111+b4f6c050e_=E2=86=92_?= =?utf-8?q?7.1-beta.36+1eacc8bbd?=
+Date: Tue, 20 May 2025 10:38:58 +0000
+Message-ID: <409023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409022/commits/4673e3b79ed9f8dad1395756fd5f4424a66f74c2
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409023
+X-GitHub-Login: Crdr0122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/attic-client/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
-index 99b38d0e0228..3b8a97074e52 100644
---- a/pkgs/by-name/at/attic-client/package.nix
-+++ b/pkgs/by-name/at/attic-client/package.nix
-@@ -10,6 +10,11 @@
-   installShellFiles,
-   crates ? [ "attic-client" ],
- }:
-+let
-+  # Only the attic-client crate builds against the Nix C++ libs
-+  # This derivation is also used to build the server
-+  needNixInclude = lib.elem "attic-client" crates;
-+in
- rustPlatform.buildRustPackage {
-   pname = "attic";
-   version = "0-unstable-2025-02-02";
-@@ -26,8 +31,7 @@ rustPlatform.buildRustPackage {
-     installShellFiles
-   ];
- 
--  buildInputs = [
--    nixVersions.nix_2_24
-+  buildInputs = lib.optional needNixInclude nixVersions.nix_2_24 ++ [
-     boost
-   ];
- 
-@@ -35,8 +39,13 @@ rustPlatform.buildRustPackage {
-   cargoHash = "sha256-AbpWnYfBMrR6oOfy2LkQvIPYsClCWE89bJav+iHTtLM=";
-   useFetchCargoVendor = true;
- 
--  ATTIC_DISTRIBUTOR = "nixpkgs";
--  NIX_INCLUDE_PATH = "${lib.getDev nixVersions.nix_2_24}/include";
-+  env =
-+    {
-+      ATTIC_DISTRIBUTOR = "nixpkgs";
-+    }
-+    // lib.optionalAttrs needNixInclude {
-+      NIX_INCLUDE_PATH = "${lib.getDev nixVersions.nix_2_24}/include";
-+    };
- 
-   # Attic interacts with Nix directly and its tests require trusted-user access
-   # to nix-daemon to import NARs, which is not possible in the build sandbox.
+- Unstable (25.05)
+
+### Package name
+
+zotero-beta
+
+### Upstream version
+
+7.1-beta.36+1eacc8bbd
+
+### Nixpkgs version
+
+7.0.0-beta.111+b4f6c050e
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+7.1 beta has a new citation chooser dialog, which functions better in wayland compositors.
+
+### Notify maintainers
+
+@AtilaSaraiva 
+@justanotherariel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409023

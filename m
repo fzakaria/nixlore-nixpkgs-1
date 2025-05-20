@@ -1,15 +1,24 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Tue, 20 May 2025 02:29:11 +0000
-Message-ID: <407910.c2892728276@nixpkgs.nixlore.dev>
-In-Reply-To: <407910@nixpkgs.nixlore.dev>
-References: <407910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: use patched util-linuxMinimal
+Date: Tue, 20 May 2025 06:51:32 +0000
+Message-ID: <407810.rc2097119420@nixpkgs.nixlore.dev>
+In-Reply-To: <407810.rc2096686379@nixpkgs.nixlore.dev>
+References: <407810@nixpkgs.nixlore.dev> <407810.rc2096686379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#issuecomment-2892728276
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407810#discussion_r2097119420
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mayavi-4.8.2  requires numpy_1, which conflicts with vtk that requires numpy_2, this will be fixed in mayavi-4.8.3.
+> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+> @@ -331,6 +332,17 @@ let
+>        ldflags = versionldflags;
+>      }).overrideAttrs
+>        overrideContainerdAttrs;
+> +
+> +  # TODO (#405952): remove this patch. We had to add it to avoid a mass rebuild
+> +  # for the 25.05 release. Once the above PR is merged, switch back to plain util-linuxMinimal.
+
+It's `#405952` one line above.

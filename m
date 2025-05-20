@@ -1,19 +1,30 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
-Date: Tue, 20 May 2025 08:15:07 +0000
-Message-ID: <406537.r2853158544@nixpkgs.nixlore.dev>
-In-Reply-To: <406537@nixpkgs.nixlore.dev>
-References: <406537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynitrokey: 0.8.1 -> 0.8.3
+Date: Tue, 20 May 2025 09:55:18 +0000
+Message-ID: <406128.c2893716899@nixpkgs.nixlore.dev>
+In-Reply-To: <406128@nixpkgs.nixlore.dev>
+References: <406128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406537#pullrequestreview-2853158544
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406128#issuecomment-2893716899
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I've been using it for past few days and it seems to work fine
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+Command: `nixpkgs-review pr 406128`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+- pynitrokey.dist (python312Packages.pynitrokey.dist)
+- python313Packages.pynitrokey
+- python313Packages.pynitrokey.dist

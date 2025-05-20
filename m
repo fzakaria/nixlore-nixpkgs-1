@@ -1,34 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use cacert in Nextcloud
-Date: Tue, 20 May 2025 16:43:12 +0000
-Message-ID: <406252.c2895169346@nixpkgs.nixlore.dev>
-In-Reply-To: <406252@nixpkgs.nixlore.dev>
-References: <406252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
+Date: Tue, 20 May 2025 17:44:13 +0000
+Message-ID: <406531.c2895316871@nixpkgs.nixlore.dev>
+In-Reply-To: <406531@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406252#issuecomment-2895169346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#issuecomment-2895316871
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone knows how to use compressDrvWeb now?
+Okay! Per our conversation earlier today @SomeoneSerge:
 
-The following fails since this PR:
+- All of `cudaLib`, `cudaData`, and `cudaFixups` exist in a single fixed point outside of all the CUDA package set fixed points, at the top-level inside the attribute `_cuda` (as an alternative to `_cudaInternal`)
+- `cudaLib` is now just the utilities (it's what was previously called `cudaLib.utils`)
+- All the data is split out into `cudaData`
+- `fixups` is now `cudaFixups`
 
-```nix
-services.nextcoud.package = pkgs.compressDrvWeb pkgs.nextcloud31 {
-  extraFindOperands = ''-not -iregex ".*(\/apps\/.*\/l10n\/).*"'';
-};
-```
-
-```
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: attribute 'override' missing
-       at /nix/store/aj454c0f7biyfxzpinmw28y90377x9jv-source/nixos/modules/services/web-apps/nextcloud.nix:13:21:
-           12|
-           13|   overridePackage = cfg.package.override {
-             |                     ^
-           14|     inherit (config.security.pki) caBundle;
-```
+Your changes in #406740 should now be able to be added to, or consolidated with, `cudaData`.

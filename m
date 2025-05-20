@@ -1,83 +1,54 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] defold-bob: init at 1.10.1
-Date: Tue, 20 May 2025 08:40:55 +0000
-Message-ID: <408995.patch.e7fe6da18dae@nixpkgs.nixlore.dev>
-In-Reply-To: <408995@nixpkgs.nixlore.dev>
-References: <408995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-sat: 0.1.7.dev1 -> 0.1.8.dev17
+Date: Tue, 20 May 2025 08:42:54 +0000
+Message-ID: <408996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408995/commits/e7fe6da18dae24c9994d2a41876a8b6d65991e34
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408996
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/defold-bob/package.nix | 58 ++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/de/defold-bob/package.nix
+[Changelog](https://pysathq.github.io/updates/).
 
-diff --git a/pkgs/by-name/de/defold-bob/package.nix b/pkgs/by-name/de/defold-bob/package.nix
-new file mode 100644
-index 000000000000..1657b4e1a209
---- /dev/null
-+++ b/pkgs/by-name/de/defold-bob/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  fetchurl,
-+  lib,
-+  makeWrapper,
-+  stdenv,
-+  writeScript,
-+  jdk21,
-+  libXext,
-+  libXtst,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "defold-bob";
-+  version = "1.10.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/defold/defold/releases/download/${version}/bob.jar";
-+    hash = "sha256-DlLfzQ+dztPJ1n/Nx1een8Z5h6SQK+cwegDeSW/tVI4=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [
-+    jdk21
-+    libXext
-+    libXtst
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -m 444 -D $src $out/bob.jar
-+    makeWrapper ${jdk21}/bin/java $out/bin/defold-bob \
-+      --add-flags "-jar $out/bob.jar"
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = writeScript "update.sh" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p curl jq nix-update
-+      version=$(curl -s https://d.defold.com/editor-alpha/info.json | jq -r .version)
-+      nix-update defold-bob --version "$version"
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Bob is a command line tool for building Defold projects outside of the normal editor workflow.";
-+    homepage = "https://defold.com/manuals/bob/";
-+    license = lib.licenses.free;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ flexiondotorg ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "defold-bob";
-+  };
-+}
+Unfortunately [upstream](https://github.com/pysathq/pysat) does not tag releases, so the revision is manually specified. See [the commit here](https://github.com/pysathq/pysat/commit/e6a6a2bf78aa7ad806f47a84aecd1b7bfd5b3b89) which updates the version data.
+
+I also added myself as a maintainer, as I'm willing to every now and then check where  a new release is available.
+
+The patch fix for pysathq/pysat#102 is not required anymore.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408996
+base-commit: 1923fdbbde5c01892fe7fb3131962502766cecd8

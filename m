@@ -1,32 +1,32 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] linux-rt_6_1: 6.1.128-rt49 -> 6.1.134-rt51
-Date: Tue, 20 May 2025 15:04:43 +0000
-Message-ID: <409094.patch.ef2c70f12740@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] linux-rt_6_6: 6.6.77-rt50 -> 6.6.87-rt54
+Date: Tue, 20 May 2025 15:04:44 +0000
+Message-ID: <409094.patch.566a4bfce315@nixpkgs.nixlore.dev>
 In-Reply-To: <409094@nixpkgs.nixlore.dev>
 References: <409094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409094/commits/ef2c70f12740448283c9f835440d79df914ace08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409094/commits/566a4bfce3158a7558091fa272466e4726079863
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61fbc69aef690e0f2569614bd2c7f4a5d0ea666a)
+(cherry picked from commit b6208691c09a6c527e3462ea8667eef81b5db913)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index 9b6afa18763d..6c6459e8b14e 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
+index 7e217a23ea28..5a877d6c32fb 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
 @@ -10,7 +10,7 @@
  }@args:
  
  let
--  version = "6.1.128-rt49"; # updated by ./update-rt.sh
-+  version = "6.1.134-rt51"; # updated by ./update-rt.sh
+-  version = "6.6.77-rt50"; # updated by ./update-rt.sh
++  version = "6.6.87-rt54"; # updated by ./update-rt.sh
    branch = lib.versions.majorMinor version;
    kversion = builtins.elemAt (lib.splitString "-" version) 0;
  in
@@ -34,8 +34,8 @@ index 9b6afa18763d..6c6459e8b14e 100644
  
      src = fetchurl {
        url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--      sha256 = "1wshgkgcxaf4mnm4ngngsj8gq1cg8kq56f5kqsdfcw0m339nfkc7";
-+      sha256 = "08xx0w5gz7w5hqsnpckmizi1zpg38iwfchj20163ivnxf3fhriv0";
+-      sha256 = "0km855dnimg1clilnpcz293bd2gpbycvn3llm9kyynhjrzgqj408";
++      sha256 = "1iks6msk4cajyy0khyhrwsdl123hr81n67xzdnhlgg6dvb1famw9";
      };
  
      kernelPatches =
@@ -43,8 +43,8 @@ index 9b6afa18763d..6c6459e8b14e 100644
            name = "rt";
            patch = fetchurl {
              url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--            sha256 = "1gyy9zwfcczy9v8790f06kaz7gg75a4cf4qpyjffqx3s21lwzbjf";
-+            sha256 = "18nznajrbjx9y76lki6aa10jkh33v60fnmyrbc0ds9x9xsnfahzz";
+-            sha256 = "10kzns1c6yqn7az2i7zwm1lnss56mi6w44rw7xm2kk6n1h80590n";
++            sha256 = "0qxfs10y1ndq346gvcmhv0a02bbd3804yn1hvpx3p7bjp91j2as6";
            };
          };
        in

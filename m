@@ -1,55 +1,50 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python314Packages.acvl-utils: init at 0.2.7
-Date: Tue, 20 May 2025 19:10:41 +0000
-Message-ID: <409156.patch.ac11d8122b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python314Packages.dynamic-network-architectures: init at 0.4.4
+Date: Tue, 20 May 2025 19:10:42 +0000
+Message-ID: <409156.patch.45fa0401f5c9@nixpkgs.nixlore.dev>
 In-Reply-To: <409156@nixpkgs.nixlore.dev>
 References: <409156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/ac11d8122b6a1417397dddc6847128ceb85d5ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156/commits/45fa0401f5c953200d79f9d42032d0210913f195
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/acvl-utils/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/acvl-utils/default.nix
+ .../dynamic-network-architectures/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dynamic-network-architectures/default.nix
 
-diff --git a/pkgs/development/python-modules/acvl-utils/default.nix b/pkgs/development/python-modules/acvl-utils/default.nix
+diff --git a/pkgs/development/python-modules/dynamic-network-architectures/default.nix b/pkgs/development/python-modules/dynamic-network-architectures/default.nix
 new file mode 100644
-index 000000000000..bd2e14e6d816
+index 000000000000..cd8ec7899b74
 --- /dev/null
-+++ b/pkgs/development/python-modules/acvl-utils/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/dynamic-network-architectures/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  batchgenerators,
-+  blosc2,
-+  connected-components-3d,
++  einops,
 +  numpy,
-+  scikit-image,
-+  simpleitk,
++  timm,
 +  torch,
-+  tqdm,
-+  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "acvl-utils";
-+  version = "0.2.7";
++  pname = "dynamic-network-architectures";
++  version = "0.4.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "MIC-DKFZ";
-+    repo = "acvl_utils";
++    repo = "dynamic-network-architectures";
 +    tag = "v${version}";
-+    hash = "sha256-lIKglZXHgJcWt0f6hu4Xq7PIUB5c9ERCB/cINwd7A8I=";
++    hash = "sha256-p66nQ7nPWmWZntQrPNaBbWRyhGmzOiki1/DpxGc4PHo=";
 +  };
 +
 +  build-system = [
@@ -57,40 +52,37 @@ index 000000000000..bd2e14e6d816
 +  ];
 +
 +  dependencies = [
-+    batchgenerators
-+    blosc2
-+    connected-components-3d
++    einops
 +    numpy
-+    scikit-image
-+    simpleitk
++    timm
 +    torch
-+    tqdm
 +  ];
 +
-+  pythonImportsCheck = [ "acvl_utils" ];
++  pythonRelaxDeps = [ "timm" ];
 +
-+  enabledTestPaths = [ "tests" ];
++  doCheck = false; # no tests (as of v0.3.1)
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "dynamic_network_architectures" ];
 +
 +  meta = {
-+    description = "Utilities for medical imaging and deep learning from the ACVL lab";
-+    homepage = "https://github.com/MIC-DKFZ/acvl_utils";
-+    changelog = "https://github.com/MIC-DKFZ/acvl_utils/releases/tag/${src.tag}";
++    description = "Neural network architectures in Pytorch for varying image dimensions and channels";
++    homepage = "https://github.com/MIC-DKFZ/dynamic-network-architectures";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4801bfe54e1..a60d6fb460c1 100644
+index a60d6fb460c1..b7efec94ecfa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -65,6 +65,8 @@ self: super: with self; {
+@@ -5460,6 +5460,10 @@ self: super: with self; {
  
-   acunetix = callPackage ../development/python-modules/acunetix { };
+   dynalite-panel = callPackage ../development/python-modules/dynalite-panel { };
  
-+  acvl-utils = callPackage ../development/python-modules/acvl-utils { };
++  dynamic-network-architectures =
++    callPackage ../development/python-modules/dynamic-network-architectures
++      { };
 +
-   adafruit-board-toolkit = callPackage ../development/python-modules/adafruit-board-toolkit { };
+   e2b = callPackage ../development/python-modules/e2b { };
  
-   adafruit-io = callPackage ../development/python-modules/adafruit-io { };
+   e2b-code-interpreter = callPackage ../development/python-modules/e2b-code-interpreter { };

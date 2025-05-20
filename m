@@ -1,15 +1,27 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zapzap: ZapZap crashes on start
-Date: Tue, 20 May 2025 19:35:37 +0000
-Message-ID: <409148.c2895637337@nixpkgs.nixlore.dev>
-In-Reply-To: <409148@nixpkgs.nixlore.dev>
-References: <409148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetchurl: remove most mirrors
+Date: Tue, 20 May 2025 19:42:56 +0000
+Message-ID: <409110.rc2098734236@nixpkgs.nixlore.dev>
+In-Reply-To: <409110.rc2098439973@nixpkgs.nixlore.dev>
+References: <409110@nixpkgs.nixlore.dev> <409110.rc2098439973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409148#issuecomment-2895637337
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110#discussion_r2098734236
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested in a fresh vm with xfce nixos 25.05 and had no problem
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -193,129 +123,53 @@
+> [...]
+> +    "https://download-mirror.savannah.gnu.org/releases/freetype/"
+>    ];
+>  
+>    # SourceForge
+>    sourceforge = [
+> +    # TODO: What is the difference? Do we need both?
+>      "https://downloads.sourceforge.net/"
+>      "https://prdownloads.sourceforge.net/"
+
+In the browser, `prdownload.sourceforge.io` redirects to `https://sourceforge.net/software/download-managers/`, which is kinda weird IMO

@@ -1,89 +1,40 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pageedit: 2.0.0 -> 2.4.0
-Date: Tue, 20 May 2025 20:31:41 +0000
-Message-ID: <409180.patch.47ad31e33a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <409180@nixpkgs.nixlore.dev>
-References: <409180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Nixos render docs split pages
+Date: Tue, 20 May 2025 20:33:14 +0000
+Message-ID: <409083.c2895762760@nixpkgs.nixlore.dev>
+In-Reply-To: <409083@nixpkgs.nixlore.dev>
+References: <409083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409180/commits/47ad31e33a5a5bf49723e0a8e62c130612519d95
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083#issuecomment-2895762760
+X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Sigil-Ebook/pageedit/compare/2.0.0...2.4.0
----
- pkgs/applications/office/PageEdit/default.nix | 22 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 13 insertions(+), 11 deletions(-)
+Thank you for your comment, I am glad to see that it already generates some interest.
 
-diff --git a/pkgs/applications/office/PageEdit/default.nix b/pkgs/applications/office/PageEdit/default.nix
-index fc2d43bb2fb2..d090520684db 100644
---- a/pkgs/applications/office/PageEdit/default.nix
-+++ b/pkgs/applications/office/PageEdit/default.nix
-@@ -9,15 +9,15 @@
-   qttools,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pageedit";
--  version = "2.0.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Sigil-Ebook";
--    repo = pname;
--    rev = version;
--    hash = "sha256-zwOSt1eyvuuqfQ1G2bCB4yj6GgixFRc2FLOgcCrdg3Q=";
-+    repo = "pageedit";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BsK+agn8O2WeftiEHfT5B1hzsP5Av4DkIZqVKoQxb70=";
-   };
- 
-   nativeBuildInputs = [
-@@ -25,10 +25,12 @@ stdenv.mkDerivation rec {
-     wrapQtAppsHook
-     qttools
-   ];
-+
-   propagatedBuildInputs = [
-     qtsvg
-     qtwebengine
-   ];
-+
-   cmakeFlags = [ "-DINSTALL_BUNDLED_DICTS=0" ];
- 
-   installPhase =
-@@ -45,12 +47,12 @@ stdenv.mkDerivation rec {
-     else
-       null;
- 
--  meta = with lib; {
-+  meta = {
-     description = "ePub XHTML Visual Editor";
-     mainProgram = "pageedit";
-     homepage = "https://sigil-ebook.com/pageedit/";
--    license = licenses.gpl3Plus;
--    maintainers = [ maintainers.pasqui23 ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.pasqui23 ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 198ea1b474a6..5bf54b47ca36 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4093,7 +4093,7 @@ with pkgs;
- 
-   padthv1 = libsForQt5.callPackage ../applications/audio/padthv1 { };
- 
--  pageedit = libsForQt5.callPackage ../applications/office/PageEdit { };
-+  pageedit = qt6Packages.callPackage ../applications/office/PageEdit { };
- 
-   pagefind = libsForQt5.callPackage ../applications/misc/pagefind { };
- 
+Please, note that is a WIP and it needs a lot of cleaning.
+
+> Yes! I hope this reduces the kinda painful loading times (even if locally stored), because especially for beginners this is really irritating. (I assume nixpkgs contributors just read from the md files in the tree locally?)
+> 
+> Also maybe useful for ones testing:
+> 
+>     * Not all tests I don't think have yet been rewritten to match the new expected output. That will come with time of course. You should go into `pkgs/by-name/ni/nixos-render-docs/package.nix` and set `doCheck = false;` for now. Or maybe change `buildArgs` in `nixos/doc/manual/shell.nix`.
+
+- Thanks for the tip, I completely forgot the `doCheck`, I ended up commenting the hook :sweat_smile: .
+
+>     * When testing `/` endpoint doesn't work, you should use `http://127.0.0.1:8080/share/doc/nixos/`.
+
+- devmode should handle this, though.
+
+> All in all, while flipping through the docs. I think functionally this PR is already in a reasonably usable state, could use some polishing though (all of a sudden a lot of spacing is added in header and footer)
+
+
+The site is indeed browsable, but redirection doesn't work yet, that’s the next step.
+
+[edit:: to-do list moved to the PR details]
+
+> I see you've been busy with this for over 16 weeks. Props to you! Keep it up.
+
+Small disclaimer: I only started working on this a few weeks ago. The original work mentioned in the [pad](https://pad.lassul.us/0eeXPwI9Si2fW1Y0C3a9lg#) was done by @getpsyched.

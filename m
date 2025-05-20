@@ -1,17 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: make Nix register dependencies of native libraries
-Date: Tue, 20 May 2025 22:17:44 +0000
-Message-ID: <409002.r2855715841@nixpkgs.nixlore.dev>
-In-Reply-To: <409002@nixpkgs.nixlore.dev>
-References: <409002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-05-10 -> 2025-05-19
+Date: Tue, 20 May 2025 22:25:35 +0000
+Message-ID: <408912.closed.1747779935@nixpkgs.nixlore.dev>
+In-Reply-To: <408912@nixpkgs.nixlore.dev>
+References: <408912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409002#pullrequestreview-2855715841
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408912
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
+Closed without merging.

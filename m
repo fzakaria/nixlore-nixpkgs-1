@@ -1,27 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
-Date: Tue, 20 May 2025 10:38:26 +0000
-Message-ID: <407464.rc2097626768@nixpkgs.nixlore.dev>
-In-Reply-To: <407464.patch.6a293f6a8128@nixpkgs.nixlore.dev>
-References: <407464@nixpkgs.nixlore.dev> <407464.patch.6a293f6a8128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
+Date: Tue, 20 May 2025 10:38:35 +0000
+Message-ID: <407423.rc2097627049@nixpkgs.nixlore.dev>
+In-Reply-To: <407423.rc2097533388@nixpkgs.nixlore.dev>
+References: <407423@nixpkgs.nixlore.dev> <407423.rc2097533388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#discussion_r2097626768
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2097627049
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/development/python-modules/omemo/default.nix b/pkgs/development/python-modules/omemo/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +  pname = "heimdall${lib.optionalString enableGUI "-gui"}";
-> +  version = "2.2.1";
+> +  ];
 > +
-> +  src = fetchFromSourcehut {
-> +    owner = "~grimler";
-> +    repo = "Heimdall";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-x+mDTT+oUJ4ffZOmn+UDk3+YE5IevXM8jSxLKhGxXSM=";
+> +  dependencies = [
+> +    typing-extensions
+> +    xeddsa
+> +  ];
+> +
+> +  # The inter-dependence between omemo and oldmemo causes a circular dependency issue
 
-please change this to `hash =`
+Would disabling the tests, have `omemo` merged, then use it as an `oldmemo` dependency,  then have `oldmemo` merged, then enable the tests work? A bit of a bruteforce, but...

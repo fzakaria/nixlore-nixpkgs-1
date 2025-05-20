@@ -1,23 +1,15 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anytype: Minor fixes to .desktop file
-Date: Tue, 20 May 2025 13:14:29 +0000
-Message-ID: <408735.c2894370169@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 13:26:22 +0000
+Message-ID: <408735.c2894408948@nixpkgs.nixlore.dev>
 In-Reply-To: <408735@nixpkgs.nixlore.dev>
 References: <408735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408735#issuecomment-2894370169
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408735#issuecomment-2894408948
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The AUR package has `anytype.desktop` in lowercase: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=anytype-bin
-
-Because we can't control the Wayland app ID, we should name the .desktop file to be equal to it instead. Here's some links about related topics:
-
-https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html
-
-https://wayland.app/protocols/xdg-shell#xdg_toplevel:request:set_app_id
-
-https://nicolasfella.de/posts/importance-of-desktop-file-mapping/
+I just read the [documentation](https://github.com/NixOS/nixpkgs/blob/cf33c290c28c375d9539d0afd4d7ba09a444e7a1/doc/build-helpers/trivial-build-helpers.chapter.md?plain=1#L197) to `makeDesktopItem` again, and the `name` field is the filename, while `desktopName` is the file's `Name` attribute. That was a source of confusion for me, now I understand your changes. LGTM.

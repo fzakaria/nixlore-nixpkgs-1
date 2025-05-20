@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wash-cli: 0.29.2 -> 0.39.0
-Date: Tue, 20 May 2025 07:11:32 +0000
-Message-ID: <408974.c2893218646@nixpkgs.nixlore.dev>
-In-Reply-To: <408974@nixpkgs.nixlore.dev>
-References: <408974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: better util-linux patch url
+Date: Tue, 20 May 2025 07:11:35 +0000
+Message-ID: <408973.r2852952021@nixpkgs.nixlore.dev>
+In-Reply-To: <408973@nixpkgs.nixlore.dev>
+References: <408973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408974#issuecomment-2893218646
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408973#pullrequestreview-2852952021
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408974`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wash-cli
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

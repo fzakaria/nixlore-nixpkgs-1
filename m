@@ -1,41 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.marshmallow-oneofschema: 3.1.1 -> 3.2.0
-Date: Tue, 20 May 2025 23:00:56 +0000
-Message-ID: <409223.patch.220871565578@nixpkgs.nixlore.dev>
-In-Reply-To: <409223@nixpkgs.nixlore.dev>
-References: <409223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] base91: init at 0.1.0
+Date: Tue, 20 May 2025 23:07:28 +0000
+Message-ID: <409224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409223/commits/220871565578f817678abcb9fb42a27b1c45764b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409224
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/marshmallow-code/marshmallow-oneofschema/blob/3.2.0/CHANGELOG.rst
----
- .../python-modules/marshmallow-oneofschema/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Motivation
 
-diff --git a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-index e1f06b4747f8..2bcd4c4037fc 100644
---- a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "marshmallow-oneofschema";
--  version = "3.1.1";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "marshmallow-code";
-     repo = "marshmallow-oneofschema";
-     tag = version;
--    hash = "sha256-HXuyUxU8bT5arpUzmgv7m+X2fNT0qHY8S8Rz6klOGiA=";
-+    hash = "sha256-Hk36wxZV1hVqIbqDOkEDlqABRKE6s/NyA/yBEXzj/yM=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+This adds the `base91` command-line tool, a fast and compact binary-to-text encoding utility written in C.
+
+## Things done
+
+- [x] Built on NixOS
+- [x] Checked with `nixpkgs-hammer`
+- [x] Added myself to maintainers
+
+- Built on platform(s)
+  - [ x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409224
+base-commit: c9e5b2da15d68680c7b697bb6ecb1d2f86dfc6d3

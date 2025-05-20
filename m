@@ -1,46 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdns-recursor: 5.1.2 -> 5.2.2
-Date: Tue, 20 May 2025 23:33:42 +0000
-Message-ID: <409231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 5.1.2 -> 5.2.2
+Date: Tue, 20 May 2025 23:33:43 +0000
+Message-ID: <409231.patch.e5a10947bbf6@nixpkgs.nixlore.dev>
+In-Reply-To: <409231@nixpkgs.nixlore.dev>
+References: <409231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409231/commits/e5a10947bbf6e83a23b6962475a0c20d799a17f6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pd/pdns-recursor/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409231
-base-commit: f6814de3ee4e0fbad3eba905837f47bca36ec525
+diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
+index bba6c4f4d185..ceae53962ea0 100644
+--- a/pkgs/by-name/pd/pdns-recursor/package.nix
++++ b/pkgs/by-name/pd/pdns-recursor/package.nix
+@@ -20,17 +20,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns-recursor";
+-  version = "5.1.2";
++  version = "5.2.2";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-s6N+uyAoWrmsu7DhNw5iO7OY7TCH8OZ48j/6OwBjmD0=";
++    hash = "sha256-+clSdCMe48XJQZf20FAR1Vq/BrKTdTW6jnjiTqT7vW4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     sourceRoot = "pdns-recursor-${finalAttrs.version}/settings/rust";
+-    hash = "sha256-/fxFqs5lDzOhatc6KBc7Zwsq3A7N5AOanGOebttr1l8=";
++    hash = "sha256-A3NX1zj9+9qCLTkfca3v8Rr8oc/zL/Ruknjl3g1aMG4=";
+   };
+ 
+   cargoRoot = "settings/rust";
+@@ -38,10 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cargo
+     rustc
+-
+     rustPlatform.cargoSetupHook
+     pkg-config
+   ];
++
+   buildInputs = [
+     boost
+     openssl
+@@ -67,14 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (nixosTests) pdns-recursor ncdns;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Recursive DNS server";
+     homepage = "https://www.powerdns.com/";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     badPlatforms = [
+       "i686-linux" # a 64-bit time_t is needed
+     ];
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ rnhmjoj ];
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ rnhmjoj ];
+   };
+ })

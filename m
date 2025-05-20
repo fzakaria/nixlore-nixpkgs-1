@@ -1,17 +1,22 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: Minor fixes to .desktop file
-Date: Tue, 20 May 2025 13:07:14 +0000
-Message-ID: <408735.c2894343255@nixpkgs.nixlore.dev>
-In-Reply-To: <408735@nixpkgs.nixlore.dev>
-References: <408735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic-server: don't depend on nix
+Date: Tue, 20 May 2025 13:07:55 +0000
+Message-ID: <409022.r2854116171@nixpkgs.nixlore.dev>
+In-Reply-To: <409022@nixpkgs.nixlore.dev>
+References: <409022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408735#issuecomment-2894343255
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409022#pullrequestreview-2854116171
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The application ID helps the shell associate a connected Wayland application with a .desktop file. I modified the name to be byte-for-byte equal to the app ID from Wayland.
+I approve the changes :+1: 
+Only one thing: do we want to factor out `(lib.elem "attic-client" crates)` adding a let expression at the beginning with something like:
+```nix
+isClient = (lib.elem "attic-client" crates);
+```
+and perhaps also adding a comment saying that this derivation is used to build the server too? (with the needed overrides)
 
-The app ID for Anytype, exposed via Wayland, is currently `anytype`, not `coop.any.anytype` or something like that.
+Not a strong opinion, I just want to collect ideas.

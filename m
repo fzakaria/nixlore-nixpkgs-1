@@ -1,39 +1,52 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: use system jemalloc
-Date: Tue, 20 May 2025 10:40:21 +0000
-Message-ID: <409024.patch.29ae2000b1c0@nixpkgs.nixlore.dev>
-In-Reply-To: <409024@nixpkgs.nixlore.dev>
-References: <409024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap: 7.96 -> 7.97
+Date: Tue, 20 May 2025 10:44:20 +0000
+Message-ID: <409000.c2893878203@nixpkgs.nixlore.dev>
+In-Reply-To: <409000@nixpkgs.nixlore.dev>
+References: <409000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409024/commits/29ae2000b1c073078267c0decf5e2755fdbdef94
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409000#issuecomment-2893878203
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the package on aarch64 16k-pagesize systems
----
- pkgs/by-name/st/stalwart-mail/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 0a9ed8b7d733..16f984cb86c1 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -9,6 +9,7 @@
-   sqlite,
-   foundationdb,
-   zstd,
-+  rust-jemalloc-sys,
-   stdenv,
-   nix-update-script,
-   nixosTests,
-@@ -43,6 +44,7 @@ rustPlatform.buildRustPackage rec {
-     openssl
-     sqlite
-     zstd
-+    rust-jemalloc-sys
-   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
- 
-   # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409000`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- asn
+- crowbar
+- crowbar.dist
+- das
+- das.dist
+- gnome-nettool
+- home-assistant-component-tests.nmap_tracker
+- librenms
+- nagiosPlugins.check_ssl_cert
+- nmap
+- nmapsi4
+- ocsinventory-agent
+- ocsinventory-agent.devdoc
+- python312Packages.netmap
+- python312Packages.netmap.dist
+- python312Packages.python-nmap
+- python312Packages.python-nmap.dist
+- python313Packages.netmap
+- python313Packages.netmap.dist
+- python313Packages.python-nmap
+- python313Packages.python-nmap.dist
+- rmount
+- rustscan
+- unimap
+- wordlists
+- zenmap
+- zenmap.dist

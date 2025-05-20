@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.4.4 -> 0.4.6
-Date: Tue, 20 May 2025 15:09:29 +0000
-Message-ID: <407787.c2894785306@nixpkgs.nixlore.dev>
-In-Reply-To: <407787@nixpkgs.nixlore.dev>
-References: <407787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-3d-effect: 0.1.3 -> 0.1.4
+Date: Tue, 20 May 2025 15:51:24 +0000
+Message-ID: <407783.merged.1747756284@nixpkgs.nixlore.dev>
+In-Reply-To: <407783@nixpkgs.nixlore.dev>
+References: <407783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407787#issuecomment-2894785306
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407783
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #409095
+Merged into master as e80e8f5ddc4bb33ec240878809c8543c5d5b6bb4.

@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: Apply point release number to internal version string
-Date: Tue, 20 May 2025 19:27:12 +0000
-Message-ID: <409160.c2895612087@nixpkgs.nixlore.dev>
-In-Reply-To: <409160@nixpkgs.nixlore.dev>
-References: <409160@nixpkgs.nixlore.dev>
+Subject: Re: zapzap: ZapZap crashes on start
+Date: Tue, 20 May 2025 19:35:37 +0000
+Message-ID: <409148.c2895637337@nixpkgs.nixlore.dev>
+In-Reply-To: <409148@nixpkgs.nixlore.dev>
+References: <409148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409160#issuecomment-2895612087
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409148#issuecomment-2895637337
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hartmnt I've mentioned you in a Reported-by line in the commit message. Please have a look and tell me if you want me to do any changes.
+I tested in a fresh vm with xfce nixos 25.05 and had no problem

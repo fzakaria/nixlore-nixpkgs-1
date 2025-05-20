@@ -1,48 +1,118 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.argilla: 2.6.0 -> 2.8.0
-Date: Tue, 20 May 2025 07:26:37 +0000
-Message-ID: <408979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.argilla: 2.6.0 -> 2.8.0
+Date: Tue, 20 May 2025 07:26:38 +0000
+Message-ID: <408979.patch.811c58b7bff7@nixpkgs.nixlore.dev>
+In-Reply-To: <408979@nixpkgs.nixlore.dev>
+References: <408979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408979/commits/811c58b7bff72cacfdd8e3e613c0adbaad7a85ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/argilla-io/argilla/releases/tag/v2.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/argilla/default.nix        | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408979
-base-commit: fafd227ba6aa76b5dea6a6e070dd9eea497edbb2
+diff --git a/pkgs/development/python-modules/argilla/default.nix b/pkgs/development/python-modules/argilla/default.nix
+index c90adc544109..69ba771631ce 100644
+--- a/pkgs/development/python-modules/argilla/default.nix
++++ b/pkgs/development/python-modules/argilla/default.nix
+@@ -9,7 +9,6 @@
+   buildPythonPackage,
+   cleanlab,
+   datasets,
+-  deprecated,
+   elasticsearch8,
+   evaluate,
+   factory-boy,
+@@ -28,9 +27,10 @@
+   packaging,
+   pandas,
+   passlib,
+-  setuptools,
++  pdm-backend,
+   peft,
+   pgmpy,
++  pillow,
+   plotly,
+   prodict,
+   psutil,
+@@ -53,6 +53,7 @@
+   spacy-transformers,
+   spacy,
+   sqlalchemy,
++  standardwebhooks,
+   tqdm,
+   transformers,
+   typer,
+@@ -67,16 +68,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "argilla";
+-  version = "2.6.0";
++  version = "2.8.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "argilla-io";
+     repo = "argilla";
+     tag = "v${version}";
+-    hash = "sha256-2e2AIhrCJoPDn6EnO4IGSd2YNV/iSY39nmzbcHNwtOU=";
++    hash = "sha256-8j7/Gtn4FnAZA3oIV7dLxKwNtigqB7AweHtQ/kzLwm4=";
+   };
+ 
+   sourceRoot = "${src.name}/${pname}";
+@@ -89,21 +90,23 @@ buildPythonPackage rec {
+     "wrapt"
+   ];
+ 
+-  build-system = [ setuptools ];
++  build-system = [ pdm-backend ];
+ 
+   dependencies = [
+     httpx
+-    deprecated
++    datasets
+     packaging
+     pandas
+     pydantic
+     wrapt
+     numpy
+     tqdm
+-    backoff
++    pillow
++    huggingface-hub
+     monotonic
+     rich
+     typer
++    standardwebhooks
+   ];
+ 
+   optional-dependencies = {
+@@ -112,6 +115,7 @@ buildPythonPackage rec {
+         aiofiles
+         aiosqlite
+         alembic
++        backoff
+         brotli-asgi
+         elasticsearch8
+         fastapi
+@@ -142,11 +146,9 @@ buildPythonPackage rec {
+     ];
+     integrations = [
+       cleanlab
+-      datasets
+       evaluate
+       faiss
+       flyingsquid
+-      huggingface-hub
+       openai
+       peft
+       pgmpy

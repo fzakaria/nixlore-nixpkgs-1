@@ -1,47 +1,49 @@
 From: "Tatu Argillander" <tatu.argillander@kouralabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vtsls: 0.2.8 -> 0.2.9
-Date: Tue, 20 May 2025 18:12:38 +0000
-Message-ID: <409143.patch.6703f40d9150@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vtsls: use gitSetupHook
+Date: Tue, 20 May 2025 18:12:39 +0000
+Message-ID: <409143.patch.ef9c68bd22f8@nixpkgs.nixlore.dev>
 In-Reply-To: <409143@nixpkgs.nixlore.dev>
 References: <409143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409143/commits/6703f40d915030b4260530319addd22e96f81928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409143/commits/ef9c68bd22f840fa78a8cd83ff77d83b07882220
 X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vt/vtsls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vt/vtsls/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
-index a86289d68745..849d11b58a81 100644
+index 849d11b58a81..e9ec5d3cd2bc 100644
 --- a/pkgs/by-name/vt/vtsls/package.nix
 +++ b/pkgs/by-name/vt/vtsls/package.nix
-@@ -10,13 +10,13 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   nodejs_22,
+   gitMinimal,
++  gitSetupHook,
+   pnpm_8,
+   nix-update-script,
+ }:
+@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs_22
+     # patches are applied with git during build
+     gitMinimal
++    gitSetupHook
+     pnpm_8.configHook
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vtsls";
--  version = "0.2.8";
-+  version = "0.2.9";
+@@ -50,10 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
  
-   src = fetchFromGitHub {
-     owner = "yioneko";
-     repo = "vtsls";
-     rev = "server-v${finalAttrs.version}";
--    hash = "sha256-Ng+aOBnxFRbMjoUy6+DvIk2yVpvJT+AMsbvDb+IlYpY=";
-+    hash = "sha256-vlw84nigvQqRB9OQBxOmrR9CClU9M4dNgF/nrvGN+sk=";
-     fetchSubmodules = true;
-   };
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       version
-       ;
--    hash = "sha256-xenPpKsIjEIyVeZDjwjLaBbpWLqWQDBaLLfyzxtrsTI=";
-+    hash = "sha256-SdqeTYRH60CyU522+nBo0uCDnzxDP48eWBAtGTL/pqg=";
-   };
- 
-   # Patches to get submodule sha from file instead of 'git submodule status'
+-    # During build vtsls needs a working git installation.
+-    git config --global user.name nixbld
+-    git config --global user.email nixbld@example.com
+-
+     # during build this sha is used as a marker to skip applying patches and
+     # copying files, which doesn't matter in this case
+     echo "dummysha" > ./packages/service/HEAD

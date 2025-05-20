@@ -1,38 +1,59 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] fetchurl: use working mirror for OSDN
-Date: Tue, 20 May 2025 15:59:15 +0000
-Message-ID: <409110.patch.554ce83697e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] fetchurl: use more canonical URLs for mirrors
+Date: Tue, 20 May 2025 15:59:16 +0000
+Message-ID: <409110.patch.2aa2962fdeac@nixpkgs.nixlore.dev>
 In-Reply-To: <409110@nixpkgs.nixlore.dev>
 References: <409110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110/commits/554ce83697e606b9f28a9d2fe31b45af1698330c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110/commits/2aa2962fdeac3641522bd1d7d06fea201b7e8465
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From the links on the respective websites.
 ---
- pkgs/build-support/fetchurl/mirrors.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/build-support/fetchurl/mirrors.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 764d9af710b3..b0c8559d26e3 100644
+index b0c8559d26e3..cff297a635c7 100644
 --- a/pkgs/build-support/fetchurl/mirrors.nix
 +++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -144,11 +144,10 @@
+@@ -18,7 +18,7 @@
  
-   # OSDN (formerly SourceForge.jp)
-   osdn = [
--    "https://osdn.dl.osdn.jp/"
--    "https://osdn.mirror.constant.com/"
--    "https://mirrors.gigenet.com/OSDN/"
--    "https://osdn.dl.sourceforge.jp/"
--    "https://jaist.dl.sourceforge.jp/"
-+    # The official servers are dead; packages should be moved off
-+    # or considered for dropping, but mirrors.dotsrc.org seems to
-+    # work for now.
-+    "https://mirrors.dotsrc.org/osdn/"
+   # Apache
+   apache = [
+-    "https://dlcdn.apache.org/"
++    "https://downloads.apache.org/"
+     "https://www-eu.apache.org/dist/"
+     "https://ftp.wayne.edu/apache/"
+     "https://www.apache.org/dist/"
+@@ -62,7 +62,7 @@
+     "ftp://ftp.nluug.nl/mirror/languages/gcc/"
+     "ftp://ftp.fu-berlin.de/unix/languages/gcc/"
+     "ftp://ftp.irisa.fr/pub/mirrors/gcc.gnu.org/gcc/"
+-    "ftp://gcc.gnu.org/pub/gcc/"
++    "https://gcc.gnu.org/pub/gcc/"
    ];
  
-   # Qt
+   # GNOME
+@@ -277,7 +277,7 @@
+ 
+   # X.org
+   xorg = [
+-    "https://xorg.freedesktop.org/releases/"
++    "https://www.x.org/releases/"
+     "https://ftp.x.org/archive/"
+   ];
+ 
+@@ -286,7 +286,7 @@
+   # Perl CPAN
+   cpan = [
+     "https://cpan.metacpan.org/"
+-    "https://cpan.perl.org/"
++    "https://www.cpan.org/"
+     "https://mirrors.kernel.org/CPAN/"
+     "https://backpan.perl.org/" # for old releases
+   ];

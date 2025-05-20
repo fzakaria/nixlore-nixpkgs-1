@@ -1,131 +1,26 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppfront: init at 0.8.1
-Date: Tue, 20 May 2025 17:09:26 +0000
-Message-ID: <409126.patch.869ae7345f03@nixpkgs.nixlore.dev>
-In-Reply-To: <409126@nixpkgs.nixlore.dev>
-References: <409126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.4.4 -> 1.5.1
+Date: Tue, 20 May 2025 17:11:50 +0000
+Message-ID: <409122.c2895237466@nixpkgs.nixlore.dev>
+In-Reply-To: <409122@nixpkgs.nixlore.dev>
+References: <409122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409126/commits/869ae7345f037f264cbfad30217352af13e647e0
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409122#issuecomment-2895237466
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/cp/cppfront/package.nix | 105 +++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/cp/cppfront/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cp/cppfront/package.nix b/pkgs/by-name/cp/cppfront/package.nix
-new file mode 100644
-index 000000000000..415e1eda16f5
---- /dev/null
-+++ b/pkgs/by-name/cp/cppfront/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cppfront";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hsutter";
-+    repo = "cppfront";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QYjon2EpNexYa2fl09AePkpq0LkRVBOQM++eldcVMvI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  # Remove with next release
-+  postPatch = ''
-+    substituteInPlace source/version.info \
-+      --replace-fail "0.8.0" "0.8.1"
-+  '';
-+
-+  dontConfigure = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    $CXX source/cppfront.cpp -std=c++20 -o cppfront
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installBin cppfront
-+    cp -r include $out/include
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "-version";
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    tests.hello-world = stdenv.mkDerivation (finalAttrs': {
-+      pname = "${finalAttrs.pname}-hello-world-test";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs'.src.name}/regression-tests";
-+
-+      nativeBuildInputs = [
-+        finalAttrs.finalPackage
-+        installShellFiles
-+      ];
-+
-+      postBuild = ''
-+        cppfront pure2-hello.cpp2
-+        $CXX -std=c++20 -o pure2-hello{,.cpp}
-+      '';
-+
-+      postInstall = ''
-+        installBin pure2-hello
-+      '';
-+
-+      doInstallCheck = true;
-+      postInstallCheck = ''
-+        $out/bin/pure2-hello | grep '^Hello \[world\]$' > /dev/null
-+      '';
-+
-+      meta = {
-+        inherit (finalAttrs.meta) maintainers platforms;
-+        mainProgram = "pure2-hello";
-+      };
-+    });
-+  };
-+
-+  meta = {
-+    description = "Experimental compiler from a potential C++ 'syntax 2' (Cpp2) to today's 'syntax 1' (Cpp1)";
-+    homepage = "https://hsutter.github.io/cppfront/";
-+    changelog = "https://github.com/hsutter/cppfront/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "cppfront";
-+    license = with lib.licenses; [
-+      asl20
-+      llvm-exception
-+    ];
-+    maintainers = with lib.maintainers; [
-+      marcin-serwin
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409122`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kargo

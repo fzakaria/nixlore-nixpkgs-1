@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
-Date: Mon, 19 May 2025 23:01:04 +0000
-Message-ID: <400408.c2892471331@nixpkgs.nixlore.dev>
-In-Reply-To: <400408@nixpkgs.nixlore.dev>
-References: <400408@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qt5.qtsvg. Qt introduced by sdl3 dependency.
+Date: Tue, 20 May 2025 06:59:37 +0000
+Message-ID: <400479.c2893188577@nixpkgs.nixlore.dev>
+In-Reply-To: <400479@nixpkgs.nixlore.dev>
+References: <400479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2892471331
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400479#issuecomment-2893188577
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to adapt to #400351
+verified resolved fixed in nixos-unstable. closing. Thank you all for the help!

@@ -1,15 +1,20 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prowlarr: add configurable dataDir and user/group options
-Date: Tue, 20 May 2025 11:34:35 +0000
-Message-ID: <408902.c2894010802@nixpkgs.nixlore.dev>
-In-Reply-To: <408902@nixpkgs.nixlore.dev>
-References: <408902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] irccat: 0.4.8 -> 0.4.11
+Date: Tue, 20 May 2025 11:37:44 +0000
+Message-ID: <409041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408902#issuecomment-2894010802
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's my listed hesitation. I think it is better for it to work this way, because it brings it in close cohesion with all the other *arrs, but there may be migration issues and I'm not sure how those should be addressed. My workflow depends on being able to relocate the data files easily for backup and assigning correct permissions.
+Bot-based backport to `release-25.05`, triggered by a label in #407358.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409041
+base-commit: 2e90f0c297cce8999eba7522b409757ab3c63b9f

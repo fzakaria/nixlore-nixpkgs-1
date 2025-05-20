@@ -1,15 +1,95 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-tree: 0.6.1 -> 0.6.3
-Date: Tue, 20 May 2025 16:30:55 +0000
-Message-ID: <409118.c2895125362@nixpkgs.nixlore.dev>
-In-Reply-To: <409118@nixpkgs.nixlore.dev>
-References: <409118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: fix hashes
+Date: Tue, 20 May 2025 16:32:48 +0000
+Message-ID: <409116.c2895130947@nixpkgs.nixlore.dev>
+In-Reply-To: <409116@nixpkgs.nixlore.dev>
+References: <409116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409118#issuecomment-2895125362
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409116#issuecomment-2895130947
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I've incorporated the tests you've done.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409116`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 23 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 23 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist

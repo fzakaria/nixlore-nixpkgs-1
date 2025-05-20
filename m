@@ -1,56 +1,59 @@
-From: "LucasFA" <23667494+LucasFA@users.noreply.github.com>
+From: "LucasFA" <LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ithc: unstable-2022-06-07 -> 0-unstable-2025-05-27
-Date: Tue, 20 May 2025 17:23:54 +0000
-Message-ID: <409130.patch.8db4b2ae6af2@nixpkgs.nixlore.dev>
-In-Reply-To: <409130@nixpkgs.nixlore.dev>
-References: <409130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ithc: mark broken for kernels >= 6.10
+Date: Tue, 20 May 2025 17:24:15 +0000
+Message-ID: <409131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409130/commits/8db4b2ae6af2a6f1acb6937eb3ba2811ef6362b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409131
 X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/quo/ithc-linux/compare/5af2a2213d2f3d944b19ec7ccdb96f16d56adddb...6d53c9c21797df5da975bd27db22bd89ee0cead3
+ZHF: #403336
 
-Notably, the following commits purportedly fixes broken builds for
-kernel >= 6.10 (until 6.15) and kernels >= 6.15, respectively
-https://github.com/quo/ithc-linux/commit/42057e411420831e925892a642e9b23bef974869
-https://github.com/quo/ithc-linux/commit/6d53c9c21797df5da975bd27db22bd89ee0cead3
+This build issue was fixed upstream in https://github.com/quo/ithc-linux/pull/30
 
-Reverts https://github.com/NixOS/nixpkgs/pull/409131
+Related PR updating the package instead of marking as broken, but is untested beyond building: #409130
+
+According to their README, the driver is included in the Linux Surface kernel already, see [1].
+That may call into question the need to keep it in Nixpkgs long term, specially when NixOS/nixos-hardware[2]
+already uses those patches.
+
+----
+[1]: https://github.com/quo/ithc-linux/commit/0b8b45d [2]: https://github.com/NixOS/nixos-hardware/tree/master/microsoft/surface
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/ithc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ithc/default.nix b/pkgs/os-specific/linux/ithc/default.nix
-index 12560bd63e6d..c346f5652282 100644
---- a/pkgs/os-specific/linux/ithc/default.nix
-+++ b/pkgs/os-specific/linux/ithc/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ithc";
--  version = "unstable-2022-06-07";
-+  version = "0-unstable-2025-05-27";
- 
-   src = fetchFromGitHub {
-     owner = "quo";
-     repo = "ithc-linux";
--    rev = "5af2a2213d2f3d944b19ec7ccdb96f16d56adddb";
--    hash = "sha256-p4TooWUOWPfNdePE18ESmRJezPDAl9nLb55LQtkJiSg=";
-+    rev = "6d53c9c21797df5da975bd27db22bd89ee0cead3";
-+    hash = "sha256-uO+tsCn6LZlAXq1jvqwpFuLluzlWr/auJy9R6Uiv0PE=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
-     license = licenses.publicDomain;
-     maintainers = with maintainers; [ aacebedo ];
-     platforms = platforms.linux;
--    broken = kernel.kernelOlder "5.9" || kernel.kernelAtLeast "6.10";
-+    broken = kernel.kernelOlder "5.9";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409131
+base-commit: 8a7e026a9c085bdcdaa7c2f92e42dda4aaaaaade

@@ -1,42 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ac-commits" <ac-commits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k0sctl: 0.23.0 -> 0.24.0
-Date: Tue, 20 May 2025 13:58:49 +0000
-Message-ID: <409077.patch.14426eff6a40@nixpkgs.nixlore.dev>
-In-Reply-To: <409077@nixpkgs.nixlore.dev>
-References: <409077@nixpkgs.nixlore.dev>
+Subject: Build failure: vmware-workstation
+Date: Tue, 20 May 2025 13:59:26 +0000
+Message-ID: <409078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409077/commits/14426eff6a4054a8e9737a52449b3115d5741d2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409078
+X-GitHub-Login: ac-commits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k0/k0sctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/k0/k0sctl/package.nix b/pkgs/by-name/k0/k0sctl/package.nix
-index 24542c9eb63e..8e7f667fd1fc 100644
---- a/pkgs/by-name/k0/k0sctl/package.nix
-+++ b/pkgs/by-name/k0/k0sctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "k0sctl";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "k0sproject";
-     repo = "k0sctl";
-     tag = "v${version}";
--    hash = "sha256-KhbS7nO/NW7tX6G/MfM92krOHq8cj08515E9h78MJrI=";
-+    hash = "sha256-NOGcyf4x9UCDL65sW+jLvTMUdCx5Uj4wtgi0Rrl+Miw=";
-   };
- 
--  vendorHash = "sha256-ehTwgvnnL0Hl/xu/o2rwILKDzD0i3rZ73ogjpLcyJ0I=";
-+  vendorHash = "sha256-f16tmU8gMFqw2G6T0W1thainfxZWIcGuWP7U4vjsoD8=";
- 
-   ldflags = [
-     "-s"
+- Stable (24.11)
+
+### Steps to reproduce
+
+# Bug Report: vmware-workstation fails to download on NixOS 24.11
+
+## System Info
+- Fresh install of NixOS 24.11
+
+## Steps to Reproduce
+1. Add the following to `configuration.nix`:
+
+```bash
+  environment.systemPackages = [
+    pkgs.vmware-workstation
+  ];
+```
+
+2. Run:
+
+```bash
+  sudo nixos-rebuild switch
+```
+
+## Expected Behavior
+The build should succeed and `vmware-workstation` should be installed.
+
+## Actual Behavior
+The following error is thrown:
+
+```bash
+error: cannot download source from any mirror
+```
+
+## Additional Notes
+- This looks like an issue with the upstream download URL used in the derivation.
+- Possibly the VMware download link is no longer valid or requires a different access method.
+
+## Request
+Please verify the current source URL and update the package if needed.
+
+ Thank you!
+Much appreciated for maintaining this package.
+
+
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: cannot download source from any mirror
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+system: `"x86_64-linux"`
+host os: `Linux 6.6.90, NixOS, 24.11 (Vicuna), 24.11.717921.5d736263df90`
+multi-user?: `yes`
+sandbox: `yes`
+version: `nix-env (Nix) 2.24.14`
+nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@cawilliamson , @vifino 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409078

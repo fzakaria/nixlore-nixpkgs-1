@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: 1.0.4 -> 1.0.10
-Date: Tue, 20 May 2025 09:55:24 +0000
-Message-ID: <407650.c2893717231@nixpkgs.nixlore.dev>
-In-Reply-To: <407650@nixpkgs.nixlore.dev>
-References: <407650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.0.4 -> 1.0.10
+Date: Tue, 20 May 2025 09:59:17 +0000
+Message-ID: <407753.c2893729731@nixpkgs.nixlore.dev>
+In-Reply-To: <407753@nixpkgs.nixlore.dev>
+References: <407753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407650#issuecomment-2893717231
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407753#issuecomment-2893729731
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407753`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- museum

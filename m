@@ -1,23 +1,15 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Fix libGL.so.1 access for 3d acceleration
-Date: Tue, 20 May 2025 09:44:45 +0000
-Message-ID: <409005.rc2097519211@nixpkgs.nixlore.dev>
-In-Reply-To: <409005.patch.dbe1d0675699@nixpkgs.nixlore.dev>
-References: <409005@nixpkgs.nixlore.dev> <409005.patch.dbe1d0675699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.14.6-zen1 -> 6.14.7-zen1, linuxKernel.kernels.linux_lqx: 6.14.6-lqx1 -> 6.14.7-lqx1
+Date: Tue, 20 May 2025 09:47:28 +0000
+Message-ID: <408702.merged.1747734448@nixpkgs.nixlore.dev>
+In-Reply-To: <408702@nixpkgs.nixlore.dev>
+References: <408702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409005#discussion_r2097519211
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408702
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-> @@ -389,15 +389,18 @@ stdenv.mkDerivation (finalAttrs: {
->      ln -s "${finalAttrs.virtualboxGuestAdditionsIso}" "$out/share/virtualbox/VBoxGuestAdditions.iso"
->    '';
->  
-> -  preFixup =
-> +  postFixup =
-
-This is important, it doesn't seem to matter for `vulkan-loader`, but for `libGL` it does. I believe the explanation is [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ad/addDriverRunpath/setup-hook.sh#L4).
+Merged into release-24.11 as 7dc962354386aa879fc39937408273a6e0e62b52.

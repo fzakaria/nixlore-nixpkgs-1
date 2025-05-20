@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sourcegit: 2025.17 -> 2025.19
-Date: Tue, 20 May 2025 09:51:13 +0000
-Message-ID: <409014.patch.6c04fba52ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <409014@nixpkgs.nixlore.dev>
-References: <409014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-urlsource: init at 0.3.7
+Date: Tue, 20 May 2025 09:53:55 +0000
+Message-ID: <409015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409014/commits/6c04fba52ae0026beb28afbb7244608cc70b2487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409015
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sourcegit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add obs-urlsource plugin 0.3.7
+- Devendor `websocketpp`, `lexbor`, and `asio` by prefetching the correct source versions to prevent FTBFS when `cmake` tries to download them inside the sandbox at build-time.
 
-diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-index 9bde3e8b5bc2..d5486e70bd91 100644
---- a/pkgs/by-name/so/sourcegit/package.nix
-+++ b/pkgs/by-name/so/sourcegit/package.nix
-@@ -19,13 +19,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "sourcegit";
--  version = "2025.17";
-+  version = "2025.19";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegit-scm";
-     repo = "sourcegit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rpgsaWpVREftEve7vhAi42mNvWWU8Bl+4fUbUwJf1M4=";
-+    hash = "sha256-4DZ4fZPvDHmpKtre6Gl7YtjmFN+tglAW9+Axld+m7dM=";
-   };
- 
-   patches = [ ./fix-darwin-git-path.patch ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-urlsource
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409015
+base-commit: 9cbcb43a57a42070396f4cc772203a0ad1d8597e

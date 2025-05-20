@@ -1,17 +1,21 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc: add `treefmt` reference for functions & options
-Date: Tue, 20 May 2025 04:22:24 +0000
-Message-ID: <408871.r2852558604@nixpkgs.nixlore.dev>
-In-Reply-To: <408871@nixpkgs.nixlore.dev>
-References: <408871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 668 -> 678
+Date: Tue, 20 May 2025 04:23:30 +0000
+Message-ID: <408930.r2852559849@nixpkgs.nixlore.dev>
+In-Reply-To: <408930@nixpkgs.nixlore.dev>
+References: <408930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408871#pullrequestreview-2852558604
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408930#pullrequestreview-2852559849
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Briefly tested on x86_64-linux.
+
+This now causes much more rebuilds than previous updates.  Should it target staging?
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

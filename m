@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 0.7.14 -> 0.7.15
-Date: Tue, 20 May 2025 12:59:54 +0000
-Message-ID: <408997.merged.1747745994@nixpkgs.nixlore.dev>
-In-Reply-To: <408997@nixpkgs.nixlore.dev>
-References: <408997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 3.3.2 -> 3.4.1
+Date: Tue, 20 May 2025 13:00:15 +0000
+Message-ID: <408991.merged.1747746015@nixpkgs.nixlore.dev>
+In-Reply-To: <408991@nixpkgs.nixlore.dev>
+References: <408991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408991
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d82d72aff24dfbc315d0c06bc5568c0c7b8018da.
+Merged into master as 3775d498bc9c2d2d2241fffe713768eabac3df11.

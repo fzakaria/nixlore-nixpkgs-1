@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverter: 1.8.2 -> 1.8.3
-Date: Tue, 20 May 2025 18:07:50 +0000
-Message-ID: <408527.merged.1747764470@nixpkgs.nixlore.dev>
-In-Reply-To: <408527@nixpkgs.nixlore.dev>
-References: <408527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonDS: 1.0rc-unstable-2025-04-09 -> 1.0rc-unstable-2025-05-15
+Date: Tue, 20 May 2025 18:39:10 +0000
+Message-ID: <408484.merged.1747766350@nixpkgs.nixlore.dev>
+In-Reply-To: <408484@nixpkgs.nixlore.dev>
+References: <408484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408527
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408484
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4acad94f071a171196fc842d066612a6da2d22df.
+Merged into master as 32f16bfe4bad50305b39321671c44282d584a3d0.

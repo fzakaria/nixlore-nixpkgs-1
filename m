@@ -1,63 +1,44 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] fetchurl: use canonical mirrors for distros
-Date: Tue, 20 May 2025 15:59:18 +0000
-Message-ID: <409110.patch.10334030caf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] fetchurl: use canonical mirror for Bioconductor
+Date: Tue, 20 May 2025 15:59:19 +0000
+Message-ID: <409110.patch.d05bdc2af9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <409110@nixpkgs.nixlore.dev>
 References: <409110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110/commits/10334030caf6356a8a727b1c6cbedb65213e888d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110/commits/d05bdc2af9aa7f172628761f60e8478250c0b72a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Debian and OpenBSD mirrors are backed by the Fastly CDN; it looks
-like Canonical operate the Ubuntu one directly, but we don’t fetch
-many packages from it anyway.
 ---
- pkgs/build-support/fetchurl/mirrors.nix | 21 +++++----------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+ pkgs/build-support/fetchurl/mirrors.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 700e442e7d3c..164b1a914756 100644
+index 164b1a914756..82e268f17c76 100644
 --- a/pkgs/build-support/fetchurl/mirrors.nix
 +++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -278,32 +278,21 @@
- 
-   # Debian
-   debian = [
--    "https://httpredir.debian.org/debian/"
--    "https://ftp.debian.org/debian/"
--    "https://mirrors.edge.kernel.org/debian/"
--    "ftp://ftp.de.debian.org/debian/"
--    "ftp://ftp.fr.debian.org/debian/"
--    "ftp://ftp.nl.debian.org/debian/"
--    "ftp://ftp.ru.debian.org/debian/"
--    "http://archive.debian.org/debian-archive/debian/"
--    "ftp://ftp.funet.fi/pub/mirrors/ftp.debian.org/debian/"
-+    "https://deb.debian.org/debian/"
-+    # For old releases
-+    "https://archive.debian.org/debian-archive/debian/"
+@@ -29,18 +29,10 @@
+     "ftp://ftp.funet.fi/pub/mirrors/apache.org/"
    ];
  
-   # Ubuntu
-   ubuntu = [
--    "https://nl.archive.ubuntu.com/ubuntu/"
-+    "https://archive.ubuntu.com/ubuntu/"
-     "https://old-releases.ubuntu.com/ubuntu/"
--    "https://mirrors.edge.kernel.org/ubuntu/"
--    "http://de.archive.ubuntu.com/ubuntu/"
--    "http://archive.ubuntu.com/ubuntu/"
+-  # Bioconductor mirrors (from https://bioconductor.org/about/mirrors/)
+-  # The commented-out ones don't seem to allow direct package downloads;
+-  # they serve error messages that result in hash mismatches instead
++  # Bioconductor mirrors
+   bioc = [
+-    # http://bioc.ism.ac.jp/
+-    # http://bioc.openanalytics.eu/
+-    # http://bioconductor.fmrp.usp.br/
+-    # http://mirror.aarnet.edu.au/pub/bioconductor/
+-    # http://watson.nci.nih.gov/bioc_mirror/
+-    "https://bioconductor.statistik.tu-dortmund.de/packages/"
+-    "https://mirrors.ustc.edu.cn/bioc/"
+-    "http://bioconductor.jp/packages/"
++    # Served via CloudFront
++    "https://bioconductor.org/packages/"
    ];
  
-   # ... and other OSes in general
- 
-   # OpenBSD
-   openbsd = [
--    "https://ftp.openbsd.org/pub/OpenBSD/"
--    "ftp://ftp.nluug.nl/pub/OpenBSD/"
--    "ftp://ftp-stud.fht-esslingen.de/pub/OpenBSD/"
-+    "https://cdn.openbsd.org/pub/OpenBSD/"
-   ];
- }
+   # CRAN mirrors

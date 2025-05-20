@@ -1,19 +1,26 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: update meta.homepage
-Date: Tue, 20 May 2025 06:43:17 +0000
-Message-ID: <408955.r2852865896@nixpkgs.nixlore.dev>
-In-Reply-To: <408955@nixpkgs.nixlore.dev>
-References: <408955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goimapnotify: 2.4 -> 2.5
+Date: Tue, 20 May 2025 06:46:40 +0000
+Message-ID: <408758.c2893158611@nixpkgs.nixlore.dev>
+In-Reply-To: <408758@nixpkgs.nixlore.dev>
+References: <408758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408955#pullrequestreview-2852865896
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408758#issuecomment-2893158611
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Command: `nixpkgs-review pr 408758`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goimapnotify

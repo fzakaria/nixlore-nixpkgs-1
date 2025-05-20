@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: mark as broken on darwin
-Date: Tue, 20 May 2025 06:38:24 +0000
-Message-ID: <408803.merged.1747723104@nixpkgs.nixlore.dev>
-In-Reply-To: <408803@nixpkgs.nixlore.dev>
-References: <408803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] maigret: refactor and makr as broken on darwin
+Date: Tue, 20 May 2025 06:38:32 +0000
+Message-ID: <408958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408803
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4ad4b97e60622d7bfb6d3f6835d1f733449bc23.
+Bot-based backport to `release-25.05`, triggered by a label in #408798.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408958
+base-commit: 3e1e848be4f9b2ff165d4b79773f86b48af320c6

@@ -1,37 +1,36 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/gitlab: update minimum PostgreSQL version assertion
-Date: Tue, 20 May 2025 21:02:04 +0000
-Message-ID: <409198.patch.a1713806b301@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc/rl-2505: Mention minimal postgresql requirement for gitlab 18
+Date: Tue, 20 May 2025 21:02:05 +0000
+Message-ID: <409198.patch.901880b15002@nixpkgs.nixlore.dev>
 In-Reply-To: <409198@nixpkgs.nixlore.dev>
 References: <409198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409198/commits/a1713806b3015efaf7e59c22381a86986786a8a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409198/commits/901880b150026054eca5ea0f9a910f486a47c213
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitLab 18.0.0 requires at least PostgreSQL 16.
+`gitlab` >= 18.0 requires at least `postgresql` >= 16. GitLab users
+are advised to follow the mentioned steps in the manual to upgrade their
+PostgreSQL installation.
 
-https://docs.gitlab.com/18.0/install/requirements/#postgresql
-(cherry picked from commit ee58f11546a29307a3ced9715400187c7c4ca263)
+(cherry picked from commit c46cc8a67a9ef5964776d8ebaba80851e4fd14e7)
 ---
- nixos/modules/services/misc/gitlab.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 646846c781ef..09dafdda600a 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1237,8 +1237,8 @@ in
-         message = "services.gitlab.secrets.activeRecordSaltFile must be set!";
-       }
-       {
--        assertion = versionAtLeast postgresqlPackage.version "14.9";
--        message = "PostgreSQL >= 14.9 is required to run GitLab 17. Follow the instructions in the manual section for upgrading PostgreSQL here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading";
-+        assertion = versionAtLeast postgresqlPackage.version "16";
-+        message = "PostgreSQL >= 16 is required to run GitLab 18. Follow the instructions in the manual section for upgrading PostgreSQL here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading";
-       }
-     ];
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index dc39b6f0c133..4780d409dc85 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -346,6 +346,8 @@ Alongside many enhancements to NixOS modules and general system improvements, th
  
+ - The behavior of the `networking.nat.externalIP` and `networking.nat.externalIPv6` options has been changed. `networking.nat.forwardPorts` now only forwards packets destined for the specified IP addresses.
+ 
++- `gitlab` has been updated from 17.x to 18.x and requires `postgresql` >= 16, as stated in the [documentation](https://docs.gitlab.com/18.0/install/requirements/#postgresql). Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
++
+ - `services.gitlab` now requires the setting of `activeRecordPrimaryKeyFile`, `activeRecordDeterministicKeyFile`, `activeRecordSaltFile` as GitLab introduced Rails ActiveRecord encryption.
+ 
+ - `python3Packages.bpycv` has been removed due to being incompatible with Blender 4 and unmaintained.

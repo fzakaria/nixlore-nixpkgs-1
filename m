@@ -1,17 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: fix unixd config v2 support
-Date: Mon, 19 May 2025 15:40:55 +0000
-Message-ID: <391085.r2851252312@nixpkgs.nixlore.dev>
-In-Reply-To: <391085@nixpkgs.nixlore.dev>
-References: <391085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julec: 0.1.3 -> 0.1.5
+Date: Tue, 20 May 2025 17:05:50 +0000
+Message-ID: <391345.c2895223860@nixpkgs.nixlore.dev>
+In-Reply-To: <391345@nixpkgs.nixlore.dev>
+References: <391345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391085#pullrequestreview-2851252312
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391345#issuecomment-2895223860
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Is this still being worked on or could I take over?
+@philiptaron ok to merge?

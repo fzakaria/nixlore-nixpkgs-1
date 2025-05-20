@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/xen: declarative `libxenlight`, part I
-Date: Fri, 16 May 2025 17:59:07 +0000
-Message-ID: <363388.c2887361010@nixpkgs.nixlore.dev>
-In-Reply-To: <363388@nixpkgs.nixlore.dev>
-References: <363388@nixpkgs.nixlore.dev>
+Subject: Re: KDE applications are slow in Plasma
+Date: Tue, 20 May 2025 19:06:10 +0000
+Message-ID: <363068.c2895515365@nixpkgs.nixlore.dev>
+In-Reply-To: <363068@nixpkgs.nixlore.dev>
+References: <363068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388#issuecomment-2887361010
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363068#issuecomment-2895515365
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey: may I ask you for a re-review?
+@ilsubyeega Maybe you can try/test this solution I am testing: https://github.com/alexjp/env-dedup
+
+It should clean up duplicate variables (at least it does here, seems to work and is fast, but haven't tested it thoroughly).

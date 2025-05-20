@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] nixos/systemd: unconditional systemd-journald-audit.socket
-Date: Tue, 20 May 2025 14:31:50 +0000
-Message-ID: <409070.merged.1747751510@nixpkgs.nixlore.dev>
-In-Reply-To: <409070@nixpkgs.nixlore.dev>
-References: <409070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
+Date: Tue, 20 May 2025 14:33:07 +0000
+Message-ID: <409075.rc2098143050@nixpkgs.nixlore.dev>
+In-Reply-To: <409075.rc2098086912@nixpkgs.nixlore.dev>
+References: <409075@nixpkgs.nixlore.dev> <409075.rc2098086912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409070
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2098143050
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5815cbccc9e5fb851ac2c698b2e4a22ec79dcc52.
+> diff --git a/pkgs/by-name/ms/ms-edit/package.nix b/pkgs/by-name/ms/ms-edit/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-DEzjfrXSmum/GJdYanaRDKxG4+eNPWf5echLhStxcIg=";
+> +  # Requires nightly features
+> +  env.RUSTC_BOOTSTRAP = 1;
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+
+It's totally fine for me, but then I would not have merged it and let someone else do it.

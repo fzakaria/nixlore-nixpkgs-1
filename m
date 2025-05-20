@@ -1,137 +1,84 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "SirSputnikWiki" <SirSputnikWiki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pan: 0.158 -> 0.162
-Date: Tue, 20 May 2025 20:50:02 +0000
-Message-ID: <409192.patch.522d23c200cb@nixpkgs.nixlore.dev>
-In-Reply-To: <409192@nixpkgs.nixlore.dev>
-References: <409192@nixpkgs.nixlore.dev>
+Subject: code-server: Socket mode ignored
+Date: Tue, 20 May 2025 20:51:17 +0000
+Message-ID: <409193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409192/commits/522d23c200cb52e28c1f597c1ab8cc3c028f8683
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409193
+X-GitHub-Login: SirSputnikWiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pan/package.nix | 60 ++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 30 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/pan/package.nix b/pkgs/by-name/pa/pan/package.nix
-index f6f84067dcc3..401426f34205 100644
---- a/pkgs/by-name/pa/pan/package.nix
-+++ b/pkgs/by-name/pa/pan/package.nix
-@@ -1,12 +1,11 @@
- {
--  spellChecking ? true,
-   lib,
-   stdenv,
-   fetchFromGitLab,
--  autoreconfHook,
-+  cmake,
-   pkg-config,
-   gtk3,
--  gtkspell3,
-+  gspell,
-   gmime3,
-   gettext,
-   intltool,
-@@ -14,33 +13,34 @@
-   libxml2,
-   libnotify,
-   gnutls,
--  makeWrapper,
-+  wrapGAppsHook3,
-   gnupg,
-+  spellChecking ? true,
-   gnomeSupport ? true,
-   libsecret,
-   gcr,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pan";
--  version = "0.158";
-+  version = "0.162";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "pan";
--    rev = "v${version}";
--    hash = "sha256-gcs3TsUzZAW8PhNPMzyOfwu+2SNynjRgfxdGIfAHrpA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YXZA0WguDAV/CCqjdkNWB2bnkBwDN7AfWtaSaJ1ztmM=";
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook
-+    cmake
-     pkg-config
-     gettext
-     intltool
-     itstool
-     libxml2
--    makeWrapper
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs =
-@@ -50,37 +50,37 @@ stdenv.mkDerivation rec {
-       libnotify
-       gnutls
-     ]
--    ++ lib.optional spellChecking gtkspell3
-+    ++ lib.optionals spellChecking [ gspell ]
-     ++ lib.optionals gnomeSupport [
-       libsecret
-       gcr
-     ];
- 
--  configureFlags =
--    [
--      "--with-dbus"
--      "--with-gtk3"
--      "--with-gnutls"
--      "--enable-libnotify"
--    ]
--    ++ lib.optional spellChecking "--with-gtkspell"
--    ++ lib.optional gnomeSupport "--enable-gkr";
-+  cmakeFlags = [
-+    (lib.cmakeBool "WANT_GSPELL" spellChecking)
-+    (lib.cmakeBool "WANT_GKR" gnomeSupport)
-+    (lib.cmakeBool "ENABLE_MANUAL" true)
-+    (lib.cmakeBool "WANT_GMIME_CRYPTO" true)
-+    (lib.cmakeBool "WANT_WEBKIT" false) # We don't have webkitgtk_3_0
-+    (lib.cmakeBool "WANT_NOTIFY" true)
-+  ];
- 
--  postInstall = ''
--    wrapProgram $out/bin/pan --suffix PATH : ${gnupg}/bin
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ gnupg ]})
-   '';
- 
--  enableParallelBuilding = true;
--
--  meta = with lib; {
-+  meta = {
-     description = "GTK-based Usenet newsreader good at both text and binaries";
-     mainProgram = "pan";
--    homepage = "http://pan.rebelbase.com/";
--    maintainers = with maintainers; [ aleksana ];
--    platforms = platforms.linux;
--    license = with licenses; [
-+    homepage = "http://pan.rebelbase.com";
-+    maintainers = with lib.maintainers; [
-+      aleksana
-+      emaryn
-+    ];
-+    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [
-       gpl2Only
-       fdl11Only
-     ];
-   };
--}
-+})
+- Stable (24.11)
+
+### Describe the bug
+
+When having code server listen on a unix socket, the services.code-server.socketMode options is meant to control the file permissions of the socket. Instead the socket is always created with permissions of 755
+
+### Steps to reproduce
+
+Set the following configuration for code server in configuration.nix:
+
+`  services.code-server = {
+    enable = true;
+    socket = "/run/code-server/socket";
+    socketMode = "770";
+  };
+`
+Check the file mode of the socket at /run/code-server/socket
+
+### Expected behaviour
+
+The socket at /run/code-server/socket should have file permissions of 770
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.90, NixOS, 24.11 (Vicuna), 24.11.717984.ba8b70ee098b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409193

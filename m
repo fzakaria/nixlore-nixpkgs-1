@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: fix .desktop name to fix service autostart option
-Date: Tue, 20 May 2025 22:15:32 +0000
-Message-ID: <409096.c2895955481@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 22:15:46 +0000
+Message-ID: <409096.c2895955832@nixpkgs.nixlore.dev>
 In-Reply-To: <409096@nixpkgs.nixlore.dev>
 References: <409096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409096#issuecomment-2895955481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409096#issuecomment-2895955832
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

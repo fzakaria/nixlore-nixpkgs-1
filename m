@@ -1,64 +1,103 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "Adrien Faure" <adrien.faure@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] Nixos render docs split pages
-Date: Tue, 20 May 2025 14:25:57 +0000
-Message-ID: <409083@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] add simple test
+Date: Tue, 20 May 2025 14:25:58 +0000
+Message-ID: <409083.patch.7806b43e270d@nixpkgs.nixlore.dev>
+In-Reply-To: <409083@nixpkgs.nixlore.dev>
+References: <409083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083/commits/7806b43e270d609272d737b8d05a4b7ed1b70985
 X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR for implementation of this roadmap: https://pad.lassul.us/0eeXPwI9Si2fW1Y0C3a9lg#
-
-Run the manual (assuming you already checked the branch):
-```
-cd nixos/doc/manual
-nix-shell --command "devmode"
-```
-**Remaining TODOs before this PR is complete** (can be subject to changes):
-
-- [x] Redirect anchor links to their respective HTML files (to avoid breaking bookmarks).
-  - [x] Redirect works for anchors (part of the url after the `#`).
-  - [ ] Redirect doesn't work for paths without anchors. If someone bookmarks a section file (e.g. `installation/installing.chapter.html`) that is later removed, this won't be caught.
-  - [ ] I need to give some thought to the format of the `redirect.json` file, which needs to be reworked for three reasons: 1) anchors don't need their location specified since it's automatically computed; 2) currently everything points to index.html, which doesn't make sense in the manual when all files are split; 3) it doesn't handle the case where a user bookmarks a path without an anchor.
-- [x] Fix nixpkgs/doc (I know what's wrong and how to fix it).
-- [ ] Write tests for the new features and update/fix existing ones.
-- [ ] Refactor and clean up the code (several FIXME and TODO markers remain).
-- [ ] ( Try deployement ? )
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../src/tests/samples/chapters/chapter1.md    |  3 +++
+ .../src/tests/samples/chapters/chapter2.md    |  3 +++
+ .../src/tests/samples/chapters/index.md       |  6 +++++
+ .../src/tests/samples/chapters/redirects.json | 11 +++++++++
+ .../src/tests/test_split_into_pages.py        | 23 +++++++++++++++++++
+ 5 files changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter1.md
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter2.md
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/index.md
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/redirects.json
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/test_split_into_pages.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409083
-base-commit: 1d51b5062024b4086cc7f8ec1a6859628a02a1d4
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter1.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter1.md
+new file mode 100644
+index 000000000000..cd384ca56fd2
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter1.md
+@@ -0,0 +1,3 @@
++# chapter 1 {#chapter1}
++
++chapter1
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter2.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter2.md
+new file mode 100644
+index 000000000000..543b31ace434
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/chapter2.md
+@@ -0,0 +1,3 @@
++# chapter 2 {#chapter2}
++
++chapter2
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/index.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/index.md
+new file mode 100644
+index 000000000000..7dcd0149d88c
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/index.md
+@@ -0,0 +1,6 @@
++# index {#index}
++## h2
++```{=include=} chapters
++chapter1.md
++chapter2.md
++```
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/redirects.json b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/redirects.json
+new file mode 100644
+index 000000000000..c52e6b370843
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/chapters/redirects.json
+@@ -0,0 +1,11 @@
++{
++  "index": [
++    "index.html#index"
++  ],
++  "chapter1": [
++    "index.html#chapter1"
++  ],
++  "chapter2": [
++    "index.html#chapter2"
++  ]
++}
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_split_into_pages.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_split_into_pages.py
+new file mode 100644
+index 000000000000..5724194d09a7
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_split_into_pages.py
+@@ -0,0 +1,23 @@
++import json
++import unittest
++import shutil
++from pathlib import Path
++
++from nixos_render_docs.manual import HTMLConverter, HTMLParameters
++from nixos_render_docs.redirects import Redirects, RedirectsError
++
++
++def setup_test(sample_path: Path, test_path: Path):
++    shutil.copytree(sample_path, test_path, dirs_exist_ok=True)
++    redirects = Redirects(json.loads((test_path / "redirects.json").open().read()), '')
++    return HTMLConverter("1.0.0", HTMLParameters("", [], [], 2, 2, 2, Path("")), {}, redirects)
++
++def run_test(test_path: Path, md: HTMLConverter):
++    md.convert(test_path / 'index.md', test_path / 'index.html')
++
++def test_chapters(tmp_path):
++    """Test adding a new identifier to the source."""
++
++    md = setup_test(Path(__file__).parent / "samples/chapters", tmp_path)
++    run_test(tmp_path, md)
++

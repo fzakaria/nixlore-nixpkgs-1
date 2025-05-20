@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-ge-bin: GE-Proton10-2 -> GE-Proton10-3
-Date: Tue, 20 May 2025 18:43:11 +0000
-Message-ID: <409086.c2895464935@nixpkgs.nixlore.dev>
-In-Reply-To: <409086@nixpkgs.nixlore.dev>
-References: <409086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vtsls: 0.2.8 -> 0.2.9
+Date: Tue, 20 May 2025 18:43:30 +0000
+Message-ID: <409143.r2855250103@nixpkgs.nixlore.dev>
+In-Reply-To: <409143@nixpkgs.nixlore.dev>
+References: <409143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409086#issuecomment-2895464935
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409143#pullrequestreview-2855250103
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/409149 for the manual backport.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

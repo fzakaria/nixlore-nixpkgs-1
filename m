@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ettom" <ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opencloud: init at 2.3.0
-Date: Tue, 20 May 2025 18:08:49 +0000
-Message-ID: <404891.c2895378580@nixpkgs.nixlore.dev>
-In-Reply-To: <404891@nixpkgs.nixlore.dev>
-References: <404891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: implement --transfer-mode flag
+Date: Tue, 20 May 2025 18:12:46 +0000
+Message-ID: <404789.c2895388667@nixpkgs.nixlore.dev>
+In-Reply-To: <404789@nixpkgs.nixlore.dev>
+References: <404789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891#issuecomment-2895378580
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404789#issuecomment-2895388667
+X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I've basically redone how config loading works now, by abusing the weird OpenCloud config loading system. Someone tell me this makes _any_ sense.
+Looks like even with `--transfer-mode=bastion`, it tries to ssh directly to the target host to switch the configuration?
+```
+debug: nixos_rebuild.process: calling run with args=['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPath=/tmp/nixos-rebuild.lirboraz/ssh-%n', '-o', 'ControlPersist=60', 'root@target', '--', 'nix-env', '-p', '/nix/var/nix/profiles/system', '--set', '/nix/store/90cvvsniaf1kq1rjz569iaa4mynx5fc3-nixos-system-target-24.11.20250517.9b5ac7a'], kwargs={}, extra_env=None
+```

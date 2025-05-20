@@ -1,50 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgcopydb: 0.15 -> 0.17
-Date: Tue, 20 May 2025 23:49:58 +0000
-Message-ID: <409233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgcopydb: 0.15 -> 0.17
+Date: Tue, 20 May 2025 23:49:59 +0000
+Message-ID: <409233.patch.8ba524587b83@nixpkgs.nixlore.dev>
+In-Reply-To: <409233@nixpkgs.nixlore.dev>
+References: <409233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409233/commits/8ba524587b8370fa1a191dcfe5006179f624459a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dimitri/pgcopydb/compare/v0.15...v0.17
-
-Changelog: https://github.com/dimitri/pgcopydb/blob/v0.17/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pg/pgcopydb/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409233
-base-commit: 9ce923764e78997393e4cac4bd1acf6606aa9bd1
+diff --git a/pkgs/by-name/pg/pgcopydb/package.nix b/pkgs/by-name/pg/pgcopydb/package.nix
+index 86a346c55fdd..f01025740d26 100644
+--- a/pkgs/by-name/pg/pgcopydb/package.nix
++++ b/pkgs/by-name/pg/pgcopydb/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   clangStdenv,
+   fetchFromGitHub,
++  boehmgc,
+   libkrb5,
+   openssl,
+   pam,
+@@ -15,13 +16,13 @@
+ 
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "pgcopydb";
+-  version = "0.15";
++  version = "0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "dimitri";
+     repo = "pgcopydb";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-m9iIF8h6V3wWLUQuPntXtRAh16RrmR3uqZZIljGCY08=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-g5MC4F0BYgTimpJZDX+PepFLXv1QuH7XGlzV66xM11M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,6 +32,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+     [
++      boehmgc
+       libkrb5
+       openssl
+       postgresql
+@@ -58,13 +60,13 @@ clangStdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Copy a Postgres database to a target Postgres server (pg_dump | pg_restore on steroids";
+     homepage = "https://github.com/dimitri/pgcopydb";
+     changelog = "https://github.com/dimitri/pgcopydb/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    license = licenses.postgresql;
++    license = lib.licenses.postgresql;
+     maintainers = [ ];
+     mainProgram = "pgcopydb";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ })

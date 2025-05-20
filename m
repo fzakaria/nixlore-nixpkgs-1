@@ -1,52 +1,23 @@
-From: "lorev" <lorenzopasqui@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] added l0r3v to maintainers
-Date: Tue, 20 May 2025 16:10:06 +0000
-Message-ID: <409115.patch.ab0cc8e55f15@nixpkgs.nixlore.dev>
-In-Reply-To: <409115@nixpkgs.nixlore.dev>
-References: <409115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetchurl: remove most mirrors
+Date: Tue, 20 May 2025 16:11:10 +0000
+Message-ID: <409110.c2895065769@nixpkgs.nixlore.dev>
+In-Reply-To: <409110@nixpkgs.nixlore.dev>
+References: <409110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409115/commits/ab0cc8e55f15595141cb8d08e135866237a283f7
-X-GitHub-Login: l0r3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110#issuecomment-2895065769
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     | 6 ++++++
- pkgs/by-name/ci/cider-2/package.nix | 5 ++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+> I'm very much in favor of this change, but it's a complete PITA to test it. @oxij made a stab at this in #391262 and I found it really hard to review -- I had to basically test all the users through `nix-build --check whatever.src`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2bdd25f9a199..b195a566928f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13594,6 +13594,12 @@
-     github = "L0L1P0P1";
-     githubId = 73695812;
-   };
-+  l0r3v = {
-+    email = "l0r3v@pasqui.casa";
-+    github = "l0r3v";
-+    githubId = 27364685;
-+    name = "Lorenzo Pasqui";
-+  };
-   l1npengtul = {
-     email = "l1npengtul@l1npengtul.lol";
-     github = "l1npengtul";
-diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-index 553e7f778896..3bb4747be8e9 100644
---- a/pkgs/by-name/ci/cider-2/package.nix
-+++ b/pkgs/by-name/ci/cider-2/package.nix
-@@ -42,7 +42,10 @@ appimageTools.wrapType2 rec {
-     homepage = "https://cider.sh";
-     license = lib.licenses.unfree;
-     mainProgram = "cider-2";
--    maintainers = with lib.maintainers; [ itsvic-dev ];
-+    maintainers = with lib.maintainers; [
-+      itsvic-dev
-+      l0r3v
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+“fetchurl: remove unused mirrors” should be trivial after the relevant PRs are merged.
+
+“fetchurl: remove most secondary mirrors” should be simple to review, since it only drops mirrors and clearly leaves canonical ones, unless you’re concerned that some of them may be out of date in a way that happens to preserve an old package. “fetchurl: remove unencrypted SageMath mirrors” similarly.
+
+“fetchurl: use working mirror for OSDN” should also not be too bad, since you can see that the canonical mirror is dead anyway (and there are barely any users).
+
+So it’s only the commits to use canonical mirrors that I can see causing an issue. I observed that the directory structure was clearly identical as far as I could see between the sites getting replaced, and that they’re what the relevant upstreams point to on their sites. In some cases there are even redirects. If there’s a specific change you’re worried about I can make suggestions on how to test it.

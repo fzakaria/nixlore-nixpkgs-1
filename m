@@ -1,17 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.openusd: 25.02a -> 25.05; opensubdiv: fix static target path
-Date: Tue, 20 May 2025 10:20:51 +0000
-Message-ID: <408041.c2893816294@nixpkgs.nixlore.dev>
-In-Reply-To: <408041@nixpkgs.nixlore.dev>
-References: <408041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filebrowser: init module
+Date: Tue, 20 May 2025 10:45:13 +0000
+Message-ID: <407981.rc2097638800@nixpkgs.nixlore.dev>
+In-Reply-To: <407981.rc2097562077@nixpkgs.nixlore.dev>
+References: <407981@nixpkgs.nixlore.dev> <407981.rc2097562077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041#issuecomment-2893816294
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407981#discussion_r2097638800
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShaddyDC Haha, it seems like OpenUSD drops a new version every time I open a PR 😆
+> diff --git a/nixos/modules/services/web-apps/filebrowser.nix b/nixos/modules/services/web-apps/filebrowser.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +
+> +      cacheDir = lib.mkOption {
+> +        default = "filebrowser";
+> +        description = ''
+> +          The directory below `/var/cache` where FileBrowser stores its cache.
+> +        '';
+> +        type = types.nullOr types.str;
+> +      };
 
-I’ve updated it to 25.05.01, since it's a small release with only 5 commits.
+Yeah, on second thought, I agree. I just removed those options.

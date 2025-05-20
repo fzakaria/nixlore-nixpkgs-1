@@ -1,17 +1,17 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-openai-plugin: 0.3 -> 0.4
-Date: Tue, 20 May 2025 04:06:16 +0000
-Message-ID: <408938.r2852524810@nixpkgs.nixlore.dev>
-In-Reply-To: <408938@nixpkgs.nixlore.dev>
-References: <408938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: add `treefmt` reference for functions & options
+Date: Tue, 20 May 2025 04:22:24 +0000
+Message-ID: <408871.r2852558604@nixpkgs.nixlore.dev>
+In-Reply-To: <408871@nixpkgs.nixlore.dev>
+References: <408871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408938#pullrequestreview-2852524810
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408871#pullrequestreview-2852558604
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: josh <josh@users.noreply.github.com>
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>

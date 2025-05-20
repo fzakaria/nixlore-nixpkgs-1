@@ -1,221 +1,100 @@
 From: "Adrien Faure" <adrien.faure@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/32] cleaning and more complexe test example
-Date: Tue, 20 May 2025 14:26:14 +0000
-Message-ID: <409083.patch.4b9bf475b463@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] fix into-file with split page behavior
+Date: Tue, 20 May 2025 14:26:15 +0000
+Message-ID: <409083.patch.f264283c260e@nixpkgs.nixlore.dev>
 In-Reply-To: <409083@nixpkgs.nixlore.dev>
 References: <409083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083/commits/4b9bf475b463dee700614384115a227ee3bf8289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083/commits/f264283c260e2b907e57c9142e607e760c6d9349
 X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/nixos_render_docs/manual.py           | 85 +------------------
- .../tests/samples/test_chapters/appendix.md   |  3 -
- .../src/tests/samples/test_chapters/index.md  |  2 +-
- .../test_chapters/part2/chapter1.chapter.md   |  3 -
- .../test_chapters/part2/chapter2.chapter.md   |  3 -
- .../samples/test_chapters/part2/chapters.md   |  4 +-
- .../samples/test_chapters/redirects.json      | 18 ++--
- 7 files changed, 15 insertions(+), 103 deletions(-)
- delete mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/appendix.md
- delete mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter1.chapter.md
- delete mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter2.chapter.md
+ .../src/nixos_render_docs/manual.py               | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-index 594dfdcf1d09..e4fb3b715e31 100644
+index e4fb3b715e31..618cdc0ffb2e 100644
 --- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
 +++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -538,7 +538,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             toc = TocEntry.of(fragments[0][0][0])
-             in_dir = self._in_dir
-             for included, path in fragments:
--                assert Path(path).is_relative_to(Path(in_dir))
-+                assert Path(path).is_relative_to(Path(in_dir)), f"path = {path}, in_dir = {in_dir}"
-                 sub_file = Path(path).relative_to(Path(in_dir)).with_suffix(".html")
+@@ -278,6 +278,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+         self._base_path = base_path.absolute()
+         self._html_params = html_params
+         self._redirects = redirects
++        self._into_file_context = None
  
-                 state = self._push(tag, hoffset, sub_file)
-@@ -588,89 +588,6 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+     def _pull_image(self, src: str) -> str:
+         src_path = Path(src)
+@@ -522,7 +523,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
  
-         return "".join(outer)
+     def _included_thing(self, tag: str, token: Token, tokens: Sequence[Token], i: int) -> str:
+         into = token.meta['include-args'].get('into-file')
+-        split_pages = self._html_params.split_pages and not into
++        split_pages = self._html_params.split_pages and not (into or self._into_file_context)
  
--    def _included_thing_split(self, tag: str, token: Token, tokens: Sequence[Token], i: int) -> str:
--        outer = []
--        # since books have no non-include content the toplevel book wrapper will not count
--        # towards nesting depth. other types will have at least a title+id heading which
--        # *does* count towards the nesting depth. test_chapters give a -1 to included sections
--        # mirroring the special handing in _make_hN. sigh.
--        hoffset = (
--            0 if not self._headings
--            else self._headings[-1].level - 1 if self._toplevel_tag == 'chapter'
--            else self._headings[-1].level
--        )
--        outer.append(self._maybe_close_partintro())
--        fragments : Iterable[Tuple[any, Path]] = token.meta['included']
--        into = token.meta['include-args'].get('into-file')
--
--        state = self._push(tag, hoffset)
--        toc = TocEntry.of(fragments[0][0][0])
--
--        in_dir = self._in_dir
--
--
--        for included, path in fragments:
--            inner = [
--                self._file_header(toc),
--                self.render(included),
--                self._file_footer(toc)
--            ]
--
--            self._in_dir = (in_dir / path).parent
--
--            if Path(path).is_relative_to(Path(in_dir)):
--                sub_file = Path(path).relative_to(Path(in_dir)).with_suffix(".html").as_posix()
--            else:
--                # The path is not relative, likely it is absolute:
--                # We arbitrary take the basename and write it next to the outfile.
--                sub_file = Path(path).with_suffix(".html").name
--
--            file_path = (self._base_path / sub_file).with_suffix(".html")
--
--            print(f"1) write file to: {file_path}")
--
--            if not file_path.parent.exists():
--                file_path.parent.mkdir(exist_ok=True)
--
--            file_path.write_text("".join(inner))
--
--        self._pop(state)
--        return "".join(outer)
--
--    def _included_thing_single_page(self, tag: str, token: Token, tokens: Sequence[Token], i: int) -> str:
--        outer, inner = [], []
--        # since books have no non-include content the toplevel book wrapper will not count
--        # towards nesting depth. other types will have at least a title+id heading which
--        # *does* count towards the nesting depth. test_chapters give a -1 to included sections
--        # mirroring the special handing in _make_hN. sigh.
--        hoffset = (
--            0 if not self._headings
--            else self._headings[-1].level - 1 if self._toplevel_tag == 'chapter'
--            else self._headings[-1].level
--        )
--        outer.append(self._maybe_close_partintro())
--        into = token.meta['include-args'].get('into-file')
--        fragments = token.meta['included']
--        state = self._push(tag, hoffset)
--        if into:
--            toc = TocEntry.of(fragments[0][0][0])
--            inner.append(self._file_header(toc))
--            # we do not set _hlevel_offset=0 because docbook didn't either.
--        else:
--            inner = outer
--        in_dir = self._in_dir
--        for included, path in fragments:
--            try:
--                self._in_dir = (in_dir / path).parent
--                inner.append(self.render(included))
--            except Exception as e:
--                raise RuntimeError(f"rendering {path}") from e
--        if into:
--            inner.append(self._file_footer(toc))
--            (self._base_path / into).write_text("".join(inner))
--        self._pop(state)
--        return "".join(outer)
--
-     def included_options(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-         conv = options.HTMLConverter(self._manpage_urls, self._revision,
-                                      token.meta['list-id'], token.meta['id-prefix'],
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/appendix.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/appendix.md
-deleted file mode 100644
-index 042b4d9e6b9f..000000000000
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/appendix.md
-+++ /dev/null
-@@ -1,3 +0,0 @@
--# appendix {#appendix}
--
--content
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/index.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/index.md
-index 3a022bf35335..116ab1eaebc5 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/index.md
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/index.md
-@@ -7,5 +7,5 @@ part2/chapters.md
- ```
+         fragments = token.meta['included']
  
- ```{=include=} appendix html:into-file=//appendix.html
--appendix.md
-+./appendix/appendix.md
- ```
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter1.chapter.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter1.chapter.md
-deleted file mode 100644
-index ad096b185811..000000000000
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter1.chapter.md
-+++ /dev/null
-@@ -1,3 +0,0 @@
--# chapter 1 {#p2-chapter1}
--
--p2 chapter1
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter2.chapter.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter2.chapter.md
-deleted file mode 100644
-index 49ecbd6827b9..000000000000
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapter2.chapter.md
-+++ /dev/null
-@@ -1,3 +0,0 @@
--# chapter 2 {#p2-chapter2}
--
--p2 chapter2 [link to p1](#p1-chapter1)
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapters.md b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapters.md
-index dfe2019448e6..c048d26f0ed1 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapters.md
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/part2/chapters.md
-@@ -1,6 +1,6 @@
- # Chapters {#p2-chapters}
+@@ -567,6 +568,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+                 toc = TocEntry.of(fragments[0][0][0])
+                 inner.append(self._file_header(toc))
+                 inner.append('<div class="content">')
++                self._into_file_context = into
+                 # we do not set _hlevel_offset=0 because docbook didn't either.
+             else:
+                 state = self._push(tag, hoffset, self._outfile)
+@@ -583,6 +585,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+                 inner.append('</div>')
+                 inner.append(self._file_footer(toc))
+                 (self._base_path / into).write_text("".join(inner))
++                self._into_file_context = None
  
- ```{=include=} chapters
--chapter1.chapter.md
--chapter2.chapter.md
-+chapter3.chapter.md
-+chapter4.chapter.md
- ```
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/redirects.json b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/redirects.json
-index bdb5488a9b8e..3a2524979997 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/redirects.json
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/samples/test_chapters/redirects.json
-@@ -3,24 +3,28 @@
-     "index.html#index"
-   ],
-   "p2-chapters": [
--    "index.html#chapters"
-+    "index.html#p2-chapters"
-   ],
--  "p2-chapter1": [
--    "index.html#chapter1"
-+  "p2-chapter3": [
-+    "index.html#p2-chapter4"
-   ],
--  "p2-chapter2": [
--    "index.html#chapter2"
-+  "p2-chapter4": [
-+    "index.html#p2-chapter4",
-+    "index.html#old-chapter2"
-   ],
-   "p1-chapters": [
--    "index.html#chapters"
-+    "index.html#p1-chapters"
-   ],
-   "p1-chapter1": [
--    "index.html#chapter1"
-+    "index.html#p1-chapter1"
-   ],
-   "p1-chapter2": [
-     "index.html#chapter2"
-   ],
-   "appendix": [
-     "appendix.html#appendix"
-+  ],
-+  "appendix-1": [
-+    "appendix.html#appendix"
-   ]
- }
+             self._pop(state)
+ 
+@@ -680,7 +683,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+ 
+     # xref | (id, type, heading inlines, file, starts new file)
+     def _collect_ids(self, tokens: Sequence[Token], in_file: str, target_file: str, typ: str, file_changed: bool
+-                     ) -> list[XrefTarget | tuple[str, str, Token, str, bool]]:
++                     , into_file_contexte: bool) -> list[XrefTarget | tuple[str, str, Token, str, bool]]:
+         result: list[XrefTarget | tuple[str, str, Token, str, bool]] = []
+         # collect all IDs and their xref substitutions. headings are deferred until everything
+         # has been parsed so we can resolve links in headings. if that's even used anywhere.
+@@ -701,7 +704,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+                 for si, (sub, _path) in enumerate(bt.meta['included']):
+                     if into:
+                         sub_file = into
+-                    elif self._html_params.split_pages:
++                    elif self._html_params.split_pages and not into_file_contexte:
+                         if Path(_path).is_relative_to(Path(in_file).parent):
+                             sub_file = Path(_path).relative_to(Path(in_file).parent).with_suffix(".html").as_posix()
+                         else:
+@@ -709,7 +712,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+                     else:
+                         sub_file = target_file
+ 
+-                    result += self._collect_ids(sub, in_file, sub_file, subtyp, si == 0 and sub_file != target_file)
++                    result += self._collect_ids(sub, in_file, sub_file, subtyp, si == 0 and sub_file != target_file, into or False)
+ 
+             elif bt.type == 'example_open' and (id := cast(str, bt.attrs.get('id', ''))):
+                 result.append((id, 'example', tokens[i + 2], target_file, False))
+@@ -721,7 +724,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+                 result.append(XrefTarget(id, "???", None, None, target_file))
+             elif bt.type == 'inline':
+                 assert bt.children is not None
+-                result += self._collect_ids(bt.children, in_file, target_file, typ, False)
++                result += self._collect_ids(bt.children, in_file, target_file, typ, False, into_file_contexte)
+             elif id := cast(str, bt.attrs.get('id', '')):
+                 # anchors and examples have no titles we could use, but we'll have to put
+                 # *something* here to communicate that there's no title.
+@@ -761,7 +764,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+     def _postprocess(self, infile: Path, outfile: Path, tokens: Sequence[Token]) -> None:
+         self._number_block('example', "Example", tokens)
+         self._number_block('figure', "Figure", tokens)
+-        xref_queue = self._collect_ids(tokens, str(infile), outfile.name, 'book', True)
++        xref_queue = self._collect_ids(tokens, str(infile), outfile.name, 'book', True, False)
+ 
+         failed = False
+         deferred = []

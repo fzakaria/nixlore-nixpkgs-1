@@ -1,30 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proton-ge-bin: add myself as maintainer
-Date: Tue, 20 May 2025 14:37:19 +0000
-Message-ID: <409086.patch.0742d7dae940@nixpkgs.nixlore.dev>
-In-Reply-To: <409086@nixpkgs.nixlore.dev>
-References: <409086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
+Date: Tue, 20 May 2025 14:39:34 +0000
+Message-ID: <409075.rc2098159391@nixpkgs.nixlore.dev>
+In-Reply-To: <409075.rc2098086912@nixpkgs.nixlore.dev>
+References: <409075@nixpkgs.nixlore.dev> <409075.rc2098086912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409086/commits/0742d7dae9403fbda29f4544ca4ad411e6494d3a
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2098159391
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ms/ms-edit/package.nix b/pkgs/by-name/ms/ms-edit/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-DEzjfrXSmum/GJdYanaRDKxG4+eNPWf5echLhStxcIg=";
+> +  # Requires nightly features
+> +  env.RUSTC_BOOTSTRAP = 1;
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 2dd27d631dcc..3a24fa2ae7dd 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -70,6 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/GloriousEggroll/proton-ge-custom";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-+      Gliczy
-       NotAShelf
-       Scrumplex
-       shawn8901
+Look, if you perceive this as harassment (_Warning, big words are out !_), I’m genuinely sorry, that’s not my intention at all, but I cannot help further in that regard. My goal is to ensure high-quality/best contributions in `nixpkgs` and to provide fast, constructive feedback. If you prefer not to address the suggestions I have made, that’s your choice, but in turn, I won’t take responsibility for merging the changes. It’s a give-and-take process. Keep that in mind too.

@@ -1,22 +1,16 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: support fetching helm charts from OCI registries
-Date: Mon, 19 May 2025 22:46:37 +0000
-Message-ID: <404328.c2892452153@nixpkgs.nixlore.dev>
-In-Reply-To: <404328@nixpkgs.nixlore.dev>
-References: <404328@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cryptpad_2024.12.0_=E2=86=92_2025.3.0?=
+Date: Tue, 20 May 2025 02:27:28 +0000
+Message-ID: <404114.c2892726508@nixpkgs.nixlore.dev>
+In-Reply-To: <404114@nixpkgs.nixlore.dev>
+References: <404114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404328#issuecomment-2892452153
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404114#issuecomment-2892726508
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for that. I was just trying to installing 
-
-`oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator`
-
-when I ran into this.
-
-Is there any work around until this is merged?
-Or is there any other way I can help to get it merged?
+fixed that by adding a link and nixosTests seem happy, didn't try to run it for real so YMMV
+https://github.com/NixOS/nixpkgs/pull/408928

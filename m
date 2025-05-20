@@ -1,50 +1,41 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com_2022.02.04_1643985031@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] easysnap: 0-unstable-2022-06-03 -> 0-unstable-2025-05-20
-Date: Tue, 20 May 2025 18:50:57 +0000
-Message-ID: <409152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update to current version
+Date: Tue, 20 May 2025 18:50:58 +0000
+Message-ID: <409152.patch.f87d4c98cdb6@nixpkgs.nixlore.dev>
+In-Reply-To: <409152@nixpkgs.nixlore.dev>
+References: <409152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409152/commits/f87d4c98cdb6e0368854faa6ce1b47b4bb6e1663
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While easysnap has been running fine for a long time it run into problems with too many datasets having too many snapshots (8000+ snapshots). Listing parsing the snapshots on HDDs took a long time. So easysnap did now remove the automatic surplus snapshot removal into an own script that can run independantly of taking snapshots and/or send/recv them.
-
-Also a new script was added which gives a quick list of which datasets are have the easysnap:INTERVAL custom property set and the according values as well parsing of the /etc/easysnap/easysnapRecv file. Both are displayed in a much more readable manner.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Removing of snapshots moved to own script
+- Added simple script to list dataset tracked with easysnap
 ---
+ pkgs/by-name/ea/easysnap/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409152
-base-commit: 6ee55960874dae579108732a3c0f5fdef78d16a7
+diff --git a/pkgs/by-name/ea/easysnap/package.nix b/pkgs/by-name/ea/easysnap/package.nix
+index 6d88b2c00f6d..b38435b441f4 100644
+--- a/pkgs/by-name/ea/easysnap/package.nix
++++ b/pkgs/by-name/ea/easysnap/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "easysnap";
+-  version = "unstable-2022-06-03";
++  version = "unstable-2025-05-20";
+ 
+   src = fetchFromGitHub {
+     owner = "sjau";
+     repo = "easysnap";
+-    rev = "5f961442315a6f7eb8ca5b705bd52fe1e6d7dc42";
+-    sha256 = "sha256-jiKdpwuw0Oil0sxUr/3KJ6Nbfxh8DvBei0yy0nRM+Vs=";
++    rev = "f9b2b65e5469f295bdd9515d464ce709c969c95a";
++    sha256 = "sha256-+1zXypl3fcF2Y/VnLBz+T8Mf94Eu7bqnqoHEjIUpy+U=";
+   };
+ 
+   installPhase = ''

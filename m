@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.6.1 -> 1.7.1
-Date: Tue, 20 May 2025 19:48:54 +0000
-Message-ID: <408253.c2895664661@nixpkgs.nixlore.dev>
-In-Reply-To: <408253@nixpkgs.nixlore.dev>
-References: <408253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.google-pasta: refactor
+Date: Tue, 20 May 2025 20:09:37 +0000
+Message-ID: <408329.r2855447179@nixpkgs.nixlore.dev>
+In-Reply-To: <408329@nixpkgs.nixlore.dev>
+References: <408329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408253#issuecomment-2895664661
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408329#pullrequestreview-2855447179
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

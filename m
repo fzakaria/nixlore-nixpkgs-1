@@ -1,48 +1,48 @@
 From: =?utf-8?q?Fabian_Vi=C3=B6l?= <f.vioel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] litra: init at 2.2.0
-Date: Tue, 20 May 2025 07:52:57 +0000
-Message-ID: <408988.patch.b716527125c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] litra-autotoggle: init at 0.6.1
+Date: Tue, 20 May 2025 07:52:58 +0000
+Message-ID: <408988.patch.2a5130e87d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <408988@nixpkgs.nixlore.dev>
 References: <408988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988/commits/b716527125c14661da5d2cebefc3602632914f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988/commits/2a5130e87d3b528d2f279b366bee45dde2338238
 X-GitHub-Login: Sh3Rm4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/litra/package.nix | 47 +++++++++++++++++++++++++++++++
+ pkgs/by-name/li/litra-autotoggle/package.nix | 47 ++++++++++++++++++++
  1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/li/litra/package.nix
+ create mode 100644 pkgs/by-name/li/litra-autotoggle/package.nix
 
-diff --git a/pkgs/by-name/li/litra/package.nix b/pkgs/by-name/li/litra/package.nix
+diff --git a/pkgs/by-name/li/litra-autotoggle/package.nix b/pkgs/by-name/li/litra-autotoggle/package.nix
 new file mode 100644
-index 000000000000..d650d072527a
+index 000000000000..178a13c3c377
 --- /dev/null
-+++ b/pkgs/by-name/li/litra/package.nix
++++ b/pkgs/by-name/li/litra-autotoggle/package.nix
 @@ -0,0 +1,47 @@
 +{
 +  lib,
 +  fetchFromGitHub,
++  nix-update-script,
 +  pkg-config,
 +  rustPlatform,
 +  udev,
-+  nix-update-script,
 +}:
 +rustPlatform.buildRustPackage rec {
-+  pname = "litra";
-+  version = "2.2.0";
++  pname = "litra-autotoggle";
++  version = "0.6.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "timrogers";
-+    repo = "litra-rs";
++    repo = "litra-autotoggle";
 +    tag = "v${version}";
-+    hash = "sha256-0BwtC2gFdt8rri5WGGdqMThPdax/UrZRfpCykWMydhA=";
++    hash = "sha256-CoP9t8uvErvP3sU51pfsjsY/xp/zXNVcgXP8WmONz60=";
 +  };
 +
-+  cargoHash = "sha256-0T2oq+f7KwNn2nZVEsFBDEt2sRHe/Loq4zVx6jT7/us=";
++  cargoHash = "sha256-MCabivlj8ye8WKMFJ9oP5+J72D8Ib0xlYEOjLCUKjYg=";
 +
 +  passthru.updateScript = nix-update-script { };
 +
@@ -60,10 +60,10 @@ index 000000000000..d650d072527a
 +  '';
 +
 +  meta = {
-+    description = "Control your Logitech Litra light from the command line";
-+    homepage = "https://github.com/timrogers/litra-rs";
++    description = "Automatically sync your Logitech Litra light with your webcam";
++    homepage = "https://github.com/timrogers/litra-autotoggle";
 +    license = lib.licenses.mit;
-+    mainProgram = "litra";
++    mainProgram = "litra-autotoggle";
 +    maintainers = with lib.maintainers; [
 +      sh3rm4n
 +    ];

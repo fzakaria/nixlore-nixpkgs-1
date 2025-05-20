@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 0.9.22 -> 0.9.23
-Date: Tue, 20 May 2025 18:20:32 +0000
-Message-ID: <409146.patch.0f0c884f0a64@nixpkgs.nixlore.dev>
-In-Reply-To: <409146@nixpkgs.nixlore.dev>
-References: <409146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-ge-bin: GE-Proton10-2 -> GE-Proton10-3
+Date: Tue, 20 May 2025 18:22:00 +0000
+Message-ID: <409086.c2895410635@nixpkgs.nixlore.dev>
+In-Reply-To: <409086@nixpkgs.nixlore.dev>
+References: <409086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409146/commits/0f0c884f0a647238cbba61f72bd9d4bb64ebd8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409086#issuecomment-2895410635
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49d7fea2bb56de1d2c717cfc41261d6e61b13d21)
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 06e6a6f40b87..050093fb3f82 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,17 +18,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "0.9.22";
-+  version = "0.9.23";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-akCtnPLJupoo7n3Vfyl37fjCmK4dHB0bt92rie6k0dQ=";
-+    hash = "sha256-1SHAlhcQFuhwiYQReVOILX2T0gufNBojuy/E/EcECNw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xH3GIwh3zaLbpZqvzM+KM+K14fWj241RTwUM7dWRCKA=";
-+  cargoHash = "sha256-TAa/HuRDwRr5GBObcQwxebTiBjRrWeq52HFYT9h6Rq4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-409086-to-release-25.05 origin/release-25.05
+cd .worktree/backport-409086-to-release-25.05
+git switch --create backport-409086-to-release-25.05
+git cherry-pick -x b54dae9d78e49d94d4ab1419c83bc23a038995b1 0742d7dae9403fbda29f4544ca4ad411e6494d3a
+```

@@ -1,49 +1,72 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stalwart-mail: 0.11.8 -> 0.12.2
-Date: Tue, 20 May 2025 20:26:13 +0000
-Message-ID: <409178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stalwart-mail: 0.11.8 -> 0.12.2
+Date: Tue, 20 May 2025 20:26:14 +0000
+Message-ID: <409178.patch.69ae3ba1f6ef@nixpkgs.nixlore.dev>
+In-Reply-To: <409178@nixpkgs.nixlore.dev>
+References: <409178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409178/commits/69ae3ba1f6efc74f668a66fcc43710ab9eefbb12
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates stalwart-mail to 0.12.2.
-The upstream repository and main program were renamed, which is reflected in this PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409178
-base-commit: 5f3a260bcb70b7faf60f8496b129b248f63b01d6
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index b8aaa8bb7dc6..58c902e34236 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -21,17 +21,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
+-  version = "0.11.8";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "stalwartlabs";
+-    repo = "mail-server";
++    repo = "stalwart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VqGosbSQxNeOS+kGtvXAmz6vyz5mJlXvKZM57B1Xue4=";
++    hash = "sha256-P19jeEzFE8Gu6hqHZJiPoJ70r+zOmzOpEwfFqPQczZY=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-iheURWxO0cOvO+FV01l2Vmo0B+S2mXzue6mx3gapftQ=";
++  cargoHash = "sha256-WVvDapCA9pTgOtPpbsK78u2AC2hUfo3sOejZ6pJSlQk=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rust-jemalloc-sys
+   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
+ 
+-  # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
++  # Issue: https://github.com/stalwartlabs/stalwart/issues/1104
+   buildNoDefaultFeatures = true;
+   buildFeatures =
+     [
+@@ -118,6 +118,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=smtp::queue::retry::queue_retry"
+     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
+     "--skip=store::store_tests"
++    # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
++    "--skip=cluster::cluster_tests"
++    # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
++    "--skip=webdav::webdav_tests"
+     # thread 'config::parser::tests::toml_parse' panicked at crates/utils/src/config/parser.rs:463:58:
+     # called `Result::unwrap()` on an `Err` value: "Expected ['\\n'] but found '!' in value at line 70."
+     "--skip=config::parser::tests::toml_parse"
+@@ -174,6 +178,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         }
+       ];
+ 
++    mainProgram = "stalwart";
+     maintainers = with lib.maintainers; [
+       happysalada
+       onny

@@ -1,27 +1,17 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: 2.15.3 -> 2.16.1
-Date: Tue, 20 May 2025 10:26:30 +0000
-Message-ID: <408942.c2893832147@nixpkgs.nixlore.dev>
-In-Reply-To: <408942@nixpkgs.nixlore.dev>
-References: <408942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: 0.18.1 -> 0.19.0
+Date: Tue, 20 May 2025 10:26:57 +0000
+Message-ID: <409006.r2853627941@nixpkgs.nixlore.dev>
+In-Reply-To: <409006@nixpkgs.nixlore.dev>
+References: <409006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408942#issuecomment-2893832147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409006#pullrequestreview-2853627941
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408942`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- paperless-ngx
-- paperless-ngx.dist
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

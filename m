@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kecrily" <kecrily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
-Date: Mon, 19 May 2025 16:33:31 +0000
-Message-ID: <403247.c2891631688@nixpkgs.nixlore.dev>
-In-Reply-To: <403247@nixpkgs.nixlore.dev>
-References: <403247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] telegram-mac-bin: init at 13.4.0.283679
+Date: Tue, 20 May 2025 05:49:48 +0000
+Message-ID: <403243.c2893041241@nixpkgs.nixlore.dev>
+In-Reply-To: <403243@nixpkgs.nixlore.dev>
+References: <403243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#issuecomment-2891631688
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403243#issuecomment-2893041241
+X-GitHub-Login: kecrily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openjfx23` needs to be dropped in favor of `openjfx24`. In fact this should have been done as part of the update to JDK 24 already (the part where the default is moved).
+> Could you rename this one to telegram-mac-bin? I'm still a bit unsure about auto-updates but this might be useful for someone
+
+@WeetHet renamed. I've tried a few ways to disable automatic updates, but they cause Telegram to crash. I haven't found a good way yet

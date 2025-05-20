@@ -1,42 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.425 -> 3.2.427
-Date: Tue, 20 May 2025 21:34:47 +0000
-Message-ID: <409203.patch.57756393f259@nixpkgs.nixlore.dev>
-In-Reply-To: <409203@nixpkgs.nixlore.dev>
-References: <409203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] moonlight-qt: build against sdl2-compat
+Date: Tue, 20 May 2025 21:35:46 +0000
+Message-ID: <409204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409203/commits/57756393f2595f281cd95ac853b362e21ed06622
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.425...refs/tags/3.2.427
+Bot-based backport to `release-25.05`, triggered by a label in #407574.
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.427
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 1163f7e7e0f6..a6c1a3310361 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -25,14 +25,14 @@ with py.pkgs;
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.425";
-+  version = "3.2.427";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = version;
--    hash = "sha256-tYK+GvWoSy3WOqVWqJ0w7EDJthNF+O5XvAPmWOVcjII=";
-+    hash = "sha256-jdlTSWdojaM7M5g7yWCudZeCuQqaZZWFYJ0kWWup4ts=";
-   };
- 
-   pythonRelaxDeps = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/409204
+base-commit: 3ff32b4adc2f4e0cf07297e7a818e4622169793d

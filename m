@@ -1,15 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sticky-notes: 0.2.6 -> 0.2.7
-Date: Tue, 20 May 2025 00:42:24 +0000
-Message-ID: <408670.c2892588592@nixpkgs.nixlore.dev>
-In-Reply-To: <408670@nixpkgs.nixlore.dev>
-References: <408670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: 1.30.0 -> 1.30.1
+Date: Tue, 20 May 2025 02:23:11 +0000
+Message-ID: <408581.c2892721856@nixpkgs.nixlore.dev>
+In-Reply-To: <408581@nixpkgs.nixlore.dev>
+References: <408581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408670#issuecomment-2892588592
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408581#issuecomment-2892721856
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FliegendeWurst
+@NixOS/nixpkgs-merge-bot merge

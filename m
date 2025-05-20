@@ -1,19 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libapparmor: avoid generating __pycache__ in tests
-Date: Tue, 20 May 2025 15:45:59 +0000
-Message-ID: <409081.r2854740148@nixpkgs.nixlore.dev>
-In-Reply-To: <409081@nixpkgs.nixlore.dev>
-References: <409081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: init at 1.2.0
+Date: Tue, 20 May 2025 15:46:24 +0000
+Message-ID: <409075.rc2098314680@nixpkgs.nixlore.dev>
+In-Reply-To: <409075.rc2098086912@nixpkgs.nixlore.dev>
+References: <409075@nixpkgs.nixlore.dev> <409075.rc2098086912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409081#pullrequestreview-2854740148
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075#discussion_r2098314680
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ms/ms-edit/package.nix b/pkgs/by-name/ms/ms-edit/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-DEzjfrXSmum/GJdYanaRDKxG4+eNPWf5echLhStxcIg=";
+> +  # Requires nightly features
+> +  env.RUSTC_BOOTSTRAP = 1;
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
 
-this appears to have the intended effect and seems sensible whether or not upstream picks it up eventually
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+I do not think you harassed me, and I think it's a fine suggestion, I was just providing review feedback for future reference.

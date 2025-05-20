@@ -1,76 +1,47 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
-Date: Tue, 20 May 2025 21:42:35 +0000
-Message-ID: <409206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] doc/rl-2505: move nexusmods-app entry back to "incompatibilities"
+Date: Tue, 20 May 2025 21:42:36 +0000
+Message-ID: <409206.patch.75af35d9c1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <409206@nixpkgs.nixlore.dev>
+References: <409206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206/commits/75af35d9c1e06f6210a03a8293af942c99f70135
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bump version: 0.10.2 -> 0.11.3
-  - Upstream changelogs:
-    [0.11.1](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.11.1)
-    [0.11.3](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.11.3)
-- [Previous update PR](https://github.com/NixOS/nixpkgs/pull/403082)
-
-Fixes #410442
-
-## Notes for end-users
-
-> [!NOTE]
-> Since 0.8.2, all games except Stardew Valley have been moved behind the "Unsupported Games" flag in Settings. If you were modding any other games in a previous release, you will need to enable this option to continue managing your mods.
->
-> Since 0.10.2, Cyberpunk 2077 is also "supported".
-
-> [!TIP]
-> When upgrading from version 0.7.0 or newer, it _should_ be safe to upgrade **without** resetting/uninstalling.
-
-> [!CAUTION]
-> When upgrading from a **version older than 0.7.0**, you will need a fresh start.
-> If you have configuration leftover from an old version, the updated app will crash.
->
-> See upstream's guide on [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall).
-
-Resetting tips
-
-You can reset all modded games and wipe your nexusmods-app config using:
-```
-NexusMods.App uninstall-app
-```
-- This should be done **before** updating the app.
-- **Be careful**: There's no way to recover a wiped config!
-
-If you've run the appimage version from upstream, or a pre-0.6 nixpkgs version, you may also need to remove old desktop entries to avoid other issues:
-```
-rm ~/.local/share/applications/com.nexusmods.app.desktop
-```
-> [!CAUTION]
-> Known issues are listed in the [changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.11.3).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Tested, as applicable:
-  - [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Updated existing a release notes entry
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was inadvertently moved when additional sections were added in #393738
 ---
+ doc/release-notes/rl-2505.section.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409206
-base-commit: 4aad1fb92ce1ec9009eba33e7f52630d11d923f6
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 65026b4df91a..6797f55d85df 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -247,6 +247,11 @@
+ - `strawberry` has been updated to 1.2, which drops support for the VLC backend and Qt 5. The `strawberry-qt5` package
+   and `withGstreamer`/`withVlc` override options have been removed due to this.
+ 
++- `nexusmods-app` has been upgraded from version 0.6.3 to 0.10.2.
++  - Before upgrading, you **must reset all app state** (mods, games, settings, etc). NexusMods.App will crash if any state from a version older than 0.7.0 is still present.
++  - Typically, you can can reset to a clean state by running `NexusMods.App uninstall-app`. See Nexus Mod's [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall) documentation for more detail and alternative methods.
++  - This should not be necessary going forward, because loading app state from 0.7.0 or newer is now supported. This is documented in the [0.7.1 changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.7.1).
++
+ - `nezha` and its agent `nezha-agent` have been updated to v1, which contains breaking changes. See the [official wiki](https://nezha.wiki/en_US/) for more details.
+ 
+ - `ps3-disc-dumper` was updated to 4.2.5, which removed the CLI project and now exclusively offers the GUI
+@@ -537,11 +542,6 @@
+ 
+ - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
+ 
+-- `nexusmods-app` has been upgraded from version 0.6.3 to 0.10.2.
+-  - Before upgrading, you **must reset all app state** (mods, games, settings, etc). NexusMods.App will crash if any state from a version older than 0.7.0 is still present.
+-  - Typically, you can can reset to a clean state by running `NexusMods.App uninstall-app`. See Nexus Mod's [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall) documentation for more detail and alternative methods.
+-  - This should not be necessary going forward, because loading app state from 0.7.0 or newer is now supported. This is documented in the [0.7.1 changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.7.1).
+-
+ ## Nixpkgs Library {#sec-nixpkgs-release-25.05-lib}
+ 
+ ### Breaking changes {#sec-nixpkgs-release-25.05-lib-breaking}

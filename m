@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udevCheckHook: init
-Date: Tue, 20 May 2025 14:17:27 +0000
-Message-ID: <407629.c2894605663@nixpkgs.nixlore.dev>
-In-Reply-To: <407629@nixpkgs.nixlore.dev>
-References: <407629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.4.4 -> 0.4.6
+Date: Tue, 20 May 2025 15:08:43 +0000
+Message-ID: <407787.merged.1747753723@nixpkgs.nixlore.dev>
+In-Reply-To: <407787@nixpkgs.nixlore.dev>
+References: <407787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#issuecomment-2894605663
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407787
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is missing here to get this moved forward / merged?
+Merged into master as 32a95601163b1817da15eb835b61d7ef305ffb43.

@@ -1,15 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Tue, 20 May 2025 13:13:45 +0000
-Message-ID: <404027.c2894365776@nixpkgs.nixlore.dev>
-In-Reply-To: <404027@nixpkgs.nixlore.dev>
-References: <404027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jxscout: init at 0.8.2
+Date: Tue, 20 May 2025 13:33:11 +0000
+Message-ID: <403921.r2854217897@nixpkgs.nixlore.dev>
+In-Reply-To: <403921@nixpkgs.nixlore.dev>
+References: <403921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#issuecomment-2894365776
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403921#pullrequestreview-2854217897
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently removed support for pg13 in Omnigres
+@fabaff Feel free to ping me when you're done with this PR. I’ll review it then.

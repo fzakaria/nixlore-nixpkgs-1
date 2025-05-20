@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
-Date: Tue, 20 May 2025 15:47:05 +0000
-Message-ID: <405607.rc2098315909@nixpkgs.nixlore.dev>
+Date: Tue, 20 May 2025 15:56:58 +0000
+Message-ID: <405607.rc2098335837@nixpkgs.nixlore.dev>
 In-Reply-To: <405607.rc2098312221@nixpkgs.nixlore.dev>
 References: <405607@nixpkgs.nixlore.dev> <405607.rc2098312221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098315909
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098335837
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >          };
 > +        phpPackage = lib.mkDefault pkgs.php83;
 
-`phpPackage` is likely not even necessary, since the davis package can already be overridden. PHP version parametrization likely should be there. Unless, you have some other idea of why this should be here. I don't have context.
+Hi @superherointj ! :wave: Thanks for the review.
+
+I first tried this by only updating the davis package, but without this `phpPackage` line above, phpfpm would default to php84, which is no good.
+
+So I do believe the `phpPackage` option to phpfpm is required, however if we can reference it via the davis package that would be more ideal!

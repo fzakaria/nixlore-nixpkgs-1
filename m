@@ -1,15 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-pijul: init
-Date: Tue, 20 May 2025 17:38:14 +0000
-Message-ID: <405600.c2895300432@nixpkgs.nixlore.dev>
-In-Reply-To: <405600@nixpkgs.nixlore.dev>
-References: <405600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
+Date: Tue, 20 May 2025 18:04:36 +0000
+Message-ID: <405607.rc2098581382@nixpkgs.nixlore.dev>
+In-Reply-To: <405607.rc2098500030@nixpkgs.nixlore.dev>
+References: <405607@nixpkgs.nixlore.dev> <405607.rc2098500030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405600#issuecomment-2895300432
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#discussion_r2098581382
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the `pijul` maintainers @fabianhjr, @dywedir, and @FlorentBecker. If they sign off, LGTM.
+> diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+> @@ -18,13 +18,13 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "gpxsee";
+> -  version = "13.40";
+> +  version = "13.42";
+
+*sigh* this happens when you do a `git rebase -i`  to squash or reword commits, and then forget to do a `git rebase upstream/master` afterwards. Fixed!

@@ -1,48 +1,61 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@pyxel.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/keycloak: enable strict shell checks in systemd units
-Date: Tue, 20 May 2025 11:40:00 +0000
-Message-ID: <409042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/keycloak: enable strict shell checks in systemd units
+Date: Tue, 20 May 2025 11:40:01 +0000
+Message-ID: <409042.patch.6abb0d239dde@nixpkgs.nixlore.dev>
+In-Reply-To: <409042@nixpkgs.nixlore.dev>
+References: <409042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409042/commits/6abb0d239ddeff45ad9beddba6cfd9984b8d4504
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Enable strict shell checks in all systemd units defined in the keycloak module.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/keycloak.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409042
-base-commit: 2b913f92693a0fa0428580998669027ff495802b
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index 867006f8c65f..a97f3037e0f0 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -631,6 +631,7 @@ in
+           psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='keycloak'" | grep -q 1 || psql -tA --file="$create_role"
+           psql -tAc "SELECT 1 FROM pg_database WHERE datname = 'keycloak'" | grep -q 1 || psql -tAc 'CREATE DATABASE "keycloak" OWNER "keycloak"'
+         '';
++        enableStrictShellChecks = true;
+       };
+ 
+       systemd.services.keycloakMySQLInit = mkIf createLocalMySQL {
+@@ -662,6 +663,7 @@ in
+             echo "GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'localhost';"
+           ) | mysql -N
+         '';
++        enableStrictShellChecks = true;
+       };
+ 
+       systemd.tmpfiles.settings."10-keycloak" =
+@@ -699,7 +701,7 @@ in
+               [ ];
+           secretPaths = catAttrs "_secret" (collect isSecret cfg.settings);
+           mkSecretReplacement = file: ''
+-            replace-secret ${hashString "sha256" file} $CREDENTIALS_DIRECTORY/${baseNameOf file} /run/keycloak/conf/keycloak.conf
++            replace-secret ${hashString "sha256" file} "$CREDENTIALS_DIRECTORY/${baseNameOf file}" /run/keycloak/conf/keycloak.conf
+           '';
+           secretReplacements = lib.concatMapStrings mkSecretReplacement secretPaths;
+         in
+@@ -760,11 +762,12 @@ in
+             ''
+             + optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
+               mkdir -p /run/keycloak/ssl
+-              cp $CREDENTIALS_DIRECTORY/ssl_{cert,key} /run/keycloak/ssl/
++              cp "$CREDENTIALS_DIRECTORY"/ssl_{cert,key} /run/keycloak/ssl/
+             ''
+             + ''
+               kc.sh --verbose start --optimized ${lib.optionalString (cfg.realmFiles != [ ]) "--import-realm"}
+             '';
++          enableStrictShellChecks = true;
+         };
+ 
+       services.postgresql.enable = mkDefault createLocalPostgreSQL;

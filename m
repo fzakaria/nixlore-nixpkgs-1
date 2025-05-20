@@ -1,55 +1,80 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-api-python-client: 2.166.0 -> 2.169.0
-Date: Tue, 20 May 2025 21:59:26 +0000
-Message-ID: <409209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-api-python-client: build from source, add maintainer
+Date: Tue, 20 May 2025 21:59:27 +0000
+Message-ID: <409209.patch.27e3e3f551a9@nixpkgs.nixlore.dev>
+In-Reply-To: <409209@nixpkgs.nixlore.dev>
+References: <409209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409209/commits/27e3e3f551a992e4d404e52dec5f9a870513010e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python3Packages.google-api-python-client: 2.166.0 -> 2.169.0
-  * changelog: https://github.com/googleapis/google-api-python-client/releases/tag/v2.169.0
-  * diff: https://github.com/googleapis/google-api-python-client/compare/v2.166.0...v2.169.0
-* Building from Github source instead of pypi
-* Added self as maintainer
-* Did _not_ add an updateScript. This updates every 1-4 weeks, would auto-updating add too much churn?
-
-Tracking: #407693
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../google-api-python-client/default.nix      | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409209
-base-commit: 101504f6c4de01202772ab6593a75c9d2e2e0497
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index a55ef23f27ec..ca76c3d24eda 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -1,14 +1,13 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   google-auth,
+   google-auth-httplib2,
+   google-api-core,
+   httplib2,
+   uritemplate,
+   setuptools,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,12 +15,11 @@ buildPythonPackage rec {
+   version = "2.166.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "google_api_python_client";
+-    inherit version;
+-    hash = "sha256-uM+EO9nXNsE0rvds8dx6R8koOi7yQme5cge53UOzDvc=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "google-api-python-client";
++    tag = "v${version}";
++    hash = "sha256-gJ5YG3Zse3X3BIzCnvWW4Uwokwh79NRvcYJd2TRb0s4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -34,12 +32,9 @@ buildPythonPackage rec {
+     uritemplate
+   ];
+ 
+-  # No tests included in archive
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "googleapiclient" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Official Python client library for Google's discovery based APIs";
+     longDescription = ''
+       These client libraries are officially supported by Google. However, the
+@@ -49,7 +44,7 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/google/google-api-python-client";
+     changelog = "https://github.com/googleapis/google-api-python-client/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sarahec ];
+   };
+ }

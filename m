@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] bitwarden-cli: add zsh completion
-Date: Tue, 20 May 2025 00:13:56 +0000
-Message-ID: <408901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: add zsh completion
+Date: Tue, 20 May 2025 00:13:57 +0000
+Message-ID: <408749.c2892553896@nixpkgs.nixlore.dev>
+In-Reply-To: <408749@nixpkgs.nixlore.dev>
+References: <408749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408749#issuecomment-2892553896
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #408749.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408901
-base-commit: 0951a30f582d0a340df0dece9731d9c27342dae0
+Successfully created backport PR for `release-25.05`:
+- #408901

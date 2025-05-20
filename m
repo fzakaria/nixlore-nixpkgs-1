@@ -1,29 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.argilla: 2.6.0 -> 2.8.0
-Date: Tue, 20 May 2025 07:59:10 +0000
-Message-ID: <408979.c2893344718@nixpkgs.nixlore.dev>
-In-Reply-To: <408979@nixpkgs.nixlore.dev>
-References: <408979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add tahlonbrahic
+Date: Tue, 20 May 2025 07:59:22 +0000
+Message-ID: <408874.c2893345271@nixpkgs.nixlore.dev>
+In-Reply-To: <408874@nixpkgs.nixlore.dev>
+References: <408874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408979#issuecomment-2893344718
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408874#issuecomment-2893345271
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hello,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you for your request and your interest in Nix!
 
-Command: `nixpkgs-review pr 408979`
+Could you please provide some context or motivation behind your request to be added to the maintainer list? Understanding how this aligns with your intentions or contributions to the project would be helpful.
 
----
-### `x86_64-linux`
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
 
-  :white_check_mark: 4 packages built:
+- Are you planning to contribute to NixOS/nixpkgs?
+- Do you intend to adopt and maintain specific packages?
 
-- python312Packages.argilla
-- python312Packages.argilla.dist
-- python313Packages.argilla
-- python313Packages.argilla.dist
+If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, **you can include a commit in a PR where it is clear which packages you would like to maintain**.
+
+This is not about discouraging new contributors, **on the contrary**! **We value new maintainers**, and some contextual information will help us streamline the process and support your contributions effectively.
+
+Since this request lacks sufficient context, I will close the PR for now. However, please feel free to open a new PR with more details or reach out if you need any guidance.
+
+Thank you!

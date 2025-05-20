@@ -1,31 +1,38 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] i18n: Add charset related settings
-Date: Tue, 20 May 2025 17:43:07 +0000
-Message-ID: <408307.c2895313756@nixpkgs.nixlore.dev>
-In-Reply-To: <408307@nixpkgs.nixlore.dev>
-References: <408307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] flashinfer: init at 0.2.5
+Date: Tue, 20 May 2025 17:55:10 +0000
+Message-ID: <408555.rc2098565206@nixpkgs.nixlore.dev>
+In-Reply-To: <408555.patch.818b179bde1c@nixpkgs.nixlore.dev>
+References: <408555@nixpkgs.nixlore.dev> <408555.patch.818b179bde1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408307#issuecomment-2895313756
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408555#discussion_r2098565206
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jansol please share with us the full details of the locale settings you wish to set. I believe your usecase should be covered with the changes here
+> diff --git a/pkgs/development/python-modules/flashinfer/default.nix b/pkgs/development/python-modules/flashinfer/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    description = ''
+> +      ;
+> +            FlashInfer is a library and kernel generator for Large Language Models
+> +            that provides high-performance implementation of LLM GPU kernels such as
+> +            FlashAttention, PageAttention and LoRA. FlashInfer focus on LLM serving
+> +            and inference, and delivers state-of-the-art performance across diverse
+> +            scenarios.
+> +    '';
 
-Right, I misread the diff & got sidetracked by the split extraLocaleSettings/localeCharsets tests.
+See https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-description for descriptions of the various fields and what they should contain.
 
-What I want to do is basically
-```nix
-i18n = {
-  defaultLocale = "en_US.UTF-8";
-  extraLocales = [
-    "en_US.UTF-8/UTF-8"
-    "de_DE.UTF-8/UTF-8"
-    "de_DE/ISO-8859-1"
-  ];
-};
+```suggestion
+    description = "Library and kernel generator for Large Language Models";
+    longDescription = ''
+      FlashInfer is a library and kernel generator for Large Language Models
+      that provides high-performance implementation of LLM GPU kernels such as
+      FlashAttention, PageAttention and LoRA. FlashInfer focus on LLM serving
+      and inference, and delivers state-of-the-art performance across diverse
+      scenarios.
+    '';
 ```
-
-Which does indeed seem to be possible now.

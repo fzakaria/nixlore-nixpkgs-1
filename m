@@ -1,15 +1,24 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.16.0 -> 1.16.1
-Date: Tue, 20 May 2025 07:51:16 +0000
-Message-ID: <408947.merged.1747727476@nixpkgs.nixlore.dev>
-In-Reply-To: <408947@nixpkgs.nixlore.dev>
-References: <408947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix build failure when building in vm
+Date: Tue, 20 May 2025 07:51:48 +0000
+Message-ID: <408932.rc2097243091@nixpkgs.nixlore.dev>
+In-Reply-To: <408932.patch.00efca8c0ccf@nixpkgs.nixlore.dev>
+References: <408932@nixpkgs.nixlore.dev> <408932.patch.00efca8c0ccf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408932#discussion_r2097243091
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 860cacd973800e73344d5b58c6b62609471ad4b9.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -392,6 +392,7 @@ rec {
+>  
+>        postMount = ''
+>          echo "Packing raw image..."
+> +        mkdir $out
+
+```suggestion
+        mkdir -p $out
+```

@@ -1,52 +1,48 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scorched3d: add gcc 14 fix
-Date: Tue, 20 May 2025 15:53:59 +0000
-Message-ID: <409107.patch.f51f718e7c26@nixpkgs.nixlore.dev>
-In-Reply-To: <409107@nixpkgs.nixlore.dev>
-References: <409107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmtools.diskImageFuns: drop EOL distributions
+Date: Tue, 20 May 2025 15:55:23 +0000
+Message-ID: <409108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409107/commits/f51f718e7c261a49263347286035c8b184a5ee6a
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409108
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/sc/scorched3d/gcc14-fix.patch | 13 +++++++++++++
- pkgs/by-name/sc/scorched3d/package.nix     |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/sc/scorched3d/gcc14-fix.patch
+These went back as far as 2011, and none of them are in active security support. We shouldn’t ship them without a warning and I doubt anyone is using them with a recent Nixpkgs.
 
-diff --git a/pkgs/by-name/sc/scorched3d/gcc14-fix.patch b/pkgs/by-name/sc/scorched3d/gcc14-fix.patch
-new file mode 100644
-index 000000000000..8bae4dfe0b1e
---- /dev/null
-+++ b/pkgs/by-name/sc/scorched3d/gcc14-fix.patch
-@@ -0,0 +1,13 @@
-+diff --git a/configure b/configure
-+index 59414ee..c53064d 100755
-+--- a/configure
-++++ b/configure
-+@@ -4881,7 +4881,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
-+ 
-+ 		int main(int argc, char *argv[])
-+ 		{
-+-			alutInit(argc, argv);
-++			alutInit(&argc, argv);
-+ 			return 0;
-+ 		}
-+ #undef  main
-diff --git a/pkgs/by-name/sc/scorched3d/package.nix b/pkgs/by-name/sc/scorched3d/package.nix
-index da9b404812eb..cdfa6d7ca6b5 100644
---- a/pkgs/by-name/sc/scorched3d/package.nix
-+++ b/pkgs/by-name/sc/scorched3d/package.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
-       url = "https://sources.debian.org/data/main/s/scorched3d/44%2Bdfsg-7/debian/patches/wx3.0-compat.patch";
-       sha256 = "sha256-Y5U5yYNT5iMqhdRaDMFtZ4K7aD+pugFZP0jLh7rdDp8=";
-     })
-+    ./gcc14-fix.patch
-   ];
- 
-   sourceRoot = "scorched";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409108
+base-commit: e80e8f5ddc4bb33ec240878809c8543c5d5b6bb4

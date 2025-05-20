@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free42: 3.2.8 -> 3.3.4
-Date: Tue, 20 May 2025 09:08:42 +0000
-Message-ID: <406012.merged.1747732122@nixpkgs.nixlore.dev>
-In-Reply-To: <406012@nixpkgs.nixlore.dev>
-References: <406012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
+Date: Tue, 20 May 2025 13:25:33 +0000
+Message-ID: <405607.c2894406071@nixpkgs.nixlore.dev>
+In-Reply-To: <405607@nixpkgs.nixlore.dev>
+References: <405607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406012
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#issuecomment-2894406071
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ee4c4bc49f140e5f3217259533a39cc107f777.
+@superherointj Requesting a review and merge please :)

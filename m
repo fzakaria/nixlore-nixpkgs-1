@@ -1,50 +1,74 @@
-From: "vtourneur" <vtourneur@users.noreply.github.com>
+From: "Vincent Tourneur" <vincent@pimoid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.readline: 0.1 -> 0.2
-Date: Tue, 20 May 2025 12:44:28 +0000
-Message-ID: <409058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.readline: 0.1 -> 0.2
+Date: Tue, 20 May 2025 12:44:29 +0000
+Message-ID: <409058.patch.30513818b3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <409058@nixpkgs.nixlore.dev>
+References: <409058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409058/commits/30513818b3ae27198acef347b18877c5a669832c
 X-GitHub-Login: vtourneur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add myself as a maintainer.
-Update homepage link (old link was broken).
-Changelog: https://gitlab.inria.fr/ACG/dev/readline-ocaml/-/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                    |  6 ++++++
+ .../development/ocaml-modules/readline/default.nix | 14 +++++++-------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409058
-base-commit: 2795c506fe8fb7b03c36ccb51f75b6df0ab2553f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9c267eb3c844..692f631f8527 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25143,6 +25143,12 @@
+     github = "totoroot";
+     githubId = 39650930;
+   };
++  tournev = {
++    name = "Vincent Tourneur";
++    email = "vincent@pimoid.fr";
++    github = "vtourneur";
++    githubId = 48284424;
++  };
+   ToxicFrog = {
+     email = "toxicfrog@ancilla.ca";
+     github = "ToxicFrog";
+diff --git a/pkgs/development/ocaml-modules/readline/default.nix b/pkgs/development/ocaml-modules/readline/default.nix
+index 4efafe2f4e32..b16aa5cff7f0 100644
+--- a/pkgs/development/ocaml-modules/readline/default.nix
++++ b/pkgs/development/ocaml-modules/readline/default.nix
+@@ -7,16 +7,16 @@
+ 
+ buildDunePackage {
+   pname = "readline";
+-  version = "0.1";
++  version = "0.2";
+ 
+   minimalOCamlVersion = "4.14";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.inria.fr";
+-    owner = "vtourneu";
+-    repo = "readline-ocaml";
+-    rev = "b3f84c8a006439142884d3e0df51b395d963f9fe";
+-    hash = "sha256-h4kGbzwM88rPGj/KkHKgGyfyvkAYHP83ZY1INZzTaIE=";
++    owner = "acg";
++    repo = "dev/readline-ocaml";
++    tag = "v0.2";
++    hash = "sha256-qWxciodgINCFCxAVLdoU4z+ypWPYjrUwq8pU80saclw=";
+   };
+ 
+   patches = [ ./dune.patch ];
+@@ -30,8 +30,8 @@ buildDunePackage {
+ 
+   meta = {
+     description = "OCaml bindings for GNU Readline";
+-    homepage = "https://vtourneu.gitlabpages.inria.fr/readline-ocaml/readline/index.html";
++    homepage = "https://acg.gitlabpages.inria.fr/dev/readline-ocaml/readline/index.html";
+     license = lib.licenses.cecill20;
+-    maintainers = [ lib.maintainers.vbgl ];
++    maintainers = [ lib.maintainers.tournev ];
+   };
+ }

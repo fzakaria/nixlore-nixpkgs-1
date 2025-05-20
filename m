@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-05-10 -> 2025-05-19
-Date: Tue, 20 May 2025 22:25:35 +0000
-Message-ID: <408912.closed.1747779935@nixpkgs.nixlore.dev>
-In-Reply-To: <408912@nixpkgs.nixlore.dev>
-References: <408912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.auto-lazy-imports: init at 0.4.2
+Date: Tue, 20 May 2025 23:23:04 +0000
+Message-ID: <408889.merged.1747783384@nixpkgs.nixlore.dev>
+In-Reply-To: <408889@nixpkgs.nixlore.dev>
+References: <408889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408912
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408889
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as d5bf86502f80ffa48419e2bed3dbaad9d4438579.

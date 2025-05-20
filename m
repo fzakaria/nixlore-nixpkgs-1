@@ -1,19 +1,42 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
+Subject: [PATCH 1/1] openvpn3: 24 -> 24.1
 Date: Tue, 20 May 2025 22:32:42 +0000
-Message-ID: <409206.c2895979587@nixpkgs.nixlore.dev>
-In-Reply-To: <409206@nixpkgs.nixlore.dev>
-References: <409206@nixpkgs.nixlore.dev>
+Message-ID: <409215.patch.8a317ac233ce@nixpkgs.nixlore.dev>
+In-Reply-To: <409215@nixpkgs.nixlore.dev>
+References: <409215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#issuecomment-2895979587
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409215/commits/8a317ac233ce5c7c670fe822316c704f0c9ff8a2
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given NexusMods.App is still unstable and in development, I'm hesitant to backport updates.
+Fixes CVE-2025-3908.
 
-To me this could be an argument in favour of backporting.  Is 0.10.2 really going to be usable long-term?  It doesn't look like they've ever pushed a patch update after a minor update, so I'd treat 0.10.2 as unsupported.
+https://github.com/OpenVPN/openvpn3-linux/releases/tag/v24.1
+(cherry picked from commit 7dad80a62649ac5c9b470dc822db7f1a8a93fabc)
+---
+ pkgs/by-name/op/openvpn3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I don't really have a strong opinion either way, but we should either cut off 25.05 now, or plan on backporting everything < 2.0.
+diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
+index c690a37a1da8..cf25ba7abce8 100644
+--- a/pkgs/by-name/op/openvpn3/package.nix
++++ b/pkgs/by-name/op/openvpn3/package.nix
+@@ -28,13 +28,13 @@
+ stdenv.mkDerivation rec {
+   pname = "openvpn3";
+   # also update openvpn3-core
+-  version = "24";
++  version = "24.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenVPN";
+     repo = "openvpn3-linux";
+     tag = "v${version}";
+-    hash = "sha256-e3NRLrznTEolTzMO+kGEh48MCrcEr8p7JG3hG889aK4=";
++    hash = "sha256-E6SBVPHmejXB18RuNCNq62yWOJslZfIjVbNUdRIk5Sw=";
+     # `openvpn3-core` is a submodule.
+     # TODO: make it into a separate package
+     fetchSubmodules = true;

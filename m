@@ -1,27 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 20 May 2025 22:15:44 +0000
-Message-ID: <406740.rc2098957520@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.r2855697661@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.r2855697661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Remove built-in composable_kernel headers search path
+Date: Tue, 20 May 2025 22:36:23 +0000
+Message-ID: <406716.rc2098976059@nixpkgs.nixlore.dev>
+In-Reply-To: <406716.rc2098534978@nixpkgs.nixlore.dev>
+References: <406716@nixpkgs.nixlore.dev> <406716.rc2098534978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2098957520
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406716#discussion_r2098976059
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/db/static.nix b/pkgs/development/cuda-modules/db/static.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -323,20 +324,23 @@ buildPythonPackage rec {
 > [...]
-> +        };
-> +      };
-> +  package = {
-> +    # Compensate for missing manifests
-> +    pname.tensorrt = 1;
-> +    license.tensorrt = lib.licenses.nvidiaProprietary.shortName;
-> +  };
-> +  trt_base_url = "https://developer.nvidia.com/downloads/compute/machine-learning/tensorrt/{version}/tars/";
+> +        --replace-fail "\''$ENV{ROCM_SOURCE_DIR}" "${rocmtoolkit_joined}"
+>  
+>        # Strangely, this is never set in cmake
+>        substituteInPlace cmake/public/LoadHIP.cmake \
+>          --replace "set(ROCM_PATH \$ENV{ROCM_PATH})" \
+>            "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitVersion rocmPackages.clr.version))})"
+> +
+> +      # Use composable kernel as dependency, rather then built-in third-party
 
-Is there templating going on somewhere?
+Thanks, renamed.

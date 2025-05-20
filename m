@@ -1,82 +1,55 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-recursion-effect: init at 0.1.0
-Date: Tue, 20 May 2025 13:18:49 +0000
-Message-ID: <409067.patch.c22ad72e7b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <409067@nixpkgs.nixlore.dev>
-References: <409067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/davis: fix several outstanding bugs
+Date: Tue, 20 May 2025 13:21:59 +0000
+Message-ID: <409068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409067/commits/c22ad72e7b8d0c20bdb12691e6ea3c7d772df328
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409068
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/default.nix      |  2 +
- .../plugins/obs-recursion-effect.nix          | 43 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-recursion-effect.nix
+As reported in #317303, this fixes:
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 8019aa4a8b3a..9a3993dd59ca 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -52,6 +52,8 @@
- 
-   obs-pipewire-audio-capture = callPackage ./obs-pipewire-audio-capture.nix { };
- 
-+  obs-recursion-effect = callPackage ./obs-recursion-effect.nix { };
-+
-   obs-replay-source = qt6Packages.callPackage ./obs-replay-source.nix { };
- 
-   obs-rgb-levels-filter = callPackage ./obs-rgb-levels-filter.nix { };
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-recursion-effect.nix b/pkgs/applications/video/obs-studio/plugins/obs-recursion-effect.nix
-new file mode 100644
-index 000000000000..2158ce22db16
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-recursion-effect.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  obs-studio,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "obs-recursion-effect";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "exeldro";
-+    repo = "obs-recursion-effect";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-PeWJy423QbX4NULuS15LJ/IR/W+tXCJD9TjZdJOGk6A=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ obs-studio ];
-+
-+  # Fix OBS API deprecations warnings
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/exeldro/obs-recursion-effect/commit/889a8484d5c0eb33267b44ccda545a8fadc189a5.diff";
-+      hash = "sha256-J2GnsoPUTqvEkuBuAae2TrxXMQg0Sm3dq75ZjGN65IE=";
-+    })
-+  ];
-+
-+  postInstall = ''
-+    rm -rf $out/obs-plugins $out/data
-+  '';
-+
-+  meta = {
-+    description = "Plugin for OBS Studio to add recursion effect to a source using a filter";
-+    homepage = "https://github.com/exeldro/obs-recursion-effect";
-+    maintainers = with lib.maintainers; [ flexiondotorg ];
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+  };
-+})
+- nginx config is now actually optional
+- mail dsn options are now optional
+- broken stdout logging has been replaced with default file logging in
+  state dir
+
+fixes #317303
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409068
+base-commit: cf33c290c28c375d9539d0afd4d7ba09a444e7a1

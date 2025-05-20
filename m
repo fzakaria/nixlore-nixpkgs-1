@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deliantra-server: mark broken
-Date: Tue, 20 May 2025 02:39:00 +0000
-Message-ID: <408754.merged.1747708740@nixpkgs.nixlore.dev>
-In-Reply-To: <408754@nixpkgs.nixlore.dev>
-References: <408754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] deliantra-server: mark broken
+Date: Tue, 20 May 2025 02:39:46 +0000
+Message-ID: <408931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408754
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02022aa8235b697e9020aa9dab316fb331ecabc8.
+Bot-based backport to `release-25.05`, triggered by a label in #408754.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408931
+base-commit: 8adbe6eafc39a9c6d630f474f94c51ca6a159474

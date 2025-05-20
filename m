@@ -1,27 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
-Date: Tue, 20 May 2025 16:09:03 +0000
-Message-ID: <407423.rc2098360304@nixpkgs.nixlore.dev>
-In-Reply-To: <407423.rc2098281521@nixpkgs.nixlore.dev>
-References: <407423@nixpkgs.nixlore.dev> <407423.rc2098281521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: Enable new extra test
+Date: Tue, 20 May 2025 17:41:55 +0000
+Message-ID: <407077.r2855076999@nixpkgs.nixlore.dev>
+In-Reply-To: <407077@nixpkgs.nixlore.dev>
+References: <407077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2098360304
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407077#pullrequestreview-2855076999
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/omemo/default.nix b/pkgs/development/python-modules/omemo/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "omemo"
-> +  ];
-> +
-> +  passthru.tests = {
-> +    omemo.overridePythonAttrs = {
-> +      doCheck = true;
-> +    };
+Approved.
 
-Oh, I get it, now. Thanks!
+Yeah, this targets `staging` due to rebuild count I would think. LGTM.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

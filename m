@@ -1,42 +1,17 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-browsed: Fix cross-compilation RiscV
-Date: Tue, 20 May 2025 05:14:22 +0000
-Message-ID: <408946.patch.8ae40661d1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <408946@nixpkgs.nixlore.dev>
-References: <408946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] playwright-driver: use upstream chromium build
+Date: Tue, 20 May 2025 05:20:32 +0000
+Message-ID: <408861.r2852647802@nixpkgs.nixlore.dev>
+In-Reply-To: <408861@nixpkgs.nixlore.dev>
+References: <408861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408946/commits/8ae40661d1ad7fbb6d77080a9918a4fd28aee433
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408861#pullrequestreview-2852647802
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cups-browsed/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cu/cups-browsed/package.nix b/pkgs/by-name/cu/cups-browsed/package.nix
-index 169bfda6e3bc..7db6cb771a95 100644
---- a/pkgs/by-name/cu/cups-browsed/package.nix
-+++ b/pkgs/by-name/cu/cups-browsed/package.nix
-@@ -24,15 +24,17 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     autoreconfHook
--    pkg-config
-     cups
-+    glib # Required for gdbus-codegen
-+    pkg-config
-   ];
- 
-   buildInputs = [
-     avahi
-+    cups
-+    glib
-     libcupsfilters
-     libppd
--    glib
-   ];
- 
-   configureFlags = [
+Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>

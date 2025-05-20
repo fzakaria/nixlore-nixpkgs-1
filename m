@@ -1,37 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dnstake: mark as broken on darwin
-Date: Tue, 20 May 2025 06:38:36 +0000
-Message-ID: <408959.patch.d20e545ab519@nixpkgs.nixlore.dev>
-In-Reply-To: <408959@nixpkgs.nixlore.dev>
-References: <408959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] mx-takeover: refactor and disable on darwin
+Date: Tue, 20 May 2025 06:38:40 +0000
+Message-ID: <408960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408959/commits/d20e545ab519ff0c857f18489238cda96952260a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408960
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28422dbcc97efd82ebd5b0d645fa7dfd4fadfbc1)
----
- pkgs/by-name/dn/dnstake/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #408799.
 
-diff --git a/pkgs/by-name/dn/dnstake/package.nix b/pkgs/by-name/dn/dnstake/package.nix
-index 9bd1853aa410..e48d7e3ca11d 100644
---- a/pkgs/by-name/dn/dnstake/package.nix
-+++ b/pkgs/by-name/dn/dnstake/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
- }:
-@@ -24,5 +25,6 @@ buildGoModule rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "dnstake";
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408960
+base-commit: 3e1e848be4f9b2ff165d4b79773f86b48af320c6

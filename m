@@ -1,46 +1,60 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] attic-server: don't depend on nix
-Date: Tue, 20 May 2025 10:38:42 +0000
-Message-ID: <409022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] attic-server: don't depend on nix
+Date: Tue, 20 May 2025 10:38:43 +0000
+Message-ID: <409022.patch.4673e3b79ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <409022@nixpkgs.nixlore.dev>
+References: <409022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409022/commits/4673e3b79ed9f8dad1395756fd5f4424a66f74c2
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/at/attic-client/package.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409022
-base-commit: 1bc34e690768334bf85673fb8dd556a180de1e08
+diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
+index 99b38d0e0228..3b8a97074e52 100644
+--- a/pkgs/by-name/at/attic-client/package.nix
++++ b/pkgs/by-name/at/attic-client/package.nix
+@@ -10,6 +10,11 @@
+   installShellFiles,
+   crates ? [ "attic-client" ],
+ }:
++let
++  # Only the attic-client crate builds against the Nix C++ libs
++  # This derivation is also used to build the server
++  needNixInclude = lib.elem "attic-client" crates;
++in
+ rustPlatform.buildRustPackage {
+   pname = "attic";
+   version = "0-unstable-2025-02-02";
+@@ -26,8 +31,7 @@ rustPlatform.buildRustPackage {
+     installShellFiles
+   ];
+ 
+-  buildInputs = [
+-    nixVersions.nix_2_24
++  buildInputs = lib.optional needNixInclude nixVersions.nix_2_24 ++ [
+     boost
+   ];
+ 
+@@ -35,8 +39,13 @@ rustPlatform.buildRustPackage {
+   cargoHash = "sha256-AbpWnYfBMrR6oOfy2LkQvIPYsClCWE89bJav+iHTtLM=";
+   useFetchCargoVendor = true;
+ 
+-  ATTIC_DISTRIBUTOR = "nixpkgs";
+-  NIX_INCLUDE_PATH = "${lib.getDev nixVersions.nix_2_24}/include";
++  env =
++    {
++      ATTIC_DISTRIBUTOR = "nixpkgs";
++    }
++    // lib.optionalAttrs needNixInclude {
++      NIX_INCLUDE_PATH = "${lib.getDev nixVersions.nix_2_24}/include";
++    };
+ 
+   # Attic interacts with Nix directly and its tests require trusted-user access
+   # to nix-daemon to import NARs, which is not possible in the build sandbox.

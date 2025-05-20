@@ -1,17 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptyxis: 47.10 -> 48.3
-Date: Tue, 20 May 2025 03:01:51 +0000
-Message-ID: <408296.r2852413022@nixpkgs.nixlore.dev>
-In-Reply-To: <408296@nixpkgs.nixlore.dev>
-References: <408296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/oncall: Fix LDAP mapping
+Date: Tue, 20 May 2025 04:00:32 +0000
+Message-ID: <408503.c2892846131@nixpkgs.nixlore.dev>
+In-Reply-To: <408503@nixpkgs.nixlore.dev>
+References: <408503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408296#pullrequestreview-2852413022
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408503#issuecomment-2892846131
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #408939

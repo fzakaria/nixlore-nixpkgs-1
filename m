@@ -1,37 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librespeed-cli: mark as broken on darwin
-Date: Tue, 20 May 2025 06:36:57 +0000
-Message-ID: <408956.patch.9f20548cc69a@nixpkgs.nixlore.dev>
-In-Reply-To: <408956@nixpkgs.nixlore.dev>
-References: <408956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] python313Packages.turrishw: fix changelog entry
+Date: Tue, 20 May 2025 06:37:06 +0000
+Message-ID: <408957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408956/commits/9f20548cc69a448dc3c83e3aa50fd5fab8f9c728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408957
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a1108763e04bf9fd84369425ee2886a013fec239)
----
- pkgs/by-name/li/librespeed-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #408859.
 
-diff --git a/pkgs/by-name/li/librespeed-cli/package.nix b/pkgs/by-name/li/librespeed-cli/package.nix
-index d06c44bbc0a2..893183bee5d8 100644
---- a/pkgs/by-name/li/librespeed-cli/package.nix
-+++ b/pkgs/by-name/li/librespeed-cli/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
- }:
-@@ -27,5 +28,6 @@ buildGoModule rec {
-     license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "speedtest-cli";
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/408957
+base-commit: 3e1e848be4f9b2ff165d4b79773f86b48af320c6

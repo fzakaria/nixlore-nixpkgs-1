@@ -1,72 +1,185 @@
 From: =?utf-8?q?Fabian_Vi=C3=B6l?= <f.vioel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] litra-autotoggle: init at 0.6.1
-Date: Tue, 20 May 2025 07:52:58 +0000
-Message-ID: <408988.patch.2a5130e87d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/litra-autotoggle: init
+Date: Tue, 20 May 2025 07:52:59 +0000
+Message-ID: <408988.patch.05600e8b4647@nixpkgs.nixlore.dev>
 In-Reply-To: <408988@nixpkgs.nixlore.dev>
 References: <408988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988/commits/2a5130e87d3b528d2f279b366bee45dde2338238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408988/commits/05600e8b4647bd072b4e2a7c035ef9057b0d7c7c
 X-GitHub-Login: Sh3Rm4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/litra-autotoggle/package.nix | 47 ++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/li/litra-autotoggle/package.nix
+ .../services/hardware/litra-autotoggle.nix    | 160 ++++++++++++++++++
+ 1 file changed, 160 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/litra-autotoggle.nix
 
-diff --git a/pkgs/by-name/li/litra-autotoggle/package.nix b/pkgs/by-name/li/litra-autotoggle/package.nix
+diff --git a/nixos/modules/services/hardware/litra-autotoggle.nix b/nixos/modules/services/hardware/litra-autotoggle.nix
 new file mode 100644
-index 000000000000..178a13c3c377
+index 000000000000..4a2cfa3bed7c
 --- /dev/null
-+++ b/pkgs/by-name/li/litra-autotoggle/package.nix
-@@ -0,0 +1,47 @@
++++ b/nixos/modules/services/hardware/litra-autotoggle.nix
+@@ -0,0 +1,160 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pkg-config,
-+  rustPlatform,
-+  udev,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "litra-autotoggle";
-+  version = "0.6.1";
++let
++  cfg = config.services.litra-autotoggle;
 +
-+  src = fetchFromGitHub {
-+    owner = "timrogers";
-+    repo = "litra-autotoggle";
-+    tag = "v${version}";
-+    hash = "sha256-CoP9t8uvErvP3sU51pfsjsY/xp/zXNVcgXP8WmONz60=";
++  natural = with lib.types; addCheck int (x: x >= 0);
++in
++{
++  options = {
++    services.litra-autotoggle = {
++      enable = lib.mkEnableOption ''
++        Automatically turn your Logitech Litra device on when your webcam turns on,
++        and off when your webcam turns off.
++      '';
++
++      serialNumber = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        description = ''
++          The serial number of the Logitech Litra device.
++          You can get the serial number using the litra devices command in the litra CLI.
++        '';
++        example = "1234AB567CD8";
++        default = null;
++      };
++      requireDevice = lib.mkOption {
++        type = lib.types.nullOr lib.types.bool;
++        description = ''
++          To enforce that a Litra device must be connected.
++          By default, the listener will keep running even if no Litra device is found.
++          With this set, the listener will exit whenever it looks for a Litra device and none is found.
++        '';
++        default = null;
++      };
++      videoDevice = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        description = ''
++          (linuxOnly) Watch a specific video device (e.g. /dev/video0).
++          By default, all video devices will be watched.
++        '';
++        example = "/dev/video0";
++        default = null;
++      };
++      delay = lib.mkOption {
++        type = lib.types.nullOr natural;
++        description = ''
++          To customize the delay (in milliseconds) between a webcam event being detected and toggling your Litra.
++          When your webcam turns on or off, multiple events may be generated in quick succession.
++          Setting a delay allows the program to wait for all events before taking action, avoiding flickering.
++          Defaults to 1.5 seconds (1500 milliseconds).
++        '';
++        example = 1500;
++        default = null;
++      };
++      package = lib.mkPackageOption pkgs "litra-autotoggle" { };
++    };
 +  };
 +
-+  cargoHash = "sha256-MCabivlj8ye8WKMFJ9oP5+J72D8Ib0xlYEOjLCUKjYg=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    udev
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    cp *.rules $out/etc/udev/rules.d
-+  '';
-+
-+  meta = {
-+    description = "Automatically sync your Logitech Litra light with your webcam";
-+    homepage = "https://github.com/timrogers/litra-autotoggle";
-+    license = lib.licenses.mit;
-+    mainProgram = "litra-autotoggle";
-+    maintainers = with lib.maintainers; [
-+      sh3rm4n
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.videoDevice == null || pkgs.stdenv.hostPlatform.isLinux;
++        message = "Option videoDevice is only supported on Linux";
++      }
 +    ];
-+    platforms = with lib.platforms; linux ++ darwin;
++
++    environment.systemPackages = [
++      cfg.package
++    ];
++
++    services.udev.packages = [
++      cfg.package
++    ];
++
++    systemd.services.litra-autotoggle = {
++      description = "Turn your Logitech Litra device on when your webcam turns on";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        Restart = "on-failure";
++        ExecStart = lib.concatStringsSep " " [
++          "${cfg.package}/bin/litra-autotoggle"
++
++          (lib.optionalString (cfg.serialNumber != null) "--serial-number ${cfg.serialNumber}")
++          (lib.optionalString (cfg.requireDevice != null && cfg.requireDevice) "--require-device")
++          (lib.optionalString (cfg.videoDevice != null) "--video-device ${cfg.videoDevice}")
++          (lib.optionalString (cfg.delay != null) "--delay ${builtins.toString cfg.delay}")
++        ];
++
++        # Hardening
++        PrivateTmp = "disconnected";
++        PrivateDevices = true;
++        PrivateMounts = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        LockPersonality = true;
++        RestrictRealtime = true;
++        ProtectClock = true;
++        MemoryDenyWriteExecute = true;
++        RestrictAddressFamilies = "none";
++        SocketBindDeny = [
++          "ipv4:tcp"
++          "ipv4:udp"
++          "ipv6:tcp"
++          "ipv6:udp"
++        ];
++        CapabilityBoundingSet = [
++          "~CAP_BLOCK_SUSPEND"
++          "CAP_BPF"
++          "CAP_CHOWN"
++          "CAP_MKNOD"
++          "CAP_NET_RAW"
++          "CAP_PERFMON"
++          "CAP_SYS_BOOT"
++          "CAP_SYS_CHROOT"
++          "CAP_SYS_MODULE"
++          "CAP_SYS_NICE"
++          "CAP_SYS_PACCT"
++          "CAP_SYS_PTRACE"
++          "CAP_SYS_TIME"
++          "CAP_SYS_TTY_CONFIG"
++          "CAP_SYSLOG"
++          "CAP_WAKE_ALARM"
++        ];
++        SystemCallFilter = [
++          "~@aio:EPERM"
++          "@chown:EPERM"
++          "@clock:EPERM"
++          "@cpu-emulation:EPERM"
++          "@debug:EPERM"
++          "@ipc:EPERM"
++          "@keyring:EPERM"
++          "@memlock:EPERM"
++          "@module:EPERM"
++          "@mount:EPERM"
++          "@obsolete:EPERM"
++          "@pkey:EPERM"
++          "@privileged:EPERM"
++          "@raw-io:EPERM"
++          "@reboot:EPERM"
++          "@resources:EPERM"
++          "@sandbox:EPERM"
++          "@setuid:EPERM"
++          "@swap:EPERM"
++          "@sync:EPERM"
++          "@timer:EPERM"
++        ];
++      };
++    };
 +  };
++
++  meta.maintainers = with lib.maintainers; [
++    sh3rm4n
++  ];
 +}

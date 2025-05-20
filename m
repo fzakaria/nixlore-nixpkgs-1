@@ -1,33 +1,20 @@
-From: "Akshay Mankar" <itsakshaymankar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.amazonka-s3-streaming: Use source from hackage
-Date: Tue, 20 May 2025 15:18:32 +0000
-Message-ID: <409098.patch.e7c2e6894a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <409098@nixpkgs.nixlore.dev>
-References: <409098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libxmp: 4.6.2 -> 4.6.3
+Date: Tue, 20 May 2025 15:22:09 +0000
+Message-ID: <409099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409098/commits/e7c2e6894a8e885b553020c40ce7426dacf772ba
-X-GitHub-Login: akshaymankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is not part of the amazonka repository.
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407247.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d99970e5d8ad..0616d9f692c4 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3292,7 +3292,8 @@ self: super:
-         src = amazonkaSrc + "/${dir}";
-       })
-         drv;
--    isAmazonkaService = name: lib.hasPrefix "amazonka-" name && name != "amazonka-test";
-+    isAmazonkaService =
-+      name: lib.hasPrefix "amazonka-" name && name != "amazonka-test" && name != "amazonka-s3-streaming";
-     amazonkaServices = lib.filter isAmazonkaService (lib.attrNames super);
-     amazonkaServiceOverrides = (
-       lib.genAttrs amazonkaServices (
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409099
+base-commit: 03c3cfde8f7c7f3b7cdce7f6932c5fb6dba02d8f

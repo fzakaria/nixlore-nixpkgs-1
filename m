@@ -1,17 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.3 -> 3.18.2
-Date: Tue, 20 May 2025 14:18:30 +0000
-Message-ID: <408841.r2854409671@nixpkgs.nixlore.dev>
-In-Reply-To: <408841@nixpkgs.nixlore.dev>
-References: <408841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyghmi: 1.6.0 -> 1.6.1
+Date: Tue, 20 May 2025 14:33:31 +0000
+Message-ID: <409036.r2854466061@nixpkgs.nixlore.dev>
+In-Reply-To: <409036@nixpkgs.nixlore.dev>
+References: <409036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408841#pullrequestreview-2854409671
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409036#pullrequestreview-2854466061
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Reviewed-by: codgician <codgician@users.noreply.github.com>

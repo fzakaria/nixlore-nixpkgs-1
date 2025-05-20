@@ -1,27 +1,33 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filebrowser: init module
-Date: Tue, 20 May 2025 10:45:13 +0000
-Message-ID: <407981.rc2097638800@nixpkgs.nixlore.dev>
-In-Reply-To: <407981.rc2097562077@nixpkgs.nixlore.dev>
-References: <407981@nixpkgs.nixlore.dev> <407981.rc2097562077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.openusd: 25.02a -> 25.05; opensubdiv: fix static target path
+Date: Tue, 20 May 2025 11:33:22 +0000
+Message-ID: <408041.c2894007540@nixpkgs.nixlore.dev>
+In-Reply-To: <408041@nixpkgs.nixlore.dev>
+References: <408041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407981#discussion_r2097638800
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041#issuecomment-2894007540
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/filebrowser.nix b/nixos/modules/services/web-apps/filebrowser.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +
-> +      cacheDir = lib.mkOption {
-> +        default = "filebrowser";
-> +        description = ''
-> +          The directory below `/var/cache` where FileBrowser stores its cache.
-> +        '';
-> +        type = types.nullOr types.str;
-> +      };
+## `nixpkgs-review` result
 
-Yeah, on second thought, I agree. I just removed those options.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408041`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- blender
+- opensubdiv
+- opensubdiv.dev
+- opensubdiv.static
+- openusd
+- osl
+- python312Packages.openusd
+- python313Packages.openusd

@@ -1,52 +1,92 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msedit: init at 1.2.0
-Date: Tue, 20 May 2025 13:50:47 +0000
-Message-ID: <409075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msedit: init at 1.2.0
+Date: Tue, 20 May 2025 13:50:48 +0000
+Message-ID: <409075.patch.4aaab78eee71@nixpkgs.nixlore.dev>
+In-Reply-To: <409075@nixpkgs.nixlore.dev>
+References: <409075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409075/commits/4aaab78eee71f1b5db9c6bd630fe24452ca2faf6
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~[This is blocked by Rust 1.87 hitting master.](https://nixpk.gs/pr-tracker.html?pr=407444) I tested it locally while rebased on staging though.~~
-
-Targeting staging now, so the above is not applicable.
-
-Fixes #409392
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ms/msedit/package.nix | 67 ++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ms/msedit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409075
-base-commit: c3c7187bcf38b7702ad3e4e16487d5e95de4d858
+diff --git a/pkgs/by-name/ms/msedit/package.nix b/pkgs/by-name/ms/msedit/package.nix
+new file mode 100644
+index 000000000000..a7af6d3bb7d8
+--- /dev/null
++++ b/pkgs/by-name/ms/msedit/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++  icu,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "msedit";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "edit";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-G5U5ervW1NAQY/fnwOWv1FNuKcP+HYcAW5w87XHqgA8=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-ceAaaR+N03Dq2MHYel4sHDbbYUOr/ZrtwqJwhaUbC2o=";
++  # Requires nightly features
++  env.RUSTC_BOOTSTRAP = 1;
++
++  buildInputs = [
++    icu
++  ];
++
++  # https://github.com/microsoft/edit/blob/f8bea2be191d00baa2a4551817541ea3f8c5b03e/src/icu.rs#L834
++  # Required for Ctrl+F searching to work
++  postFixup =
++    let
++      rpathAppend = lib.makeLibraryPath [ icu ];
++    in
++    lib.optionalString stdenv.hostPlatform.isElf ''
++      patchelf $out/bin/edit \
++        --add-rpath ${rpathAppend}
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      ${stdenv.cc.targetPrefix}install_name_tool -add_rpath ${rpathAppend} $out/bin/edit
++    '';
++
++  # Disabled for now, microsoft/edit#194
++  doInstallCheck = false;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/edit";
++  versionCheckProgramArg = "--version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Simple editor for simple needs";
++    longDescription = ''
++      This editor pays homage to the classic MS-DOS Editor,
++      but with a modern interface and input controls similar to VS Code.
++      The goal is to provide an accessible editor that even users largely
++      unfamiliar with terminals can easily use.
++    '';
++    mainProgram = "edit";
++    homepage = "https://github.com/microsoft/edit";
++    changelog = "https://github.com/microsoft/edit/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ RossSmyth ];
++    platforms = lib.platforms.all;
++  };
++})

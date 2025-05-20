@@ -1,61 +1,88 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.googleapis-common-protos: 1.69.2 -> 1.70.0
-Date: Tue, 20 May 2025 21:30:00 +0000
-Message-ID: <409200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.googleapis-common-protos: refactor
+Date: Tue, 20 May 2025 21:30:01 +0000
+Message-ID: <409200.patch.5fa9adbfd292@nixpkgs.nixlore.dev>
+In-Reply-To: <409200@nixpkgs.nixlore.dev>
+References: <409200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409200/commits/5fa9adbfd29272a8158631c8fe6e3a5fc46c45cc
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Modernization
-
-1. Code moved to a new repo. Updated to match.
-2. Confirmed it still doesn't contain tests.
-3. Configured `passthru.updateScript`.
-4. Fixed `with lib;`.
-5. Added self as maintainer.
-6. Version update to latest.
-
-changelog: https://github.com/googleapis/google-cloud-python/releases/tag/googleapis-common-protos-v1.70.0
-
-diff: https://github.com/googleapis/google-cloud-python/compare/googleapis-common-protos-v1.69.2...googleapis-common-protos-v1.70.0"
-
-Part of: #407693
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable: **n/a**
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switched to new home at googleapis/google-cloud-python, configured updateScript, added sarahec as maintainer
 ---
+ .../googleapis-common-protos/default.nix      | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409200
-base-commit: 101504f6c4de01202772ab6593a75c9d2e2e0497
+diff --git a/pkgs/development/python-modules/googleapis-common-protos/default.nix b/pkgs/development/python-modules/googleapis-common-protos/default.nix
+index b65055466eec..09717ed6a4e5 100644
+--- a/pkgs/development/python-modules/googleapis-common-protos/default.nix
++++ b/pkgs/development/python-modules/googleapis-common-protos/default.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   grpc,
+   protobuf,
+-  pythonOlder,
+   setuptools,
++  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,14 +13,15 @@ buildPythonPackage rec {
+   version = "1.69.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "googleapis_common_protos";
+-    inherit version;
+-    hash = "sha256-PhuQSiejPIIbS3Sf0x0zTAycMOYRMCPUleSJeaPcnF8=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "google-cloud-python";
++    rev = "googleapis-common-protos-v${version}";
++    hash = "sha256-5PzidE1CWN+pt7+gcAtbuXyL/pq6cnn0MCRkBfmeUSw=";
+   };
+ 
++  sourceRoot = "${src.name}/packages/googleapis-common-protos";
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -28,6 +29,13 @@ buildPythonPackage rec {
+     protobuf
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "googleapis-common-protos-v([0-9.]+)"
++    ];
++  };
++
+   # does not contain tests
+   doCheck = false;
+ 
+@@ -39,11 +47,11 @@ buildPythonPackage rec {
+     "google.type"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Common protobufs used in Google APIs";
+     homepage = "https://github.com/googleapis/python-api-common-protos";
+     changelog = "https://github.com/googleapis/python-api-common-protos/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sarahec ];
+   };
+ }

@@ -1,53 +1,34 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Allow customizing fetchurl hashedMirrors
-Date: Tue, 20 May 2025 09:32:19 +0000
-Message-ID: <409010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: Pass rewriteURL to freebsd and native stdenvs
+Date: Tue, 20 May 2025 09:32:20 +0000
+Message-ID: <409010.patch.c0004e66783e@nixpkgs.nixlore.dev>
+In-Reply-To: <409010@nixpkgs.nixlore.dev>
+References: <409010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409010/commits/c0004e66783e3f239dcc3965f5ca1a7d719ceddf
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix users behind a firewall may have difficulties reaching the default mirrors referenced from `pkgs/build-support/fetchurl/mirrors.nix`. Additionally, Nix users inside corporations may need to prefer company-internal mirrors.
+Was missing from abda866f172173b6fd16ccec9b15fb1cbb649cb2
 
-This PR exposes the set of mirrors used by `fetchurl` via the nixpkgs config, allowing users to customize it via their `~/.config/nixpkgs/config.nix`. The default mirror list is made available in `config.mirrors`, and users may remove/add/replace/adjust the mirrors via the module system, as shown in the documented example.
-
-@infinisil edit: This PR is now changed to only allow customisation of `hashedMirrors`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [x] Added a release notes entry about the new `config.mirrors` attribute
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While the native stdenv's eval seems to be broken anyways,
+the freebsd one at least evaluates again with this
 ---
+ pkgs/stdenv/native/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409010
-base-commit: 82154aeb1e460ddc0bbc5ced4d3295dc1b57190e
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index 2be03abd9528..7059d66322d5 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -192,6 +192,7 @@ in
+         inherit lib stdenvNoCC;
+         # Curl should be in /usr/bin or so.
+         curl = null;
++        inherit (config) rewriteURL;
+       };
+ 
+     }

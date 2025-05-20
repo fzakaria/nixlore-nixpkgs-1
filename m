@@ -1,16 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: libapparmor
-Date: Tue, 20 May 2025 14:01:04 +0000
-Message-ID: <409032.c2894532173@nixpkgs.nixlore.dev>
-In-Reply-To: <409032@nixpkgs.nixlore.dev>
-References: <409032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-diff: 3.11.0 -> 3.12.0
+Date: Tue, 20 May 2025 14:02:16 +0000
+Message-ID: <408921.r2854338118@nixpkgs.nixlore.dev>
+In-Reply-To: <408921@nixpkgs.nixlore.dev>
+References: <408921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409032#issuecomment-2894532173
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408921#pullrequestreview-2854338118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fix opened: https://gitlab.com/apparmor/apparmor/-/merge_requests/1697
-I'll open a PR to nixpkgs using that patch shortly...
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

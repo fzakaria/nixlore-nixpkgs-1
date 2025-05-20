@@ -1,110 +1,460 @@
-From: "Soup-64" <Soup-64@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: speechd: newest version hardcodes /bin/bash for sd_generic/GenericExecuteSynth
-Date: Tue, 20 May 2025 23:28:04 +0000
-Message-ID: <409229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.marshmallow: 3.26.1 -> 4.0.0
+Date: Tue, 20 May 2025 23:29:28 +0000
+Message-ID: <409223.c2896055533@nixpkgs.nixlore.dev>
+In-Reply-To: <409223@nixpkgs.nixlore.dev>
+References: <409223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409229
-X-GitHub-Login: Soup-64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409223#issuecomment-2896055533
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-custom speech-dispatcher modules silently fail because the latest speechd version seems to hardcode /bin/bash usage in sd_generic modules, rendering the package unusable for custom modules without `services.envfs.enable = true;`.
-
-### Steps to reproduce
-
-1. enable speechd
-2. add a custom module, i;e piper using `GenericExecuteSynth`
-3. ensure the module has debugging enabled via `Debug 0 `
-4. attempt to use the voice and check the relevant log file, i;e for a piper config `/run/user/1000/speech-dispatcher/log/piper.log`
-
-
-### Expected behaviour
-
-The newly installed voice is used as expected
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/5dd685bb-7e9b-4162-ae53-d158219cc35f)
-(full log below)
-
-### Relevant log output
-
-[piper.log](https://github.com/user-attachments/files/20357961/piper.log)
-
-```console
-example piper config (replace path):
-
-Debug 0
-GenericExecuteSynth "echo \'$DATA\' |   piper --model /home/soup/.local/share/com.mikeasoft.pied/models/en_US-lessac-high.onnx --output-raw | paplay --raw --channels 1 --rate 22050;"
-GenericRateAdd 1
-GenericPitchAdd 1
-GenericVolumeAdd 1
-GenericRateMultiply 1
-GenericPitchMultiply 1000
-GenericLanguage "en" "en-US" "utf-8"
-AddVoice "en_US" "MALE1" "Piper"
-
-example speechd config
-
-efaultLanguage en
-SymbolsPreproc "char"
-SymbolsPreprocFile "gender-neutral.dic"
-SymbolsPreprocFile "font-variants.dic"
-SymbolsPreprocFile "symbols.dic"
-SymbolsPreprocFile "emojis.dic"
-SymbolsPreprocFile "orca.dic"
-SymbolsPreprocFile "orca-chars.dic"
-AddModule "piper" "sd_generic" "piper.conf"
-DefaultModule "piper"
-LanguageDefaultModule "en" "piper"
-LanguageDefaultModule "en-US" "piper"
-Include "clients/*.conf"
-```
-
-### Additional context
-
-this seems to be an issue with the latest speechd update as seen in the logs regarding "missing /bin/bash", but nixpkgs should patch this downstream.
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.14.6, NixOS, 25.11 (Xantusia), 25.11pre802366.292fa7d4f651`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/vxgvkqagqdy0nr1dgsl8zr10c2j27g66-nixos/nixos`
-
-
-### Notify maintainers
-
-
-@berce  @jtojnar 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 409223`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/409229
+### `x86_64-linux`
+
+  :fast_forward: 18 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+- khoj
+- khoj.dist
+- python312Packages.flask-appbuilder
+- python312Packages.flask-appbuilder.dist
+- python312Packages.great-expectations
+- python312Packages.great-expectations.dist
+- python312Packages.roadtools
+- python312Packages.roadtools.dist
+- python313Packages.flask-appbuilder
+- python313Packages.flask-appbuilder.dist
+- python313Packages.great-expectations
+- python313Packages.great-expectations.dist
+- python313Packages.json-schema-for-humans
+- python313Packages.json-schema-for-humans.dist
+- python313Packages.roadtools
+- python313Packages.roadtools.dist
+
+  :x: 59 packages failed to build:
+
+- audiness
+- audiness.dist
+- aws-gate
+- aws-gate.dist
+- esphome
+- esphome.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- flashfocus
+- flashfocus.dist
+- ggshield
+- ggshield.dist
+- home-assistant-component-tests.weatherflow_cloud
+- lektor
+- lektor.dist
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- python312Packages.cornice
+- python312Packages.cornice.dist
+- python312Packages.deal
+- python312Packages.deal.dist
+- python312Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python312Packages.marshmallow-oneofschema
+- python312Packages.marshmallow-oneofschema.dist
+- python312Packages.marshmallow-polyfield
+- python312Packages.marshmallow-polyfield.dist
+- python312Packages.pygitguardian
+- python312Packages.pygitguardian.dist
+- python312Packages.pylddwrap
+- python312Packages.pylddwrap.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python312Packages.weatherflow4py
+- python312Packages.weatherflow4py.dist
+- python313Packages.cornice
+- python313Packages.cornice.dist
+- python313Packages.deal
+- python313Packages.deal.dist
+- python313Packages.faraday-agent-parameters-types
+- python313Packages.faraday-agent-parameters-types.dist
+- python313Packages.icontract
+- python313Packages.icontract.dist
+- python313Packages.marshmallow-oneofschema
+- python313Packages.marshmallow-oneofschema.dist
+- python313Packages.marshmallow-polyfield
+- python313Packages.marshmallow-polyfield.dist
+- python313Packages.pygitguardian
+- python313Packages.pygitguardian.dist
+- python313Packages.pylddwrap
+- python313Packages.pylddwrap.dist
+- python313Packages.pytenable
+- python313Packages.pytenable.dist
+- python313Packages.weatherflow4py
+- python313Packages.weatherflow4py.dist
+
+  :white_check_mark: 352 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- ansible-doctor
+- ansible-doctor.dist
+- home-assistant-component-tests.ista_ecotrend
+- home-assistant-component-tests.permobil
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.sia
+- home-assistant-component-tests.simplefin
+- immich-machine-learning
+- immich-machine-learning.dist
+- json-schema-for-humans (python312Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python312Packages.json-schema-for-humans.dist)
+- localstack
+- localstack.dist
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.aiocache
+- python312Packages.aiocache.dist
+- python312Packages.aiohttp-apispec
+- python312Packages.aiohttp-apispec.dist
+- python312Packages.apispec
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+- python312Packages.apispec.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.dataclasses-json
+- python312Packages.dataclasses-json.dist
+- python312Packages.dataprep-ml
+- python312Packages.dataprep-ml.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist
+- python312Packages.environs
+- python312Packages.environs.dist
+- python312Packages.flask-marshmallow
+- python312Packages.flask-marshmallow.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mistralai
+- python312Packages.langchain-mistralai.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-perplexity
+- python312Packages.langchain-perplexity.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.marshmallow
+- python312Packages.marshmallow-dataclass
+- python312Packages.marshmallow-dataclass.dist
+- python312Packages.marshmallow-sqlalchemy
+- python312Packages.marshmallow-sqlalchemy.dist
+- python312Packages.marshmallow.dist
+- python312Packages.meteoswiss-async
+- python312Packages.meteoswiss-async.dist
+- python312Packages.mindsdb-evaluator
+- python312Packages.mindsdb-evaluator.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.mypermobil
+- python312Packages.mypermobil.dist
+- python312Packages.netapp-ontap
+- python312Packages.netapp-ontap.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pyecotrend-ista
+- python312Packages.pyecotrend-ista.dist
+- python312Packages.pygltflib
+- python312Packages.pygltflib.dist
+- python312Packages.pyipv8
+- python312Packages.pyipv8.dist
+- python312Packages.pysiaalarm
+- python312Packages.pysiaalarm.dist
+- python312Packages.python-youtube
+- python312Packages.python-youtube.dist
+- python312Packages.renault-api
+- python312Packages.renault-api.dist
+- python312Packages.roadrecon
+- python312Packages.roadrecon.dist
+- safety-cli (python312Packages.safety)
+- safety-cli.dist (python312Packages.safety.dist)
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.simplefin4py
+- python312Packages.simplefin4py.dist
+- python312Packages.spyse-python
+- python312Packages.spyse-python.dist
+- python312Packages.swh-auth
+- python312Packages.swh-auth.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-web-client
+- python312Packages.swh-web-client.dist
+- python312Packages.type-infer
+- python312Packages.type-infer.dist
+- python312Packages.unstructured
+- python312Packages.unstructured.dist
+- python312Packages.vaa
+- python312Packages.vaa.dist
+- python312Packages.webargs
+- python312Packages.webargs.dist
+- python313Packages.aiocache
+- python313Packages.aiocache.dist
+- python313Packages.aiohttp-apispec
+- python313Packages.aiohttp-apispec.dist
+- python313Packages.apispec
+- python313Packages.apispec-webframeworks
+- python313Packages.apispec-webframeworks.dist
+- python313Packages.apispec.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.dataclasses-json
+- python313Packages.dataclasses-json.dist
+- python313Packages.deezer-python
+- python313Packages.deezer-python.dist
+- python313Packages.environs
+- python313Packages.environs.dist
+- python313Packages.flask-marshmallow
+- python313Packages.flask-marshmallow.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-perplexity.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.marshmallow
+- python313Packages.marshmallow-dataclass
+- python313Packages.marshmallow-dataclass.dist
+- python313Packages.marshmallow-sqlalchemy
+- python313Packages.marshmallow-sqlalchemy.dist
+- python313Packages.marshmallow.dist
+- python313Packages.meteoswiss-async
+- python313Packages.meteoswiss-async.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mypermobil
+- python313Packages.mypermobil.dist
+- python313Packages.netapp-ontap
+- python313Packages.netapp-ontap.dist
+- python313Packages.pyecotrend-ista
+- python313Packages.pyecotrend-ista.dist
+- python313Packages.pygltflib
+- python313Packages.pygltflib.dist
+- python313Packages.pyipv8
+- python313Packages.pyipv8.dist
+- python313Packages.pysiaalarm
+- python313Packages.pysiaalarm.dist
+- python313Packages.python-youtube
+- python313Packages.python-youtube.dist
+- python313Packages.renault-api
+- python313Packages.renault-api.dist
+- python313Packages.roadrecon
+- python313Packages.roadrecon.dist
+- python313Packages.safety
+- python313Packages.safety.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.simplefin4py
+- python313Packages.simplefin4py.dist
+- python313Packages.spyse-python
+- python313Packages.spyse-python.dist
+- python313Packages.swh-auth
+- python313Packages.swh-auth.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- python313Packages.swh-web-client
+- python313Packages.swh-web-client.dist
+- python313Packages.unstructured
+- python313Packages.unstructured.dist
+- python313Packages.vaa
+- python313Packages.vaa.dist
+- python313Packages.webargs
+- python313Packages.webargs.dist
+- sublime-music
+- sublime-music.dist
+- swh
+- tribler
+- unstructured-api
+- wapiti
+- wapiti.dist

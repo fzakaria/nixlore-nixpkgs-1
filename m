@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: build against sdl2-compat
-Date: Tue, 20 May 2025 21:35:47 +0000
-Message-ID: <407574.c2895889318@nixpkgs.nixlore.dev>
-In-Reply-To: <407574@nixpkgs.nixlore.dev>
-References: <407574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Tue, 20 May 2025 21:57:05 +0000
+Message-ID: <407629.r2855688028@nixpkgs.nixlore.dev>
+In-Reply-To: <407629@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407574#issuecomment-2895889318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#pullrequestreview-2855688028
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409204
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

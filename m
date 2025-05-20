@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] station: 1.52.2 -> 3.3.0
-Date: Tue, 20 May 2025 17:44:11 +0000
-Message-ID: <408690.r2855069812@nixpkgs.nixlore.dev>
-In-Reply-To: <408690@nixpkgs.nixlore.dev>
-References: <408690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_classic{,_ttf,_image,_mixer}: drop
+Date: Tue, 20 May 2025 17:44:51 +0000
+Message-ID: <409013.r2855087108@nixpkgs.nixlore.dev>
+In-Reply-To: <409013@nixpkgs.nixlore.dev>
+References: <409013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408690#pullrequestreview-2855069812
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409013#pullrequestreview-2855087108
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>

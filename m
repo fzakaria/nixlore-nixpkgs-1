@@ -1,91 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: kdePackages.breeze-icons
-Date: Tue, 20 May 2025 19:04:09 +0000
-Message-ID: <409153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fetchurl: remove most mirrors
+Date: Tue, 20 May 2025 19:04:24 +0000
+Message-ID: <409110.c2895511621@nixpkgs.nixlore.dev>
+In-Reply-To: <409110@nixpkgs.nixlore.dev>
+References: <409110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409153
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409110#issuecomment-2895511621
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+> I guess I don’t really understand. We have multiple mirrors in the first place based on the idea that connections to one of the earlier ones might fail, so I don’t think “previously wasn’t used” is strictly correct.
 
-_No response_
+Here's what I am (very slightly) worried about.
 
-### Introduction
+Before this patch, assuming that the first mirror in the list returned the FOD-hash-appropriate contents, a `nix-build --check whatever.src` would succeed.
 
-Building **kdePackages.breeze-icons** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+Let's use as our example `pig` which is hosted at `mirror://apache/pig/${pname}-${version}/${pname}-${version}.tar.gz`. When I run `nix-build --check pig.src`, I'm not in fact checking whether every mirror returns this information -- just the first one.
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+So all I _really_ know is whether <https://dlcdn.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz> works -- not whether [ftp://ftp.funet.fi/pub/mirrors/apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz](ftp://ftp.funet.fi/pub/mirrors/apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz) worked, let alone any of the others.
 
-### Steps to reproduce
+After this patch, I'm checking to see whether https://downloads.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz works.
 
-### 1. Build the package
+The testing I want to perform is this:
 
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
+1. For every derivation which uses any mirror modified in this PR
+2. For every entry in the mirror list
+3. Does that realized URL correctly download something that matches the given hash in the derivation
 
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A kdePackages.breeze-icons && nix-build '<nixpkgs>' -A kdePackages.breeze-icons --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#kdePackages.breeze-icons && nix build nixpkgs#kdePackages.breeze-icons --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-https://reproducible.nixos.org/diffoscope/breeze-icons-adaa24fbf467/index.html
-
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A kdePackages.breeze-icons)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#kdePackages.breeze-icons)
-```
-### Diffoscope log
-
-https://reproducible.nixos.org/diffoscope/breeze-icons-adaa24fbf467/
-
-### Notify maintainers
-
-@NixOS/qt-kde
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/409153
+I'm willing to relax this and do a bunch of spot checks then merge. But I want to be able to do the full thing.

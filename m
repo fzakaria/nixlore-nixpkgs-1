@@ -1,75 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jupyter-collaboration: 3.1.0 -> 4.0.2; fix tests
-Date: Tue, 20 May 2025 14:23:00 +0000
-Message-ID: <406100.c2894624553@nixpkgs.nixlore.dev>
-In-Reply-To: <406100@nixpkgs.nixlore.dev>
-References: <406100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages: fix eval and let ci check that it still evals
+Date: Tue, 20 May 2025 14:43:47 +0000
+Message-ID: <406555.rc2098169464@nixpkgs.nixlore.dev>
+In-Reply-To: <406555.rc2095008286@nixpkgs.nixlore.dev>
+References: <406555@nixpkgs.nixlore.dev> <406555.rc2095008286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406100#issuecomment-2894624553
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406555#discussion_r2098169464
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -882,14 +882,15 @@ let
+> [...]
+>            else
+>              import ../development/ocaml-modules/janestreet {
+> -            };
+> +            }
+> +        );
+>  
+> -        janeStreet_0_15 =
+> +        janeStreet_0_15 = lib.recurseIntoAttrs (
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406100`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
+The intention is that it gets checked by ci and no longer has an eval breaking change.

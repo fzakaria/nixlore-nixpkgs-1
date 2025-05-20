@@ -1,48 +1,66 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-valgrind: 2.2.1 -> 2.3.1
-Date: Tue, 20 May 2025 06:40:52 +0000
-Message-ID: <408964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-valgrind: 2.2.1 -> 2.3.1
+Date: Tue, 20 May 2025 06:40:53 +0000
+Message-ID: <408964.patch.ebcc70174c64@nixpkgs.nixlore.dev>
+In-Reply-To: <408964@nixpkgs.nixlore.dev>
+References: <408964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408964/commits/ebcc70174c64d5c7dc39e0b3da05d91110a3c34c
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `cargo-valgrind` to [v2.3.1](https://github.com/jfrimmel/cargo-valgrind/releases/tag/2.3.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-valgrind/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408964
-base-commit: 716b77885497a84c180cbe094959521a0fa040a1
+diff --git a/pkgs/by-name/ca/cargo-valgrind/package.nix b/pkgs/by-name/ca/cargo-valgrind/package.nix
+index cadb8bc4cc51..6463f3821661 100644
+--- a/pkgs/by-name/ca/cargo-valgrind/package.nix
++++ b/pkgs/by-name/ca/cargo-valgrind/package.nix
+@@ -6,35 +6,36 @@
+   makeWrapper,
+   valgrind,
+ }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-valgrind";
+-  version = "2.2.1";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jfrimmel";
+     repo = "cargo-valgrind";
+     tag = version;
+-    sha256 = "sha256-yUCDKklkfK+2n+THH4QlHb+FpeWfObXpmp4VozsFiUM=";
++    sha256 = "sha256-gr/s2dYCFmhwfXT3tqWPFpXQK2QaAhL7Aqnn1A3KjJI=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-nTqdsi+5YmOzQ5DPn3jOfUXUUut9uo5xKyx/R2MjV1A=";
++  cargoHash = "sha256-iNsGrbncZwCHXn/xuiI4Mw4F3FFWswEhwpIMI0xcFgU=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    valgrind # for tests where the executable is not wrapped yet
++  ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/cargo-valgrind --prefix PATH : ${lib.makeBinPath [ valgrind ]}
+   '';
+ 
+   checkFlags = [
+-    "--skip examples_are_runnable"
+     "--skip tests_are_runnable"
+-    "--skip issue74"
++    "--skip default_cargo_project_reports_no_violations"
+   ];
+ 
+   meta = with lib; {

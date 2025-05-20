@@ -1,15 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.0.2 -> 5.1.1
-Date: Tue, 20 May 2025 13:20:57 +0000
-Message-ID: <407851.c2894391558@nixpkgs.nixlore.dev>
-In-Reply-To: <407851@nixpkgs.nixlore.dev>
-References: <407851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixivfe: init at 3.0.1
+Date: Tue, 20 May 2025 13:59:21 +0000
+Message-ID: <407928.c2894523032@nixpkgs.nixlore.dev>
+In-Reply-To: <407928@nixpkgs.nixlore.dev>
+References: <407928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407851#issuecomment-2894391558
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407928#issuecomment-2894523032
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/405607 needs to be merged first
+Merging into master is fine.

@@ -1,56 +1,67 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.tests.pam-file-contents: fix build failure
-Date: Tue, 20 May 2025 06:23:36 +0000
-Message-ID: <408952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.tests.pam-file-contents: fix build failure
+Date: Tue, 20 May 2025 06:23:37 +0000
+Message-ID: <408952.patch.d04bf863816f@nixpkgs.nixlore.dev>
+In-Reply-To: <408952@nixpkgs.nixlore.dev>
+References: <408952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408952/commits/d04bf863816f00125de04500f8c8a4c0a090f93b
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes the test for pam file contents.
-The pam file started using fully-qualified paths in the following commit.
+The pam file started using fully-qualified paths in the following
+commit.
 7306423158ba8d6e5d5674c4d6a7fcfea3c75f84
-
-I tested the commit with this command.
-```shell
-$ nix build -f nixos/release-combined.nix nixos.tests.pam-file-contents.x86_64-linux
-```
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/pam/pam-file-contents.nix |  4 ++--
+ nixos/tests/pam/test_chfn.py          | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/408952
-base-commit: ab8e5cefd63027b2527b8a5a9e8e4cab21ce8dfc
+diff --git a/nixos/tests/pam/pam-file-contents.nix b/nixos/tests/pam/pam-file-contents.nix
+index 18f61d0b0beb..50551d8fd340 100644
+--- a/nixos/tests/pam/pam-file-contents.nix
++++ b/nixos/tests/pam/pam-file-contents.nix
+@@ -25,8 +25,8 @@ import ../make-test-python.nix (
+ 
+     testScript =
+       builtins.replaceStrings
+-        [ "@@pam_ccreds@@" "@@pam_krb5@@" ]
+-        [ pkgs.pam_ccreds.outPath pkgs.pam_krb5.outPath ]
++        [ "@@pam@@" "@@pam_ccreds@@" "@@pam_krb5@@" ]
++        [ pkgs.pam.outPath pkgs.pam_ccreds.outPath pkgs.pam_krb5.outPath ]
+         (builtins.readFile ./test_chfn.py);
+   }
+ )
+diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+index 3cfbb3908e9d..900feb35f4b3 100644
+--- a/nixos/tests/pam/test_chfn.py
++++ b/nixos/tests/pam/test_chfn.py
+@@ -1,17 +1,17 @@
+ expected_lines = {
+-    "account required pam_unix.so",
++    "account required @@pam@@/lib/security/pam_unix.so",
+     "account sufficient @@pam_krb5@@/lib/security/pam_krb5.so",
+     "auth [default=die success=done] @@pam_ccreds@@/lib/security/pam_ccreds.so action=validate use_first_pass",
+     "auth [default=ignore success=1 service_err=reset] @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
+-    "auth required pam_deny.so",
++    "auth required @@pam@@/lib/security/pam_deny.so",
+     "auth sufficient @@pam_ccreds@@/lib/security/pam_ccreds.so action=store use_first_pass",
+-    "auth sufficient pam_rootok.so",
+-    "auth sufficient pam_unix.so likeauth try_first_pass",
++    "auth sufficient @@pam@@/lib/security/pam_rootok.so",
++    "auth sufficient @@pam@@/lib/security/pam_unix.so likeauth try_first_pass",
+     "password sufficient @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
+-    "password sufficient pam_unix.so nullok yescrypt",
++    "password sufficient @@pam@@/lib/security/pam_unix.so nullok yescrypt",
+     "session optional @@pam_krb5@@/lib/security/pam_krb5.so",
+-    "session required pam_env.so conffile=/etc/pam/environment readenv=0",
+-    "session required pam_unix.so",
++    "session required @@pam@@/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0",
++    "session required @@pam@@/lib/security/pam_unix.so",
+ }
+ actual_lines = set(machine.succeed("cat /etc/pam.d/chfn").splitlines())
+ 

@@ -1,17 +1,19 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyghmi: 1.6.0 -> 1.6.1
-Date: Tue, 20 May 2025 14:33:31 +0000
-Message-ID: <409036.r2854466061@nixpkgs.nixlore.dev>
-In-Reply-To: <409036@nixpkgs.nixlore.dev>
-References: <409036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.vdom:_0.2_=E2=86=92_0.3_(renamed_?= =?utf-8?q?from_ocaml-vdom)?=
+Date: Tue, 20 May 2025 14:34:50 +0000
+Message-ID: <408850.r2854470587@nixpkgs.nixlore.dev>
+In-Reply-To: <408850@nixpkgs.nixlore.dev>
+References: <408850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409036#pullrequestreview-2854466061
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408850#pullrequestreview-2854470587
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+LGTM, just address what vbgl mentioned
+
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>

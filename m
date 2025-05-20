@@ -1,20 +1,80 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.05] python3Packages.{griffe,mkdocs-autorefs,mkdocstrings}: update
-Date: Tue, 20 May 2025 09:28:53 +0000
-Message-ID: <409009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.griffe: 1.6.0 -> 1.7.3
+Date: Tue, 20 May 2025 09:28:54 +0000
+Message-ID: <409009.patch.34eff2302915@nixpkgs.nixlore.dev>
+In-Reply-To: <409009@nixpkgs.nixlore.dev>
+References: <409009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409009/commits/34eff2302915886b22e0eda980dfde097c9548cf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #403354.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d923e62ef138717e57b0ead1c3316201d2575498)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409009
-base-commit: cf836894209e79a0d1ffa4204f85f819de03cd46
+ .../python-modules/griffe/default.nix         | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
+index ce2028fc7e4a..5d8a72e80448 100644
+--- a/pkgs/development/python-modules/griffe/default.nix
++++ b/pkgs/development/python-modules/griffe/default.nix
+@@ -6,32 +6,25 @@
+   fetchFromGitHub,
+   git,
+   jsonschema,
+-  mkdocstrings,
+   pdm-backend,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "griffe";
+-  version = "1.6.0";
++  version = "1.7.3";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "mkdocstrings";
+     repo = "griffe";
+     tag = version;
+-    hash = "sha256-Cs3qJlF1k1cKmbH7bXkn8+XDRC0sZqVdrMPIw0dSWD8=";
++    hash = "sha256-H5bkS8NK96M2W+kH1KijmzVL5Y04KY9xc5Vw5l1lfws=";
+   };
+ 
+   build-system = [ pdm-backend ];
+ 
+-  dependencies = [
+-    colorama
+-    mkdocstrings
+-  ];
++  dependencies = [ colorama ];
+ 
+   nativeCheckInputs = [
+     git
+@@ -45,12 +38,17 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "griffe" ];
+ 
+-  meta = with lib; {
++  disabledTestPaths = [
++    # Circular dependencies
++    "tests/test_api.py"
++  ];
++
++  meta = {
+     description = "Signatures for entire Python programs";
+     homepage = "https://github.com/mkdocstrings/griffe";
+     changelog = "https://github.com/mkdocstrings/griffe/blob/${src.tag}/CHANGELOG.md";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "griffe";
+   };
+ }

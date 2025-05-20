@@ -1,37 +1,28 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.django-auditlog: fix tests
-Date: Tue, 20 May 2025 05:10:28 +0000
-Message-ID: <408945.patch.21e09dce2acd@nixpkgs.nixlore.dev>
-In-Reply-To: <408945@nixpkgs.nixlore.dev>
-References: <408945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.django-auditlog: 3.0.0 -> 3.1.2
+Date: Tue, 20 May 2025 05:12:05 +0000
+Message-ID: <408945.rc2096936544@nixpkgs.nixlore.dev>
+In-Reply-To: <408945.patch.21e09dce2acd@nixpkgs.nixlore.dev>
+References: <408945@nixpkgs.nixlore.dev> <408945.patch.21e09dce2acd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408945/commits/21e09dce2acd5efe4160aca6b25f1e40e2e055e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408945#discussion_r2096936544
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-auditlog/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/django-auditlog/default.nix b/pkgs/development/python-modules/django-auditlog/default.nix
+> @@ -50,22 +50,24 @@ buildPythonPackage rec {
+> [...]
+> +    cd auditlog_tests
+>      # strip escape codes otherwise tests fail
+>      # see https://github.com/jazzband/django-auditlog/issues/644
+>      TEST_DB_USER=$PGUSER \
+>      TEST_DB_HOST=$PGHOST \
+> -    ${python.interpreter} runtests.py | cat
+> +    ${python.interpreter} ./manage.py test | cat
+> +    cd ..
 
-diff --git a/pkgs/development/python-modules/django-auditlog/default.nix b/pkgs/development/python-modules/django-auditlog/default.nix
-index 9a2cb264f816..4b488a328ae8 100644
---- a/pkgs/development/python-modules/django-auditlog/default.nix
-+++ b/pkgs/development/python-modules/django-auditlog/default.nix
-@@ -50,11 +50,13 @@ buildPythonPackage rec {
-   checkPhase = ''
-     runHook preCheck
- 
-+    cd auditlog_tests
-     # strip escape codes otherwise tests fail
-     # see https://github.com/jazzband/django-auditlog/issues/644
-     TEST_DB_USER=$PGUSER \
-     TEST_DB_HOST=$PGHOST \
--    ${python.interpreter} runtests.py | cat
-+    ${python.interpreter} ./manage.py test | cat
-+    cd ..
- 
-     runHook postCheck
-   '';
+Taken from:
+https://github.com/jazzband/django-auditlog/commit/6414b7aedb71828469ae8aa2cf837f1ff430d65f#diff-ef2cef9f88b4fe09ca3082140e67f5ad34fb65fb6e228f119d3812261ae51449

@@ -1,8 +1,8 @@
 From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.05] better-control: init at 6.11.6
-Date: Wed, 21 May 2025 05:40:04 +0000
-Message-ID: <409283.reopened.1747806004@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 05:40:54 +0000
+Message-ID: <409283.closed.1747806054@nixpkgs.nixlore.dev>
 In-Reply-To: <409283@nixpkgs.nixlore.dev>
 References: <409283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

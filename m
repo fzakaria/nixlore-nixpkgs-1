@@ -1,27 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit-tempdir.sh: optimize - execute checks in parallel
-Date: Wed, 21 May 2025 08:56:01 +0000
-Message-ID: <409327.rc2099750478@nixpkgs.nixlore.dev>
-In-Reply-To: <409327.patch.95c782bcde91@nixpkgs.nixlore.dev>
-References: <409327@nixpkgs.nixlore.dev> <409327.patch.95c782bcde91@nixpkgs.nixlore.dev>
+Subject: Packaging request: `proton` (built from source)
+Date: Wed, 21 May 2025 08:56:21 +0000
+Message-ID: <409340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409327#discussion_r2099750478
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409340
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
-> @@ -15,25 +15,50 @@ auditTmpdir() {
-> [...]
-> +    mkfifo "$elf_fifo" "$script_fifo"
->  
-> -        if isELF "$i"; then
-> -            if { printf :; patchelf --print-rpath "$i"; } | grep -q -F ":$TMPDIR/"; then
-> -                echo "RPATH of binary $i contains a forbidden reference to $TMPDIR/"
-> +    # Classifier: identify ELF and script files
-> +    (
-> +        find "$dir" -type f -not -path '*/.build-id/*' -print0 \
+# Description
 
-Since this is significantly more complex the old code. Have you checked the time of the vs the old code for a reasonable large build directory?
+Compatibility tool for running Windows software of Linux -- originally intended for Steam Play. It has many sophisticated optimizations for the many edge cases of the Windows ecosystem, with the core of it being built on Wine. While upstream appears to only support using it with Steam, the architectural limitations that impose this are [quite trivial](https://github.com/ValveSoftware/Proton/issues/8256) to patch out.
+
+# Links
+
+The source code of the upstream project (proton) can be found [here](https://github.com/ValveSoftware/Proton). 
+
+# Reasoning
+
+We have no way of building from source in nixpkgs, that I can see.
+
+On a side note, having a source build would also give us a lot more flexibility. Given the relative maturity of Monado and the OpenXR ecosystem -- playing, e.g., XR games intended for Windows on NixOS without Steam ought to be entirely feasible [with the right patch](https://github.com/ValveSoftware/Proton/issues/8256).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409340

@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
-Date: Wed, 21 May 2025 13:32:30 +0000
-Message-ID: <405607.merged.1747834350@nixpkgs.nixlore.dev>
-In-Reply-To: <405607@nixpkgs.nixlore.dev>
-References: <405607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: 3.24.4 -> 3.25.2
+Date: Wed, 21 May 2025 15:14:12 +0000
+Message-ID: <405774.merged.1747840452@nixpkgs.nixlore.dev>
+In-Reply-To: <405774@nixpkgs.nixlore.dev>
+References: <405774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f0119cd50ac2d3c4f36762dc35f5c674c921d48.
+Merged into master as 1362f7bd36ea54444eab7a88294677e6660fd25a.

@@ -1,41 +1,27 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3: reenable OpenGL on darwin
-Date: Wed, 21 May 2025 19:34:05 +0000
-Message-ID: <409525.patch.57282c6a1c91@nixpkgs.nixlore.dev>
-In-Reply-To: <409525@nixpkgs.nixlore.dev>
-References: <409525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
+Date: Wed, 21 May 2025 19:34:47 +0000
+Message-ID: <409332.rc2101027119@nixpkgs.nixlore.dev>
+In-Reply-To: <409332.rc2100998715@nixpkgs.nixlore.dev>
+References: <409332@nixpkgs.nixlore.dev> <409332.rc2100998715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409525/commits/57282c6a1c914595d8dbd472577985c765763ddd
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2101027119
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit disabling libGL stubs on darwin [1] caused sdl3 derivation to
-disable OpenGL support due to it being predicated on libGL availability
-on host system.
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -200,6 +200,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # util-linux transitively depends on util-linuxMinimal, and making a change in this file rebuilds
+> +    # the world. This lets us decouple hotfixes requiring mass rebuilds from fixing issues for one
+> +    # package or module that needs it.
+> +    #
+> +    # This was originally needed for Kubernetes (#405952 and #407810).
+> +    #
+> +    # Of course, keep this in sync with staging merges if we do end up needing anything.
+> +    withPatches = finalPackage.overrideAttrs (prev: {
 
-[1]: 4727c8692f2abed91768dce93cc7d54e8c7c03c2
-
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/sd/sdl3/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index eb06643b1326..4e636d24de1a 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -39,7 +39,10 @@
-   ibusSupport ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin,
-   jackSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-   libdecorSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  openglSupport ? lib.meta.availableOn stdenv.hostPlatform libGL,
-+  openglSupport ?
-+    lib.meta.availableOn stdenv.hostPlatform libGL
-+    # libGL is null on Darwin because we use system version
-+    || stdenv.hostPlatform.isDarwin,
-   pipewireSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-   pulseaudioSupport ?
-     config.pulseaudio or stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+Do you think we should just do overrides in two places then? I was split between both approaches but could see merits to either because it's a oneoff.

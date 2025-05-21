@@ -1,26 +1,19 @@
 From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Wed, 21 May 2025 15:07:32 +0000
-Message-ID: <377334.c2898309522@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 15:11:46 +0000
+Message-ID: <377334.r2858131328@nixpkgs.nixlore.dev>
 In-Reply-To: <377334@nixpkgs.nixlore.dev>
 References: <377334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#issuecomment-2898309522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#pullrequestreview-2858131328
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Would be great to have wrangler bumped :)
 
-Command: `nixpkgs-review pr 377334`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wrangler
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

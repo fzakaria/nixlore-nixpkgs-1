@@ -1,13 +1,13 @@
-From: "einetuer" <einetuer@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloudPackages.apps: add theming_customcss
-Date: Wed, 21 May 2025 10:41:08 +0000
-Message-ID: <406521.rc2099954462@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 10:43:54 +0000
+Message-ID: <406521.rc2099959323@nixpkgs.nixlore.dev>
 In-Reply-To: <406521.rc2099898952@nixpkgs.nixlore.dev>
 References: <406521@nixpkgs.nixlore.dev> <406521.rc2099898952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406521#discussion_r2099954462
-X-GitHub-Login: einetuer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406521#discussion_r2099959323
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  , "tasks": "agpl3Plus"
 > +, "theming_customcss": "agpl3Only"
 
-fixed! the generated `30.json` and `31.json` seem to not change though?
+Yeah because those values are apparently take from the info.xml

@@ -1,15 +1,15 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca-agent: 0.38.1 -> 0.38.2
-Date: Wed, 21 May 2025 08:17:38 +0000
-Message-ID: <409165.merged.1747815458@nixpkgs.nixlore.dev>
-In-Reply-To: <409165@nixpkgs.nixlore.dev>
-References: <409165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-parts: 2.8.0 -> 2.10.0
+Date: Wed, 21 May 2025 08:18:08 +0000
+Message-ID: <409059.c2897039098@nixpkgs.nixlore.dev>
+In-Reply-To: <409059@nixpkgs.nixlore.dev>
+References: <409059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409059#issuecomment-2897039098
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b54ebcb2745fbe04aca5fe1cf13b314d2cf8f84.
+I'll address this as part of a bigger PR to pull in craft-application v5

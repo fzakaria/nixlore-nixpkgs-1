@@ -1,32 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Dev380" <Dev380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.google-cloud-asset: refactor
-Date: Wed, 21 May 2025 01:44:07 +0000
-Message-ID: <409253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nohang: init at 0.2.0, nixos/nohang: init
+Date: Wed, 21 May 2025 01:44:11 +0000
+Message-ID: <409254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409253
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409254
+X-GitHub-Login: Dev380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. fetchPyPi -> fetchFromGitHub
-2. Removed `pythonOlder`
-3. Added `passthru.updateScript`
-4. Added self as maintainer
-
-Tracking: #407693
+Nohang is an out of memory process killer for Linux as an alternative to the default kernel OOM killer. The github page is here: https://github.com/hakavlad/nohang. This package has been requested before in #144819
+Closes #144819
 
 ## Things done
 
+It should build everywhere because there's no build phase (just copying some python files to $out/bin) but I've only tested it on my machine.
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
+  - [ ] aarch64-darwin
 - [x] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
@@ -38,7 +32,7 @@ Tracking: #407693
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
   - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
@@ -49,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409253
-base-commit: 7c9c391520d2e615842f0ef5d313bcd8236994bc
+GitHub: https://github.com/NixOS/nixpkgs/pull/409254
+base-commit: 80dd00869767968ba3a95d374178e2f1d3f8cd93

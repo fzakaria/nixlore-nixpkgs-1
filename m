@@ -1,32 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msgraph-sdk: 1.30.0 -> 1.31.0
-Date: Wed, 21 May 2025 12:31:31 +0000
-Message-ID: <409367.c2897800921@nixpkgs.nixlore.dev>
-In-Reply-To: <409367@nixpkgs.nixlore.dev>
-References: <409367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan5: use udevCheckHook and fix permissions of udev rules file
+Date: Wed, 21 May 2025 12:35:14 +0000
+Message-ID: <409344.r2857549588@nixpkgs.nixlore.dev>
+In-Reply-To: <409344@nixpkgs.nixlore.dev>
+References: <409344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409367#issuecomment-2897800921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409344#pullrequestreview-2857549588
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409367`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- authentik
-- prowler
-- prowler.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
+Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>

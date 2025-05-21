@@ -1,155 +1,52 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "apgrucza" <apgrucza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] midori: drop
-Date: Wed, 21 May 2025 12:16:08 +0000
-Message-ID: <409393.patch.e8bf3e2fb5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <409393@nixpkgs.nixlore.dev>
-References: <409393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
+Date: Wed, 21 May 2025 12:17:00 +0000
+Message-ID: <409394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409393/commits/e8bf3e2fb5cb75f5eb3cb07c1dac1aaacd0e907e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394
+X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is broken for a while and upstream project
-seems to have been re-oriented to a Firefox fork.
-See https://github.com/midori-browser/core/issues/468
+This new package (`sonar-scanner-cli-minimal`) uses `jre_minimal` to achieve a size of 122.8 MiB (including dependencies) - about 12% the size of [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix), which is 965.0 MiB (sizes measured using `nix path-info -h --closure-size ./result`). I've used the approach described in [nixpkgs java docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/java.section.md).
 
-Closes #374354
+`sonar-scanner-cli-minimal` includes only the Java modules required by the scanner. I tested by successfully running a scan on Python and Node source code, including running a custom [Sonar plugin](https://docs.sonarsource.com/sonarqube-server/latest/extension-guide/developing-a-plugin/plugin-basics/). It's possible that some Sonar plugins out there might require additional Java modules. In such cases, [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix) must be used instead (which includes the full JDK).
 
-(cherry picked from commit f492075c533da70721c28e29d4442d30050373a1)
+@peterromfeldhk this new package is mostly copied from [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix), including you as the maintainer. Please let me know if you think there are any issues with this approach.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/custom-ca.nix                    |  8 +--
- pkgs/by-name/mi/midori-unwrapped/package.nix | 72 --------------------
- pkgs/top-level/aliases.nix                   |  2 +
- pkgs/top-level/all-packages.nix              |  2 -
- 4 files changed, 4 insertions(+), 80 deletions(-)
- delete mode 100644 pkgs/by-name/mi/midori-unwrapped/package.nix
 
-diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
-index b246f5b9ba57..e6aa31b5845a 100644
---- a/nixos/tests/custom-ca.nix
-+++ b/nixos/tests/custom-ca.nix
-@@ -1,6 +1,6 @@
- # Checks that `security.pki` options are working in curl and the main browser
--# engines: Gecko (via Firefox), Chromium, QtWebEngine (via qutebrowser) and
--# WebKitGTK (via Midori). The test checks that certificates issued by a custom
-+# engines: Gecko (via Firefox), Chromium, QtWebEngine (via qutebrowser).
-+# The test checks that certificates issued by a custom
- # trusted CA are accepted but those from an unknown CA are rejected.
- 
- {
-@@ -210,8 +210,4 @@ in
-     args = "-T";
-     error = "Certificate error";
-   };
--  midori = {
--    args = "-p";
--    error = "Security";
--  };
- }
-diff --git a/pkgs/by-name/mi/midori-unwrapped/package.nix b/pkgs/by-name/mi/midori-unwrapped/package.nix
-deleted file mode 100644
-index 906354905354..000000000000
---- a/pkgs/by-name/mi/midori-unwrapped/package.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  cmake,
--  ninja,
--  pkg-config,
--  intltool,
--  vala,
--  wrapGAppsHook3,
--  gcr,
--  libpeas,
--  gtk3,
--  webkitgtk_4_0,
--  sqlite,
--  gsettings-desktop-schemas,
--  libsoup_2_4,
--  glib-networking,
--  json-glib,
--  libarchive,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "midori";
--  version = "9.0";
--
--  src = fetchurl {
--    url = "https://github.com/midori-browser/core/releases/download/v${version}/midori-v${version}.tar.gz";
--    sha256 = "05i04qa83dnarmgkx4xsk6fga5lw1lmslh4rb3vhyyy4ala562jy";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    intltool
--    ninja
--    pkg-config
--    vala
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [
--    (libsoup_2_4.override { gnomeSupport = true; })
--    gcr
--    glib-networking
--    gsettings-desktop-schemas
--    gtk3
--    libpeas
--    sqlite
--    webkitgtk_4_0
--    json-glib
--    libarchive
--  ];
--
--  passthru = {
--    inherit gtk3;
--    applicationName = "Midori";
--  };
--
--  meta = with lib; {
--    description = "Lightweight WebKitGTK web browser";
--    mainProgram = "midori";
--    homepage = "https://github.com/midori-browser/core";
--    license = with licenses; [ lgpl21Plus ];
--    platforms = with platforms; linux;
--    maintainers = with maintainers; [
--      raskin
--      ramkromberg
--    ];
--    # https://github.com/NixOS/nixpkgs/issues/374354
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ebcb361d6974..c8ce0a34d4da 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1209,6 +1209,8 @@ mapAliases {
-   micropad = throw "micropad has been removed, since it was unmaintained and blocked the Electron 27 removal."; # Added 2025-02-24
-   microsoft-edge = throw "microsoft-edge has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
-   microsoft_gsl = microsoft-gsl; # Added 2023-05-26
-+  midori = throw "'midori' original project has been abandonned upstream and the package was broken for a while in nixpkgs"; # Added 2025-05-19
-+  midori-unwrapped = midori; # Added 2025-05-19
-   MIDIVisualizer = midivisualizer; # Added 2024-06-12
-   mikutter = throw "'mikutter' has been removed because the package was broken and had no maintainers"; # Added 2024-10-01
-   mime-types = mailcap; # Added 2022-01-21
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 923362d9092c..5c2bd51149a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13268,8 +13268,6 @@ with pkgs;
- 
-   michabo = libsForQt5.callPackage ../applications/misc/michabo { };
- 
--  midori = wrapFirefox midori-unwrapped { };
--
-   miniaudicle = qt6Packages.callPackage ../applications/audio/miniaudicle { };
- 
-   minitube = libsForQt5.callPackage ../applications/video/minitube { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409394
+base-commit: 7ba690f3089b0deb34491d459b6770193bd66630

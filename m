@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "docbobo" <docbobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyseerr config directory changed
-Date: Wed, 21 May 2025 06:07:13 +0000
-Message-ID: <372423.c2896712863@nixpkgs.nixlore.dev>
-In-Reply-To: <372423@nixpkgs.nixlore.dev>
-References: <372423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
+Date: Wed, 21 May 2025 07:16:47 +0000
+Message-ID: <372184.c2896865318@nixpkgs.nixlore.dev>
+In-Reply-To: <372184@nixpkgs.nixlore.dev>
+References: <372184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372423#issuecomment-2896712863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#issuecomment-2896865318
+X-GitHub-Login: docbobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/fix-for-jellyseerr-when-upgrading-to-nixos-25-05-beta/64451/1
+Need to have a closer look at that. Probably not happening before the weekend. Given that this PR has been open since January, I haven't been refreshing it with every single igir release.

@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/haskell: Add GHC deprecation policy
-Date: Wed, 21 May 2025 18:48:41 +0000
-Message-ID: <409512.c2898912177@nixpkgs.nixlore.dev>
-In-Reply-To: <409512@nixpkgs.nixlore.dev>
-References: <409512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-bootchart: init at 235
+Date: Wed, 21 May 2025 18:49:30 +0000
+Message-ID: <409448.r2858798207@nixpkgs.nixlore.dev>
+In-Reply-To: <409448@nixpkgs.nixlore.dev>
+References: <409448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409512#issuecomment-2898912177
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409448#pullrequestreview-2858798207
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I admit, I am feeling a bit uninspired. Feel free to hold me to a higher standard for the wording.
+Approved.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>

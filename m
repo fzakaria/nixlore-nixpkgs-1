@@ -1,17 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5.1 -> 14.5.2
-Date: Wed, 21 May 2025 19:24:50 +0000
-Message-ID: <409497.c2898998643@nixpkgs.nixlore.dev>
-In-Reply-To: <409497@nixpkgs.nixlore.dev>
-References: <409497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golly: fix build on darwin
+Date: Wed, 21 May 2025 19:25:13 +0000
+Message-ID: <409514.c2899000718@nixpkgs.nixlore.dev>
+In-Reply-To: <409514@nixpkgs.nixlore.dev>
+References: <409514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409497#issuecomment-2898998643
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514#issuecomment-2899000718
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a full NixOS 24.11 VM I don't get that error.
+> It also vendorizes lua, should we replace it with Nixpkgs' lua? I tried but wasn't able to get it working.
 
-There is probably something wrong with my current NixOS 25.05 installation or some kind of incompatibility with packages from 24.11.
+Depends, does the Darwin build need Lua? It looks like the Linux build worked fine without it?

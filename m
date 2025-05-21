@@ -1,119 +1,113 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.mcp: 1.6.0 -> 1.9.0
-Date: Wed, 21 May 2025 22:38:59 +0000
-Message-ID: <409569.patch.2f08a0cd4ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.fastapi-mcp: init at 0.3.4
+Date: Wed, 21 May 2025 22:39:00 +0000
+Message-ID: <409569.patch.8816e907c65c@nixpkgs.nixlore.dev>
 In-Reply-To: <409569@nixpkgs.nixlore.dev>
 References: <409569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409569/commits/2f08a0cd4ff4b84815f71f82971ab6fee8e1b0cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409569/commits/8816e907c65cdefe7ac4db7bf69d9b3c54589977
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/modelcontextprotocol/python-sdk/compare/refs/tags/v1.6.0...refs/tags/v1.9.0
-
-Changelog: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.9.0
 ---
- .../python-modules/mcp/default.nix            | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ .../python-modules/fastapi-mcp/default.nix    | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastapi-mcp/default.nix
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index e0f9c268ac28..e68a6ef12382 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -1,44 +1,54 @@
- {
--  anyio,
+diff --git a/pkgs/development/python-modules/fastapi-mcp/default.nix b/pkgs/development/python-modules/fastapi-mcp/default.nix
+new file mode 100644
+index 000000000000..60ec0fa3f8ec
+--- /dev/null
++++ b/pkgs/development/python-modules/fastapi-mcp/default.nix
+@@ -0,0 +1,74 @@
++{
 +  lib,
-   buildPythonPackage,
--  coreutils,
-   fetchFromGitHub,
++  buildPythonPackage,
++  fetchFromGitHub,
 +
 +  # build-system
-   hatchling,
++  hatchling,
++  tomli,
 +
 +  # dependencies
-+  anyio,
-   httpx,
-   httpx-sse,
--  lib,
-   pydantic,
-   pydantic-settings,
--  pytest-asyncio,
--  pytest-examples,
--  pytestCheckHook,
--  python-dotenv,
--  rich,
-+  python-multipart,
-   sse-starlette,
-   starlette,
--  typer,
-   uvicorn,
-+
-+  # optional-dependencies
-+  # cli
-+  python-dotenv,
-+  typer,
-+  # rich
++  fastapi,
++  httpx,
++  mcp,
++  pydantic,
++  pydantic-settings,
++  requests,
 +  rich,
-+  # ws
-   websockets,
++  typer,
++  uvicorn,
 +
 +  # tests
++  coverage,
 +  pytest-asyncio,
-+  pytest-examples,
++  pytest-cov-stub,
 +  pytestCheckHook,
-+  requests,
- }:
- 
- buildPythonPackage rec {
-   pname = "mcp";
--  version = "1.6.0";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
-     tag = "v${version}";
--    hash = "sha256-APm3x4tcDbp8D2ygW43wFyP0llJ6fXZiINHRYShp9ZY=";
-+    hash = "sha256-UH91o2ElS0XLjH67R9QaJ/7AeX6oVkqqOc3588D4s0g=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail ', "uv-dynamic-versioning"' "" \
-       --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
--    substituteInPlace tests/client/test_stdio.py \
--      --replace '/usr/bin/tee' '${lib.getExe' coreutils "tee"}'
-   '';
- 
-   build-system = [ hatchling ];
-@@ -53,6 +63,7 @@ buildPythonPackage rec {
-     httpx-sse
-     pydantic
-     pydantic-settings
-+    python-multipart
-     sse-starlette
-     starlette
-     uvicorn
-@@ -77,6 +88,7 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytest-examples
-     pytestCheckHook
-+    requests
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pytestFlagsArray = [
-@@ -89,6 +101,9 @@ buildPythonPackage rec {
-     "test_command_execution"
-     # performance-dependent test
-     "test_messages_are_executed_concurrently"
++}:
 +
-+    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-+    "test_client_session_version_negotiation_failure"
-   ];
++buildPythonPackage rec {
++  pname = "fastapi-mcp";
++  version = "0.3.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tadata-org";
++    repo = "fastapi_mcp";
++    tag = "v${version}";
++    hash = "sha256-t6p/jXQjbhUmIlwoqszRj3GGSrLS0Gcoh1BtizNaw8o=";
++  };
++
++  build-system = [
++    hatchling
++    tomli
++  ];
++
++  dependencies = [
++    fastapi
++    httpx
++    mcp
++    pydantic
++    pydantic-settings
++    requests
++    rich
++    tomli
++    typer
++    uvicorn
++  ];
++
++  pythonImportsCheck = [ "fastapi_mcp" ];
++
++  nativeCheckInputs = [
++    coverage
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Expose your FastAPI endpoints as Model Context Protocol (MCP) tools, with Auth";
++    homepage = "https://github.com/tadata-org/fastapi_mcp";
++    changelog = "https://github.com/tadata-org/fastapi_mcp/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91f1fb0c6de2..85461c1feb53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4803,6 +4803,8 @@ self: super: with self; {
  
-   __darwinAllowLocalNetworking = true;
+   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
+ 
++  fastapi-mcp = callPackage ../development/python-modules/fastapi-mcp { };
++
+   fastapi-sso = callPackage ../development/python-modules/fastapi-sso { };
+ 
+   fastavro = callPackage ../development/python-modules/fastavro { };

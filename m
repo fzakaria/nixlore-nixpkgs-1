@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firezone-headless-client: 1.4.7 -> 1.4.8
-Date: Wed, 21 May 2025 06:55:14 +0000
-Message-ID: <409308.patch.1903092fe3f8@nixpkgs.nixlore.dev>
-In-Reply-To: <409308@nixpkgs.nixlore.dev>
-References: <409308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.cynthion: 0.1.8 -> 0.2.0
+Date: Wed, 21 May 2025 06:55:43 +0000
+Message-ID: <409309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409308/commits/1903092fe3f8c71110dc602d5b1d6a7e227225be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firezone-headless-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This update removes the necessity to override amaranth to `0.4.x` as the latest version of `cynthion`, `luna-soc` and `luna-usb` support amaranth `0.5.x`
 
-diff --git a/pkgs/by-name/fi/firezone-headless-client/package.nix b/pkgs/by-name/fi/firezone-headless-client/package.nix
-index 38b01292bb9c..ccb5c9dde5b9 100644
---- a/pkgs/by-name/fi/firezone-headless-client/package.nix
-+++ b/pkgs/by-name/fi/firezone-headless-client/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "firezone-headless-client";
--  version = "1.4.7";
-+  version = "1.4.8";
-   src = fetchFromGitHub {
-     owner = "firezone";
-     repo = "firezone";
-     tag = "headless-client-${version}";
--    hash = "sha256-2zRuOY8D6NEopKg13bvJoTR7uXZ4wm40VFvR3NRKqJc=";
-+    hash = "sha256-JfsOiNTwwpO998mKA1ZGZTdZfzOgP6AKBkg8cuaqKr0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-YETCRhECbMTRmNsvOFl7R2YScY6ArjsOYJKdPVuUyGI=";
-+  cargoHash = "sha256-Ok+pyGG5VHJbsKenKBr0mM1XRoOiAso0ebeQ5hDuwjM=";
-   sourceRoot = "${src.name}/rust";
-   buildAndTestSubdir = "headless-client";
-   RUSTFLAGS = "--cfg system_certs";
+Changelogs:
+* python3Packages.cynthion: https://github.com/greatscottgadgets/cynthion/releases/tag/0.2.0
+* python3Packages.luna-soc: https://github.com/greatscottgadgets/luna-soc/releases/tag/0.3.2
+* python3Packages.luna-usb: https://github.com/greatscottgadgets/luna/releases/tag/0.2.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409309
+base-commit: 89ee231963516d54ba93708847cce6c379f3adfc

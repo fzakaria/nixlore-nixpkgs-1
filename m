@@ -1,23 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golly: fix build on darwin
-Date: Wed, 21 May 2025 19:19:23 +0000
-Message-ID: <409514.rc2101001808@nixpkgs.nixlore.dev>
-In-Reply-To: <409514.rc2100991731@nixpkgs.nixlore.dev>
-References: <409514@nixpkgs.nixlore.dev> <409514.rc2100991731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencloud: fix + make consistent changelog URLs
+Date: Wed, 21 May 2025 19:21:10 +0000
+Message-ID: <409513.rc2101006432@nixpkgs.nixlore.dev>
+In-Reply-To: <409513.patch.29382c15ee80@nixpkgs.nixlore.dev>
+References: <409513@nixpkgs.nixlore.dev> <409513.patch.29382c15ee80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514#discussion_r2101001808
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409513#discussion_r2101006432
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
-> @@ -64,11 +86,14 @@ stdenv.mkDerivation rec {
->      cp -r ../{Help,Patterns,Scripts,Rules} "$out/share/golly"
->    '';
->  
-> -  meta = {
-> +  meta = with lib; {
+> diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
+> @@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "OpenCloud - IDP Web UI";
+>      homepage = "https://github.com/opencloud-eu/opencloud";
+> -    changelog = "https://github.com/opencloud-eu/opencloud/blob/v${finalAttrs.src.rev}/CHANGELOG.md";
+> +    changelog = "https://github.com/opencloud-eu/opencloud/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
 
-Ok
+```suggestion
+    changelog = "https://github.com/opencloud-eu/opencloud/blob/${finalAttrs.src.tag}/CHANGELOG.md";

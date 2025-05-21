@@ -1,115 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.certipy-ad: 4.8.2 -> 5.0.2
-Date: Wed, 21 May 2025 10:52:38 +0000
-Message-ID: <409361.patch.4bd4018cd6ee@nixpkgs.nixlore.dev>
-In-Reply-To: <409361@nixpkgs.nixlore.dev>
-References: <409361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.bc-detect-secrets: 1.5.42 -> 1.5.43
+Date: Wed, 21 May 2025 10:52:45 +0000
+Message-ID: <409362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409361/commits/4bd4018cd6ee80a75ca083309b3138661481ac9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409362
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ly4k/Certipy/releases/tag/5.0.2
----
- .../python-modules/certipy-ad/default.nix     | 41 +++++++++++--------
- 1 file changed, 23 insertions(+), 18 deletions(-)
+Diff: https://github.com/bridgecrewio/detect-secrets/compare/refs/tags/1.5.42...refs/tags/1.5.43
 
-diff --git a/pkgs/development/python-modules/certipy-ad/default.nix b/pkgs/development/python-modules/certipy-ad/default.nix
-index f9ad9d7b3e90..89382569715c 100644
---- a/pkgs/development/python-modules/certipy-ad/default.nix
-+++ b/pkgs/development/python-modules/certipy-ad/default.nix
-@@ -1,57 +1,62 @@
- {
-   lib,
-+  argcomplete,
-   asn1crypto,
-+  beautifulsoup4,
-   buildPythonPackage,
-   cryptography,
-   dnspython,
-   dsinternals,
-   fetchFromGitHub,
-+  httpx,
-   impacket,
-   ldap3,
-   pyasn1,
-   pycryptodome,
-   pyopenssl,
--  pythonOlder,
-   requests,
--  requests-ntlm,
--  unicrypto,
-   setuptools,
-+  unicrypto,
- }:
- 
- buildPythonPackage rec {
-   pname = "certipy-ad";
--  version = "4.8.2";
-+  version = "5.0.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "ly4k";
-     repo = "Certipy";
-     tag = version;
--    hash = "sha256-Era5iNLJkZIRvN/p3BiD/eDiDQme24G65VSG97tuEOQ=";
-+    hash = "sha256-riFhpB8AMDewz7s4d7jKwmezTHFHJrenC3pWKzfAk6Q=";
-   };
- 
--  postPatch = ''
--    # pin does not apply because our ldap3 contains a patch to fix pyasn1 compability
--    substituteInPlace setup.py \
--      --replace "pyasn1==0.4.8" "pyasn1"
--  '';
-+  pythonRelaxDeps = [
-+    "argcomplete"
-+    "cryptography"
-+    "pycryptodome"
-+    "ldap3"
-+    "pyopenssl"
-+  ];
- 
--  nativeBuildInputs = [ setuptools ];
-+  pythonRemoveDeps = [ "bs4" ];
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    argcomplete
-     asn1crypto
-+    beautifulsoup4
-     cryptography
-     dnspython
-     dsinternals
-+    httpx
-     impacket
-     ldap3
-     pyasn1
-     pycryptodome
-     pyopenssl
-     requests
--    requests-ntlm
-     setuptools
-     unicrypto
-   ];
-@@ -63,10 +68,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Library and CLI tool to enumerate and abuse misconfigurations in Active Directory Certificate Services";
--    mainProgram = "certipy";
-     homepage = "https://github.com/ly4k/Certipy";
--    changelog = "https://github.com/ly4k/Certipy/releases/tag/${version}";
--    license = with licenses; [ mit ];
-+    changelog = "https://github.com/ly4k/Certipy/releases/tag/${src.tag}";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "certipy";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409362
+base-commit: c5d2ebda68c524970714c4f5a34f89c127ae2284

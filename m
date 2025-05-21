@@ -1,43 +1,77 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lapack: fix static build
-Date: Wed, 21 May 2025 10:53:52 +0000
-Message-ID: <409364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapack: fix static build
+Date: Wed, 21 May 2025 10:53:53 +0000
+Message-ID: <409364.patch.5c1b7f1975bd@nixpkgs.nixlore.dev>
+In-Reply-To: <409364@nixpkgs.nixlore.dev>
+References: <409364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409364/commits/5c1b7f1975bdd15289f3f15f43c7db587d9b08e2
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #385467
-
-cc @axman6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (normal + `pkgsStatic`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409364
-base-commit: c4007b0cdf943929383ca39c3aaf6c7af017b5cb
+ pkgs/by-name/la/lapack/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/la/lapack/package.nix b/pkgs/by-name/la/lapack/package.nix
+index 017c84213760..ba24b000b827 100644
+--- a/pkgs/by-name/la/lapack/package.nix
++++ b/pkgs/by-name/la/lapack/package.nix
+@@ -9,12 +9,16 @@
+ 
+ let
+ 
++  libraryExtension = stdenv.hostPlatform.extensions.sharedLibrary or ".a";
+   version = "3";
+   canonicalExtension =
+     if stdenv.hostPlatform.isLinux then
+-      "${stdenv.hostPlatform.extensions.sharedLibrary}.${version}"
++      if stdenv.hostPlatform.extensions ? sharedLibrary then
++        "${stdenv.hostPlatform.extensions.sharedLibrary}.${version}"
++      else
++        ".a"
+     else
+-      stdenv.hostPlatform.extensions.sharedLibrary;
++      libraryExtension;
+ 
+   lapackImplementation = lib.getName lapackProvider;
+   lapackProvider' =
+@@ -71,14 +75,14 @@ stdenv.mkDerivation {
+       chmod +w $out/lib/liblapack${canonicalExtension}
+ 
+     ''
+-    + (lib.optionalString stdenv.hostPlatform.isElf ''
++    + (lib.optionalString (stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic) ''
+       patchelf --set-soname liblapack${canonicalExtension} $out/lib/liblapack${canonicalExtension}
+       patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapack${canonicalExtension}):${lapackProvider'}/lib" $out/lib/liblapack${canonicalExtension}
+     '')
+     + ''
+ 
+-        if [ "$out/lib/liblapack${canonicalExtension}" != "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}" ]; then
+-          ln -s $out/lib/liblapack${canonicalExtension} "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}"
++        if [ "$out/lib/liblapack${canonicalExtension}" != "$out/lib/liblapack${libraryExtension}" ]; then
++          ln -s $out/lib/liblapack${canonicalExtension} "$out/lib/liblapack${libraryExtension}"
+         fi
+ 
+         install -D ${lib.getDev lapack-reference}/include/lapack.h $dev/include/lapack.h
+@@ -102,7 +106,7 @@ stdenv.mkDerivation {
+         chmod +w $out/lib/liblapacke${canonicalExtension}
+ 
+     ''
+-    + (lib.optionalString stdenv.hostPlatform.isElf ''
++    + (lib.optionalString (stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic) ''
+       patchelf --set-soname liblapacke${canonicalExtension} $out/lib/liblapacke${canonicalExtension}
+       patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapacke${canonicalExtension}):${lib.getLib lapackProvider'}/lib" $out/lib/liblapacke${canonicalExtension}
+     '')
+@@ -125,7 +129,7 @@ stdenv.mkDerivation {
+     + lib.optionalString (lapackImplementation == "mkl") ''
+       mkdir -p $out/nix-support
+       echo 'export MKL_INTERFACE_LAYER=${lib.optionalString isILP64 "I"}LP64,GNU' > $out/nix-support/setup-hook
+-      ln -s $out/lib/liblapack${canonicalExtension} $out/lib/libmkl_rt${stdenv.hostPlatform.extensions.sharedLibrary}
++      ln -s $out/lib/liblapack${canonicalExtension} $out/lib/libmkl_rt${libraryExtension}
+       ln -sf ${lapackProvider'}/include/* $dev/include
+     ''
+   );

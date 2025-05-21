@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.9 -> 1.4.0
-Date: Wed, 21 May 2025 10:40:12 +0000
-Message-ID: <406034.merged.1747824012@nixpkgs.nixlore.dev>
-In-Reply-To: <406034@nixpkgs.nixlore.dev>
-References: <406034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/udev: verify udev rules using udevadm"
+Date: Wed, 21 May 2025 12:11:18 +0000
+Message-ID: <405717.c2897725003@nixpkgs.nixlore.dev>
+In-Reply-To: <405717@nixpkgs.nixlore.dev>
+References: <405717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406034
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405717#issuecomment-2897725003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f67179112116bdd15c03d8eeb70278f48afb8f56.
+What is the actual build failure? I cannot find anything in the linked failed builds other than it could not download things which is IIRC caused by a cache miss due to some change.

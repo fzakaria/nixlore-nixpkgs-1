@@ -1,19 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 5.1.2 -> 5.2.2
-Date: Wed, 21 May 2025 06:16:41 +0000
-Message-ID: <409231.r2856425468@nixpkgs.nixlore.dev>
-In-Reply-To: <409231@nixpkgs.nixlore.dev>
-References: <409231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paraview, qgis: require big-parallel system feature
+Date: Wed, 21 May 2025 06:28:07 +0000
+Message-ID: <409257.rc2099460570@nixpkgs.nixlore.dev>
+In-Reply-To: <409257.patch.a387fb2b71c2@nixpkgs.nixlore.dev>
+References: <409257@nixpkgs.nixlore.dev> <409257.patch.a387fb2b71c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409231#pullrequestreview-2856425468
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409257#discussion_r2099460570
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+> @@ -197,6 +197,9 @@ mkDerivation rec {
+>      done
+>    '';
+>  
+> +  # >9k obbjects, >3h build time on a normal build slot
 
-Built and run the tests: looks good.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+```suggestion
+  # >9k objects, >3h build time on a normal build slot
+```

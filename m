@@ -1,15 +1,18 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] glance: 0.8.1 -> 0.8.3, fix build on x86_64-darwin
-Date: Wed, 21 May 2025 17:37:53 +0000
-Message-ID: <409487.merged.1747849073@nixpkgs.nixlore.dev>
-In-Reply-To: <409487@nixpkgs.nixlore.dev>
-References: <409487@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Wed, 21 May 2025 17:38:33 +0000
+Message-ID: <409441.c2898742093@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409487
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2898742093
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9a2b72311584536724e0099dea25582077c105cf.
+Does running the following command start `cosmic-screenshot` for you?
+```
+PYTHONPATH="$(nix eval --raw nixpkgs#python312Packages.dbus-python.outPath)/lib/python3.12/site-packages":$PYTHONPATH python3 -c 'import dbus; bus = dbus.SessionBus(); portal = bus.get_object("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop"); screenshot = dbus.Interface(portal, "org.freedesktop.portal.Screenshot"); options = { "handle_token": "test_token", "interactive": True }; result = screenshot.Screenshot("", options); print(f"Request path: {result}");'
+```

@@ -1,19 +1,20 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add docs for external containerd
-Date: Wed, 21 May 2025 11:35:47 +0000
-Message-ID: <409350.rc2100054309@nixpkgs.nixlore.dev>
-In-Reply-To: <409350.rc2100045237@nixpkgs.nixlore.dev>
-References: <409350@nixpkgs.nixlore.dev> <409350.rc2100045237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] element-{desktop,web}: 1.11.99 -> 1.11.100
+Date: Wed, 21 May 2025 11:36:37 +0000
+Message-ID: <409381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409350#discussion_r2100054309
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
-> @@ -0,0 +1,36 @@
-> +# Using an external Conainerd
+Bot-based backport to `release-24.11`, triggered by a label in #407704.
 
-Thx
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409381
+base-commit: 72e52f17642a6578b230f3156740069d64cfd6af

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.43.0 -> 1.44.0
-Date: Wed, 21 May 2025 00:41:54 +0000
-Message-ID: <408926.merged.1747788114@nixpkgs.nixlore.dev>
-In-Reply-To: <408926@nixpkgs.nixlore.dev>
-References: <408926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.78.2 -> 0.78.4
+Date: Wed, 21 May 2025 00:42:58 +0000
+Message-ID: <408922.r2855896236@nixpkgs.nixlore.dev>
+In-Reply-To: <408922@nixpkgs.nixlore.dev>
+References: <408922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408922#pullrequestreview-2855896236
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f27c430c821d66330a882312aee99f0cf10389d5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

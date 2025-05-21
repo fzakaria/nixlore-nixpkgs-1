@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_22: 22.15.1 -> 22.16.0
-Date: Wed, 21 May 2025 20:49:20 +0000
-Message-ID: <409530.r2859080745@nixpkgs.nixlore.dev>
-In-Reply-To: <409530@nixpkgs.nixlore.dev>
-References: <409530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python313Packages.supervisor: fix build with python 3.13
+Date: Wed, 21 May 2025 20:49:31 +0000
+Message-ID: <409542.r2859081080@nixpkgs.nixlore.dev>
+In-Reply-To: <409542@nixpkgs.nixlore.dev>
+References: <409542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409530#pullrequestreview-2859080745
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409542#pullrequestreview-2859081080
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

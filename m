@@ -1,10 +1,12 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audit-tempdir.sh: optimize - execute checks in parallel
-Date: Wed, 21 May 2025 08:10:54 +0000
-Message-ID: <409327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audit-tempdir.sh: optimize - execute checks in parallel
+Date: Wed, 21 May 2025 08:10:55 +0000
+Message-ID: <409327.patch.95c782bcde91@nixpkgs.nixlore.dev>
+In-Reply-To: <409327@nixpkgs.nixlore.dev>
+References: <409327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409327/commits/95c782bcde91b0b7c25230ed632944a413746766
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,81 @@ Checks calling patchelf and grep are executed in parallel with $NIX_BUILD_CORES
 
 Tradeoff:
 One more sub-shell is spawned for each file, only if that file is a script or an ELF file.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-support/setup-hooks/audit-tmpdir.sh | 59 ++++++++++++++-----
+ 1 file changed, 44 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409327
-base-commit: ff7b4ccdff497f8d0650293d7bdb36c5eb8ac5cd
+diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+index 36714178156b..25fe203f813b 100644
+--- a/pkgs/build-support/setup-hooks/audit-tmpdir.sh
++++ b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+@@ -15,25 +15,54 @@ auditTmpdir() {
+ 
+     echo "checking for references to $TMPDIR/ in $dir..."
+ 
+-    local i
+-    find "$dir" -type f -print0 | while IFS= read -r -d $'\0' i; do
+-        if [[ "$i" =~ .build-id ]]; then continue; fi
++    local tmpdir elf_fifo script_fifo
++    tmpdir="$(mktemp -d)"
++    elf_fifo="$tmpdir/elf"
++    script_fifo="$tmpdir/script"
++    mkfifo "$elf_fifo" "$script_fifo"
+ 
+-        if isELF "$i"; then
+-            if { printf :; patchelf --print-rpath "$i"; } | grep -q -F ":$TMPDIR/"; then
+-                echo "RPATH of binary $i contains a forbidden reference to $TMPDIR/"
++    # Classifier: identify ELF and script files
++    (
++        find "$dir" -type f -not -path '*/.build-id/*' -print0 \
++        | while IFS= read -r -d $'\0' file; do
++            if isELF "$file"; then
++                printf '%s\0' "$file" >&3
++            elif isScript "$file"; then
++                filename=${file##*/}
++                dir=${file%/*}
++                if [ -e "$dir/.$filename-wrapped" ]; then
++                    printf '%s\0' "$file" >&4
++                fi
++            fi
++        done
++        exec 3>&- 4>&-
++    ) 3> "$elf_fifo" 4> "$script_fifo" &
++
++    # Handler: check RPATHs concurrently
++    (
++        xargs -0 -r -P "$NIX_BUILD_CORES" -n 1 sh -c '
++            if { printf :; patchelf --print-rpath "$1"; } | grep -q -F ":$TMPDIR/"; then
++                echo "RPATH of binary $1 contains a forbidden reference to $TMPDIR/"
+                 exit 1
+             fi
+-        fi
++        ' _ < "$elf_fifo"
++    ) &
++    local pid_elf=$!
+ 
+-        if isScript "$i"; then
+-            if [ -e "$(dirname "$i")/.$(basename "$i")-wrapped" ]; then
+-                if grep -q -F "$TMPDIR/" "$i"; then
+-                    echo "wrapper script $i contains a forbidden reference to $TMPDIR/"
+-                    exit 1
+-                fi
++    # Handler: check wrapper scripts concurrently
++    local pid_script
++    (
++        xargs -0 -r -P "$NIX_BUILD_CORES" -n 1 sh -c '
++            if grep -q -F "$TMPDIR/" "$1"; then
++                echo "wrapper script $1 contains a forbidden reference to $TMPDIR/"
++                exit 1
+             fi
+-        fi
++        ' _ < "$script_fifo"
++    ) &
++    local pid_script=$!
++
++    wait "$pid_elf" || { echo "Some binaries contain forbidden references to $TMPDIR/. Check the error above!"; exit 1; }
++    wait "$pid_script" || { echo "Some scripts contain forbidden references to $TMPDIR/. Check the error above!"; exit 1; }
+ 
+-    done
++    rm -r "$tmpdir"
+ }

@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.githubkit: 0.12.12 -> 0.12.13
-Date: Wed, 21 May 2025 02:13:44 +0000
-Message-ID: <409260.patch.b66c316b0a19@nixpkgs.nixlore.dev>
-In-Reply-To: <409260@nixpkgs.nixlore.dev>
-References: <409260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp: 1.6.0 -> 1.9.0
+Date: Wed, 21 May 2025 02:13:52 +0000
+Message-ID: <409172.r2856038927@nixpkgs.nixlore.dev>
+In-Reply-To: <409172@nixpkgs.nixlore.dev>
+References: <409172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409260/commits/b66c316b0a19dda871e290a93f73106719c8e09d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409172#pullrequestreview-2856038927
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/githubkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm in support of trying to get this upgraded. Thanks for opening the PR!
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index b1f8fb1d5aca..fa4e341d32e4 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.12.12";
-+  version = "0.12.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "yanyongyu";
-     repo = "githubkit";
-     tag = "v${version}";
--    hash = "sha256-QAEPcSjMJi4BXkc3owM+fRlplOa+IlKdYYzf08iqLOQ=";
-+    hash = "sha256-TMn81YY44bXUyU6GHSGtLtQ7aC2/vA9nZf/PaGhBi0s=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
+The direct package itself seems to be good to me. But it seems like we're in a shared dependency conflict. This `oterm` package depends on `mcp<1.7,>=1.6.0`. I'm not sure the exact nixpkgs policy but maybe we need to upgrade that one first?

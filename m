@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 25.0.5 -> 25.1.1
-Date: Wed, 21 May 2025 11:07:10 +0000
-Message-ID: <399388.merged.1747825630@nixpkgs.nixlore.dev>
-In-Reply-To: <399388@nixpkgs.nixlore.dev>
-References: <399388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.multidict: 6.2.0 -> 6.4.3
+Date: Wed, 21 May 2025 23:06:57 +0000
+Message-ID: <399063.merged.1747868817@nixpkgs.nixlore.dev>
+In-Reply-To: <399063@nixpkgs.nixlore.dev>
+References: <399063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399388
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3cbafb14653f9cab0ca639eb78e0275798ea4b4.
+Merged into python-updates as 75264fe27c04e30868232cb061d12af8a3f300fc.

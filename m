@@ -1,50 +1,132 @@
-From: "Karolis Stasaitis" <contact@carlossless.io>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cynthion: remove amaranth version override
-Date: Wed, 21 May 2025 06:55:47 +0000
-Message-ID: <409309.patch.c1d715fce65a@nixpkgs.nixlore.dev>
-In-Reply-To: <409309@nixpkgs.nixlore.dev>
-References: <409309@nixpkgs.nixlore.dev>
+Subject: Re: zapzap: ZapZap crashes on start
+Date: Wed, 21 May 2025 06:57:29 +0000
+Message-ID: <409148.c2896815568@nixpkgs.nixlore.dev>
+In-Reply-To: <409148@nixpkgs.nixlore.dev>
+References: <409148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309/commits/c1d715fce65a032123e885024516498277aab2ca
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409148#issuecomment-2896815568
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cynthion/package.nix | 23 +----------------------
- 1 file changed, 1 insertion(+), 22 deletions(-)
+This looks like a video driver issue, yes.
+Here is my Nvidia config on my laptop if you want to compare : 
+```nix
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}: {
+  imports = [
+    (
+      import ../../apps/vfio.nix {
+        # RTX 3060
+        gpuIDs = [
+          "10de:25a5" # Graphics
+          "10de:2291" # Audio
+        ];
+        inherit config lib;
+      }
+    )
+  ];
 
-diff --git a/pkgs/by-name/cy/cynthion/package.nix b/pkgs/by-name/cy/cynthion/package.nix
-index 70c767cf8ef7..59c1005d8628 100644
---- a/pkgs/by-name/cy/cynthion/package.nix
-+++ b/pkgs/by-name/cy/cynthion/package.nix
-@@ -1,26 +1,5 @@
- {
-   python3,
--  fetchFromGitHub,
- }:
- 
--let
--  python = python3.override {
--    self = python3;
--    packageOverrides = _: super: {
--      amaranth = super.amaranth.overridePythonAttrs rec {
--        version = "0.4.1";
--
--        src = fetchFromGitHub {
--          owner = "amaranth-lang";
--          repo = "amaranth";
--          rev = "refs/tags/v${version}";
--          sha256 = "sha256-VMgycvxkphdpWIib7aZwh588En145RgYlG2Zfi6nnDo=";
--        };
--
--        postPatch = null;
--      };
--    };
--  };
--in
--
--python.pkgs.toPythonApplication python.pkgs.cynthion
-+python3.pkgs.toPythonApplication python3.pkgs.cynthion
+  ollama.cudaEnabled = true;
+
+  nixpkgs.config.cudaSupport = true;
+  environment.systemPackages = with pkgs; [
+    cudatoolkit
+    nvtopPackages.full
+  ];
+
+  services.xserver.videoDrivers = ["nvidia"];
+
+  hardware.nvidia-container-toolkit.enable = true;
+  vfio.enable = false;
+
+  # specialisation = {
+  #   "VFIO".configuration = {
+  #     system.nixos.tags = ["with-vfio"];
+  #     vfio.enable = true;
+  #   };
+
+  #   # stollen here https://discourse.nixos.org/t/using-a-low-power-specialisation-for-laptops/22513
+  #   disable-GPU.configuration = {
+  #     system.nixos.tags = ["disable-GPU"];
+  #     environment.etc."specialisation".text = "disable-GPU";
+  #     boot.extraModprobeConfig = ''
+  #       blacklist nouveau
+  #       options nouveau modeset=0
+  #     '';
+
+  #     services.udev.extraRules = ''
+  #       # Remove NVIDIA USB xHCI Host Controller devices, if present
+  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
+
+  #       # Remove NVIDIA USB Type-C UCSI devices, if present
+  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
+
+  #       # Remove NVIDIA Audio devices, if present
+  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+
+  #       # Remove NVIDIA VGA/3D controller devices
+  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
+  #     '';
+  #     boot.blacklistedKernelModules = ["nouveau" "nvidia" "nvidia_drm" "nvidia_modeset"];
+
+  #     services.xserver.videoDrivers = lib.mkForce ["amdgpu"];
+  #     hardware.nvidia-container-toolkit.enable = lib.mkForce false;
+  #   };
+  # };
+
+  # maybe needed for cuda
+  # systemd.services.nvidia-control-devices = {
+  #   wantedBy = ["multi-user.target"];
+  #   serviceConfig.ExecStart = "${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi";
+  # };
+
+  # openGL
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = [pkgs.mesa];
+  };
+  # Load nvidia driver for Xorg and Wayland
+  hardware.nvidia = {
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+      intelBusId = "PCI:7:0:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+    # Modesetting is required.
+    modesetting.enable = true;
+
+    # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
+    powerManagement.enable = false;
+    # Fine-grained power management. Turns off GPU when not in use.
+    # Experimental and only works on modern Nvidia GPUs (Turing or newer).
+    powerManagement.finegrained = false;
+
+    # Use the NVidia open source kernel module (not to be confused with the
+    # independent third-party "nouveau" open source driver).
+    # Support is limited to the Turing and later architectures. Full list of
+    # supported GPUs is at:
+    # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus
+    # Only available from driver 515.43.04+
+    open = false;
+
+    # Enable the Nvidia settings menu,
+    # accessible via `nvidia-settings`.
+    nvidiaSettings = true;
+
+    # Optionally, you may need to select the appropriate driver version for your specific GPU.
+    #package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
+}
+```

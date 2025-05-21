@@ -1,41 +1,56 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authelia: fix cross build
-Date: Wed, 21 May 2025 08:37:43 +0000
-Message-ID: <409335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authelia: fix cross build
+Date: Wed, 21 May 2025 08:37:44 +0000
+Message-ID: <409335.patch.490a00c7d98a@nixpkgs.nixlore.dev>
+In-Reply-To: <409335@nixpkgs.nixlore.dev>
+References: <409335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409335/commits/490a00c7d98adc51c4c41dd5bbe5a3f4845ed6bc
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#308283 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409335
-base-commit: feba52534dd2312b20d9faac46bbf5e9dd13d9fb
+ pkgs/servers/authelia/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+index beea275ace20..1d247e4899cb 100644
+--- a/pkgs/servers/authelia/default.nix
++++ b/pkgs/servers/authelia/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   nodejs,
+   pnpm,
+   fetchFromGitHub,
+@@ -59,15 +60,17 @@ buildGoModule rec {
+   # several tests with networking and several that want chromium
+   doCheck = false;
+ 
+-  postInstall = ''
+-    mkdir -p $out/etc/authelia
+-    cp config.template.yml $out/etc/authelia
+-
+-    installShellCompletion --cmd authelia \
+-      --bash <($out/bin/authelia completion bash) \
+-      --fish <($out/bin/authelia completion fish) \
+-      --zsh <($out/bin/authelia completion zsh)
+-  '';
++  postInstall =
++    ''
++      mkdir -p $out/etc/authelia
++      cp config.template.yml $out/etc/authelia
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd authelia \
++        --bash <($out/bin/authelia completion bash) \
++        --fish <($out/bin/authelia completion fish) \
++        --zsh <($out/bin/authelia completion zsh)
++    '';
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''

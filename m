@@ -1,30 +1,17 @@
-From: "maralorn" <mail@maralorn.de>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/rl-2505: Add deprecation warning for removal of GHC versions.
-Date: Wed, 21 May 2025 18:30:45 +0000
-Message-ID: <409505.patch.fd7165462c81@nixpkgs.nixlore.dev>
-In-Reply-To: <409505@nixpkgs.nixlore.dev>
-References: <409505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] attic-server: don't depend on nix
+Date: Wed, 21 May 2025 18:31:05 +0000
+Message-ID: <409477.r2858754895@nixpkgs.nixlore.dev>
+In-Reply-To: <409477@nixpkgs.nixlore.dev>
+References: <409477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409505/commits/fd7165462c810f1e07366ca930e83d2c5042c229
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409477#pullrequestreview-2858754895
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2505.section.md | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index fb46f6ac04d6..4c741405c117 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -17,6 +17,7 @@
- 
- - The default GHC version has been updated from 9.6 to 9.8.
-   `haskellPackages` also uses Stackage LTS 23 (instead of LTS 22) as a baseline.
-+  We aim to remove the old GHC versions 8.10, 9.0 and 9.2 in the next release in accordance with [the new GHC deprecation policy](https://discourse.nixos.org/t/nixpkgs-ghc-deprecation-policy-user-feedback-necessary/64153).
- 
- - LLVM has been updated from LLVM 16 (on Darwin) and LLVM 18 (on other platforms) to LLVM 19.
-   This introduces some backwards‐incompatible changes; see the [upstream release notes](https://releases.llvm.org/) for details.
+Reviewed-by: aciceri <aciceri@users.noreply.github.com>

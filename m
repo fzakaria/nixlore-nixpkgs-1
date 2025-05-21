@@ -1,36 +1,22 @@
-From: "TheTaoOfSu" <TheTaoOfSu@protonmail.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add thetaoofsu
-Date: Wed, 21 May 2025 15:45:51 +0000
-Message-ID: <409464.patch.6a4ea029e07a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] bootloadhid: init at 0-unstable-2012-12-08
+Date: Wed, 21 May 2025 15:47:30 +0000
+Message-ID: <409464.c2898443292@nixpkgs.nixlore.dev>
 In-Reply-To: <409464@nixpkgs.nixlore.dev>
 References: <409464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409464/commits/6a4ea029e07ac7c81c5508b30933a6fe9cbe3643
-X-GitHub-Login: TheTaoOfSu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409464#issuecomment-2898443292
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed8e18ad6a22122e6b7640a3ee13d85be74c1bbf)
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f74ba0a54804..1d3b785ca488 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22157,6 +22157,12 @@
-     githubId = 6579555;
-     name = "Jeroen Jetten";
-   };
-+  thetaoofsu = {
-+    email = "TheTaoOfSu@protonmail.com";
-+    github = "TheTaoOfSu";
-+    githubId = 45526311;
-+    name = "TheTaoOfSu";
-+  };
-   theuni = {
-     email = "ct@flyingcircus.io";
-     github = "ctheune";
+The PR's base branch is set to master, but 9774 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 595c22cce5205fa070f797b477978e91b123def0
+  git push --force-with-lease
+  ```

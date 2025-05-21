@@ -1,15 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: `proton` (built from source)
-Date: Wed, 21 May 2025 10:02:02 +0000
-Message-ID: <409340.c2897369996@nixpkgs.nixlore.dev>
-In-Reply-To: <409340@nixpkgs.nixlore.dev>
-References: <409340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
+Date: Wed, 21 May 2025 10:08:17 +0000
+Message-ID: <409352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409340#issuecomment-2897369996
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a look at this and it appears that Proton is designed to only build inside a containerized environment like Docker and Podman, and I don't know how feasible it is to patch that out. In theory the Nix sandbox should serve a similar function to Docker and Podman, but it might require a lot of workarounds
+Bot-based backport to `release-25.05`, triggered by a label in #406537.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409352
+base-commit: 6408656bdfc7a86d937aa7147bcf6255b7fd0674

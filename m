@@ -1,17 +1,17 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use wrapGAppsHook3 to provide correct environment for GrandOrgue
-Date: Wed, 21 May 2025 14:57:23 +0000
-Message-ID: <409435.c2898275062@nixpkgs.nixlore.dev>
-In-Reply-To: <409435@nixpkgs.nixlore.dev>
-References: <409435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] python313Packages.lxmf: 0.6.3 -> 0.7.1, python313Packages.rns: 0.9.5 -> 0.9.6
+Date: Wed, 21 May 2025 14:57:24 +0000
+Message-ID: <409437.r2858074622@nixpkgs.nixlore.dev>
+In-Reply-To: <409437@nixpkgs.nixlore.dev>
+References: <409437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409435#issuecomment-2898275062
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409437#pullrequestreview-2858074622
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for redoing the PR and sorry for not getting around to reviewing the first one.
+Approved.
 
-The change looks like the correct thing to do. I don't have non-gtk system at hand to test this, however. It would be great if someone else could give this a quick spin. I'll ask in the matrix channel.
+Reviewed-by: qbit <qbit@users.noreply.github.com>

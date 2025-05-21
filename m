@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iplookup-gtk: 0.4.0 -> 0.4.1
-Date: Wed, 21 May 2025 06:31:03 +0000
-Message-ID: <409296.merged.1747809063@nixpkgs.nixlore.dev>
-In-Reply-To: <409296@nixpkgs.nixlore.dev>
-References: <409296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wastebin: 3.0.0 -> 3.1.0
+Date: Wed, 21 May 2025 06:31:29 +0000
+Message-ID: <409267.c2896758873@nixpkgs.nixlore.dev>
+In-Reply-To: <409267@nixpkgs.nixlore.dev>
+References: <409267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409296
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409267#issuecomment-2896758873
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfc04a08cfd6fb5ea3dcb2b78ee5cfbae65dcdf4.
+@NixOS/nixpkgs-merge-bot merge

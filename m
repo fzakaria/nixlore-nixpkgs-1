@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "henningphan" <henningphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
-Date: Wed, 21 May 2025 18:43:38 +0000
-Message-ID: <391352.c2898900519@nixpkgs.nixlore.dev>
-In-Reply-To: <391352@nixpkgs.nixlore.dev>
-References: <391352@nixpkgs.nixlore.dev>
+Subject: Re: Feat: support providing a secret file to frp service
+Date: Wed, 21 May 2025 20:53:09 +0000
+Message-ID: <391108.c2899205992@nixpkgs.nixlore.dev>
+In-Reply-To: <391108@nixpkgs.nixlore.dev>
+References: <391108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#issuecomment-2898900519
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391108#issuecomment-2899205992
+X-GitHub-Login: henningphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should _really_ figure out why it's leaking there before we just nukeReferences it and hope for the best.
+https://github.com/NixOS/nixpkgs/pull/409546
+
+Turns out you can pass environment file to services, and that frp supports using env values in the config.

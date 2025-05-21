@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kohighlights: init at 2.3.1.0
-Date: Wed, 21 May 2025 15:28:21 +0000
-Message-ID: <402909.c2898380095@nixpkgs.nixlore.dev>
-In-Reply-To: <402909@nixpkgs.nixlore.dev>
-References: <402909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.156 -> 2.173
+Date: Wed, 21 May 2025 17:07:14 +0000
+Message-ID: <402566.rc2100786044@nixpkgs.nixlore.dev>
+In-Reply-To: <402566.rc2098272708@nixpkgs.nixlore.dev>
+References: <402566@nixpkgs.nixlore.dev> <402566.rc2098272708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909#issuecomment-2898380095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402566#discussion_r2100786044
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix b/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
+> @@ -115,6 +125,6 @@ stdenv.mkDerivation rec {
+>        toasteruwu
+>      ];
+>      mainProgram = "ed-odyssey-materials-helper";
+> -    platforms = lib.platforms.linux;
+> +    platforms = [ "x86_64-linux" ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5490
+That does in fact work, thanks!

@@ -1,15 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lan-mouse: No desktop file
-Date: Wed, 21 May 2025 11:32:15 +0000
-Message-ID: <408998.c2897608980@nixpkgs.nixlore.dev>
-In-Reply-To: <408998@nixpkgs.nixlore.dev>
-References: <408998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 2.15.3 -> 2.16.1
+Date: Wed, 21 May 2025 11:32:36 +0000
+Message-ID: <408942.c2897609855@nixpkgs.nixlore.dev>
+In-Reply-To: <408942@nixpkgs.nixlore.dev>
+References: <408942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408998#issuecomment-2897608980
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408942#issuecomment-2897609855
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alienzj keep following emaryn's suggestions instead, they're gold.
+@SuperSandro2000 
+
+Can you run:
+```
+ nix build .#nixosTests.paperless
+```
+?
+
+It seems to fail for me.
+
+Edit:
+
+A rerun fixed the issue. The first run had a failed paperless unit.

@@ -1,33 +1,31 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandoor-recipes: Use correct commons-clause license attribution
-Date: Wed, 21 May 2025 09:04:19 +0000
-Message-ID: <409342.patch.6c8bc83bbb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <409342@nixpkgs.nixlore.dev>
-References: <409342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
+Date: Wed, 21 May 2025 09:04:41 +0000
+Message-ID: <409332.rc2099767907@nixpkgs.nixlore.dev>
+In-Reply-To: <409332.patch.0902abb6a779@nixpkgs.nixlore.dev>
+References: <409332@nixpkgs.nixlore.dev> <409332.patch.0902abb6a779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409342/commits/6c8bc83bbb5cb6d099df55a4b584ab9004fbe044
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2099767907
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the more correct commons-clause license attribution, since
-tandoor-recipes has not been open source for up to four years now.
----
- pkgs/by-name/ta/tandoor-recipes/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+> @@ -333,16 +333,10 @@ let
+> [...]
+> -      ++ lib.singleton (fetchpatch {
+> -        url = "https://github.com/util-linux/util-linux/commit/7dbfe31a83f45d5aef2b508697e9511c569ffbc8.patch";
+> -        hash = "sha256-bJqpZiPli5Pm/XpDA445Ab5jesXrlcnaO6e4V0B3rSw=";
+> -      });
+> -  });
+> +  # TODO (#409339): remove this patch. We had to add it to avoid a mass rebuild
+> +  # for the 25.05 release. Once the staging cycle referenced in the above PR completes,
+> +  # switch back to plain util-linux.
 
-diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
-index d840bc808327..e4a20127fd30 100644
---- a/pkgs/by-name/ta/tandoor-recipes/common.nix
-+++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
-@@ -14,7 +14,7 @@ rec {
-   meta = with lib; {
-     homepage = "https://tandoor.dev/";
-     changelog = "https://github.com/TandoorRecipes/recipes/releases/tag/${version}";
--    license = licenses.agpl3Only;
-+    license = licenses.commons-clause;
-     maintainers = with maintainers; [ jvanbruegge ];
-   };
- }
+nit
+
+```suggestion
+  # switch back to plain util-linuxMinimal.
+```

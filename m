@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: don't modify boot order on bootloader update
-Date: Wed, 21 May 2025 17:47:42 +0000
-Message-ID: <409409.merged.1747849662@nixpkgs.nixlore.dev>
-In-Reply-To: <409409@nixpkgs.nixlore.dev>
-References: <409409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/limine: don't modify boot order on bootloader update
+Date: Wed, 21 May 2025 17:48:20 +0000
+Message-ID: <409491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409409
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95030d7eb31bcba8b01a0d05673e4a508bdc7017.
+Bot-based backport to `release-25.05`, triggered by a label in #409409.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409491
+base-commit: d05317b80ebe8a980d7a868ec3745df071c7246d

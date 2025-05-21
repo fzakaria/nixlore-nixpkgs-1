@@ -1,27 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
-Date: Wed, 21 May 2025 09:08:57 +0000
-Message-ID: <409332.rc2099776802@nixpkgs.nixlore.dev>
-In-Reply-To: <409332.patch.e14de8583028@nixpkgs.nixlore.dev>
-References: <409332@nixpkgs.nixlore.dev> <409332.patch.e14de8583028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python314: add zstd dependency
+Date: Wed, 21 May 2025 09:09:07 +0000
+Message-ID: <409307.c2897197111@nixpkgs.nixlore.dev>
+In-Reply-To: <409307@nixpkgs.nixlore.dev>
+References: <409307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2099776802
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409307#issuecomment-2897197111
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-> @@ -336,7 +336,10 @@ in
->            [
->              gitMinimal
->              openssh
-> -            util-linux
-> +            # TODO (#409339): remove this patch. We had to add it to avoid a mass rebuild
+I'm not that experienced in compiling software yet. When testing the `compression.zstd` import on a GitHub macOS action, it doesn't seem to detect the zstd library. It could be some GitHub workflow weirdness, or something different. There are a few things to notice:
 
-Not sure if I'm missing something, but I think the staging cycle for https://github.com/NixOS/nixpkgs/pull/405952 has to complete to switch back.
-
-```suggestion
-            # TODO (#405952): remove this patch. We had to add it to avoid a mass rebuild
+```
+  /nix/store/bh18spw9agz58x6sycrkpr4piam7jb1d-zstd-1.5.7
+  /nix/store/qh89f5cm8fzy6wbk55wiinbds78v637d-zstd-1.5.7-bin
+  /nix/store/fyy4yv9a6bka5hcxyzpv64wjm5rwlwa7-zstd-1.5.7-dev
+...
+checking for pkg-config... no
+...
+checking for libzstd >= 1.4.5... no
+...
+checking for stdlib extension module _zstd... missing
 ```

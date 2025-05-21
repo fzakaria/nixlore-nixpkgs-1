@@ -1,17 +1,17 @@
-From: "nathanregner" <nathanregner@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnd: fix build with graalvm-ce 24
-Date: Tue, 20 May 2025 23:52:16 +0000
-Message-ID: <407817.c2896081497@nixpkgs.nixlore.dev>
-In-Reply-To: <407817@nixpkgs.nixlore.dev>
-References: <407817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_z3:_4.14.1_=E2=86=92_4.15.0,_z3=5F4=5F14:_drop?=
+Date: Wed, 21 May 2025 00:21:10 +0000
+Message-ID: <407728.c2896117736@nixpkgs.nixlore.dev>
+In-Reply-To: <407728@nixpkgs.nixlore.dev>
+References: <407728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407817#issuecomment-2896081497
-X-GitHub-Login: nathanregner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407728#issuecomment-2896117736
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed it's rather fragile/janky. Another approach I was considering is bypassing the plugin entirely: https://github.com/NixOS/nixpkgs/compare/master...nathanregner:nixpkgs:mvnd-java24-approach-2?expand=1. The patch would probably break on a source update, but at least we can (theoretically) support future versions of graalvm without issue
+It looks like the move from the 4_14 to the z3 folder isn't recorded as a move in git, so the diff is wonky. Mind taking a look at that?
 
-The main reason I didn't go with `graalvmPackages.graalvm-oracle_17` is the unfree license (and therefore lack of a Hydra build). But I'm not opposed to it if that's the preferred approach
+Or is that because we haven't squashed (please do, that may help :)

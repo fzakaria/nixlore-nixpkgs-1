@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorbis-tools: remove patch applied upstream
-Date: Wed, 21 May 2025 16:02:45 +0000
-Message-ID: <408355.c2898491097@nixpkgs.nixlore.dev>
-In-Reply-To: <408355@nixpkgs.nixlore.dev>
-References: <408355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2025-05-18: Python 3.13
+Date: Wed, 21 May 2025 16:04:10 +0000
+Message-ID: <408185.c2898494843@nixpkgs.nixlore.dev>
+In-Reply-To: <408185@nixpkgs.nixlore.dev>
+References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408355#issuecomment-2898491097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185#issuecomment-2898494843
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409468
+https://shells.darmstadt.ccc.de/~hexa/738.html

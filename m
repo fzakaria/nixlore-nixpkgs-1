@@ -1,294 +1,72 @@
-From: "Dev380" <49997896+Dev380@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/nohang: init module
-Date: Wed, 21 May 2025 01:44:14 +0000
-Message-ID: <409254.patch.12c0a7fc520a@nixpkgs.nixlore.dev>
-In-Reply-To: <409254@nixpkgs.nixlore.dev>
-References: <409254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
+Date: Wed, 21 May 2025 01:44:58 +0000
+Message-ID: <409244.rc2099140431@nixpkgs.nixlore.dev>
+In-Reply-To: <409244.rc2099111680@nixpkgs.nixlore.dev>
+References: <409244@nixpkgs.nixlore.dev> <409244.rc2099111680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409254/commits/12c0a7fc520a5f91f147e62fbae4acc5544639c1
-X-GitHub-Login: Dev380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#discussion_r2099140431
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixosTests.nohang: init
+> diff --git a/pkgs/development/python-modules/pymupdf4llm/default.nix b/pkgs/development/python-modules/pymupdf4llm/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> + fetchPypi,
+> + pymupdf
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pymupdf4llm";
+> +  version = "0.0.24";
+> +
 
-These tests are modified from earlyoom's tests. It tries to OOM the test
-VM and then check that nohang's output is as expected. Unlike the
-earlyoom test, we use the default config, so we test for whether the
-signal nohang set was SIGKILL or SIGTERM and adjust the output checking accordingly
+setting `pyproject = true` results in a build error.
 
-nohang: add linked test for the nixos module
+What do you think I should do?
+```
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/kp1a2x3c170n1aa9hs8l52kakxvjh9lw-python3.13-pymupdf4llm-0.0.24.drv^*'
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/qqb8yjnfkqs8q90zih6g7hzm6m5ilbwp-source
+source root is source/pymupdf4llm
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/pymupdf4llm/setup.py"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
 
-nixos/doc/rl-2511: init nohang
+Traceback (most recent call last):
+  File "/nix/store/f061psi4r8c844nk0if3hdkcc6flyh39-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+    ...<4 lines>...
+    )
+pyproject_hooks._impl.BackendUnavailable: Cannot import 'setuptools.build_meta'
 
-nixos/nohang: change option name to configPath
-
-nixos/nohang: use lib.getExe instead of interpolation
-
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
-
-nixos/nohang: use lib.getExe "tail" instead
-
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
-
-nixosTests.nohang: switch to runTest
-
-nixos/nohang: use multiline string for CapabilityBoundingSet in service config
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-nohang: fix whitespace formatting
----
- .../manual/release-notes/rl-2605.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/system/nohang.nix      | 113 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/nohang.nix                        |  56 +++++++++
- pkgs/by-name/no/nohang/package.nix            |   5 +
- 6 files changed, 178 insertions(+)
- create mode 100644 nixos/modules/services/system/nohang.nix
- create mode 100644 nixos/tests/nohang.nix
-
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 63095c936728..91ef22883b4f 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -22,6 +22,8 @@
- 
- - [LibreChat](https://www.librechat.ai/), open-source self-hostable ChatGPT clone with Agents and RAG APIs. Available as [services.librechat](#opt-services.librechat.enable).
- 
-+- [nohang](https://github.com/hakavlad/nohang), a daemon for Linux that prevents out of memory (OOM) situations from affecting system responsiveness. Available as [services.nohang](#opt-services.nohang.enable)
-+
- - [DankMaterialShell](https://danklinux.com), a complete desktop shell for Wayland compositors built with Quickshell. Available as [programs.dms-shell](#opt-programs.dms-shell.enable).
- 
- - [dms-greeter](https://danklinux.com), a modern display manager greeter for DankMaterialShell that works with greetd and supports multiple Wayland compositors. Available as [services.displayManager.dms-greeter](#opt-services.displayManager.dms-greeter.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ed876450bac2..da1a3e66a159 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1530,6 +1530,7 @@
-   ./services/system/localtimed.nix
-   ./services/system/nix-daemon-firewall.nix
-   ./services/system/nix-daemon.nix
-+  ./services/system/nohang.nix
-   ./services/system/nscd.nix
-   ./services/system/nvme-rs.nix
-   ./services/system/saslauthd.nix
-diff --git a/nixos/modules/services/system/nohang.nix b/nixos/modules/services/system/nohang.nix
-new file mode 100644
-index 000000000000..abc8d00f90e7
---- /dev/null
-+++ b/nixos/modules/services/system/nohang.nix
-@@ -0,0 +1,113 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.nohang;
-+
-+  inherit (lib)
-+    literalExpression
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
-+in
-+{
-+  meta = {
-+    maintainers = with lib.maintainers; [ Dev380 ];
-+  };
-+
-+  options.services.nohang = {
-+    enable = mkEnableOption "nohang, a daemon that keeps system responsiveness when Linux is out of memory";
-+
-+    package = mkPackageOption pkgs "nohang" { };
-+
-+    configPath = mkOption {
-+      type = types.either (types.enum [
-+        "basic"
-+        "desktop"
-+      ]) types.path;
-+      default = "desktop";
-+      example = literalExpression "./my-nohang-config.conf";
-+      description = ''
-+        Configuration file to use with nohang. The default and desktop example configurations in the nohang repository
-+        can be used by setting this to "basic" or "desktop" (which is the default). Otherwise, you can set it to the path
-+        of a custom configuration file.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.nohang = {
-+      description = "Sophisticated low memory handler";
-+      documentation = [
-+        "man:nohang(8)"
-+        "https://github.com/hakavlad/nohang"
-+      ];
-+      after = [ "sysinit.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart =
-+          "${lib.getExe cfg.package} --monitor --config "
-+          + (
-+            if cfg.configPath == "basic" then
-+              "${cfg.package}/etc/nohang/nohang.conf"
-+            else if cfg.configPath == "desktop" then
-+              "${cfg.package}/etc/nohang/nohang-desktop.conf"
-+            else
-+              cfg.configPath
-+          );
-+        Slice = "hostcritical.slice";
-+        SyslogIdentifier =
-+          if cfg.configPath == "basic" then
-+            "nohang"
-+          else if cfg.configPath == "desktop" then
-+            "nohang-desktop"
-+          else
-+            "nohang-custom-config";
-+        KillMode = "mixed";
-+        Restart = "always";
-+        RestartSec = 0;
-+
-+        CPUSchedulingResetOnFork = true;
-+        RestrictRealtime = "yes";
-+
-+        TasksMax = 25;
-+        MemoryMax = "100M";
-+        MemorySwapMax = "100M";
-+
-+        UMask = 27;
-+        ProtectSystem = "strict";
-+        ReadWritePaths = "/var/log";
-+        InaccessiblePaths = "/home /root";
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectControlGroups = true;
-+        ProtectHostname = true;
-+        MemoryDenyWriteExecute = "yes";
-+        RestrictNamespaces = "yes";
-+        LockPersonality = "yes";
-+        PrivateTmp = true;
-+        DeviceAllow = "/dev/kmsg rw";
-+        DevicePolicy = "closed";
-+
-+        CapabilityBoundingSet = [
-+          "CAP_KILL"
-+          "CAP_IPC_LOCK"
-+          "CAP_SYS_PTRACE"
-+          "CAP_DAC_READ_SEARCH"
-+          "CAP_DAC_OVERRIDE"
-+          "CAP_AUDIT_WRITE"
-+          "CAP_SETUID"
-+          "CAP_SETGID"
-+          "CAP_SYS_RESOURCE"
-+          "CAP_SYSLOG"
-+        ];
-+      };
-+    };
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0cc6942f10db..36cd4a2ab0ff 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1105,6 +1105,7 @@ in
-   nixpkgs = pkgs.callPackage ../modules/misc/nixpkgs/test.nix { inherit evalMinimalConfig; };
-   nixseparatedebuginfod2 = runTest ./nixseparatedebuginfod2.nix;
-   node-red = runTest ./node-red.nix;
-+  nohang = runTest ./nohang.nix;
-   nomad = runTest ./nomad.nix;
-   nominatim = runTest ./nominatim.nix;
-   non-default-filesystems = handleTest ./non-default-filesystems.nix { };
-diff --git a/nixos/tests/nohang.nix b/nixos/tests/nohang.nix
-new file mode 100644
-index 000000000000..8b7c4ec0ca15
---- /dev/null
-+++ b/nixos/tests/nohang.nix
-@@ -0,0 +1,56 @@
-+# The following was modified from ./earlyoom.nix
-+{ lib, pkgs, ... }:
-+{
-+  name = "nohang";
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      Dev380
-+    ];
-+  };
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      # Limit VM resource usage.
-+      virtualisation.memorySize = 1024;
-+
-+      services.nohang.enable = true;
-+      # disable other oom killers just in case
-+      systemd.oomd.enable = false;
-+
-+      systemd.services.testbloat = {
-+        description = "Create a lot of memory pressure";
-+        serviceConfig = {
-+          ExecStart = "${lib.getExe' pkgs.coreutils "tail"} /dev/zero";
-+        };
-+      };
-+    };
-+
-+  # SIGTERM may be given so tail /dev/zero may or may not succeed
-+  # The output will have have something like "Sending SIGTERM to /nix/store/87fc"
-+  # with the truncated path so we'll check for that in the test
-+  testScript = ''
-+    machine.wait_for_unit("nohang.service")
-+
-+    with subtest("nohang should kill the bad service"):
-+        machine.execute("systemctl start --wait testbloat.service")
-+        signal_type = None
-+        match machine.get_unit_info("testbloat.service")["Result"]:
-+          case "signal":
-+            signal_type = "SIGKILL"
-+          case "success":
-+            signal_type = "SIGTERM"
-+        output = machine.succeed('journalctl -u nohang.service -b0')
-+
-+        if not f'[ OK ] Sending {signal_type}' in output:
-+          raise Exception(f"'[ OK ] Sending {signal_type}' not in output")
-+        if not 'The victim' in output:
-+          raise Exception("'The victim' not in output")
-+        if not 'Memory status after implementing a corrective action:' in output:
-+          raise Exception("'Memory status after implementing a corrective action:' not in output")
-+        if not 'FINISHING implement_corrective_action()' in output:
-+          raise Exception("'FINISHING implement_corrective_action()' not in output")
-+        if not f"{signal_type} to {'${pkgs.coreutils}'[:len('/nix/store/1234')]}: 1" in output:
-+          raise Exception(f"'{signal_type} to {'${pkgs.coreutils}'[:len('/nix/store/1234')]}: 1' not in output")
-+  '';
-+}
-diff --git a/pkgs/by-name/no/nohang/package.nix b/pkgs/by-name/no/nohang/package.nix
-index 08c6a2e99ccf..846a644bd6ab 100644
---- a/pkgs/by-name/no/nohang/package.nix
-+++ b/pkgs/by-name/no/nohang/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  nixosTests,
-   fetchFromGitHub,
-   python3,
-   sudo,
-@@ -39,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "SYSTEMDUNITDIR=/lib/systemd/system"
-   ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) nohang;
-+  };
-+
-   meta = {
-     homepage = "https://github.com/hakavlad/nohang";
-     description = "Sophisticated low memory handler for Linux";
+ERROR Backend 'setuptools.build_meta:__legacy__' is not available.
+```

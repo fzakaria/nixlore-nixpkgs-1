@@ -1,47 +1,73 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brscan5: use udevCheckHook and fix permissions of udev rules file
-Date: Wed, 21 May 2025 09:20:52 +0000
-Message-ID: <409344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brscan5: use udevCheckHook and fix permissions of udev rules file
+Date: Wed, 21 May 2025 09:20:53 +0000
+Message-ID: <409344.patch.6035e60b1c62@nixpkgs.nixlore.dev>
+In-Reply-To: <409344@nixpkgs.nixlore.dev>
+References: <409344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409344/commits/6035e60b1c62fbef571e72c27ea1ecd8ab0ca117
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/brscan5.nix             | 4 ----
+ pkgs/by-name/br/brscan5/package.nix | 7 ++++++-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409344
-base-commit: 7c0145afedbfc327e1cb1f2c40f8ca55ee31479f
+diff --git a/nixos/tests/brscan5.nix b/nixos/tests/brscan5.nix
+index ba1916e27d26..f61228bac41e 100644
+--- a/nixos/tests/brscan5.nix
++++ b/nixos/tests/brscan5.nix
+@@ -48,10 +48,6 @@ import ./make-test-python.nix (
+       print(scanimage)
+       assert """device `brother5:net1;dev0' is a Brother b ADS-1200""" in scanimage
+       assert """device `brother5:net1;dev1' is a Brother a ADS-1200""" in scanimage
+-
+-      # Confirm systemd-udevd no longer logs errors about SYSFS
+-      logs = machine.succeed('journalctl --unit systemd-udevd')
+-      assert "Invalid key 'SYSFS'" not in logs
+     '';
+   }
+ )
+diff --git a/pkgs/by-name/br/brscan5/package.nix b/pkgs/by-name/br/brscan5/package.nix
+index 01a36caff2ab..688d12caa454 100644
+--- a/pkgs/by-name/br/brscan5/package.nix
++++ b/pkgs/by-name/br/brscan5/package.nix
+@@ -9,6 +9,7 @@
+   glib,
+   libredirect,
+   nixosTests,
++  udevCheckHook,
+ }:
+ let
+   myPatchElf = file: ''
+@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     makeWrapper
+     patchelf
++    udevCheckHook
+   ];
+   buildInputs = [
+     libusb1
+@@ -114,7 +116,7 @@ stdenv.mkDerivation rec {
+     echo "brother5" > $out/etc/sane.d/dll.d/brother5.conf
+ 
+     mkdir -p $out/etc/udev/rules.d
+-    cp -p $PATH_TO_BRSCAN5/udev-rules/NN-brother-mfp-brscan5-1.0.2-2.rules \
++    install -m 0444 $PATH_TO_BRSCAN5/udev-rules/NN-brother-mfp-brscan5-1.0.2-2.rules \
+       $out/etc/udev/rules.d/49-brother-mfp-brscan5-1.0.2-2.rules
+ 
+     ETCDIR=$out/etc/opt/brother/scanner/brscan5
+@@ -124,6 +126,9 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  # We want to run the udevCheckHook
++  doInstallCheck = true;
++
+   dontPatchELF = true;
+ 
+   passthru.tests = { inherit (nixosTests) brscan5; };

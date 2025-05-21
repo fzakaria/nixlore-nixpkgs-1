@@ -1,59 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
-Date: Wed, 21 May 2025 12:13:58 +0000
-Message-ID: <409363.c2897732853@nixpkgs.nixlore.dev>
-In-Reply-To: <409363@nixpkgs.nixlore.dev>
-References: <409363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ocamlPackages.readline: 0.1 -> 0.2
+Date: Wed, 21 May 2025 12:14:00 +0000
+Message-ID: <409391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409363#issuecomment-2897732853
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #409058.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409363`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-datasync
-- python312Packages.mypy-boto3-datasync.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-inspector2
-- python312Packages.mypy-boto3-inspector2.dist
-- python312Packages.mypy-boto3-oam
-- python312Packages.mypy-boto3-oam.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-datasync
-- python313Packages.mypy-boto3-datasync.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-glue.dist
-- python313Packages.mypy-boto3-inspector2
-- python313Packages.mypy-boto3-inspector2.dist
-- python313Packages.mypy-boto3-oam
-- python313Packages.mypy-boto3-oam.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/409391
+base-commit: cd2812de55cf87df88a9e09bf3be1ce63d50c1a6

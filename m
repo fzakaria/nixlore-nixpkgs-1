@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astc-encoder: 5.2.0 -> 5.3.0
-Date: Wed, 21 May 2025 15:06:26 +0000
-Message-ID: <409449.patch.49761d4d728a@nixpkgs.nixlore.dev>
-In-Reply-To: <409449@nixpkgs.nixlore.dev>
-References: <409449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: init at 1.0.0
+Date: Wed, 21 May 2025 15:07:09 +0000
+Message-ID: <409440.r2858109108@nixpkgs.nixlore.dev>
+In-Reply-To: <409440@nixpkgs.nixlore.dev>
+References: <409440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409449/commits/49761d4d728ae61c5c1d5951fc4152a2e02a887d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409440#pullrequestreview-2858109108
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astc-encoder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/as/astc-encoder/package.nix b/pkgs/by-name/as/astc-encoder/package.nix
-index 5ea47e927550..71af59c5fea8 100644
---- a/pkgs/by-name/as/astc-encoder/package.nix
-+++ b/pkgs/by-name/as/astc-encoder/package.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "astc-encoder";
--  version = "5.2.0";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ARM-software";
-     repo = "astc-encoder";
-     rev = version;
--    sha256 = "sha256-rCyi5Nla2IXsLD+rLMTN1h3B9umlNN0epZmPi/IFHPQ=";
-+    sha256 = "sha256-15fX+3wzDoVzvQAhneeGajMsFXqSwmYtlsi3qrNFNus=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+One last nit, LGTM after.

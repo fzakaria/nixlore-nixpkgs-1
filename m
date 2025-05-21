@@ -1,124 +1,60 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "itpropro" <itpropro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello: 2.12.1 -> 2.12.2
-Date: Wed, 21 May 2025 18:19:27 +0000
-Message-ID: <409463.c2898843710@nixpkgs.nixlore.dev>
-In-Reply-To: <409463@nixpkgs.nixlore.dev>
-References: <409463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zed-editor_0.186.9_=E2=86=92_0.187.4?=
+Date: Wed, 21 May 2025 18:21:41 +0000
+Message-ID: <409502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409463#issuecomment-2898843710
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409502
+X-GitHub-Login: itpropro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 409463`
+### Package name
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15169381638
+zed-editor
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :fast_forward: 1 package marked as broken and skipped:
+0.187.4
 
-- tests.hardeningFlags-clang.stackClashProtectionExplicitEnabled
+### Nixpkgs version
 
-  :x: 1 package failed to build:
+unstable
 
-- tests.checkpointBuildTools
+### Changelog
 
-  :white_check_mark: 19 packages built:
+_No response_
 
-- hello (tests.config.allowPkgsInPermittedInsecurePackages)
-- tests.devShellTools.nixos
-- tests.devShellTools.unstructuredDerivationInputEnv
-- tests.devShellTools.valueToString
-- tests.hardeningFlags-clang.stackClashProtectionExplicitDisabled
-- tests.hardeningFlags-clang.stackClashProtectionStdenvUnsupp
-- tests.hardeningFlags.stackClashProtectionExplicitDisabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitDisabled)
-- tests.hardeningFlags.stackClashProtectionExplicitEnabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitEnabled)
-- tests.hardeningFlags.stackClashProtectionStdenvUnsupp (tests.hardeningFlags-gcc.stackClashProtectionStdenvUnsupp)
-- tests.pkgs-lib
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.testers.testBuildFailure.helloDoesNotFail
-- tests.trivial-builders.concat
-- tests.trivial-builders.linkFarm
-- tests.trivial-builders.references
-- tests.trivial-builders.writeClosure-union
-- tests.trivial-builders.writeShellApplication
-- tests.trivial-builders.writeStringReferencesToFile
+### Additional context
+
+https://github.com/zed-industries/zed/releases/tag/v0.187.4
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :x: 7 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- tests.checkpointBuildTools
-- tests.devShellTools.nixos
-- tests.hardeningFlags-clang.pacRetExplicitEnabled
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- tests.trivial-builders.writeShellApplication
 
-  :white_check_mark: 14 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- hello (tests.config.allowPkgsInPermittedInsecurePackages)
-- tests.devShellTools.unstructuredDerivationInputEnv
-- tests.devShellTools.valueToString
-- tests.hardeningFlags-clang.allExplicitDisabledPacRet
-- tests.hardeningFlags-clang.pacRetExplicitDisabled
-- tests.hardeningFlags.allExplicitDisabledPacRet (tests.hardeningFlags-gcc.allExplicitDisabledPacRet)
-- tests.hardeningFlags.pacRetExplicitDisabled (tests.hardeningFlags-gcc.pacRetExplicitDisabled)
-- tests.hardeningFlags.pacRetExplicitEnabled (tests.hardeningFlags-gcc.pacRetExplicitEnabled)
-- tests.pkgs-lib
-- tests.testers.testBuildFailure.helloDoesNotFail
-- tests.trivial-builders.concat
-- tests.trivial-builders.linkFarm
-- tests.trivial-builders.writeClosure-union
-- tests.trivial-builders.writeStringReferencesToFile
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- tests.checkpointBuildTools
-
-  :white_check_mark: 10 packages built:
-
-- hello (tests.config.allowPkgsInPermittedInsecurePackages)
-- tests.devShellTools.unstructuredDerivationInputEnv
-- tests.devShellTools.valueToString
-- tests.pkgs-lib
-- tests.testers.testBuildFailure.helloDoesNotFail
-- tests.trivial-builders.concat
-- tests.trivial-builders.linkFarm
-- tests.trivial-builders.writeClosure-union
-- tests.trivial-builders.writeShellApplication
-- tests.trivial-builders.writeStringReferencesToFile
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- tests.checkpointBuildTools
-
-  :white_check_mark: 10 packages built:
-
-- hello (tests.config.allowPkgsInPermittedInsecurePackages)
-- tests.devShellTools.unstructuredDerivationInputEnv
-- tests.devShellTools.valueToString
-- tests.pkgs-lib
-- tests.testers.testBuildFailure.helloDoesNotFail
-- tests.trivial-builders.concat
-- tests.trivial-builders.linkFarm
-- tests.trivial-builders.writeClosure-union
-- tests.trivial-builders.writeShellApplication
-- tests.trivial-builders.writeStringReferencesToFile
+GitHub: https://github.com/NixOS/nixpkgs/issues/409502

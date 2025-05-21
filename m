@@ -1,25 +1,25 @@
 From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.luna-usb: 0.1.3 -> 0.2.0
-Date: Wed, 21 May 2025 06:55:44 +0000
-Message-ID: <409309.patch.f40fdc43f53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.luna-soc: 0.2.2 -> 0.3.2
+Date: Wed, 21 May 2025 06:55:45 +0000
+Message-ID: <409309.patch.ed96ad9101a0@nixpkgs.nixlore.dev>
 In-Reply-To: <409309@nixpkgs.nixlore.dev>
 References: <409309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309/commits/f40fdc43f53b68b367e61b7bf7a152910940cf83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309/commits/ed96ad9101a0e3e74dcde8fd8bf81520c0a33b25
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/luna-usb/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/luna-soc/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/luna-usb/default.nix b/pkgs/development/python-modules/luna-usb/default.nix
-index 4469dea12b5d..7d4da8148302 100644
---- a/pkgs/development/python-modules/luna-usb/default.nix
-+++ b/pkgs/development/python-modules/luna-usb/default.nix
+diff --git a/pkgs/development/python-modules/luna-soc/default.nix b/pkgs/development/python-modules/luna-soc/default.nix
+index abfccc8e8f83..6501a47440c0 100644
+--- a/pkgs/development/python-modules/luna-soc/default.nix
++++ b/pkgs/development/python-modules/luna-soc/default.nix
 @@ -2,7 +2,6 @@
    lib,
    fetchFromGitHub,
@@ -28,28 +28,21 @@ index 4469dea12b5d..7d4da8148302 100644
  
    # build-system
    setuptools,
-@@ -21,15 +20,14 @@
- }:
+@@ -13,15 +12,14 @@
+ 
  buildPythonPackage rec {
-   pname = "luna-usb";
--  version = "0.1.3";
-+  version = "0.2.0";
+   pname = "luna-soc";
+-  version = "0.2.2";
++  version = "0.3.2";
    pyproject = true;
 -  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "greatscottgadgets";
-     repo = "luna";
+     repo = "luna-soc";
      tag = version;
--    hash = "sha256-BKFfEkhgOH0lYfkAE94h27pb+T/uJxKFmMeVJI9I3qg=";
-+    hash = "sha256-SVpAPq77IH2/2WZrc25j7q6qTMW2ToPY5lYQcYUlJfs=";
+-    hash = "sha256-fP2Pg0H/Aj3nFP0WG1yZjfZMqLutLwmibTohWUbgG34=";
++    hash = "sha256-Rks1wC0CR5FSu4TrE1thzolT3QBd0yh7q+SxZ1U+pB4=";
    };
  
    postPatch = ''
-@@ -70,6 +68,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/greatscottgadgets/luna";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ carlossless ];
--    broken = lib.versionAtLeast amaranth.version "0.5";
-   };
- }

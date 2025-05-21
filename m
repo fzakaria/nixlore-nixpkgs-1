@@ -1,22 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.13.7 -> 0.13.8
-Date: Wed, 21 May 2025 15:37:37 +0000
-Message-ID: <409453.rc2100606070@nixpkgs.nixlore.dev>
-In-Reply-To: <409453.patch.8d1cfe297807@nixpkgs.nixlore.dev>
-References: <409453@nixpkgs.nixlore.dev> <409453.patch.8d1cfe297807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 15:40:14 +0000
+Message-ID: <409314.c2898418537@nixpkgs.nixlore.dev>
+In-Reply-To: <409314@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409453#discussion_r2100606070
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#issuecomment-2898418537
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
-> @@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    };
->  
->    meta = {
-> -    changelog = "https://github.com/Enter-tainer/typstyle/blob/v${finalAttrs.version}/CHANGELOG.md";
+> > Interesting. I'm curious, what are module documentations supposed to contain in general? and what would you consider as a line to draw for users to figure out how to use the application, themselves?
+> 
+> Usually it's a minimal ready to use nix snippet with explanations to get the service working, e.g. see https://nixos.org/manual/nixos/stable/#module-services-gotosocial
 
-Is this really necessary to change?
+I see. Well, the issue here is that we'd have to keep both the config in the test and the one in the doc up-to-date. In [NGIpkgs](https://github.com/ngi-nix/ngipkgs/), we have the notion of [examples](https://github.com/ngi-nix/ngipkgs/blob/52c0b887994e3f497ef21878ccfc2c7b8b292d5c/projects/Cryptpad/demo.nix) which are fed to [tests](https://github.com/ngi-nix/ngipkgs/blob/52c0b887994e3f497ef21878ccfc2c7b8b292d5c/projects/Cryptpad/demo-test.nix) and also rendered in [the documentation](https://ngi.nixos.org/project/Cryptpad/).
+
+If we're gonna document the service configuration, I think it would be ideal if we do it in a way that it's always tested and automatically updated.

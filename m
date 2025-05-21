@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sectxt: 0.9.6 -> 0.9.7
-Date: Wed, 21 May 2025 00:04:25 +0000
-Message-ID: <408512.merged.1747785865@nixpkgs.nixlore.dev>
-In-Reply-To: <408512@nixpkgs.nixlore.dev>
-References: <408512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.synapse-http-antispam: 0.3.0 -> 0.4.0
+Date: Wed, 21 May 2025 00:05:15 +0000
+Message-ID: <408505.r2855858033@nixpkgs.nixlore.dev>
+In-Reply-To: <408505@nixpkgs.nixlore.dev>
+References: <408505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408505#pullrequestreview-2855858033
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d554d509f16de87c571c4c2b4f64e559d89904db.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

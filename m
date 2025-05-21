@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_msi-ec_0-unstable-2024-11-04_=E2=86=92_0-un?= =?utf-8?q?stable-2025-05-xx?=
-Date: Wed, 21 May 2025 08:55:00 +0000
-Message-ID: <408040.closed.1747817700@nixpkgs.nixlore.dev>
-In-Reply-To: <408040@nixpkgs.nixlore.dev>
-References: <408040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-ai: init at v0.0.9
+Date: Wed, 21 May 2025 12:42:48 +0000
+Message-ID: <408030.r2857558561@nixpkgs.nixlore.dev>
+In-Reply-To: <408030@nixpkgs.nixlore.dev>
+References: <408030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408040
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030#pullrequestreview-2857558561
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the contribution! The package works fine; I'll approve this PR once the suggestions get in.

@@ -1,48 +1,71 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hs-pkpass: unbreak
-Date: Wed, 21 May 2025 01:37:21 +0000
-Message-ID: <409250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hs-pkpass: unbreak
+Date: Wed, 21 May 2025 01:37:22 +0000
+Message-ID: <409250.patch.ae58cc7b0eb2@nixpkgs.nixlore.dev>
+In-Reply-To: <409250@nixpkgs.nixlore.dev>
+References: <409250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409250/commits/ae58cc7b0eb2b2eb1f39ea047a8910db9b4f10dc
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This patch fixes hs-pkpass, a very useful library, which sadly has not been updated since 2012
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix      | 15 +++++++++++++++
+ .../transitive-broken.yaml                        |  1 -
+ .../haskell-modules/hackage-packages.nix          |  1 -
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409250
-base-commit: c19fbb594dd6dcb77889c07f1620ec2655e66e89
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 54c180398aab..e8088c6c3b88 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3269,6 +3269,21 @@ self: super:
+ 
+   # 2025-5-15: Too strict bounds on base <4.19, see: https://github.com/zachjs/sv2v/issues/317
+   sv2v = doJailbreak super.sv2v;
++
++  # 2025-05-20: Latest release was in 2012 and still depends on filesystem-conduit
++  hs-pkpass = lib.pipe super.hs-pkpass [
++    (overrideSrc {
++      version = "unstable-2023-03-07";
++      src = pkgs.fetchFromGitHub {
++        owner = "digitallyinduced";
++        repo = "hs-pkpass";
++        rev = "f829f3e3e287e462caaed154390426680f902a45";
++        hash = "sha256-X2HAkvuOqwd1HgF3wxai8VRVuI1j5usXxviZ9ocm5us=";
++      };
++    })
++    (pkg: pkg.overrideScope (_: _: { filesystem-conduit = null; }))
++    (addBuildDepend super.conduit-extra)
++  ];
+ }
+ // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index e50a2361a3db..2002761e1ea2 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -1612,7 +1612,6 @@ dont-distribute-packages:
+  - hs-functors
+  - hs-gen-iface
+  - hs-ix
+- - hs-pkpass
+  - hs-profunctors
+  - hs-sdl-term-emulator
+  - hs2ats
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index d464ec9963a4..1465334820e4 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -346223,7 +346223,6 @@ self: {
+       ];
+       description = "A library for Passbook pass creation & signing";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       maintainers = [ lib.maintainers.mpscholten ];
+     }
+   ) { };

@@ -2,21 +2,14 @@ From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/glance: glance-start-pre: install: invalid user 'glance'
 Date: Wed, 21 May 2025 15:04:07 +0000
-Message-ID: <409348.c2898298128@nixpkgs.nixlore.dev>
+Message-ID: <409348.closed.1747839847@nixpkgs.nixlore.dev>
 In-Reply-To: <409348@nixpkgs.nixlore.dev>
 References: <409348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409348#issuecomment-2898298128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409348
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried to deploy the configuration to the same machine again but it didn't fail and deployed successfully.
-
-Maybe it's because on the first attempt to apply the change systemd created the missing user and on the second attempt change application did not fail due to the rollback after the first change application attempt leaving the trace of the missing user behind.
-
-I have no idea if that is what actually happened but sounds plausible.
-
-I guess I can't keep this issue open when I can't even reproduce the issue myself.
-But when you have time please check what could be the cause of this non-atomic NixOS behavior.
+Closed.

@@ -1,19 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.9.2 -> 1.10.0
-Date: Wed, 21 May 2025 16:32:32 +0000
-Message-ID: <407255.r2858447031@nixpkgs.nixlore.dev>
-In-Reply-To: <407255@nixpkgs.nixlore.dev>
-References: <407255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet: may 2025 releases
+Date: Wed, 21 May 2025 17:55:31 +0000
+Message-ID: <407447.c2898784052@nixpkgs.nixlore.dev>
+In-Reply-To: <407447@nixpkgs.nixlore.dev>
+References: <407447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407255#pullrequestreview-2858447031
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407447#issuecomment-2898784052
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There's something wrong with the hashes for some packages, at least on darwin.
 
-Diff LGTM
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I gave up waiting for upstream to respond and just replaced the hashes with what's available on the server.  Seems to be an ongoing issue for them.

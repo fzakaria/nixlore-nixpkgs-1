@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 2.0.0-build4 -> 2.0.1
-Date: Wed, 21 May 2025 00:19:26 +0000
-Message-ID: <408755.merged.1747786766@nixpkgs.nixlore.dev>
-In-Reply-To: <408755@nixpkgs.nixlore.dev>
-References: <408755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.172.1 -> 2.173.0
+Date: Wed, 21 May 2025 00:20:02 +0000
+Message-ID: <408731.r2855871764@nixpkgs.nixlore.dev>
+In-Reply-To: <408731@nixpkgs.nixlore.dev>
+References: <408731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408731#pullrequestreview-2855871764
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35505d402d23027a7504a91c6656b51e09c9e9a3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

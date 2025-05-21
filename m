@@ -1,15 +1,31 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] better-control: init at 6.11.6
-Date: Wed, 21 May 2025 07:20:21 +0000
-Message-ID: <409305.closed.1747812021@nixpkgs.nixlore.dev>
-In-Reply-To: <409305@nixpkgs.nixlore.dev>
-References: <409305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1381 -> 3.0.1383
+Date: Wed, 21 May 2025 07:23:36 +0000
+Message-ID: <409202.c2896883959@nixpkgs.nixlore.dev>
+In-Reply-To: <409202@nixpkgs.nixlore.dev>
+References: <409202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409305
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409202#issuecomment-2896883959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409202`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

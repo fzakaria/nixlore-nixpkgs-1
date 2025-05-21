@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] kdePackages: Frameworks 6.14 -> 6.15, Plasma 6.3.5 -> 6.4
-Date: Wed, 21 May 2025 13:53:52 +0000
-Message-ID: <407400.rc2100362617@nixpkgs.nixlore.dev>
-In-Reply-To: <407400.rc2100136232@nixpkgs.nixlore.dev>
-References: <407400@nixpkgs.nixlore.dev> <407400.rc2100136232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
+Date: Wed, 21 May 2025 14:00:27 +0000
+Message-ID: <407553.rc2100377907@nixpkgs.nixlore.dev>
+In-Reply-To: <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
+References: <407553@nixpkgs.nixlore.dev> <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400#discussion_r2100362617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100377907
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-> @@ -110,6 +110,7 @@ in
->  
->            # Core Plasma parts
->            kwin
-> +          kwin-x11
+> diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
+> @@ -34,28 +35,48 @@ buildGoModule rec {
+> [...]
+> +    go test -v ./internal/domain/... ./pkg/vector/... ./internal/repository/...
+> +
+> +    runHook postCheck
+> +  '';
+> +
+>    postInstall = ''
+> -    wrapProgram $out/bin/rlama \
+> +    makeBinaryWrapper $out/bin/rlama $out/bin/rlama.wrapped \
 
-So we could move that to optional, could we?
+There's no need to modify this line

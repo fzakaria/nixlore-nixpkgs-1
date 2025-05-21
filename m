@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-25.05] pygame{,-ce}: migrate to sdl2-compat; SDL2_classic: drop
-Date: Wed, 21 May 2025 18:22:25 +0000
-Message-ID: <409503.c2898850519@nixpkgs.nixlore.dev>
-In-Reply-To: <409503@nixpkgs.nixlore.dev>
-References: <409503@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wrangler:_3.80.1_=E2=86=92_4.16.0?=
+Date: Wed, 21 May 2025 18:23:31 +0000
+Message-ID: <409499.c2898853474@nixpkgs.nixlore.dev>
+In-Reply-To: <409499@nixpkgs.nixlore.dev>
+References: <409499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409503#issuecomment-2898850519
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409499#issuecomment-2898853474
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed to backport https://github.com/NixOS/nixpkgs/pull/409013
+oh bruh didnt see the old one got updated, closing.

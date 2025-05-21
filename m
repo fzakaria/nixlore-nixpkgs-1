@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitecpp: 3.3.2 -> 3.3.3
-Date: Wed, 21 May 2025 09:19:47 +0000
-Message-ID: <409190.merged.1747819187@nixpkgs.nixlore.dev>
-In-Reply-To: <409190@nixpkgs.nixlore.dev>
-References: <409190@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: LANGUAGE is not processed properly
+Date: Wed, 21 May 2025 09:19:51 +0000
+Message-ID: <409306.c2897230864@nixpkgs.nixlore.dev>
+In-Reply-To: <409306@nixpkgs.nixlore.dev>
+References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409190
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897230864
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c0145afedbfc327e1cb1f2c40f8ca55ee31479f.
+I would add an assertion that `i18n.extraLocaleSettings.LANGUAGE‌` is not set. For NixOS 25.05 (where no breaking changes are allowed at this point) reverting that commit sounds good.

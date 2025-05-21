@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reddit-tui: 0.3.6 -> 0.3.8
-Date: Wed, 21 May 2025 12:07:07 +0000
-Message-ID: <409389.r2857457948@nixpkgs.nixlore.dev>
-In-Reply-To: <409389@nixpkgs.nixlore.dev>
-References: <409389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 12:07:10 +0000
+Message-ID: <409314.rc2100121321@nixpkgs.nixlore.dev>
+In-Reply-To: <409314.rc2099852199@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev> <409314.rc2099852199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409389#pullrequestreview-2857457948
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#discussion_r2100121321
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -67,6 +67,22 @@ in
+> [...]
+> +                defaultText = lib.literalExpression ''
+> +                  "''${config.services.omnom.dataDir}/templates"
+> +                '';
+> +                description = "Where templates are stored.";
+> +              };
+> +              static_dir = lib.mkOption {
+> +                type = lib.types.path;
+> +                default = "${cfg.dataDir}/static";
 
-Diff LGTM.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+That's horrifying

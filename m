@@ -1,52 +1,455 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.186.9 -> 0.187.6
-Date: Wed, 21 May 2025 20:32:40 +0000
-Message-ID: <409539.patch.a91b85443ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <409539@nixpkgs.nixlore.dev>
-References: <409539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nltk-data: make searchable, add all downloadables
+Date: Wed, 21 May 2025 20:33:40 +0000
+Message-ID: <409482.c2899165543@nixpkgs.nixlore.dev>
+In-Reply-To: <409482@nixpkgs.nixlore.dev>
+References: <409482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409539/commits/a91b85443ca96a1a0be3c76eda7c940e4454feee
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409482#issuecomment-2899165543
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zed-industries/zed/compare/v0.186.9...v0.187.6
+## `nixpkgs-review` result
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.187.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409482`
+
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 5417fbc18484..71171c8a6106 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.186.9";
-+  version = "0.187.6";
- 
-   outputs =
-     [ "out" ]
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z3QHD1EfJfhgLZwUv805RHCEKiBm1wCpJG1GAS9OJgE=";
-+    hash = "sha256-aib6RJPkNQQmK+zVfNvf/LwfKuloj6xHN4tT8p0yPZo=";
-   };
- 
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qGHUO25a2288hp4+DcQJabauOVGYn7CXtDqWGB6diO8=";
-+  cargoHash = "sha256-fIOgakr2Wni8BJB7VD63worcHEwnL0WKI88kjJ4YTMg=";
- 
-   nativeBuildInputs =
-     [
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 206 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- mealie
+- mealie.dist
+- nltk-data.abc
+- nltk-data.alpino
+- nltk-data.averaged-perceptron-tagger
+- nltk-data.averaged-perceptron-tagger-eng
+- nltk-data.averaged-perceptron-tagger-ru
+- nltk-data.averaged-perceptron-tagger-rus
+- nltk-data.basque-grammars
+- nltk-data.bcp47
+- nltk-data.biocreative-ppi
+- nltk-data.bllip-wsj-no-aux
+- nltk-data.book-grammars
+- nltk-data.brown
+- nltk-data.brown-tei
+- nltk-data.cess-cat
+- nltk-data.cess-esp
+- nltk-data.chat80
+- nltk-data.city-database
+- nltk-data.cmudict
+- nltk-data.comparative-sentences
+- nltk-data.comtrans
+- nltk-data.conll2000
+- nltk-data.conll2002
+- nltk-data.conll2007
+- nltk-data.crubadan
+- nltk-data.dependency-treebank
+- nltk-data.dolch
+- nltk-data.europarl-raw
+- nltk-data.extended-omw
+- nltk-data.floresta
+- nltk-data.framenet-v15
+- nltk-data.framenet-v17
+- nltk-data.gazetteers
+- nltk-data.genesis
+- nltk-data.gutenberg
+- nltk-data.ieer
+- nltk-data.inaugural
+- nltk-data.indian
+- nltk-data.jeita
+- nltk-data.kimmo
+- nltk-data.knbc
+- nltk-data.large-grammars
+- nltk-data.lin-thesaurus
+- nltk-data.mac-morpho
+- nltk-data.machado
+- nltk-data.masc-tagged
+- nltk-data.maxent-ne-chunker
+- nltk-data.maxent-ne-chunker-tab
+- nltk-data.maxent-treebank-pos-tagger
+- nltk-data.maxent-treebank-pos-tagger-tab
+- nltk-data.moses-sample
+- nltk-data.movie-reviews
+- nltk-data.mte-teip5
+- nltk-data.mwa-ppdb
+- nltk-data.names
+- nltk-data.nombank-1-0
+- nltk-data.nonbreaking-prefixes
+- nltk-data.nps-chat
+- nltk-data.omw
+- nltk-data.omw-1-4
+- nltk-data.opinion-lexicon
+- nltk-data.panlex-swadesh
+- nltk-data.paradigms
+- nltk-data.pe08
+- nltk-data.perluniprops
+- nltk-data.pil
+- nltk-data.pl196x
+- nltk-data.porter-test
+- nltk-data.ppattach
+- nltk-data.problem-reports
+- nltk-data.product-reviews-1
+- nltk-data.product-reviews-2
+- nltk-data.propbank
+- nltk-data.pros-cons
+- nltk-data.ptb
+- nltk-data.punkt
+- nltk-data.punkt-tab
+- nltk-data.qc
+- nltk-data.reuters
+- nltk-data.rslp
+- nltk-data.rte
+- nltk-data.sample-grammars
+- nltk-data.semcor
+- nltk-data.senseval
+- nltk-data.sentence-polarity
+- nltk-data.sentiwordnet
+- nltk-data.shakespeare
+- nltk-data.sinica-treebank
+- nltk-data.smultron
+- nltk-data.snowball-data
+- nltk-data.spanish-grammars
+- nltk-data.state-union
+- nltk-data.stopwords
+- nltk-data.subjectivity
+- nltk-data.swadesh
+- nltk-data.switchboard
+- nltk-data.tagsets-json
+- nltk-data.timit
+- nltk-data.toolbox
+- nltk-data.treebank
+- nltk-data.twitter-samples
+- nltk-data.udhr
+- nltk-data.udhr2
+- nltk-data.unicode-samples
+- nltk-data.universal-tagset
+- nltk-data.universal-treebanks-v20
+- nltk-data.verbnet
+- nltk-data.verbnet3
+- nltk-data.webtext
+- nltk-data.wmt15-eval
+- nltk-data.word2vec-sample
+- nltk-data.wordnet
+- nltk-data.wordnet-ic
+- nltk-data.wordnet2021
+- nltk-data.wordnet2022
+- nltk-data.wordnet31
+- nltk-data.words
+- nltk-data.ycoe
+- private-gpt
+- private-gpt.dist
+- python312Packages.dataprep-ml
+- python312Packages.dataprep-ml.dist
+- python312Packages.ingredient-parser-nlp
+- python312Packages.ingredient-parser-nlp.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.mindsdb-evaluator
+- python312Packages.mindsdb-evaluator.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.type-infer
+- python312Packages.type-infer.dist
+- python313Packages.ingredient-parser-nlp
+- python313Packages.ingredient-parser-nlp.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 195 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- mealie
+- mealie.dist
+- nltk-data.abc
+- nltk-data.alpino
+- nltk-data.averaged-perceptron-tagger
+- nltk-data.averaged-perceptron-tagger-eng
+- nltk-data.averaged-perceptron-tagger-ru
+- nltk-data.averaged-perceptron-tagger-rus
+- nltk-data.basque-grammars
+- nltk-data.bcp47
+- nltk-data.biocreative-ppi
+- nltk-data.bllip-wsj-no-aux
+- nltk-data.book-grammars
+- nltk-data.brown
+- nltk-data.brown-tei
+- nltk-data.cess-cat
+- nltk-data.cess-esp
+- nltk-data.chat80
+- nltk-data.city-database
+- nltk-data.cmudict
+- nltk-data.comparative-sentences
+- nltk-data.comtrans
+- nltk-data.conll2000
+- nltk-data.conll2002
+- nltk-data.conll2007
+- nltk-data.crubadan
+- nltk-data.dependency-treebank
+- nltk-data.dolch
+- nltk-data.europarl-raw
+- nltk-data.extended-omw
+- nltk-data.floresta
+- nltk-data.framenet-v15
+- nltk-data.framenet-v17
+- nltk-data.gazetteers
+- nltk-data.genesis
+- nltk-data.gutenberg
+- nltk-data.ieer
+- nltk-data.inaugural
+- nltk-data.indian
+- nltk-data.jeita
+- nltk-data.kimmo
+- nltk-data.knbc
+- nltk-data.large-grammars
+- nltk-data.lin-thesaurus
+- nltk-data.mac-morpho
+- nltk-data.machado
+- nltk-data.masc-tagged
+- nltk-data.maxent-ne-chunker
+- nltk-data.maxent-ne-chunker-tab
+- nltk-data.maxent-treebank-pos-tagger
+- nltk-data.maxent-treebank-pos-tagger-tab
+- nltk-data.moses-sample
+- nltk-data.movie-reviews
+- nltk-data.mte-teip5
+- nltk-data.mwa-ppdb
+- nltk-data.names
+- nltk-data.nombank-1-0
+- nltk-data.nonbreaking-prefixes
+- nltk-data.nps-chat
+- nltk-data.omw
+- nltk-data.omw-1-4
+- nltk-data.opinion-lexicon
+- nltk-data.panlex-swadesh
+- nltk-data.paradigms
+- nltk-data.pe08
+- nltk-data.perluniprops
+- nltk-data.pil
+- nltk-data.pl196x
+- nltk-data.porter-test
+- nltk-data.ppattach
+- nltk-data.problem-reports
+- nltk-data.product-reviews-1
+- nltk-data.product-reviews-2
+- nltk-data.propbank
+- nltk-data.pros-cons
+- nltk-data.ptb
+- nltk-data.punkt
+- nltk-data.punkt-tab
+- nltk-data.qc
+- nltk-data.reuters
+- nltk-data.rslp
+- nltk-data.rte
+- nltk-data.sample-grammars
+- nltk-data.semcor
+- nltk-data.senseval
+- nltk-data.sentence-polarity
+- nltk-data.sentiwordnet
+- nltk-data.shakespeare
+- nltk-data.sinica-treebank
+- nltk-data.smultron
+- nltk-data.snowball-data
+- nltk-data.spanish-grammars
+- nltk-data.state-union
+- nltk-data.stopwords
+- nltk-data.subjectivity
+- nltk-data.swadesh
+- nltk-data.switchboard
+- nltk-data.tagsets-json
+- nltk-data.timit
+- nltk-data.toolbox
+- nltk-data.treebank
+- nltk-data.twitter-samples
+- nltk-data.udhr
+- nltk-data.udhr2
+- nltk-data.unicode-samples
+- nltk-data.universal-tagset
+- nltk-data.universal-treebanks-v20
+- nltk-data.verbnet
+- nltk-data.verbnet3
+- nltk-data.webtext
+- nltk-data.wmt15-eval
+- nltk-data.word2vec-sample
+- nltk-data.wordnet
+- nltk-data.wordnet-ic
+- nltk-data.wordnet2021
+- nltk-data.wordnet2022
+- nltk-data.wordnet31
+- nltk-data.words
+- nltk-data.ycoe
+- python312Packages.dataprep-ml
+- python312Packages.dataprep-ml.dist
+- python312Packages.ingredient-parser-nlp
+- python312Packages.ingredient-parser-nlp.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.mindsdb-evaluator
+- python312Packages.mindsdb-evaluator.dist
+- python312Packages.type-infer
+- python312Packages.type-infer.dist
+- python313Packages.ingredient-parser-nlp
+- python313Packages.ingredient-parser-nlp.dist

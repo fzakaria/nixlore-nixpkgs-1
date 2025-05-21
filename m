@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: 4.1 -> 4.2
-Date: Wed, 21 May 2025 06:10:06 +0000
-Message-ID: <401241.c2896718111@nixpkgs.nixlore.dev>
-In-Reply-To: <401241@nixpkgs.nixlore.dev>
-References: <401241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codegrab: init at 1.0.7
+Date: Wed, 21 May 2025 06:35:19 +0000
+Message-ID: <401213.r2856465484@nixpkgs.nixlore.dev>
+In-Reply-To: <401213@nixpkgs.nixlore.dev>
+References: <401213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401241#issuecomment-2896718111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401213#pullrequestreview-2856465484
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5482
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

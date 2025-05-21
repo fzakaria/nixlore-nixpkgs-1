@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.py-ocsf-models: 0.4.0 -> 0.5.0
-Date: Wed, 21 May 2025 12:10:51 +0000
-Message-ID: <409373.c2897723722@nixpkgs.nixlore.dev>
-In-Reply-To: <409373@nixpkgs.nixlore.dev>
-References: <409373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: add ssh support
+Date: Wed, 21 May 2025 12:11:07 +0000
+Message-ID: <409384.c2897724531@nixpkgs.nixlore.dev>
+In-Reply-To: <409384@nixpkgs.nixlore.dev>
+References: <409384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409373#issuecomment-2897723722
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409384#issuecomment-2897724531
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 409373`
+Command: `nixpkgs-review pr 409384`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- prowler
-- prowler.dist
-- python312Packages.py-ocsf-models
-- python312Packages.py-ocsf-models.dist
-- python313Packages.py-ocsf-models
-- python313Packages.py-ocsf-models.dist
+- oxidized

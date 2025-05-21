@@ -1,50 +1,107 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
-Date: Wed, 21 May 2025 07:16:36 +0000
-Message-ID: <409314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/omnom: fix module
+Date: Wed, 21 May 2025 07:16:37 +0000
+Message-ID: <409314.patch.c8bc348f3148@nixpkgs.nixlore.dev>
+In-Reply-To: <409314@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314/commits/c8bc348f3148b130f83c68c44fefc918207339cd
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test is pretty basic, but it should be enough to detect if the service fails again in the future.
-
-Fixes #409033
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/omnom.nix | 49 +++++++++++++++------------
+ 1 file changed, 28 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409314
-base-commit: 47b0857783ca7d33db83c2308bbb619c85739339
+diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+index da21648105e3..6e157ca3b014 100644
+--- a/nixos/modules/services/misc/omnom.nix
++++ b/nixos/modules/services/misc/omnom.nix
+@@ -104,14 +104,6 @@ in
+                 default = "fs";
+                 description = "Storage type.";
+               };
+-              root = lib.mkOption {
+-                type = lib.types.path;
+-                default = "${cfg.dataDir}/static/data";
+-                defaultText = lib.literalExpression ''
+-                  "''${config.services.omnom.dataDir}/static/data"
+-                '';
+-                description = "Where the snapshots are saved.";
+-              };
+             };
+             smtp = {
+               tls = lib.mkEnableOption "Whether TLS encryption should be used.";
+@@ -142,6 +134,24 @@ in
+                 description = "Connection timeout duration in seconds.";
+               };
+             };
++            activitypub = {
++              pubkey = lib.mkOption {
++                type = lib.types.path;
++                default = "${cfg.dataDir}/public.pem";
++                defaultText = lib.literalExpression ''
++                  "''${config.services.omnom.dataDir}/public.pem"
++                '';
++                description = "ActivityPub public key. Will be generated, by default.";
++              };
++              privkey = lib.mkOption {
++                type = lib.types.path;
++                default = "${cfg.dataDir}/private.pem";
++                defaultText = lib.literalExpression ''
++                  "''${config.services.omnom.dataDir}/private.pem"
++                '';
++                description = "ActivityPub private key. Will be generated, by default.";
++              };
++            };
+           };
+         };
+         default = { };
+@@ -150,6 +160,13 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    services.omnom = {
++      settings.app = {
++        static_dir = "${cfg.dataDir}/static";
++        template_dir = "${cfg.package}/share/templates";
++      };
++    };
++
+     assertions = [
+       {
+         assertion = !lib.hasAttr "password" cfg.settings.smtp;
+@@ -157,16 +174,6 @@ in
+           `services.omnom.settings.smtp.password` must be defined in `services.omnom.passwordFile`.
+         '';
+       }
+-      {
+-        assertion = !(cfg.settings.storage.root != "${cfg.dataDir}/static/data");
+-        message = ''
+-          For Omnom to access the snapshots, it needs the storage root
+-          directory to be inside the service's working directory.
+-
+-          As such, `services.omnom.settings.storage.root` must be the same as
+-          `''${services.omnom.dataDir}/static/data`.
+-        '';
+-      }
+     ];
+ 
+     systemd.services.omnom = {
+@@ -224,10 +231,10 @@ in
+       in
+       {
+         "${cfg.dataDir}"."d" = settings;
+-        "${cfg.dataDir}/templates"."L+" = settings // {
+-          argument = "${cfg.package}/share/templates";
++        "${cfg.settings.app.static_dir}"."C" = settings // {
++          argument = "${cfg.package}/share/static";
+         };
+-        "${cfg.settings.storage.root}"."d" = settings;
++        "${cfg.settings.app.static_dir}/data"."d" = settings;
+       };
+ 
+     networking.firewall = lib.mkIf cfg.openFirewall {

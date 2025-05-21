@@ -1,15 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
-Date: Wed, 21 May 2025 08:35:46 +0000
-Message-ID: <409332.c2897092029@nixpkgs.nixlore.dev>
-In-Reply-To: <409332@nixpkgs.nixlore.dev>
-References: <409332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] authelia: 4.39.1 -> 4.39.3
+Date: Wed, 21 May 2025 08:37:08 +0000
+Message-ID: <409333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#issuecomment-2897092029
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from @DerRockWolf's #405952 and should work without the world rebuild.
+Bot-based backport to `release-25.05`, triggered by a label in #406417.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409333
+base-commit: 4a9a592907a8dfce36f81e505ae28d4e3423f584

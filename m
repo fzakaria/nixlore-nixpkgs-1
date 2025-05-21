@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kidplayer666" <Kidplayer666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-celery-results: 2.5.1 -> 2.6.0
-Date: Wed, 21 May 2025 11:09:48 +0000
-Message-ID: <406927.merged.1747825788@nixpkgs.nixlore.dev>
-In-Reply-To: <406927@nixpkgs.nixlore.dev>
-References: <406927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Wed, 21 May 2025 11:13:52 +0000
+Message-ID: <406847.rc2100011257@nixpkgs.nixlore.dev>
+In-Reply-To: <406847.rc2097513358@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev> <406847.rc2097513358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2100011257
+X-GitHub-Login: Kidplayer666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a7e4b16d53b8c0e10b455dbffd1d02460dc2f40.
+> diff --git a/nixos/modules/services/web-apps/ente.nix b/nixos/modules/services/web-apps/ente.nix
+> @@ -0,0 +1,355 @@
+> [...]
+> +        albums = mkOption {
+> +          type = types.str;
+> +          description = "The domain under which the albums frontend will be served.";
+> +        };
+> +
+> +        photos = mkOption {
+> +          type = types.str;
+> +          description = "The domain under which the photos frontend will be served.";
+
+Maybe localhost with different ports for the default?

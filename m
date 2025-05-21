@@ -1,15 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "shuvashish76" <shuvashish76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf: 0-unstable-2025-02-04 -> 0-unstable-2025-04-11; bump to latest version
-Date: Wed, 21 May 2025 11:56:34 +0000
-Message-ID: <402904.c2897674271@nixpkgs.nixlore.dev>
-In-Reply-To: <402904@nixpkgs.nixlore.dev>
-References: <402904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kohighlights: init at 2.3.1.0
+Date: Wed, 21 May 2025 15:23:30 +0000
+Message-ID: <402909.c2898363812@nixpkgs.nixlore.dev>
+In-Reply-To: <402909@nixpkgs.nixlore.dev>
+References: <402909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402904#issuecomment-2897674271
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909#issuecomment-2898363812
+X-GitHub-Login: shuvashish76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xd61 thank you !
+> @shuvashish76 still interested?
+
+Yes.
+> AFAIK this project can be run just by installing python and qt5 somewhere and just uv pip install -r requirements.txt; python main.py
+
+Never packaged any project or used as such. Neither I'm a dev.
+Using nix as package manager on my EndeavourOS, I'd appreciate if it get into nix. ThankYou
+Will surely check nix packaging system and hopefully contribute in future.

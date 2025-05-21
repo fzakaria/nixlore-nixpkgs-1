@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.velbus-aio: 2025.4.2 -> 2025.5.0
-Date: Wed, 21 May 2025 12:42:40 +0000
-Message-ID: <409316.c2897832250@nixpkgs.nixlore.dev>
-In-Reply-To: <409316@nixpkgs.nixlore.dev>
-References: <409316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiokem: 0.5.10 -> 0.5.11
+Date: Wed, 21 May 2025 12:43:24 +0000
+Message-ID: <409315.c2897834150@nixpkgs.nixlore.dev>
+In-Reply-To: <409315@nixpkgs.nixlore.dev>
+References: <409315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409316#issuecomment-2897832250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409315#issuecomment-2897834150
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 409316`
+Command: `nixpkgs-review pr 409315`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.velbus
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
+- home-assistant-component-tests.rehlko
+- python312Packages.aiokem
+- python312Packages.aiokem.dist
+- python313Packages.aiokem
+- python313Packages.aiokem.dist

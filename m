@@ -1,15 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.129.0 -> 1.130.0
-Date: Wed, 21 May 2025 21:43:59 +0000
-Message-ID: <409255.c2899318156@nixpkgs.nixlore.dev>
-In-Reply-To: <409255@nixpkgs.nixlore.dev>
-References: <409255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-conduit: 0.9.0 -> 0.10.3
+Date: Wed, 21 May 2025 21:45:22 +0000
+Message-ID: <409425.c2899320321@nixpkgs.nixlore.dev>
+In-Reply-To: <409425@nixpkgs.nixlore.dev>
+References: <409425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409255#issuecomment-2899318156
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425#issuecomment-2899320321
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll review/test/merge tomorrow. Sorry for not getting back earlier.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409425`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- conduwuit
+
+  :white_check_mark: 20 packages built:
+
+- autotier
+- haskellPackages.haskoin-node
+- haskellPackages.haskoin-node.doc
+- haskellPackages.haskoin-store
+- haskellPackages.haskoin-store.doc
+- haskellPackages.rocksdb-haskell
+- haskellPackages.rocksdb-haskell-jprupp
+- haskellPackages.rocksdb-haskell-jprupp.doc
+- haskellPackages.rocksdb-haskell.doc
+- haskellPackages.rocksdb-query
+- haskellPackages.rocksdb-query.doc
+- matrix-conduit
+- matrix-continuwuity
+- rocksdb
+- rocksdb.tools
+- stalwart-mail
+- stalwart-mail-enterprise
+- surrealdb
+- zenoh-backend-filesystem
+- zenoh-backend-rocksdb

@@ -1,27 +1,17 @@
-From: "biscanli" <biscanli@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pied: add and update dependencies
-Date: Wed, 21 May 2025 20:53:29 +0000
-Message-ID: <408544.rc2101146118@nixpkgs.nixlore.dev>
-In-Reply-To: <408544.rc2101106602@nixpkgs.nixlore.dev>
-References: <408544@nixpkgs.nixlore.dev> <408544.rc2101106602@nixpkgs.nixlore.dev>
+Subject: Re: Ghidra: gdb does not work
+Date: Wed, 21 May 2025 22:07:38 +0000
+Message-ID: <408548.c2899366176@nixpkgs.nixlore.dev>
+In-Reply-To: <408548@nixpkgs.nixlore.dev>
+References: <408548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408544#discussion_r2101146118
-X-GitHub-Login: biscanli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408548#issuecomment-2899366176
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
-> @@ -25,11 +27,14 @@ flutter327.buildFlutterApplication rec {
-> [...]
-> +    killall
-> +    piper-tts
->    ];
->  
->    postInstall = ''
->      install -D flatpak/com.mikeasoft.pied.desktop -t $out/share/applications
->      install -D flatpak/com.mikeasoft.pied.png -t $out/share/pixmaps
-> +    ln -s ${piper-tts}/bin/piper $out/bin/piper
+Yeah, I never considered that the breakage could be in the main package, so I tried to fix it in the extension, got confused and gave up.
 
-That definitely looks better, adding it now.
+Please just fix the base package and ignore my nonsense

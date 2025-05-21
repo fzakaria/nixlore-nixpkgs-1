@@ -1,23 +1,20 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dep-logic: 0.5.0 -> 0.5.1
-Date: Wed, 21 May 2025 12:14:31 +0000
-Message-ID: <409181.c2897734212@nixpkgs.nixlore.dev>
-In-Reply-To: <409181@nixpkgs.nixlore.dev>
-References: <409181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] midori: drop
+Date: Wed, 21 May 2025 12:16:07 +0000
+Message-ID: <409393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409181#issuecomment-2897734212
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The darwin failures are because the builds are not running with `sandbox = false` and because `/Library/Frameworks/Python.framework/Versions` directory exists on the machine running nixpkgs-review.
-> 
-> https://github.com/frostming/findpython/blob/658f7bd7828923b3fa2d5caa483f6606531808ae/src/findpython/providers/macos.py#L19-L35
-> 
-> My machine does not have the directory, and thus it works fine even with `sandbox = true`.
-> 
-> After I created the directory by running `sudo mkdir -p /Library/Frameworks/Python.framework/Versions` it started failing for me too.
+Bot-based backport to `release-25.05`, triggered by a label in #408869.
 
-Should we report issue to upstream or merge without fix? (because test doesn't affect user who uses binary cache)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409393
+base-commit: cd2812de55cf87df88a9e09bf3be1ce63d50c1a6

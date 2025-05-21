@@ -1,17 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: remove
-Date: Wed, 21 May 2025 19:29:59 +0000
-Message-ID: <407617.c2899022808@nixpkgs.nixlore.dev>
-In-Reply-To: <407617@nixpkgs.nixlore.dev>
-References: <407617@nixpkgs.nixlore.dev>
+Subject: Re: Tracking bug: Update google Python libraries
+Date: Wed, 21 May 2025 19:53:34 +0000
+Message-ID: <407693.c2899075521@nixpkgs.nixlore.dev>
+In-Reply-To: <407693@nixpkgs.nixlore.dev>
+References: <407693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407617#issuecomment-2899022808
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407693#issuecomment-2899075521
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So how would I go about getting this added back? I am willing to be maintainer, since I need the browser for some ms-edgedriver related projects. 
+> I updated the OP. `google-cloud-*` might have outdated repo details.
 
-Sorry for only speaking up after all this happend, but I wasn't following this package closely and just did not realize this was happening until my hydra was screaming at me that my config is no longer evaluating.
+@fabaff I'm going through the repology diff to prioritize fixes. Thanks for the link.

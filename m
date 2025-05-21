@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Mon, 19 May 2025 12:53:27 +0000
-Message-ID: <369283.c2890904650@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: Suspend/resume broken on NixOS 24.11 when using KVM
+Date: Wed, 21 May 2025 17:18:45 +0000
+Message-ID: <369376.c2898695964@nixpkgs.nixlore.dev>
+In-Reply-To: <369376@nixpkgs.nixlore.dev>
+References: <369376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2890904650
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369376#issuecomment-2898695964
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cherrypiejam The file `pkgs/by-name/ty/typst/typst-packages-from-universe.toml` is 3 month old in `NixOS/nixpkgs`. Is there an automated procedure to update it ?
+FYI, I haven't encountered this issue again since updating to NixOS 25.05 (including release-25.05), even after removing the workaround. It's been about four or five days so far.

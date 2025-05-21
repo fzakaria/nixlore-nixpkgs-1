@@ -1,28 +1,17 @@
 From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxigraph: 0.4.9 -> 0.4.11
-Date: Wed, 21 May 2025 12:21:06 +0000
-Message-ID: <407506.c2897751979@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 12:21:17 +0000
+Message-ID: <407506.r2857500756@nixpkgs.nixlore.dev>
 In-Reply-To: <407506@nixpkgs.nixlore.dev>
 References: <407506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407506#issuecomment-2897751979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407506#pullrequestreview-2857500756
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested oxigraph 0.4.10 with my usecase (import dataset, then run query), which produced the same output as the previous 0.4.9 version.
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407506`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oxigraph
+Reviewed-by: tnias <tnias@users.noreply.github.com>

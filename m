@@ -1,50 +1,61 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: add docs for external containerd
-Date: Wed, 21 May 2025 09:57:31 +0000
-Message-ID: <409350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: add docs for external containerd
+Date: Wed, 21 May 2025 09:57:32 +0000
+Message-ID: <409350.patch.e6c8d3b0051f@nixpkgs.nixlore.dev>
+In-Reply-To: <409350@nixpkgs.nixlore.dev>
+References: <409350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409350/commits/e6c8d3b0051fd87baf28d6af2511180687fbad0d
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I did this recently and couldn't find an up-to-date example anywhere.
-
-@NixOS/k3s
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../k3s/docs/examples/EXTERNAL_CONTAINERD.md  | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409350
-base-commit: 167098fb4664657e78af23203f189c553ebb05b5
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
+new file mode 100644
+index 000000000000..7a6d9859ee50
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/EXTERNAL_CONTAINERD.md
+@@ -0,0 +1,36 @@
++# Using an external Containerd
++
++K3s ships with its own containerd binary, however, sometimes it's necessary to use an external
++containerd. This can be done in a few lines of configuration.
++
++## Configure Containerd
++
++```nix
++virtualisation.containerd = {
++  enable = true;
++  settings.plugins."io.containerd.grpc.v1.cri".cni = {
++    bin_dir = "/var/lib/rancher/k3s/data/current/bin";
++    conf_dir = "/var/lib/rancher/k3s/agent/etc/cni/net.d";
++  };
++  # Optionally, configure containerd to use the k3s pause image
++  settings.plugins."io.containerd.grpc.v1.cri" = {
++    sandbox_image = "docker.io/rancher/mirrored-pause:3.6";
++  };
++};
++```
++
++## Configure k3s
++
++```nix
++services.k3s = {
++  enable = true;
++  extraFlags = [ "--container-runtime-endpoint unix:///run/containerd/containerd.sock" ];
++};
++```
++
++## Importing Container Images
++
++K3s provides the `services.k3s.images` option to import container images at startup. This option
++does **not** work with an external containerd, but you can import the images via
++`ctr -n=k8s.io image import /var/lib/rancher/k3s/agent/images/*`. Note that you need to set the
++`k8s.io` namespace to make the images available to the cluster.

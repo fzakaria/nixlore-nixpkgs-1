@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Wed, 21 May 2025 19:10:55 +0000
-Message-ID: <407553.rc2100987250@nixpkgs.nixlore.dev>
-In-Reply-To: <407553.rc2100964361@nixpkgs.nixlore.dev>
-References: <407553@nixpkgs.nixlore.dev> <407553.rc2100964361@nixpkgs.nixlore.dev>
+Subject: Re: q2pro: fails to create SDL window
+Date: Wed, 21 May 2025 19:32:03 +0000
+Message-ID: <407056.c2899027404@nixpkgs.nixlore.dev>
+In-Reply-To: <407056@nixpkgs.nixlore.dev>
+References: <407056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100987250
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407056#issuecomment-2899027404
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
-> @@ -34,28 +35,48 @@ buildGoModule rec {
-> [...]
->    nativeInstallCheckInputs = [
-> -    versionCheckHook
-> +    writableTmpDirAsHomeHook
->    ];
-> -  versionCheckProgramArg = "--version";
-> +
->    doInstallCheck = true;
-> +  installCheckPhase = ''
-
-Yep my bad
+I've tried reverting https://github.com/NixOS/nixpkgs/commit/4727c8692f2abed91768dce93cc7d54e8c7c03c2 from `staging-next` and that seems to allow `q2pro` and `bzflag` to launch successfully again. CC: @emilazy

@@ -1,23 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5.1 -> 14.5.2
-Date: Wed, 21 May 2025 18:25:11 +0000
-Message-ID: <409497.c2898857943@nixpkgs.nixlore.dev>
-In-Reply-To: <409497@nixpkgs.nixlore.dev>
-References: <409497@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Wed, 21 May 2025 18:25:59 +0000
+Message-ID: <409441.c2898859726@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409497#issuecomment-2898857943
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2898859726
+X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a segfault on launch for this backport:
+> Do you get any new logs regarding a crash with `journalctl -f` and then retrying to take a screenshot?
 
-```console
-❯ results/tor-browser-x86_64-linux/bin/tor-browser
-/nix/store/mvacvzcwrn48jkaxkrdnp3bahs8pbs10-gvfs-1.57.2/lib/gvfs/libgvfscommon.so: undefined symbol: g_variant_builder_init_static
-Failed to load module: /nix/store/mvacvzcwrn48jkaxkrdnp3bahs8pbs10-gvfs-1.57.2/lib/gio/modules/libgvfsdbus.so
-Exiting due to channel error.
-Segmentation fault (core dumped)
-```
+[journalctl.log](https://github.com/user-attachments/files/20373549/journalctl.log)

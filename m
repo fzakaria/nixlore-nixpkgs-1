@@ -1,32 +1,17 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: increase tests timeout to 300 seconds
-Date: Wed, 21 May 2025 09:33:29 +0000
-Message-ID: <409346.patch.84794e6b3998@nixpkgs.nixlore.dev>
-In-Reply-To: <409346@nixpkgs.nixlore.dev>
-References: <409346@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: LANGUAGE is not processed properly
+Date: Wed, 21 May 2025 09:34:37 +0000
+Message-ID: <409306.c2897276892@nixpkgs.nixlore.dev>
+In-Reply-To: <409306@nixpkgs.nixlore.dev>
+References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409346/commits/84794e6b39982ce300d91419753414cbcefa78fd
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897276892
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `libadwaita:doc / Validate docs` test fails on VF2 because of 30 seconds timeout.
----
- pkgs/by-name/li/libadwaita/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> My point was that inference should be disallowed (by, well, not having any matching locale to compile) and dialect _must_ be specified explicitly.
 
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index 3a224ecaa0e1..f1d24e5db256 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "HOME=$TMPDIR"
-     )
-     env "''${testEnvironment[@]}" ${lib.optionalString (!stdenv.hostPlatform.isDarwin) "xvfb-run"} \
--      meson test --print-errorlogs
-+      meson test --timeout-multiplier 10 --print-errorlogs
- 
-     runHook postCheck
-   '';
+OK I see what you mean. And what about the suffix that excludes the character set? E.g `.UTF-8` or none in the case of non-UTF-8 character set?

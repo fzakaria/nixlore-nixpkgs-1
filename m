@@ -1,17 +1,17 @@
-From: "hsiangkao" <hsiangkao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: erofs-utils 1.7 is broken
-Date: Tue, 25 Mar 2025 02:25:18 +0000
-Message-ID: <261394.c2749883535@nixpkgs.nixlore.dev>
-In-Reply-To: <261394@nixpkgs.nixlore.dev>
-References: <261394@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rimpy
+Date: Wed, 21 May 2025 10:56:21 +0000
+Message-ID: <261212.c2897512940@nixpkgs.nixlore.dev>
+In-Reply-To: <261212@nixpkgs.nixlore.dev>
+References: <261212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261394#issuecomment-2749883535
-X-GitHub-Login: hsiangkao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261212#issuecomment-2897512940
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No worries, sorry I don't have more information. No, the setup was the same (overlayfs) on both systems, it just had these errors on one. IIRC everything I tried failed, both reading and chown.
+I think RimPy has been de-facto replaced by RimSort. RimPy is also abandoned by upstream.
 
-I mean can you read the data in the filesystem without overlayfs? does this issue only happen when working with overlayfs?
+See #304832 instead.

@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: fixes for Python 3.13
-Date: Wed, 21 May 2025 16:06:11 +0000
-Message-ID: <409383.c2898500546@nixpkgs.nixlore.dev>
-In-Reply-To: <409383@nixpkgs.nixlore.dev>
-References: <409383@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Wed, 21 May 2025 16:06:15 +0000
+Message-ID: <409441.c2898500766@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409383#issuecomment-2898500546
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2898500766
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no experience with this kind of breakage in Python 3.13, so if you tested it like that and it works that is good enough for me.
-
-Python 3.13 is incoming via #408185.
+Are you using flakes?

@@ -1,25 +1,29 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limine: add support for secure boot through sbctl
-Date: Wed, 21 May 2025 08:33:22 +0000
-Message-ID: <408387.c2897085256@nixpkgs.nixlore.dev>
-In-Reply-To: <408387@nixpkgs.nixlore.dev>
-References: <408387@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 08:36:31 +0000
+Message-ID: <408387.rc2099705063@nixpkgs.nixlore.dev>
+In-Reply-To: <408387.patch.d0960e7adda2@nixpkgs.nixlore.dev>
+References: <408387@nixpkgs.nixlore.dev> <408387.patch.d0960e7adda2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408387#issuecomment-2897085256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408387#discussion_r2099705063
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -47,6 +50,40 @@ in
+> [...]
+> +    additionalData = lib.mkOption {
+> +      default = { };
+> +      type = lib.types.attrs;
+> +      internal = true;
+> +      description = ''
+> +        Extra data to be passed to limine-install.py
+> +      '';
+> +    };
 
-https://github.com/user-attachments/assets/70933e04-22a5-401d-9c8f-2d6601b0ef7f
+?? this is very ambiguous.
 
-
-Here's a video of it working. 
-
-Note that I use rEFInd to launch my Linux bootloader and Windows bootloader.
-
-Just a personal preference.
-
-I switched my Linux Bootloader from lanzaboote (systemd-boot) to Limine. As you can see, it works flawlessly.
+As I can see so far, only use of it is to pass sbctl path? Consider using `boot.loader.limine.sbctl.package`.

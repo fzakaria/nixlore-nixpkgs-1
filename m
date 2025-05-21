@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.rsyncd.port` doesn't change the port
-Date: Sat, 26 Apr 2025 15:46:52 +0000
-Message-ID: <304293.closed.1745682412@nixpkgs.nixlore.dev>
-In-Reply-To: <304293@nixpkgs.nixlore.dev>
-References: <304293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-co-author: init at 0.2.0
+Date: Wed, 21 May 2025 08:22:35 +0000
+Message-ID: <304123.rc2099676059@nixpkgs.nixlore.dev>
+In-Reply-To: <304123.patch.cbcc0bb228e5@nixpkgs.nixlore.dev>
+References: <304123@nixpkgs.nixlore.dev> <304123.patch.cbcc0bb228e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304123#discussion_r2099676059
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gi/git-co-author/package.nix b/pkgs/by-name/gi/git-co-author/package.nix
+> @@ -0,0 +1,38 @@
+> +{ bash
+> +, lib
+
+This needs to be reformatted with the new formatter

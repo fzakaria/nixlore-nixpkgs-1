@@ -1,53 +1,67 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanidm: Fix bind paths
-Date: Wed, 21 May 2025 06:58:08 +0000
-Message-ID: <409310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanidm: Fix bind paths
+Date: Wed, 21 May 2025 06:58:09 +0000
+Message-ID: <409310.patch.c4f052c08ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <409310@nixpkgs.nixlore.dev>
+References: <409310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409310/commits/c4f052c08ae5724614fda2913280233cb3c142f0
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. We bound the directory of certificates, this lead to forced read-only binds of these directories, even if they should have been bound read-write for other files in there. Looking at the history, there seems to be no compelling reason for this, so switch to binding the files directly.
-2. `/run/kanidmd` is configured as `RuntimeDirectory` so bound automatically and we don’t need to specify it explicitly.
-
-Should fix #312012 (and 2. the comment in #408875).
-
-cc @oddlama @K900
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+1. We bound the directory of certificates, this lead to forced read-only
+   binds of these directories, even if they should have been bound
+   read-write for other files in there. Looking at the history, there
+   seems to be no compelling reason for this, so switch to binding
+   the files directly.
+2. `/run/kanidmd` is configured as `RuntimeDirectory` so bound
+   automatically and we don’t need to specify it explicitly.
 ---
+ nixos/modules/services/security/kanidm.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409310
-base-commit: db351e95984dcdc99e0d9bc46d7e5da73f720553
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index 67b219595458..9e624abf599b 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -54,15 +54,10 @@ let
+     ++ optional (cfg.provision.extraJsonFile != null) cfg.provision.extraJsonFile
+     ++ mapAttrsToList (_: x: x.basicSecretFile) cfg.provision.systems.oauth2
+   );
+-  secretDirectories = unique (
+-    map builtins.dirOf (
+-      [
+-        cfg.serverSettings.tls_chain
+-        cfg.serverSettings.tls_key
+-      ]
+-      ++ optionals cfg.provision.enable provisionSecretFiles
+-    )
+-  );
++  secretPaths = [
++    cfg.serverSettings.tls_chain
++    cfg.serverSettings.tls_key
++  ] ++ optionals cfg.provision.enable provisionSecretFiles;
+ 
+   # Merge bind mount paths and remove paths where a prefix is already mounted.
+   # This makes sure that if e.g. the tls_chain is in the nix store and /nix/store is already in the mount
+@@ -881,7 +876,7 @@ in
+         (
+           defaultServiceConfig
+           // {
+-            BindReadOnlyPaths = mergePaths (defaultServiceConfig.BindReadOnlyPaths ++ secretDirectories);
++            BindReadOnlyPaths = mergePaths (defaultServiceConfig.BindReadOnlyPaths ++ secretPaths);
+           }
+         )
+         {
+@@ -895,8 +890,6 @@ in
+ 
+           BindPaths =
+             [
+-              # To create the socket
+-              "/run/kanidmd:/run/kanidmd"
+               # To store backups
+               cfg.serverSettings.online_backup.path
+             ]

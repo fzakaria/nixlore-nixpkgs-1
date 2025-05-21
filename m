@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Petrusion" <Petrusion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pysigma: 0.11.19 -> 0.11.23
-Date: Mon, 19 May 2025 22:43:25 +0000
-Message-ID: <396771.c2892447173@nixpkgs.nixlore.dev>
-In-Reply-To: <396771@nixpkgs.nixlore.dev>
-References: <396771@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-565.77-6.14
+Date: Wed, 21 May 2025 07:43:34 +0000
+Message-ID: <396716.c2896938335@nixpkgs.nixlore.dev>
+In-Reply-To: <396716@nixpkgs.nixlore.dev>
+References: <396716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396771#issuecomment-2892447173
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396716#issuecomment-2896938335
+X-GitHub-Login: Petrusion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #408884
+Sorry if I am wrong about this, but shouldn't the current nvidia drivers be marked as broken with the kernels newer than 6.12, so that people are prevented from running into the same problem?

@@ -1,27 +1,19 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python314: add zstd dependency
-Date: Wed, 21 May 2025 09:09:07 +0000
-Message-ID: <409307.c2897197111@nixpkgs.nixlore.dev>
-In-Reply-To: <409307@nixpkgs.nixlore.dev>
-References: <409307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp: 1.6.0 -> 1.9.0
+Date: Wed, 21 May 2025 09:09:10 +0000
+Message-ID: <409172.c2897197235@nixpkgs.nixlore.dev>
+In-Reply-To: <409172@nixpkgs.nixlore.dev>
+References: <409172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409307#issuecomment-2897197111
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409172#issuecomment-2897197235
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not that experienced in compiling software yet. When testing the `compression.zstd` import on a GitHub macOS action, it doesn't seem to detect the zstd library. It could be some GitHub workflow weirdness, or something different. There are a few things to notice:
+> I'm in support of trying to get this upgraded. Thanks for opening the PR!
+>
+> The direct package itself seems to be good to me. But it seems like we're in a shared dependency conflict. This `oterm` package depends on `mcp<1.7,>=1.6.0`. I'm not sure the exact nixpkgs policy but maybe we need to upgrade that one first?
 
-```
-  /nix/store/bh18spw9agz58x6sycrkpr4piam7jb1d-zstd-1.5.7
-  /nix/store/qh89f5cm8fzy6wbk55wiinbds78v637d-zstd-1.5.7-bin
-  /nix/store/fyy4yv9a6bka5hcxyzpv64wjm5rwlwa7-zstd-1.5.7-dev
-...
-checking for pkg-config... no
-...
-checking for libzstd >= 1.4.5... no
-...
-checking for stdlib extension module _zstd... missing
-```
+Damn, you're right. I just got in touch with the author of oterm to check.

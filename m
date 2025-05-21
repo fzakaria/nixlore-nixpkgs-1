@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pubnub: 10.3.0 -> 10.4.0
-Date: Wed, 21 May 2025 11:06:25 +0000
-Message-ID: <409374.patch.5fa26d041a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <409374@nixpkgs.nixlore.dev>
-References: <409374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gehomesdk: 2025.2.2 -> 2025.5.0
+Date: Wed, 21 May 2025 11:07:27 +0000
+Message-ID: <409199.r2857276300@nixpkgs.nixlore.dev>
+In-Reply-To: <409199@nixpkgs.nixlore.dev>
+References: <409199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409374/commits/5fa26d041a1de1ad880d4fd9a19cdba0ff46b5b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409199#pullrequestreview-2857276300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pubnub/python/compare/refs/tags/10.3.0...refs/tags/10.4.0
+Approved.
 
-Changelog: https://github.com/pubnub/python/releases/tag/10.4.0
----
- pkgs/development/python-modules/pubnub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index 95fd04ad8d97..d5fba5cab28a 100644
---- a/pkgs/development/python-modules/pubnub/default.nix
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pubnub";
--  version = "10.3.0";
-+  version = "10.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "pubnub";
-     repo = "python";
-     tag = version;
--    hash = "sha256-GkROhb8kgiHTLcXTMg9vYcuGNW8xpa5NKUzge78AqBU=";
-+    hash = "sha256-yAQK56X6DKuaijAvUgQtAmpR4V5FioZogAqzZ/yhbHE=";
-   };
- 
-   pythonRelaxDeps = [ "httpx" ];
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

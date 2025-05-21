@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] SDL_image: 1.2.12-unstable-2025-02-13 -> 1.2.12-unstable-2025-04-27
-Date: Wed, 21 May 2025 16:48:05 +0000
-Message-ID: <409481.patch.b6b5ecb97a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] SDL_net: 1.2.8-unstable-2024-04-23 -> 1.2.8-unstable-2025-04-21
+Date: Wed, 21 May 2025 16:48:06 +0000
+Message-ID: <409481.patch.06f07f8f7752@nixpkgs.nixlore.dev>
 In-Reply-To: <409481@nixpkgs.nixlore.dev>
 References: <409481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/b6b5ecb97a4f023a4a67e755910899817aa7c36c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/06f07f8f7752025599e8d71f524a931ba218c614
 X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 484eeec743c59d2edb9fe11516f84cf9d986493f)
+(cherry picked from commit 1955443bdafb3018d981969ecfcb5a7e748adce1)
 ---
- pkgs/by-name/sd/SDL_image/package.nix | 6 +++---
+ pkgs/by-name/sd/SDL_net/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
-index c5ca6275a0d9..658438678bed 100644
---- a/pkgs/by-name/sd/SDL_image/package.nix
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/sd/SDL_net/package.nix b/pkgs/by-name/sd/SDL_net/package.nix
+index 46057b4b58fe..01be8499391f 100644
+--- a/pkgs/by-name/sd/SDL_net/package.nix
++++ b/pkgs/by-name/sd/SDL_net/package.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_image";
--  version = "1.2.12-unstable-2025-02-13";
-+  version = "1.2.12-unstable-2025-04-27";
+   pname = "SDL_net";
+-  version = "1.2.8-unstable-2024-04-23";
++  version = "1.2.8-unstable-2025-04-21";
  
    src = fetchFromGitHub {
      owner = "libsdl-org";
-     repo = "SDL_image";
--    rev = "74e8d577216e3c3a969e67b68b2e4769fcbf8fdd";
--    hash = "sha256-WSNH7Pw/tL5rgPQtOjxRGp2UlYSJJmXS2YQS+fAkXSc=";
-+    rev = "a5eac02dacd8a8940ffccd1b8d0783c0b5f8ec7d";
-+    hash = "sha256-vrV12fYGSh/vtCktsUVNvcRCn5lZ2tyBYwqhLPgNdhw=";
+     repo = "SDL_net";
+-    rev = "0043be2e559f8d562d04bf62d6e3f4162ed8edad";
+-    hash = "sha256-/W1Mq6hzJNNwpcx+VUT4DRGP3bE06GGMbYDGHBc4XlQ=";
++    rev = "e2e041b81747bc01b2c5fb3757a082e525e5d25b";
++    hash = "sha256-Nk1OoCIrHMABHuPrJHMlLyyR73px/Xikgz40RpDfonw=";
    };
  
-   configureFlags = [
+   nativeBuildInputs = [

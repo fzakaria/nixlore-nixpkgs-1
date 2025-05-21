@@ -1,13 +1,13 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Wed, 21 May 2025 20:05:14 +0000
-Message-ID: <390150.rc2101071298@nixpkgs.nixlore.dev>
-In-Reply-To: <390150.rc2101044304@nixpkgs.nixlore.dev>
-References: <390150@nixpkgs.nixlore.dev> <390150.rc2101044304@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 20:07:29 +0000
+Message-ID: <390150.rc2101074393@nixpkgs.nixlore.dev>
+In-Reply-To: <390150.rc2101043390@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev> <390150.rc2101043390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r2101071298
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r2101074393
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
 > @@ -54,25 +55,54 @@ stdenv.mkDerivation rec {
 > [...]
-> +    writableTmpDirAsHomeHook
->    ];
->  
->    postFixup = ''
->      grep -rlF INTERFACE_INCLUDE_DIRECTORIES "$dev/lib/cmake/Poco" | while read -r f; do
->        substituteInPlace "$f" \
-> -        --replace "$"'{_IMPORT_PREFIX}/include' ""
-> +        --replace-quiet "$"'{_IMPORT_PREFIX}/include' ""
+> +      (lib.cmakeBool "ENABLE_TESTS" true)
+> +      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;'${excludeTestsRegex}'")
+> +    ];
+> +
+> +  patches =
+> +    [
+> +      # Remove on next release
+> +      (fetchpatch {
 
-I tried, but the way the replace is phrased, it tries the replace on many files that do not contain the replace string. I thought it better to at least get rid of the warning this way.
+My comment was mostly to propagate the new stuff, it's not a required change, and on top of that, this change can be automated easily.

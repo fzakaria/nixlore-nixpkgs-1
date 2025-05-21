@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: always add efi entry if possible
+Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
 Date: Wed, 21 May 2025 12:08:26 +0000
-Message-ID: <408763.c2897716629@nixpkgs.nixlore.dev>
-In-Reply-To: <408763@nixpkgs.nixlore.dev>
-References: <408763@nixpkgs.nixlore.dev>
+Message-ID: <408873.r2857461535@nixpkgs.nixlore.dev>
+In-Reply-To: <408873@nixpkgs.nixlore.dev>
+References: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408763#issuecomment-2897716629
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#pullrequestreview-2857461535
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NixOS rebuild seems to run efibootmgr command to add limine on top of the EFI vars every time `nixos-rebuild boot` is used?
+Approved.
 
-Any idea about this? This happens regardless of the patch of this PR
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>

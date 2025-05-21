@@ -1,27 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Wed, 21 May 2025 14:00:27 +0000
-Message-ID: <407553.rc2100377907@nixpkgs.nixlore.dev>
-In-Reply-To: <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
-References: <407553@nixpkgs.nixlore.dev> <407553.patch.2844ea446c9f@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 14:01:05 +0000
+Message-ID: <407553.rc2100379309@nixpkgs.nixlore.dev>
+In-Reply-To: <407553.rc2100109174@nixpkgs.nixlore.dev>
+References: <407553@nixpkgs.nixlore.dev> <407553.rc2100109174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100377907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100379309
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/rl/rlama/package.nix b/pkgs/by-name/rl/rlama/package.nix
-> @@ -34,28 +35,48 @@ buildGoModule rec {
+> @@ -37,25 +38,41 @@ buildGoModule rec {
 > [...]
-> +    go test -v ./internal/domain/... ./pkg/vector/... ./internal/repository/...
+>    nativeInstallCheckInputs = [
+> -    versionCheckHook
+> +    writableTmpDirAsHomeHook
+>    ];
+> -  versionCheckProgramArg = "--version";
 > +
-> +    runHook postCheck
-> +  '';
-> +
->    postInstall = ''
-> -    wrapProgram $out/bin/rlama \
-> +    makeBinaryWrapper $out/bin/rlama $out/bin/rlama.wrapped \
+>    doInstallCheck = true;
+> +  installCheckPhase = ''
 
-There's no need to modify this line
+Right, this is only on staging at the moment... Sad :(

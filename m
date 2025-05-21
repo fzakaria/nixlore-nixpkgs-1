@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rlama: 0.1.30 -> 0.1.36
-Date: Wed, 21 May 2025 14:01:05 +0000
-Message-ID: <407553.rc2100379309@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 14:13:57 +0000
+Message-ID: <407553.rc2100413709@nixpkgs.nixlore.dev>
 In-Reply-To: <407553.rc2100109174@nixpkgs.nixlore.dev>
 References: <407553@nixpkgs.nixlore.dev> <407553.rc2100109174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100379309
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407553#discussion_r2100413709
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >    doInstallCheck = true;
 > +  installCheckPhase = ''
 
-Right, this is only on staging at the moment... Sad :(
+Yeah but is very interesting tell me when i can switch on it.
+Also great job.

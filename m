@@ -1,15 +1,29 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd-boot:_improve_error_message_if_no_previ?= =?utf-8?q?ous_systemd_boot_is_fo=E2=80=A6?=
-Date: Wed, 21 May 2025 22:54:16 +0000
-Message-ID: <409073.merged.1747868056@nixpkgs.nixlore.dev>
-In-Reply-To: <409073@nixpkgs.nixlore.dev>
-References: <409073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.google-cloud-bigquery: 0.31.0 -> 0.33.0
+Date: Wed, 21 May 2025 22:56:09 +0000
+Message-ID: <409528.rc2101319763@nixpkgs.nixlore.dev>
+In-Reply-To: <409528@nixpkgs.nixlore.dev>
+References: <409528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409073
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409528#discussion_r2101319763
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190ee55caaaa02b8b11875603466b2238a6ea702.
+> diff --git a/pkgs/development/python-modules/python-bigquery-magics/default.nix b/pkgs/development/python-modules/python-bigquery-magics/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pname = "bigquery-magics";
+> +  version = "0.10.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "googleapis";
+> +    repo = "python-bigquery-magics";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

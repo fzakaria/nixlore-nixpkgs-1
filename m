@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-tqdm: 4.67.0.20250417 -> 4.67.0.20250516
-Date: Wed, 21 May 2025 09:48:26 +0000
-Message-ID: <409349.patch.98ad5d7d2a99@nixpkgs.nixlore.dev>
-In-Reply-To: <409349@nixpkgs.nixlore.dev>
-References: <409349@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: LANGUAGE is not processed properly
+Date: Wed, 21 May 2025 09:49:18 +0000
+Message-ID: <409306.c2897320512@nixpkgs.nixlore.dev>
+In-Reply-To: <409306@nixpkgs.nixlore.dev>
+References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409349/commits/98ad5d7d2a99bd389ed6651c97275e28722dfb35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897320512
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-tqdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> According to [this](https://www.gnu.org/software/gettext/manual/html_node/Charset-conversion.html), it would seem this has to match with the charset of the LC_CTYPE of the locale in question.
 
-diff --git a/pkgs/development/python-modules/types-tqdm/default.nix b/pkgs/development/python-modules/types-tqdm/default.nix
-index d181c6308b06..4eccf683e361 100644
---- a/pkgs/development/python-modules/types-tqdm/default.nix
-+++ b/pkgs/development/python-modules/types-tqdm/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-tqdm";
--  version = "4.67.0.20250417";
-+  version = "4.67.0.20250516";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_tqdm";
-     inherit version;
--    hash = "sha256-v8xAmdjUjfVOU/PqZHCMvMHRxAOcp2GVlBidqMA8e+I=";
-+    hash = "sha256-IwzKuKMy008ZP8AH6xMqbvVLRRJFLnGL8hrgp8rrWms=";
-   };
- 
-   build-system = [ setuptools ];
+And in our case we don't have `LC_CTYPE` set by default to anything, so I'm not sure where to take this. Feel free @0n-s to try to fix this and add a test for this, and cc me for a review - it shouldn't too hard for you to figure this out if you understand gettext's logic so well - you'd have to only add a few lines in that `lib.pipe` list of functions.
+
+> 2025-04-23 ([#390768](https://github.com/NixOS/nixpkgs/issues/390768)). But since the breaking change affected a newly-added option I think it was acceptable.
+
+I agree. Let's give @0n-s a day or so to try to figure this out? If not, we can disallow setting `i18n.extraLocaleSettings.LANGUAGE‌`, with a message telling the user to use `env.LANGUAGE` instead.

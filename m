@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dix: init at 1.0.0
-Date: Wed, 21 May 2025 14:40:36 +0000
-Message-ID: <409440.r2858007399@nixpkgs.nixlore.dev>
-In-Reply-To: <409440@nixpkgs.nixlore.dev>
-References: <409440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] authelia: 4.39.1 -> 4.39.3
+Date: Wed, 21 May 2025 14:43:05 +0000
+Message-ID: <409333.r2858020012@nixpkgs.nixlore.dev>
+In-Reply-To: <409333@nixpkgs.nixlore.dev>
+References: <409333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409440#pullrequestreview-2858007399
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409333#pullrequestreview-2858020012
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Interesting project. Overall LGTM.
+Reviewed-by: nicomem <nicomem@users.noreply.github.com>

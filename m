@@ -1,17 +1,18 @@
-From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grandorgue: Use wrapGAppsHook3 to provide correct environment
-Date: Wed, 21 May 2025 15:51:34 +0000
-Message-ID: <409454.c2898455121@nixpkgs.nixlore.dev>
-In-Reply-To: <409454@nixpkgs.nixlore.dev>
-References: <409454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 15:52:10 +0000
+Message-ID: <409314.c2898456992@nixpkgs.nixlore.dev>
+In-Reply-To: <409314@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409454#issuecomment-2898455121
-X-GitHub-Login: denisfalqueto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#issuecomment-2898456992
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or you could use `git rebase master -i` which would allow you to rename ("reword") commits and even handle the merge conflicts you encountered on your first PR.
+> I think it would be ideal if we do it in a way that it's always tested and automatically updated.
 
-I did this, but was too scared to force push... I should have thought better, because it would go into my fork so that would make sense. Thanks for the tips.
+I don't think it works that way right now.
+But the module changes generally should be backwards compatible, so I don't think it's much of an issue

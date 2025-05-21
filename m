@@ -1,225 +1,118 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "warmdarksea" <warmdarksea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tendo: fix build with python 3.13
-Date: Wed, 21 May 2025 17:39:26 +0000
-Message-ID: <409489.patch.1bdd06c264bb@nixpkgs.nixlore.dev>
-In-Reply-To: <409489@nixpkgs.nixlore.dev>
-References: <409489@nixpkgs.nixlore.dev>
+Subject: lean4: `lake build` does not complete successfully by default
+Date: Wed, 21 May 2025 17:39:35 +0000
+Message-ID: <409490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409489/commits/1bdd06c264bbb2b23f2d06772954fc9b7f938a5d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409490
+X-GitHub-Login: warmdarksea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd5438925296cb8940620a11661387bf64a3fff1)
----
- .../python-modules/tendo/default.nix          |   4 +
- .../tendo/fix-python-313-build.patch          | 183 ++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100644 pkgs/development/python-modules/tendo/fix-python-313-build.patch
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/tendo/default.nix b/pkgs/development/python-modules/tendo/default.nix
-index 89d826a9dfe2..5630c802ad43 100644
---- a/pkgs/development/python-modules/tendo/default.nix
-+++ b/pkgs/development/python-modules/tendo/default.nix
-@@ -19,6 +19,10 @@ buildPythonPackage rec {
-     hash = "sha256-ZOozMGxAKcEtmUEzHCFSojKc+9Ha+T2MOTmMvdMqNuQ=";
-   };
- 
-+  patches = [
-+    ./fix-python-313-build.patch
-+  ];
-+
-   postPatch = ''
-     # marken broken and not required
-     sed -i '/setuptools_scm_git_archive/d' pyproject.toml
-diff --git a/pkgs/development/python-modules/tendo/fix-python-313-build.patch b/pkgs/development/python-modules/tendo/fix-python-313-build.patch
-new file mode 100644
-index 000000000000..adcc685d5ec2
---- /dev/null
-+++ b/pkgs/development/python-modules/tendo/fix-python-313-build.patch
-@@ -0,0 +1,183 @@
-+From 938d220ce48859cfbb117fb8df42c94c64b88043 Mon Sep 17 00:00:00 2001
-+From: Leona Maroni <dev@leona.is>
-+Date: Mon, 11 Nov 2024 12:03:54 +0000
-+Subject: [PATCH] Enable support for python 3.13 and 3.13 (#96)
-+
-+adapter from 938d220ce48859cfbb117fb8df42c94c64b88043
-+
-+---
-+ .gitignore                |  1 +
-+ pyproject.toml            | 18 ++++++-----
-+ setup.cfg                 |  3 ++
-+ src/tendo/tee.py          |  4 +--
-+ tox.ini                   | 67 +++++++++++++++++++--------------------
-+ 5 files changed, 49 insertions(+), 44 deletions(-)
-+
-+index 215dce7..a1f51a7 100644
-+--- a/.gitignore
-++++ b/.gitignore
-+@@ -29,3 +29,4 @@ test-distribute.sh
-+ /.pytest_cache
-+ venv/*
-+ src/tendo/_version.py
-++coverage.lcov
-+diff --git a/pyproject.toml b/pyproject.toml
-+index ef76df7..ad86d7d 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -10,18 +10,20 @@ build-backend = "setuptools.build_meta"
-+ [tool.black]
-+ target-version = ["py38"]
-+ 
-++[tool.coverage.report]
-++exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
-++fail_under = 100
-++skip_covered = true
-++show_missing = true
-++
-+ [tool.coverage.run]
-+-source_pkgs = ["tendo"]
-+-branch = true
-++source = ["src"]
-++# Do not use branch until bug is fixes:
-++# https://github.com/nedbat/coveragepy/issues/605
-++branch = false
-+ parallel = true
-+ concurrency = ["multiprocessing", "thread"]
-+ 
-+-[tool.coverage.paths]
-+-source = ["src", ".tox/*/site-packages"]
-+-
-+-[tool.coverage.report]
-+-exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
-+-
-+ [tool.isort]
-+ profile = "black"
-+ add_imports = "from __future__ import annotations"
-+diff --git a/setup.cfg b/setup.cfg
-+index 0a6d8c0..bf97071 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -23,6 +23,8 @@ classifier =
-+     Programming Language :: Python :: 3.9
-+     Programming Language :: Python :: 3.10
-+     Programming Language :: Python :: 3.11
-++    Programming Language :: Python :: 3.12
-++    Programming Language :: Python :: 3.13
-+     Topic :: Software Development :: Libraries :: Python Modules
-+     Topic :: Internet :: WWW/HTTP
-+ 
-+@@ -52,6 +54,7 @@ test =
-+     coverage[toml]>=6.5.0
-+     coveralls~=3.3.1
-+     pre-commit>=3.3.3
-++    pip
-+     pytest-cache~=1.0
-+     pytest-cov~=3.0.0
-+     pytest-html~=3.1.1
-+diff --git a/src/tendo/tee.py b/src/tendo/tee.py
-+index 04d21cf..5b08794 100755
-+--- a/src/tendo/tee.py
-++++ b/src/tendo/tee.py
-+@@ -3,7 +3,7 @@
-+ import codecs
-+ import logging
-+ import os
-+-import pipes
-++from shlex import quote
-+ import subprocess
-+ import sys
-+ import time
-+@@ -57,7 +57,7 @@ def system2(
-+     # because collections.Iterable seems to be missing on Debian Python 2.5.5
-+     # (but not on OS X 10.8 with Python 2.5.6)
-+     if hasattr(cmd, "__iter__"):
-+-        cmd = " ".join(pipes.quote(s) for s in cmd)
-++        cmd = " ".join(quote(s) for s in cmd)
-+ 
-+     t = time.process_time()
-+     output = []
-+diff --git a/tox.ini b/tox.ini
-+index 5faabef..7f81e8b 100644
-+--- a/tox.ini
-++++ b/tox.ini
-+@@ -11,45 +11,44 @@ isolated_build = True
-+ 
-+ [testenv]
-+ sitepackages=False
-++commands_pre =
-++  # safety measure to assure we do not accidentally run tests with broken dependencies
-++  {envpython} -m pip check
-++  # cleaning needed to prevent errors between runs
-++  sh -c "rm -f {envdir}/.coverage.* 2>/dev/null || true"
-++commands=
-++  # We add coverage options but not making them mandatory as we do not want to force
-++  # pytest users to run coverage when they just want to run a single test with `pytest -k test`
-++  coverage run -m pytest {posargs:}
-++  # needed for upload to codecov.io
-++  {py,py39,py310,py311,py312,py313}: sh -c "coverage combine -q --data-file={envdir}/.coverage {envdir}/.coverage.* && coverage xml --data-file={envdir}/.coverage -o {envdir}/coverage.xml --ignore-errors --fail-under=0 && COVERAGE_FILE={envdir}/.coverage coverage lcov --fail-under=0 --ignore-errors -q && COVERAGE_FILE={envdir}/.coverage coverage report --fail-under=0 --ignore-errors"
-++  # lcov needed for vscode integration due to https://github.com/ryanluker/vscode-coverage-gutters/issues/403
-++editable = true
-++extras = test
-+ passenv =
-+-    CURL_CA_BUNDLE  # https proxies, https://github.com/tox-dev/tox/issues/1437
-+-    FORCE_COLOR
-+-    HOME
-+-    LANG
-+-    LC_ALL
-+-    LC_CTYPE
-+-    NO_COLOR
-+-    PYENV_VERSION
-+-    PYTEST_*  # allows developer to define their own preferences
-+-    PYTEST_REQPASS  # needed for CI
-+-    PY_*
-+-    PY_COLORS
-+-    REQUESTS_CA_BUNDLE  # https proxies
-+-    RTD_TOKEN
-+-    RTOX*
-+-    SSH_AUTH_SOCK
-+-    SSL_CERT_FILE  # https proxies
-++  CURL_CA_BUNDLE  # https proxies, https://github.com/tox-dev/tox/issues/1437
-++  FORCE_COLOR
-++  HOME
-++  NO_COLOR
-++  PYTEST_*  # allows developer to define their own preferences
-++  PYTEST_REQPASS  # needed for CI
-++  PYTHON*  # PYTHONPYCACHEPREFIX, PYTHONIOENCODING, PYTHONBREAKPOINT,...
-++  PY_COLORS
-++  RTD_TOKEN
-++  REQUESTS_CA_BUNDLE  # https proxies
-++  SETUPTOOLS_SCM_DEBUG
-++  SSL_CERT_FILE  # https proxies
-++  SSH_AUTH_SOCK # may be needed by git
-++  LANG
-++  LC_*
-+ setenv =
-+-    COVERAGE_FILE={env:COVERAGE_FILE:{toxworkdir}/.coverage.{envname}}
-+-    COVERAGE_PROCESS_START={toxinidir}/pyproject.toml
-+-commands=
-+-    coverage run -m pytest --color=yes --html={envlogdir}/report.html --self-contained-html
-+-    # --pyargs tendo
-++  COVERAGE_FILE = {env:COVERAGE_FILE:{envdir}/.coverage.{envname}}
-++  COVERAGE_PROCESS_START={toxinidir}/pyproject.toml
-++  PIP_DISABLE_PIP_VERSION_CHECK = 1
-+ allowlist_externals =
-+     sh
-+-deps =
-+-    --editable .[test]
-+ 
-+-[testenv:coverage]
-+-description = Combines and displays coverage results
-+-commands =
-+-  sh -c "coverage combine .tox/.coverage.*"
-+-  # needed by codecov github actions:
-+-  coverage xml
-+-  # just for humans running it:
-+-  coverage report --skip-covered --fail-under=43
-+-deps =
-+-  coverage[toml]>=6.5.0
-++
-+ 
-+ [testenv:docs]
-+ changedir=docs
-+
+- Unstable (25.05)
+
+### Describe the bug
+
+`lake build` on the default `lake init` "hello, world" project fails by default but succeeds when LEAN_CC=clang.
+
+### Steps to reproduce
+
+Here is the failing command (it also gives a git error on pure shell? unclear why):
+
+```
+[clownpiece@hell:/tmp/tmp.PIydzbB81E]$ nix-shell --pure -p lean4
+
+[nix-shell:/tmp/tmp.PIydzbB81E]$ lake init
+error: external command 'git' exited with code 255
+warning: failed to initialize git repository
+
+[nix-shell:/tmp/tmp.PIydzbB81E]$ lake build
+info: tmp-PIydzbB81E: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✖ [8/8] Building «tmp-piydzbb81e»
+trace: .> gcc -o ././.lake/build/bin/tmp-piydzbb81e ././.lake/build/ir/Main.c.o.export ././.lake/build/ir/Tmp/PIydzbB81E/Basic.c.o.export ././.lake/build/ir/Tmp/PIydzbB81E.c.o.export -L /nix/store/hm1l63wb1fz28d8kryvl3c36sl5wbs0h-lean4-4.18.0/lib/lean -Wl,--start-group -lleancpp -lLean -Wl,--end-group -lStd -Wl,--start-group -lInit -lleanrt -Wl,--end-group -lstdc++ -lLake  /nix/store/c0q4z4lnfdb5adqcm7xdivsrbmvw065h-gmp-with-cxx-6.3.0/lib/libgmp.so -L/nix/store/vfw8hhr46ih7gj2gfzh3m977cz0zbchs-libuv-1.50.0/lib -luv -lm -ldl -pthread
+info: stderr:
+/nix/store/hzw38c3f7s0w200cgk9645z53al7k8lw-binutils-2.44/bin/ld: cannot find : No such file or directory
+collect2: error: ld returned 1 exit status
+error: external command 'gcc' exited with code 1
+Some required builds logged failures:
+- «tmp-piydzbb81e»
+error: build failed
+```
+
+Here it is working with clang:
+
+```
+[clownpiece@hell:/tmp/tmp.PIydzbB81E]$ nix-shell --pure -p lean4 -p llvmPackages_19.clang
+
+[nix-shell:/tmp/tmp.PIydzbB81E]$ lake init
+error: external command 'git' exited with code 255
+warning: failed to initialize git repository
+
+[nix-shell:/tmp/tmp.PIydzbB81E]$ LEAN_CC=clang lake build
+info: tmp-PIydzbB81E: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Build completed successfully.
+
+[nix-shell:/tmp/tmp.PIydzbB81E]$ ./.lake/build/bin/tmp-piydzbb81e 
+Hello, world!
+```
+
+### Expected behaviour
+
+`lake build` should work without requiring workarounds.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+`
+[clownpiece@hell:/tmp/tmp.PIydzbB81E]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.5, NixOS, 25.05 (Warbler), 25.05.20250504.979daf3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/708n1gvb7yizlay48z15cx51ciicvv2a-source`
+`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409490

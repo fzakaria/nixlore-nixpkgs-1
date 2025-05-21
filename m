@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xterm: 397 -> 399
-Date: Wed, 21 May 2025 10:04:00 +0000
-Message-ID: <398215.c2897375454@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 15:48:24 +0000
+Message-ID: <398215.r2858303913@nixpkgs.nixlore.dev>
 In-Reply-To: <398215@nixpkgs.nixlore.dev>
 References: <398215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398215#issuecomment-2897375454
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398215#pullrequestreview-2858303913
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2384
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>

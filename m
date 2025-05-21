@@ -1,48 +1,104 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zipline: 4.0.2 -> 4.1.0
-Date: Wed, 21 May 2025 10:38:33 +0000
-Message-ID: <409355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipline: 4.0.2 -> 4.1.0
+Date: Wed, 21 May 2025 10:38:34 +0000
+Message-ID: <409355.patch.706208082312@nixpkgs.nixlore.dev>
+In-Reply-To: <409355@nixpkgs.nixlore.dev>
+References: <409355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409355/commits/7062080823125e81da5132751e3b6b77511ddbf8
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/diced/zipline/releases/tag/v4.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zi/zipline/package.nix | 38 +++++++++--------------------
+ 1 file changed, 11 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409355
-base-commit: 9118a7388e5e73ab966626882a932f1267d57f82
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index 2bb0d44e7c5e..2bc70110809f 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  pnpm_9,
+-  nodejs,
++  pnpm_10,
++  nodejs_24,
+   makeWrapper,
+-  pkgs,
++  prisma-engines,
+   ffmpeg,
+   openssl,
+   vips,
+@@ -15,22 +15,6 @@
+ }:
+ 
+ let
+-  prisma-engines = pkgs.prisma-engines.overrideAttrs (
+-    finalAttrs: prevAttrs: {
+-      version = "6.5.0";
+-      src = fetchFromGitHub {
+-        inherit (prevAttrs.src) owner repo;
+-        rev = finalAttrs.version;
+-        hash = "sha256-m3LBIMIVMI5GlY0+QNw/nTlNWt2rGOZ28z+CfdP51cY=";
+-      };
+-      cargoHash = "sha256-yG+omKAS1eWq3sFgKXMoZWhTP4M34dVRes7OhhTUyTQ=";
+-      cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+-        inherit (finalAttrs) pname version src;
+-        hash = finalAttrs.cargoHash;
+-      };
+-    }
+-  );
+-
+   environment = {
+     NEXT_TELEMETRY_DISABLED = "1";
+     FFMPEG_PATH = lib.getExe ffmpeg;
+@@ -45,25 +29,25 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zipline";
+-  version = "4.0.2";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "diced";
+     repo = "zipline";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-waUc2DzD7oQ/ZuPKvUwu3Yj6uxrZauR4phcQwh7YfKw=";
++    hash = "sha256-5qa2K17RmWHO5mrkz/Imoxv4ODEaJow3BMUBNzl7Dg8=";
+   };
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Q1PHXoiqUorAGcpIvM5iBvPINLRv+dAo0awhG4gvsrI=";
++    hash = "sha256-xFe1Fdsp8Tpz0r+xvPSYuPR8gXTts6iWTq0a9u+Xh3U=";
+   };
+ 
+   buildInputs = [ vips ];
+ 
+   nativeBuildInputs = [
+-    pnpm_9.configHook
+-    nodejs
++    pnpm_10.configHook
++    nodejs_24
+     makeWrapper
+   ];
+ 
+@@ -82,10 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/{bin,share/zipline}
+ 
+-    cp -r build node_modules prisma .next mimes.json code.json package.json $out/share/zipline
++    cp -r build generated node_modules prisma .next mimes.json code.json package.json $out/share/zipline
+ 
+     mkBin() {
+-      makeWrapper ${lib.getExe nodejs} "$out/bin/$1" \
++      makeWrapper ${lib.getExe nodejs_24} "$out/bin/$1" \
+         --chdir "$out/share/zipline" \
+         --set NODE_ENV production \
+         --prefix PATH : ${lib.makeBinPath [ openssl ]} \

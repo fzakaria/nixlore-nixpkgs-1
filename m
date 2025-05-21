@@ -1,20 +1,29 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Wed, 21 May 2025 21:42:44 +0000
-Message-ID: <406740.c2899315693@nixpkgs.nixlore.dev>
-In-Reply-To: <406740@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 21:46:07 +0000
+Message-ID: <406740.rc2101222909@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.rc2101206170@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.rc2101206170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#issuecomment-2899315693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2101222909
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/cuda-modules/db/schema.nix b/pkgs/development/cuda-modules/db/schema.nix
+> @@ -0,0 +1,413 @@
+> [...]
+> +            systemNv = mkOption {
+> +              type = enum (builtins.attrNames cudb.system.nvidia);
+> +              description = ":: SystemStringNvidia";
+> +            };
+> +            tags = mkOption {
+> +              type = SetOfStr;
+> +              default = { };
+> +              description = ":: CompatibilityTag -> ()";
 
-On 21/05/2025 21.38, Connor Baker wrote:
-> What is the purpose of `keepIndent`? Is it... to keep the same level of indentation in the Nix expression? If so, why?
+> Or is () the same as Unit?
 
-
-Yes, that, in order to keep the diff smaller for the reviewing period
+Yeah like empty tuple?

@@ -1,102 +1,152 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/test: init omnom
-Date: Wed, 21 May 2025 07:16:38 +0000
-Message-ID: <409314.patch.fa78a47b47fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] omnom: 0.3.0 -> 0.4.0
+Date: Wed, 21 May 2025 07:16:39 +0000
+Message-ID: <409314.patch.ecfbfe541ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <409314@nixpkgs.nixlore.dev>
 References: <409314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314/commits/fa78a47b47fd871adda659aa5f59339346e450b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314/commits/ecfbfe541ef0cb35bb837d04ff34e93cfab2259d
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/omnom.nix             | 42 +++++++++++++++++++++++++++++++
- pkgs/by-name/om/omnom/package.nix |  3 +++
- 3 files changed, 46 insertions(+)
- create mode 100644 nixos/tests/omnom.nix
+ .../omnom/0001-fix-minimal-go-version.patch   | 83 -------------------
+ pkgs/by-name/om/omnom/package.nix             | 14 ++--
+ 2 files changed, 9 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/by-name/om/omnom/0001-fix-minimal-go-version.patch
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 60d118cba38f..69a12d41949d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1000,6 +1000,7 @@ in
-   ollama-cuda = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./ollama-cuda.nix;
-   ollama-rocm = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./ollama-rocm.nix;
-   ombi = runTest ./ombi.nix;
-+  omnom = runTest ./omnom.nix;
-   openarena = runTest ./openarena.nix;
-   openbao = runTest ./openbao.nix;
-   opencloud = runTest ./opencloud.nix;
-diff --git a/nixos/tests/omnom.nix b/nixos/tests/omnom.nix
-new file mode 100644
-index 000000000000..4bfdbd679b39
---- /dev/null
-+++ b/nixos/tests/omnom.nix
-@@ -0,0 +1,42 @@
-+{ lib, ... }:
-+let
-+  servicePort = 9090;
-+in
-+{
-+  name = "Basic Omnom Test";
-+  meta = {
-+    maintainers = lib.teams.ngi.members;
-+  };
-+
-+  nodes = {
-+    server =
-+      { config, lib, ... }:
-+      {
-+        services.omnom = {
-+          enable = true;
-+          openFirewall = true;
-+
-+          port = servicePort;
-+
-+          settings = {
-+            app = {
-+              disable_signup = false; # restrict CLI user-creation
-+              results_per_page = 50;
-+            };
-+            server.address = "0.0.0.0:${toString servicePort}";
-+          };
-+        };
-+      };
-+  };
-+
-+  # TODO: take a snapshot
-+  testScript =
-+    { nodes, ... }:
-+    # python
-+    ''
-+      server.start()
-+      server.wait_for_unit("omnom.service")
-+      server.wait_for_open_port(${toString servicePort})
-+      server.succeed("curl -sf http://localhost:${toString servicePort}")
-+    '';
-+}
+diff --git a/pkgs/by-name/om/omnom/0001-fix-minimal-go-version.patch b/pkgs/by-name/om/omnom/0001-fix-minimal-go-version.patch
+deleted file mode 100644
+index 64f63f1bf6ff..000000000000
+--- a/pkgs/by-name/om/omnom/0001-fix-minimal-go-version.patch
++++ /dev/null
+@@ -1,83 +0,0 @@
+-Bump the minimal Go version as some features require Go 1.17 and higher to work
+-
+----
+- go.mod | 48 ++++++++++++++++++++++++++++++++++++++----------
+- 1 file changed, 38 insertions(+), 10 deletions(-)
+-
+-diff --git a/go.mod b/go.mod
+-index 1756ffe..81f7fa2 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -1,31 +1,59 @@
+- module github.com/asciimoo/omnom
+-
+--go 1.15
+-+go 1.17
+-
+- require (
+--	github.com/boj/redistore v0.0.0-20180917114910-cd5dcc76aeff // indirect
+--	github.com/bytedance/sonic v1.12.1 // indirect
+--	github.com/gabriel-vasile/mimetype v1.4.5 // indirect
+- 	github.com/gin-contrib/multitemplate v1.0.1
+- 	github.com/gin-gonic/contrib v0.0.0-20240508051311-c1c6bf0061b0
+- 	github.com/gin-gonic/gin v1.10.0
+-+	github.com/spf13/cobra v1.8.1
+-+	github.com/xhit/go-simple-mail/v2 v2.16.0
+-+	golang.org/x/net v0.27.0
+-+	gopkg.in/yaml.v2 v2.4.0
+-+	gorm.io/driver/sqlite v1.5.6
+-+	gorm.io/gorm v1.25.11
+-+)
+-+
+-+require (
+-+	github.com/boj/redistore v0.0.0-20180917114910-cd5dcc76aeff // indirect
+-+	github.com/bytedance/sonic v1.12.1 // indirect
+-+	github.com/bytedance/sonic/loader v0.2.0 // indirect
+-+	github.com/cloudwego/base64x v0.1.4 // indirect
+-+	github.com/cloudwego/iasm v0.2.0 // indirect
+-+	github.com/gabriel-vasile/mimetype v1.4.5 // indirect
+-+	github.com/gin-contrib/sse v0.1.0 // indirect
+-+	github.com/go-playground/locales v0.14.1 // indirect
+-+	github.com/go-playground/universal-translator v0.18.1 // indirect
+- 	github.com/go-playground/validator/v10 v10.22.0 // indirect
+- 	github.com/go-test/deep v1.1.1 // indirect
+- 	github.com/goccy/go-json v0.10.3 // indirect
+-+	github.com/gomodule/redigo v2.0.0+incompatible // indirect
+-+	github.com/google/go-cmp v0.6.0 // indirect
+- 	github.com/gorilla/context v1.1.2 // indirect
+-+	github.com/gorilla/securecookie v1.1.2 // indirect
+- 	github.com/gorilla/sessions v1.3.0 // indirect
+-+	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+-+	github.com/jinzhu/inflection v1.0.0 // indirect
+-+	github.com/jinzhu/now v1.1.5 // indirect
+-+	github.com/json-iterator/go v1.1.12 // indirect
+- 	github.com/klauspost/cpuid/v2 v2.2.8 // indirect
+- 	github.com/kr/pretty v0.3.0 // indirect
+-+	github.com/leodido/go-urn v1.4.0 // indirect
+-+	github.com/mattn/go-isatty v0.0.20 // indirect
+-+	github.com/mattn/go-sqlite3 v1.14.22 // indirect
+-+	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+-+	github.com/modern-go/reflect2 v1.0.2 // indirect
+-+	github.com/pelletier/go-toml/v2 v2.2.2 // indirect
+- 	github.com/rogpeppe/go-internal v1.8.0 // indirect
+--	github.com/spf13/cobra v1.8.1
+-+	github.com/spf13/pflag v1.0.5 // indirect
+- 	github.com/toorop/go-dkim v0.0.0-20240103092955-90b7d1423f92 // indirect
+--	github.com/xhit/go-simple-mail/v2 v2.16.0
+-+	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
+-+	github.com/ugorji/go/codec v1.2.12 // indirect
+- 	golang.org/x/arch v0.9.0 // indirect
+--	golang.org/x/net v0.27.0
+-+	golang.org/x/crypto v0.25.0 // indirect
+- 	golang.org/x/sys v0.23.0 // indirect
+-+	golang.org/x/text v0.16.0 // indirect
+- 	google.golang.org/protobuf v1.34.2 // indirect
+- 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c // indirect
+--	gopkg.in/yaml.v2 v2.4.0
+--	gorm.io/driver/sqlite v1.5.6
+--	gorm.io/gorm v1.25.11
+-+	gopkg.in/yaml.v3 v3.0.1 // indirect
+- )
+---
+-2.45.2
+-
 diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-index 9e4076306615..8290041561d7 100644
+index 8290041561d7..8074a8ce4f94 100644
 --- a/pkgs/by-name/om/omnom/package.nix
 +++ b/pkgs/by-name/om/omnom/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   nix-update-script,
-   makeWrapper,
-+  nixosTests,
+@@ -13,22 +13,20 @@
  
-   # for addons
-   buildNpmPackage,
-@@ -77,6 +78,8 @@ buildGoModule (finalAttrs: {
-     cp config.yml_sample $out/share/examples/config.yml
-   '';
+ buildGoModule (finalAttrs: {
+   pname = "omnom";
+-  version = "0.3.0";
++  version = "0.4.0";
  
-+  passthru.tests = nixosTests.omnom;
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "omnom";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2D+hEOlyjCJQKnLBBO1cXeqTS/QUWraPWPtI8pCf9KM=";
++    hash = "sha256-xspzTRIYUJSdI2Z/FAS2ecLpEEmEVGIwlhjrS5Yxh2c=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-dsS5w8JXIwkneWScOFzLSDiXq+clgK+RdYiMw0+FnvY=";
++  vendorHash = "sha256-qOl6f83k91K7YNF7lBbL66lXb/XWbGHyXeN7ZTchsI8=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  patches = [ ./0001-fix-minimal-go-version.patch ];
+-
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   ldflags = [
+@@ -48,6 +46,12 @@ buildGoModule (finalAttrs: {
+ 
+         nativeBuildInputs = [ zip ];
+ 
++        # Fix path for the `static` directory
++        postConfigure = ''
++          substituteInPlace webpack.config.js \
++          --replace-fail '"..", ".."' '".."'
++        '';
 +
-   meta = {
-     description = "Webpage bookmarking and snapshotting service";
-     homepage = "https://github.com/asciimoo/omnom";
+         postBuild = ''
+           mkdir -p $out
+ 

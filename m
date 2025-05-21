@@ -1,21 +1,27 @@
-From: "Tillerino" <Tillerino@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnd: fix build with graalvm-ce 24
-Date: Wed, 21 May 2025 06:37:44 +0000
-Message-ID: <407817.c2896771149@nixpkgs.nixlore.dev>
-In-Reply-To: <407817@nixpkgs.nixlore.dev>
-References: <407817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
+Date: Wed, 21 May 2025 06:50:10 +0000
+Message-ID: <407910.rc2099494817@nixpkgs.nixlore.dev>
+In-Reply-To: <407910.rc2099468812@nixpkgs.nixlore.dev>
+References: <407910@nixpkgs.nixlore.dev> <407910.rc2099468812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407817#issuecomment-2896771149
-X-GitHub-Login: Tillerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2099494817
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see. Then I guess Oracle isn't an option. Let's see if any of GraalVM people weigh in.
+> diff --git a/pkgs/by-name/he/headlessDisplayHook/package.nix b/pkgs/by-name/he/headlessDisplayHook/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  weston,
+> +  fontconfig,
+> +  mesa,
+> +}:
+> +let
+> +  glxindirect = runCommand "mesa_glxindirect" { } ''
+> +    mkdir -p $out/lib
+> +    ln -s ${mesa}/lib/libGLX_mesa.so.0 $out/lib/libGLX_indirect.so.0
 
-I also saw that `gmavenplus` was removed on master: https://github.com/apache/maven-mvnd/commit/20f8ee0172dc1537343a5be0b5ffdace96c6576e
-
-I'll ask upstream if they would be willing to backport that change to 1.x.
-
-EDIT: nevermind, Groovy was updated on that branch, so 1.0.3 as it is would work for us.
+I tried to delete this glxindirect inputs, however some tests in vtk check phase will fail, sorry for not providing enough information about the failure, building of vtk takes one hour in my pool machine. I am not familir with opengl and xwayland,  can you delete this line and debug what happened in vtk check phase. You are abosolutely the expert in this field i know.

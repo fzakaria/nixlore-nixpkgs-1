@@ -1,29 +1,25 @@
 From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Wed, 21 May 2025 18:23:59 +0000
-Message-ID: <377334.rc2100914497@nixpkgs.nixlore.dev>
-In-Reply-To: <377334.rc2100758733@nixpkgs.nixlore.dev>
-References: <377334@nixpkgs.nixlore.dev> <377334.rc2100758733@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 18:24:42 +0000
+Message-ID: <377334.rc2100915792@nixpkgs.nixlore.dev>
+In-Reply-To: <377334.rc2100637833@nixpkgs.nixlore.dev>
+References: <377334@nixpkgs.nixlore.dev> <377334.rc2100637833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#discussion_r2100914497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#discussion_r2100915792
 X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-> @@ -11,23 +11,34 @@
-> [...]
-> +      postPatch
-> +      ;
-> +    hash = "sha256-msIXeN8t8Dm3RUkw4woZIMn7wXxw/0jVl8oFmkPJbrA=";
->    };
+> @@ -87,6 +96,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
 >  
-> +  postPatch = ''
-> +    sed -i 's/9\.12\.0/9.15.9/g' package.json
-> +  '';
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = [ "--version" ];
 
-Im using `sed -i 's/9\.12\.0/${pnpm_9.version}/g' package.json` and it builds well.
-
-EDIT: and it will also keep working when pnpm_9 gets updated.
++1, just -v works

@@ -1,20 +1,16 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
-Date: Sun, 18 May 2025 12:43:40 +0000
-Message-ID: <316110.r2848935934@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 20:35:14 +0000
+Message-ID: <316110.c2899169490@nixpkgs.nixlore.dev>
 In-Reply-To: <316110@nixpkgs.nixlore.dev>
 References: <316110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#pullrequestreview-2848935934
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#issuecomment-2899169490
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Package works as expected 👍
 
 ## `nixpkgs-review` result
 
@@ -38,5 +34,3 @@ Command: `nixpkgs-review pr 316110`
 - spoolman
 - spoolman-frontend
 - spoolman.dist
-
-Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>

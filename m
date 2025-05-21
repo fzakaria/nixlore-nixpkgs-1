@@ -1,38 +1,55 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rocksdb: 9.10.0 -> 10.2.1
-Date: Wed, 21 May 2025 13:34:47 +0000
-Message-ID: <409425.patch.c2f925d5a19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] stalwart-mail: add allow networking for darwnin
+Date: Wed, 21 May 2025 13:34:48 +0000
+Message-ID: <409425.patch.1b85f21c1cb4@nixpkgs.nixlore.dev>
 In-Reply-To: <409425@nixpkgs.nixlore.dev>
 References: <409425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425/commits/c2f925d5a19d4d25df4580ceb133eb03f02eee70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425/commits/1b85f21c1cb41a548e942d7ba52a9fb1f14cf723
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rocksdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stalwart-mail/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ro/rocksdb/package.nix b/pkgs/by-name/ro/rocksdb/package.nix
-index 25553a5cf641..7de08a69dbae 100644
---- a/pkgs/by-name/ro/rocksdb/package.nix
-+++ b/pkgs/by-name/ro/rocksdb/package.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index 0a9ed8b7d733..a6aea418ca01 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -18,14 +18,14 @@
+   stalwartEnterprise ? false,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocksdb";
--  version = "9.10.0";
-+  version = "10.2.1";
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
+   version = "0.11.8";
  
    src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "rocksdb";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-G+DlQwEUyd7JOCjS1Hg1cKWmA/qAiK8UpUIKcP+riGQ=";
-+    hash = "sha256-v8kZShgz0O3nHZwWjTvhcM56qAs/le1XgMVYyvVd4tg=";
+     owner = "stalwartlabs";
+     repo = "mail-server";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-VqGosbSQxNeOS+kGtvXAmz6vyz5mJlXvKZM57B1Xue4=";
    };
  
-   patches = lib.optional (
+@@ -147,6 +147,9 @@ rustPlatform.buildRustPackage rec {
+ 
+   doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+ 
++  # Allow network access during tests on Darwin/macOS
++  __darwinAllowLocalNetworking = true;
++
+   passthru = {
+     inherit rocksdb; # make used rocksdb version available (e.g., for backup scripts)
+     webadmin = callPackage ./webadmin.nix { };
+@@ -176,4 +179,4 @@ rustPlatform.buildRustPackage rec {
+       pandapip1
+     ];
+   };
+-}
++})

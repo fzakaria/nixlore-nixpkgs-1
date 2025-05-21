@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] share-preview: 0.5.0 -> 1.0.0
-Date: Wed, 21 May 2025 05:19:08 +0000
-Message-ID: <409048.merged.1747804748@nixpkgs.nixlore.dev>
-In-Reply-To: <409048@nixpkgs.nixlore.dev>
-References: <409048@nixpkgs.nixlore.dev>
+Subject: Re: Kanidm: Inconsistent declaration of admin socket path
+Date: Wed, 21 May 2025 06:02:26 +0000
+Message-ID: <408875.c2896704159@nixpkgs.nixlore.dev>
+In-Reply-To: <408875@nixpkgs.nixlore.dev>
+References: <408875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409048
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408875#issuecomment-2896704159
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 67bf56fa8ca790d93b942b26065007a3148b52ff.
+I also don't really understand the `BindPaths = [ "/run/kanidmd:/run/kanidmd" ]`. The directory should exist anyways since it's the `RuntimeDirectory`, and it should be bound automatically:
+
+> [These options](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=)  imply BindPaths= for the specified paths.
+
+It makes more sense as done for the PAM daemon where the directory is mapped into `/var/run`.

@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
-Date: Wed, 21 May 2025 16:52:48 +0000
-Message-ID: <409441.c2898621495@nixpkgs.nixlore.dev>
-In-Reply-To: <409441@nixpkgs.nixlore.dev>
-References: <409441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-meta: 1.19.6 -> 1.19.8
+Date: Wed, 21 May 2025 16:52:53 +0000
+Message-ID: <409263.merged.1747846373@nixpkgs.nixlore.dev>
+In-Reply-To: <409263@nixpkgs.nixlore.dev>
+References: <409263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2898621495
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409263
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing. Can you run `dbus-monitor` in a terminal window and capture those logs as `cosmic-screenshot` crashes?
+Merged into master as c14a422804372ad96dd130daa2860f68d2c75185.

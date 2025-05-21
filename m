@@ -1,44 +1,45 @@
 From: "Nathan Mills" <38995150+Quipyowert2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.lizard: 1.17.10 -> 1.17.30
-Date: Wed, 21 May 2025 04:02:05 +0000
-Message-ID: <409278.patch.d068ba3d163b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lizard: Add missing dependencies
+Date: Wed, 21 May 2025 04:02:06 +0000
+Message-ID: <409278.patch.395b6df1b907@nixpkgs.nixlore.dev>
 In-Reply-To: <409278@nixpkgs.nixlore.dev>
 References: <409278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409278/commits/d068ba3d163bb52c46a25104677baf88b8da7f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409278/commits/395b6df1b90714f976dc3ad53b6fad906a1421e4
 X-GitHub-Login: Quipyowert2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-assertRegexpMatches was renamed to assertRegex in Python 3.2.
-TestCSVOutput and TestHTMLOutput were failing because of this.
-
-https://github.com/terryyin/lizard/releases/tag/1.17.30
+test_gitignore_filter was failing because get_all_source_files was failing to import pathspec, causing the mock .gitignore file to be ignored.
 ---
- pkgs/development/python-modules/lizard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lizard/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/lizard/default.nix b/pkgs/development/python-modules/lizard/default.nix
-index df6ab5c4b7b3..57f52013eb09 100644
+index 57f52013eb09..c22effdc56ea 100644
 --- a/pkgs/development/python-modules/lizard/default.nix
 +++ b/pkgs/development/python-modules/lizard/default.nix
-@@ -10,7 +10,7 @@
+@@ -6,6 +6,8 @@
+   pytestCheckHook,
+   mock,
+   jinja2,
++  pygments, # for Erlang support
++  pathspec, # for .gitignore support
+ }:
  
  buildPythonPackage rec {
-   pname = "lizard";
--  version = "1.17.10";
-+  version = "1.17.30";
-   format = "setuptools";
-   disabled = pythonOlder "3.7";
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "terryyin";
-     repo = "lizard";
-     rev = version;
--    hash = "sha256-4jq6gXpI1hFtX7ka2c/qQ+S6vZCThKOGhQwJ2FOYItY=";
-+    hash = "sha256-yXiRbC85IeeNR8rWSqLTQD9qy2CzAhlDD7YeTm5Vj9c=";
+@@ -21,7 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-yXiRbC85IeeNR8rWSqLTQD9qy2CzAhlDD7YeTm5Vj9c=";
    };
  
-   propagatedBuildInputs = [ jinja2 ];
+-  propagatedBuildInputs = [ jinja2 ];
++  propagatedBuildInputs = [
++    jinja2
++    pygments
++    pathspec
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

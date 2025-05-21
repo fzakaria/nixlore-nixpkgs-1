@@ -1,19 +1,19 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limine: tidy up the boot menu
-Date: Wed, 21 May 2025 14:23:58 +0000
-Message-ID: <406421.c2898162826@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 14:30:57 +0000
+Message-ID: <406421.r2857975158@nixpkgs.nixlore.dev>
 In-Reply-To: <406421@nixpkgs.nixlore.dev>
 References: <406421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421#issuecomment-2898162826
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421#pullrequestreview-2857975158
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I like the idea!
-> 
-> @hustlerone let me know once the issue raised by @programmerlexi is addressed and I will test and merge.
+Approved.
 
-Done and tested. I don't have a profiler but I think code's a little bit slower now.
+All good now. But you should probably take care of the failing check.
+
+Reviewed-by: programmerlexi <programmerlexi@users.noreply.github.com>

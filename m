@@ -1,97 +1,20 @@
-From: "JS (normalc/ea)" <normalc@posteo.net>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] embellish: init at 0.4.7
-Date: Wed, 21 May 2025 00:28:50 +0000
-Message-ID: <409238.patch.128319666bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <409238@nixpkgs.nixlore.dev>
-References: <409238@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wrangler_3.80.1_=E2=86=92_4.16.0?=
+Date: Wed, 21 May 2025 00:30:15 +0000
+Message-ID: <409155.c2896128746@nixpkgs.nixlore.dev>
+In-Reply-To: <409155@nixpkgs.nixlore.dev>
+References: <409155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409238/commits/128319666bf57c6d4b8d17f373bd2886f075ad7a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409155#issuecomment-2896128746
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Embellish, a libadwaita application that assists with downloading
-and managing nerd fonts locally.
----
- pkgs/by-name/em/embellish/package.nix | 70 +++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/em/embellish/package.nix
+> It's weird overriding pnpm though, because in my flake, it only works on nixpkgs commit `e03df76c3a8ac2119f45ff18c9b994513dbb7a4c`
 
-diff --git a/pkgs/by-name/em/embellish/package.nix b/pkgs/by-name/em/embellish/package.nix
-new file mode 100644
-index 000000000000..7e3ef1eea662
---- /dev/null
-+++ b/pkgs/by-name/em/embellish/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  glib,
-+  gobject-introspection,
-+  gtk4,
-+  desktop-file-utils,
-+  gettext,
-+  wrapGAppsHook4,
-+  libadwaita,
-+  gjs,
-+  gnome-autoar,
-+  libsoup_3,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "embellish";
-+  version = "0.4.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "getnf";
-+    repo = "embellish";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+tTuQNok2rqTcQR4CRMc4qRqw0Ah2rovIut618z9GhU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    glib
-+    gobject-introspection
-+    gtk4
-+    gettext
-+    desktop-file-utils
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    gjs
-+    gnome-autoar
-+    libsoup_3
-+  ];
-+
-+  meta = {
-+    description = "User-friendly application designed for managing Nerd Fonts on your system";
-+    longDescription = ''
-+      Embellish provides a seamless experience for installing, uninstalling
-+      and updating of Nerd Fonts. It's able to:
-+      - List all available Nerd Fonts
-+      - Download and install a Font
-+      - Uninstall an installed Font
-+      - Update an installed font
-+      - Preview fonts
-+      - Search fonts
-+      - Read font's licence(s)
-+    '';
-+    homepage = "https://github.com/getnf/embellish";
-+    changelog = "https://github.com/getnf/embellish/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ normalcea ];
-+    mainProgram = "io.github.getnf.embellish";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+I'm unsure what that commit is, but I think there are two ways of moving forward.
+* Push the specific version of pnpm that wrangler wants (9.12.0) - less likely since having every ver of pnpm in nixpkgs is expensive
+* Patch wrangler's package.json to take (9.15.9) - what i have right now
+* use something else instead of the pnpm_9 - more work

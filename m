@@ -1,27 +1,27 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] xfce.xfce4-fsguard-plugin: 1.1.4 -> 1.2.0
-Date: Wed, 21 May 2025 13:08:21 +0000
-Message-ID: <409413.patch.64e3a34120c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] xfce.xfce4-genmon-plugin: 4.2.1 -> 4.3.0
+Date: Wed, 21 May 2025 13:08:22 +0000
+Message-ID: <409413.patch.9ba1df7952d5@nixpkgs.nixlore.dev>
 In-Reply-To: <409413@nixpkgs.nixlore.dev>
 References: <409413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409413/commits/64e3a34120c9c712cb7368c3b8de5046d53a68ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409413/commits/9ba1df7952d557470f696a5d82b7e30b49f9d5ce
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-fsguard-plugin/-/compare/xfce4-fsguard-plugin-1.1.4...xfce4-fsguard-plugin-1.2.0
+https://gitlab.xfce.org/panel-plugins/xfce4-genmon-plugin/-/compare/xfce4-genmon-plugin-4.2.1...xfce4-genmon-plugin-4.3.0
 ---
- .../xfce4-fsguard-plugin/default.nix          | 33 ++++++++++---------
- 1 file changed, 17 insertions(+), 16 deletions(-)
+ .../xfce4-genmon-plugin/default.nix           | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-index 96970846b7e8..86dd2246d3d4 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-@@ -3,30 +3,32 @@
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+index 7527abf65e8c..e3e10aa01e57 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+@@ -3,29 +3,33 @@
    stdenv,
    fetchurl,
    gettext,
@@ -30,9 +30,9 @@ index 96970846b7e8..86dd2246d3d4 100644
    pkg-config,
    libxfce4util,
    xfce4-panel,
+   xfconf,
    libxfce4ui,
--  xfconf,
-   glib,
++  glib,
    gtk3,
    gitUpdater,
  }:
@@ -42,15 +42,15 @@ index 96970846b7e8..86dd2246d3d4 100644
 -in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-fsguard-plugin";
--  version = "1.1.4";
-+  version = "1.2.0";
+   pname = "xfce4-genmon-plugin";
+-  version = "4.2.1";
++  version = "4.3.0";
  
    src = fetchurl {
 -    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-JLN4m+bekmeOcDZnhTDE2ks4OKo82kKEOaqNFAcEpKY=";
-+    url = "mirror://xfce/src/panel-plugins/xfce4-fsguard-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-fsguard-plugin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-nkDPPOezThwn1rRC86BniGw1FUtdDE1kSiOQOGEdpk8=";
+-    sha256 = "sha256-3lQFYuHqWPNanIFeIHNtJq9UGgqTcgERSMt1tfC2WVE=";
++    url = "mirror://xfce/src/panel-plugins/xfce4-genmon-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-genmon-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-B3GXkR2E5boi57uJXObAONu9jo4AZ+1vTkhQK3FnooI=";
    };
  
 +  strictDeps = true;
@@ -62,30 +62,29 @@ index 96970846b7e8..86dd2246d3d4 100644
      pkg-config
    ];
  
-@@ -34,21 +36,20 @@ stdenv.mkDerivation rec {
-     libxfce4util
+@@ -34,19 +38,20 @@ stdenv.mkDerivation rec {
      libxfce4ui
      xfce4-panel
--    xfconf
-     glib
+     xfconf
++    glib
      gtk3
    ];
  
    passthru.updateScript = gitUpdater {
 -    url = "https://gitlab.xfce.org/panel-plugins/${pname}";
 -    rev-prefix = "${pname}-";
-+    url = "https://gitlab.xfce.org/panel-plugins/xfce4-fsguard-plugin";
-+    rev-prefix = "xfce4-fsguard-plugin-";
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-genmon-plugin";
++    rev-prefix = "xfce4-genmon-plugin-";
    };
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://docs.xfce.org/panel-plugins/xfce4-fsguard-plugin";
-     description = "Filesystem usage monitor plugin for the Xfce panel";
--    license = licenses.bsd2;
+     homepage = "https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin";
+     description = "Generic monitor plugin for the Xfce panel";
+-    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
 -    teams = [ teams.xfce ];
-+    license = lib.licenses.bsd2;
++    license = lib.licenses.lgpl21Plus;
 +    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.xfce ];
    };

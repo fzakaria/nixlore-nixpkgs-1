@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudPackages.apps: add theming_customcss
-Date: Wed, 21 May 2025 10:08:47 +0000
-Message-ID: <406521.r2857114855@nixpkgs.nixlore.dev>
-In-Reply-To: <406521@nixpkgs.nixlore.dev>
-References: <406521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
+Date: Wed, 21 May 2025 10:11:40 +0000
+Message-ID: <406537.c2897397201@nixpkgs.nixlore.dev>
+In-Reply-To: <406537@nixpkgs.nixlore.dev>
+References: <406537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406521#pullrequestreview-2857114855
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406537#issuecomment-2897397201
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> it would be a good idea to backport
+
+I think there was an issue auto backporting the limine version bump, could you check it and open a PR?

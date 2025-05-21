@@ -1,29 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/i18n: LANGUAGE is not processed properly
-Date: Wed, 21 May 2025 09:16:35 +0000
-Message-ID: <409306.c2897220653@nixpkgs.nixlore.dev>
-In-Reply-To: <409306@nixpkgs.nixlore.dev>
-References: <409306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
+Date: Wed, 21 May 2025 09:18:12 +0000
+Message-ID: <409332.rc2099794973@nixpkgs.nixlore.dev>
+In-Reply-To: <409332.rc2099776802@nixpkgs.nixlore.dev>
+References: <409332@nixpkgs.nixlore.dev> <409332.rc2099776802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897220653
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2099794973
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the very well written report @0n-s . Before commit https://github.com/NixOS/nixpkgs/commit/263297b4e5d3aa820be4b98e20e00a40e33aa4e7 , the `LANGUAGE` environment variable was only added to the environment and wasn't considered when building the list of required locales to install - hence @FliegendeWurst's solution:
+> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+> @@ -336,7 +336,10 @@ in
+>            [
+>              gitMinimal
+>              openssh
+> -            util-linux
+> +            # TODO (#409339): remove this patch. We had to add it to avoid a mass rebuild
 
-> Solution is to set `env.LANGUAGE` instead of `i18n.extraLocaleSettings.LANGUAGE‌`
+I just made that tracking issue to keep track of all the PRs where we changed something and some cleanup will be required (including the staging cycle): #409339
 
-Seems valid and should provide you the same behavior as before commit https://github.com/NixOS/nixpkgs/commit/263297b4e5d3aa820be4b98e20e00a40e33aa4e7 .
-
-> > The module should parse LANGUAGE as a list and compile each one.
-> 
-> Won't work for some values of $LANGUAGE, I think.
-
-I agree with this too, and even before commit 263297b4e5d3aa820be4b98e20e00a40e33aa4e7 , `i18n.extraLocaleSettings.LANGUAGE‌` wasn't parsed.
-
-It would have been nice if @gravndal, who wrote #179194, would have explicitly wrote the idea behind the `LANGUAGE` filtering which might have helped us avoid this breakage.
-
-@FliegendeWurst I tend towards reverting my 263297b4e5d3aa820be4b98e20e00a40e33aa4e7 commit, and writing in the options' documentation that `LANGUAGE` is ignored when building the list of locales required for install. What do you think?
+Technically that TODO was for a closed PR.

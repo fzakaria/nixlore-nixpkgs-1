@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jsonargparse: 4.39.0 -> 4.40.0
-Date: Wed, 21 May 2025 12:07:15 +0000
-Message-ID: <409371.c2897713475@nixpkgs.nixlore.dev>
-In-Reply-To: <409371@nixpkgs.nixlore.dev>
-References: <409371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 12:07:41 +0000
+Message-ID: <409314.rc2100122127@nixpkgs.nixlore.dev>
+In-Reply-To: <409314.rc2099852199@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev> <409314.rc2099852199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409371#issuecomment-2897713475
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#discussion_r2100122127
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -67,6 +67,22 @@ in
+> [...]
+> +                defaultText = lib.literalExpression ''
+> +                  "''${config.services.omnom.dataDir}/templates"
+> +                '';
+> +                description = "Where templates are stored.";
+> +              };
+> +              static_dir = lib.mkOption {
+> +                type = lib.types.path;
+> +                default = "${cfg.dataDir}/static";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409371`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.jsonargparse
-- python312Packages.jsonargparse.dist
-- python313Packages.jsonargparse
-- python313Packages.jsonargparse.dist
+What about `template_dir`? Does it write there too?

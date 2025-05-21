@@ -1,194 +1,112 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.txtai: 8.2.0 -> 8.5.0
-Date: Wed, 21 May 2025 22:39:03 +0000
-Message-ID: <409569.patch.46381e0f8e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.fastmcp: init at 2.4.0
+Date: Wed, 21 May 2025 22:39:04 +0000
+Message-ID: <409569.patch.bb60182678c4@nixpkgs.nixlore.dev>
 In-Reply-To: <409569@nixpkgs.nixlore.dev>
 References: <409569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409569/commits/46381e0f8e24d547d395c9f570144ab3f03890c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409569/commits/bb60182678c48fec74e70352b083879453ec3e83
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/neuml/txtai/compare/refs/tags/v8.2.0...refs/tags/v8.5.0
-
-Changelog: https://github.com/neuml/txtai/releases/tag/v8.5.0
 ---
- .../python-modules/txtai/default.nix          | 45 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 12 deletions(-)
+ .../python-modules/fastmcp/default.nix        | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastmcp/default.nix
 
-diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
-index 4292552242b1..4e3d4788a6c4 100644
---- a/pkgs/development/python-modules/txtai/default.nix
-+++ b/pkgs/development/python-modules/txtai/default.nix
-@@ -16,6 +16,9 @@
-   regex,
- 
-   # optional-dependencies
-+  # agent
-+  mcpadapt,
-+  smolagents,
-   # ann
-   annoy,
-   hnswlib,
-@@ -25,11 +28,14 @@
-   # api
-   aiohttp,
-   fastapi,
-+  fastapi-mcp,
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+new file mode 100644
+index 000000000000..d378c0fc9142
+--- /dev/null
++++ b/pkgs/development/python-modules/fastmcp/default.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  exceptiongroup,
 +  httpx,
-   pillow,
-   python-multipart,
-   uvicorn,
-   # cloud
-   # apache-libcloud, (unpackaged)
-+  fasteners,
-   # console
-   rich,
-   # database
-@@ -38,7 +44,6 @@
-   # grand-cypher (unpackaged)
-   # grand-graph (unpackaged)
-   networkx,
--  python-louvain,
-   # model
-   onnx,
-   onnxruntime,
-@@ -61,8 +66,9 @@
-   litellm,
-   # llama-cpp-python, (unpackaged)
-   # pipeline-text
--  fasttext,
-+  gliner,
-   sentencepiece,
-+  staticvectors,
-   # pipeline-train
-   accelerate,
-   bitsandbytes,
-@@ -70,6 +76,7 @@
-   peft,
-   skl2onnx,
-   # vectors
-+  fasttext,
-   # pymagnitude-lite, (unpackaged)
-   scikit-learn,
-   sentence-transformers,
-@@ -82,12 +89,15 @@
-   xmltodict,
- 
-   # tests
--  httpx,
-   msgpack,
-   pytestCheckHook,
- }:
- let
--  version = "8.2.0";
-+  version = "8.5.0";
-+  agent = [
-+    mcpadapt
-+    smolagents
++  mcp,
++  openapi-pydantic,
++  python-dotenv,
++  rich,
++  typer,
++  websockets,
++
++  # tests
++  dirty-equals,
++  fastapi,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fastmcp";
++  version = "2.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jlowin";
++    repo = "fastmcp";
++    tag = "v${version}";
++    hash = "sha256-F4lgMm/84svLZo6SZ7AubsC73s4tffqjJcd9gvA7hGA=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "uv-dynamic-versioning>=0.7.0"' "" \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++  '';
++
++  build-system = [
++    hatchling
 +  ];
-   ann = [
-     annoy
-     hnswlib
-@@ -98,11 +108,16 @@ let
-   api = [
-     aiohttp
-     fastapi
-+    fastapi-mcp
++
++  dependencies = [
++    exceptiongroup
 +    httpx
-     pillow
-     python-multipart
-     uvicorn
-   ];
--  # cloud = [ apache-libcloud ];
-+  cloud = [
-+    # apache-libcloud
-+    fasteners
++    mcp
++    openapi-pydantic
++    python-dotenv
++    rich
++    typer
++    websockets
 +  ];
-   console = [ rich ];
-   database = [
-     duckdb
-@@ -113,7 +128,6 @@ let
-     # grand-cypher
-     # grand-graph
-     networkx
--    python-louvain
-     sqlalchemy
-   ];
-   model = [
-@@ -145,8 +159,9 @@ let
-     # llama-cpp-python
-   ];
-   pipeline-text = [
--    fasttext
-+    gliner
-     sentencepiece
-+    staticvectors
-   ];
-   pipeline-train = [
-     accelerate
-@@ -186,7 +201,8 @@ let
-   ];
-   similarity = ann ++ vectors;
-   all =
--    api
-+    agent
-+    ++ api
-     ++ ann
-     ++ console
-     ++ database
-@@ -199,8 +215,10 @@ let
++
++  pythonImportsCheck = [ "fastmcp" ];
++
++  nativeCheckInputs = [
++    dirty-equals
++    fastapi
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "The fast, Pythonic way to build MCP servers and clients";
++    changelog = "https://github.com/jlowin/fastmcp/releases/tag/v${version}";
++    homepage = "https://github.com/jlowin/fastmcp";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 79506c4f0975..7d0f4ede1d2a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4841,6 +4841,8 @@ self: super: with self; {
  
-   optional-dependencies = {
-     inherit
-+      agent
-       ann
-       api
-+      cloud
-       console
-       database
-       graph
-@@ -222,7 +240,7 @@ let
-     owner = "neuml";
-     repo = "txtai";
-     tag = "v${version}";
--    hash = "sha256-fMzCYw9eqlpGI5FKoyYyxT17EhUFmFP9lrCn/LFC6ks=";
-+    hash = "sha256-kYjlA7pJ+xCC+tu0aaxziKaPo3hph5Ld8P/lVrip/eM=";
-   };
- in
- buildPythonPackage {
-@@ -264,8 +282,10 @@ buildPythonPackage {
-       msgpack
-       pytestCheckHook
-       python-multipart
-+      timm
-       sqlalchemy
-     ]
-+    ++ optional-dependencies.agent
-     ++ optional-dependencies.ann
-     ++ optional-dependencies.api
-     ++ optional-dependencies.similarity;
-@@ -280,9 +300,9 @@ buildPythonPackage {
-     "--deselect=test/python/testconsole.py"
-     "--deselect=test/python/testembeddings.py"
-     "--deselect=test/python/testgraph.py"
--    "--deselect=test/python/testapi/testembeddings.py"
--    "--deselect=test/python/testapi/testpipelines.py"
--    "--deselect=test/python/testapi/testworkflow.py"
-+    "--deselect=test/python/testapi/testapiembeddings.py"
-+    "--deselect=test/python/testapi/testapipipelines.py"
-+    "--deselect=test/python/testapi/testapiworkflow.py"
-     "--deselect=test/python/testdatabase/testclient.py"
-     "--deselect=test/python/testdatabase/testduckdb.py"
-     "--deselect=test/python/testdatabase/testencoder.py"
-@@ -295,6 +315,7 @@ buildPythonPackage {
-     "testInvalidZip"
-     # Downloads from Huggingface
-     "testPipeline"
-+    "testVectors"
-     # Not finding sqlite-vec despite being supplied
-     "testSQLite"
-     "testSQLiteCustom"
+   fastjsonschema = callPackage ../development/python-modules/fastjsonschema { };
+ 
++  fastmcp = callPackage ../development/python-modules/fastmcp { };
++
+   fastmri = callPackage ../development/python-modules/fastmri { };
+ 
+   fastnlo-toolkit = toPythonModule (

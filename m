@@ -1,131 +1,72 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] riko4: drop
-Date: Wed, 21 May 2025 16:48:15 +0000
-Message-ID: <409481.patch.8928fcbdf5ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] fluffychat: 1.26.0 -> 1.26.1
+Date: Wed, 21 May 2025 16:48:16 +0000
+Message-ID: <409481.patch.49a185794943@nixpkgs.nixlore.dev>
 In-Reply-To: <409481@nixpkgs.nixlore.dev>
 References: <409481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/8928fcbdf5edc7a38593b027fa50d104b2d1310c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/49a185794943e7f6b6ba3baa42222851cbd21f93
 X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package in nixpkgs was basically unmaintained since 2018.
-It's maintainer in nixpkgs is inactive since 2022.
-It dependended on the already dropped SDL_gpu package, which it pinned internally.
-This now also started failing to build.
-While upstream has a newer version of `riko4` available,
-it does not remove the SDL_gpu dependency or fix its issues.
-
-(cherry picked from commit 3035235407bf41cbd27546db09e8c4298c31d044)
+(cherry picked from commit 419fb0fdf288555d8ff1d7b80735d2dc46313cac)
 ---
- pkgs/by-name/ri/riko4/package.nix | 85 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 85 deletions(-)
- delete mode 100644 pkgs/by-name/ri/riko4/package.nix
+ pkgs/by-name/fl/fluffychat/package.nix       | 4 ++--
+ pkgs/by-name/fl/fluffychat/pubspec.lock.json | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ri/riko4/package.nix b/pkgs/by-name/ri/riko4/package.nix
-deleted file mode 100644
-index 047c28aef0ad..000000000000
---- a/pkgs/by-name/ri/riko4/package.nix
-+++ /dev/null
-@@ -1,85 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  SDL2,
--  libGLU,
--  luajit,
--  curl,
--  curlpp,
--}:
--
--let
--  # Newer versions of sdl-gpu don't work with Riko4 (corrupted graphics),
--  # and this library does not have a proper release version, so let the
--  # derivation for this stay next to the Riko4 derivation for now.
--  sdl-gpu = stdenv.mkDerivation {
--    pname = "sdl-gpu";
--    version = "2018-11-01";
--    src = fetchFromGitHub {
--      owner = "grimfang4";
--      repo = "sdl-gpu";
--      rev = "a4ff1ab02410f154b004c29ec46e07b22890fa1f";
--      sha256 = "1wdwg331s7r4dhq1l8w4dvlqf4iywskpdrscgbwrz9j0c6nqqi3v";
--    };
--    buildInputs = [
--      SDL2
--      libGLU
--    ];
--    nativeBuildInputs = [ cmake ];
--
--    meta = with lib; {
--      homepage = "https://github.com/grimfang4/sdl-gpu";
--      description = "Library for high-performance, modern 2D graphics with SDL written in C";
--      license = licenses.mit;
--      maintainers = with maintainers; [ CrazedProgrammer ];
--    };
--  };
--in
--
--stdenv.mkDerivation rec {
--  pname = "riko4";
--  version = "0.1.0";
--  src = fetchFromGitHub {
--    owner = "incinirate";
--    repo = "Riko4";
--    rev = "v${version}";
--    sha256 = "008i9991sn616dji96jfwq6gszrspbx4x7cynxb1cjw66phyy5zp";
--  };
--
--  buildInputs = [
--    SDL2
--    luajit
--    sdl-gpu
--    curl
--    curlpp
--  ];
--  nativeBuildInputs = [ cmake ];
--
--  hardeningDisable = [ "fortify" ];
--  cmakeFlags = [ "-DSDL2_gpu_INCLUDE_DIR=\"${sdl-gpu}/include\"" ];
--
--  # Riko4 needs the data/ and scripts/ directories to be in its PWD.
--  installPhase = ''
--    install -Dm0755 riko4 $out/bin/.riko4-unwrapped
--    mkdir -p $out/lib/riko4
--    cp -r ../data $out/lib/riko4
--    cp -r ../scripts $out/lib/riko4
--    cat > $out/bin/riko4 <<EOF
--    #!/bin/sh
--    pushd $out/lib/riko4 > /dev/null
--    exec $out/bin/.riko4-unwrapped "\$@"
--    popd > /dev/null
--    EOF
--    chmod +x $out/bin/riko4
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/incinirate/Riko4";
--    description = "Fantasy console for pixel art game development";
--    mainProgram = "riko4";
--    license = licenses.mit;
--    maintainers = with maintainers; [ CrazedProgrammer ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a6215db95975..abecae96ae92 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1633,6 +1633,7 @@ mapAliases {
-   rftg = throw "'rftg' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
-   rigsofrods = rigsofrods-bin; # Added 2023-03-22
-   ring-daemon = throw "'ring-daemon' has been renamed to/replaced by 'jami-daemon'"; # Converted to throw 2024-10-17
-+  riko4 = throw "'riko4' has been removed as it was unmaintained, failed to build and dependend on outdated libraries"; # Added 2025-05-18
-   rippled = throw "rippled has been removed as it was broken and had not been updated since 2022"; # Added 2024-11-25
-   rippled-validator-keys-tool = throw "rippled-validator-keys-tool has been removed as it was broken and had not been updated since 2022"; # Added 2024-11-25
-   rke2_testing = throw "'rke2_testing' has been removed from nixpkgs as the RKE2 testing channel no longer serves releases"; # Added 2025-06-02
+diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+index 7973f138768a..23eeca8e343e 100644
+--- a/pkgs/by-name/fl/fluffychat/package.nix
++++ b/pkgs/by-name/fl/fluffychat/package.nix
+@@ -23,13 +23,13 @@ in
+ flutter327.buildFlutterApplication (
+   rec {
+     pname = "fluffychat-${targetFlutterPlatform}";
+-    version = "1.26.0";
++    version = "1.26.1";
+ 
+     src = fetchFromGitHub {
+       owner = "krille-chan";
+       repo = "fluffychat";
+       tag = "v${version}";
+-      hash = "sha256-yCbZCNyZqnYKep0sqkkMn8oz/4lRz7D9he/403MyK9U=";
++      hash = "sha256-c7vSrJ8IYBMQ9JwyLFJGamlvKK7DVzh5y/sybDaibgI=";
+     };
+ 
+     inherit pubspecLock;
+diff --git a/pkgs/by-name/fl/fluffychat/pubspec.lock.json b/pkgs/by-name/fl/fluffychat/pubspec.lock.json
+index 967a3fb70cbf..9e4f1c88537b 100644
+--- a/pkgs/by-name/fl/fluffychat/pubspec.lock.json
++++ b/pkgs/by-name/fl/fluffychat/pubspec.lock.json
+@@ -1008,11 +1008,11 @@
+       "dependency": "direct main",
+       "description": {
+         "name": "go_router",
+-        "sha256": "f02fd7d2a4dc512fec615529824fdd217fecb3a3d3de68360293a551f21634b3",
++        "sha256": "0b1e06223bee260dee31a171fb1153e306907563a0b0225e8c1733211911429a",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "14.8.1"
++      "version": "15.1.2"
+     },
+     "gtk": {
+       "dependency": "transitive",
+@@ -1434,11 +1434,11 @@
+       "dependency": "direct main",
+       "description": {
+         "name": "matrix",
+-        "sha256": "829f225f74b2a8c83b6b1f960004ecf742215d9ee9d8cc9e0f1974ff8e281f0f",
++        "sha256": "7d15fdbc760be7e40c58bb65e03baa8241b1e31db2bc67dab61883aabc083a85",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "0.39.1"
++      "version": "0.40.0"
+     },
+     "meta": {
+       "dependency": "transitive",

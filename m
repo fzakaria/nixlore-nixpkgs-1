@@ -1,50 +1,91 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gitoxide: 0.42.0 -> 0.44.0
-Date: Wed, 21 May 2025 15:40:47 +0000
-Message-ID: <409462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gitoxide: 0.42.0 -> 0.44.0
+Date: Wed, 21 May 2025 15:40:48 +0000
+Message-ID: <409462.patch.060c427f4571@nixpkgs.nixlore.dev>
+In-Reply-To: <409462@nixpkgs.nixlore.dev>
+References: <409462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409462/commits/060c427f457130d7698114006bb39aea1ab9f53c
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- https://github.com/GitoxideLabs/gitoxide/releases/v0.44.0
-- https://github.com/GitoxideLabs/gitoxide/releases/v0.43.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gi/gitoxide/fix-cargo-dependencies.patch  | 24 -------------------
+ pkgs/by-name/gi/gitoxide/package.nix          | 16 ++++---------
+ 2 files changed, 5 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/gi/gitoxide/fix-cargo-dependencies.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409462
-base-commit: 8661d4e225629c7403db3a710f981dd2c8c0813c
+diff --git a/pkgs/by-name/gi/gitoxide/fix-cargo-dependencies.patch b/pkgs/by-name/gi/gitoxide/fix-cargo-dependencies.patch
+deleted file mode 100644
+index ea9f7f54a7d2..000000000000
+--- a/pkgs/by-name/gi/gitoxide/fix-cargo-dependencies.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff -ur a/gix-packetline/Cargo.toml b/gix-packetline/Cargo.toml
+---- a/gix-packetline/Cargo.toml
+-+++ b/gix-packetline/Cargo.toml
+-@@ -24,7 +24,7 @@
+- ## If set, all IO will become blocking. The same types will be used preventing side-by-side usage of blocking and non-blocking IO.
+- blocking-io = []
+- ## Implement IO traits from `futures-io`.
+--async-io = ["dep:futures-io", "dep:futures-lite", "dep:pin-project-lite"]
+-+async-io = ["dep:futures-io", "futures-lite", "dep:pin-project-lite"]
+- 
+- #! ### Other
+- ## Data structures implement `serde::Serialize` and `serde::Deserialize`.
+-diff -ur a/gix-protocol/Cargo.toml b/gix-protocol/Cargo.toml
+---- a/gix-protocol/Cargo.toml
+-+++ b/gix-protocol/Cargo.toml
+-@@ -34,7 +34,7 @@
+-     "gix-transport/async-client",
+-     "dep:async-trait",
+-     "dep:futures-io",
+--    "dep:futures-lite",
+-+    "futures-lite",
+-     "handshake",
+-     "fetch"
+- ]
+diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
+index 3a3c636ba646..08ea7a87f276 100644
+--- a/pkgs/by-name/gi/gitoxide/package.nix
++++ b/pkgs/by-name/gi/gitoxide/package.nix
+@@ -18,23 +18,17 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "gitoxide";
+-  version = "0.42.0";
++  version = "0.44.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GitoxideLabs";
+     repo = "gitoxide";
+-    rev = "v${version}";
+-    hash = "sha256-hrCWt4cCnlH3NKH5Uugf/rvVN+YpbeZgZ/lhnQGZ2I0=";
++    tag = "v${version}";
++    hash = "sha256-TZK4H0PRxsjzDhW05bXD7GkP2JHrBb1tu/oid6GkAWs=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-q35MQGN/tvsK7gg0a/ljoVY6wedy7rwKlSakONgBIgk=";
+-
+-  patches = [
+-    # TODO: remove after next update
+-    # https://github.com/GitoxideLabs/gitoxide/pull/1929
+-    ./fix-cargo-dependencies.patch
+-  ];
++  cargoHash = "sha256-5kd9drLnejphmJ6KQ1jSmerIt+rRB4/rFKxhuedkpRk=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -62,7 +56,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Command-line application for interacting with git repositories";
+     homepage = "https://github.com/GitoxideLabs/gitoxide";
+-    changelog = "https://github.com/GitoxideLabs/gitoxide/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/GitoxideLabs/gitoxide/blob/${src.tag}/CHANGELOG.md";
+     license = with licenses; [
+       mit # or
+       asl20

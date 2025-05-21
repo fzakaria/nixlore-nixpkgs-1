@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: speechd: socket activation breaks speechd integration on several packages
-Date: Wed, 21 May 2025 22:30:04 +0000
-Message-ID: <409485.c2899410598@nixpkgs.nixlore.dev>
-In-Reply-To: <409485@nixpkgs.nixlore.dev>
-References: <409485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ddddocr: init at 1.5.6
+Date: Wed, 21 May 2025 22:54:06 +0000
+Message-ID: <409264.rc2101318227@nixpkgs.nixlore.dev>
+In-Reply-To: <409264.rc2100120124@nixpkgs.nixlore.dev>
+References: <409264@nixpkgs.nixlore.dev> <409264.rc2100120124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409485#issuecomment-2899410598
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409264#discussion_r2101318227
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. Looking at qspeech, it should just use the speechd library:
+> diff --git a/pkgs/development/python-modules/ddddocr/default.nix b/pkgs/development/python-modules/ddddocr/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "ddddocr";
+> +  version = "1.5.6";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-KDmpQL+r4C4yhO8/nSoDcpKqn2QfNVtDqbcL7Onhtz0=";
+> +  };
 
-https://github.com/qt/qtspeech/blob/ec30475d4721d965bb72d9f04a838ae7b235d7f6/src/plugins/tts/speechdispatcher/qtexttospeech_speechd.cpp#L58
+They don't version their github (no releases, no tags, no branches), it would be manually moving commit hashes every release (and I expect the bot wouldn't be able to help).  By using pypi we can move between actual meaningful version numbers.

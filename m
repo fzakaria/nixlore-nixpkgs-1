@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan5: use udevCheckHook and fix permissions of udev rules file
-Date: Wed, 21 May 2025 09:26:47 +0000
-Message-ID: <409344.c2897253338@nixpkgs.nixlore.dev>
-In-Reply-To: <409344@nixpkgs.nixlore.dev>
-References: <409344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-enhanced: 5.0.5.10 -> 5.1.0.10
+Date: Wed, 21 May 2025 09:30:05 +0000
+Message-ID: <409259.r2856995517@nixpkgs.nixlore.dev>
+In-Reply-To: <409259@nixpkgs.nixlore.dev>
+References: <409259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409344#issuecomment-2897253338
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409259#pullrequestreview-2856995517
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently prepping the treewide with all the `udevCheckHook`, but with my methodology i can't do it for proprietary packages anyways (they don't show up on `nix-locate`), will check this in a bit.
+Approved.
+
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>

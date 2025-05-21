@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
-Date: Wed, 21 May 2025 22:13:56 +0000
-Message-ID: <407718.rc2101261331@nixpkgs.nixlore.dev>
-In-Reply-To: <407718.rc2093836469@nixpkgs.nixlore.dev>
-References: <407718@nixpkgs.nixlore.dev> <407718.rc2093836469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udevCheckHook: init
+Date: Wed, 21 May 2025 22:18:23 +0000
+Message-ID: <407629.c2899388120@nixpkgs.nixlore.dev>
+In-Reply-To: <407629@nixpkgs.nixlore.dev>
+References: <407629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718#discussion_r2101261331
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407629#issuecomment-2899388120
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  protobuf,
-> +  pyparsing,
-> +  pytestCheckHook,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "typedunits";
-> +  version = "0-unstable-2025-05-09";
-
-I guess we should use `fetchPypi` until there are tags.
+WIP state is in https://github.com/NixOS/nixpkgs/pull/409564, finishing that will take a bit.

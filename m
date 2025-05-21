@@ -1,19 +1,33 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: don't modify boot order on bootloader update
-Date: Wed, 21 May 2025 15:43:29 +0000
-Message-ID: <409409.c2898431857@nixpkgs.nixlore.dev>
-In-Reply-To: <409409@nixpkgs.nixlore.dev>
-References: <409409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-bootchart: init at 235
+Date: Wed, 21 May 2025 15:44:49 +0000
+Message-ID: <409448.c2898435551@nixpkgs.nixlore.dev>
+In-Reply-To: <409448@nixpkgs.nixlore.dev>
+References: <409448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409409#issuecomment-2898431857
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409448#issuecomment-2898435551
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason this still isn't working.
+## `nixpkgs-review` result
 
-I used the commit from this PR (https://github.com/JohnRTitor/nixpkgs/commit/3616a7112256855520b2e9da2db7e9403f3a02fc).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Perhaps we could add a printf to see whether we are actually applying the right flag.
+Command: `nixpkgs-review pr 409448`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemd-bootchart
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemd-bootchart

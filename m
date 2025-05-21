@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gwennlbh" <gwennlbh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proglog: 0.1.10 -> 0.1.12
-Date: Wed, 21 May 2025 11:50:11 +0000
-Message-ID: <403833.merged.1747828211@nixpkgs.nixlore.dev>
-In-Reply-To: <403833@nixpkgs.nixlore.dev>
-References: <403833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] proxsuite: 0.6.7 -> 0.7.2, aligator: 0.12.0 -> 0.13.0, jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-21
+Date: Wed, 21 May 2025 15:04:21 +0000
+Message-ID: <403612.c2898298975@nixpkgs.nixlore.dev>
+In-Reply-To: <403612@nixpkgs.nixlore.dev>
+References: <403612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403833
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612#issuecomment-2898298975
+X-GitHub-Login: gwennlbh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75363b48e80beb71f6d2f4a37a653bd3ff0435c4.
+see https://github.com/nim65s/nixpkgs/pull/4

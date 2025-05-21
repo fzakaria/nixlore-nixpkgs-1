@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] stalwart-mail: use system jemalloc
-Date: Wed, 21 May 2025 14:07:40 +0000
-Message-ID: <409430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart-mail: use system jemalloc
+Date: Wed, 21 May 2025 14:07:41 +0000
+Message-ID: <409430.patch.ceda4e89d31f@nixpkgs.nixlore.dev>
+In-Reply-To: <409430@nixpkgs.nixlore.dev>
+References: <409430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409430/commits/ceda4e89d31f3e3eded1af30b9b65858cab7b70b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409024.
+fixes the package on aarch64 16k-pagesize systems
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 29ae2000b1c073078267c0decf5e2755fdbdef94)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409430
-base-commit: b300e825337f33ca78337ebcfc74455d019189a2
+ pkgs/by-name/st/stalwart-mail/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index 0a9ed8b7d733..16f984cb86c1 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -9,6 +9,7 @@
+   sqlite,
+   foundationdb,
+   zstd,
++  rust-jemalloc-sys,
+   stdenv,
+   nix-update-script,
+   nixosTests,
+@@ -43,6 +44,7 @@ rustPlatform.buildRustPackage rec {
+     openssl
+     sqlite
+     zstd
++    rust-jemalloc-sys
+   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
+ 
+   # Issue: https://github.com/stalwartlabs/mail-server/issues/1104

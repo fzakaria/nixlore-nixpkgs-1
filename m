@@ -1,17 +1,15 @@
-From: "straight-shoota" <straight-shoota@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: set SOURCE_DATE_EPOCH if the file exists
-Date: Wed, 21 May 2025 14:24:53 +0000
-Message-ID: <405533.r2857953612@nixpkgs.nixlore.dev>
-In-Reply-To: <405533@nixpkgs.nixlore.dev>
-References: <405533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 1.2.0 -> 1.3.0
+Date: Wed, 21 May 2025 14:44:06 +0000
+Message-ID: <405549.closed.1747838646@nixpkgs.nixlore.dev>
+In-Reply-To: <405549@nixpkgs.nixlore.dev>
+References: <405549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405533#pullrequestreview-2857953612
-X-GitHub-Login: straight-shoota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405549
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: straight-shoota <straight-shoota@users.noreply.github.com>
+Closed without merging.

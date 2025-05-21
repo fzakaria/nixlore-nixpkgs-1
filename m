@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.llama-parse: 0.6.4.post1 -> 0.6.23
-Date: Wed, 21 May 2025 11:55:54 +0000
-Message-ID: <409386.patch.6c611a431c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <409386@nixpkgs.nixlore.dev>
-References: <409386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 11:55:58 +0000
+Message-ID: <409314.rc2100090669@nixpkgs.nixlore.dev>
+In-Reply-To: <409314.rc2099852199@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev> <409314.rc2099852199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409386/commits/6c611a431c5b2c839b020ddd8b7ddd0f0a59b49b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#discussion_r2100090669
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-parse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -67,6 +67,22 @@ in
+> [...]
+> +                defaultText = lib.literalExpression ''
+> +                  "''${config.services.omnom.dataDir}/templates"
+> +                '';
+> +                description = "Where templates are stored.";
+> +              };
+> +              static_dir = lib.mkOption {
+> +                type = lib.types.path;
+> +                default = "${cfg.dataDir}/static";
 
-diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-index 333ccf577131..6010964e118b 100644
---- a/pkgs/development/python-modules/llama-parse/default.nix
-+++ b/pkgs/development/python-modules/llama-parse/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-parse";
--  version = "0.6.4.post1";
-+  version = "0.6.23";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_parse";
-     inherit version;
--    hash = "sha256-hG2ZWfTgNPjZaB3R8APUL419wCjTlKsEhntZBGtDkNY=";
-+    hash = "sha256-7lddEmYN5XJkkArkFOfGFkbbn73QMP15X7TOTSjYP4U=";
-   };
- 
-   build-system = [ poetry-core ];
+That's where the directory will be. We can't configure this to `"${cfg.package}/share/static"` because Omnom writes to `static/data`. Instead, we [copy this with tmpfiles](https://github.com/NixOS/nixpkgs/pull/409314/files#diff-bea2407e6c4faab93ae203e0d057587a28fcb3dd03e2f5b288b7709d7286b15aR247) to the `static_dir`, which will only be done once.

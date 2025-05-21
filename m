@@ -1,20 +1,27 @@
-From: "mwestphal" <mwestphal@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Wed, 21 May 2025 06:33:11 +0000
-Message-ID: <407910.rc2099467407@nixpkgs.nixlore.dev>
-In-Reply-To: <407910.rc2097216456@nixpkgs.nixlore.dev>
-References: <407910@nixpkgs.nixlore.dev> <407910.rc2097216456@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 06:34:10 +0000
+Message-ID: <407910.rc2099468812@nixpkgs.nixlore.dev>
+In-Reply-To: <407910.patch.f1c7e347eefb@nixpkgs.nixlore.dev>
+References: <407910@nixpkgs.nixlore.dev> <407910.patch.f1c7e347eefb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2099467407
-X-GitHub-Login: mwestphal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2099468812
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vt/vtk/package.nix b/pkgs/by-name/vt/vtk/package.nix
+> diff --git a/pkgs/by-name/he/headlessDisplayHook/package.nix b/pkgs/by-name/he/headlessDisplayHook/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  weston,
+> +  fontconfig,
+> +  mesa,
+> +}:
+> +let
+> +  glxindirect = runCommand "mesa_glxindirect" { } ''
+> +    mkdir -p $out/lib
+> +    ln -s ${mesa}/lib/libGLX_mesa.so.0 $out/lib/libGLX_indirect.so.0
 
-I'm afraid I'm not a nixos user, but I'm a F3D maintainer. 
-Do you have errors when you run with `--verbose` and load the file ?
-
-Do not hesitate to join our discord if that fluidify discussion: https://discord.f3d.app
+Why are you doing this? This should not at all be necessary.

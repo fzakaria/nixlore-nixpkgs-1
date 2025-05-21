@@ -1,49 +1,57 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lucida-downloader: init at 0.2.0
-Date: Wed, 21 May 2025 21:45:31 +0000
-Message-ID: <409561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lucida-downloader: init at 0.2.0
+Date: Wed, 21 May 2025 21:45:32 +0000
+Message-ID: <409561.patch.2b1782e2a2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <409561@nixpkgs.nixlore.dev>
+References: <409561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409561/commits/2b1782e2a2a12034f3dc15ad0a4e3247688cabeb
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new package for [lucida-downloader](https://github.com/jelni/lucida-downloader)
-lucida is down right now (it should be back soon) so can't test right now, but I used this just fine before
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lucida-downloader/package.nix | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lucida-downloader/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409561
-base-commit: a0022b5484c22bf4bc76564483c89080dbc303d5
+diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
+new file mode 100644
+index 000000000000..ce81a0aace4c
+--- /dev/null
++++ b/pkgs/by-name/lu/lucida-downloader/package.nix
+@@ -0,0 +1,32 @@
++{
++  fetchFromGitHub,
++  gitUpdater,
++  lib,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lucida-downloader";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "jelni";
++    repo = "lucida-downloader";
++    tag = "v${version}";
++    hash = "sha256-9wXnxsgZZprUez3PggBWbTU/Vx7JFkNC7fuOiqWG87Y=";
++  };
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  cargoHash = "sha256-OfnCKFWUxpFu6NU4MNMCimXAbhspBf1n6Qz5ff7MHI4=";
++
++  meta = {
++    description = "Multithreaded client for downloading music for free with lucida";
++    homepage = "https://github.com/jelni/lucida-downloader";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "lucida";
++    maintainers = with lib.maintainers; [
++      surfaceflinger
++    ];
++  };
++}

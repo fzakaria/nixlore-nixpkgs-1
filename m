@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "einetuer" <einetuer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
-Date: Wed, 21 May 2025 10:11:40 +0000
-Message-ID: <406537.c2897397201@nixpkgs.nixlore.dev>
-In-Reply-To: <406537@nixpkgs.nixlore.dev>
-References: <406537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.apps: add theming_customcss
+Date: Wed, 21 May 2025 10:41:08 +0000
+Message-ID: <406521.rc2099954462@nixpkgs.nixlore.dev>
+In-Reply-To: <406521.rc2099898952@nixpkgs.nixlore.dev>
+References: <406521@nixpkgs.nixlore.dev> <406521.rc2099898952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406537#issuecomment-2897397201
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406521#discussion_r2099954462
+X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it would be a good idea to backport
+> diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+> @@ -31,13 +31,14 @@
+> [...]
+>  , "qownnotesapi": "agpl3Plus"
+> +, "quota_warning": "agpl3Plus"
+>  , "registration": "agpl3Plus"
+>  , "richdocuments": "agpl3Only"
+>  , "sociallogin": "agpl3Only"
+>  , "spreed": "agpl3Plus"
+>  , "tasks": "agpl3Plus"
+> +, "theming_customcss": "agpl3Only"
 
-I think there was an issue auto backporting the limine version bump, could you check it and open a PR?
+fixed! the generated `30.json` and `31.json` seem to not change though?

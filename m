@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Wed, 21 May 2025 18:49:58 +0000
-Message-ID: <377334.rc2100953323@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 18:51:38 +0000
+Message-ID: <377334.rc2100955842@nixpkgs.nixlore.dev>
 In-Reply-To: <377334.rc2100942711@nixpkgs.nixlore.dev>
 References: <377334@nixpkgs.nixlore.dev> <377334.rc2100942711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#discussion_r2100953323
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#discussion_r2100955842
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +  versionCheckProgramArg = "-v";
 
-Yes, but this ensures that the version is checked.
-Even if it's set by default.
-For me, this allows for better control;
+sorry i meant just line 102 the versionCheckProgramArg, but yeah sure.

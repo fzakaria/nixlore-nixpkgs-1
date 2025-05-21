@@ -1,18 +1,59 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/i18n: LANGUAGE is not processed properly
-Date: Wed, 21 May 2025 09:52:16 +0000
-Message-ID: <409306.c2897335452@nixpkgs.nixlore.dev>
-In-Reply-To: <409306@nixpkgs.nixlore.dev>
-References: <409306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.67.0.20250417 -> 4.67.0.20250516
+Date: Wed, 21 May 2025 09:55:37 +0000
+Message-ID: <409349.c2897351740@nixpkgs.nixlore.dev>
+In-Reply-To: <409349@nixpkgs.nixlore.dev>
+References: <409349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897335452
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409349#issuecomment-2897351740
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-> And in our case we don't have `LC_CTYPE` set by default to anything, so I'm not sure where to take this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You do, actually. If unset, all of the LC\_ variables default to the value of LANG.
+Command: `nixpkgs-review pr 409349`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.types-tqdm
+- python312Packages.types-tqdm.dist
+- python313Packages.types-tqdm
+- python313Packages.types-tqdm.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.types-tqdm
+- python312Packages.types-tqdm.dist
+- python313Packages.types-tqdm
+- python313Packages.types-tqdm.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.types-tqdm
+- python312Packages.types-tqdm.dist
+- python313Packages.types-tqdm
+- python313Packages.types-tqdm.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.types-tqdm
+- python312Packages.types-tqdm.dist
+- python313Packages.types-tqdm
+- python313Packages.types-tqdm.dist

@@ -1,15 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.luna-usb: 0.1.3 -> 0.2.0
-Date: Wed, 21 May 2025 16:08:58 +0000
-Message-ID: <404569.closed.1747843738@nixpkgs.nixlore.dev>
-In-Reply-To: <404569@nixpkgs.nixlore.dev>
-References: <404569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] catspeak: init at 0.4.0
+Date: Wed, 21 May 2025 17:02:47 +0000
+Message-ID: <404932.c2898644605@nixpkgs.nixlore.dev>
+In-Reply-To: <404932@nixpkgs.nixlore.dev>
+References: <404932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404569
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404932#issuecomment-2898644605
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5491

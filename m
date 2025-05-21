@@ -1,55 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.lxmf: 0.6.3 -> 0.7.1
-Date: Wed, 21 May 2025 14:35:27 +0000
-Message-ID: <409437.patch.138bbbab9458@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.rns: 0.9.5 -> 0.9.6
+Date: Wed, 21 May 2025 14:35:28 +0000
+Message-ID: <409437.patch.17724542c1ce@nixpkgs.nixlore.dev>
 In-Reply-To: <409437@nixpkgs.nixlore.dev>
 References: <409437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409437/commits/138bbbab9458f9580726c61fff91f9af1116cc46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409437/commits/17724542c1ce2ea53b500e362cf4677bd89f1f07
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: markqvist/LXMF@refs/tags/0.6.3...refs/tags/0.7.1
+Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.9.5...refs/tags/0.9.6
 
-Changelog: https://github.com/markqvist/LXMF/releases/tag/0.7.1
-(cherry picked from commit 7dc9a256267d0314c857d2847d7bfb90d1e8b931)
+Changelog: https://github.com/markqvist/Reticulum/blob/0.9.6/Changelog.md
+(cherry picked from commit e2294866565604678635ccaced608c495edded56)
 ---
- pkgs/development/python-modules/lxmf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/rns/default.nix            | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index c4c0ab1d8aba..c035dce634cb 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+index 7a051d988102..dabaa43dc8fb 100644
+--- a/pkgs/development/python-modules/rns/default.nix
++++ b/pkgs/development/python-modules/rns/default.nix
+@@ -1,33 +1,27 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  replaceVars,
+-  esptool,
+-
+-  # build-system
+-  setuptools,
+-
+-  # dependencies
+   bleak,
++  buildPythonPackage,
+   cryptography,
++  esptool,
++  fetchFromGitHub,
+   netifaces,
+   pyserial,
+-
+-  # tests
++  replaceVars,
++  setuptools,
+   versionCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "lxmf";
--  version = "0.6.3";
-+  version = "0.7.1";
+   pname = "rns";
+-  version = "0.9.5";
++  version = "0.9.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "markqvist";
-     repo = "lxmf";
+     repo = "Reticulum";
      tag = version;
--    hash = "sha256-HkWl0fHb+nmcH4uczUAbNyizm1nP8a7Mo3zUoN1FxTo=";
-+    hash = "sha256-BSQhhjiZcu9xctEXKQ2Dr4GQNkX7DUIpsncG8zUO74Y=";
+-    hash = "sha256-jpmh7emJa9qy5Ge2sYgxSz2wYECG6POIEVo4hkAZI+8=";
++    hash = "sha256-TZXImMtAesLF6u6Yw/mvpQOjXK07UI4Op4fniq+pSu0=";
    };
  
-   build-system = [ setuptools ];
-@@ -34,7 +34,9 @@ buildPythonPackage rec {
-     description = "Lightweight Extensible Message Format for Reticulum";
-     homepage = "https://github.com/markqvist/lxmf";
-     changelog = "https://github.com/markqvist/LXMF/releases/tag/${version}";
--    license = licenses.mit;
+   patches = [
+@@ -57,7 +51,9 @@ buildPythonPackage rec {
+     description = "Cryptography-based networking stack for wide-area networks";
+     homepage = "https://reticulum.network";
+     changelog = "https://github.com/markqvist/Reticulum/blob/${src.tag}/Changelog.md";
+-    license = lib.licenses.mit;
 +    # Reticulum License
-+    # https://github.com/markqvist/LXMF/blob/master/LICENSE
-+    license = licenses.unfree;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "lxmd";
-   };
++    # https://github.com/markqvist/Reticulum/blob/master/LICENSE
++    license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [
+       fab
+       qbit

@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/rl2511: update allowVariants entry
-Date: Wed, 21 May 2025 17:40:15 +0000
-Message-ID: <409484.c2898745990@nixpkgs.nixlore.dev>
-In-Reply-To: <409484@nixpkgs.nixlore.dev>
-References: <409484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pdns-recursor: 5.1.2 -> 5.2.2
+Date: Wed, 21 May 2025 17:41:56 +0000
+Message-ID: <409486.merged.1747849316@nixpkgs.nixlore.dev>
+In-Reply-To: <409486@nixpkgs.nixlore.dev>
+References: <409486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409484#issuecomment-2898745990
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409486
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait is 25.05 getting this flag? I would like it too, so we can start opting out of variants on stable ASAP.
-
-I don't think so? We would have to move the release notes and backport things.
+Merged into release-25.05 as d05317b80ebe8a980d7a868ec3745df071c7246d.

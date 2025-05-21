@@ -1,48 +1,78 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/meilisearch: use meilisearch_1_11 for stateVersion below 25.05
-Date: Wed, 21 May 2025 08:44:36 +0000
-Message-ID: <409336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meilisearch_1_11: init at 1.11.3
+Date: Wed, 21 May 2025 08:44:37 +0000
+Message-ID: <409336.patch.9b8ced6e698f@nixpkgs.nixlore.dev>
+In-Reply-To: <409336@nixpkgs.nixlore.dev>
+References: <409336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409336/commits/9b8ced6e698f3cd5d92882bd7e10e7ddbbe7d19e
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #409328
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/meilisearch/package.nix | 20 +++++++++++++++++---
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409336
-base-commit: ebcc1d6f281ceef7854bea032b65a5609ee45fad
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index 7336f922581b..20849417bd41 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -4,10 +4,24 @@
+   fetchFromGitHub,
+   nixosTests,
+   nix-update-script,
++  version ? "1.14.0",
+ }:
+ 
+ let
+-  version = "1.14.0";
++  # Version 1.11 is kept here as it was the last version not to support dumpless
++  # upgrades, meaning NixOS systems that have set up their data before 25.05
++  # would not be able to update to 1.12+ without manual data migration.
++  # We're planning to remove it towards NixOS 25.11. Make sure to update
++  # the meilisearch module accordingly and to remove the meilisearch_1_11
++  # attribute from all-packages.nix at that point too.
++  hashes = {
++    "1.14.0" = "sha256-nPOhiJJbZCr9PBlR6bsZ9trSn/2XCI2O+nXeYbZEQpU=";
++    "1.11.3" = "sha256-CVofke9tOGeDEhRHEt6EYwT52eeAYNqlEd9zPpmXQ2U=";
++  };
++  cargoHashes = {
++    "1.14.0" = "sha256-8fcOXAzheG9xm1v7uD3T+6oc/dD4cjtu3zzBBh2EkcE=";
++    "1.11.3" = "sha256-cEJTokDJQuc9Le5+3ObMDNJmEhWEb+Qh0TV9xZkD9D8=";
++  };
+ in
+ rustPlatform.buildRustPackage {
+   pname = "meilisearch";
+@@ -17,13 +31,13 @@ rustPlatform.buildRustPackage {
+     owner = "meilisearch";
+     repo = "meiliSearch";
+     tag = "v${version}";
+-    hash = "sha256-nPOhiJJbZCr9PBlR6bsZ9trSn/2XCI2O+nXeYbZEQpU=";
++    hash = hashes.${version};
+   };
+ 
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-8fcOXAzheG9xm1v7uD3T+6oc/dD4cjtu3zzBBh2EkcE=";
++  cargoHash = cargoHashes.${version};
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12e622afedf0..08e590200c1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16284,6 +16284,8 @@ with pkgs;
+     icu = icu71;
+   };
+ 
++  meilisearch_1_11 = callPackage ../by-name/me/meilisearch/package.nix { version = "1.11.3"; };
++
+   mongocxx = callPackage ../development/libraries/mongocxx/default.nix { };
+ 
+   muse = libsForQt5.callPackage ../applications/audio/muse { };

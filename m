@@ -1,52 +1,122 @@
-From: "apgrucza" <apgrucza@users.noreply.github.com>
+From: "Adrian Grucza" <adrian.grucza@iress.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Wed, 21 May 2025 12:17:00 +0000
-Message-ID: <409394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Add sonar-scanner-cli-minimal
+Date: Wed, 21 May 2025 12:17:01 +0000
+Message-ID: <409394.patch.e2e4a0001ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <409394@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394/commits/e2e4a0001ae594de841965dae429434fd8cc5db6
 X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new package (`sonar-scanner-cli-minimal`) uses `jre_minimal` to achieve a size of 122.8 MiB (including dependencies) - about 12% the size of [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix), which is 965.0 MiB (sizes measured using `nix path-info -h --closure-size ./result`). I've used the approach described in [nixpkgs java docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/java.section.md).
-
-`sonar-scanner-cli-minimal` includes only the Java modules required by the scanner. I tested by successfully running a scan on Python and Node source code, including running a custom [Sonar plugin](https://docs.sonarsource.com/sonarqube-server/latest/extension-guide/developing-a-plugin/plugin-basics/). It's possible that some Sonar plugins out there might require additional Java modules. In such cases, [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix) must be used instead (which includes the full JDK).
-
-@peterromfeldhk this new package is mostly copied from [sonar-scanner-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/sonar-scanner-cli/package.nix), including you as the maintainer. Please let me know if you think there are any issues with this approach.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../so/sonar-scanner-cli-minimal/package.nix  | 97 +++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/so/sonar-scanner-cli-minimal/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409394
-base-commit: 7ba690f3089b0deb34491d459b6770193bd66630
+diff --git a/pkgs/by-name/so/sonar-scanner-cli-minimal/package.nix b/pkgs/by-name/so/sonar-scanner-cli-minimal/package.nix
+new file mode 100644
+index 000000000000..3b965cd6dd09
+--- /dev/null
++++ b/pkgs/by-name/so/sonar-scanner-cli-minimal/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  coreutils,
++  fetchFromGitHub,
++  jre_minimal,
++  jdk21_headless,
++  libarchive,
++  makeWrapper,
++  maven,
++  nix-update-script,
++}:
++
++let
++  jre = jre_minimal.override {
++    jdk = jdk21_headless;
++    modules = [
++      "java.base"
++      "java.logging"
++      "java.naming"
++      "java.sql"
++      "java.xml"
++      "jdk.crypto.ec"
++      "jdk.jdwp.agent"
++      "jdk.unsupported"
++    ];
++  };
++in
++maven.buildMavenPackage rec {
++  pname = "sonar-scanner-cli";
++  version = "7.1.0.4889";
++
++  src = fetchFromGitHub {
++    owner = "SonarSource";
++    repo = "sonar-scanner-cli";
++    tag = version;
++    hash = "sha256-6TUwk9TyXzGHIEKkzELH+EQppCPLCg192a4ed1ycFrk=";
++  };
++
++  mvnHash = "sha256-uPdnXT/QuhGJ+9Y7TouR+nNm3SUyTxgecuDcMZV/Iq8=";
++
++  mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
++
++  nativeBuildInputs = [
++    # For bsdtar (name is a misnomer since it handles multiple archive formats) to extract nested directories from .zip files.
++    libarchive
++    makeWrapper
++  ];
++
++  doCheck = false;
++
++  # The .zip file with the programs is placed at "target/sonar-scanner-{project.version}.zip".
++  #
++  # To compute this .zip file path directly, we need to get the project version from the project's pom.xml.
++  #
++  # Parsing pom.xml is unsafe because project versions can be set dynamically. We need to use maven-help-plugin to get the evaluated value instead.
++  #
++  # Network isolation, however, prevents Maven from downloading packages in our shell script so we can't do this:
++  #
++  #   MAVEN_PROJECT_VERSION=$(mvn org.apache.maven.plugins:maven-help-plugin:3.4.1:evaluate \
++  #     -Dmaven.repo.local=.m2 \
++  #     -Dexpression=project.version \
++  #     -DforceStdout \
++  #     --quiet)
++  #
++  # We'll use wildcard expansion instead to find (what should be) the only .zip file in the "target" directory.
++  installPhase = ''
++    mkdir $out
++
++    FILES=(target/sonar-scanner-*.zip)
++    bsdtar --extract --file ''${FILES[0]} --strip-components 1 --directory $out
++
++    wrapProgram $out/bin/sonar-scanner \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          jre
++        ]
++      } \
++      --set JAVA_HOME ${jre}
++
++    wrapProgram $out/bin/sonar-scanner-debug \
++      --prefix PATH : ${lib.makeBinPath [ coreutils ]}
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Scanner CLI for SonarQube and SonarCloud";
++    homepage = "https://github.com/SonarSource/sonar-scanner-cli";
++    license = lib.licenses.lgpl3Only;
++    mainProgram = "sonar-scanner";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ peterromfeldhk ];
++  };
++}

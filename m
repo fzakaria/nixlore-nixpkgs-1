@@ -1,53 +1,140 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxidized: add ssh support
-Date: Wed, 21 May 2025 11:51:11 +0000
-Message-ID: <409384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxidized: add ssh support
+Date: Wed, 21 May 2025 11:51:12 +0000
+Message-ID: <409384.patch.d1e73a2a93cb@nixpkgs.nixlore.dev>
+In-Reply-To: <409384@nixpkgs.nixlore.dev>
+References: <409384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409384/commits/d1e73a2a93cbe95a33531a95998567f32dfc0241
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This PR fix issue with rugged lib is build without SSH support.
-If you have another method than this to enable the missing SSH support of rugged, please let me know.
-
-Best Regards
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ox/oxidized/.bundle/config |  1 +
+ pkgs/by-name/ox/oxidized/Gemfile.lock   | 10 +++++-----
+ pkgs/by-name/ox/oxidized/gemset.nix     | 20 ++++++++++----------
+ 3 files changed, 16 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/by-name/ox/oxidized/.bundle/config
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409384
-base-commit: 75363b48e80beb71f6d2f4a37a653bd3ff0435c4
+diff --git a/pkgs/by-name/ox/oxidized/.bundle/config b/pkgs/by-name/ox/oxidized/.bundle/config
+new file mode 100644
+index 000000000000..ccff7eafdc14
+--- /dev/null
++++ b/pkgs/by-name/ox/oxidized/.bundle/config
+@@ -0,0 +1 @@
++BUNDLE_BUILD__RUGGED: --with-ssh
+diff --git a/pkgs/by-name/ox/oxidized/Gemfile.lock b/pkgs/by-name/ox/oxidized/Gemfile.lock
+index 667fe8266d0d..84ab95bf8dd6 100644
+--- a/pkgs/by-name/ox/oxidized/Gemfile.lock
++++ b/pkgs/by-name/ox/oxidized/Gemfile.lock
+@@ -8,7 +8,7 @@ GEM
+     bcrypt_pbkdf (1.1.1-x86_64-darwin)
+     charlock_holmes (0.7.9)
+     date (3.4.1)
+-    ed25519 (1.3.0)
++    ed25519 (1.4.0)
+     emk-sinatra-url-for (0.2.1)
+       sinatra (>= 0.9.1.1)
+     haml (6.3.0)
+@@ -16,7 +16,7 @@ GEM
+       thor
+       tilt
+     htmlentities (4.3.4)
+-    json (2.11.3)
++    json (2.12.0)
+     logger (1.7.0)
+     multi_json (1.15.0)
+     mustermann (3.0.3)
+@@ -60,17 +60,17 @@ GEM
+       puma (>= 3.11.4)
+       sinatra (>= 1.4.6)
+       sinatra-contrib (>= 1.4.6)
+-    psych (5.2.3)
++    psych (5.2.6)
+       date
+       stringio
+     puma (6.6.0)
+       nio4r (~> 2.0)
+-    rack (3.1.13)
++    rack (3.1.14)
+     rack-protection (4.1.1)
+       base64 (>= 0.1.0)
+       logger (>= 1.6.0)
+       rack (>= 3.0.0, < 4)
+-    rack-session (2.1.0)
++    rack-session (2.1.1)
+       base64 (>= 0.1.0)
+       rack (>= 3.0.0)
+     ruby2_keywords (0.0.5)
+diff --git a/pkgs/by-name/ox/oxidized/gemset.nix b/pkgs/by-name/ox/oxidized/gemset.nix
+index c946d8773f98..b97b55961bfc 100644
+--- a/pkgs/by-name/ox/oxidized/gemset.nix
++++ b/pkgs/by-name/ox/oxidized/gemset.nix
+@@ -54,10 +54,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0zb2dr2ihb1qiknn5iaj1ha1w9p7lj9yq5waasndlfadz225ajji";
++      sha256 = "01n5rbyws1ijwc5dw7s88xx3zzacxx9k97qn8x11b6k8k18pzs8n";
+       type = "gem";
+     };
+-    version = "1.3.0";
++    version = "1.4.0";
+   };
+   emk-sinatra-url-for = {
+     dependencies = [ "sinatra" ];
+@@ -100,10 +100,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1hfcz73wszgqprg2pr83qjbyfb0k93frbdvyhgmw0ryyl9cgc44s";
++      sha256 = "0l0av82l1i5703fd5qnxr263zw21xmbpx737av3r9pjn0w0cw3xk";
+       type = "gem";
+     };
+-    version = "2.11.3";
++    version = "2.12.0";
+   };
+   logger = {
+     groups = [ "default" ];
+@@ -291,10 +291,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1vjrx3yd596zzi42dcaq5xw7hil1921r769dlbz08iniaawlp9c4";
++      sha256 = "0vii1xc7x81hicdbp7dlllhmbw5w3jy20shj696n0vfbbnm2hhw1";
+       type = "gem";
+     };
+-    version = "5.2.3";
++    version = "5.2.6";
+   };
+   puma = {
+     dependencies = [ "nio4r" ];
+@@ -312,10 +312,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "14jpch41i6iclbgc8rykvkyn7ii8s9dwvn98k96qi0hqcbdpj30p";
++      sha256 = "0i2bjh42cmlkwxjrldqj8g5sfrasdp64xhfr25kvp4ziilm3qqc4";
+       type = "gem";
+     };
+-    version = "3.1.13";
++    version = "3.1.14";
+   };
+   rack-protection = {
+     dependencies = [
+@@ -341,10 +341,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1452c1bhh6fdnv17s1z65ajwh08axqnlmkhnr1qyyn2vacb3jz23";
++      sha256 = "1sg4laz2qmllxh1c5sqlj9n1r7scdn08p3m4b0zmhjvyx9yw0v8b";
+       type = "gem";
+     };
+-    version = "2.1.0";
++    version = "2.1.1";
+   };
+   ruby2_keywords = {
+     groups = [ "default" ];

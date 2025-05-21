@@ -1,27 +1,38 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Wed, 21 May 2025 20:22:21 +0000
-Message-ID: <406611.rc2101098655@nixpkgs.nixlore.dev>
-In-Reply-To: <406611.rc2094232607@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev> <406611.rc2094232607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.cuda.db: init
+Date: Wed, 21 May 2025 20:23:05 +0000
+Message-ID: <406740.rc2101099718@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.r2855697661@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.r2855697661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2101098655
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2101099718
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/cuda-modules/db/json.nix b/pkgs/development/cuda-modules/db/json.nix
+> @@ -0,0 +1,276 @@
 > [...]
-> +    (libusb1.override { withStatic = stdenv.hostPlatform.isWindows; })
-> +  ] ++ lib.optional enableGUI qt6.qtbase;
-> +
-> +  postFixup = lib.optional enableGUI ''
-> +    # heimdall cli looked up from PATH by gui
-> +    wrapProgram $out/bin/heimdall-frontend \
-> +      --prefix PATH : $out/bin
-> +  '';
+> +            if lib.hasPrefix "feature_" (builtins.baseNameOf path) then
+> +              (types.submodule {
+> +                imports = [ featureDecl ];
+> +              })
+> +            else
+> +              (types.submodule {
+> +                imports = [ manifestDecl ];
+> +              });
 
-idk this seems simpler and I can't imagine any issues with just wrapping it, lol
+Push down if-else expression
+
+```suggestion
+          freeformType = types.submodule {
+            imports = [(
+              if lib.hasPrefix "feature_" (builtins.baseNameOf path) then
+                featureDecl
+              else
+                manifestDecl
+            )];
+          };
+```

@@ -1,36 +1,111 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fasthenry: fix build
-Date: Wed, 21 May 2025 23:10:51 +0000
-Message-ID: <409573.patch.9aaa4ac521a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fasthenry: modernize
+Date: Wed, 21 May 2025 23:10:52 +0000
+Message-ID: <409573.patch.afc5cef25629@nixpkgs.nixlore.dev>
 In-Reply-To: <409573@nixpkgs.nixlore.dev>
 References: <409573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409573/commits/9aaa4ac521a67cc84b41b9c05e499e1c1ec40dd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409573/commits/afc5cef25629ff9141af7123e7fc8f6893502e33
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fasthenry/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/fa/fasthenry/package.nix | 58 +++++++++------------------
+ 1 file changed, 20 insertions(+), 38 deletions(-)
 
 diff --git a/pkgs/by-name/fa/fasthenry/package.nix b/pkgs/by-name/fa/fasthenry/package.nix
-index a48cc020e71a..b4595615ea6b 100644
+index b4595615ea6b..20e2e68afead 100644
 --- a/pkgs/by-name/fa/fasthenry/package.nix
 +++ b/pkgs/by-name/fa/fasthenry/package.nix
-@@ -23,6 +23,13 @@ stdenv.mkDerivation rec {
+@@ -4,7 +4,7 @@
+   lib,
+ }:
  
-   dontConfigure = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "fasthenry";
+   # later versions are Windows only ports
+   # nixpkgs-update: no auto update
+@@ -17,60 +17,42 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "ediloren";
+     repo = "FastHenry2";
+-    rev = "R${version}";
+-    sha256 = "017kcri69zhyhii59kxj1ak0gyfn7jf0qp6p2x3nnljia8njdkcc";
++    tag = "R${finalAttrs.version}";
++    hash = "sha256-jM0mLVJRUmtHF9dcDJw81vkHpgqyz1RihB7+ZGJm8wQ=";
+   };
  
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=implicit-function-declaration"
-+    "-Wno-error=implicit-int"
-+    "-Wno-error=return-mismatch"
-+  ];
+-  dontConfigure = true;
+-
+   env.NIX_CFLAGS_COMPILE = toString [
++    "-fcommon -O -DFOUR"
++    (lib.optional stdenv.hostPlatform.isx86_64 "-m64")
+     "-Wno-error=implicit-function-declaration"
+     "-Wno-error=implicit-int"
+     "-Wno-error=return-mismatch"
+   ];
+ 
+-
+-  preBuild =
+-    ''
+-      makeFlagsArray=(
+-        CC="gcc"
+-        RM="rm"
+-        SHELL="sh"
+-        "all"
+-      )
+-    ''
+-    + (
+-      if stdenv.hostPlatform.isx86_64 then
+-        ''
+-          makeFlagsArray+=(
+-            CFLAGS="-fcommon -O -DFOUR -m64"
+-          );
+-        ''
+-      else
+-        ''
+-            makeFlagsArray+=(
+-              CFLAGS="-fcommon -O -DFOUR"
+-          );
+-        ''
+-    );
++  makeFlags = [ "all" ]; # need "all" to be explicitely set
+ 
+   installPhase = ''
++    runHook preInstall
 +
+     mkdir -p $out/bin
+     cp -r bin/* $out/bin/
+-    mkdir -p $out/share/doc/${pname}-${version}
+-    cp -r doc/* $out/share/doc/${pname}-${version}
+-    mkdir -p $out/share/${pname}-${version}/examples
+-    cp -r examples/* $out/share/${pname}-${version}/examples
++    mkdir -p $out/share/fasthenry/doc
++    cp -r doc/* $out/share/fasthenry/doc
++    mkdir -p $out/share/fasthenry/examples
++    cp -r examples/* $out/share/fasthenry/examples
 +
-   preBuild =
-     ''
-       makeFlagsArray=(
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Multipole-accelerated inductance analysis program";
+     longDescription = ''
+       Fasthenry is an inductance extraction program based on a
+       multipole-accelerated algorithm.'';
+     homepage = "https://www.fastfieldsolvers.com/fasthenry2.htm";
+-    license = licenses.lgpl2Only;
+-    maintainers = with maintainers; [ fbeffa ];
+-    platforms = intersectLists (platforms.linux) (platforms.x86_64 ++ platforms.x86);
++    license = lib.licenses.lgpl2Only;
++    maintainers = with lib.maintainers; [ fbeffa ];
++    platforms = with lib.platforms; lib.intersectLists (linux) (x86_64 ++ x86);
++    mainProgram = "fasthenry";
+   };
+-}
++})

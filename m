@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.3 -> 3.18.2
-Date: Wed, 21 May 2025 08:57:20 +0000
-Message-ID: <408841.c2897159525@nixpkgs.nixlore.dev>
-In-Reply-To: <408841@nixpkgs.nixlore.dev>
-References: <408841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsebcli: 3.23.3 -> 3.24
+Date: Wed, 21 May 2025 09:13:34 +0000
+Message-ID: <408981.r2856941893@nixpkgs.nixlore.dev>
+In-Reply-To: <408981@nixpkgs.nixlore.dev>
+References: <408981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408841#issuecomment-2897159525
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408981#pullrequestreview-2856941893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(https://github.com/helm/helm/issues/30880 and https://github.com/helm/helm/issues/30873 are relevant issues).
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

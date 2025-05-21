@@ -1,113 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textfsm: refactor
-Date: Wed, 21 May 2025 22:52:24 +0000
-Message-ID: <409566.c2899443271@nixpkgs.nixlore.dev>
-In-Reply-To: <409566@nixpkgs.nixlore.dev>
-References: <409566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wrangler: 3.80.1 -> 4.16.0
+Date: Wed, 21 May 2025 22:56:27 +0000
+Message-ID: <409572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409566#issuecomment-2899443271
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409572
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #409155
+Fixes #381980
+Fixes #376947
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Relates to #352287 but I think we should have a closer look to address the comments in a future commit.
 
-Command: `nixpkgs-review pr 409566`
+Closes #377334
+
+Upstream Changelog: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.16.0
+
+Besides the version update, I also resolved two issues that prevented us from updating wrangler (context in the update request issue).
+
+* Broken symlinks: nixpkgs build now checks for broken symlinks, this PR adds all the relevant directories back to the out dir so all symlinks are intact.
+* Missing npm: wrangler specifies an older version of pnpm than the one in pnpm_9 as used in the build process, this PR patches the package.json to remove the pnpm version so pnpm_9 doesn't attempt to change it's version resulting in a pnpm binary not found error. (with help from @cameronraysmith)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- scap-security-guide
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 4 packages failed to build:
-
-- python313Packages.napalm
-- python313Packages.napalm-hp-procurve
-- python313Packages.napalm-hp-procurve.dist
-- python313Packages.napalm.dist
-
-  :white_check_mark: 77 packages built:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- napalm
-- napalm.dist
-- peering-manager
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.junos-eznc
-- python312Packages.junos-eznc.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm-ros
-- python312Packages.napalm-ros.dist
-- python312Packages.napalm.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netmiko
-- python312Packages.netmiko.dist
-- python312Packages.ntc-templates
-- python312Packages.ntc-templates.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.textfsm
-- python312Packages.textfsm.dist
-- ttp (python312Packages.ttp)
-- ttp.dist (python312Packages.ttp.dist)
-- python313Packages.ansible
-- python313Packages.ansible-compat
-- python313Packages.ansible-compat.dist
-- python313Packages.ansible-core
-- python313Packages.ansible-core.dist
-- python313Packages.ansible-kernel
-- python313Packages.ansible-kernel.dist
-- python313Packages.ansible-runner
-- python313Packages.ansible-runner.dist
-- python313Packages.ansible-vault-rw
-- python313Packages.ansible-vault-rw.dist
-- python313Packages.ansible.dist
-- python313Packages.junos-eznc
-- python313Packages.junos-eznc.dist
-- python313Packages.molecule
-- python313Packages.molecule.dist
-- python313Packages.netmiko
-- python313Packages.netmiko.dist
-- python313Packages.ntc-templates
-- python313Packages.ntc-templates.dist
-- python313Packages.pytest-ansible
-- python313Packages.pytest-ansible.dist
-- python313Packages.pytest-testinfra
-- python313Packages.pytest-testinfra.dist
-- python313Packages.textfsm
-- python313Packages.textfsm.dist
-- python313Packages.ttp
-- python313Packages.ttp.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409572
+base-commit: 190ee55caaaa02b8b11875603466b2238a6ea702

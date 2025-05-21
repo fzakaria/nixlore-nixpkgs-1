@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: Apply point release number to internal version string
-Date: Wed, 21 May 2025 06:32:13 +0000
-Message-ID: <409160.merged.1747809133@nixpkgs.nixlore.dev>
-In-Reply-To: <409160@nixpkgs.nixlore.dev>
-References: <409160@nixpkgs.nixlore.dev>
+Subject: Re: postgresql16Packages.postgis: enabling postgis_raster extension fails and crashes postgresql
+Date: Wed, 21 May 2025 06:32:21 +0000
+Message-ID: <409210.c2896760526@nixpkgs.nixlore.dev>
+In-Reply-To: <409210@nixpkgs.nixlore.dev>
+References: <409210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409160
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409210#issuecomment-2896760526
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccd10203b18370944e75ada0d64ac049f0df514a.
+Thanks for reporting. Any chance to get more error log output from Postgresql ?

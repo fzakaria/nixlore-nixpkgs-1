@@ -1,118 +1,50 @@
-From: "henning phan" <github@h.phan.se>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frp: add setting
-Date: Wed, 21 May 2025 20:52:01 +0000
-Message-ID: <409546.patch.c546b27a6b70@nixpkgs.nixlore.dev>
-In-Reply-To: <409546@nixpkgs.nixlore.dev>
-References: <409546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proxydetox: init serivce with rc support
+Date: Wed, 21 May 2025 20:54:19 +0000
+Message-ID: <409547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409546/commits/c546b27a6b70ab7cb90f99a342fc77c6064afce9
-X-GitHub-Login: henningphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409547
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add setting environmentFiles to allow convenient way to pass secrets
----
- nixos/modules/services/networking/frp.nix | 12 ++++++++++
- nixos/tests/frp.nix                       | 27 +++++++++++++++++++----
- 2 files changed, 35 insertions(+), 4 deletions(-)
+Systemd user service for this http proxy with support of rc-file.
 
-diff --git a/nixos/modules/services/networking/frp.nix b/nixos/modules/services/networking/frp.nix
-index d592e89b7201..2655f765a60e 100644
---- a/nixos/modules/services/networking/frp.nix
-+++ b/nixos/modules/services/networking/frp.nix
-@@ -43,6 +43,17 @@ in
-                 '';
-               };
- 
-+              environmentFiles = lib.mkOption {
-+                type = lib.types.listOf lib.types.path;
-+                description = ''
-+                  List of paths files that follows systemd environmentfile structure.
-+                  Can be used to pass secrets to settings attribute.
-+
-+                  Example content of a file: SECRET_TOKEN=1234
-+                '';
-+                default = [ ];
-+              };
-+
-               settings = lib.mkOption {
-                 type = settingsFormat.type;
-                 default = { };
-@@ -91,6 +102,7 @@ in
-           RestartSec = 15;
-           ExecStart = "${cfg.package}/bin/${executableFile} --strict_config -c ${configFile}";
-           DynamicUser = true;
-+          EnvironmentFile = options.environmentFiles;
-           # Hardening
-           CapabilityBoundingSet = serviceCapability;
-           AmbientCapabilities = serviceCapability;
-diff --git a/nixos/tests/frp.nix b/nixos/tests/frp.nix
-index 11a1ce9a78b2..48c4e2bc842c 100644
---- a/nixos/tests/frp.nix
-+++ b/nixos/tests/frp.nix
-@@ -1,4 +1,15 @@
- { pkgs, lib, ... }:
-+let
-+  token = "1234";
-+  dummyFile = pkgs.writeTextFile {
-+    name = "secrets";
-+    text = "dummy=value";
-+  };
-+  secretFile = pkgs.writeTextFile {
-+    name = "secrets";
-+    text = "token=${token}";
-+  };
-+in
- {
-   name = "frp";
-   meta.maintainers = with lib.maintainers; [ zaldnoay ];
-@@ -15,12 +26,18 @@
-         networkConfig.Address = "10.0.0.1/24";
-       };
- 
--      services.frp = {
-+      services.frp.instances.server = {
-         enable = true;
-         role = "server";
-+        environmentFiles = [
-+          (builtins.toPath dummyFile)
-+          (builtins.toPath secretFile)
-+        ];
-         settings = {
-           bindPort = 7000;
-           vhostHTTPPort = 80;
-+          auth.method = "token";
-+          auth.token = "{{ .Envs.token }}";
-         };
-       };
-     };
-@@ -53,12 +70,14 @@
-         enablePHP = true;
-       };
- 
--      services.frp = {
-+      services.frp.instances.client = {
-         enable = true;
-         role = "client";
-         settings = {
-           serverAddr = "10.0.0.1";
-           serverPort = 7000;
-+          auth.method = "token";
-+          auth.token = token;
-           proxies = [
-             {
-               name = "web";
-@@ -74,9 +93,9 @@
- 
-   testScript = ''
-     start_all()
--    frps.wait_for_unit("frp.service")
-+    frps.wait_for_unit("frp-server.service")
-     frps.wait_for_open_port(80)
--    frpc.wait_for_unit("frp.service")
-+    frpc.wait_for_unit("frp-client.service")
-     response = frpc.succeed("curl -fvvv -s http://127.0.0.1/")
-     assert "PHP Version ${pkgs.php84.version}" in response, "PHP version not detected"
-     response = frpc.succeed("curl -fvvv -s http://10.0.0.1/")
+Should be submitted after #409479
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409547
+base-commit: ca74454a76accf8d9c7ed50cd6c63b1a5d4f7341

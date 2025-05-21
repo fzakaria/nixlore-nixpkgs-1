@@ -1,53 +1,55 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.cynthion: 0.1.8 -> 0.2.0
-Date: Wed, 21 May 2025 06:55:43 +0000
-Message-ID: <409309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.luna-usb: 0.1.3 -> 0.2.0
+Date: Wed, 21 May 2025 06:55:44 +0000
+Message-ID: <409309.patch.f40fdc43f53b@nixpkgs.nixlore.dev>
+In-Reply-To: <409309@nixpkgs.nixlore.dev>
+References: <409309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309/commits/f40fdc43f53b68b367e61b7bf7a152910940cf83
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update removes the necessity to override amaranth to `0.4.x` as the latest version of `cynthion`, `luna-soc` and `luna-usb` support amaranth `0.5.x`
-
-Changelogs:
-* python3Packages.cynthion: https://github.com/greatscottgadgets/cynthion/releases/tag/0.2.0
-* python3Packages.luna-soc: https://github.com/greatscottgadgets/luna-soc/releases/tag/0.3.2
-* python3Packages.luna-usb: https://github.com/greatscottgadgets/luna/releases/tag/0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/luna-usb/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409309
-base-commit: 89ee231963516d54ba93708847cce6c379f3adfc
+diff --git a/pkgs/development/python-modules/luna-usb/default.nix b/pkgs/development/python-modules/luna-usb/default.nix
+index 4469dea12b5d..7d4da8148302 100644
+--- a/pkgs/development/python-modules/luna-usb/default.nix
++++ b/pkgs/development/python-modules/luna-usb/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
+-  pythonOlder,
+ 
+   # build-system
+   setuptools,
+@@ -21,15 +20,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "luna-usb";
+-  version = "0.1.3";
++  version = "0.2.0";
+   pyproject = true;
+-  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "greatscottgadgets";
+     repo = "luna";
+     tag = version;
+-    hash = "sha256-BKFfEkhgOH0lYfkAE94h27pb+T/uJxKFmMeVJI9I3qg=";
++    hash = "sha256-SVpAPq77IH2/2WZrc25j7q6qTMW2ToPY5lYQcYUlJfs=";
+   };
+ 
+   postPatch = ''
+@@ -70,6 +68,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/greatscottgadgets/luna";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ carlossless ];
+-    broken = lib.versionAtLeast amaranth.version "0.5";
+   };
+ }

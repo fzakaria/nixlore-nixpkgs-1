@@ -1,53 +1,116 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos-rebuild-ng: fixes for Python 3.13
-Date: Wed, 21 May 2025 11:50:42 +0000
-Message-ID: <409383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos-rebuild-ng: avoid get_qualified_name usage for pathlib.Path
+Date: Wed, 21 May 2025 11:50:43 +0000
+Message-ID: <409383.patch.86e3302381f2@nixpkgs.nixlore.dev>
+In-Reply-To: <409383@nixpkgs.nixlore.dev>
+References: <409383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409383/commits/86e3302381f25397802a29d65ae54676f5fbedfc
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the way we do mocking in `nixos-rebuild-ng` for `pathlib.Path` to fix breakage caused by changes in Python 3.13, as seen in Hydra:
-https://hydra.lossy.network/log/fhvxw88568wlz786k4qh4ri7805q6mwn-nixos-rebuild-ng-0.0.0.drv
-
-To avoid breakage in future this also avoid using `get_qualified_name()` for any non-internal mock. This is fine because the idea to `get_qualified_name()` is to make it easier to refactor since you can rename the method name and this is also automatically rename the mocks, but non-internal mocks are unlikely to change names anyway.
-
-Keep in mind that this derivation right now is still building with Python 3.12, but I manually changed the derivation to build with Python 3.13 and tested and now it is working fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Seems to be broken since Python 3.13.
 ---
+ .../ni/nixos-rebuild-ng/src/tests/test_main.py     |  4 ++--
+ .../ni/nixos-rebuild-ng/src/tests/test_models.py   | 14 +++++++-------
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py      |  4 ++--
+ 3 files changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409383
-base-commit: 040a62f13f40879a05578a66dd4ae0d284c55a5b
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index db21ddd9d64a..f218311cf63d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -1083,8 +1083,8 @@ def test_execute_test_flake(mock_run: Mock, tmp_path: Path) -> None:
+ 
+ 
+ @patch(get_qualified_name(nr.process.subprocess.run), autospec=True)
+-@patch(get_qualified_name(nr.nix.Path.exists, nr.nix), autospec=True, return_value=True)
+-@patch(get_qualified_name(nr.nix.Path.mkdir, nr.nix), autospec=True)
++@patch("pathlib.Path.exists", autospec=True, return_value=True)
++@patch("pathlib.Path.mkdir", autospec=True)
+ def test_execute_test_rollback(
+     mock_path_mkdir: Mock,
+     mock_path_exists: Mock,
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+index 6d2017392fbf..0bbe42d3291b 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+@@ -100,7 +100,7 @@ def test_flake_from_arg(
+ 
+     # None when we do not have /etc/nixos/flake.nix
+     with patch(
+-        get_qualified_name(m.Path.exists, m),
++        "pathlib.Path.exists",
+         autospec=True,
+         return_value=False,
+     ):
+@@ -109,12 +109,12 @@ def test_flake_from_arg(
+     # None when we have a file in /etc/nixos/flake.nix
+     with (
+         patch(
+-            get_qualified_name(m.Path.exists, m),
++            "pathlib.Path.exists",
+             autospec=True,
+             return_value=True,
+         ),
+         patch(
+-            get_qualified_name(m.Path.is_symlink, m),
++            "pathlib.Path.is_symlink",
+             autospec=True,
+             return_value=False,
+         ),
+@@ -130,17 +130,17 @@ def test_flake_from_arg(
+ 
+     with (
+         patch(
+-            get_qualified_name(m.Path.exists, m),
++            "pathlib.Path.exists",
+             autospec=True,
+             return_value=True,
+         ),
+         patch(
+-            get_qualified_name(m.Path.is_symlink, m),
++            "pathlib.Path.is_symlink",
+             autospec=True,
+             return_value=True,
+         ),
+         patch(
+-            get_qualified_name(m.Path.resolve, m),
++            "pathlib.Path.resolve",
+             autospec=True,
+             return_value=Path("/path/to/flake.nix"),
+         ),
+@@ -161,7 +161,7 @@ def test_flake_from_arg(
+         )
+ 
+ 
+-@patch(get_qualified_name(m.Path.mkdir, m), autospec=True)
++@patch("pathlib.Path.mkdir", autospec=True)
+ def test_profile_from_arg(mock_mkdir: Mock) -> None:
+     assert m.Profile.from_arg("system") == m.Profile(
+         "system",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index a6fac1c6de1e..9a30c0dce011 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -809,7 +809,7 @@ def test_switch_to_configuration_with_systemd_run(
+ 
+ 
+ @patch(
+-    get_qualified_name(n.Path.glob, n),
++    "pathlib.Path.glob",
+     autospec=True,
+     return_value=[
+         Path("/nix/var/nix/profiles/per-user/root/channels/nixos"),
+@@ -817,7 +817,7 @@ def test_switch_to_configuration_with_systemd_run(
+         Path("/nix/var/nix/profiles/per-user/root/channels/home-manager"),
+     ],
+ )
+-@patch(get_qualified_name(n.Path.is_dir, n), autospec=True, return_value=True)
++@patch("pathlib.Path.is_dir", autospec=True, return_value=True)
+ def test_upgrade_channels(mock_is_dir: Mock, mock_glob: Mock) -> None:
+     with patch(get_qualified_name(n.run_wrapper, n), autospec=True) as mock_run:
+         n.upgrade_channels(False)

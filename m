@@ -1,21 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Wed, 21 May 2025 06:02:45 +0000
-Message-ID: <390150.c2896704701@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 06:05:28 +0000
+Message-ID: <390150.c2896709552@nixpkgs.nixlore.dev>
 In-Reply-To: <390150@nixpkgs.nixlore.dev>
 References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2896704701
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2896709552
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol 
+Please make sure they are consistently in the pattern. The two first commits are correct, the last one is not.
 
-> The commit [d1446fd](https://github.com/NixOS/nixpkgs/commit/d1446fd04da79f5fcd9c8e955645acd73dd1b4a5) is incorrectly formatted. Please adjust.
+Have a look at pretty much all the commits in nixpkgs to have an idea. 
 
-Could you please give me a hint what I did wrong? To my understanding neither the formatting check in nixpkgs triggered, nor did I change the formatting of that line in the commit? I also have auto formatting with nixpkgs format set in my editor, so I'm surprised I missed this?
-
-Update: Well, duh... its shell code so of course the nix formatter will not do anything. Still, what is the code supposed to look like? Should the full call be on a single line if not longer than 72 chars?
+It hasn't been reported by the ci because there's no automated checks for this, this is the reason why we do pull requests reviews manually.

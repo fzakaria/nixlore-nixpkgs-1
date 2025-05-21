@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] README: increase package count
-Date: Wed, 14 May 2025 12:35:15 +0000
-Message-ID: <366746.closed.1747226115@nixpkgs.nixlore.dev>
-In-Reply-To: <366746@nixpkgs.nixlore.dev>
-References: <366746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add an `enableDefaultPlugins` option
+Date: Wed, 21 May 2025 06:05:11 +0000
+Message-ID: <366842.r2856401325@nixpkgs.nixlore.dev>
+In-Reply-To: <366842@nixpkgs.nixlore.dev>
+References: <366842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366746
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366842#pullrequestreview-2856401325
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: Enzime <Enzime@users.noreply.github.com>

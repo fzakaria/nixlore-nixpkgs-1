@@ -1,19 +1,20 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udevCheckHook: guard platform
-Date: Wed, 21 May 2025 12:19:43 +0000
-Message-ID: <409385.c2897747911@nixpkgs.nixlore.dev>
-In-Reply-To: <409385@nixpkgs.nixlore.dev>
-References: <409385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gitrs: add libz on darwin
+Date: Wed, 21 May 2025 12:21:25 +0000
+Message-ID: <409395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385#issuecomment-2897747911
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, thanks for catching this! Let's get this in quickly.
+Bot-based backport to `release-25.05`, triggered by a label in #408416.
 
-I am wondering if there is a nicer way that avoids running a loop and invoking `true` for every udev file on darwin, but it's also not the worst solution.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I definitely prefer this over needing conditionals at every usage site.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409395
+base-commit: cd2812de55cf87df88a9e09bf3be1ce63d50c1a6

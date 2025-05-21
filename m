@@ -1,15 +1,26 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llama-cpp (with vulkanSupport = true)
-Date: Wed, 21 May 2025 20:26:27 +0000
-Message-ID: <409284.c2899149327@nixpkgs.nixlore.dev>
-In-Reply-To: <409284@nixpkgs.nixlore.dev>
-References: <409284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golly: fix build on darwin
+Date: Wed, 21 May 2025 20:27:05 +0000
+Message-ID: <409514.c2899150611@nixpkgs.nixlore.dev>
+In-Reply-To: <409514@nixpkgs.nixlore.dev>
+References: <409514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409284#issuecomment-2899149327
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514#issuecomment-2899150611
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if it helps anyone, the ustream commit causing this is https://github.com/ggml-org/llama.cpp/commit/09d13d94fb169093095416ac6323551c37b75339 (https://github.com/ggml-org/llama.cpp/pull/13263)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409514`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golly

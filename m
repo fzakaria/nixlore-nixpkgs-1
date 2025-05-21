@@ -1,21 +1,20 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Nixos render docs split pages
-Date: Wed, 21 May 2025 18:34:52 +0000
-Message-ID: <409083.c2898881006@nixpkgs.nixlore.dev>
-In-Reply-To: <409083@nixpkgs.nixlore.dev>
-References: <409083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] erlang_28: 28.0-rc4 -> 28.0
+Date: Wed, 21 May 2025 18:35:30 +0000
+Message-ID: <409507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409083#issuecomment-2898881006
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's a draft PR, so I think most people will understand it's not ready yet.
+Bot-based backport to `release-25.05`, triggered by a label in #409420.
 
-About the issues I had with testing:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> devmode should handle this, though.
-
-It didn't, I did as you said: `nix-shell --command devmode`. Should it open my browser to the right page automatically or something? Because it didn't. It's fine, I figured it out once I saw that the HTTP server was looking in the root of the output path, not in `$out/share/doc/nixos`...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409507
+base-commit: 915fee77898f162391bb800c2bdf5654b943c112

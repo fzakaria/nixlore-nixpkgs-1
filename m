@@ -1,15 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/meilisearch: use meilisearch_1_11 for stateVersion below 25.05
-Date: Wed, 21 May 2025 09:22:52 +0000
-Message-ID: <409336.c2897240904@nixpkgs.nixlore.dev>
-In-Reply-To: <409336@nixpkgs.nixlore.dev>
-References: <409336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pan: 0.158 -> 0.162
+Date: Wed, 21 May 2025 09:23:00 +0000
+Message-ID: <409345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409336#issuecomment-2897240904
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced additional package file `meilisearch/1_11.nix` with a simple `version` parameter inside `meilisearch/package.nix`, as hinted by @emilazy (thx!)
+Bot-based backport to `release-25.05`, triggered by a label in #409192.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409345
+base-commit: ed42876fa57ea83690c28f289ad463cc72023a7e

@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keycloak: build from source
-Date: Fri, 02 May 2025 07:09:17 +0000
-Message-ID: <328977.c2846524735@nixpkgs.nixlore.dev>
-In-Reply-To: <328977@nixpkgs.nixlore.dev>
-References: <328977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
+Date: Wed, 21 May 2025 13:52:11 +0000
+Message-ID: <328890.c2898052485@nixpkgs.nixlore.dev>
+In-Reply-To: <328890@nixpkgs.nixlore.dev>
+References: <328890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328977#issuecomment-2846524735
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2898052485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-of course yes :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/installing-espanso/64571/1

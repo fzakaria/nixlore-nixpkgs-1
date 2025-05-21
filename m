@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Tue, 20 May 2025 05:20:49 +0000
-Message-ID: <401723.merged.1747718449@nixpkgs.nixlore.dev>
-In-Reply-To: <401723@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rush: refactor
+Date: Wed, 21 May 2025 06:10:49 +0000
+Message-ID: <402045.c2896719391@nixpkgs.nixlore.dev>
+In-Reply-To: <402045@nixpkgs.nixlore.dev>
+References: <402045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402045#issuecomment-2896719391
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e453a0fad6112ff112b124cdc4d2a1c01cf0b1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5486

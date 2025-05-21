@@ -1,19 +1,17 @@
-From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cider-2: 2.6.1 -> 3.0.2
-Date: Wed, 21 May 2025 10:11:52 +0000
-Message-ID: <409115.r2857125205@nixpkgs.nixlore.dev>
-In-Reply-To: <409115@nixpkgs.nixlore.dev>
-References: <409115@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: LANGUAGE is not processed properly
+Date: Wed, 21 May 2025 10:12:05 +0000
+Message-ID: <409306.c2897398385@nixpkgs.nixlore.dev>
+In-Reply-To: <409306@nixpkgs.nixlore.dev>
+References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409115#pullrequestreview-2857125205
-X-GitHub-Login: itsvic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897398385
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My concern here with using the non-locale options was that LANGUAGE might be part of the locale1 DBus interface. It appears that’s not the case, and so using the normal environment variable options is no less correct.
 
-lgtm. i should step down as maintainer since I don't use cider anymore
-
-Reviewed-by: itsvic-dev <itsvic-dev@users.noreply.github.com>
+That said, it would be nice to have locales automatically generated from the variable. But I barely know any Nix, so I doubt I’ll be able to write the necessary code easily, so for now I’ll just accept the minor inelegance in my config.

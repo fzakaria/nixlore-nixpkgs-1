@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dix: init at 1.0.0
-Date: Wed, 21 May 2025 15:07:09 +0000
-Message-ID: <409440.r2858109108@nixpkgs.nixlore.dev>
-In-Reply-To: <409440@nixpkgs.nixlore.dev>
-References: <409440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiokem: 0.5.10 -> 0.5.11
+Date: Wed, 21 May 2025 15:08:12 +0000
+Message-ID: <409315.merged.1747840092@nixpkgs.nixlore.dev>
+In-Reply-To: <409315@nixpkgs.nixlore.dev>
+References: <409315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409440#pullrequestreview-2858109108
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409315
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-One last nit, LGTM after.
+Merged into master as fefdba79b18c99841caf76c8aa77220f52b79558.

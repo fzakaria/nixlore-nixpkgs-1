@@ -1,50 +1,109 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golly: fix build on darwin
-Date: Wed, 21 May 2025 18:52:35 +0000
-Message-ID: <409514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golly: fix build on darwin
+Date: Wed, 21 May 2025 18:52:36 +0000
+Message-ID: <409514.patch.9be97d3de7ee@nixpkgs.nixlore.dev>
+In-Reply-To: <409514@nixpkgs.nixlore.dev>
+References: <409514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514/commits/9be97d3de7eeeff251aa1470ce4935d5d702eb3f
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes #409461.
-
-ZHF: #403336
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/golly/default.nix            | 45 ++++++++++++++-----
+ 1 file changed, 33 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409514
-base-commit: 90cb5cb6a0de2fa979174da05d5f04778d6d470e
+diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
+index 81952f1c2ff2..ed983b878d40 100644
+--- a/pkgs/applications/science/misc/golly/default.nix
++++ b/pkgs/applications/science/misc/golly/default.nix
+@@ -11,13 +11,13 @@
+   libX11,
+   SDL2,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "golly";
+   version = "4.3";
+ 
+   src = fetchurl {
+     hash = "sha256-UdJHgGPn7FDN4rYTgfPBAoYE5FGC43TP8OFBmYIqCB0=";
+-    url = "mirror://sourceforge/project/golly/golly/golly-${version}/golly-${version}-src.tar.gz";
++    url = "mirror://sourceforge/project/golly/golly/golly-${finalAttrs.version}/golly-${finalAttrs.version}-src.tar.gz";
+   };
+ 
+   buildInputs = [
+@@ -35,25 +35,40 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook3
+   ];
+ 
++  # fails nondeterministically on darwin
++  enableParallelBuilding = false;
++
+   setSourceRoot = ''
+     sourceRoot=$(echo */gui-wx)
+   '';
+ 
+-  postPatch = ''
+-    sed -e 's@PYTHON_SHLIB@${python3}/lib/libpython3.so@' -i wxprefs.cpp
+-    ! grep _SHLIB *.cpp
+-
+-    grep /lib/libpython wxprefs.cpp
+-  '';
++  postPatch =
++    ''
++      substituteInPlace wxprefs.cpp \
++        --replace-fail 'PYTHON_SHLIB' '${python3}/lib/libpython3.so'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace makefile-gtk \
++        --replace-fail '-Wl,--as-needed' "" \
++        --replace-fail '-lGL ' "" \
++        --replace-fail '-lGLU' ""
++    '';
+ 
+   makeFlags = [
+     "-f"
+     "makefile-gtk"
+     "ENABLE_SOUND=1"
+     "GOLLYDIR=${placeholder "out"}/share/golly"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "CXXC=${stdenv.cc.targetPrefix}c++"
++    "LD=${stdenv.cc.targetPrefix}c++"
++    "WX_CONFIG=${lib.getExe' (lib.getDev wxGTK) "wx-config"}"
+   ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p "$out/bin"
+     cp ../golly ../bgolly "$out/bin"
+ 
+@@ -62,13 +77,19 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p "$out/share/golly"
+     cp -r ../{Help,Patterns,Scripts,Rules} "$out/share/golly"
++
++    runHook postInstall
+   '';
+ 
+   meta = {
+     description = "Cellular automata simulation program";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      raskin
++      siraben
++    ];
++    platforms = lib.platforms.unix;
++    homepage = "https://golly.sourceforge.io/";
+     downloadPage = "https://sourceforge.net/projects/golly/files/golly";
+   };
+-}
++})

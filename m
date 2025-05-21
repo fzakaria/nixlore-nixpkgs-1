@@ -1,19 +1,27 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nltk-data: make searchable, add all downloadables
-Date: Wed, 21 May 2025 23:04:13 +0000
-Message-ID: <409482.r2859345246@nixpkgs.nixlore.dev>
-In-Reply-To: <409482@nixpkgs.nixlore.dev>
-References: <409482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.google-cloud-bigquery: 0.31.0 -> 0.33.0
+Date: Wed, 21 May 2025 23:05:43 +0000
+Message-ID: <409528.rc2101327624@nixpkgs.nixlore.dev>
+In-Reply-To: <409528.rc2101320089@nixpkgs.nixlore.dev>
+References: <409528@nixpkgs.nixlore.dev> <409528.rc2101320089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409482#pullrequestreview-2859345246
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409528#discussion_r2101327624
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-bigquery-magics/default.nix b/pkgs/development/python-modules/python-bigquery-magics/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    pydata-google-auth
+> +    tqdm
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "bigquery_magics"
+> +  ];
+> +
 
-Looks good to me. It feels a bit odd to have all the `makeCorpus` etc. calls done manually instead of using something `map`-ish, but it isn't obvious to me how to do that in a concise way.
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Yes. They all pass.

@@ -1,55 +1,79 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] matrix-conduit: 0.9.0 -> 0.10.3
-Date: Wed, 21 May 2025 13:34:45 +0000
-Message-ID: <409425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] matrix-conduit: 0.9.0 -> 0.10.3
+Date: Wed, 21 May 2025 13:34:46 +0000
+Message-ID: <409425.patch.86fd84d3bf10@nixpkgs.nixlore.dev>
+In-Reply-To: <409425@nixpkgs.nixlore.dev>
+References: <409425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425/commits/86fd84d3bf107fb39ed390abf510eebd2aa6017c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/409390
-Matrix Conduit Changelog : https://conduit.rs/changelog/
-RocksDB Changelog :
-- https://github.com/facebook/rocksdb/releases/tag/v10.2.1
-- https://github.com/facebook/rocksdb/releases/tag/v10.1.3
-- https://github.com/facebook/rocksdb/releases/tag/v9.11.2
-
-RocksDB Diff : https://github.com/facebook/rocksdb/compare/v9.10.0...v10.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/matrix-conduit/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409425
-base-commit: fbbba999f40360f193876b47d26d197abae2baed
+diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
+index 16d1ad758aa3..21d404adadde 100644
+--- a/pkgs/by-name/ma/matrix-conduit/package.nix
++++ b/pkgs/by-name/ma/matrix-conduit/package.nix
+@@ -10,23 +10,23 @@
+   rust-jemalloc-sys,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-conduit";
+-  version = "0.9.0";
++  version = "0.10.3";
+ 
+   src = fetchFromGitLab {
+     owner = "famedly";
+     repo = "conduit";
+-    rev = "v${version}";
+-    hash = "sha256-mQLfRAun2G/LDnw3jyFGJbOqpxh2PL8IGzFELRfAgAI=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-cLPfgRchYLJXA13Xr1Yg3v+O/7SvxWYIAxaKvnsm7HM=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-r7fOzTug0cKQUGrpXDn1JKb6/lLQDgnA3/colmldA4c=";
++  cargoHash = "sha256-i/x6V/0WgMUuZoG8znREmAnLqw/9lYPk4F5i2SA5mmo=";
+ 
+   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
+   preBuild = ''
+-    substituteInPlace Cargo.toml --replace "features = [\"bundled\"]" "features = []"
++    substituteInPlace Cargo.toml --replace-fail "features = [\"bundled\"]" "features = []"
+     cargo update --offline -p rusqlite
+   '';
+ 
+@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     sqlite
+     rust-jemalloc-sys
++    rocksdb
+   ];
+ 
+   env = {
+@@ -52,14 +53,14 @@ rustPlatform.buildRustPackage rec {
+     inherit (nixosTests) matrix-conduit;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Matrix homeserver written in Rust";
+     homepage = "https://conduit.rs/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       pstn
+       pimeys
+     ];
+     mainProgram = "conduit";
+   };
+-}
++})

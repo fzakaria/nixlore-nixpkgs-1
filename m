@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsebcli: 3.23.3 -> 3.24
-Date: Wed, 21 May 2025 09:14:56 +0000
-Message-ID: <408981.merged.1747818896@nixpkgs.nixlore.dev>
-In-Reply-To: <408981@nixpkgs.nixlore.dev>
-References: <408981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] station: 1.52.2 -> 3.3.0
+Date: Wed, 21 May 2025 09:29:11 +0000
+Message-ID: <408690.rc2099819917@nixpkgs.nixlore.dev>
+In-Reply-To: <408690.rc2098540375@nixpkgs.nixlore.dev>
+References: <408690@nixpkgs.nixlore.dev> <408690.rc2098540375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408981
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408690#discussion_r2099819917
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae6f03c35b763cc341c18954021d7df381682993.
+> diff --git a/pkgs/by-name/st/station/package.nix b/pkgs/by-name/st/station/package.nix
+> @@ -1,43 +1,53 @@
+> [...]
+> +      version=$(curl -s https://api.github.com/repos/getstation/desktop-app/releases/latest | grep -oP '"tag_name": "\K(v?)(.*)(?=")' | sed 's/^v//')
+> +      nix-update station --version "$version"
+> +    '';
+> +  };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/getstation/desktop-app/releases/tag/v${version}";
+> +    description = "Open-source smart browser for busy people. A single place for all of your web applications.";
+
+Updated as requested.

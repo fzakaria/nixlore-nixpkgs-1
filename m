@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepcb: 1.2.0 -> 1.3.0
-Date: Wed, 21 May 2025 14:44:06 +0000
-Message-ID: <405549.closed.1747838646@nixpkgs.nixlore.dev>
-In-Reply-To: <405549@nixpkgs.nixlore.dev>
-References: <405549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srm-cuarzo,louvre: disown
+Date: Wed, 21 May 2025 14:45:05 +0000
+Message-ID: <405406.r2858026803@nixpkgs.nixlore.dev>
+In-Reply-To: <405406@nixpkgs.nixlore.dev>
+References: <405406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405549
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405406#pullrequestreview-2858026803
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+looking at other packages, you should just make the list empty rather then delete the key.
+e.g. `maintainers  = [ ];`

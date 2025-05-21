@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highlight: 4.15 -> 4.16
-Date: Wed, 21 May 2025 12:58:54 +0000
-Message-ID: <409408.patch.69a20593ac16@nixpkgs.nixlore.dev>
-In-Reply-To: <409408@nixpkgs.nixlore.dev>
-References: <409408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/limine: don't modify boot order on bootloader update
+Date: Wed, 21 May 2025 12:59:12 +0000
+Message-ID: <409409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409408/commits/69a20593ac168b44ef3c9f9037d3a795fc849cda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409409
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/highlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Previously the limine install script would change the boot order when modifying the efi variables and always put limine in index 0.
+This patch changes that behavior to only do that when limine is first added to  the efi variables (To include it in the boot order).
 
-diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
-index 6ef03ad24d95..252cb4d84606 100644
---- a/pkgs/tools/text/highlight/default.nix
-+++ b/pkgs/tools/text/highlight/default.nix
-@@ -15,13 +15,13 @@
- let
-   self = stdenv.mkDerivation rec {
-     pname = "highlight";
--    version = "4.15";
-+    version = "4.16";
- 
-     src = fetchFromGitLab {
-       owner = "saalen";
-       repo = "highlight";
-       rev = "v${version}";
--      hash = "sha256-CpbVm5Z9cKPQdOzBNOXsgrX3rfC6DTVE7xfmOAshbEs=";
-+      hash = "sha256-SAOlW2IaYY2GzQ+1FClqm62pcxdtf1cow2R4MRS/2Vg=";
-     };
- 
-     enableParallelBuilding = true;
+Once this is tested, it should be backported.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409409
+base-commit: 8661d4e225629c7403db3a710f981dd2c8c0813c

@@ -1,68 +1,98 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libarchive: 3.7.8 -> 3.8.0
-Date: Wed, 21 May 2025 06:36:01 +0000
-Message-ID: <409300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libarchive: 3.7.8 -> 3.8.0
+Date: Wed, 21 May 2025 06:36:02 +0000
+Message-ID: <409300.patch.525263cc6c71@nixpkgs.nixlore.dev>
+In-Reply-To: <409300@nixpkgs.nixlore.dev>
+References: <409300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409300/commits/525263cc6c71d195c2237b0f150132bccb0dd86c
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This PR needs #382403 to build on Darwin.~~
-
-Release notes & diff:
-- https://github.com/libarchive/libarchive/releases/tag/v3.8.0
-- https://github.com/libarchive/libarchive/releases/tag/v3.7.9
-- https://github.com/libarchive/libarchive/compare/v3.7.8...v3.8.0
-
-Changes:
-- Removed downstream iconv patch (fixed by https://github.com/libarchive/libarchive/pull/2611)
-- Removed sharutils dependency (removed in https://github.com/libarchive/libarchive/pull/2571)
-- Added a patch to fix macOS metadata handling with certain tarballs (merged upstream in https://github.com/libarchive/libarchive/pull/2636, fixes the root cause of #382403 and https://github.com/libarchive/libarchive/issues/2510)
-  - More concretely, this makes `test_copy` pass so no need to disable it in #382403 😛
-
-> This PR addresses:
-> [CVE-2025-5914](https://github.com/advisories/GHSA-7376-x4rm-3v8x)
-> [CVE-2025-5915](https://github.com/advisories/GHSA-rfq2-xjgr-h957)
-> [CVE-2025-5916](https://github.com/advisories/GHSA-fg6q-2hc3-4h9c)
-> [CVE-2025-5917](https://github.com/advisories/GHSA-29vm-vjqm-q2mx)
-> [CVE-2025-5918](https://github.com/advisories/GHSA-3hqh-8h99-q2cf)
-
-(thanks to @stigtsp for coordinating the assignment)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (applied to master)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin (applied to master)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/libarchive/fix-pkg-config-iconv.patch  | 18 ---------------
+ pkgs/by-name/li/libarchive/package.nix        | 22 ++-----------------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409300
-base-commit: dc135551b45bcc628360c50c1d3d72fb266f5db5
+diff --git a/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch b/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
+deleted file mode 100644
+index 209a293b460b..000000000000
+--- a/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 0fdfaf06a5..d08611848c 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -453,13 +453,8 @@
+-   AC_CHECK_HEADERS([iconv.h],[],[],[#include <stdlib.h>])
+-   if test "x$am_cv_func_iconv" = "xyes"; then
+-     AC_CHECK_HEADERS([localcharset.h])
+--    am_save_LIBS="$LIBS"
+-     LIBS="${LIBS} ${LIBICONV}"
+--    if test -n "$LIBICONV"; then
+--      LIBSREQUIRED="$LIBSREQUIRED${LIBSREQUIRED:+ }iconv"
+--    fi
+-     AC_CHECK_FUNCS([locale_charset])
+--    LIBS="${am_save_LIBS}"
+-     if test "x$ac_cv_func_locale_charset" != "xyes"; then
+-       # If locale_charset() is not in libiconv, we have to find libcharset.
+-       AC_CHECK_LIB(charset,locale_charset)
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index bf43230d9333..430f8c192ad1 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -11,7 +11,6 @@
+   lzo,
+   openssl,
+   pkg-config,
+-  sharutils,
+   xz,
+   zlib,
+   zstd,
+@@ -33,31 +32,15 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.7.8";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fjE3b9rDHf1Xubpm9guvX6I8a2loYsGHj3epLceueUw=";
++    hash = "sha256-nL2p2h+U25fhQQjbj16yhxhU8xEEuhNynIx7SNzl6Mo=";
+   };
+ 
+-  patches = [
+-    # The `.pc` file lists `iconv` in `Requires.private` when `-liconv`
+-    # is required, even though common platforms in that situation like
+-    # Darwin don’t ship a `.pc` file for their `libiconv`. This isn’t
+-    # upstreamed as there are a handful of closed or regressed PRs
+-    # trying to fix it already and it seems upstream added this to deal
+-    # with some non‐portable MSYS2 thing or something.
+-    #
+-    # See:
+-    #
+-    # * <https://github.com/libarchive/libarchive/issues/1766>
+-    # * <https://github.com/libarchive/libarchive/issues/1819>
+-    # * <https://github.com/Homebrew/homebrew-core/blob/f8e9e8d4f30979dc99146b5877fce76be6d35124/Formula/lib/libarchive.rb#L48-L52>
+-    ./fix-pkg-config-iconv.patch
+-  ];
+-
+   outputs = [
+     "out"
+     "lib"
+@@ -109,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
+       zlib
+       zstd
+     ]
+-    ++ lib.optional stdenv.hostPlatform.isUnix sharutils
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       acl
+       attr

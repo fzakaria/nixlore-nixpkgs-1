@@ -1,71 +1,63 @@
 From: "Nicodemus Paradiso" <hi@nicodemus.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] Move to by-name as requested
-Date: Wed, 21 May 2025 21:58:34 +0000
-Message-ID: <409562.patch.a200961dd6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Add self as maintainer
+Date: Wed, 21 May 2025 21:58:35 +0000
+Message-ID: <409562.patch.4e0b496d795c@nixpkgs.nixlore.dev>
 In-Reply-To: <409562@nixpkgs.nixlore.dev>
 References: <409562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409562/commits/a200961dd6b4aa4c66aaa5b5e84989a1dc22ef32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409562/commits/4e0b496d795c849661b59361f7e0a0f5c2f1e1d6
 X-GitHub-Login: nicodemus26
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/niimprint/package.nix | 46 +++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ni/niimprint/package.nix
+ maintainers/maintainer-list.nix       | 13 +++++++++++++
+ pkgs/by-name/ni/niimprint/package.nix |  2 +-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7628b396dff5..2a690644ffe9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17539,6 +17539,12 @@
+     githubId = 8214542;
+     name = "Nicolò Balzarotti";
+   };
++  nicodemus26 = {
++    email = "nicodemus26@gmail.com";
++    github = "nicodemus26";
++    githubId = 58434;
++    name = "Nicodemus Paradiso";
++  };
+   nicolas-goudry = {
+     email = "goudry.nicolas@gmail.com";
+     github = "nicolas-goudry";
+@@ -17559,6 +17565,13 @@
+     name = "nicoo";
+     keys = [ { fingerprint = "E44E 9EA5 4B8E 256A FB73 49D3 EC9D 3708 72BC 7A8C"; } ];
+   };
++  nicodemus26 = {
++    email = "hi@nicodemus.dev";
++    github = "nicodemus26";
++    githubId = 58434;
++    name = "Nicodemus Paradiso";
++    keys = [ { fingerprint = "5F59 D92C 686F 3812 5510 1040 285E 8D1B D1B5 FC10" ; } ];
++  };
+   nidabdella = {
+     name = "Mohamed Nidabdella";
+     email = "nidabdella.mohamed@gmail.com";
 diff --git a/pkgs/by-name/ni/niimprint/package.nix b/pkgs/by-name/ni/niimprint/package.nix
-new file mode 100644
-index 000000000000..225831097a7f
---- /dev/null
+index 225831097a7f..8be5a8af768b 100644
+--- a/pkgs/by-name/ni/niimprint/package.nix
 +++ b/pkgs/by-name/ni/niimprint/package.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "niimprint";
-+  version = "0.1.0"; # Keep in sync with pyproject.toml
-+
-+  src = fetchFromGitHub {
-+    owner = "AndBondStyle";
-+    repo = "niimprint";
-+    rev = "be39f68c16a5a7dc1b09bb173700d0ee1ec9cb66"; # Or a specific commit hash
-+    sha256 = "sha256-+YISYchdqeVKrQ0h2cj5Jy2ezMjnQcWCCYm5f95H9dI="; # Needs to be updated
-+  };
-+
-+  format = "pyproject";
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pillow
-+    pyserial
-+    click
-+  ];
-+  
-+  # Disable tests as the package doesn't have any
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    makeWrapper ${python3.interpreter} $out/bin/niimprint \
-+      --prefix PYTHONPATH : ${python3.pkgs.makePythonPath propagatedBuildInputs}:$out/${python3.sitePackages} \
-+      --add-flags "-m niimprint"
-+  '';
-+
-+  meta = with lib; {
-+    description = "A command line tool to print to Niimbot label printers";
-+    homepage = "https://github.com/AndBondStyle/niimprint";
-+    license = licenses.mit; # Repository appears to use MIT license
-+    maintainers = with maintainers; [ ];
-+    platforms = platforms.all;
-+  };
-+}
+@@ -40,7 +40,7 @@ python3.pkgs.buildPythonPackage rec {
+     description = "A command line tool to print to Niimbot label printers";
+     homepage = "https://github.com/AndBondStyle/niimprint";
+     license = licenses.mit; # Repository appears to use MIT license
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ nicodemus26 ];
+     platforms = platforms.all;
+   };
+ }

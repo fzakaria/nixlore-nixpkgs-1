@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.polyswarm-api: 3.11.0 -> 3.12.0
-Date: Wed, 21 May 2025 12:04:27 +0000
-Message-ID: <409379.c2897706100@nixpkgs.nixlore.dev>
-In-Reply-To: <409379@nixpkgs.nixlore.dev>
-References: <409379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pubnub: 10.3.0 -> 10.4.0
+Date: Wed, 21 May 2025 12:05:31 +0000
+Message-ID: <409374.c2897708862@nixpkgs.nixlore.dev>
+In-Reply-To: <409374@nixpkgs.nixlore.dev>
+References: <409374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409379#issuecomment-2897706100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409374#issuecomment-2897708862
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 409379`
+Command: `nixpkgs-review pr 409374`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 8 packages built:
 
-- malwoverview
-- malwoverview.dist
-- python312Packages.polyswarm-api
-- python312Packages.polyswarm-api.dist
+- python312Packages.pubnub
+- python312Packages.pubnub.dist
+- python312Packages.pubnubsub-handler
+- python312Packages.pubnubsub-handler.dist
+- python313Packages.pubnub
+- python313Packages.pubnub.dist
+- python313Packages.pubnubsub-handler
+- python313Packages.pubnubsub-handler.dist

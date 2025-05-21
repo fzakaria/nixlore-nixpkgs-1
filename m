@@ -1,22 +1,17 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Sun, 18 May 2025 15:03:46 +0000
-Message-ID: <372184.c2889039841@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: Re: Jellyseerr config directory changed
+Date: Wed, 21 May 2025 06:07:13 +0000
+Message-ID: <372423.c2896712863@nixpkgs.nixlore.dev>
+In-Reply-To: <372423@nixpkgs.nixlore.dev>
+References: <372423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#issuecomment-2889039841
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372423#issuecomment-2896712863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this PR? `igir` is now at version `3.4.2`.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-From the `3.1.0` release notes:
-
-> chdman no longer requires the separate, manual installation of SDL2 on macOS.
-Binaries found on $PATH/%PATH% are now preferred over the bundled binaries, allowing for upgrades and working around different OS differences.
-
-Which might help with packaging
+https://discourse.nixos.org/t/fix-for-jellyseerr-when-upgrading-to-nixos-25-05-beta/64451/1

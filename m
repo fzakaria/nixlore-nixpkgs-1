@@ -1,48 +1,59 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less: 668->678
-Date: Wed, 21 May 2025 11:47:42 +0000
-Message-ID: <409382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less: 668->678
+Date: Wed, 21 May 2025 11:47:43 +0000
+Message-ID: <409382.patch.cd6083885b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <409382@nixpkgs.nixlore.dev>
+References: <409382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409382/commits/cd6083885b0dbd72aa2eed4b8b935ebf86209736
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  [The current released version is less-678. It was released for general use on 17 May 2025. ](https://greenwoodsoftware.com/less/news.678.html)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/le/less/package.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409382
-base-commit: 97fff3a232473316ac390170a88311350a73ce6a
+diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+index 758e65fd4daf..3fa7a26a03ef 100644
+--- a/pkgs/by-name/le/less/package.nix
++++ b/pkgs/by-name/le/less/package.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "less";
+-  version = "668";
++  version = "678";
+ 
+   # `less` is provided by the following sources:
+   # - meta.homepage
+@@ -21,26 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # homepage, and only those not marked as beta.
+   src = fetchurl {
+     url = "https://www.greenwoodsoftware.com/less/less-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-KBn1VWTYbVQqu+yv2C/2HoGaPuyWf6o2zT5o8VlqRLg=";
++    hash = "sha256-TAhTZPMCgpDTRkffJ/VgGMNl3EwAkqt9507Y/okBT+c=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Fix configure parameters --with-secure=no and --without-secure.
+-      url = "https://github.com/gwsw/less/commit/8fff6c56bfc833528b31ebdaee871f65fbe342b1.patch";
+-      hash = "sha256-XV5XufivNWWLGeIpaP04YQPWcxIUKYYEINdT+eEx+WA=";
+-      includes = [
+-        "configure.ac"
+-      ];
+-    })
+-  ];
+-
+-  # Need `autoreconfHook` since we patch `configure.ac`.
+-  # TODO: Remove the `configure.ac` patch and `autoreconfHook` next release
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
+-
+   buildInputs = [
+     ncurses
+     pcre2

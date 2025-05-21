@@ -1,48 +1,69 @@
-From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] bootloadhid: init at 0-unstable-2012-12-08
-Date: Wed, 21 May 2025 15:45:49 +0000
-Message-ID: <409464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bootloadhid: init at 0-unstable-2012-12-08
+Date: Wed, 21 May 2025 15:45:50 +0000
+Message-ID: <409464.patch.9034f521dd41@nixpkgs.nixlore.dev>
+In-Reply-To: <409464@nixpkgs.nixlore.dev>
+References: <409464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409464/commits/9034f521dd41734e2f29349f26ab8a34cb4a4f4f
 X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #409104
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d6fa60faf1e990b170c46582085bfb12e5f5ed51)
 ---
+ pkgs/by-name/bo/bootloadhid/package.nix | 43 +++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bootloadhid/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409464
-base-commit: 72e52f17642a6578b230f3156740069d64cfd6af
+diff --git a/pkgs/by-name/bo/bootloadhid/package.nix b/pkgs/by-name/bo/bootloadhid/package.nix
+new file mode 100644
+index 000000000000..302ee02cd917
+--- /dev/null
++++ b/pkgs/by-name/bo/bootloadhid/package.nix
+@@ -0,0 +1,43 @@
++{
++  fetchurl,
++  lib,
++  libusb-compat-0_1,
++  stdenv,
++  ...
++}:
++
++stdenv.mkDerivation {
++  pname = "bootloadhid";
++  version = "0-unstable-2012-12-08";
++
++  src = fetchurl {
++    url = "https://www.obdev.at/downloads/vusb/bootloadHID.2012-12-08.tar.gz";
++    hash = "sha256-FU5+OGKaOi7sLfZm7foe4vLppXAY8X2fD48GTMINh1Q=";
++  };
++
++  nativeBuildInputs = [
++    libusb-compat-0_1
++  ];
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
++  setSourceRoot = "sourceRoot=$(echo */commandline)";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    install bootloadHID $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "USB boot loader for AVR microcontrollers with at least 2 kB of boot load section, e.g. ATMega8";
++    homepage = "https://www.obdev.at/products/vusb/bootloadhid.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ thetaoofsu ];
++    mainProgram = "bootloadHID";
++    platforms = lib.platforms.unix;
++  };
++}

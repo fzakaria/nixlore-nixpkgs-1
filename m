@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] midori: drop
-Date: Wed, 21 May 2025 12:16:08 +0000
-Message-ID: <408869.c2897738397@nixpkgs.nixlore.dev>
-In-Reply-To: <408869@nixpkgs.nixlore.dev>
-References: <408869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] arp-scan-rs: mark as broken on darwin
+Date: Wed, 21 May 2025 12:22:09 +0000
+Message-ID: <408969.merged.1747830129@nixpkgs.nixlore.dev>
+In-Reply-To: <408969@nixpkgs.nixlore.dev>
+References: <408969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408869#issuecomment-2897738397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408969
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409393
+Merged into release-25.05 as 59191bb826c2c21a8027dce34eb97860fd891ee7.

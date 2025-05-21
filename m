@@ -1,68 +1,22 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinny-desktop: 4.7.0 -> 4.8.0
-Date: Wed, 21 May 2025 19:57:35 +0000
-Message-ID: <409531.patch.2dff3da71d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <409531@nixpkgs.nixlore.dev>
-References: <409531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.google-cloud-asset: refactor
+Date: Wed, 21 May 2025 19:59:19 +0000
+Message-ID: <409253.c2899087495@nixpkgs.nixlore.dev>
+In-Reply-To: <409253@nixpkgs.nixlore.dev>
+References: <409253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409531/commits/2dff3da71d8f7d5745851eb12bb0e1f7db19e4a1
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409253#issuecomment-2899087495
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.8.0
-Changelog: https://github.com/cinnyapp/cinny-desktop/compare/v4.7.1...v4.8.0
----
- pkgs/by-name/ci/cinny-desktop/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index 1e316ac71015..861bd2dd43ef 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -15,29 +15,29 @@
-   moreutils,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
-   # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.7.0";
-+  version = "4.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
--    tag = "v${version}";
--    hash = "sha256-ls0ZxXiIrjyLL0MoxOTU/RK0k323nUiQfxtlwsEL45U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cixpsn0jMufd6VrBCsCH9t3bpkKdgi1i0qnkBlLgLG0=";
-   };
- 
--  sourceRoot = "${src.name}/src-tauri";
-+  sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-NSzGB6o6BBoak2gbSOu8ucWA+R+behuTxeMnKpyA7no=";
-+  cargoHash = "sha256-twfRuoA4z+Xgyyn7aIRy6MV1ozN2+qhSLh8i+qOTa2Q=";
- 
-   postPatch =
-     let
-       cinny' =
-         assert lib.assertMsg (
--          cinny.version == version
--        ) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
-+          cinny.version == finalAttrs.version
-+        ) "cinny.version (${cinny.version}) != cinny-desktop.version (${finalAttrs.version})";
-         cinny.override {
-           conf = {
-             hashRouter.enabled = true;
-@@ -95,4 +95,4 @@ rustPlatform.buildRustPackage rec {
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "cinny";
-   };
--}
-+})
+The PR's base branch is set to python-updates, but 1656 commits from the haskell-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the haskell-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to haskell-updates
+- If the changes should go to the python-updates branch, rebase your PR onto the merge base with the python-updates branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/python-updates HEAD) $(git merge-base upstream/haskell-updates HEAD)
+  git rebase --onto 489293fffc65c3d60f7361ef67e9211dc42263bd 873183508cf8cdb6751f24d31fc01122fd1797f1
+  git push --force-with-lease
+  ```

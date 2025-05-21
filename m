@@ -1,35 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysigma-backend-elasticsearch: 1.1.5 -> 1.1.6
-Date: Wed, 21 May 2025 12:08:41 +0000
-Message-ID: <409366.c2897717280@nixpkgs.nixlore.dev>
-In-Reply-To: <409366@nixpkgs.nixlore.dev>
-References: <409366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omnom: 0.3.0 -> 0.4.0; nixos/omnom: fix module
+Date: Wed, 21 May 2025 12:09:21 +0000
+Message-ID: <409314.rc2100125167@nixpkgs.nixlore.dev>
+In-Reply-To: <409314.rc2099852199@nixpkgs.nixlore.dev>
+References: <409314@nixpkgs.nixlore.dev> <409314.rc2099852199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409366#issuecomment-2897717280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409314#discussion_r2100125167
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -67,6 +67,22 @@ in
+> [...]
+> +                defaultText = lib.literalExpression ''
+> +                  "''${config.services.omnom.dataDir}/templates"
+> +                '';
+> +                description = "Where templates are stored.";
+> +              };
+> +              static_dir = lib.mkOption {
+> +                type = lib.types.path;
+> +                default = "${cfg.dataDir}/static";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> That's horrifying
 
-Command: `nixpkgs-review pr 409366`
+Yeah, I think that we should iterate over this with upstream and improve it in the future.
 
----
-### `x86_64-linux`
+> What about `template_dir`? Does it write there too?
 
-  :white_check_mark: 10 packages built:
-
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- sigma-cli
-- sigma-cli.dist
+No, the `template_dir` is fine.

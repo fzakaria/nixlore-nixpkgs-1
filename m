@@ -1,26 +1,33 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.111 -> 0.112
-Date: Wed, 21 May 2025 08:57:23 +0000
-Message-ID: <409279.c2897159664@nixpkgs.nixlore.dev>
-In-Reply-To: <409279@nixpkgs.nixlore.dev>
-References: <409279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit-tempdir.sh: optimize - execute checks in parallel
+Date: Wed, 21 May 2025 08:58:52 +0000
+Message-ID: <409327.rc2099756330@nixpkgs.nixlore.dev>
+In-Reply-To: <409327.patch.95c782bcde91@nixpkgs.nixlore.dev>
+References: <409327@nixpkgs.nixlore.dev> <409327.patch.95c782bcde91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409279#issuecomment-2897159664
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409327#discussion_r2099756330
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+> @@ -15,25 +15,50 @@ auditTmpdir() {
+> [...]
+> +            elif isScript "$file"; then
+> +                if [ -e "$(dirname "$file")/.$(basename "$file")-wrapped" ]; then
+> +                    printf '%s\0' "$file" >&4
+> +                fi
+> +            fi
+> +        done
+> +        exec 3>&- 4>&-
+> +    ) 3> "$elf_fifo" 4> "$script_fifo" &
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We potentially don't need the fifo here. In the subshells below we could use:
 
-Command: `nixpkgs-review pr 409279`
+```
+exec 3>&0
+```
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- got
+before running xargs to redirect fd 3 to stdin.

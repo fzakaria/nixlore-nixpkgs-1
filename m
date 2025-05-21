@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
-Date: Wed, 21 May 2025 12:08:26 +0000
-Message-ID: <408873.r2857461535@nixpkgs.nixlore.dev>
-In-Reply-To: <408873@nixpkgs.nixlore.dev>
-References: <408873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] midori: drop
+Date: Wed, 21 May 2025 12:15:31 +0000
+Message-ID: <408869.merged.1747829731@nixpkgs.nixlore.dev>
+In-Reply-To: <408869@nixpkgs.nixlore.dev>
+References: <408869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#pullrequestreview-2857461535
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408869
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Merged into master as 2318789c4170dad2bc99103f3e6393e948f8b8ab.

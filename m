@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: forticlient
-Date: Mon, 12 May 2025 15:05:14 +0000
-Message-ID: <267158.c2872950557@nixpkgs.nixlore.dev>
-In-Reply-To: <267158@nixpkgs.nixlore.dev>
-References: <267158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: init ansi module
+Date: Wed, 21 May 2025 06:48:11 +0000
+Message-ID: <267189.c2896793663@nixpkgs.nixlore.dev>
+In-Reply-To: <267189@nixpkgs.nixlore.dev>
+References: <267189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267158#issuecomment-2872950557
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267189#issuecomment-2896793663
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/guidance-on-packaging-forticlient-from-debian-distribution/64182/1
+I rebased this to give it one more chance.

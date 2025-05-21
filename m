@@ -1,66 +1,60 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcircuit: fix build with gcc 14
-Date: Wed, 21 May 2025 23:29:15 +0000
-Message-ID: <409577.patch.c06a4060f2a5@nixpkgs.nixlore.dev>
-In-Reply-To: <409577@nixpkgs.nixlore.dev>
-References: <409577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nerd-font-patcher_3.3.0_=E2=86=92_3.4.0?=
+Date: Wed, 21 May 2025 23:36:22 +0000
+Message-ID: <409578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409577/commits/c06a4060f2a5516ca478ff7f819fd15f94395a50
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409578
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xcircuit/declare-missing-prototype.patch  | 24 +++++++++++++++++++
- pkgs/by-name/xc/xcircuit/package.nix          |  5 ++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch b/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
-new file mode 100644
-index 000000000000..3c155ee70573
---- /dev/null
-+++ b/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
-@@ -0,0 +1,24 @@
-+From 323c4c437b0eb027ac5acbd2d0c5b6d62a38befb Mon Sep 17 00:00:00 2001
-+From: Florian Weimer <fweimer@redhat.com>
-+Date: Tue, 11 Apr 2023 09:03:09 +0200
-+Subject: [PATCH] Declare UDrawXAt in prototypes.h
-+
-+This avoids an implicit function declaration in functions.c for
-+HAVE_CAIRO.  Future compilers will not accept such implicit function
-+declarations by default, leading to a build failure.
-+---
-+ prototypes.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/prototypes.h b/prototypes.h
-+index d577c854c48eddf1b9d086294930c714d69b7af5..5ec4b272722fd658253b70a3fe211c65881075a5 100644
-+--- a/prototypes.h
-++++ b/prototypes.h
-+@@ -431,6 +431,7 @@ extern void UDrawSimpleLine(XPoint *, XPoint *);
-+ extern void UDrawLine(XPoint *, XPoint *);
-+ extern void UDrawCircle(XPoint *, u_char);
-+ extern void UDrawX(labelptr);
-++extern void UDrawXAt(XPoint *);
-+ extern void UDrawXDown(labelptr);
-+ extern int  toplevelwidth(objinstptr, short *);
-+ extern int  toplevelheight(objinstptr, short *);
-diff --git a/pkgs/by-name/xc/xcircuit/package.nix b/pkgs/by-name/xc/xcircuit/package.nix
-index 7fb29d3f0f6a..f0593eb8bb64 100644
---- a/pkgs/by-name/xc/xcircuit/package.nix
-+++ b/pkgs/by-name/xc/xcircuit/package.nix
-@@ -38,6 +38,11 @@ stdenv.mkDerivation {
-     "--with-ngspice=${lib.getBin ngspice}/bin/ngspice"
-   ];
- 
-+  patches = [
-+    # fix compilation with GCC 14
-+    ./declare-missing-prototype.patch
-+  ];
-+
-   buildInputs = with xorg; [
-     cairo
-     ghostscript
+- Unstable (25.05)
+
+### Package name
+
+nerd-font-patcher
+
+### Upstream version
+
+3.4.0
+
+### Nixpkgs version
+
+3.3.0
+
+### Changelog
+
+https://github.com/ryanoasis/nerd-fonts/blob/master/changelog.md
+
+### Additional context
+
+This adds support for single-width icon patching, which is needed for Berkeley Mono users, among others.
+
+### Notify maintainers
+
+@ck3d
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/409578

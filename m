@@ -1,15 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diffenator2: 0.4.8 -> 0.4.9
-Date: Wed, 21 May 2025 06:46:22 +0000
-Message-ID: <409207.merged.1747809982@nixpkgs.nixlore.dev>
-In-Reply-To: <409207@nixpkgs.nixlore.dev>
-References: <409207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] clojure: fix and enable strictDeps
+Date: Wed, 21 May 2025 06:46:32 +0000
+Message-ID: <409303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409207
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db351e95984dcdc99e0d9bc46d7e5da73f720553.
+Bot-based backport to `release-25.05`, triggered by a label in #408610.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409303
+base-commit: f1cbdccde483d4797fe485867a98484e91b5a472

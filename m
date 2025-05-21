@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: always add efi entry if possible
-Date: Wed, 21 May 2025 08:57:11 +0000
-Message-ID: <408763.r2856890941@nixpkgs.nixlore.dev>
-In-Reply-To: <408763@nixpkgs.nixlore.dev>
-References: <408763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.3 -> 3.18.2
+Date: Wed, 21 May 2025 08:57:20 +0000
+Message-ID: <408841.c2897159525@nixpkgs.nixlore.dev>
+In-Reply-To: <408841@nixpkgs.nixlore.dev>
+References: <408841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408763#pullrequestreview-2856890941
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408841#issuecomment-2897159525
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what is the point of efiRemovable then?
+(https://github.com/helm/helm/issues/30880 and https://github.com/helm/helm/issues/30873 are relevant issues).

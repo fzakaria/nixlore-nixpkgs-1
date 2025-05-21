@@ -1,117 +1,33 @@
-From: "Skythrew" <mael.guerin@murena.io>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] lutris: migrate to the new meson build system
-Date: Wed, 21 May 2025 16:47:13 +0000
-Message-ID: <409481.patch.825b7da91869@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] linux_6_14: 6.14.6 -> 6.14.7
+Date: Wed, 21 May 2025 16:47:14 +0000
+Message-ID: <409481.patch.c0a50f51b264@nixpkgs.nixlore.dev>
 In-Reply-To: <409481@nixpkgs.nixlore.dev>
 References: <409481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/825b7da918693d19c9992eae2c558a25eae3471c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/c0a50f51b264965621b25dd3a10d4ed9c45878b0
 X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit makes the Lutris package use the meson build system, which is more appropriate to build the desktop app.
-Indeed, the meson build of Lutris is the only one supporting translations for the desktop app.
-However, the presence of the Makefile at the source root is preventing the Nix build system from building the package with meson without overriding the different build phases.
-
-(cherry picked from commit 44cdbd3481f89d7ec78b9c964959beb2f5012ed1)
+(cherry picked from commit c03b00a6b1dfaa4b31b2ce66e0864732fe4e3e1f)
 ---
- pkgs/applications/misc/lutris/default.nix | 32 ++++++++++++-----------
- pkgs/top-level/all-packages.nix           |  4 ++-
- 2 files changed, 20 insertions(+), 16 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index eef78986d452..03938f8aabbc 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -6,6 +6,7 @@
-   # build inputs
-   atk,
-   file,
-+  glib,
-   gdk-pixbuf,
-   glib-networking,
-   gnome-desktop,
-@@ -16,6 +17,8 @@
-   pango,
-   webkitgtk_4_1,
-   wrapGAppsHook3,
-+  meson,
-+  ninja,
- 
-   # check inputs
-   xvfb-run,
-@@ -45,11 +48,15 @@
-   pulseaudio,
-   p7zip,
-   xgamma,
-+  gettext,
-   libstrangle,
-   fluidsynth,
-   xorgserver,
-   xorg,
-   util-linux,
-+  pkg-config,
-+  desktop-file-utils,
-+  appstream-glib,
- }:
- 
- let
-@@ -83,9 +90,18 @@ buildPythonApplication rec {
-     hash = "sha256-CAXKnx5+60MITRM8enkYgFl5ZKM6HCXhCYNyG7kHhuQ=";
-   };
- 
-+  format = "other";
-+
-   nativeBuildInputs = [
--    wrapGAppsHook3
-+    appstream-glib
-+    desktop-file-utils
-+    gettext
-+    glib
-     gobject-introspection
-+    meson
-+    ninja
-+    wrapGAppsHook3
-+    pkg-config
-   ];
-   buildInputs =
-     [
-@@ -128,20 +144,6 @@ buildPythonApplication rec {
-       --replace '"libmagic.so.1"' "'${lib.getLib file}/lib/libmagic.so.1'"
-   '';
- 
--  nativeCheckInputs = [
--    xvfb-run
--    nose2
--    flake8
--  ] ++ requiredTools;
--  checkPhase = ''
--    runHook preCheck
--
--    export HOME=$PWD
--    xvfb-run -s '-screen 0 800x600x24' make test
--
--    runHook postCheck
--  '';
--
-   # avoid double wrapping
-   dontWrapGApps = true;
-   makeWrapperArgs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 00ec63b38109..ae4f668a5948 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13214,7 +13214,9 @@ with pkgs;
- 
-   luddite = with python3Packages; toPythonApplication luddite;
- 
--  lutris-unwrapped = python3.pkgs.callPackage ../applications/misc/lutris { };
-+  lutris-unwrapped = python3.pkgs.callPackage ../applications/misc/lutris {
-+    inherit (pkgs) meson;
-+  };
-   lutris = callPackage ../applications/misc/lutris/fhsenv.nix { };
-   lutris-free = lutris.override {
-     steamSupport = false;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 9fa994315089..99d32acb9ba2 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -32,7 +32,7 @@
+         "hash": "sha256:0hhj49k3ksjcp0dg5yiahqzryjfdpr9c1a9ph6j9slzmkikbn7v1"
+     },
+     "6.14": {
+-        "version": "6.14.6",
+-        "hash": "sha256:1acpjxscw5nvgp19jzd29zhl1c6wdzx0bxp4yy0hy8z2k0cpz091"
++        "version": "6.14.7",
++        "hash": "sha256:0wj9yl0ymzjx3ig0l3wdl5dqqiylvjk0j8adm5bnj23dq8mj04l1"
+     }
+ }

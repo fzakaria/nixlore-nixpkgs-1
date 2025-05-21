@@ -1,48 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.narwhals: 1.38.2 -> 1.40.0
-Date: Wed, 21 May 2025 11:20:51 +0000
-Message-ID: <409378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.narwhals: 1.38.2 -> 1.40.0
+Date: Wed, 21 May 2025 11:20:52 +0000
+Message-ID: <409378.patch.cfbaaee16a54@nixpkgs.nixlore.dev>
+In-Reply-To: <409378@nixpkgs.nixlore.dev>
+References: <409378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409378/commits/cfbaaee16a541c1315b14ae5d29e3950a27bf251
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/narwhals-dev/narwhals/releases/tag/v1.40.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/narwhals/default.nix         | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409378
-base-commit: 5cd1771f9202509e90663c939bc73df1f5a9f564
+diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
+index 96484762249a..c1082a14be28 100644
+--- a/pkgs/development/python-modules/narwhals/default.nix
++++ b/pkgs/development/python-modules/narwhals/default.nix
+@@ -6,25 +6,29 @@
+   fetchFromGitHub,
+   hatchling,
+   hypothesis,
++  ibis-framework,
++  packaging,
+   pandas,
+   polars,
++  pyarrow-hotfix,
+   pyarrow,
+   pyspark,
+   pytest-env,
+   pytestCheckHook,
++  rich,
+   sqlframe,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "narwhals";
+-  version = "1.38.2";
++  version = "1.40.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "narwhals-dev";
+     repo = "narwhals";
+     tag = "v${version}";
+-    hash = "sha256-zqtYTqirAXLcpFA2sXczl0HPWL/3cYWws2yUfE8I8NY=";
++    hash = "sha256-cCgWKH4DzENTI1vwxOU+GRp/poUe55XqSPY8UHYy9PI=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -37,6 +41,12 @@ buildPythonPackage rec {
+     polars = [ polars ];
+     pyarrow = [ pyarrow ];
+     pyspark = [ pyspark ];
++    ibis = [
++      ibis-framework
++      rich
++      packaging
++      pyarrow-hotfix
++    ];
+     sqlframe = [ sqlframe ];
+   };
+ 
+@@ -54,6 +64,9 @@ buildPythonPackage rec {
+     "test_rolling_var_hypothesis"
+     # Missing file
+     "test_pyspark_connect_deps_2517"
++    # Timezone issue
++    "test_to_datetime"
++    "test_unary_two_elements"
+   ];
+ 
+   pytestFlagsArray = [

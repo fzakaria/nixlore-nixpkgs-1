@@ -1,15 +1,55 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] organicmaps: 2025.03.02-7 -> 2025.05.20-5
-Date: Wed, 21 May 2025 14:48:34 +0000
-Message-ID: <409168.merged.1747838914@nixpkgs.nixlore.dev>
-In-Reply-To: <409168@nixpkgs.nixlore.dev>
-References: <409168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.1 -> 0.95.3
+Date: Wed, 21 May 2025 14:48:59 +0000
+Message-ID: <409436.r2858040175@nixpkgs.nixlore.dev>
+In-Reply-To: <409436@nixpkgs.nixlore.dev>
+References: <409436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409168
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409436#pullrequestreview-2858040175
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 75433c77cb7362531e724d0463fa0457d4d9a034.
+Approved.
+
+LGTM :+1:
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-typescript
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-typescript
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-typescript
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-typescript
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

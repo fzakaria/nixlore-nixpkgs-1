@@ -1,50 +1,65 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udevCheckHook: guard platform
-Date: Wed, 21 May 2025 11:53:51 +0000
-Message-ID: <409385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udevCheckHook: guard platform
+Date: Wed, 21 May 2025 11:53:52 +0000
+Message-ID: <409385.patch.1461a8401c9a@nixpkgs.nixlore.dev>
+In-Reply-To: <409385@nixpkgs.nixlore.dev>
+References: <409385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385/commits/1461a8401c9a489429b770e4a2fe455af50a53e4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is technically possible to guard all udevCheckHook usages behind `lib.optionals (stdenv.hostPlatform.isLinux && lib.meta.availableOn stdenv.buildPlatform systemdMinimal)`.
+It is technically possible to guard all udevCheckHook usages behind
+`lib.optionals (lib.meta.availableOn stdenv.buildPlatform systemdMinimal)`.
 
-However, doing this is hard to read, clunky, and hard to discover. *Not* doing such a guard would mean cross-compilation darwin -> linux breaks (or darwin itself breaks, without cross). The workaround here is to just accept any udev rules if they can't be properly checked.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+However, doing this is hard to read, clunky, and hard to discover.
+*Not* doing such a guard would mean cross-compilation darwin -> linux breaks.
+The workaround here is to just accept any udev rules if they can't be properly checked.
 ---
+ pkgs/by-name/ud/udevCheckHook/hook.sh     |  2 +-
+ pkgs/by-name/ud/udevCheckHook/package.nix | 12 ++++++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409385
-base-commit: f0f2dbad0e2519959515e68d36c0ef30a1a9b85d
+diff --git a/pkgs/by-name/ud/udevCheckHook/hook.sh b/pkgs/by-name/ud/udevCheckHook/hook.sh
+index 507e0292b8c8..bdb8e9c1f746 100644
+--- a/pkgs/by-name/ud/udevCheckHook/hook.sh
++++ b/pkgs/by-name/ud/udevCheckHook/hook.sh
+@@ -21,7 +21,7 @@ udevCheckHook() {
+     echo Finished udevCheckPhase
+ }
+ 
+-if [[ -z "${dontUdevCheck-}" ]]; then
++if [[ -z "${dontUdevCheck-}" && -n "@udevadm@" ]]; then
+     echo "Using udevCheckHook"
+     preInstallCheckHooks+=(udevCheckHook)
+ fi
+diff --git a/pkgs/by-name/ud/udevCheckHook/package.nix b/pkgs/by-name/ud/udevCheckHook/package.nix
+index 61a82530cdd3..261a503595ea 100644
+--- a/pkgs/by-name/ud/udevCheckHook/package.nix
++++ b/pkgs/by-name/ud/udevCheckHook/package.nix
+@@ -2,12 +2,20 @@
+   lib,
+   makeSetupHook,
+   systemdMinimal,
++  udev,
++  stdenv,
+ }:
+-
++let
++  # udev rules can only be checked if systemd (specifically, 'udevadm') can be executed on build platform
++  # if udev is not available on hostPlatform, there is no point in checking rules
++  applyHook =
++    lib.meta.availableOn stdenv.hostPlatform udev
++    && lib.meta.availableOn stdenv.buildPlatform systemdMinimal;
++in
+ makeSetupHook {
+   name = "udev-check-hook";
+   substitutions = {
+-    udevadm = lib.getExe' systemdMinimal "udevadm";
++    udevadm = if applyHook then lib.getExe' systemdMinimal "udevadm" else "";
+   };
+   meta = {
+     description = "check validity of udev rules in outputs";

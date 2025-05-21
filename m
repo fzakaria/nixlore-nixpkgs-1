@@ -1,34 +1,26 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-web: 1.11.99 -> 1.11.100
-Date: Wed, 21 May 2025 11:36:39 +0000
-Message-ID: <409381.patch.6760e5ff5656@nixpkgs.nixlore.dev>
-In-Reply-To: <409381@nixpkgs.nixlore.dev>
-References: <409381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafanactl: init at 0.0.6
+Date: Wed, 21 May 2025 11:41:46 +0000
+Message-ID: <409380.c2897635191@nixpkgs.nixlore.dev>
+In-Reply-To: <409380@nixpkgs.nixlore.dev>
+References: <409380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409381/commits/6760e5ff56567a8e47eb90d6eedcd864d992c339
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409380#issuecomment-2897635191
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1ef83481f55c21a750c406d1a7625928db40a50)
----
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index a795680799a2..2fb0517243dc 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.99";
-+  "version" = "1.11.100";
-   "hashes" = {
--    "webSrcHash" = "sha256-yTOvvoTt6HnXq+QFshYjpt0q5hpcR8cjpxgoyBtS2X0=";
--    "webYarnHash" = "sha256-kgwM1zo7/lRS2g/4fHuT/Z/fExOg6hWAJ7xoKt7vYA8=";
-+    "webSrcHash" = "sha256-FiYjWOJ50Vhbs9vgEqK64HTVtwSuy4/BZAkPK4c6DXQ=";
-+    "webYarnHash" = "sha256-C1yVJHU9ClTJHQfMLkdZEeRWVVu68eJp2kxnIlLinY8=";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409380`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanactl

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcerf: 2.4 -> 3.0
-Date: Tue, 20 May 2025 07:46:19 +0000
-Message-ID: <399371.merged.1747727179@nixpkgs.nixlore.dev>
-In-Reply-To: <399371@nixpkgs.nixlore.dev>
-References: <399371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swig: 4.3.0 -> 4.3.1
+Date: Wed, 21 May 2025 06:10:04 +0000
+Message-ID: <399070.c2896718051@nixpkgs.nixlore.dev>
+In-Reply-To: <399070@nixpkgs.nixlore.dev>
+References: <399070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399371
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399070#issuecomment-2896718051
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c690b2496b0c77ef0d4a651e66b87989e3ba885.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5482

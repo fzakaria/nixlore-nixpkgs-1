@@ -1,27 +1,17 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Wed, 21 May 2025 06:34:10 +0000
-Message-ID: <407910.rc2099468812@nixpkgs.nixlore.dev>
-In-Reply-To: <407910.patch.f1c7e347eefb@nixpkgs.nixlore.dev>
-References: <407910@nixpkgs.nixlore.dev> <407910.patch.f1c7e347eefb@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 06:35:25 +0000
+Message-ID: <407910.r2856462669@nixpkgs.nixlore.dev>
+In-Reply-To: <407910@nixpkgs.nixlore.dev>
+References: <407910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2099468812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#pullrequestreview-2856462669
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/headlessDisplayHook/package.nix b/pkgs/by-name/he/headlessDisplayHook/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  weston,
-> +  fontconfig,
-> +  mesa,
-> +}:
-> +let
-> +  glxindirect = runCommand "mesa_glxindirect" { } ''
-> +    mkdir -p $out/lib
-> +    ln -s ${mesa}/lib/libGLX_mesa.so.0 $out/lib/libGLX_indirect.so.0
+Changes requested.
 
-Why are you doing this? This should not at all be necessary.
+Please put the VTK files back in their original locations, so it's possible to actually see the changes you made.

@@ -1,49 +1,66 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcircuit: fix build with gcc 14
-Date: Wed, 21 May 2025 23:29:14 +0000
-Message-ID: <409577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcircuit: fix build with gcc 14
+Date: Wed, 21 May 2025 23:29:15 +0000
+Message-ID: <409577.patch.c06a4060f2a5@nixpkgs.nixlore.dev>
+In-Reply-To: <409577@nixpkgs.nixlore.dev>
+References: <409577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409577/commits/c06a4060f2a5516ca478ff7f819fd15f94395a50
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #403336
-- #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../xcircuit/declare-missing-prototype.patch  | 24 +++++++++++++++++++
+ pkgs/by-name/xc/xcircuit/package.nix          |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409577
-base-commit: ee761a56b1f398b767cefa40dcce5cefd90499e7
+diff --git a/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch b/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
+new file mode 100644
+index 000000000000..3c155ee70573
+--- /dev/null
++++ b/pkgs/by-name/xc/xcircuit/declare-missing-prototype.patch
+@@ -0,0 +1,24 @@
++From 323c4c437b0eb027ac5acbd2d0c5b6d62a38befb Mon Sep 17 00:00:00 2001
++From: Florian Weimer <fweimer@redhat.com>
++Date: Tue, 11 Apr 2023 09:03:09 +0200
++Subject: [PATCH] Declare UDrawXAt in prototypes.h
++
++This avoids an implicit function declaration in functions.c for
++HAVE_CAIRO.  Future compilers will not accept such implicit function
++declarations by default, leading to a build failure.
++---
++ prototypes.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/prototypes.h b/prototypes.h
++index d577c854c48eddf1b9d086294930c714d69b7af5..5ec4b272722fd658253b70a3fe211c65881075a5 100644
++--- a/prototypes.h
+++++ b/prototypes.h
++@@ -431,6 +431,7 @@ extern void UDrawSimpleLine(XPoint *, XPoint *);
++ extern void UDrawLine(XPoint *, XPoint *);
++ extern void UDrawCircle(XPoint *, u_char);
++ extern void UDrawX(labelptr);
+++extern void UDrawXAt(XPoint *);
++ extern void UDrawXDown(labelptr);
++ extern int  toplevelwidth(objinstptr, short *);
++ extern int  toplevelheight(objinstptr, short *);
+diff --git a/pkgs/by-name/xc/xcircuit/package.nix b/pkgs/by-name/xc/xcircuit/package.nix
+index 7fb29d3f0f6a..f0593eb8bb64 100644
+--- a/pkgs/by-name/xc/xcircuit/package.nix
++++ b/pkgs/by-name/xc/xcircuit/package.nix
+@@ -38,6 +38,11 @@ stdenv.mkDerivation {
+     "--with-ngspice=${lib.getBin ngspice}/bin/ngspice"
+   ];
+ 
++  patches = [
++    # fix compilation with GCC 14
++    ./declare-missing-prototype.patch
++  ];
++
+   buildInputs = with xorg; [
+     cairo
+     ghostscript

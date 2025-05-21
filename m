@@ -1,98 +1,54 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libarchive: 3.7.8 -> 3.8.0
-Date: Wed, 21 May 2025 06:36:02 +0000
-Message-ID: <409300.patch.525263cc6c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libarchive: Add patch to fix macOS metadata handling when reading certain tarballs
+Date: Wed, 21 May 2025 06:36:03 +0000
+Message-ID: <409300.patch.8fa0b532afda@nixpkgs.nixlore.dev>
 In-Reply-To: <409300@nixpkgs.nixlore.dev>
 References: <409300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409300/commits/525263cc6c71d195c2237b0f150132bccb0dd86c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409300/commits/8fa0b532afdaa4146287b968d2de39ae20f87e5d
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was merged in <https://github.com/libarchive/libarchive/pull/2636>
+and fixes the root cause of the test_copy failure.
 ---
- .../li/libarchive/fix-pkg-config-iconv.patch  | 18 ---------------
- pkgs/by-name/li/libarchive/package.nix        | 22 ++-----------------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
+ pkgs/by-name/li/libarchive/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch b/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
-deleted file mode 100644
-index 209a293b460b..000000000000
---- a/pkgs/by-name/li/libarchive/fix-pkg-config-iconv.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--diff --git a/configure.ac b/configure.ac
--index 0fdfaf06a5..d08611848c 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -453,13 +453,8 @@
--   AC_CHECK_HEADERS([iconv.h],[],[],[#include <stdlib.h>])
--   if test "x$am_cv_func_iconv" = "xyes"; then
--     AC_CHECK_HEADERS([localcharset.h])
---    am_save_LIBS="$LIBS"
--     LIBS="${LIBS} ${LIBICONV}"
---    if test -n "$LIBICONV"; then
---      LIBSREQUIRED="$LIBSREQUIRED${LIBSREQUIRED:+ }iconv"
---    fi
--     AC_CHECK_FUNCS([locale_charset])
---    LIBS="${am_save_LIBS}"
--     if test "x$ac_cv_func_locale_charset" != "xyes"; then
--       # If locale_charset() is not in libiconv, we have to find libcharset.
--       AC_CHECK_LIB(charset,locale_charset)
 diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index bf43230d9333..430f8c192ad1 100644
+index 430f8c192ad1..d8e1d405f985 100644
 --- a/pkgs/by-name/li/libarchive/package.nix
 +++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -11,7 +11,6 @@
-   lzo,
-   openssl,
-   pkg-config,
--  sharutils,
-   xz,
-   zlib,
-   zstd,
-@@ -33,31 +32,15 @@
- assert xarSupport -> libxml2 != null;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive";
--  version = "3.7.8";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fjE3b9rDHf1Xubpm9guvX6I8a2loYsGHj3epLceueUw=";
-+    hash = "sha256-nL2p2h+U25fhQQjbj16yhxhU8xEEuhNynIx7SNzl6Mo=";
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   acl,
+   attr,
+   autoreconfHook,
+@@ -41,6 +42,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-nL2p2h+U25fhQQjbj16yhxhU8xEEuhNynIx7SNzl6Mo=";
    };
  
--  patches = [
--    # The `.pc` file lists `iconv` in `Requires.private` when `-liconv`
--    # is required, even though common platforms in that situation like
--    # Darwin don’t ship a `.pc` file for their `libiconv`. This isn’t
--    # upstreamed as there are a handful of closed or regressed PRs
--    # trying to fix it already and it seems upstream added this to deal
--    # with some non‐portable MSYS2 thing or something.
--    #
--    # See:
--    #
--    # * <https://github.com/libarchive/libarchive/issues/1766>
--    # * <https://github.com/libarchive/libarchive/issues/1819>
--    # * <https://github.com/Homebrew/homebrew-core/blob/f8e9e8d4f30979dc99146b5877fce76be6d35124/Formula/lib/libarchive.rb#L48-L52>
--    ./fix-pkg-config-iconv.patch
--  ];
--
++  patches = [
++    # Remove in next release
++    #
++    # Fixes macOS metadata file handling when reading certain tarballs
++    # (e.g, bsdtar-produced tar containing a file with xattrs whose name is exactly 99 bytes long)
++    # <https://github.com/libarchive/libarchive/pull/2636>
++    #
++    # This also fixes test_copy in the test suite.
++    (fetchpatch {
++      name = "reset-header-state-after-mac-metadata.patch";
++      url = "https://github.com/libarchive/libarchive/commit/5bb36db5e19aecabccec8f351ec22f8c3a8695f0.patch";
++      hash = "sha256-eNGSunYZ5b0TrkBUtOO7MYGXc+SEn1Sxm8MYyI+4JsQ=";
++    })
++  ];
++
    outputs = [
      "out"
      "lib"
-@@ -109,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
-       zlib
-       zstd
-     ]
--    ++ lib.optional stdenv.hostPlatform.isUnix sharutils
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       acl
-       attr

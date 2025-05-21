@@ -1,17 +1,17 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "savalet" <savalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
-Date: Wed, 21 May 2025 18:25:59 +0000
-Message-ID: <409441.c2898859726@nixpkgs.nixlore.dev>
-In-Reply-To: <409441@nixpkgs.nixlore.dev>
-References: <409441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: 4.0beta20 -> 4.0beta21
+Date: Wed, 21 May 2025 18:27:09 +0000
+Message-ID: <409501.r2858745159@nixpkgs.nixlore.dev>
+In-Reply-To: <409501@nixpkgs.nixlore.dev>
+References: <409501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2898859726
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409501#pullrequestreview-2858745159
+X-GitHub-Login: savalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you get any new logs regarding a crash with `journalctl -f` and then retrying to take a screenshot?
+Approved.
 
-[journalctl.log](https://github.com/user-attachments/files/20373549/journalctl.log)
+Reviewed-by: savalet <savalet@users.noreply.github.com>

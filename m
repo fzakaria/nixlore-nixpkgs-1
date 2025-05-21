@@ -1,41 +1,22 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] discord-ptb: 0.0.141 -> 0.0.143
-Date: Wed, 21 May 2025 16:48:37 +0000
-Message-ID: <409481.patch.05c93e17fbbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] deutex: init at 5.2.3
+Date: Wed, 21 May 2025 16:48:38 +0000
+Message-ID: <409481.c2898611293@nixpkgs.nixlore.dev>
 In-Reply-To: <409481@nixpkgs.nixlore.dev>
 References: <409481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481/commits/05c93e17fbbbe1dbdfff1ed09886c4e48d6f142b
-X-GitHub-Login: TheTaoOfSu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409481#issuecomment-2898611293
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6adbe026acfe4899dfc802ee571c9d5a2ce16b93)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 140372f8b0ec..df6d3fe433ce 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-     if stdenv.hostPlatform.isLinux then
-       {
-         stable = "0.0.94";
--        ptb = "0.0.141";
-+        ptb = "0.0.143";
-         canary = "0.0.668";
-         development = "0.0.74";
-       }
-@@ -30,7 +30,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-0teCE1yQLikK2MkyT8rQL1riaE9i/YGbCXw37RaRB3I=";
-+        hash = "sha256-Ki6+o+8/yQjc6kxKS7Re2gBbpfMi3m02L69muqsNm04=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+The PR's base branch is set to master, but 418 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 03c3cfde8f7c7f3b7cdce7f6932c5fb6dba02d8f
+  git push --force-with-lease
+  ```

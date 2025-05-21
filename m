@@ -1,32 +1,17 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos-rebuild-ng: assert if get_qualified_name is used by internal modules
-Date: Wed, 21 May 2025 11:50:45 +0000
-Message-ID: <409383.patch.b1a205154c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <409383@nixpkgs.nixlore.dev>
-References: <409383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.11.1 -> 0.11.2
+Date: Wed, 21 May 2025 11:50:59 +0000
+Message-ID: <409213.r2857400153@nixpkgs.nixlore.dev>
+In-Reply-To: <409213@nixpkgs.nixlore.dev>
+References: <409213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409383/commits/b1a205154c8facdd58a3bc9922780ae2416a9dca
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409213#pullrequestreview-2857400153
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
-index 77ddad740865..c7a2a29ee3dc 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/helpers.py
-@@ -8,4 +8,8 @@ def get_qualified_name(
- ) -> str:
-     module_name = getattr(module, "__name__", method.__module__)
-     method_name = getattr(method, "__qualname__", method.__name__)
--    return f"{module_name}.{method_name}"
-+    name = f"{module_name}.{method_name}"
-+    assert name.startswith("nixos_rebuild"), (
-+        f"Non-internal module '{name}' called with 'get_qualified_name'"
-+    )
-+    return name
+Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>

@@ -1,22 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] kdePackages: Frameworks 6.14 -> 6.15, Plasma 6.3.5 -> 6.4
-Date: Wed, 21 May 2025 14:33:14 +0000
-Message-ID: <407400.rc2100458333@nixpkgs.nixlore.dev>
-In-Reply-To: <407400.rc2100136232@nixpkgs.nixlore.dev>
-References: <407400@nixpkgs.nixlore.dev> <407400.rc2100136232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.lxmf: 0.6.3 -> 0.7.1, python313Packages.rns: 0.9.5 -> 0.9.6
+Date: Wed, 21 May 2025 14:35:26 +0000
+Message-ID: <407106.c2898200164@nixpkgs.nixlore.dev>
+In-Reply-To: <407106@nixpkgs.nixlore.dev>
+References: <407106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400#discussion_r2100458333
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407106#issuecomment-2898200164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-> @@ -110,6 +110,7 @@ in
->  
->            # Core Plasma parts
->            kwin
-> +          kwin-x11
-
-If we do that, the X11 session will still appear available, but be completely broken. I'd rather not.
+Successfully created backport PR for `release-25.05`:
+- #409437

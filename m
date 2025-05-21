@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rush: refactor
-Date: Wed, 21 May 2025 06:10:49 +0000
-Message-ID: <402045.c2896719391@nixpkgs.nixlore.dev>
-In-Reply-To: <402045@nixpkgs.nixlore.dev>
-References: <402045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Partially revert: "treewide: support NIX_SSL_CERT_FILE as an impureEnvVar"
+Date: Wed, 21 May 2025 12:19:21 +0000
+Message-ID: <401917.c2897746899@nixpkgs.nixlore.dev>
+In-Reply-To: <401917@nixpkgs.nixlore.dev>
+References: <401917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402045#issuecomment-2896719391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401917#issuecomment-2897746899
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5486
+Can we close this now that https://github.com/NixOS/nixpkgs/pull/401942 is merged? 🤞

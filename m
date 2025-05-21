@@ -1,36 +1,31 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openstack-image-zfs: drop ".root" suffix in generated image name
-Date: Wed, 21 May 2025 22:48:31 +0000
-Message-ID: <409571.patch.5aba7c7131db@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] virtualisation/disk-image: fix image.extension
+Date: Wed, 21 May 2025 22:48:32 +0000
+Message-ID: <409571.patch.b033e0c4b670@nixpkgs.nixlore.dev>
 In-Reply-To: <409571@nixpkgs.nixlore.dev>
 References: <409571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409571/commits/5aba7c7131db6cff6c4dd4f7e0bf3a0d5fc08b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409571/commits/b033e0c4b67084a9e3dae66b9de2e8b7d28edddd
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra-build-products is automatically updated with the right name, as
-is image-info.json.
-
-This breaks hardcoded uses of the filename, but ensures that all the
-other outputs are consistent and image.filePath is correct
 ---
- nixos/maintainers/scripts/openstack/openstack-image-zfs.nix | 2 +-
+ nixos/modules/virtualisation/disk-image.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
-index 869d5a3c1fc3..2e7cd481584a 100644
---- a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
-+++ b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
-@@ -113,7 +113,7 @@ in
-       postVM = ''
-          extension=''${rootDiskImage##*.}
-          friendlyName=$out/${config.image.baseName}
--         rootDisk="$friendlyName.root.$extension"
-+         rootDisk="$friendlyName.$extension"
-          mv "$rootDiskImage" "$rootDisk"
+diff --git a/nixos/modules/virtualisation/disk-image.nix b/nixos/modules/virtualisation/disk-image.nix
+index c524b6627113..40eea6b1237b 100644
+--- a/nixos/modules/virtualisation/disk-image.nix
++++ b/nixos/modules/virtualisation/disk-image.nix
+@@ -50,7 +50,7 @@ in
+     };
  
-          mkdir -p $out/nix-support
+     system.nixos.tags = [ cfg.format ] ++ lib.optionals cfg.efiSupport [ "efi" ];
+-    image.extension = cfg.format;
++    image.extension = if cfg.format == "raw" then "img" else cfg.format;
+     system.build.image = import ../../lib/make-disk-image.nix {
+       inherit lib config pkgs;
+       inherit (config.virtualisation) diskSize;

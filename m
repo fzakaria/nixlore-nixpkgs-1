@@ -1,19 +1,20 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2fmzq: 0.4.29 -> 0.4.30
-Date: Wed, 21 May 2025 06:58:32 +0000
-Message-ID: <409195.r2856530024@nixpkgs.nixlore.dev>
-In-Reply-To: <409195@nixpkgs.nixlore.dev>
-References: <409195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] anytype: Minor fixes to .desktop file
+Date: Wed, 21 May 2025 06:59:39 +0000
+Message-ID: <409311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409195#pullrequestreview-2856530024
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #408735.
 
-Dependency update, has minified JS code, impossible to audit. Assuming it's okay.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409311
+base-commit: 88ba6dcd9a490cf0a6f5f6956ccef3f7c7d0d931

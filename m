@@ -1,16 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Use require_once to load override.config.php
-Date: Wed, 21 May 2025 06:37:14 +0000
-Message-ID: <403434.c2896770087@nixpkgs.nixlore.dev>
-In-Reply-To: <403434@nixpkgs.nixlore.dev>
-References: <403434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: allow to select xdg-desktop-portal packages
+Date: Wed, 21 May 2025 16:18:51 +0000
+Message-ID: <403064.r2858407432@nixpkgs.nixlore.dev>
+In-Reply-To: <403064@nixpkgs.nixlore.dev>
+References: <403064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403434#issuecomment-2896770087
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#pullrequestreview-2858407432
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nextcloud will never load the config files twice per request, so I don't think this change makes sense. There must be something else going on.
-Could you paste the whole logs, including the stacktrace? Then we might be able to debug it.
+Approved.
+
+Reviewed-by: gvolpe <gvolpe@users.noreply.github.com>

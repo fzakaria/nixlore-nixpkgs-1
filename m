@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {k3s,nixos/kubernetes}: use util-linux.withPatches
-Date: Wed, 21 May 2025 19:38:02 +0000
-Message-ID: <409332.rc2101031582@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 19:39:57 +0000
+Message-ID: <409332.rc2101034082@nixpkgs.nixlore.dev>
 In-Reply-To: <409332.rc2100998715@nixpkgs.nixlore.dev>
 References: <409332@nixpkgs.nixlore.dev> <409332.rc2100998715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2101031582
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409332#discussion_r2101034082
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Of course, keep this in sync with staging merges if we do end up needing anything.
 > +    withPatches = finalPackage.overrideAttrs (prev: {
 
-I think having the passthru is fine but I'd remove it again once we don't need it any more.
+OK, yeah, completely fair. People should not rely on this. I'll update the tracking issue and fix the comment to indicate that this is a temporary hack.

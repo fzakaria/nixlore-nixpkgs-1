@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: remove tomfitzhenry as maintainer
-Date: Wed, 21 May 2025 15:58:02 +0000
-Message-ID: <407356.merged.1747843082@nixpkgs.nixlore.dev>
-In-Reply-To: <407356@nixpkgs.nixlore.dev>
-References: <407356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rime-wanxiang: init at 6.7.8
+Date: Wed, 21 May 2025 16:13:25 +0000
+Message-ID: <407339.merged.1747844005@nixpkgs.nixlore.dev>
+In-Reply-To: <407339@nixpkgs.nixlore.dev>
+References: <407339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407339
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98da673eec873593cd59b03c4985de94c2955a76.
+Merged into release-24.11 as 64cc1296304d1e990011879bb60aca09118a3ba8.

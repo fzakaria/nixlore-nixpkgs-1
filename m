@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] logseq: 0.10.9-unstable-2025-03-11 -> 0.10.11
-Date: Wed, 21 May 2025 20:16:59 +0000
-Message-ID: <408760.c2899128495@nixpkgs.nixlore.dev>
-In-Reply-To: <408760@nixpkgs.nixlore.dev>
-References: <408760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] freecad: 1.0.0 -> 1.0.1, adopt, clean up
+Date: Wed, 21 May 2025 20:54:23 +0000
+Message-ID: <408873.c2899208450@nixpkgs.nixlore.dev>
+In-Reply-To: <408873@nixpkgs.nixlore.dev>
+References: <408873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408760#issuecomment-2899128495
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408873#issuecomment-2899208450
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but superseded by https://github.com/NixOS/nixpkgs/pull/405683 so look there.
+I cherry-picked these commits onto a local fork of release-25.05 and they work for me.

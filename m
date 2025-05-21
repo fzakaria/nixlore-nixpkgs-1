@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: add docs for external containerd
-Date: Wed, 21 May 2025 11:31:50 +0000
-Message-ID: <409350.rc2100045237@nixpkgs.nixlore.dev>
-In-Reply-To: <409350.patch.e6c8d3b0051f@nixpkgs.nixlore.dev>
-References: <409350@nixpkgs.nixlore.dev> <409350.patch.e6c8d3b0051f@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 11:35:47 +0000
+Message-ID: <409350.rc2100054309@nixpkgs.nixlore.dev>
+In-Reply-To: <409350.rc2100045237@nixpkgs.nixlore.dev>
+References: <409350@nixpkgs.nixlore.dev> <409350.rc2100045237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409350#discussion_r2100045237
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409350#discussion_r2100054309
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,7 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,36 @@
 > +# Using an external Conainerd
 
-```suggestion
-# Using an external Containerd
-```
-typo
+Thx

@@ -1,17 +1,26 @@
-From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deutex: init at 5.2.3
-Date: Wed, 21 May 2025 20:22:31 +0000
-Message-ID: <409483.c2899140967@nixpkgs.nixlore.dev>
-In-Reply-To: <409483@nixpkgs.nixlore.dev>
-References: <409483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golly: fix build on darwin
+Date: Wed, 21 May 2025 20:25:32 +0000
+Message-ID: <409514.c2899147492@nixpkgs.nixlore.dev>
+In-Reply-To: <409514@nixpkgs.nixlore.dev>
+References: <409514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409483#issuecomment-2899140967
-X-GitHub-Login: TheTaoOfSu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409514#issuecomment-2899147492
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #388088 Another PR for DeuTex which appears to be stalled.
+## `nixpkgs-review` result
 
-Looks like that one stalled out because it lacked a maintainer commitment. I've included myself as a maintainer, so we should be good once I clear up the license mistake. This did show me that I should probably add libpng, though, so thanks for showing it to me. I'll add that when I fix the license tomorrow.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409514`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- golly

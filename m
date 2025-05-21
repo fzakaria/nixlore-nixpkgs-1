@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql16Packages.postgis: enabling postgis_raster extension fails and crashes postgresql
-Date: Wed, 21 May 2025 06:32:21 +0000
-Message-ID: <409210.c2896760526@nixpkgs.nixlore.dev>
-In-Reply-To: <409210@nixpkgs.nixlore.dev>
-References: <409210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tsukimi: 0.20.0 -> 0.21.0
+Date: Wed, 21 May 2025 06:32:56 +0000
+Message-ID: <409298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409210#issuecomment-2896760526
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. Any chance to get more error log output from Postgresql ?
+Bot-based backport to `release-25.05`, triggered by a label in #409088.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409298
+base-commit: 67bf56fa8ca790d93b942b26065007a3148b52ff

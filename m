@@ -1,15 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tree-sitter v0.25.3 (with `webUISupport` enabled)
-Date: Wed, 21 May 2025 18:47:07 +0000
-Message-ID: <409511.c2898908791@nixpkgs.nixlore.dev>
-In-Reply-To: <409511@nixpkgs.nixlore.dev>
-References: <409511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rl-2505: Add deprecation warning for removal of GHC versions.
+Date: Wed, 21 May 2025 18:47:35 +0000
+Message-ID: <409505.r2858793904@nixpkgs.nixlore.dev>
+In-Reply-To: <409505@nixpkgs.nixlore.dev>
+References: <409505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409511#issuecomment-2898908791
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409505#pullrequestreview-2858793904
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @khaneliman while https://github.com/NixOS/nixpkgs/issues/389691 specifically is fixed, I wonder if you are able to reproduce this different error?
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

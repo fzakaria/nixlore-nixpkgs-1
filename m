@@ -1,17 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add support for secure boot through sbctl
-Date: Wed, 21 May 2025 13:09:38 +0000
-Message-ID: <408387.c2897914652@nixpkgs.nixlore.dev>
-In-Reply-To: <408387@nixpkgs.nixlore.dev>
-References: <408387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cloudflare-warp: wrap warp-cli to fix browser opening
+Date: Wed, 21 May 2025 13:26:40 +0000
+Message-ID: <408323.merged.1747834000@nixpkgs.nixlore.dev>
+In-Reply-To: <408323@nixpkgs.nixlore.dev>
+References: <408323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408387#issuecomment-2897914652
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408323
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add a release-notes for 25.11, this change should not be present in 25.05.
-
-Which section should this go in?
+Merged into release-25.05 as df61adab138c249cfefb8135901bb92cc5eba150.

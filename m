@@ -1,132 +1,53 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zapzap: ZapZap crashes on start
-Date: Wed, 21 May 2025 06:57:29 +0000
-Message-ID: <409148.c2896815568@nixpkgs.nixlore.dev>
-In-Reply-To: <409148@nixpkgs.nixlore.dev>
-References: <409148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kanidm: Fix bind paths
+Date: Wed, 21 May 2025 06:58:08 +0000
+Message-ID: <409310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409148#issuecomment-2896815568
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409310
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a video driver issue, yes.
-Here is my Nvidia config on my laptop if you want to compare : 
-```nix
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}: {
-  imports = [
-    (
-      import ../../apps/vfio.nix {
-        # RTX 3060
-        gpuIDs = [
-          "10de:25a5" # Graphics
-          "10de:2291" # Audio
-        ];
-        inherit config lib;
-      }
-    )
-  ];
+1. We bound the directory of certificates, this lead to forced read-only binds of these directories, even if they should have been bound read-write for other files in there. Looking at the history, there seems to be no compelling reason for this, so switch to binding the files directly.
+2. `/run/kanidmd` is configured as `RuntimeDirectory` so bound automatically and we don’t need to specify it explicitly.
 
-  ollama.cudaEnabled = true;
+Should fix #312012 (and 2. the comment in #408875).
 
-  nixpkgs.config.cudaSupport = true;
-  environment.systemPackages = with pkgs; [
-    cudatoolkit
-    nvtopPackages.full
-  ];
+cc @oddlama @K900
 
-  services.xserver.videoDrivers = ["nvidia"];
+## Things done
 
-  hardware.nvidia-container-toolkit.enable = true;
-  vfio.enable = false;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  # specialisation = {
-  #   "VFIO".configuration = {
-  #     system.nixos.tags = ["with-vfio"];
-  #     vfio.enable = true;
-  #   };
+---
 
-  #   # stollen here https://discourse.nixos.org/t/using-a-low-power-specialisation-for-laptops/22513
-  #   disable-GPU.configuration = {
-  #     system.nixos.tags = ["disable-GPU"];
-  #     environment.etc."specialisation".text = "disable-GPU";
-  #     boot.extraModprobeConfig = ''
-  #       blacklist nouveau
-  #       options nouveau modeset=0
-  #     '';
+Add a :+1: [reaction] to [pull requests you find important].
 
-  #     services.udev.extraRules = ''
-  #       # Remove NVIDIA USB xHCI Host Controller devices, if present
-  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  #       # Remove NVIDIA USB Type-C UCSI devices, if present
-  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
-
-  #       # Remove NVIDIA Audio devices, if present
-  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
-
-  #       # Remove NVIDIA VGA/3D controller devices
-  #       ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
-  #     '';
-  #     boot.blacklistedKernelModules = ["nouveau" "nvidia" "nvidia_drm" "nvidia_modeset"];
-
-  #     services.xserver.videoDrivers = lib.mkForce ["amdgpu"];
-  #     hardware.nvidia-container-toolkit.enable = lib.mkForce false;
-  #   };
-  # };
-
-  # maybe needed for cuda
-  # systemd.services.nvidia-control-devices = {
-  #   wantedBy = ["multi-user.target"];
-  #   serviceConfig.ExecStart = "${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi";
-  # };
-
-  # openGL
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = [pkgs.mesa];
-  };
-  # Load nvidia driver for Xorg and Wayland
-  hardware.nvidia = {
-    prime = {
-      offload = {
-        enable = true;
-        enableOffloadCmd = true;
-      };
-      intelBusId = "PCI:7:0:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
-    # Modesetting is required.
-    modesetting.enable = true;
-
-    # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-    powerManagement.enable = false;
-    # Fine-grained power management. Turns off GPU when not in use.
-    # Experimental and only works on modern Nvidia GPUs (Turing or newer).
-    powerManagement.finegrained = false;
-
-    # Use the NVidia open source kernel module (not to be confused with the
-    # independent third-party "nouveau" open source driver).
-    # Support is limited to the Turing and later architectures. Full list of
-    # supported GPUs is at:
-    # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus
-    # Only available from driver 515.43.04+
-    open = false;
-
-    # Enable the Nvidia settings menu,
-    # accessible via `nvidia-settings`.
-    nvidiaSettings = true;
-
-    # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    #package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409310
+base-commit: db351e95984dcdc99e0d9bc46d7e5da73f720553

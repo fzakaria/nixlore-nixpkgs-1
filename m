@@ -1,54 +1,46 @@
-From: "nicodemus26" <nicodemus26@users.noreply.github.com>
+From: "szcharlesji" <szcharlesji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] niimprint: init at 0.1.0
-Date: Thu, 22 May 2025 00:26:16 +0000
-Message-ID: <409562.rc2101395272@nixpkgs.nixlore.dev>
-In-Reply-To: <409562.rc2101269573@nixpkgs.nixlore.dev>
-References: <409562@nixpkgs.nixlore.dev> <409562.rc2101269573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.2.13 -> 1.2.14
+Date: Thu, 22 May 2025 00:26:50 +0000
+Message-ID: <409587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409562#discussion_r2101395272
-X-GitHub-Login: nicodemus26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409587
+X-GitHub-Login: szcharlesji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/printing/niimprint/default.nix b/pkgs/applications/printing/niimprint/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, python3
-> +, fetchFromGitHub
-> +}:
-> +
-> +python3.pkgs.buildPythonPackage rec {
-> +  pname = "niimprint";
-> +  version = "0.1.0"; # Keep in sync with pyproject.toml
-> +
+## Things done
 
-This causes a build error:
-```
-nix-build . -A pkgs.niimprint
-error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at /home/nicodemus/src/nixpkgs/lib/customisation.nix:306:7:
-          305|     if missingArgs == { } then
-          306|       makeOverridable f allArgs
-             |       ^
-          307|     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating a branch condition
-         at /home/nicodemus/src/nixpkgs/lib/customisation.nix:173:7:
-          172|       in
-          173|       if isAttrs result then
-             |       ^
-          174|         result
+---
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+Add a :+1: [reaction] to [pull requests you find important].
 
-       error: assertion '((pyproject != null) -> (format == null))' failed
-       at /home/nicodemus/src/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:218:9:
-          217|       format' =
-          218|         assert (pyproject != null) -> (format == null);
-             |         ^
-          219|         if pyproject != null then
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409587
+base-commit: 89eac1578109c167c46ec3d4ca0f1d133753be81

@@ -1,46 +1,74 @@
-From: "p0lyw0lf" <p0lyw0lf@users.noreply.github.com>
+From: "p0lyw0lf" <p0lyw0lf@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.sanic: 24.12.0 -> 25.3.0
-Date: Thu, 22 May 2025 01:12:34 +0000
-Message-ID: <409599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.sanic: 24.12.0 -> 25.3.0
+Date: Thu, 22 May 2025 01:12:35 +0000
+Message-ID: <409599.patch.e32b9fce64f7@nixpkgs.nixlore.dev>
+In-Reply-To: <409599@nixpkgs.nixlore.dev>
+References: <409599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409599/commits/e32b9fce64f7051979ca9078d5ac276383c0cf9e
 X-GitHub-Login: p0lyw0lf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update, among other things, adds support for modern versions of the websockets package (https://github.com/sanic-org/sanic/pull/3046), allowing us to drop our patch. [Changelog](https://github.com/sanic-org/sanic/releases/tag/v25.3.0).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable: it seems the test suite that runs as part of the main build is all there is, and it passes.
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - ~~`./result/bin/sanic` was broken before this PR; I'm getting around to it in a separate one~~
-  - EDIT: working now that https://github.com/NixOS/nixpkgs/pull/409605 is merged
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sanic/default.nix   |  8 ++------
+ .../sanic/websockets-14.2-compat.patch              | 13 -------------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409599
-base-commit: d91cb47b10268faff2e9cb71432e0769e7b325be
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index b794cd283159..4b429d529a29 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -5,7 +5,6 @@
+   aioquic,
+   beautifulsoup4,
+   buildPythonPackage,
+-  cacert,
+   fetchFromGitHub,
+   gunicorn,
+   html5tagger,
+@@ -27,7 +26,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "sanic";
+-  version = "24.12.0";
++  version = "25.3.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -36,12 +35,9 @@ buildPythonPackage rec {
+     owner = "sanic-org";
+     repo = "sanic";
+     tag = "v${version}";
+-    hash = "sha256-17Nr0iNeZC1sHm0JETIufdMVqrhORts1WxCh8cukCKg=";
++    hash = "sha256-tucLXWYPpALQrPYf+aiovKHYf2iouu6jezvNdukEu9w=";
+   };
+ 
+-  # https://github.com/sanic-org/sanic/issues/3031
+-  patches = [ ./websockets-14.2-compat.patch ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+diff --git a/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch b/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
+deleted file mode 100644
+index 9acf47757335..000000000000
+--- a/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/sanic/server/protocols/websocket_protocol.py b/sanic/server/protocols/websocket_protocol.py
+-index beee1d26..5a3e70f2 100644
+---- a/sanic/server/protocols/websocket_protocol.py
+-+++ b/sanic/server/protocols/websocket_protocol.py
+-@@ -147,7 +147,7 @@ class WebSocketProtocol(HttpProtocol):
+-                 "".join([f"{k}: {v}\r\n" for k, v in resp.headers.items()])
+-             ).encode()
+-             rbody += b"\r\n"
+--            if resp.body is not None:
+-+            if resp.body:
+-                 rbody += resp.body
+-                 rbody += b"\r\n\r\n"
+-             await super().send(rbody)

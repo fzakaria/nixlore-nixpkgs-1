@@ -1,41 +1,43 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2025.4.30 -> 2025.5.22
-Date: Thu, 22 May 2025 11:49:06 +0000
-Message-ID: <409746.patch.c082e01f5ced@nixpkgs.nixlore.dev>
-In-Reply-To: <409746@nixpkgs.nixlore.dev>
-References: <409746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: 1.4.2 -> 1.4.3
+Date: Thu, 22 May 2025 11:49:07 +0000
+Message-ID: <409745.patch.737d15966b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <409745@nixpkgs.nixlore.dev>
+References: <409745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409746/commits/c082e01f5ced0e486e3b596b0af3168e8f553a9e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409745/commits/737d15966b5d0ef66b813d780e0b1dc65867f04f
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.05.22
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.04.30...2025.05.22
-(cherry picked from commit 74595d480b792ab83c888cbe4b12fc2a2cbf1e2a)
+Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.4.2...1.4.3
+
+Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.4.3
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ pkgs/development/libraries/pipewire/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 85195dade4aa..40c5e97d731b 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.4.30";
-+  version = "2025.5.22";
-   pyproject = true;
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 97d05c5ab0fa..68a2bd829df4 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -82,7 +82,7 @@ in
  
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-0BNn0MOulONcseLsy3p8cOGBxMpEj07iN08mSJ0mNgM=";
-+    hash = "sha256-6nOFTF2rwSTymjWo+um8XUIu8yMb6+6ivfqCrBkanCk=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pipewire";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   outputs = [
+     "out"
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-uxTzdvmazLNmWqc1v1LGiq34zV9IT0y1vTGc/+JiEU8=";
++    sha256 = "sha256-0gvtWhfR0mMqaQ/VWivXWoGHJ4cq+iUPo7xPTaiE2Tw=";
    };
  
-   build-system = with python3Packages; [
+   patches = [

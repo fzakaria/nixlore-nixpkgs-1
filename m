@@ -1,27 +1,27 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zoom-us: allow to select xdg-desktop-portal packages
-Date: Thu, 22 May 2025 07:42:47 +0000
-Message-ID: <403064.rc2101871233@nixpkgs.nixlore.dev>
-In-Reply-To: <403064.patch.3d01f3bfe8ec@nixpkgs.nixlore.dev>
-References: <403064@nixpkgs.nixlore.dev> <403064.patch.3d01f3bfe8ec@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 07:45:10 +0000
+Message-ID: <403064.rc2101875575@nixpkgs.nixlore.dev>
+In-Reply-To: <403064.patch.1a5059ded6ac@nixpkgs.nixlore.dev>
+References: <403064@nixpkgs.nixlore.dev> <403064.patch.1a5059ded6ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2101871233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2101875575
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-> @@ -179,22 +231,11 @@ let
+> diff --git a/nixos/modules/programs/zoom-us.nix b/nixos/modules/programs/zoom-us.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    ++ xdgDesktopPortalPkgs
-> +    ++ targetPkgs pkgs;
->  
-> -  # We add the `unpacked` zoom archive to the FHS env
-> -  # and also bind-mount its `/opt` directory.
-> -  # This should assist Zoom in finding all its
-> -  # files in the places where it expects them to be.
-> +  # We add the `unpacked` zoom archive to the FHS env and also bind-mount its `/opt` directory.
+> +
+> +  config.environment.systemPackages = lib.mkIf config.programs.zoom-us.enable (
+> +    lib.singleton (
+> +      # The pattern here is to use the already-overridden value, or provide a default based on the
+> +      # configuration elsewhere.
+> +      config.programs.zoom-us.package.override (prev: {
+> +        # Support pulseaudio if it's enabled on the system.
+> +        pulseaudioSupport = prev.pulseaudioSupport or config.services.pulseaudio.enable;
 
-If we have to do this, we should put it in a separate commit.
+Amazing!  I didn't believe it, but this construction indeed makes the settings from `config` serve as default values for `zoom-us.override`.

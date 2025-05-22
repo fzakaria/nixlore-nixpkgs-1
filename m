@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.24.2 -> 1.24.3
-Date: Thu, 22 May 2025 21:48:33 +0000
-Message-ID: <409623.merged.1747950513@nixpkgs.nixlore.dev>
-In-Reply-To: <409623@nixpkgs.nixlore.dev>
-References: <409623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gflanguages: 0.7.3 -> 0.7.4
+Date: Thu, 22 May 2025 21:48:47 +0000
+Message-ID: <409817.r2862638185@nixpkgs.nixlore.dev>
+In-Reply-To: <409817@nixpkgs.nixlore.dev>
+References: <409817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409623
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409817#pullrequestreview-2862638185
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 57cb36226b4183c92a99709a55e67254294d82ae.
+Approved.
+
+v0.7.4 is just the usual language data updates.
+
+Reviewed-by: danc86 <danc86@users.noreply.github.com>

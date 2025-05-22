@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.unsloth: 2025.4.1 -> 2025.5.9
-Date: Wed, 21 May 2025 21:31:58 +0000
-Message-ID: <407424.c2899297936@nixpkgs.nixlore.dev>
-In-Reply-To: <407424@nixpkgs.nixlore.dev>
-References: <407424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 1.40.0 -> 1.40.3
+Date: Thu, 22 May 2025 00:03:30 +0000
+Message-ID: <407259.merged.1747872210@nixpkgs.nixlore.dev>
+In-Reply-To: <407259@nixpkgs.nixlore.dev>
+References: <407259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424#issuecomment-2899297936
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407259
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407424`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
+Merged into master as 423912a7d271efbe4cbe59dc433909fc63d4ab16.

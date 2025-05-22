@@ -1,49 +1,220 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] djview: unbreak for darwin & move to pkgs/by-name
-Date: Thu, 22 May 2025 15:47:02 +0000
-Message-ID: <409807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] djview: move to pkgs/by-name
+Date: Thu, 22 May 2025 15:47:03 +0000
+Message-ID: <409807.patch.86adc4bf3e0d@nixpkgs.nixlore.dev>
+In-Reply-To: <409807@nixpkgs.nixlore.dev>
+References: <409807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409807/commits/86adc4bf3e0d45ada9914667878721f04266d553
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- unbreak for darwin: I have no idea what I am doing, but it works 😆  My reference is https://github.com/macports/macports-ports/blob/ff1d085109367bc578520638e4a4eca757f261d3/aqua/djview/Portfile
-- move to pkgs/by-name and add myself to maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/djview/default.nix | 87 -------------------
+ pkgs/by-name/dj/djview/package.nix            | 87 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 87 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/djview/default.nix
+ create mode 100644 pkgs/by-name/dj/djview/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409807
-base-commit: 6486bf8fc36ab9f94d7101a27e8c1375d1c34cef
+diff --git a/pkgs/applications/graphics/djview/default.nix b/pkgs/applications/graphics/djview/default.nix
+deleted file mode 100644
+index bf8ccce9fe00..000000000000
+--- a/pkgs/applications/graphics/djview/default.nix
++++ /dev/null
+@@ -1,87 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoconf,
+-  automake,
+-  libtool,
+-  pkg-config,
+-  djvulibre,
+-  libsForQt5,
+-  xorg,
+-  libtiff,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "djview";
+-  version = "4.12";
+-
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/djvu/${pname}-${version}.tar.gz";
+-    hash = "sha256-VnPGqLfhlbkaFyCyQJGRW4FF3jSHnbEVi8k2sQDq8+M=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    libtool
+-    pkg-config
+-    libsForQt5.qttools
+-    libsForQt5.wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    djvulibre
+-    libsForQt5.qtbase
+-    xorg.libXt
+-    libtiff
+-  ];
+-
+-  preConfigure = ''
+-    NOCONFIGURE=1 ./autogen.sh
+-  '';
+-
+-  configureFlags = [
+-    "--disable-silent-rules"
+-    "--disable-dependency-tracking"
+-    "--with-x"
+-    "--with-tiff"
+-    "--disable-nsdejavu" # 2023-11-14: modern browsers have dropped support for NPAPI
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-mac";
+-
+-  meta = with lib; {
+-    broken = stdenv.hostPlatform.isDarwin;
+-    description = "Portable DjVu viewer (Qt5) and browser (nsdejavu) plugin";
+-    mainProgram = "djview";
+-    homepage = "https://djvu.sourceforge.net/djview4.html";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ Anton-Latukha ];
+-    longDescription = ''
+-      The portable DjVu viewer (Qt5) and browser (nsdejavu) plugin.
+-
+-      Djview highlights:
+-        - entirely based on the public DjVulibre api.
+-        - entirely written in portable Qt5.
+-        - works natively under Unix/X11, MS Windows, and macOS X.
+-        - continuous scrolling of pages
+-        - side-by-side display of pages
+-        - ability to specify a url to the djview command
+-        - all plugin and cgi options available from the command line
+-        - all silly annotations implemented
+-        - display thumbnails as a grid
+-        - display outlines
+-        - page names supported (see djvused command set-page-title)
+-        - metadata dialog (see djvused command set-meta)
+-        - implemented as reusable Qt widgets
+-
+-      nsdejavu: browser plugin for DjVu. It internally uses djview.
+-      Has CGI-style arguments to configure the view of document (see man).
+-    '';
+-  };
+-}
+diff --git a/pkgs/by-name/dj/djview/package.nix b/pkgs/by-name/dj/djview/package.nix
+new file mode 100644
+index 000000000000..bf8ccce9fe00
+--- /dev/null
++++ b/pkgs/by-name/dj/djview/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoconf,
++  automake,
++  libtool,
++  pkg-config,
++  djvulibre,
++  libsForQt5,
++  xorg,
++  libtiff,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "djview";
++  version = "4.12";
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  src = fetchurl {
++    url = "mirror://sourceforge/djvu/${pname}-${version}.tar.gz";
++    hash = "sha256-VnPGqLfhlbkaFyCyQJGRW4FF3jSHnbEVi8k2sQDq8+M=";
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    pkg-config
++    libsForQt5.qttools
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    djvulibre
++    libsForQt5.qtbase
++    xorg.libXt
++    libtiff
++  ];
++
++  preConfigure = ''
++    NOCONFIGURE=1 ./autogen.sh
++  '';
++
++  configureFlags = [
++    "--disable-silent-rules"
++    "--disable-dependency-tracking"
++    "--with-x"
++    "--with-tiff"
++    "--disable-nsdejavu" # 2023-11-14: modern browsers have dropped support for NPAPI
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-mac";
++
++  meta = with lib; {
++    broken = stdenv.hostPlatform.isDarwin;
++    description = "Portable DjVu viewer (Qt5) and browser (nsdejavu) plugin";
++    mainProgram = "djview";
++    homepage = "https://djvu.sourceforge.net/djview4.html";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ Anton-Latukha ];
++    longDescription = ''
++      The portable DjVu viewer (Qt5) and browser (nsdejavu) plugin.
++
++      Djview highlights:
++        - entirely based on the public DjVulibre api.
++        - entirely written in portable Qt5.
++        - works natively under Unix/X11, MS Windows, and macOS X.
++        - continuous scrolling of pages
++        - side-by-side display of pages
++        - ability to specify a url to the djview command
++        - all plugin and cgi options available from the command line
++        - all silly annotations implemented
++        - display thumbnails as a grid
++        - display outlines
++        - page names supported (see djvused command set-page-title)
++        - metadata dialog (see djvused command set-meta)
++        - implemented as reusable Qt widgets
++
++      nsdejavu: browser plugin for DjVu. It internally uses djview.
++      Has CGI-style arguments to configure the view of document (see man).
++    '';
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d775e24bc64a..4788211ab2f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12149,7 +12149,6 @@ with pkgs;
+ 
+   djv = callPackage ../by-name/dj/djv/package.nix { openexr = openexr_2; };
+ 
+-  djview = callPackage ../applications/graphics/djview { };
+   djview4 = djview;
+ 
+   dmenu = callPackage ../applications/misc/dmenu { };

@@ -1,28 +1,32 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leo-editor: update meta.homepage
-Date: Thu, 22 May 2025 13:20:53 +0000
-Message-ID: <409767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leo-editor: update meta.homepage
+Date: Thu, 22 May 2025 13:20:54 +0000
+Message-ID: <409767.patch.e6ee64c4d465@nixpkgs.nixlore.dev>
+In-Reply-To: <409767@nixpkgs.nixlore.dev>
+References: <409767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409767/commits/e6ee64c4d4657e625c8e2246d50155ba1b0f9ec9
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 meta.homepage seems outdated
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/leo-editor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409767
-base-commit: a2be1e046b56d4f37cbec73506e90a79906ef396
+diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
+index b4d32534e284..2672900910ad 100644
+--- a/pkgs/applications/editors/leo-editor/default.nix
++++ b/pkgs/applications/editors/leo-editor/default.nix
+@@ -99,7 +99,7 @@ mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://leoeditor.com";
++    homepage = "https://leo-editor.github.io/leo-editor/";
+     description = "A powerful folding editor";
+     longDescription = "Leo is a PIM, IDE and outliner that accelerates the work flow of programmers, authors and web designers.";
+     license = licenses.mit;

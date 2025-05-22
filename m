@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markasoftware" <markasoftware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: fix `sixel` feature support
-Date: Thu, 22 May 2025 20:50:37 +0000
-Message-ID: <409823.c2902537070@nixpkgs.nixlore.dev>
-In-Reply-To: <409823@nixpkgs.nixlore.dev>
-References: <409823@nixpkgs.nixlore.dev>
+Subject: Re: binwalk: this derivation has bad 'meta.outputsToInstall'
+Date: Thu, 22 May 2025 20:51:22 +0000
+Message-ID: <409801.c2902538614@nixpkgs.nixlore.dev>
+In-Reply-To: <409801@nixpkgs.nixlore.dev>
+References: <409801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#issuecomment-2902537070
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409801#issuecomment-2902538614
+X-GitHub-Login: markasoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The linker sometimes crashes on x86_64-darwin. If it builds after a retry, it’s probably fine. If it keeps crashing, you may be able to use LLD instead of ld64.
-> 
-> ld64 is an old C++ codebase with UB lurking. There’s some work I’d like to do on it, but that’s a ways off.
+is there any chance you're actually running into https://github.com/NixOS/nix/issues/12707 ?
 
-Thanks for coming by @reckenrode!
+Easy way to tell: If installing other packages fails too..

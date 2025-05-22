@@ -1,65 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] xfce.xfce4-sensors-plugin: 1.4.5 -> 1.5.0
-Date: Thu, 22 May 2025 15:33:03 +0000
-Message-ID: <409803.patch.9e0f4552d8f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] xfce.xfce4-systemload-plugin: 1.3.3 -> 1.4.0
+Date: Thu, 22 May 2025 15:33:04 +0000
+Message-ID: <409803.patch.003cedf55dbb@nixpkgs.nixlore.dev>
 In-Reply-To: <409803@nixpkgs.nixlore.dev>
 References: <409803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409803/commits/9e0f4552d8f4f8311ee753e7a71fbdf7cdc1acc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409803/commits/003cedf55dbb548680389420eaeaf3c1463a3b53
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin/-/compare/xfce4-sensors-plugin-1.4.5...xfce4-sensors-plugin-1.5.0
+https://gitlab.xfce.org/panel-plugins/xfce4-systemload-plugin/-/compare/xfce4-systemload-plugin-1.3.3...xfce4-systemload-plugin-1.4.0
 ---
- .../xfce4-sensors-plugin/default.nix          | 59 +++++++++----------
- 1 file changed, 28 insertions(+), 31 deletions(-)
+ .../xfce4-systemload-plugin/default.nix       | 37 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
-index 92b00ce574f8..34d58203d0c2 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
-@@ -3,73 +3,70 @@
-   lib,
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+index 17d0c25af8bb..c3a0f7668dc8 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+@@ -3,50 +3,59 @@
+   stdenv,
    fetchurl,
    gettext,
 +  meson,
 +  ninja,
    pkg-config,
-+  wrapGAppsHook3,
-+  glib,
-   gtk3,
-+  libX11,
-+  libXext,
-   libxfce4ui,
-   libxfce4util,
    xfce4-panel,
-   libnotify,
-   lm_sensors,
--  hddtemp,
--  netcat-gnu,
-   libXNVCtrl,
-   nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform libXNVCtrl,
++  glib,
++  gtk3,
+   libgtop,
+   libxfce4ui,
++  libxfce4util,
+   upower,
+   xfconf,
    gitUpdater,
  }:
  
 -let
 -  category = "panel-plugins";
 -in
--
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-sensors-plugin";
--  version = "1.4.5";
-+  version = "1.5.0";
+   pname = "xfce4-systemload-plugin";
+-  version = "1.3.3";
++  version = "1.4.0";
  
    src = fetchurl {
 -    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-9p/febf3bSqBckgoEkpvznaAOpEipMgt6PPfo++7F5o=";
-+    url = "mirror://xfce/src/panel-plugins/xfce4-sensors-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-sensors-plugin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-hARCuH/d3NhZW9n4Pqi4H3cf4pa7nSq/Dhl54ghyeuk=";
+-    sha256 = "sha256-aFLV2cmnTQ4NtYLG9f5zkOvkii61aSF3rhLhxMzG78k=";
++    url = "mirror://xfce/src/panel-plugins/xfce4-systemload-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-systemload-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-bjY7z4RbuIMptShY1loexuANtRIa6SRuRusDE12VacY=";
    };
  
 +  strictDeps = true;
@@ -69,56 +62,35 @@ index 92b00ce574f8..34d58203d0c2 100644
 +    meson
 +    ninja
      pkg-config
-+    wrapGAppsHook3
    ];
  
    buildInputs = [
 +    glib
-     gtk3
-+    libX11
-+    libXext
++    gtk3
+     libgtop
      libxfce4ui
-     libxfce4util
++    libxfce4util
+     upower
      xfce4-panel
-     libnotify
-     lm_sensors
--    hddtemp
--    netcat-gnu
-   ] ++ lib.optionals nvidiaSupport [ libXNVCtrl ];
- 
--  enableParallelBuilding = true;
--
--  configureFlags =
--    [
--      "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
--      "--with-pathnetcat=${netcat-gnu}/bin/netcat"
--    ]
--    ++ lib.optionals nvidiaSupport [
--      # Have to be explicitly enabled since this tries to figure out the default
--      # based on the existence of a hardcoded `/usr/include/NVCtrl` path.
--      "--enable-xnvctrl"
--    ];
-+  mesonFlags = [
-+    (lib.mesonEnable "xnvctrl" nvidiaSupport)
-+  ];
+     xfconf
+   ];
  
    passthru.updateScript = gitUpdater {
 -    url = "https://gitlab.xfce.org/panel-plugins/${pname}";
 -    rev-prefix = "${pname}-";
-+    url = "https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin";
-+    rev-prefix = "xfce4-sensors-plugin-";
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-systemload-plugin";
++    rev-prefix = "xfce4-systemload-plugin-";
    };
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
-     description = "Panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
-     mainProgram = "xfce4-sensors";
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
+     homepage = "https://docs.xfce.org/panel-plugins/xfce4-systemload-plugin";
+     description = "System load plugin for Xfce panel";
+-    license = licenses.bsd2;
+-    platforms = platforms.linux;
 -    teams = [ teams.xfce ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.unix;
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.xfce ];
    };
 -}

@@ -1,17 +1,25 @@
-From: "LucasFA" <LucasFA@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ithc: unstable-2022-06-07 -> 0-unstable-2025-05-27
-Date: Thu, 22 May 2025 12:16:56 +0000
-Message-ID: <409130.c2901018535@nixpkgs.nixlore.dev>
-In-Reply-To: <409130@nixpkgs.nixlore.dev>
-References: <409130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deutex: init at 5.2.3
+Date: Thu, 22 May 2025 12:24:28 +0000
+Message-ID: <409483.rc2102430331@nixpkgs.nixlore.dev>
+In-Reply-To: <409483.rc2100870905@nixpkgs.nixlore.dev>
+References: <409483@nixpkgs.nixlore.dev> <409483.rc2100870905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409130#issuecomment-2901018535
-X-GitHub-Login: LucasFA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409483#discussion_r2102430331
+X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping for lack of assigned reviewers: @aacebedo. Also check out related #409131.
+> diff --git a/pkgs/by-name/de/deutex/package.nix b/pkgs/by-name/de/deutex/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  autoreconfHook,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  ...
 
-TLDR is build is broken since kernel version 6.10. This PR updates to include the fix, the other just marks it as broken. Also, the package has been rolled into the linux-surface kernel.
+Removed, thanks for pointing it out.

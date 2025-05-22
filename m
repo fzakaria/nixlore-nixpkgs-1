@@ -1,18 +1,27 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-cola: added .desktop file
-Date: Wed, 21 May 2025 21:09:38 +0000
-Message-ID: <403012.c2899239106@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 01:59:05 +0000
+Message-ID: <403012.c2899684467@nixpkgs.nixlore.dev>
 In-Reply-To: <403012@nixpkgs.nixlore.dev>
 References: <403012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403012#issuecomment-2899239106
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403012#issuecomment-2899684467
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> git-cola> magick: no images found for operation `-resize' at CLI arg 3 @ error/operation.c/CLIOption/5481.
-> ```
-My bad; the migration from `convert` to `magick` introduced a restriction on the order of the arguments that I didn't catch and verify; this builds properly now
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403012`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- git-cola
+- git-cola.dist

@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glitchtip: 4.2.10 -> 5.0.1
-Date: Thu, 22 May 2025 16:40:55 +0000
-Message-ID: <409813.rc2102989203@nixpkgs.nixlore.dev>
-In-Reply-To: <409813.patch.29f7024e91bf@nixpkgs.nixlore.dev>
-References: <409813@nixpkgs.nixlore.dev> <409813.patch.29f7024e91bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.decoders: init at 1.0.0 with dependencies
+Date: Thu, 22 May 2025 16:41:50 +0000
+Message-ID: <409636.rc2102990654@nixpkgs.nixlore.dev>
+In-Reply-To: <409636.patch.8ef3f194313e@nixpkgs.nixlore.dev>
+References: <409636@nixpkgs.nixlore.dev> <409636.patch.8ef3f194313e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813#discussion_r2102989203
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409636#discussion_r2102990654
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-postgres-partition/default.nix b/pkgs/development/python-modules/django-postgres-partition/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -226,6 +228,8 @@ let
+>  
+>          cmdliner_1_1 = callPackage ../development/ocaml-modules/cmdliner/1_1.nix { };
+>  
+> +        cbor = callPackage ../development/ocaml-modules/cbor { };
 > +
-> +  doCheck = false; # pypi version doesn't ship with tests
-> +
-> +  pythonImportsCheck = [ "psql_partition" ];
-> +
-> +  meta = {
-> +    description = "Partition support for django, based on django-postgres-extra";
-> +    homepage = "https://pypi.org/project/django-postgres-partition";
 
-Ditto
+Please keep this list alphabetically sorted.

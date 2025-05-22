@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 2.2.5 -> 2.2.6
-Date: Thu, 22 May 2025 05:30:11 +0000
-Message-ID: <409522.merged.1747891811@nixpkgs.nixlore.dev>
-In-Reply-To: <409522@nixpkgs.nixlore.dev>
-References: <409522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] media-downloader: 5.3.2 -> 5.3.3
+Date: Thu, 22 May 2025 05:35:04 +0000
+Message-ID: <409439.merged.1747892104@nixpkgs.nixlore.dev>
+In-Reply-To: <409439@nixpkgs.nixlore.dev>
+References: <409439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409522
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409439
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3ed7942c9a3db482806107d3bc3033e4d340e90.
+Merged into master as e91447289ade6935205efaa5f3d6d666e0cb3059.

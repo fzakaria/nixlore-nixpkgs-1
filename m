@@ -1,270 +1,524 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nltk-data: add all downloadables
-Date: Thu, 22 May 2025 23:26:06 +0000
-Message-ID: <409952.patch.547dc4736e76@nixpkgs.nixlore.dev>
-In-Reply-To: <409952@nixpkgs.nixlore.dev>
-References: <409952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.jax[lib]: 0.6.0 -> 0.6.1
+Date: Thu, 22 May 2025 23:28:06 +0000
+Message-ID: <409728.c2902847160@nixpkgs.nixlore.dev>
+In-Reply-To: <409728@nixpkgs.nixlore.dev>
+References: <409728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409952/commits/547dc4736e76a4d4d8b5a86fd59f5cfbddd4c982
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409728#issuecomment-2902847160
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/nltk-data/default.nix | 241 ++++++++++++++++++++++----
- 1 file changed, 206 insertions(+), 35 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/text/nltk-data/default.nix b/pkgs/tools/text/nltk-data/default.nix
-index 1ee377e4757b..e4aa7f06c355 100644
---- a/pkgs/tools/text/nltk-data/default.nix
-+++ b/pkgs/tools/text/nltk-data/default.nix
-@@ -54,41 +54,212 @@ let
-         '';
-       }
-     );
-+
-+  makeChunker =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "chunkers";
-+      hash = "sha256-kemjqaCM9hlKAdMw8oVJnp62EAC9rMQ50dKg7wlAwEc=";
-+    };
-+
-+  makeCorpus =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "corpora";
-+      hash = "sha256-8lMjW5YI8h6dHJ/83HVY2OYGDyKPpgkUAKPISiAKqqk=";
-+    };
-+
-+  makeGrammar =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "grammars";
-+      hash = "sha256-pyLEcX3Azv8j1kCGvVYonuiNgVJxtWt7veU0S/yNbIM=";
-+    };
-+
-+  makeHelp =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "help";
-+      hash = "sha256-97mYLNES5WujLF5gD8Ul4cJ6LqSzz+jDzclUsdBeHNE=";
-+    };
-+
-+  makeMisc =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "misc";
-+      hash = "sha256-XtizfEsc8TYWqvvC/eSFdha2ClC5/ZiJM8nue0vXLb4=";
-+    };
-+
-+  makeModel =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "models";
-+      hash = "sha256-iq3weEgCci6rgLW2j28F2eRLprJtInGXKe/awJPSVG4=";
-+    };
-+
-+  makeTagger =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "taggers";
-+      hash = "sha256-tl3Cn2okhBkUtTXvAmFRx72Brez6iTGRdmFTwFmpk3M=";
-+    };
-+
-+  makeTokenizer =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "tokenizers";
-+      hash = "sha256-OzMkruoYbFKqzuimOXIpE5lhHz8tmSqOFoLT+fjdTVg=";
-+    };
-+
-+  makeStemmer =
-+    pname:
-+    makeNltkDataPackage {
-+      inherit pname;
-+      location = "stemmers";
-+      hash = "sha256-mNefwOPVJGz9kXV3LV4DuV7FJpNir/Nwg4ujd0CogEk=";
-+    };
- in
- lib.makeScope newScope (self: {
--  punkt = makeNltkDataPackage {
--    pname = "punkt";
--    location = "tokenizers";
--    hash = "sha256-OzMkruoYbFKqzuimOXIpE5lhHz8tmSqOFoLT+fjdTVg=";
--  };
--  punkt-tab = makeNltkDataPackage {
--    pname = "punkt_tab";
--    location = "tokenizers";
--    hash = "sha256-OzMkruoYbFKqzuimOXIpE5lhHz8tmSqOFoLT+fjdTVg=";
--  };
--  averaged-perceptron-tagger = makeNltkDataPackage {
--    pname = "averaged_perceptron_tagger";
--    location = "taggers";
--    hash = "sha256-tl3Cn2okhBkUtTXvAmFRx72Brez6iTGRdmFTwFmpk3M=";
--  };
--  averaged-perceptron-tagger-eng = makeNltkDataPackage {
--    pname = "averaged_perceptron_tagger_eng";
--    location = "taggers";
--    hash = "sha256-tl3Cn2okhBkUtTXvAmFRx72Brez6iTGRdmFTwFmpk3M=";
--  };
--  snowball-data = makeNltkDataPackage {
--    pname = "snowball_data";
--    location = "stemmers";
--    hash = "sha256-mNefwOPVJGz9kXV3LV4DuV7FJpNir/Nwg4ujd0CogEk=";
--  };
--  stopwords = makeNltkDataPackage {
--    pname = "stopwords";
--    location = "corpora";
--    hash = "sha256-8lMjW5YI8h6dHJ/83HVY2OYGDyKPpgkUAKPISiAKqqk=";
--  };
--  wordnet = makeNltkDataPackage {
--    pname = "wordnet";
--    location = "corpora";
--    hash = "sha256-8lMjW5YI8h6dHJ/83HVY2OYGDyKPpgkUAKPISiAKqqk=";
--  };
-+  ## Chunkers
-+  maxent-ne-chunker = makeChunker "maxent_ne_chunker";
-+  maxent-ne-chunker-tab = makeChunker "maxent_ne_chunker_tab";
-+
-+  ## Corpora
-+  abc = makeCorpus "abc";
-+  alpino = makeCorpus "alpino";
-+  bcp47 = makeCorpus "bcp47";
-+  biocreative-ppi = makeCorpus "biocreative_ppi";
-+  brown = makeCorpus "brown";
-+  brown-tei = makeCorpus "brown_tei";
-+  cess-cat = makeCorpus "cess_cat";
-+  cess-esp = makeCorpus "cess_esp";
-+  chat80 = makeCorpus "chat80";
-+  city-database = makeCorpus "city_database";
-+  cmudict = makeCorpus "cmudict";
-+  comparative-sentences = makeCorpus "comparative_sentences";
-+  comtrans = makeCorpus "comtrans";
-+  conll2000 = makeCorpus "conll2000";
-+  conll2002 = makeCorpus "conll2002";
-+  conll2007 = makeCorpus "conll2007";
-+  crubadan = makeCorpus "crubadan";
-+  dependency-treebank = makeCorpus "dependency_treebank";
-+  dolch = makeCorpus "dolch";
-+  europarl-raw = makeCorpus "europarl_raw";
-+  extended-omw = makeCorpus "extended_omw";
-+  floresta = makeCorpus "floresta";
-+  framenet-v15 = makeCorpus "framenet_v15";
-+  framenet-v17 = makeCorpus "framenet_v17";
-+  gazetteers = makeCorpus "gazetteers";
-+  genesis = makeCorpus "genesis";
-+  gutenberg = makeCorpus "gutenberg";
-+  ieer = makeCorpus "ieer";
-+  inaugural = makeCorpus "inaugural";
-+  indian = makeCorpus "indian";
-+  jeita = makeCorpus "jeita";
-+  kimmo = makeCorpus "kimmo";
-+  knbc = makeCorpus "knbc";
-+  lin-thesaurus = makeCorpus "lin_thesaurus";
-+  mac-morpho = makeCorpus "mac_morpho";
-+  machado = makeCorpus "machado";
-+  masc-tagged = makeCorpus "masc_tagged";
-+  movie-reviews = makeCorpus "movie_reviews";
-+  mte-teip5 = makeCorpus "mte_teip5";
-+  names = makeCorpus "names";
-+  nombank-1-0 = makeCorpus "nombank.1.0";
-+  nonbreaking-prefixes = makeCorpus "nonbreaking_prefixes";
-+  nps-chat = makeCorpus "nps_chat";
-+  omw = makeCorpus "omw";
-+  omw-1-4 = makeCorpus "omw-1.4";
-+  opinion-lexicon = makeCorpus "opinion_lexicon";
-+  panlex-swadesh = makeCorpus "panlex_swadesh";
-+  paradigms = makeCorpus "paradigms";
-+  pe08 = makeCorpus "pe08";
-+  pil = makeCorpus "pil";
-+  pl196x = makeCorpus "pl196x";
-+  ppattach = makeCorpus "ppattach";
-+  problem-reports = makeCorpus "problem_reports";
-+  product-reviews-1 = makeCorpus "product_reviews_1";
-+  product-reviews-2 = makeCorpus "product_reviews_2";
-+  propbank = makeCorpus "propbank";
-+  pros-cons = makeCorpus "pros_cons";
-+  ptb = makeCorpus "ptb";
-+  qc = makeCorpus "qc";
-+  reuters = makeCorpus "reuters";
-+  rte = makeCorpus "rte";
-+  semcor = makeCorpus "semcor";
-+  senseval = makeCorpus "senseval";
-+  sentence-polarity = makeCorpus "sentence_polarity";
-+  sentiwordnet = makeCorpus "sentiwordnet";
-+  shakespeare = makeCorpus "shakespeare";
-+  sinica-treebank = makeCorpus "sinica_treebank";
-+  smultron = makeCorpus "smultron";
-+  state-union = makeCorpus "state_union";
-+  stopwords = makeCorpus "stopwords";
-+  subjectivity = makeCorpus "subjectivity";
-+  swadesh = makeCorpus "swadesh";
-+  switchboard = makeCorpus "switchboard";
-+  timit = makeCorpus "timit";
-+  toolbox = makeCorpus "toolbox";
-+  treebank = makeCorpus "treebank";
-+  twitter-samples = makeCorpus "twitter_samples";
-+  udhr = makeCorpus "udhr";
-+  udhr2 = makeCorpus "udhr2";
-+  unicode-samples = makeCorpus "unicode_samples";
-+  universal-treebanks-v20 = makeCorpus "universal_treebanks_v20";
-+  verbnet = makeCorpus "verbnet";
-+  verbnet3 = makeCorpus "verbnet3";
-+  webtext = makeCorpus "webtext";
-+  wordnet = makeCorpus "wordnet";
-+  wordnet-ic = makeCorpus "wordnet_ic";
-+  wordnet2021 = makeCorpus "wordnet2021";
-+  wordnet2022 = makeCorpus "wordnet2022";
-+  wordnet31 = makeCorpus "wordnet31";
-+  words = makeCorpus "words";
-+  ycoe = makeCorpus "ycoe";
-+
-+  ## Grammars
-+  basque-grammars = makeGrammar "basque_grammars";
-+  book-grammars = makeGrammar "book_grammars";
-+  large-grammars = makeGrammar "large_grammars";
-+  sample-grammars = makeGrammar "sample_grammars";
-+  spanish-grammars = makeGrammar "spanish_grammars";
-+
-+  ## Help
-+  tagsets-json = makeHelp "tagsets_json";
-+
-+  ## Misc
-+  mwa-ppdb = makeMisc "mwa_ppdb";
-+  perluniprops = makeMisc "perluniprops";
-+
-+  ## Models
-+  bllip-wsj-no-aux = makeModel "bllip_wsj_no_aux";
-+  moses-sample = makeModel "moses_sample";
-+  wmt15-eval = makeModel "wmt15_eval";
-+  word2vec-sample = makeModel "word2vec_sample";
-+
-+  ## Taggers
-+  averaged-perceptron-tagger = makeTagger "averaged_perceptron_tagger";
-+  averaged-perceptron-tagger-eng = makeTagger "averaged_perceptron_tagger_eng";
-+  averaged-perceptron-tagger-ru = makeTagger "averaged_perceptron_tagger_ru";
-+  averaged-perceptron-tagger-rus = makeTagger "averaged_perceptron_tagger_rus";
-+  maxent-treebank-pos-tagger = makeTagger "maxent_treebank_pos_tagger";
-+  maxent-treebank-pos-tagger-tab = makeTagger "maxent_treebank_pos_tagger_tab";
-+  universal-tagset = makeTagger "universal_tagset";
-+
-+  ## Tokenizers
-+  punkt = makeTokenizer "punkt";
-+  punkt-tab = makeTokenizer "punkt_tab";
-+
-+  ## Stemmers
-+  porter-test = makeStemmer "porter_test";
-+  rslp = makeStemmer "rslp";
-+  snowball-data = makeStemmer "snowball_data";
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409728`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.treeo
+- python312Packages.treeo.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python313Packages.treeo
+- python313Packages.treeo.dist
+
+  :white_check_mark: 164 packages built:
+
+- exo
+- exo.dist
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.augmax
+- python312Packages.augmax.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.chex
+- python312Packages.chex.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.jax
+- python312Packages.jax-cuda12-pjrt
+- python312Packages.jax-cuda12-plugin
+- python312Packages.jax.dist
+- python312Packages.jaxlib (python312Packages.jaxlib-bin)
+- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.jmp
+- python312Packages.jmp.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.array-api-compat
+- python313Packages.array-api-compat.dist
+- python313Packages.augmax
+- python313Packages.augmax.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.chex
+- python313Packages.chex.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.jax
+- python313Packages.jax-cuda12-pjrt
+- python313Packages.jax-cuda12-plugin
+- python313Packages.jax.dist
+- python313Packages.jaxlib (python313Packages.jaxlib-bin)
+- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.jmp
+- python313Packages.jmp.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.optax
+- python313Packages.optax.dist
+- python313Packages.optax.testsout
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.treeo
+- python312Packages.treeo.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python313Packages.treeo
+- python313Packages.treeo.dist
+
+  :white_check_mark: 154 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.augmax
+- python312Packages.augmax.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.chex
+- python312Packages.chex.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.jax
+- python312Packages.jax-cuda12-pjrt
+- python312Packages.jax-cuda12-plugin
+- python312Packages.jax.dist
+- python312Packages.jaxlib (python312Packages.jaxlib-bin)
+- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.jmp
+- python312Packages.jmp.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.array-api-compat
+- python313Packages.array-api-compat.dist
+- python313Packages.augmax
+- python313Packages.augmax.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.chex
+- python313Packages.chex.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.jax
+- python313Packages.jax-cuda12-pjrt
+- python313Packages.jax-cuda12-plugin
+- python313Packages.jax.dist
+- python313Packages.jaxlib (python313Packages.jaxlib-bin)
+- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.jmp
+- python313Packages.jmp.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.optax
+- python313Packages.optax.dist
+- python313Packages.optax.testsout
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 20 packages marked as broken and skipped:
+
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.treeo
+- python312Packages.treeo.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.treeo
+- python313Packages.treeo.dist
+
+  :white_check_mark: 116 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.augmax
+- python312Packages.augmax.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.chex
+- python312Packages.chex.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib (python312Packages.jaxlib-bin)
+- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.jmp
+- python312Packages.jmp.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.array-api-compat
+- python313Packages.array-api-compat.dist
+- python313Packages.augmax
+- python313Packages.augmax.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.chex
+- python313Packages.chex.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.jax
+- python313Packages.jax.dist
+- python313Packages.jaxlib (python313Packages.jaxlib-bin)
+- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.jmp
+- python313Packages.jmp.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.minari
+- python313Packages.minari.dist
+- python313Packages.nifty8
+- python313Packages.nifty8.dist
+- python313Packages.optax
+- python313Packages.optax.dist
+- python313Packages.optax.testsout
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.treescope
+- python313Packages.treescope.dist

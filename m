@@ -1,15 +1,18 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vmware-workstation: allow overriding, update meta attrs, refactor
-Date: Wed, 21 May 2025 12:34:15 +0000
-Message-ID: <395985.merged.1747830855@nixpkgs.nixlore.dev>
-In-Reply-To: <395985@nixpkgs.nixlore.dev>
-References: <395985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Thu, 22 May 2025 07:28:35 +0000
+Message-ID: <395991.c2900195028@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395985
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#issuecomment-2900195028
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 398c52b9d51909a40f0e99fc184529b170ac94e2.
+Is there anything blocking this?
+
+@BirdeeHub if the build failure is unrelated, perhaps a rebase will fix it.
+Otherwise, we'll have to fix it in another PR.

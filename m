@@ -1,17 +1,28 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.31.0 -> 2.31.1
-Date: Thu, 22 May 2025 01:13:00 +0000
-Message-ID: <409576.r2859498898@nixpkgs.nixlore.dev>
-In-Reply-To: <409576@nixpkgs.nixlore.dev>
-References: <409576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: fix build failure on darwin
+Date: Thu, 22 May 2025 01:13:34 +0000
+Message-ID: <409592.c2899625610@nixpkgs.nixlore.dev>
+In-Reply-To: <409592@nixpkgs.nixlore.dev>
+References: <409592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409576#pullrequestreview-2859498898
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409592#issuecomment-2899625610
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409592`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- circt
+- circt.dev
+- circt.lib

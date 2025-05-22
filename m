@@ -1,26 +1,15 @@
-From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
-Date: Thu, 22 May 2025 19:46:41 +0000
-Message-ID: <409858.c2902381657@nixpkgs.nixlore.dev>
-In-Reply-To: <409858@nixpkgs.nixlore.dev>
-References: <409858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] floorp: 11.26.1 -> 11.26.2
+Date: Thu, 22 May 2025 19:47:15 +0000
+Message-ID: <409794.merged.1747943235@nixpkgs.nixlore.dev>
+In-Reply-To: <409794@nixpkgs.nixlore.dev>
+References: <409794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2902381657
-X-GitHub-Login: nicolasdumitru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409794
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the relevant part of lspci's output:
-```
-63:00.0 Network controller: MEDIATEK Corp. Device 7925
-	Subsystem: Foxconn International, Inc. Device e10c
-	Flags: bus master, fast devsel, latency 0, IRQ 128, IOMMU group 18
-	Memory at dd800000 (64-bit, non-prefetchable) [size=2M]
-	Memory at dda00000 (64-bit, non-prefetchable) [size=32K]
-	Capabilities: <access denied>
-	Kernel driver in use: mt7925e
-	Kernel modules: mt7925e
-```
-Feel free to ask me if you need any additional information.
+Merged into release-25.05 as b3627a1c6ee25cf726a7bbd7b91cabd933f41550.

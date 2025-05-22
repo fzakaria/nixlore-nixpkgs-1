@@ -1,48 +1,55 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.colorful-winsep-nvim: init at 2025-04-11
-Date: Thu, 22 May 2025 21:51:33 +0000
-Message-ID: <409913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.colorful-winsep-nvim: init at 2025-04-11
+Date: Thu, 22 May 2025 21:51:34 +0000
+Message-ID: <409913.patch.e6b41898b698@nixpkgs.nixlore.dev>
+In-Reply-To: <409913@nixpkgs.nixlore.dev>
+References: <409913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409913/commits/e6b41898b6982be3c05aae0d713907cef1e5e993
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [colorful-winsep.nvim](https://github.com/nvim-zh/colorful-winsep.nvim), a Neovim plugin to customize the look of window separators.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409913
-base-commit: 7be7d2c1d06e8249af69a98f5b347fa23a29e720
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 649130a0da6c..506f92d01308 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3000,6 +3000,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  colorful-winsep-nvim = buildVimPlugin {
++    pname = "colorful-winsep.nvim";
++    version = "2025-04-11";
++    src = fetchFromGitHub {
++      owner = "nvim-zh";
++      repo = "colorful-winsep.nvim";
++      rev = "7bbe4e1353c0fe37c98bad2758aafc410280f6b3";
++      sha256 = "0nm3cr5wzfyanx01nw998cddq1vxww0xn6v8a7db3a2r8fjxp5fx";
++    };
++    meta.homepage = "https://github.com/nvim-zh/colorful-winsep.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   colorizer = buildVimPlugin {
+     pname = "colorizer";
+     version = "2022-01-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6f39a6589ad6..328d97556f70 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -229,6 +229,7 @@ https://github.com/gorbit99/codewindow.nvim/,HEAD,
+ https://github.com/metakirby5/codi.vim/,,
+ https://github.com/tjdevries/colorbuddy.nvim/,,
+ https://github.com/xzbdmw/colorful-menu.nvim/,HEAD,
++https://github.com/nvim-zh/colorful-winsep.nvim/,HEAD,
+ https://github.com/lilydjwg/colorizer/,,
+ https://github.com/Domeee/com.cloudedmountain.ide.neovim/,HEAD,
+ https://github.com/wincent/command-t/,,

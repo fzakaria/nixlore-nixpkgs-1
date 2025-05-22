@@ -1,39 +1,15 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.modernx-zydezu: 0.4.1 -> 0.4.2
-Date: Thu, 22 May 2025 16:20:55 +0000
-Message-ID: <409818.patch.e520e12ffdf6@nixpkgs.nixlore.dev>
-In-Reply-To: <409818@nixpkgs.nixlore.dev>
-References: <409818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 2.0.0 -> 2.0.1
+Date: Thu, 22 May 2025 16:20:56 +0000
+Message-ID: <409638.merged.1747930856@nixpkgs.nixlore.dev>
+In-Reply-To: <409638@nixpkgs.nixlore.dev>
+References: <409638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409818/commits/e520e12ffdf6433fedb0501acce368487a8cfd7b
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409638
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/modernx-zydezu.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/mpv/scripts/modernx-zydezu.nix b/pkgs/applications/video/mpv/scripts/modernx-zydezu.nix
-index e59fce3b9cec..618d40b2006c 100644
---- a/pkgs/applications/video/mpv/scripts/modernx-zydezu.nix
-+++ b/pkgs/applications/video/mpv/scripts/modernx-zydezu.nix
-@@ -7,14 +7,14 @@
- }:
- buildLua (finalAttrs: {
-   pname = "modernx-zydezu";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   scriptPath = "modernx.lua";
-   src = fetchFromGitHub {
-     owner = "zydezu";
-     repo = "ModernX";
-     rev = finalAttrs.version;
--    hash = "sha256-tm1vsHEFX2YnQ1w3DcLd/zHASetkqQ4wYcYT9w8HVok=";
-+    hash = "sha256-7DkW3b0YEkV4VPURcg4kkUy8pSTFFb8jaJOuEtzTDow=";
-   };
- 
-   postInstall = ''
+Merged into master as 88d0366acebc9c156a4a1a93525933e44c37ea4e.

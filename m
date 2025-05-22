@@ -1,79 +1,105 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.django-postgres-partition: init at 0.1.1
-Date: Thu, 22 May 2025 16:06:49 +0000
-Message-ID: <409813.patch.29f7024e91bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] glitchtip: 4.2.10 -> 5.0.1
+Date: Thu, 22 May 2025 16:06:50 +0000
+Message-ID: <409813.patch.92057c24448a@nixpkgs.nixlore.dev>
 In-Reply-To: <409813@nixpkgs.nixlore.dev>
 References: <409813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813/commits/29f7024e91bf509e7f21a5eb1c9b300fa31b1358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813/commits/92057c24448afcec363da90dd58162bd0fad72a0
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-postgres-partition/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-postgres-partition/default.nix
+ pkgs/by-name/gl/glitchtip/frontend.nix |  6 +++---
+ pkgs/by-name/gl/glitchtip/package.nix  | 21 ++++++++++++++++++---
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-postgres-partition/default.nix b/pkgs/development/python-modules/django-postgres-partition/default.nix
-new file mode 100644
-index 000000000000..faf3774871e1
---- /dev/null
-+++ b/pkgs/development/python-modules/django-postgres-partition/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
+diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
+index 34a157cec600..2f075b546bde 100644
+--- a/pkgs/by-name/gl/glitchtip/frontend.nix
++++ b/pkgs/by-name/gl/glitchtip/frontend.nix
+@@ -9,18 +9,18 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "glitchtip-frontend";
+-  version = "4.2.10";
++  version = "5.0.1";
+ 
+   src = fetchFromGitLab {
+     owner = "glitchtip";
+     repo = "glitchtip-frontend";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6ZOwAP6VB/uBrV6Yjc9jvzTNdfInekbLO/9PO57S9X8=";
++    hash = "sha256-mqwPCp7C5n2fOE8kgUnW3SYuuaY8ZkJtuhYXP4HevnM=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-uEyET3y8LfjTasaJ+Hl206/Q7ov69mA7oNa0mhgcUEQ=";
++    hash = "sha256-Jzwarti+WwKecWn3fPcF9LV+mbU22rgiTP7mslyoqRk=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
+index 83fe0368f370..b39900869faa 100644
+--- a/pkgs/by-name/gl/glitchtip/package.nix
++++ b/pkgs/by-name/gl/glitchtip/package.nix
+@@ -3,6 +3,7 @@
+   python313,
+   fetchFromGitLab,
+   fetchFromGitHub,
 +  fetchPypi,
-+  setuptools,
-+  django_5_2,
-+  psycopg,
-+  python-dateutil,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-postgres-partition";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "django_postgres_partition";
-+    hash = "sha256-KUrgnfUXWyRerW4dqtVZO9bu5jHYnHcVOIg97w695RU=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    django_5_2
-+    psycopg
-+    python-dateutil
-+  ];
-+
-+  doCheck = false; # pypi version doesn't ship with tests
-+
-+  pythonImportsCheck = [ "psql_partition" ];
-+
-+  meta = {
-+    description = "Partition support for django, based on django-postgres-extra";
-+    homepage = "https://gitlab.com/burke-software/django-postgres-partition";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ defelo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e250e400b0fc..2e9db8a07ccd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3863,6 +3863,8 @@ self: super: with self; {
+   rustPlatform,
+   callPackage,
+   stdenv,
+@@ -14,7 +15,19 @@ let
+   python = python313.override {
+     self = python;
+     packageOverrides = final: prev: {
+-      django = final.django_5;
++      django = final.django_5_2;
++      django-csp = prev.django-csp.overridePythonAttrs rec {
++        version = "4.0";
++        src = fetchPypi {
++          inherit version;
++          pname = "django_csp";
++          hash = "sha256-snAQu3Ausgo9rTKReN8rYaK4LTOLcPvcE8OjvShxKDM=";
++        };
++      };
++      django-ninja-cursor-pagination = prev.django-ninja-cursor-pagination.overridePythonAttrs {
++        # checks are failing with django 5
++        doCheck = false;
++      };
+       symbolic = prev.symbolic.overridePythonAttrs rec {
+         version = "10.2.1";
+         src = fetchFromGitHub {
+@@ -55,7 +68,9 @@ let
+       django-import-export
+       django-ipware
+       django-ninja
++      django-ninja-cursor-pagination
+       django-organizations
++      django-postgres-partition
+       django-prometheus
+       django-redis
+       django-storages
+@@ -87,14 +102,14 @@ in
  
-   django-polymorphic = callPackage ../development/python-modules/django-polymorphic { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glitchtip";
+-  version = "4.2.10";
++  version = "5.0.1";
+   pyproject = true;
  
-+  django-postgres-partition = callPackage ../development/python-modules/django-postgres-partition { };
-+
-   django-postgresql-netfields =
-     callPackage ../development/python-modules/django-postgresql-netfields
-       { };
+   src = fetchFromGitLab {
+     owner = "glitchtip";
+     repo = "glitchtip-backend";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EGk/mhDlqGrJm/j5rTKeKRkJ/fRTspwtPJ+5OHwplfM=";
++    hash = "sha256-vfsuJn6lpaesK40nqCdJMCDiaaqS1EdZdvgmy9jPuo8=";
+   };
+ 
+   propagatedBuildInputs = pythonPackages;

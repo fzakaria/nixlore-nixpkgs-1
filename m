@@ -1,47 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.contextfiles-nvim: init at 2025-05-07
-Date: Thu, 22 May 2025 21:23:39 +0000
-Message-ID: <409905.c2902605771@nixpkgs.nixlore.dev>
-In-Reply-To: <409905@nixpkgs.nixlore.dev>
-References: <409905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] doc/rl-2505: Add deprecation warning for removal of GHC versions.
+Date: Thu, 22 May 2025 21:28:32 +0000
+Message-ID: <409909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409905#issuecomment-2902605771
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #409505.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409905 --package vimPlugins.contextfiles-nvim`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.contextfiles-nvim
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.contextfiles-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.contextfiles-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.contextfiles-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/409909
+base-commit: 984f7dd066873339dc3bb24ebe39566c528ce02e

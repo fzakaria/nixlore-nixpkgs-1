@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.6 -> 0.7.7
-Date: Thu, 22 May 2025 23:11:28 +0000
-Message-ID: <409937.c2902826899@nixpkgs.nixlore.dev>
-In-Reply-To: <409937@nixpkgs.nixlore.dev>
-References: <409937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.eza-preview init at 0-unstable-2025-05-22
+Date: Thu, 22 May 2025 23:11:56 +0000
+Message-ID: <409946.c2902827425@nixpkgs.nixlore.dev>
+In-Reply-To: <409946@nixpkgs.nixlore.dev>
+References: <409946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409937#issuecomment-2902826899
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409946#issuecomment-2902827425
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 409937`
+Command: `nixpkgs-review pr 409946`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 13 packages built:
-
-- hatch
-- hatch.dist
-- prefect
-- prefect.dist
-- python312Packages.uv
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python312Packages.uv.dist
-- python313Packages.uv
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
-- python313Packages.uv.dist
-- uv
+- yaziPlugins.eza-preview

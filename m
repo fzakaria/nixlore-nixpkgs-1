@@ -1,50 +1,49 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] unstructured-api: pkgs.symlinkJoin -> python.pkgs.nltk.dataDir
-Date: Thu, 22 May 2025 09:05:04 +0000
-Message-ID: <409680.patch.0bb5be9addc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.aider-chat: pkgs.symlinkJoin -> python3Packages.nltk.dataDir
+Date: Thu, 22 May 2025 09:05:05 +0000
+Message-ID: <409680.patch.8aa49dac246c@nixpkgs.nixlore.dev>
 In-Reply-To: <409680@nixpkgs.nixlore.dev>
 References: <409680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409680/commits/0bb5be9addc86bff92d3ede45ec094755055cba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409680/commits/8aa49dac246c0ff3657823556fd6b52534cf6aed
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unstructured-api/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ .../python-modules/aider-chat/default.nix           | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/un/unstructured-api/package.nix b/pkgs/by-name/un/unstructured-api/package.nix
-index adf9fa83dd96..ba94ad44bed4 100644
---- a/pkgs/by-name/un/unstructured-api/package.nix
-+++ b/pkgs/by-name/un/unstructured-api/package.nix
-@@ -5,8 +5,6 @@
-   python3,
-   makeWrapper,
-   nix-update-script,
+diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+index bc4534b8da61..3d961c34a4fd 100644
+--- a/pkgs/development/python-modules/aider-chat/default.nix
++++ b/pkgs/development/python-modules/aider-chat/default.nix
+@@ -6,8 +6,6 @@
+   gitMinimal,
+   portaudio,
+   playwright-driver,
 -  symlinkJoin,
 -  nltk-data,
+   pythonOlder,
+   pythonAtLeast,
+   setuptools-scm,
+@@ -122,13 +120,10 @@
  }:
+ 
  let
-   pythonEnv = python3.withPackages (
-@@ -147,14 +145,10 @@ let
-     ++ unstructured.optional-dependencies.all-docs
-   );
-   version = "0.0.82";
--  unstructured_api_nltk_data = symlinkJoin {
--    name = "unstructured_api_nltk_data";
--
+-  aider-nltk-data = symlinkJoin {
+-    name = "aider-nltk-data";
 -    paths = [
--      nltk-data.punkt
--      nltk-data.averaged-perceptron-tagger
+-      nltk-data.punkt-tab
+-      nltk-data.stopwords
 -    ];
 -  };
-+  unstructured_api_nltk_data = python3.pkgs.nltk.dataDir (d: [
-+    d.punkt
-+    d.averaged-perceptron-tagger
++  aider-nltk-data = nltk.dataDir (d: [
++    d.punkt-tab
++    d.stopwords
 +  ]);
- in
- stdenvNoCC.mkDerivation {
-   pname = "unstructured-api";
+ 
+   version = "0.83.1";
+   aider-chat = buildPythonPackage {

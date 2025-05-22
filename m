@@ -1,16 +1,17 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex-utils: drop
-Date: Thu, 22 May 2025 22:05:43 +0000
-Message-ID: <408375.c2902682138@nixpkgs.nixlore.dev>
-In-Reply-To: <408375@nixpkgs.nixlore.dev>
-References: <408375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.1.3 -> 1.1.4
+Date: Thu, 22 May 2025 23:31:55 +0000
+Message-ID: <408531.r2862824698@nixpkgs.nixlore.dev>
+In-Reply-To: <408531@nixpkgs.nixlore.dev>
+References: <408531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408375#issuecomment-2902682138
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408531#pullrequestreview-2862824698
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very interesting to get a package removed without even mentioning the maintainer.
-and there is a typo in the one-line patch.
+Approved.
+
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>

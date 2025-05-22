@@ -1,21 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/glance: glance-start-pre: install: invalid user 'glance'
-Date: Thu, 22 May 2025 15:38:19 +0000
-Message-ID: <409348.c2901698380@nixpkgs.nixlore.dev>
-In-Reply-To: <409348@nixpkgs.nixlore.dev>
-References: <409348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] element-{desktop,web}: 1.11.99 -> 1.11.100
+Date: Thu, 22 May 2025 16:15:57 +0000
+Message-ID: <409381.r2861847640@nixpkgs.nixlore.dev>
+In-Reply-To: <409381@nixpkgs.nixlore.dev>
+References: <409381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409348#issuecomment-2901698380
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409381#pullrequestreview-2861847640
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> github:nixos/nixpkgs/nixos-unstable
-> 
-> Before: [d89fc19](https://github.com/NixOS/nixpkgs/commit/d89fc19e405cb2d55ce7cc114356846a0ee5e956) After: [2795c50](https://github.com/NixOS/nixpkgs/commit/2795c506fe8fb7b03c36ccb51f75b6df0ab2553f)
+Approved.
 
-Thanks, but unfortunately I still couldn't reproduce it :(
+Linux builds look fine in ofborg.
 
-When I switched from your before revision to your after, I saw glance getting updated (0.8.1 -> 0.7.13), but nothing else relevant really and the service restarted successfully. Also on your before revision, the glance secret PR is already included, so it wasn't introduced between the 2 commits
+`element-web` on darwin is failing since 2025-05-17 on hydra.
+https://hydra.nixos.org/build/295884830
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

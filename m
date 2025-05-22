@@ -1,40 +1,38 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] tokei: add versionCheckHook
-Date: Thu, 22 May 2025 21:42:56 +0000
-Message-ID: <409910.patch.ec4ef6302c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] tokei: add nix-update-script
+Date: Thu, 22 May 2025 21:42:57 +0000
+Message-ID: <409910.patch.732bec3fe4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <409910@nixpkgs.nixlore.dev>
 References: <409910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409910/commits/ec4ef6302c05ce4b5240fe657aade79f56c911a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409910/commits/732bec3fe4cde6d1702227e029f6c143f3e11add
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/tokei/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/to/tokei/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/to/tokei/package.nix b/pkgs/by-name/to/tokei/package.nix
-index 932a7a616274..0564e498891f 100644
+index 0564e498891f..7205d245dd54 100644
 --- a/pkgs/by-name/to/tokei/package.nix
 +++ b/pkgs/by-name/to/tokei/package.nix
-@@ -5,6 +5,7 @@
-   rustPlatform,
+@@ -6,6 +6,7 @@
    libiconv,
    zlib,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -28,6 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # enable all output formats
-   buildFeatures = [ "all" ];
+@@ -33,6 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
 +
    meta = {
      description = "Count your code, quickly";

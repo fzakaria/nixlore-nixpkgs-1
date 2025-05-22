@@ -1,19 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "l0r3v" <l0r3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: reenable OpenGL on darwin
-Date: Thu, 22 May 2025 07:47:06 +0000
-Message-ID: <409525.r2860159080@nixpkgs.nixlore.dev>
-In-Reply-To: <409525@nixpkgs.nixlore.dev>
-References: <409525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cider-2: 2.6.1 -> 3.0.2
+Date: Thu, 22 May 2025 07:48:28 +0000
+Message-ID: <409115.c2900245651@nixpkgs.nixlore.dev>
+In-Reply-To: <409115@nixpkgs.nixlore.dev>
+References: <409115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409525#pullrequestreview-2860159080
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409115#issuecomment-2900245651
+X-GitHub-Login: l0r3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you @itsvic-dev for taking the time to review this and for adding the package in the first place.
 
-@marcin-serwin I tested `q2pro` and `bzflag` on https://github.com/NixOS/nixpkgs/pull/409525/commits/12b31f07df98f9d1943fbd307477ff5c41f5adc5 and it now works! Thanks ❤️
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+Since you contributed before are there any more steps I should take to get this to merge or it's just a matter of waiting now?

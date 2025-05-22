@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.v86d: fix build
-Date: Thu, 22 May 2025 08:39:15 +0000
-Message-ID: <407173.c2900383827@nixpkgs.nixlore.dev>
-In-Reply-To: <407173@nixpkgs.nixlore.dev>
-References: <407173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacreader: fix darwin build
+Date: Thu, 22 May 2025 08:45:00 +0000
+Message-ID: <407505.merged.1747903500@nixpkgs.nixlore.dev>
+In-Reply-To: <407505@nixpkgs.nixlore.dev>
+References: <407505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407173#issuecomment-2900383827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407505
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+Merged into master as fece391c3143144350a0025c1c6ba34404bfc9ab.

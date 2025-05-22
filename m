@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sink-rotate: 2.2.0 -> 2.3.0
-Date: Thu, 22 May 2025 13:46:30 +0000
-Message-ID: <409770.patch.65d9a3f851f8@nixpkgs.nixlore.dev>
-In-Reply-To: <409770@nixpkgs.nixlore.dev>
-References: <409770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amp-cli: 0.0.1747483284-g8cf01d -> 0.0.1747886591-g90f24f
+Date: Thu, 22 May 2025 13:47:10 +0000
+Message-ID: <409716.rc2102613126@nixpkgs.nixlore.dev>
+In-Reply-To: <409716.patch.597be6db591f@nixpkgs.nixlore.dev>
+References: <409716@nixpkgs.nixlore.dev> <409716.patch.597be6db591f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409770/commits/65d9a3f851f898b959adfcfcc2144af96488e9f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409716#discussion_r2102613126
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sink-rotate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
+> @@ -72,7 +72,7 @@ buildNpmPackage rec {
+>  
+>    meta = {
+>      description = "Amp is an AI coding agent, in research preview from Sourcegraph. This is the CLI for Amp.";
 
-diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
-index 02d8f7e26cf0..33e2af48f91d 100644
---- a/pkgs/by-name/si/sink-rotate/package.nix
-+++ b/pkgs/by-name/si/sink-rotate/package.nix
-@@ -7,7 +7,7 @@
-   makeWrapper,
- }:
- let
--  version = "2.2.0";
-+  version = "2.3.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "sink-rotate";
-@@ -17,11 +17,11 @@ rustPlatform.buildRustPackage {
-     owner = "mightyiam";
-     repo = "sink-rotate";
-     rev = "v${version}";
--    hash = "sha256-ZHbisG9pdctkwfD1S3kxMZhBqPw0Ni5Q9qQG4RssnSw=";
-+    hash = "sha256-gGmnji7KqmCxUaeXOGMnHMI6b8AJ6Np+xVjibqgGSKM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-OYFRiPAhiGbA7aNy3c4I0Tc39BNmFuP68YoBviMfbak=";
-+  cargoHash = "sha256-7/EyDBWANoL5m9mx93LKMKD8hgcc3VgvrcLD6oTBXN8=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+```suggestion
+    description = "CLI for Amp, an AI coding agent in research preview from Sourcegraph";
+```
+In particular, it may not end in a period.

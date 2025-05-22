@@ -1,40 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-checkpoint: cleanup
-Date: Thu, 22 May 2025 22:17:19 +0000
-Message-ID: <409926.patch.15ad56d718b1@nixpkgs.nixlore.dev>
-In-Reply-To: <409926@nixpkgs.nixlore.dev>
-References: <409926@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: joplin
+Date: Thu, 22 May 2025 22:18:16 +0000
+Message-ID: <409915.c2902728396@nixpkgs.nixlore.dev>
+In-Reply-To: <409915@nixpkgs.nixlore.dev>
+References: <409915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409926/commits/15ad56d718b126881097221c132a1f83e2e518b8
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409915#issuecomment-2902728396
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Audited tests, removed unneded test disabling, simplified update regex.
----
- .../python-modules/langgraph-checkpoint/default.nix        | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index 7409ddd404ed..f2cfee22c69f 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -53,15 +53,10 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError
--    "test_serde_jsonplus"
--  ];
--
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "checkpoint==(\\d+\\.\\d+\\.\\d+)"
-+      "checkpoint==([0-9.]+)"
-     ];
-   };
- 
+Think this was fixed by #409271

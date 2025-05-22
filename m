@@ -1,16 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud*: build from source
-Date: Thu, 22 May 2025 08:46:39 +0000
-Message-ID: <354035.c2900407145@nixpkgs.nixlore.dev>
-In-Reply-To: <354035@nixpkgs.nixlore.dev>
-References: <354035@nixpkgs.nixlore.dev>
+Subject: Re: CPEs in package metadata for better vulnerability tracking
+Date: Thu, 22 May 2025 15:18:57 +0000
+Message-ID: <354012.c2901633609@nixpkgs.nixlore.dev>
+In-Reply-To: <354012@nixpkgs.nixlore.dev>
+References: <354012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354035#issuecomment-2900407145
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354012#issuecomment-2901633609
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me `npm ci` is stuck as well and it's not the kernel bug since I run `6.14.6`.
-I also tried to check with strace what is going on, but it just stops at a `read` syscall and then nothing happens anymore.
+I've made a prototype adding only CPE here: https://github.com/NixOS/nixpkgs/pull/409797 - please take a look. I've included a general description of all interested parties and options from this thread in the description there.

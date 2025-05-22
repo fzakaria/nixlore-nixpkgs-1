@@ -1,49 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.logassert: 8.2 -> 8.4
-Date: Thu, 22 May 2025 05:15:00 +0000
-Message-ID: <409643.patch.890570e958f6@nixpkgs.nixlore.dev>
-In-Reply-To: <409643@nixpkgs.nixlore.dev>
-References: <409643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: 2.29pre20250409_e76bbe41 -> 2.30pre20250521_76a4d4c2
+Date: Thu, 22 May 2025 05:15:23 +0000
+Message-ID: <409591.c2899931755@nixpkgs.nixlore.dev>
+In-Reply-To: <409591@nixpkgs.nixlore.dev>
+References: <409591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409643/commits/890570e958f624b3222c82a4802ab709e91e3973
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409591#issuecomment-2899931755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/logassert/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
-index 04640d926e9a..04c145700dc9 100644
---- a/pkgs/development/python-modules/logassert/default.nix
-+++ b/pkgs/development/python-modules/logassert/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "logassert";
--  version = "8.2";
-+  version = "8.4";
- 
-   pyproject = true;
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "facundobatista";
-     repo = "logassert";
-     tag = version;
--    hash = "sha256-wtSX1jAHanHCF58cSNluChWY3lrrsgludnnW+xVJuOo=";
-+    hash = "sha256-GKGNvOZde8Q6X5h+QC5936qTDWpcXYHuLXpsGuxw1Mw=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "A simple Log Assertion mechanism for Python unittests";
-     homepage = "https://github.com/facundobatista/logassert";
--    changelog = "https://github.com/facundobatista/logassert/releases/tag/${version}";
-+    changelog = "https://github.com/facundobatista/logassert/releases/tag/${src.tag}";
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ jnsgruk ];
-     platforms = lib.platforms.linux;
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-409591-to-release-24.11 origin/release-24.11
+cd .worktree/backport-409591-to-release-24.11
+git switch --create backport-409591-to-release-24.11
+git cherry-pick -x 70582d29dc8c08176009ca75c3ef7bdf8ad974f2
+```

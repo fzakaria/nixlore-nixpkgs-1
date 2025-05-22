@@ -1,51 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcode: 0.6.7 -> 0.6.9
-Date: Thu, 22 May 2025 22:25:59 +0000
-Message-ID: <409885.c2902742935@nixpkgs.nixlore.dev>
-In-Reply-To: <409885@nixpkgs.nixlore.dev>
-References: <409885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/manual/upgrading: update release number 24.11 -> 25.05
+Date: Thu, 22 May 2025 22:26:07 +0000
+Message-ID: <409931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409885#issuecomment-2902742935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #409929.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409885`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vectorcode
-- vectorcode.dist
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- vectorcode
-- vectorcode.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vectorcode
-- vectorcode.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vectorcode
-- vectorcode.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/409931
+base-commit: 85dd2f6acf7b4fa19c1bc1531349d55862c91a3d

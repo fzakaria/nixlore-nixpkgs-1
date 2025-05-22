@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scim2-models: 0.3.2 -> 0.3.3
-Date: Thu, 22 May 2025 11:53:38 +0000
-Message-ID: <409657.merged.1747914818@nixpkgs.nixlore.dev>
-In-Reply-To: <409657@nixpkgs.nixlore.dev>
-References: <409657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
+Date: Thu, 22 May 2025 11:53:43 +0000
+Message-ID: <409743.c2900941808@nixpkgs.nixlore.dev>
+In-Reply-To: <409743@nixpkgs.nixlore.dev>
+References: <409743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409657
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#issuecomment-2900941808
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882b1de854d4e8e9d627eb6054408e9ba8e71348.
+`nixosTests.fluent-bit` passes for me which contains a regression test for #395128  🥳

@@ -1,54 +1,87 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-cloud-iam: 2.18.3 -> 2.19.0
-Date: Thu, 22 May 2025 00:13:54 +0000
-Message-ID: <409586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-cloud-iam: refactor
+Date: Thu, 22 May 2025 00:13:55 +0000
+Message-ID: <409586.patch.ab393a21e4c0@nixpkgs.nixlore.dev>
+In-Reply-To: <409586@nixpkgs.nixlore.dev>
+References: <409586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586/commits/ab393a21e4c09fed7f95e534b7fe945b0b55fc47
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Build from github
-2. Switch to new repo location
-3. Add maintainer
-4. Configure `passthru.updateScript`
-5. Bump version via update script
-
-Tracking: #407693
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switched to new repo, building from github, set up passthru.updateScript, added maintainer.
+Not building due to old version not found in new repo.
 ---
+ .../google-cloud-iam/default.nix              | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409586
-base-commit: 93da65ede655736068698f9da6470ca9d1484861
+diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
+index f928680d3faf..5e55cb5199b3 100644
+--- a/pkgs/development/python-modules/google-cloud-iam/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  gitUpdater,
+   google-api-core,
+   google-auth,
+   grpc-google-iam-v1,
+@@ -11,7 +12,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
+ 
+@@ -20,14 +20,15 @@ buildPythonPackage rec {
+   version = "2.18.3";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "google_cloud_iam";
+-    inherit version;
+-    hash = "sha256-JlStzDhOHRigXFxO5V+MWxZcsjt0ECzNS8JV1ITFCnk=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "google-cloud-python";
++    tag = "google-cloud-iam-v${version}";
++    sha256 = "sha256-om/VLyv9jE64uEc0960MavzqAhBrLBvmLNeIFsniaAE=";
+   };
+ 
++  sourceRoot = "${src.name}/packages/google-cloud-iam";
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -55,11 +56,18 @@ buildPythonPackage rec {
+     "google.cloud.iam_credentials_v1"
+   ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "google-cloud-iam-v";
++  };
++
++  meta = {
+     description = "IAM Service Account Credentials API client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-iam";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-iam-v${version}/packages/google-cloud-iam/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ austinbutler ];
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/${src.tag}/packages/google-cloud-iam/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      austinbutler
++      sarahec
++    ];
+   };
+ }

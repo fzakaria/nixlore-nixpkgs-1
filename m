@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: Build the Darwin app bundle
-Date: Fri, 16 May 2025 08:06:49 +0000
-Message-ID: <353773.merged.1747382809@nixpkgs.nixlore.dev>
-In-Reply-To: <353773@nixpkgs.nixlore.dev>
-References: <353773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud*: build from source
+Date: Thu, 22 May 2025 08:20:44 +0000
+Message-ID: <354035.c2900336797@nixpkgs.nixlore.dev>
+In-Reply-To: <354035@nixpkgs.nixlore.dev>
+References: <354035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353773
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354035#issuecomment-2900336797
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5565725598820191b992a470dbb107da5d48bcf.
+So should we eventually also build all apps from the store from source? This would mean a lot of maintenance work and would slow down updates a lot.

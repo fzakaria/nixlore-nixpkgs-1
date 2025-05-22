@@ -1,52 +1,74 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.decoders: init at 1.0.0 with dependencies
-Date: Thu, 22 May 2025 04:44:00 +0000
-Message-ID: <409636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.cbor: init at 0.5
+Date: Thu, 22 May 2025 04:44:01 +0000
+Message-ID: <409636.patch.26a683a709a2@nixpkgs.nixlore.dev>
+In-Reply-To: <409636@nixpkgs.nixlore.dev>
+References: <409636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409636/commits/26a683a709a23b8d0705557f950aa5e6dd2951fa
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `ocaml-decoders` with all of its backends (separate packages in 1 commit, as they are intrinsically linked), as well as missing dependencies for 2 of the backends, `cbor` and `bencode`.
-
-Part of my work for https://github.com/ngi-nix/projects/issues/31, decoders-ezjsonm is a dependency of #Seppo
-
-Same as my other recent PR, I don't have much experience with OCaml, so please let me know if I've missed anything.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/cbor/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/cbor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409636
-base-commit: 637d900e333c7d2c95274a059459f5b4bcb6accd
+diff --git a/pkgs/development/ocaml-modules/cbor/default.nix b/pkgs/development/ocaml-modules/cbor/default.nix
+new file mode 100644
+index 000000000000..09287676de68
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/cbor/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildDunePackage,
++  fetchurl,
++  ocplib-endian,
++  yojson,
++}:
++
++buildDunePackage rec {
++  pname = "cbor";
++  version = "0.5";
++
++  minimalOCamlVersion = "4.07.0";
++
++  src = fetchurl {
++    url = "https://github.com/ygrek/ocaml-cbor/releases/download/${version}/ocaml-cbor-${version}.tar.gz";
++    hash = "sha256-4mpm/fv9X5uFRQO8XqBhOpxYwZreEtJ3exIwN6YulKM=";
++  };
++
++  propagatedBuildInputs = [
++    ocplib-endian
++  ];
++
++  doCheck = true;
++  checkInputs = [
++    yojson
++  ];
++
++  meta = {
++    description = "CBOR encoder/decoder (RFC 7049) - native OCaml implementation";
++    homepage = "https://github.com/ygrek/ocaml-cbor";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ infinidoge ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 27d54dfe05a4..8a2f719dca87 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -202,6 +202,8 @@ let
+           git-binary = pkgs.git;
+         };
+ 
++        cbor = callPackage ../development/ocaml-modules/cbor { };
++
+         cfstream = callPackage ../development/ocaml-modules/cfstream { };
+ 
+         chacha = callPackage ../development/ocaml-modules/chacha { };

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metabase: 0.54.1 -> 0.56.5
-Date: Mon, 12 May 2025 02:58:35 +0000
-Message-ID: <382687.c2870592541@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 22:35:14 +0000
+Message-ID: <382687.c2902755848@nixpkgs.nixlore.dev>
 In-Reply-To: <382687@nixpkgs.nixlore.dev>
 References: <382687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382687#issuecomment-2870592541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382687#issuecomment-2902755848
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,7 +31,7 @@ meta.homepage for metabase is: https://metabase.com
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.54.6 in filename of file in /nix/store/sdakdrkq5p5nwysaxdm9ds976ifr5wr5-metabase-0.54.6
+- found 0.54.9 in filename of file in /nix/store/hcyzv8nicmmpz7ndcpi37rh8ddg2i9nv-metabase-0.54.9
 
 ---
 
@@ -50,7 +50,7 @@ metabase
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/sdakdrkq5p5nwysaxdm9ds976ifr5wr5-metabase-0.54.6 \
+nix-store -r /nix/store/hcyzv8nicmmpz7ndcpi37rh8ddg2i9nv-metabase-0.54.9 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -62,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A metabase https://github.com/r-ryantm/nixpkgs/archive/24abb003f75e8df54b9ece9cfa771fc09bd80dbe.tar.gz
+nix-build -A metabase https://github.com/r-ryantm/nixpkgs/archive/4189d731618854575e2b6513d78034554cd34390.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/24abb003f75e8df54b9ece9cfa771fc09bd80dbe#metabase
+nix build github:r-ryantm/nixpkgs/4189d731618854575e2b6513d78034554cd34390#metabase
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sdakdrkq5p5nwysaxdm9ds976ifr5wr5-metabase-0.54.6
-ls -la /nix/store/sdakdrkq5p5nwysaxdm9ds976ifr5wr5-metabase-0.54.6/bin
+ls -la /nix/store/hcyzv8nicmmpz7ndcpi37rh8ddg2i9nv-metabase-0.54.9
+ls -la /nix/store/hcyzv8nicmmpz7ndcpi37rh8ddg2i9nv-metabase-0.54.9/bin
 ```
 ---
 

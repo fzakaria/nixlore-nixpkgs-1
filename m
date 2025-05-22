@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.50.0 -> 5.51.1
+Subject: [PATCH 0/1] [Backport release-25.05] yandex-music: 5.50.0 -> 5.51.1
 Date: Thu, 22 May 2025 12:10:01 +0000
-Message-ID: <409706.c2900999308@nixpkgs.nixlore.dev>
-In-Reply-To: <409706@nixpkgs.nixlore.dev>
-References: <409706@nixpkgs.nixlore.dev>
+Message-ID: <409751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409706#issuecomment-2900999308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409751
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409751
+Bot-based backport to `release-25.05`, triggered by a label in #409706.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409751
+base-commit: 031f393b527440d88264ecb88c16cb3a1fe153a0

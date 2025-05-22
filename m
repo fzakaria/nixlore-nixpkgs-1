@@ -1,41 +1,26 @@
-From: "re:fi.64" <hello@refi64.dev>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oha: Use system jemalloc
-Date: Thu, 22 May 2025 23:58:08 +0000
-Message-ID: <409964.patch.77c45ea139cd@nixpkgs.nixlore.dev>
-In-Reply-To: <409964@nixpkgs.nixlore.dev>
-References: <409964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
+Date: Thu, 22 May 2025 23:58:12 +0000
+Message-ID: <409877.c2902884254@nixpkgs.nixlore.dev>
+In-Reply-To: <409877@nixpkgs.nixlore.dev>
+References: <409877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409964/commits/77c45ea139cdc330f1dd651beee948060d33fcea
-X-GitHub-Login: refi64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409877#issuecomment-2902884254
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jemalloc-sys hardcodes the build system's pagesize (#202863), making it
-incompatible with systems that don't have the standard 4k page size
-(such as Asahi Linux).
----
- pkgs/by-name/oh/oha/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oh/oha/package.nix b/pkgs/by-name/oh/oha/package.nix
-index 20cadb0eff29..e0443aa161ab 100644
---- a/pkgs/by-name/oh/oha/package.nix
-+++ b/pkgs/by-name/oh/oha/package.nix
-@@ -5,6 +5,7 @@
-   stdenv,
-   pkg-config,
-   openssl,
-+  rust-jemalloc-sys,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     openssl
-+    rust-jemalloc-sys
-   ];
- 
-   # tests don't work inside the sandbox
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409877`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.wl-clipboard

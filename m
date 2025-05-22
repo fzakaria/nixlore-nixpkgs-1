@@ -1,49 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bind: make kubernetes passthru tests conditional on x86_64-linux
-Date: Thu, 22 May 2025 01:55:51 +0000
-Message-ID: <409609.patch.58071ef74072@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bind: remove globin from maintainers
+Date: Thu, 22 May 2025 01:55:52 +0000
+Message-ID: <409609.patch.547e5d48163c@nixpkgs.nixlore.dev>
 In-Reply-To: <409609@nixpkgs.nixlore.dev>
 References: <409609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409609/commits/58071ef74072f77355a06abc12a329075e60ff8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409609/commits/547e5d48163c3a0e3318c106913d3be62fce8047
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unbreaks `nix-build -A knot.tests --eval system aarch64-linux`.
+Added in 2019 but made no change since.
 
-(cherry picked from commit 7f5b661595acb758b20f768471714a7d2c97676e)
+(cherry picked from commit a3e38960d1b85fa1e0bff5e9eb0eb8ff6e63add0)
 ---
- pkgs/by-name/bi/bind/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/bi/bind/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index 0d518a160cb1..ede0e139e35d 100644
+index ede0e139e35d..f969a14feaef 100644
 --- a/pkgs/by-name/bi/bind/package.nix
 +++ b/pkgs/by-name/bi/bind/package.nix
-@@ -136,13 +136,16 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+@@ -163,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://downloads.isc.org/isc/bind9/cur/${lib.versions.majorMinor finalAttrs.version}/doc/arm/html/notes.html#notes-for-bind-${
+       lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+     }";
+-    maintainers = with maintainers; [ globin ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
  
-   passthru = {
--    tests = {
--      withCheck = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
--      inherit (nixosTests) bind;
--      prometheus-exporter = nixosTests.prometheus-exporters.bind;
--      kubernetes-dns-single-node = nixosTests.kubernetes.dns-single-node;
--      kubernetes-dns-multi-node = nixosTests.kubernetes.dns-multi-node;
--    };
-+    tests =
-+      {
-+        withCheck = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
-+        inherit (nixosTests) bind;
-+        prometheus-exporter = nixosTests.prometheus-exporters.bind;
-+      }
-+      // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
-+        kubernetes-dns-single-node = nixosTests.kubernetes.dns-single-node;
-+        kubernetes-dns-multi-node = nixosTests.kubernetes.dns-multi-node;
-+      };
- 
-     updateScript = gitUpdater {
-       # No nicer place to find latest stable release.
+     outputsToInstall = [

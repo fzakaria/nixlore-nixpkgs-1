@@ -1,22 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tracerite: add missing dep
-Date: Thu, 22 May 2025 01:47:06 +0000
-Message-ID: <409605.rc2101464326@nixpkgs.nixlore.dev>
-In-Reply-To: <409605.patch.5fe8749c5151@nixpkgs.nixlore.dev>
-References: <409605@nixpkgs.nixlore.dev> <409605.patch.5fe8749c5151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] freecad: 1.0.0 -> 1.0.1, adopt, clean up
+Date: Thu, 22 May 2025 01:48:48 +0000
+Message-ID: <409606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409605#discussion_r2101464326
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409606
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tracerite/default.nix b/pkgs/development/python-modules/tracerite/default.nix
-> @@ -24,7 +25,10 @@ buildPythonPackage rec {
->  
->    nativeBuildInputs = [ setuptools-scm ];
+Bot-based backport to `release-25.05`, triggered by a label in #408873.
 
-```suggestion
-  build-system = [ setuptools-scm ];
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409606
+base-commit: a289e66c76627c60ed2c8f69bf57121eadcdea84

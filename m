@@ -1,15 +1,27 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "VAWVAW" <VAWVAW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Tue, 20 May 2025 17:15:50 +0000
-Message-ID: <354755.c2895246569@nixpkgs.nixlore.dev>
-In-Reply-To: <354755@nixpkgs.nixlore.dev>
-References: <354755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
+Date: Thu, 22 May 2025 18:24:30 +0000
+Message-ID: <355025.rc2103167486@nixpkgs.nixlore.dev>
+In-Reply-To: <355025.rc1942188247@nixpkgs.nixlore.dev>
+References: <355025@nixpkgs.nixlore.dev> <355025.rc1942188247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-2895246569
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#discussion_r2103167486
+X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for review/merge 👀 I someone has an idea towards a different approach, I'm open as well.
+> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
+> @@ -0,0 +1,467 @@
+> [...]
+> +            Restart = "on-failure";
+> +            RestartSec = "30s";
+> +            RestrictRealtime = true;
+> +            RestrictSUIDSGID = true;
+> +            SystemCallArchitectures = "native";
+> +            SystemCallErrorNumber = "EPERM";
+> +            SystemCallFilter = [ "@system-service" ];
+> +            UMask = 27;
+
+`systemd.exec(5)` just mentions it being interpreted as octal and nothing about leading zeros being required.

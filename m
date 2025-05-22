@@ -1,48 +1,74 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyrender: use llvmpipeHook
-Date: Thu, 22 May 2025 01:28:01 +0000
-Message-ID: <409603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyrender: use llvmpipeHook
+Date: Thu, 22 May 2025 01:28:02 +0000
+Message-ID: <409603.patch.f443d8a56e90@nixpkgs.nixlore.dev>
+In-Reply-To: <409603@nixpkgs.nixlore.dev>
+References: <409603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409603/commits/f443d8a56e90484f375acd7a1192167c46ae9bbc
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Didn't know about this one, pretty neat!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyrender/default.nix            | 14 +++++++++++---
+ pkgs/top-level/python-packages.nix                 |  4 +++-
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409603
-base-commit: 77513468bf3a492222ec9f18034e5f71ce57042a
+diff --git a/pkgs/development/python-modules/pyrender/default.nix b/pkgs/development/python-modules/pyrender/default.nix
+index 1399a21b6fdb..04bbda7aa8ef 100644
+--- a/pkgs/development/python-modules/pyrender/default.nix
++++ b/pkgs/development/python-modules/pyrender/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
+@@ -16,6 +17,7 @@
+   six,
+   trimesh,
+   pytestCheckHook,
++  mesa,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -77,10 +79,16 @@ buildPythonPackage rec {
+ 
+   env.PYOPENGL_PLATFORM = "egl"; # enables headless rendering during check
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs =
++    [
++      pytestCheckHook
++    ]
++    ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
++      mesa.llvmpipeHook
++    ];
+ 
+-  disabledTestPaths = [
+-    # does not work inside sandbox, no GPU
++  disabledTestPaths = lib.optionals (!lib.meta.availableOn stdenv.hostPlatform mesa.llvmpipeHook) [
++    # requires opengl context
+     "tests/unit/test_offscreen.py"
+   ];
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c535be56dcdf..d81d719e9e4d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13290,7 +13290,9 @@ self: super: with self; {
+ 
+   pyregion = callPackage ../development/python-modules/pyregion { };
+ 
+-  pyrender = callPackage ../development/python-modules/pyrender { };
++  pyrender = callPackage ../development/python-modules/pyrender {
++    inherit (pkgs) mesa;
++  };
+ 
+   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
+ 

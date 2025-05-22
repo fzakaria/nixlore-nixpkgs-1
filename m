@@ -1,28 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadowsocks: add `package` option
-Date: Thu, 22 May 2025 18:04:37 +0000
-Message-ID: <407592.rc2103129723@nixpkgs.nixlore.dev>
-In-Reply-To: <407592.patch.ea143853351c@nixpkgs.nixlore.dev>
-References: <407592@nixpkgs.nixlore.dev> <407592.patch.ea143853351c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.labelbox: 6.6.0 -> 6.10.0
+Date: Thu, 22 May 2025 18:14:14 +0000
+Message-ID: <407797.c2902151692@nixpkgs.nixlore.dev>
+In-Reply-To: <407797@nixpkgs.nixlore.dev>
+References: <407797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407592#discussion_r2103129723
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407797#issuecomment-2902151692
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-> @@ -48,14 +64,27 @@ in
->          '';
->        };
->  
-> +      package = mkPackageOption pkgs "Shadowsocks" {
-> +        default = "shadowsocks-libev";
-> +        example = "services.shadowsocks.package = pkgs.shadowsocks-libev";
-> +        extraDescription = "Shadowsocks implementation package to use.";
+> Why does this target `python-updates`? The rebuild amount seems minimal.
 
-Does `mkPackageOption` not accept `description`?
-```suggestion
-        description = "Shadowsocks implementation package to use.";
-```
+Thank you. Moved to `master`.

@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.50.0 -> 0.51.0
-Date: Thu, 22 May 2025 16:35:45 +0000
-Message-ID: <409764.merged.1747931745@nixpkgs.nixlore.dev>
-In-Reply-To: <409764@nixpkgs.nixlore.dev>
-References: <409764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glitchtip: 4.2.10 -> 5.0.1
+Date: Thu, 22 May 2025 16:35:46 +0000
+Message-ID: <409813.r2861901092@nixpkgs.nixlore.dev>
+In-Reply-To: <409813@nixpkgs.nixlore.dev>
+References: <409813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409764
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813#pullrequestreview-2861901092
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ca37052148ae20033d5b05b3946ba89952e9501.
+Approved.
+
+diff lgtm, didn't test
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>

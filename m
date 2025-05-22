@@ -1,51 +1,31 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-testutils: 1.6.0 -> 1.6.4
+Subject: [PATCH 2/7] mask: use tag in fetchFromGitHub
 Date: Thu, 22 May 2025 22:57:32 +0000
-Message-ID: <409941.patch.be67d3f77dde@nixpkgs.nixlore.dev>
-In-Reply-To: <409941@nixpkgs.nixlore.dev>
-References: <409941@nixpkgs.nixlore.dev>
+Message-ID: <409942.patch.d8937c1e0155@nixpkgs.nixlore.dev>
+In-Reply-To: <409942@nixpkgs.nixlore.dev>
+References: <409942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409941/commits/be67d3f77dde3ab95428de3a18d975b7045d6a73
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942/commits/d8937c1e01550c9c69e84284411680a29ccb9da6
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/googleapis/python-test-utils/releases/tag/v1.6.4
-
-diff: https://github.com/googleapis/python-test-utils/compare/v1.6.0...v1.6.4
 ---
- .../python-modules/google-cloud-testutils/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mask/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-index e1f04575aaf1..7f22b14d12d3 100644
---- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-testutils";
--  version = "1.6.0";
-+  version = "1.6.4";
-   pyproject = true;
- 
+diff --git a/pkgs/by-name/ma/mask/package.nix b/pkgs/by-name/ma/mask/package.nix
+index 9cfff96a47e5..667d1b0f611b 100644
+--- a/pkgs/by-name/ma/mask/package.nix
++++ b/pkgs/by-name/ma/mask/package.nix
+@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-test-utils";
-     tag = "v${version}";
--    hash = "sha256-WxEFtYiWSl9ZmaduucdVpiCb2SUEVwUdY8jG8GHni7M=";
-+    hash = "sha256-VTu/ElWZrSUrUBrfLPTBV4PMSQCRAyF9Ka7jKEqVzLk=";
+     owner = "jacobdeichert";
+     repo = "mask";
+-    rev = "mask/${finalAttrs.version}";
++    tag = "mask/${finalAttrs.version}";
+     hash = "sha256-xGD23pso5iS+9dmfTMNtR6YqUqKnzJTzMl+OnRGpL3g=";
    };
  
-   build-system = [ setuptools ];
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     description = "System test utilities for google-cloud-python";
-     mainProgram = "lower-bound-checker";
-     homepage = "https://github.com/googleapis/python-test-utils";
--    changelog = "https://github.com/googleapis/python-test-utils/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/python-test-utils/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
-   };

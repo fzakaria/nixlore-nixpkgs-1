@@ -1,17 +1,15 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: yandex-music
-Date: Thu, 22 May 2025 08:29:33 +0000
-Message-ID: <401199.c2900359433@nixpkgs.nixlore.dev>
-In-Reply-To: <401199@nixpkgs.nixlore.dev>
-References: <401199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
+Date: Thu, 22 May 2025 09:43:49 +0000
+Message-ID: <401274.c2900578207@nixpkgs.nixlore.dev>
+In-Reply-To: <401274@nixpkgs.nixlore.dev>
+References: <401274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401199#issuecomment-2900359433
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#issuecomment-2900578207
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, it is. Trying to deal with author.
-
-I've added my own two cents on how the upstream could avoid stuff like that cropping up in the future to the issue you added on the yandex-music repo; hope this helps
+I am in favor of merging this PR before #384974 so that my PR does not contain an update and only consist of rebuilding the same tag from source

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wash-cli: 0.29.2 -> 0.39.0
-Date: Thu, 22 May 2025 07:53:56 +0000
-Message-ID: <408974.merged.1747900436@nixpkgs.nixlore.dev>
-In-Reply-To: <408974@nixpkgs.nixlore.dev>
-References: <408974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tigervnc: 1.14.0 -> 1.15.0, also use `tag` / `hash` / `finalAttrs`
+Date: Thu, 22 May 2025 07:53:57 +0000
+Message-ID: <409035.rc2101892721@nixpkgs.nixlore.dev>
+In-Reply-To: <409035.rc2101382342@nixpkgs.nixlore.dev>
+References: <409035@nixpkgs.nixlore.dev> <409035.rc2101382342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408974
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409035#discussion_r2101892721
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8ee1923a96b98574b7ea501593d91ab400ff31.
+> diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
+> @@ -25,25 +24,17 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "TigerVNC";
+>      repo = "tigervnc";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-TgVV/4MRsQHYKpDf9L5eHMLVpdwvNy1KPDIe7xMlQ9o=";
+> +    tag = "v${finalAttrs.version}";
+> +    sha256 = "sha256-ZuuvRJe/lAqULWObPxGHVJrDPCTK4IVSqX0K1rWOctw=";
+
+You're right, @Defelo !  Done and branch got updated.

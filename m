@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/gtklock: init
-Date: Thu, 22 May 2025 05:20:26 +0000
-Message-ID: <409633.merged.1747891226@nixpkgs.nixlore.dev>
-In-Reply-To: <409633@nixpkgs.nixlore.dev>
-References: <409633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sing-box: clean up
+Date: Thu, 22 May 2025 05:23:54 +0000
+Message-ID: <409639.r2859810522@nixpkgs.nixlore.dev>
+In-Reply-To: <409639@nixpkgs.nixlore.dev>
+References: <409639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409639#pullrequestreview-2859810522
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e711955b96d7dcee900a2331641b0a7f434b9d4b.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

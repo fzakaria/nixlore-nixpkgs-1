@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lm_sensors: fix build, split outputs, modernize and remove perl from library closure
-Date: Thu, 22 May 2025 06:41:05 +0000
-Message-ID: <373242.c2900090794@nixpkgs.nixlore.dev>
-In-Reply-To: <373242@nixpkgs.nixlore.dev>
-References: <373242@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: chicken-posix-extras from ugarit
+Date: Thu, 22 May 2025 11:44:51 +0000
+Message-ID: <373347.closed.1747914291@nixpkgs.nixlore.dev>
+In-Reply-To: <373347@nixpkgs.nixlore.dev>
+References: <373347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373242#issuecomment-2900090794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373347
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/lm-sensor-config-in-25-05/64586/3
+Closed.

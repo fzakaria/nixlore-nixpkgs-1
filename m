@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/release-notes-2505: fix table formatting for system.build
+Subject: [PATCH 1/1] nixos/doc/release-notes-2505: fix table formatting for `system.build`
 Date: Thu, 22 May 2025 22:25:10 +0000
-Message-ID: <409922.c2902741241@nixpkgs.nixlore.dev>
-In-Reply-To: <409922@nixpkgs.nixlore.dev>
-References: <409922@nixpkgs.nixlore.dev>
+Message-ID: <409930.patch.131205f2f9db@nixpkgs.nixlore.dev>
+In-Reply-To: <409930@nixpkgs.nixlore.dev>
+References: <409930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409922#issuecomment-2902741241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409930/commits/131205f2f9db4c55173eb77fb3dd2d6e3ff0fd6a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409930
+(cherry picked from commit cce58bb9599b08a9175a4da44056187fc12cc6f1)
+---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index dc085e6404bc..f81056a1024a 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -450,7 +450,7 @@ Alongside many enhancements to NixOS modules and general system improvements, th
+   Names are now known at evaluation time and customizable via the new options `image.baseName`, `image.extension`, `image.fileName` and `image.filePath` with the latter returning a path relative to the derivations out path (e.g. `iso/${image.fileName` for iso images).
+ 
+   | `system.build` Option    | Old Filename                                               | New Filename                                                    |
+-  |--------------------------+------------------------------------------------------------+-----------------------------------------------------------------|
++  | ------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------------|
+   | amazonImage              | nixos-amazon-image-25.05pre-git-x86_64-linux.vhd           | nixos-image-amazon-25.05pre-git-x86_64-linux.vhd                |
+   | azureImage               | disk.vhd                                                   | nixos-image-azure-25.05pre-git-x86_64-linux.vhd                 |
+   | digitalOceanImage        | nixos.qcow2.gz                                             | nixos-image-digital-ocean-25.05pre-git-x86_64-linux.qcow2.gz    |

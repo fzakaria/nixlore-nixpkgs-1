@@ -1,42 +1,54 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nicodemus26" <nicodemus26@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-iam: 2.18.3 -> 2.19.0
-Date: Thu, 22 May 2025 00:13:56 +0000
-Message-ID: <409586.patch.5b53db3dba24@nixpkgs.nixlore.dev>
-In-Reply-To: <409586@nixpkgs.nixlore.dev>
-References: <409586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] niimprint: init at 0.1.0
+Date: Thu, 22 May 2025 00:26:16 +0000
+Message-ID: <409562.rc2101395272@nixpkgs.nixlore.dev>
+In-Reply-To: <409562.rc2101269573@nixpkgs.nixlore.dev>
+References: <409562@nixpkgs.nixlore.dev> <409562.rc2101269573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586/commits/5b53db3dba24641cb8a5ab23ff2c5355967471e2
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409562#discussion_r2101395272
+X-GitHub-Login: nicodemus26
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/googleapis/google-cloud-python/releases/tag/google-cloud-iam-v2.19.0
+> diff --git a/pkgs/applications/printing/niimprint/default.nix b/pkgs/applications/printing/niimprint/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, python3
+> +, fetchFromGitHub
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
+> +  pname = "niimprint";
+> +  version = "0.1.0"; # Keep in sync with pyproject.toml
+> +
 
-diff: https://github.com/googleapis/google-cloud-python/compare/google-cloud-iam-v2.18.3...google-cloud-iam-v2.19.0
----
- pkgs/development/python-modules/google-cloud-iam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This causes a build error:
+```
+nix-build . -A pkgs.niimprint
+error:
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at /home/nicodemus/src/nixpkgs/lib/customisation.nix:306:7:
+          305|     if missingArgs == { } then
+          306|       makeOverridable f allArgs
+             |       ^
+          307|     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
-index 5e55cb5199b3..803aede8a80b 100644
---- a/pkgs/development/python-modules/google-cloud-iam/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iam";
--  version = "2.18.3";
-+  version = "2.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-iam-v${version}";
--    sha256 = "sha256-om/VLyv9jE64uEc0960MavzqAhBrLBvmLNeIFsniaAE=";
-+    hash = "sha256-E1LISOLQcXqUMTTPLR+lwkR6gF1fuGGB44j38cIK/Z4=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-cloud-iam";
+       … while evaluating a branch condition
+         at /home/nicodemus/src/nixpkgs/lib/customisation.nix:173:7:
+          172|       in
+          173|       if isAttrs result then
+             |       ^
+          174|         result
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: assertion '((pyproject != null) -> (format == null))' failed
+       at /home/nicodemus/src/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:218:9:
+          217|       format' =
+          218|         assert (pyproject != null) -> (format == null);
+             |         ^
+          219|         if pyproject != null then
+
+```

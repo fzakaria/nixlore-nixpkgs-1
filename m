@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: update meta.homepage
-Date: Thu, 22 May 2025 13:30:06 +0000
-Message-ID: <409767.c2901238964@nixpkgs.nixlore.dev>
-In-Reply-To: <409767@nixpkgs.nixlore.dev>
-References: <409767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2025-04-18 -> 0-unstable-2025-05-16
+Date: Thu, 22 May 2025 13:30:25 +0000
+Message-ID: <409722.r2861246109@nixpkgs.nixlore.dev>
+In-Reply-To: <409722@nixpkgs.nixlore.dev>
+References: <409722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409767#issuecomment-2901238964
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409722#pullrequestreview-2861246109
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @leonardoce @kashw2
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

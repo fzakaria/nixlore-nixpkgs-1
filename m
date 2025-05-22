@@ -1,39 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ax-platform: 0.5.0 -> 1.0.0
-Date: Thu, 22 May 2025 17:45:16 +0000
-Message-ID: <409735.c2902067742@nixpkgs.nixlore.dev>
-In-Reply-To: <409735@nixpkgs.nixlore.dev>
-References: <409735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [DO NOT MERGE]nixosTests.limine: change to secureboot (not camel case)
+Date: Thu, 22 May 2025 17:48:17 +0000
+Message-ID: <409834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409735#issuecomment-2902067742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409834
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+just for testing, this test has been failing on Gihub action
+with a qemu assertion failure, not sure why
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15192229792
 
-Command: `nixpkgs-review pr 409735`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
+I am trying to figure out why
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/409834
+base-commit: 89abf8819fd4510c4fed1f33e3f91bd07472d963

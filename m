@@ -1,19 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.decoders: init at 1.0.0 with dependencies
-Date: Thu, 22 May 2025 13:38:55 +0000
-Message-ID: <409636.r2861279505@nixpkgs.nixlore.dev>
-In-Reply-To: <409636@nixpkgs.nixlore.dev>
-References: <409636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-05-11 -> 0-nightly-2025-05-22
+Date: Thu, 22 May 2025 13:40:11 +0000
+Message-ID: <409660.r2861284589@nixpkgs.nixlore.dev>
+In-Reply-To: <409660@nixpkgs.nixlore.dev>
+References: <409660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409636#pullrequestreview-2861279505
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409660#pullrequestreview-2861284589
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Don't have much experiene in OCaml packages either, but this LGTM
+Tested on a couple SWFs, LGTM.
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruffle
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

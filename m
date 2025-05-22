@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 1.0.24 -> 1.1.2
-Date: Thu, 22 May 2025 10:24:51 +0000
-Message-ID: <409667.c2900697322@nixpkgs.nixlore.dev>
-In-Reply-To: <409667@nixpkgs.nixlore.dev>
-References: <409667@nixpkgs.nixlore.dev>
+Subject: Re: whisper-cpp: segfault on initializing (any?) backend due to no backends being present
+Date: Thu, 22 May 2025 10:25:11 +0000
+Message-ID: <409684.c2900698212@nixpkgs.nixlore.dev>
+In-Reply-To: <409684@nixpkgs.nixlore.dev>
+References: <409684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409667#issuecomment-2900697322
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409684#issuecomment-2900698212
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+And that's our real culprit: https://github.com/ggml-org/whisper.cpp/commit/21d890d53441a08e36992b0f68221f38b715789d
+
+Reverting this commit on top of v1.7.5 seems to produce a working binary. Perhaps this is an upstream issue, after all.

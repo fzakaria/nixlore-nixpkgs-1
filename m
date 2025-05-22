@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okta-aws-cli: 2.4.1 -> 2.5.0
-Date: Thu, 22 May 2025 19:57:47 +0000
-Message-ID: <409872.patch.a8625af10c35@nixpkgs.nixlore.dev>
-In-Reply-To: <409872@nixpkgs.nixlore.dev>
-References: <409872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ci/eval: cleanups, make slightly faster
+Date: Thu, 22 May 2025 19:58:54 +0000
+Message-ID: <409873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409872/commits/a8625af10c3505b5222573e6403bf64a8babc98e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409873
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okta-aws-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While working on some bigger changes for the eval workflow, I came across some possible small improvements that make the code better to maintain / extend and save 8s, which were spent for plain text parsing with jq.
 
-diff --git a/pkgs/by-name/ok/okta-aws-cli/package.nix b/pkgs/by-name/ok/okta-aws-cli/package.nix
-index 10a9d4ea348c..45276e8facb0 100644
---- a/pkgs/by-name/ok/okta-aws-cli/package.nix
-+++ b/pkgs/by-name/ok/okta-aws-cli/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule rec {
-   pname = "okta-aws-cli";
--  version = "2.4.1";
-+  version = "2.5.0";
- 
-   subPackages = [ "cmd/okta-aws-cli" ];
- 
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     owner = "okta";
-     repo = "okta-aws-cli";
-     rev = "v${version}";
--    sha256 = "sha256-4S7pXPdHUgMNg+3bCsalEH9m9Hl15mX9IEl2eBqIWqA=";
-+    sha256 = "sha256-IGecHT/JVKsaHG9OtPTOlu+ZCDbnqf1h3s4SI7+8oT8=";
-   };
- 
-   vendorHash = "sha256-MnK0zCwPOTzsPrkULEYwnmIBmVrPiwK2yDr3tqVHHRY=";
+The process job is expected to fail in this PR, because the storage layout of the `intermediate-*` artifacts has been changed. Thus, this will only start passing when it compares against an updated target branch.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409873
+base-commit: 202e21508103c69a8cc488484e0b9843e800922f

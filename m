@@ -1,33 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-conduit: 0.9.0 -> 0.10.3
-Date: Thu, 22 May 2025 23:07:45 +0000
-Message-ID: <409425.c2902821979@nixpkgs.nixlore.dev>
-In-Reply-To: <409425@nixpkgs.nixlore.dev>
-References: <409425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rl2511: update allowVariants entry
+Date: Thu, 22 May 2025 23:55:03 +0000
+Message-ID: <409484.merged.1747958103@nixpkgs.nixlore.dev>
+In-Reply-To: <409484@nixpkgs.nixlore.dev>
+References: <409484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409425#issuecomment-2902821979
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409484
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Additional note, this will probably break surrealdb, but a new major release is almost there, which will probably upgrade the rocksdb, so I think that should be fine.
-> 
-> I don't know other rocksdb dependents so well, first time doing a major upgrade on that, let's see how things go down in practice.
-
-Build surrealdb work on my side.
-
-```
-bin/surreal --version
-SurrealDB command-line interface and server 2.3.2 for linux on x86_64
-```
-
-Also you can see other builds.
-
-And zstd build is ok too.
-
-```
-bin/zstd --version 
-*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
-```
+Merged into master as fe51d34885f7b5e3e7b59572796e1bcb427eccb1.

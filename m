@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bazel: add libz as buildInput for darwin
-Date: Thu, 22 May 2025 11:38:25 +0000
-Message-ID: <408397.c2900900215@nixpkgs.nixlore.dev>
-In-Reply-To: <408397@nixpkgs.nixlore.dev>
-References: <408397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i18n: Add charset related settings
+Date: Thu, 22 May 2025 14:15:18 +0000
+Message-ID: <408307.c2901393329@nixpkgs.nixlore.dev>
+In-Reply-To: <408307@nixpkgs.nixlore.dev>
+References: <408307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408397#issuecomment-2900900215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408307#issuecomment-2901393329
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409731
+> > Needs a changelog entry (i18n.extraLocales usage changed).
+
+The `i18n.extraLocales` setting is a completely new setting for this NixOS release, so the fact the details of it's usage were changed after a period of <month it was available in `nixos-unstable` doesn't justify editing that changelog line.

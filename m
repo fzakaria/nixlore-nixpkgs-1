@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vfblib: 0.9.2 -> 0.9.4
-Date: Thu, 22 May 2025 17:26:03 +0000
-Message-ID: <409828.patch.29bb947d940e@nixpkgs.nixlore.dev>
-In-Reply-To: <409828@nixpkgs.nixlore.dev>
-References: <409828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: Re-add special handling of LANGUAGE
+Date: Thu, 22 May 2025 17:28:58 +0000
+Message-ID: <409777.rc2103074721@nixpkgs.nixlore.dev>
+In-Reply-To: <409777.rc2102719092@nixpkgs.nixlore.dev>
+References: <409777@nixpkgs.nixlore.dev> <409777.rc2102719092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409828/commits/29bb947d940e0710f67949a5643c60985395ba37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409777#discussion_r2103074721
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vfblib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+> @@ -92,6 +94,14 @@ in
+> [...]
+> +
+> +          Note that if a `LANGUAGE` key is used in this option, it is ignored
+> +          when computing the locales required to be installed, because the
+> +          possible values of this key are more diverse and flexible then the
+> +          others. See also:
+> +
+> +          - https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html
+> +          - https://www.gnu.org/software/gettext/manual/html_node/Charset-conversion.html
 
-diff --git a/pkgs/development/python-modules/vfblib/default.nix b/pkgs/development/python-modules/vfblib/default.nix
-index 4a88c543569b..b59bdc5e1387 100644
---- a/pkgs/development/python-modules/vfblib/default.nix
-+++ b/pkgs/development/python-modules/vfblib/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "vfblib";
--  version = "0.9.2";
-+  version = "0.9.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LucasFonts";
-     repo = "vfbLib";
-     rev = "v${version}";
--    hash = "sha256-kXuaxdGj2dcenZ4SfRBiDjcLzA3Ehb25T7bKk4dXK9g=";
-+    hash = "sha256-D5dMjRjgi+4JQbtRc7RNMKG1CXRr2wsHa4pFPhEO6fY=";
-   };
- 
-   build-system = [
+The first one is good since it gives insight into why LANGUAGE is filtered here. I don’t think the second one is useful, since it seems somewhat obvious that if you want a specific encoding for gettext, you should have a locale in that encoding installed.

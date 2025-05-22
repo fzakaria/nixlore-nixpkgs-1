@@ -1,15 +1,27 @@
-From: "ngn999" <ngn999@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.186.9 -> 0.187.6
-Date: Thu, 22 May 2025 12:25:22 +0000
-Message-ID: <409539.c2901041751@nixpkgs.nixlore.dev>
-In-Reply-To: <409539@nixpkgs.nixlore.dev>
-References: <409539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deutex: init at 5.2.3
+Date: Thu, 22 May 2025 12:25:37 +0000
+Message-ID: <409483.rc2102432776@nixpkgs.nixlore.dev>
+In-Reply-To: <409483.rc2101531934@nixpkgs.nixlore.dev>
+References: <409483@nixpkgs.nixlore.dev> <409483.rc2101531934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409539#issuecomment-2901041751
-X-GitHub-Login: ngn999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409483#discussion_r2102432776
+X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it's 0.187.5.
+> diff --git a/pkgs/by-name/de/deutex/package.nix b/pkgs/by-name/de/deutex/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "deutex";
+> +  version = "5.2.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Doom-Utils";
+> +    repo = "deutex";
+> +    tag = "v5.2.3";
+
+This is probably a good idea to minimize the chance of mistaken mismatches, thanks for suggesting it. Change made.

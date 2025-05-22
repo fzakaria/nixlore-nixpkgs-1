@@ -1,15 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: q2pro: fails to create SDL window
-Date: Thu, 22 May 2025 16:27:59 +0000
-Message-ID: <407056.c2901859410@nixpkgs.nixlore.dev>
-In-Reply-To: <407056@nixpkgs.nixlore.dev>
-References: <407056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.4 -> 20.1.5
+Date: Thu, 22 May 2025 16:34:40 +0000
+Message-ID: <407294.c2901878252@nixpkgs.nixlore.dev>
+In-Reply-To: <407294@nixpkgs.nixlore.dev>
+References: <407294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407056#issuecomment-2901859410
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407294#issuecomment-2901878252
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be fixed by https://github.com/NixOS/nixpkgs/pull/409525
+Backporting to 25.05 since it should have the latest LLVM 20.

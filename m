@@ -1,17 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.7.0 -> 4.8.0
-Date: Thu, 22 May 2025 06:09:41 +0000
-Message-ID: <409531.r2859900957@nixpkgs.nixlore.dev>
-In-Reply-To: <409531@nixpkgs.nixlore.dev>
-References: <409531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/meilisearch: use meilisearch_1_11 for stateVersion below 25.05
+Date: Thu, 22 May 2025 06:12:18 +0000
+Message-ID: <409336.c2900034069@nixpkgs.nixlore.dev>
+In-Reply-To: <409336@nixpkgs.nixlore.dev>
+References: <409336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409531#pullrequestreview-2859900957
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409336#issuecomment-2900034069
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+@happysalada I've added a note about when 1.11 will be removed and also a warning to the module.

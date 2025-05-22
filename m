@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_23: 1.23.8 -> 1.23.9
-Date: Thu, 22 May 2025 11:38:42 +0000
-Message-ID: <404776.c2900901018@nixpkgs.nixlore.dev>
-In-Reply-To: <404776@nixpkgs.nixlore.dev>
-References: <404776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uxsim: 1.7.2 -> 1.7.6
+Date: Thu, 22 May 2025 17:36:33 +0000
+Message-ID: <404742.c2902047974@nixpkgs.nixlore.dev>
+In-Reply-To: <404742@nixpkgs.nixlore.dev>
+References: <404742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404776#issuecomment-2900901018
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404742#issuecomment-2902047974
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where would we get this information? Best to ask in the Matrix channel?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can ask in https://matrix.to/#/#staging:nixos.org
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2387

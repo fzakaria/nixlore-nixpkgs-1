@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/meilisearch: use meilisearch_1_11 for stateVersion below 25.05
-Date: Thu, 22 May 2025 06:12:18 +0000
-Message-ID: <409336.c2900034069@nixpkgs.nixlore.dev>
-In-Reply-To: <409336@nixpkgs.nixlore.dev>
-References: <409336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ocamlPackages.readline: 0.1 -> 0.2
+Date: Thu, 22 May 2025 06:22:39 +0000
+Message-ID: <409391.merged.1747894959@nixpkgs.nixlore.dev>
+In-Reply-To: <409391@nixpkgs.nixlore.dev>
+References: <409391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409336#issuecomment-2900034069
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409391
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada I've added a note about when 1.11 will be removed and also a warning to the module.
+Merged into release-25.05 as f99963cbfd5e19477f8a6ede0127aa285290a9d0.

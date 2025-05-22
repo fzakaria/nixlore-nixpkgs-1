@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.{lix_2_92,lix_2_93,git}.lix: fix building on darwin
-Date: Thu, 22 May 2025 11:27:50 +0000
-Message-ID: <408251.c2900873665@nixpkgs.nixlore.dev>
-In-Reply-To: <408251@nixpkgs.nixlore.dev>
-References: <408251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bazel: add libz as buildInput for darwin
+Date: Thu, 22 May 2025 11:37:49 +0000
+Message-ID: <408397.merged.1747913869@nixpkgs.nixlore.dev>
+In-Reply-To: <408397@nixpkgs.nixlore.dev>
+References: <408397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408251#issuecomment-2900873665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408397
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #409726
+Merged into master as 1696381b744eda6b2f0f145c827ce0f8a0e35422.

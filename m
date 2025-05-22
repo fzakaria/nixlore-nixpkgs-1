@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv #2
-Date: Thu, 22 May 2025 15:22:27 +0000
-Message-ID: <407301.c2901649297@nixpkgs.nixlore.dev>
-In-Reply-To: <407301@nixpkgs.nixlore.dev>
-References: <407301@nixpkgs.nixlore.dev>
+Subject: Re: q2pro: fails to create SDL window
+Date: Thu, 22 May 2025 16:27:59 +0000
+Message-ID: <407056.c2901859410@nixpkgs.nixlore.dev>
+In-Reply-To: <407056@nixpkgs.nixlore.dev>
+References: <407056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407301#issuecomment-2901649297
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407056#issuecomment-2901859410
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the failure I am talking about it is not cross-compiling uutils-coreutils, but cross compiling *with* (native, at build time) uutils-coreutils.
+This will be fixed by https://github.com/NixOS/nixpkgs/pull/409525

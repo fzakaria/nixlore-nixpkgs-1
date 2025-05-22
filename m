@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] velocity: make Nix register dependencies of native libraries
-Date: Thu, 22 May 2025 11:26:20 +0000
-Message-ID: <409002.merged.1747913180@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 11:27:03 +0000
+Message-ID: <409002.c2900871638@nixpkgs.nixlore.dev>
 In-Reply-To: <409002@nixpkgs.nixlore.dev>
 References: <409002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409002
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409002#issuecomment-2900871638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51ec34bc87c5dceecad2bb95aec350fbf78d3d15.
+Git push to origin failed for release-25.05 with exitcode 1

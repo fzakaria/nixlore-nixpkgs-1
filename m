@@ -1,26 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wesnoth: 1.18.4 -> 1.18.5
-Date: Thu, 22 May 2025 08:31:46 +0000
-Message-ID: <409664.c2900364917@nixpkgs.nixlore.dev>
-In-Reply-To: <409664@nixpkgs.nixlore.dev>
-References: <409664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaak: added darwin support; fix version
+Date: Thu, 22 May 2025 08:31:57 +0000
+Message-ID: <409672.c2900365360@nixpkgs.nixlore.dev>
+In-Reply-To: <409672@nixpkgs.nixlore.dev>
+References: <409672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409664#issuecomment-2900364917
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409672#issuecomment-2900365360
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409664`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth (wesnoth-dev)
+- now the version properly shows in Settings
+- i think patching out the update plugin would make sense, but that's for a follow-up PR

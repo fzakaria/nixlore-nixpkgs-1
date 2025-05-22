@@ -1,47 +1,58 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbarlua: init at unstable-2024-08-12
-Date: Thu, 22 May 2025 02:37:29 +0000
-Message-ID: <409620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbarlua: init at unstable-2024-08-12
+Date: Thu, 22 May 2025 02:37:30 +0000
+Message-ID: <409620.patch.2f4fc457c5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <409620@nixpkgs.nixlore.dev>
+References: <409620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409620/commits/2f4fc457c5f6540edd395c077528ee426acd990b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Keep forgetting to upstream this package...
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/by-name/sb/sbarlua/package.nix | 32 +++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/sb/sbarlua/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409620
-base-commit: 92b155611e3d6911e6664c3bf46d825637e9c5bf
+diff --git a/pkgs/by-name/sb/sbarlua/package.nix b/pkgs/by-name/sb/sbarlua/package.nix
+new file mode 100644
+index 000000000000..1d7bdfc4a870
+--- /dev/null
++++ b/pkgs/by-name/sb/sbarlua/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  gcc,
++  lua54Packages,
++  readline,
++}:
++lua54Packages.buildLuaPackage {
++  pname = "sbarLua";
++  version = "0-unstable-2024-08-12";
++
++  src = fetchFromGitHub {
++    owner = "FelixKratz";
++    repo = "SbarLua";
++    rev = "437bd2031da38ccda75827cb7548e7baa4aa9978";
++    hash = "sha256-F0UfNxHM389GhiPQ6/GFbeKQq5EvpiqQdvyf7ygzkPg=";
++  };
++
++  nativeBuildInputs = [ gcc ];
++
++  buildInputs = [ readline ];
++
++  makeFlags = [ "INSTALL_DIR=$(out)/lib/lua/${lua54Packages.lua.luaversion}" ];
++
++  meta = {
++    description = "Lua API for SketchyBar";
++    homepage = "https://github.com/FelixKratz/SbarLua/";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.khaneliman ];
++    platforms = lib.platforms.darwin;
++  };
++}

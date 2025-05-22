@@ -1,19 +1,28 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-headless-client: 1.4.7 -> 1.4.8
-Date: Thu, 22 May 2025 09:50:05 +0000
-Message-ID: <409308.r2860560572@nixpkgs.nixlore.dev>
-In-Reply-To: <409308@nixpkgs.nixlore.dev>
-References: <409308@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Thu, 22 May 2025 09:56:43 +0000
+Message-ID: <409441.c2900616388@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409308#pullrequestreview-2860560572
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2900616388
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can you try running the DE with `RUST_BACKTRACE=full`? It can be done like so:
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```
+{
+  services.greetd.settings.default_session = {
+    command = lib.mkForce ''${lib.getExe' pkgs.coreutils "env"} RUST_BACKTRACE=full XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe cfg.package}'';
 
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+    # **ONLY IF YOU HAVE AUTOLOGIN ENABLED AND CONFIGURED**
+    initial_session = lib.mkForce ''${lib.getExe' pkgs.coreutils "env"} RUST_BACKTRACE=full XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe cfg.package}'';
+  };
+}
+```
+
+Reboot, login, start capturing logs with `journalctl -f` and reproduce the crash. That should give more insight. Thank you again.

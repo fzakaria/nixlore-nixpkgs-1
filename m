@@ -1,28 +1,20 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-pexec: init at 0.4.1
-Date: Thu, 22 May 2025 11:39:03 +0000
-Message-ID: <409708.rc2102348190@nixpkgs.nixlore.dev>
-In-Reply-To: <409708.rc2102285929@nixpkgs.nixlore.dev>
-References: <409708@nixpkgs.nixlore.dev> <409708.rc2102285929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.klayout: fix darwin build
+Date: Thu, 22 May 2025 11:39:21 +0000
+Message-ID: <409732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409708#discussion_r2102348190
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-pexec/package.nix b/pkgs/by-name/ku/kubectl-pexec/package.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "kubectl-pexec";
+Bot-based backport to `release-25.05`, triggered by a label in #407604.
 
-As you can see at the ldfalgs it's compiled in kubectl plugin mode. With the name `kubectl-pexec` it can be executed as a subcommand of kubectl instead of the standalone command. The kubectl subcommand is more convinient than the standalone command.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Edit: The upstream project offers both variants within the releases, the kubectl-pexec binary gets installed if somebody is using the plugin manager krew.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409732
+base-commit: 031f393b527440d88264ecb88c16cb3a1fe153a0

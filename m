@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] star-history: 1.0.30 -> 1.0.31
-Date: Thu, 22 May 2025 19:37:15 +0000
-Message-ID: <409866.patch.8c55a47d0a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <409866@nixpkgs.nixlore.dev>
-References: <409866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: init at 2.20.1
+Date: Thu, 22 May 2025 19:38:41 +0000
+Message-ID: <409814.c2902365099@nixpkgs.nixlore.dev>
+In-Reply-To: <409814@nixpkgs.nixlore.dev>
+References: <409814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409866/commits/8c55a47d0a7bc73d0a69b33f5ad54b87639e1fd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814#issuecomment-2902365099
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/star-history/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Run the tests.
 
-diff --git a/pkgs/by-name/st/star-history/package.nix b/pkgs/by-name/st/star-history/package.nix
-index 8701b9450836..88d582067732 100644
---- a/pkgs/by-name/st/star-history/package.nix
-+++ b/pkgs/by-name/st/star-history/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "star-history";
--  version = "1.0.30";
-+  version = "1.0.31";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-QTTBWuRXjx7UEMjnrIb4KQW+rtyKy4Q0Hu7OLt1Dph0=";
-+    hash = "sha256-AxaJK39QkhTTATKh+lYzS3zxAlIElJUyOaUCi2pjXhQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-2GwZtNbUbdzxK31Gh4U2LsFkzV1ylXkZnP5r5FQ/hvU=";
-+  cargoHash = "sha256-sXqUbG6GlesC6NtM+xwzopuyswIezr8CLzidCx6fMQk=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+I couldn't get them to work earlier, but I got them to work now :+1:

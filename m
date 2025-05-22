@@ -1,13 +1,13 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Thu, 22 May 2025 07:21:08 +0000
-Message-ID: <406611.rc2101827576@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 08:33:11 +0000
+Message-ID: <406611.rc2101967048@nixpkgs.nixlore.dev>
 In-Reply-To: <406611.rc2094232607@nixpkgs.nixlore.dev>
 References: <406611@nixpkgs.nixlore.dev> <406611.rc2094232607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2101827576
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2101967048
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH : $out/bin
 > +  '';
 
-To be fair, this is now a double-wrap, once for PATH and once for Qt. That means the following files now exist, which at least I can't immediately understand which is which (although file sizes do make it obvious when looking closer):
-
-```
-$ ls -al result/bin/ | grep frontend
--r-xr-xr-x 1 root root  16080  1. Jan 1970  heimdall-frontend
--r-xr-xr-x 1 root root 306328  1. Jan 1970  .heimdall-frontend-wrapped
--r-xr-xr-x 1 root root  15928  1. Jan 1970  .heimdall-frontend-wrapped_
-```
+fair enough

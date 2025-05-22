@@ -1,89 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cx-freeze: 8.2.0 -> 8.3.0
-Date: Thu, 22 May 2025 20:04:38 +0000
-Message-ID: <409876.patch.c4d2f7242ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <409876@nixpkgs.nixlore.dev>
-References: <409876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
+Date: Thu, 22 May 2025 20:06:02 +0000
+Message-ID: <409877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409876/commits/c4d2f7242ff3925b8fbb34ba05a85cf98da29de5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409877
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marcelotduarte/cx_Freeze/compare/refs/tags/8.2.0...refs/tags/8.3.0
+## Things done
 
-Changelog: https://github.com/marcelotduarte/cx_Freeze/releases/tag/8.3.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/cx-freeze/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
-index 7d56ee98f2c8..161bd77a5c76 100644
---- a/pkgs/development/python-modules/cx-freeze/default.nix
-+++ b/pkgs/development/python-modules/cx-freeze/default.nix
-@@ -11,7 +11,6 @@
-   filelock,
-   packaging,
-   tomli,
--  typing-extensions,
- 
-   distutils,
-   pythonOlder,
-@@ -29,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "cx-freeze";
--  version = "8.2.0";
-+  version = "8.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "marcelotduarte";
-     repo = "cx_Freeze";
-     tag = version;
--    hash = "sha256-xrSMW7z3XblwAuaC18Rju/XuBZvU+5+xAW+MO6u32EE=";
-+    hash = "sha256-PhUzHSn9IqUcb11D0kRT8zhmZ/KusTBDpAempiDN4Rc=";
-   };
- 
-   patches = [
-@@ -45,6 +44,11 @@ buildPythonPackage rec {
-     ./fix-tests-relative-path.patch
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=77.0.3,<=80.4.0" "setuptools>=77.0.3"
-+  '';
-+
-   build-system = [
-     setuptools
-   ];
-@@ -63,9 +67,6 @@ buildPythonPackage rec {
-     ++ lib.optionals (pythonOlder "3.11") [
-       tomli
-     ]
--    ++ lib.optionals (pythonOlder "3.10") [
--      typing-extensions
--    ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       dmgbuild
-     ];
-@@ -97,6 +98,7 @@ buildPythonPackage rec {
-   disabledTests =
-     [
-       # Require internet access
-+      "test_bdist_appimage_download_appimagetool"
-       "test_bdist_appimage_target_name"
-       "test_bdist_appimage_target_name_and_version"
-       "test_bdist_appimage_target_name_and_version_none"
-@@ -150,7 +152,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Set of scripts and modules for freezing Python scripts into executables";
-     homepage = "https://marcelotduarte.github.io/cx_Freeze";
--    changelog = "https://github.com/marcelotduarte/cx_Freeze/releases/tag/${version}";
-+    changelog = "https://github.com/marcelotduarte/cx_Freeze/releases/tag/${src.tag}";
-     license = lib.licenses.psfl;
-     maintainers = [ ];
-     mainProgram = "cxfreeze";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409877
+base-commit: c9e5b2da15d68680c7b697bb6ecb1d2f86dfc6d3

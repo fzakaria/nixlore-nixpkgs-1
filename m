@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] presenterm: fix `sixel` feature support
-Date: Thu, 22 May 2025 18:05:29 +0000
-Message-ID: <409823.c2902114865@nixpkgs.nixlore.dev>
-In-Reply-To: <409823@nixpkgs.nixlore.dev>
-References: <409823@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 18:06:26 +0000
+Message-ID: <409823.rc2103132466@nixpkgs.nixlore.dev>
+In-Reply-To: <409823.rc2103118830@nixpkgs.nixlore.dev>
+References: <409823@nixpkgs.nixlore.dev> <409823.rc2103118830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#issuecomment-2902114865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#discussion_r2103132466
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -22,19 +22,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    ];
+>  
+> +  doInstallCheck = true;
+>    nativeInstallCheckInputs = [
+>      versionCheckHook
+>    ];
+>    versionCheckProgramArg = "--version";
+> -  doInstallCheck = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409823`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- presenterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- presenterm
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- presenterm
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- presenterm
+Fair enough, I put it back. I should not have made that change here anyway.

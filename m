@@ -1,35 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pagefind: fix --version output
-Date: Thu, 22 May 2025 02:40:48 +0000
-Message-ID: <409621.patch.ca906d7cb7c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pagefind: add versionCheckHook
+Date: Thu, 22 May 2025 02:40:49 +0000
+Message-ID: <409621.patch.ba7e1d75dd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <409621@nixpkgs.nixlore.dev>
 References: <409621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409621/commits/ca906d7cb7c24d81f86ee91fd7ece2b3568d027f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409621/commits/ba7e1d75dd3f6d049e3e4e12622d289d9c407edb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pagefind/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/misc/pagefind/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-index fd8505d21977..bbfc5b7e51ac 100644
+index bbfc5b7e51ac..7d2864a4de2b 100644
 --- a/pkgs/applications/misc/pagefind/default.nix
 +++ b/pkgs/applications/misc/pagefind/default.nix
-@@ -65,7 +65,12 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-xFVMWX3q3za1w8v58Eysk6vclPd4qpCuQMjMcwwHoh0=";
-   };
+@@ -12,6 +12,7 @@
+   npmHooks,
+   python3,
+   rustc,
++  versionCheckHook,
+   wasm-bindgen-cli_0_2_92,
+   wasm-pack,
+ }:
+@@ -168,6 +169,12 @@ rustPlatform.buildRustPackage rec {
  
-+  env.GIT_VERSION = version;
+   buildFeatures = [ "extended" ];
+ 
++  doInstallCheck = true;
 +
-   postPatch = ''
-+    # Set the correct version, e.g. for `pagefind --version`
-+    node .backstage/version.cjs
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
 +
-     # Tricky way to run npmConfigHook multiple times
-     (
-       local postPatchHooks=() # written to by npmConfigHook
+   meta = {
+     description = "Generate low-bandwidth search index for your static website";
+     homepage = "https://pagefind.app/";

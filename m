@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] presenterm: fix `sixel` feature support
-Date: Thu, 22 May 2025 17:57:26 +0000
-Message-ID: <409823.rc2103118830@nixpkgs.nixlore.dev>
-In-Reply-To: <409823.patch.021390a391ba@nixpkgs.nixlore.dev>
-References: <409823@nixpkgs.nixlore.dev> <409823.patch.021390a391ba@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 17:58:58 +0000
+Message-ID: <409823.rc2103120997@nixpkgs.nixlore.dev>
+In-Reply-To: <409823.rc2103118830@nixpkgs.nixlore.dev>
+References: <409823@nixpkgs.nixlore.dev> <409823.rc2103118830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#discussion_r2103118830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#discussion_r2103120997
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    versionCheckProgramArg = "--version";
 > -  doInstallCheck = true;
 
-Was that intentional?
+yes, I usually move `doInstallCheck` so it is the first attribute. If this is an issue, I can move it back.

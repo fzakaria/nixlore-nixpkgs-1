@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tyre: init at 0.5
-Date: Thu, 22 May 2025 16:32:50 +0000
-Message-ID: <409565.merged.1747931570@nixpkgs.nixlore.dev>
-In-Reply-To: <409565@nixpkgs.nixlore.dev>
-References: <409565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: init at 2.20.1
+Date: Thu, 22 May 2025 16:35:08 +0000
+Message-ID: <409814.c2901879408@nixpkgs.nixlore.dev>
+In-Reply-To: <409814@nixpkgs.nixlore.dev>
+References: <409814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409565
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814#issuecomment-2901879408
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d68ce45fa18c9a15a2805011cab66f15f1f93e8b.
+Run the tests.

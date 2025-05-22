@@ -1,20 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16-builder: Migrate to buildNpmPackage
-Date: Tue, 18 Mar 2025 05:34:57 +0000
-Message-ID: <354449.c2731726036@nixpkgs.nixlore.dev>
-In-Reply-To: <354449@nixpkgs.nixlore.dev>
-References: <354449@nixpkgs.nixlore.dev>
+Subject: Re: Add option in nix-ld module to load all libraries installed in the system
+Date: Thu, 22 May 2025 22:47:39 +0000
+Message-ID: <354513.c2902779953@nixpkgs.nixlore.dev>
+In-Reply-To: <354513@nixpkgs.nixlore.dev>
+References: <354513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354449#issuecomment-2731726036
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354513#issuecomment-2902779953
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(and possibly CVEs)
+After a bit of investigation, I'd like to suggest to reopen this issue for a few reasons:
 
+1. I agree that adding all libraries installed in the current system is hard to do to avoid conflicts etc… yet one solution is to simply hard-code a large list of good candidates.
+2. steam-run was proposed, but it has a few issues: first it is not compatible with Arm, second, according to @ElvishJerricco [it does not add many libraries](https://github.com/NixOS/nixpkgs/blob/e3a39e5b47103de92d13b4f7809294ac730d5e1c/pkgs/by-name/st/steam/package.nix#L36-L852) because steam "uses its own runtime".
 
-Can we remove it? CC @mweinelt Not many people seem to use it.
-
-https://github.com/search?q=base16-builder%20path%3A*.nix&type=code
+So it seems like the best solution would be to add one option in nix-ld to automatically pull a large list of dependencies. The list I gave above might be a good starting point, but we should probably add more.

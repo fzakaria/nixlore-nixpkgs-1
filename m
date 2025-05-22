@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: added .desktop file
-Date: Thu, 22 May 2025 01:59:36 +0000
-Message-ID: <403012.merged.1747879176@nixpkgs.nixlore.dev>
-In-Reply-To: <403012@nixpkgs.nixlore.dev>
-References: <403012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openhue-cli: init at 0.18
+Date: Thu, 22 May 2025 02:11:55 +0000
+Message-ID: <402853.rc2101484314@nixpkgs.nixlore.dev>
+In-Reply-To: <402853.patch.a67742ffb565@nixpkgs.nixlore.dev>
+References: <402853@nixpkgs.nixlore.dev> <402853.patch.a67742ffb565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403012
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402853#discussion_r2101484314
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6d952ff5c64c6e9ff3823891bf8db4f8a316475.
+> diff --git a/pkgs/by-name/op/openhue-cli/package.nix b/pkgs/by-name/op/openhue-cli/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "openhue-cli";
+> +  version = "0.17";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "openhue";
+> +    repo = "openhue-cli";
+> +    rev = finalAttrs.version;
+
+```suggestion
+    tag = finalAttrs.version;
+```

@@ -1,30 +1,54 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests/maintainers: It's maintainer-list.nix not maintainers-list.nix
-Date: Thu, 22 May 2025 00:12:07 +0000
-Message-ID: <409585.patch.b4e9fa35390e@nixpkgs.nixlore.dev>
-In-Reply-To: <409585@nixpkgs.nixlore.dev>
-References: <409585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.google-cloud-iam: 2.18.3 -> 2.19.0
+Date: Thu, 22 May 2025 00:13:54 +0000
+Message-ID: <409586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409585/commits/b4e9fa35390e0dd20e2bbabe6559041ae4a22fd9
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+1. Build from github
+2. Switch to new repo location
+3. Add maintainer
+4. Configure `passthru.updateScript`
+5. Bump version via update script
 
-diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
-index d04bb07ea2c8..1d3fd5630c26 100644
---- a/lib/tests/maintainers.nix
-+++ b/lib/tests/maintainers.nix
-@@ -1,6 +1,6 @@
- # to run these tests (and the others)
- # nix-build nixpkgs/lib/tests/release.nix
--# These tests should stay in sync with the comment in maintainers/maintainers-list.nix
-+# These tests should stay in sync with the comment in maintainers/maintainer-list.nix
- {
-   # The pkgs used for dependencies for the testing itself
-   pkgs ? import ../.. { },
+Tracking: #407693
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409586
+base-commit: 93da65ede655736068698f9da6470ca9d1484861

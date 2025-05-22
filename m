@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kool: 3.4.0 -> 3.5.0
+Subject: [PATCH 1/1] nginx-config-formatter: 1.2.3 -> 1.3.0
 Date: Thu, 22 May 2025 19:57:23 +0000
-Message-ID: <409870.patch.08a4c225d592@nixpkgs.nixlore.dev>
-In-Reply-To: <409870@nixpkgs.nixlore.dev>
-References: <409870@nixpkgs.nixlore.dev>
+Message-ID: <409871.patch.a4ac9787df99@nixpkgs.nixlore.dev>
+In-Reply-To: <409871@nixpkgs.nixlore.dev>
+References: <409871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409870/commits/08a4c225d5922b1d66926fe694c9d764109740a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409871/commits/a4ac9787df99d312ac8b8ab7f1971be6921c7dfa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/kool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ng/nginx-config-formatter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ko/kool/package.nix b/pkgs/by-name/ko/kool/package.nix
-index 5a419b22c44f..8ad93a44e022 100644
---- a/pkgs/by-name/ko/kool/package.nix
-+++ b/pkgs/by-name/ko/kool/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ng/nginx-config-formatter/package.nix b/pkgs/by-name/ng/nginx-config-formatter/package.nix
+index f475464bd5f4..4593260d0ba7 100644
+--- a/pkgs/by-name/ng/nginx-config-formatter/package.nix
++++ b/pkgs/by-name/ng/nginx-config-formatter/package.nix
+@@ -6,14 +6,14 @@
+ }:
  
- buildGoModule rec {
-   pname = "kool";
--  version = "3.4.0";
-+  version = "3.5.0";
+ stdenv.mkDerivation rec {
+-  version = "1.2.3";
++  version = "1.3.0";
+   pname = "nginx-config-formatter";
  
    src = fetchFromGitHub {
-     owner = "kool-dev";
-     repo = "kool";
-     rev = version;
--    hash = "sha256-UVdkymG9Ni83NhGRAXalJiLbpn3xzNl0quew+vDfyec=";
-+    hash = "sha256-iB/9owaBNQVzdA4edrx0zl+COs7yVLs61Mij5kfjEhg=";
+     owner = "slomkowski";
+     repo = "nginx-config-formatter";
+     rev = "v${version}";
+-    sha256 = "sha256-nYaBdVsq7aLE9P1bQlJlQkrk/cq7C1hxM5XtCGyEzC0=";
++    sha256 = "sha256-0jXm82a4bYpbOJnz+y7+dSg1LZy1Mu28IgBxd24Y5ck=";
    };
  
--  vendorHash = "sha256-3PLSFPL0S18Bb6CB4UOgtRcUMbePHweDlrpAIhTho7M=";
-+  vendorHash = "sha256-IqUkIf0uk4iUTedTO5xRzjmJwHS+p6apo4E0WEEU6cc=";
- 
-   ldflags = [
-     "-s"
+   buildInputs = [ python3 ];

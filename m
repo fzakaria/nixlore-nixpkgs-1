@@ -1,63 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.keras: skip hanging test on aarch64-linux
-Date: Thu, 22 May 2025 11:37:10 +0000
-Message-ID: <409729.patch.50712d80963d@nixpkgs.nixlore.dev>
-In-Reply-To: <409729@nixpkgs.nixlore.dev>
-References: <409729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-pexec: init at 0.4.1
+Date: Thu, 22 May 2025 11:37:12 +0000
+Message-ID: <409708.rc2102345239@nixpkgs.nixlore.dev>
+In-Reply-To: <409708.rc2102284533@nixpkgs.nixlore.dev>
+References: <409708@nixpkgs.nixlore.dev> <409708.rc2102284533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409729/commits/50712d80963d91ebfab06920139e0426bb4311be
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409708#discussion_r2102345239
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/keras/default.nix          | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/ku/kubectl-pexec/package.nix b/pkgs/by-name/ku/kubectl-pexec/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Execute process with privileges in a pod";
+> +    mainProgram = "kubectl-pexec";
+> +    homepage = "https://github.com/ssup2/kpexec";
+> +    changelog = "https://github.com/ssup2/kpexec/releases/tag/v${version}";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.tboerger ];
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index dbd00f718c0b..28deb800ad1f 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -80,17 +81,22 @@ buildPythonPackage rec {
-     writableTmpDirAsHomeHook
-   ];
- 
--  disabledTests = [
--    # NameError: name 'MockRemat' is not defined
--    # https://github.com/keras-team/keras/issues/21126
--    "test_functional_model_with_remat"
--
--    # Tries to install the package in the sandbox
--    "test_keras_imports"
--
--    # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
--    "test_reloading_default_saved_model"
--  ];
-+  disabledTests =
-+    [
-+      # NameError: name 'MockRemat' is not defined
-+      # https://github.com/keras-team/keras/issues/21126
-+      "test_functional_model_with_remat"
-+
-+      # Tries to install the package in the sandbox
-+      "test_keras_imports"
-+
-+      # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
-+      "test_reloading_default_saved_model"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # Hangs forever
-+      "test_fit_with_data_adapter"
-+    ];
- 
-   disabledTestPaths = [
-     # These tests succeed when run individually, but crash within the full test suite:
+All kubectl plugins within this folder are written like I have done it now. Is this just your personal taste or is there some general rule to do that for all packages from now on?

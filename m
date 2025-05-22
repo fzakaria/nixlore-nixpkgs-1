@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] applyPatches: simplify src attribute inheritance
-Date: Thu, 22 May 2025 02:14:03 +0000
-Message-ID: <409614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] applyPatches: simplify src attribute inheritance.
+Date: Thu, 22 May 2025 02:14:04 +0000
+Message-ID: <409614.patch.9ec7451ac9ea@nixpkgs.nixlore.dev>
+In-Reply-To: <409614@nixpkgs.nixlore.dev>
+References: <409614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409614/commits/9ec7451ac9ea50649ced078a9fbc582d5820df7b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 This fixes the potential mismatch between a `applyPatches` with and without patches, as the latter would not merge the `meta` or `passthru` args.
 This is technically a breaking change to the `applyPatches` interface, but there are no instances of this in nixpkgs.
-
-This patch was originally proposed in https://github.com/NixOS/nixpkgs/pull/404702#issuecomment-2859149034
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-support/trivial-builders/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409614
-base-commit: 81d4df38fa0e9d52d87db5b0895495dec7cdd242
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 96cc43157d38..4be06b5c4913 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -1022,6 +1022,12 @@ rec {
+       postPatch ? "",
+       ...
+     }@args:
++    assert lib.assertMsg (
++      !args ? meta
++    ) "applyPatches will not merge 'meta', change it in 'src' instead";
++    assert lib.assertMsg (
++      !args ? passthru
++    ) "applyPatches will not merge 'passthru', change it in 'src' instead";
+     if patches == [ ] && prePatch == "" && postPatch == "" then
+       src # nothing to do, so use original src to avoid additional drv
+     else
+@@ -1051,19 +1057,17 @@ rec {
+           phases = "unpackPhase patchPhase installPhase";
+           installPhase = "cp -R ./ $out";
+         }
+-        # Carry and merge information from the underlying `src` if present.
+-        // (optionalAttrs (src ? meta || args ? meta) {
+-          meta = src.meta or { } // args.meta or { };
++        # Carry (and merge) information from the underlying `src` if present.
++        // (optionalAttrs (src ? meta) {
++          inherit (src) meta;
+         })
+-        // (optionalAttrs (extraPassthru != { } || src ? passthru || args ? passthru) {
+-          passthru = extraPassthru // src.passthru or { } // args.passthru or { };
++        // (optionalAttrs (extraPassthru != { } || src ? passthru) {
++          passthru = extraPassthru // src.passthru or { };
+         })
+         # Forward any additional arguments to the derviation
+         // (removeAttrs args [
+           "src"
+           "name"
+-          "meta"
+-          "passthru"
+           "patches"
+           "prePatch"
+           "postPatch"

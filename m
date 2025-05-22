@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vtk: 9.2.6 -> 9.4.2
-Date: Thu, 22 May 2025 13:05:08 +0000
-Message-ID: <407910.rc2102513162@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 13:06:53 +0000
+Message-ID: <407910.rc2102516809@nixpkgs.nixlore.dev>
 In-Reply-To: <407910.rc2099468812@nixpkgs.nixlore.dev>
 References: <407910@nixpkgs.nixlore.dev> <407910.rc2099468812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2102513162
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407910#discussion_r2102516809
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/lib
 > +    ln -s ${mesa}/lib/libGLX_mesa.so.0 $out/lib/libGLX_indirect.so.0
 
-Are those actually a problem?
+No, non-failing,  only two extra tests failed due to lack of GLX support in xvfb

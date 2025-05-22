@@ -1,31 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval: don't evaluate packages marked as broken
-Date: Thu, 22 May 2025 19:41:41 +0000
-Message-ID: <409867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval: don't evaluate packages marked as broken
+Date: Thu, 22 May 2025 19:41:42 +0000
+Message-ID: <409867.patch.5240bdf3c63d@nixpkgs.nixlore.dev>
+In-Reply-To: <409867@nixpkgs.nixlore.dev>
+References: <409867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409867/commits/5240bdf3c63d7516f2bb74cd5e099f993a88ab89
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took this out of #406825, which we realized needs more work. Still, the change to evaluation of broken packages is good to fix cases like https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878873137.
+We really can't expect packages that are marked as broken to evaluate,
+and *especially* not on unsupported platforms.
 
-Since the first two commits of that PR kind of belong together for me, I squashed them. I also adjusted the commit message slightly, so that it doesn't refer to the "next commit" anymore, which would be the release-checks. Instead the reasoning is now more along the lines of fixing the above mentioned issue without causing regressions for unfree packages.
+For context, we were attempting to eval them *past* the broken throw
+previously, which caused fun side effects like [0].
 
-## Things done
+When we set `includeBroken = true` before, this also included unfree
+packages. Those would now be excluded, which is not what we want. Thus,
+we explicitly enable them separately.
 
-- [x] Let's look at the eval results / "rebuilds" this produces.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Commit by winterqt, message slightly reworded by wolfgangwalther.
 
+[0]:
+https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878873137
 ---
+ ci/eval/default.nix                 | 4 +++-
+ pkgs/top-level/release-outpaths.nix | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409867
-base-commit: 20752397049c5a619960ec90feb4e35fa9887fc1
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index fff771054450..d6f94926742f 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -73,7 +73,9 @@ let
+       # The number of attributes per chunk, see ./README.md for more info.
+       chunkSize,
+       checkMeta ? true,
+-      includeBroken ? true,
++
++      # Don't try to eval packages marked as broken.
++      includeBroken ? false,
+       # Whether to just evaluate a single chunk for quick testing
+       quickTest ? false,
+     }:
+diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
+index 8ca14fc95007..731c65da73e3 100644
+--- a/pkgs/top-level/release-outpaths.nix
++++ b/pkgs/top-level/release-outpaths.nix
+@@ -27,7 +27,7 @@ let
+           config = {
+             allowAliases = false;
+             allowBroken = includeBroken;
+-            allowUnfree = false;
++            allowUnfree = true;
+             allowInsecurePredicate = x: true;
+             checkMeta = checkMeta;
+ 

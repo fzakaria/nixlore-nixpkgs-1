@@ -1,52 +1,60 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] devmode: refactor, modernize
-Date: Thu, 22 May 2025 13:19:39 +0000
-Message-ID: <409766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] devmode: swap nodejsPackages_latest.live-server for live-server
+Date: Thu, 22 May 2025 13:19:40 +0000
+Message-ID: <409766.patch.24115a7c011c@nixpkgs.nixlore.dev>
+In-Reply-To: <409766@nixpkgs.nixlore.dev>
+References: <409766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766/commits/24115a7c011c719d4903ae0cf2e4642fd9690598
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: as discovered in https://github.com/NixOS/nixpkgs/pull/409083#issuecomment-2901205490
-
-- Switched to the rust `live-server` alternative
-- Use `shellcheck` through `writeShellApplication`
-- Swap outlinks around after each rebuild, don't `rsync`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/devmode/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409766
-base-commit: 0385a3454b27801740a389f3cd7e18971f65e435
+diff --git a/pkgs/by-name/de/devmode/package.nix b/pkgs/by-name/de/devmode/package.nix
+index 011127b26ea1..badae1f1791f 100644
+--- a/pkgs/by-name/de/devmode/package.nix
++++ b/pkgs/by-name/de/devmode/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   findutils,
+-  nodejs_latest,
++  live-server,
+   parallel,
+   rsync,
+   watchexec,
+@@ -12,8 +12,6 @@
+   open ? "/index.html",
+ }:
+ let
+-  inherit (nodejs_latest.pkgs) live-server;
+-
+   error-page = writeShellScriptBin "error-page" ''
+     cat << EOF
+     <!DOCTYPE html>
+@@ -81,17 +79,12 @@ let
+       ${lib.getExe build-and-copy}
+   '';
+ 
+-  # A Rust alternative to live-server exists, but it fails to open the temporary directory.
+-  # `--no-css-inject`: without this it seems that only CSS is auto-reloaded.
+-  # https://www.npmjs.com/package/live-server
++  # https://crates.io/crates/live-server
+   server = writeShellScriptBin "server" ''
+     set -euxo pipefail
+ 
+-    ${lib.getExe' live-server "live-server"} \
++    ${lib.getExe live-server} \
+       --host=127.0.0.1 \
+-      --verbose \
+-      --no-css-inject \
+-      --entry-file=$error_page_relative \
+       --open=${open} \
+       $serve
+   '';

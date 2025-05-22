@@ -1,49 +1,46 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] spotify/linux: 1.2.59.514.g834e17d4 -> 1.2.60.564.gcc6305cb
-Date: Thu, 22 May 2025 14:29:39 +0000
-Message-ID: <409788.patch.afa43e1383d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] spotify/darwin: 1.2.40.599.g606b7f29 -> 1.2.64.408
+Date: Thu, 22 May 2025 14:29:40 +0000
+Message-ID: <409788.patch.795e317647b0@nixpkgs.nixlore.dev>
 In-Reply-To: <409788@nixpkgs.nixlore.dev>
 References: <409788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409788/commits/afa43e1383d4d604ed3575bf95b3905354a9a51b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409788/commits/795e317647b0d07ee24e292072d83ac5aea1c964
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spotify/linux.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sp/spotify/darwin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index 2f7ee2f543da..3990510bdfd1 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.59.514.g834e17d4";
-+  version = "1.2.60.564.gcc6305cb";
+diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
+index 376e732d6852..f85900acc360 100644
+--- a/pkgs/by-name/sp/spotify/darwin.nix
++++ b/pkgs/by-name/sp/spotify/darwin.nix
+@@ -11,18 +11,18 @@
+ stdenv.mkDerivation {
+   inherit pname;
  
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "86";
-+  rev = "87";
+-  version = "1.2.40.599.g606b7f29";
++  version = "1.2.64.408";
  
-   # fetch from snapcraft instead of the debian repository most repos fetch from.
-   # That is a bit more cumbersome. But the debian repository only keeps the last
-@@ -126,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchurl {
-     name = "spotify-${finalAttrs.version}-${finalAttrs.rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${finalAttrs.rev}.snap";
--    hash = "sha512-b9VlPwZ6JJ7Kt2p0ji1qtTJQHZE9d4KBO3iqQwsYh6k+ljtV/mSdinZi+B//Yb+KXhMErd0oaVzIpCCMqft6FQ==";
-+    hash = "sha512-hdJOko/0EHkPiNgWO+WB3nP+0MO9D2fxgM/X/Ri6fM1ODJxz3XYY84Xf2Ru6iGqdA9XUNRcd/qi+Gfaj9Ez0Ug==";
-   };
+   src =
+     if stdenv.hostPlatform.isAarch64 then
+       (fetchurl {
+-        url = "https://web.archive.org/web/20240622065234/https://download.scdn.co/SpotifyARM64.dmg";
+-        hash = "sha256-mmjxKYmsX0rFlIU19JOfPbNgOhlcZs5slLUhDhlON1c=";
++        url = "https://web.archive.org/web/20250522123639/https://download.scdn.co/SpotifyARM64.dmg";
++        hash = "sha256-28T+AxhnM1K6W50JUu9RdFRKsBRDTQulKK2+kk2RTMQ=";
+       })
+     else
+       (fetchurl {
+-        url = "https://web.archive.org/web/20240622065548/https://download.scdn.co/Spotify.dmg";
+-        hash = "sha256-hvS0xnmJQoQfNJRFsLBQk8AJjDOzDy+OGwNOq5Ms/O0=";
++        url = "https://web.archive.org/web/20250522130546/https://download.scdn.co/Spotify.dmg";
++        hash = "sha256-P8itkT2w7xQl0WfMLcNHgi1zcoYMqOdGmNDXdwhZBUs=";
+       });
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ undmg ];

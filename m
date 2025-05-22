@@ -1,15 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_8_0-bin: 8.0.408 -> 8.0.409
-Date: Thu, 22 May 2025 11:37:38 +0000
-Message-ID: <409269.closed.1747913858@nixpkgs.nixlore.dev>
-In-Reply-To: <409269@nixpkgs.nixlore.dev>
-References: <409269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdaq: 3.0.18 -> 3.0.19
+Date: Thu, 22 May 2025 11:39:31 +0000
+Message-ID: <409504.c2900902988@nixpkgs.nixlore.dev>
+In-Reply-To: <409504@nixpkgs.nixlore.dev>
+References: <409504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409269
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409504#issuecomment-2900902988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.05`:
+- #409733

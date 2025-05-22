@@ -1,67 +1,28 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] devmode: support live build logs
-Date: Thu, 22 May 2025 13:19:45 +0000
-Message-ID: <409766.patch.14986e657344@nixpkgs.nixlore.dev>
-In-Reply-To: <409766@nixpkgs.nixlore.dev>
-References: <409766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leo-editor: update meta.homepage
+Date: Thu, 22 May 2025 13:20:53 +0000
+Message-ID: <409767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409766/commits/14986e65734405b329e04b83dfd031f4b08879da
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409767
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devmode/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+meta.homepage seems outdated
 
-diff --git a/pkgs/by-name/de/devmode/package.nix b/pkgs/by-name/de/devmode/package.nix
-index a80bd9bc0349..f0769853f27d 100644
---- a/pkgs/by-name/de/devmode/package.nix
-+++ b/pkgs/by-name/de/devmode/package.nix
-@@ -25,8 +25,7 @@ let
-           }
-         </style>
-       </head>
--      <body><pre>$1</pre></body>
--      </html>
-+      <body/><pre/>building...
-       EOF
-     '';
-   };
-@@ -35,17 +34,17 @@ let
-     name = "build-and-link";
-     runtimeInputs = [ error-page ];
-     text = ''
-+      error-page
-+
-       set +e
--      stderr=$(2>&1 nix-build --out-link "''${staging:?}" ${buildArgs})
-+      2>&1 nix-build --out-link "''${staging:?}" ${buildArgs} \
-+        | tee -a "''${error_page_absolute:?}"
-       exit_status=$?
-       set -e
- 
--      rm -rf "''${serve:?}"
--
-       if [ $exit_status -eq 0 ]; then
-+        rm -rf "''${serve:?}"
-         mv "''${staging:?}" "''${serve:?}"
--      else
--        error-page "$stderr"
-       fi
-     '';
-   };
-@@ -95,9 +94,9 @@ writeShellApplication {
- 
-     export serve="$tmpdir/serve"
-     export staging="$tmpdir/staging"
--
-     export error_page_absolute="$serve/${open}"
--    error-page "building …"
-+
-+    error-page
- 
-     parallel \
-       --will-cite \
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409767
+base-commit: a2be1e046b56d4f37cbec73506e90a79906ef396

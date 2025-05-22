@@ -1,47 +1,65 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.oref_alert: init at 2.20.1
-Date: Thu, 22 May 2025 16:07:01 +0000
-Message-ID: <409814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.oref_alert: init at 2.20.1
+Date: Thu, 22 May 2025 16:07:02 +0000
+Message-ID: <409814.patch.8be67b24cf95@nixpkgs.nixlore.dev>
+In-Reply-To: <409814@nixpkgs.nixlore.dev>
+References: <409814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814/commits/8be67b24cf95ed94632d302dd036d75aaadeacbc
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this to know if I'm being bombed :upside_down_face:
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-components/oref_alert/package.nix  | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409814
-base-commit: 20752397049c5a619960ec90feb4e35fa9887fc1
+diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+new file mode 100644
+index 000000000000..d61c13f57f0d
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  shapely,
++  pytestCheckHook,
++  pytest-homeassistant-custom-component,
++  pytest-freezer,
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "amitfin";
++  domain = "oref_alert";
++  version = "2.20.1";
++
++  src = fetchFromGitHub {
++    owner = "amitfin";
++    repo = "oref_alert";
++    tag = "v${version}";
++    hash = "sha256-EsDGH7/newjHRYu4Lr5UkJ3qaaNupqlhe5CdffEpIVg=";
++  };
++
++  dependencies = [
++    shapely
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-homeassistant-custom-component
++    pytest-freezer
++  ];
++
++  meta = {
++    changelog = "https://github.com/amitfin/oref_alert/releases/tag/v${version}";
++    description = "Israeli Oref Alerts";
++    homepage = "https://github.com/amitfin/oref_alert";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kranzes ];
++  };
++}

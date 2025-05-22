@@ -1,44 +1,21 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-bazel: add libz as buildInput for darwin
-Date: Thu, 22 May 2025 11:38:25 +0000
-Message-ID: <409731.patch.5b841354b7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <409731@nixpkgs.nixlore.dev>
-References: <409731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serigy: init at 1.1
+Date: Thu, 22 May 2025 11:38:33 +0000
+Message-ID: <409654.c2900900591@nixpkgs.nixlore.dev>
+In-Reply-To: <409654@nixpkgs.nixlore.dev>
+References: <409654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409731/commits/5b841354b7ecf93a4782d80fe561bd8eb711fba8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409654#issuecomment-2900900591
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add libz as build input to allow building cargo-bazel on darwin.
+This is limitation of environment variables. Unless environment is explicitly passed to an `exec`-class function, child programs will inherit the environment from parent. So in this case, most likely GNOME Shell or the terminal emulator leaks the `GI_TYPELIB_PATH` variable.
 
-(cherry picked from commit a952bd4a004fe1b7442d82e256f17f13806afc46)
----
- pkgs/by-name/ca/cargo-bazel/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+One way to work around it would be having systemd start the child process (e.g. by calling `systemd-run`), then it would inherit the activation environment. I believe GNOME Terminal did that in the past but not sure what the state is now.
 
-diff --git a/pkgs/by-name/ca/cargo-bazel/package.nix b/pkgs/by-name/ca/cargo-bazel/package.nix
-index a92331c607d5..9816cd19f6fc 100644
---- a/pkgs/by-name/ca/cargo-bazel/package.nix
-+++ b/pkgs/by-name/ca/cargo-bazel/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  stdenv,
-   fetchCrate,
-   rustPlatform,
-+  libz,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -13,6 +15,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-FS1WFlK0YNq1QCi3S3f5tMN+Bdcfx2dxhDKRLXLcios=";
-   };
- 
-+  buildInputs = lib.optional stdenv.isDarwin libz;
-+
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-E/yF42Vx9tv8Ik1j23El3+fI19ZGzq6nikVMATY7m3E=";
- 
+Either way, packages are expected to work independent of environment where practical.
+
+I recommend testing them with `GI_TYPELIB_PATH=` and perhaps other variables used by the [wrapper](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh) unset.

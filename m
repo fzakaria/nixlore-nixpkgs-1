@@ -1,105 +1,47 @@
-From: "Defelo" <mail@defelo.de>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] glitchtip: 4.2.10 -> 5.0.1
-Date: Thu, 22 May 2025 16:06:50 +0000
-Message-ID: <409813.patch.92057c24448a@nixpkgs.nixlore.dev>
-In-Reply-To: <409813@nixpkgs.nixlore.dev>
-References: <409813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.oref_alert: init at 2.20.1
+Date: Thu, 22 May 2025 16:07:01 +0000
+Message-ID: <409814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409813/commits/92057c24448afcec363da90dd58162bd0fad72a0
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glitchtip/frontend.nix |  6 +++---
- pkgs/by-name/gl/glitchtip/package.nix  | 21 ++++++++++++++++++---
- 2 files changed, 21 insertions(+), 6 deletions(-)
+I use this to know if I'm being bombed :upside_down_face:
+## Things done
 
-diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
-index 34a157cec600..2f075b546bde 100644
---- a/pkgs/by-name/gl/glitchtip/frontend.nix
-+++ b/pkgs/by-name/gl/glitchtip/frontend.nix
-@@ -9,18 +9,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "glitchtip-frontend";
--  version = "4.2.10";
-+  version = "5.0.1";
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-frontend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6ZOwAP6VB/uBrV6Yjc9jvzTNdfInekbLO/9PO57S9X8=";
-+    hash = "sha256-mqwPCp7C5n2fOE8kgUnW3SYuuaY8ZkJtuhYXP4HevnM=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-uEyET3y8LfjTasaJ+Hl206/Q7ov69mA7oNa0mhgcUEQ=";
-+    hash = "sha256-Jzwarti+WwKecWn3fPcF9LV+mbU22rgiTP7mslyoqRk=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-index 83fe0368f370..b39900869faa 100644
---- a/pkgs/by-name/gl/glitchtip/package.nix
-+++ b/pkgs/by-name/gl/glitchtip/package.nix
-@@ -3,6 +3,7 @@
-   python313,
-   fetchFromGitLab,
-   fetchFromGitHub,
-+  fetchPypi,
-   rustPlatform,
-   callPackage,
-   stdenv,
-@@ -14,7 +15,19 @@ let
-   python = python313.override {
-     self = python;
-     packageOverrides = final: prev: {
--      django = final.django_5;
-+      django = final.django_5_2;
-+      django-csp = prev.django-csp.overridePythonAttrs rec {
-+        version = "4.0";
-+        src = fetchPypi {
-+          inherit version;
-+          pname = "django_csp";
-+          hash = "sha256-snAQu3Ausgo9rTKReN8rYaK4LTOLcPvcE8OjvShxKDM=";
-+        };
-+      };
-+      django-ninja-cursor-pagination = prev.django-ninja-cursor-pagination.overridePythonAttrs {
-+        # checks are failing with django 5
-+        doCheck = false;
-+      };
-       symbolic = prev.symbolic.overridePythonAttrs rec {
-         version = "10.2.1";
-         src = fetchFromGitHub {
-@@ -55,7 +68,9 @@ let
-       django-import-export
-       django-ipware
-       django-ninja
-+      django-ninja-cursor-pagination
-       django-organizations
-+      django-postgres-partition
-       django-prometheus
-       django-redis
-       django-storages
-@@ -87,14 +102,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glitchtip";
--  version = "4.2.10";
-+  version = "5.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-backend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EGk/mhDlqGrJm/j5rTKeKRkJ/fRTspwtPJ+5OHwplfM=";
-+    hash = "sha256-vfsuJn6lpaesK40nqCdJMCDiaaqS1EdZdvgmy9jPuo8=";
-   };
- 
-   propagatedBuildInputs = pythonPackages;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409814
+base-commit: 20752397049c5a619960ec90feb4e35fa9887fc1

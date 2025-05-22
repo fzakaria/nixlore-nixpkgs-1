@@ -1,87 +1,93 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xfce.xfce4-netload-plugin: 1.4.2 -> 1.5.0
-Date: Thu, 22 May 2025 15:33:01 +0000
-Message-ID: <409803.patch.38ef6d1f8d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xfce.xfce4-notes-plugin: 1.11.2 -> 1.12.0
+Date: Thu, 22 May 2025 15:33:02 +0000
+Message-ID: <409803.patch.c65dff6ae1a3@nixpkgs.nixlore.dev>
 In-Reply-To: <409803@nixpkgs.nixlore.dev>
 References: <409803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409803/commits/38ef6d1f8d16d67268d33186d879a4ee8ae80123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409803/commits/c65dff6ae1a38a3b18104271c4be96734eb2c5f9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin/-/compare/xfce4-netload-plugin-1.4.2...xfce4-netload-plugin-1.5.0
+https://gitlab.xfce.org/panel-plugins/xfce4-notes-plugin/-/compare/xfce4-notes-plugin-1.11.2...xfce4-notes-plugin-1.12.0
 ---
- .../xfce4-netload-plugin/default.nix          | 44 ++++++++++++++-----
- 1 file changed, 34 insertions(+), 10 deletions(-)
+ .../xfce4-notes-plugin/default.nix            | 43 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
-index 3cd0e2c76456..43d64ea5672a 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
-@@ -1,20 +1,39 @@
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
+index cf2159727058..61dedff5b9a1 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
+@@ -1,7 +1,13 @@
  {
+-  mkXfceDerivation,
 +  stdenv,
    lib,
--  mkXfceDerivation,
 +  fetchFromGitLab,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
+   vala,
++  wrapGAppsHook3,
    glib,
    gtk3,
-   libxfce4ui,
+   gtksourceview4,
+@@ -9,17 +15,30 @@
    libxfce4util,
    xfce4-panel,
+   xfconf,
 +  gitUpdater,
  }:
  
 -mkXfceDerivation {
 -  category = "panel-plugins";
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-netload-plugin";
--  version = "1.4.2";
--  rev-prefix = "xfce4-netload-plugin-";
+   pname = "xfce4-notes-plugin";
+-  version = "1.11.2";
+-  sha256 = "sha256-qORKaqpLVPIB5t1JtClP3Ey8yBTKY46YsMIc/fGV688=";
 -  odd-unstable = false;
--  sha256 = "sha256-g4pkNzggVjC0AuUnJeleR3RQCrneetjDyv8eCXmrYzI=";
-+  version = "1.5.0";
++  version = "1.12.0";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "panel-plugins";
-+    repo = "xfce4-netload-plugin";
-+    tag = "xfce4-netload-plugin-${finalAttrs.version}";
-+    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
++    repo = "xfce4-notes-plugin";
++    tag = "xfce4-notes-plugin-${finalAttrs.version}";
++    hash = "sha256-q8XQSLhnD7rnRfmNEunc4rKpFSWg9Ja4W7fs5lrnhZ0=";
 +  };
 +
 +  strictDeps = true;
-+
-+  nativeBuildInputs = [
+ 
+   nativeBuildInputs = [
 +    gettext
 +    meson
 +    ninja
 +    pkg-config
-+  ];
+     vala
++    wrapGAppsHook3
+   ];
  
    buildInputs = [
-     glib
-@@ -24,8 +43,13 @@ mkXfceDerivation {
-     xfce4-panel
+@@ -32,11 +51,13 @@ mkXfceDerivation {
+     xfconf
    ];
  
 -  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-netload-plugin-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-notes-plugin-"; };
 +
 +  meta = {
-     description = "Internet load speed plugin for Xfce4 panel";
+     homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
+     description = "Sticky notes plugin for Xfce panel";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
 -    teams = [ teams.xfce ];
-+    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin";
 +    license = lib.licenses.gpl2Plus;
-+    teams = [ lib.teams.xfce ];
 +    platforms = lib.platforms.linux;
++    teams = [ lib.teams.xfce ];
    };
 -}
 +})

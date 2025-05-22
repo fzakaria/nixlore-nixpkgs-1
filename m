@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zoom-us: allow to select xdg-desktop-portal packages
-Date: Thu, 22 May 2025 15:51:17 +0000
-Message-ID: <403064.rc2102889370@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 16:07:20 +0000
+Message-ID: <403064.rc2102931267@nixpkgs.nixlore.dev>
 In-Reply-To: <403064.rc2101912392@nixpkgs.nixlore.dev>
 References: <403064@nixpkgs.nixlore.dev> <403064.rc2101912392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2102889370
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2102931267
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,19 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        ])
 > +        ++ (lib.optionals hyprlandXdgDesktopPortalSupport [ pkgs.xdg-desktop-portal-hyprland ])
 
-Ah, that's where the `targetPkgs` override comes in. Ignore all the `hyprlandXdgDesktopPortalSupport` business: that's there to power the NixOS module and those using NixOS to configure their systems.
+Oh I missed the `targetPkgs` change, that will do indeed 👍🏽 
 
-```
-  home.packages = [
-    (zoom-us.override {
-      targetPkgs = pkgs': [
-        specific-hyprland-portal
-        specific-anything-else
-      ];
-    })
-  ];
-```
-
-The `pkgs'` is the `pkgs` passed to the function, which can used or not as your case demands.
-
-There is obviously [overlays](https://wiki.nixos.org/wiki/Overlays), which would make `hyprlandXdgDesktopPortalSupport` work exactly as you want, but they're quite complicated.
+It's quite a confusing UX though, having both `targetPkgs` and the different "support" flags. I much prefer what I currently have via [xdgDesktopPortalPkgs](https://github.com/gvolpe/nix-config/blob/ae4734eb3f8c4ffb11d8ab3d7751331d3553103d/home/overlays/zoom/default.nix#L6), but I'm sure I'm the absolute minority, so feel free to ignore 😄

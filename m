@@ -1,39 +1,15 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varia: 2025.4.22 -> 2025.5.14
-Date: Thu, 22 May 2025 18:00:39 +0000
-Message-ID: <409838.patch.accf03b12f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <409838@nixpkgs.nixlore.dev>
-References: <409838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: 5.15.16 -> 5.15.17
+Date: Thu, 22 May 2025 18:00:44 +0000
+Message-ID: <409740.merged.1747936844@nixpkgs.nixlore.dev>
+In-Reply-To: <409740@nixpkgs.nixlore.dev>
+References: <409740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409838/commits/accf03b12f5d1fbbae8a7c6130567d4037774555
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409740
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/varia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
-index f3bca6c67f59..407bd7882632 100644
---- a/pkgs/by-name/va/varia/package.nix
-+++ b/pkgs/by-name/va/varia/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "varia";
--  version = "2025.4.22";
-+  version = "2025.5.14";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "giantpinkrobots";
-     repo = "varia";
-     tag = "v${version}";
--    hash = "sha256-y14I/K1fw7Skiuq+CglTRsotqafpP9yabuHhywB2WXE=";
-+    hash = "sha256-x2612aq/8YwDT3UYKW2P3PCVjhKhZJxH3JbY3A4IGq8=";
-   };
- 
-   postPatch = ''
+Merged into staging as 7ece4d00855c217491fcfad52355c600ddcd1b6e.

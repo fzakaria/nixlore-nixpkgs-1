@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: init at 0.20.0
-Date: Thu, 22 May 2025 05:39:03 +0000
-Message-ID: <406488.merged.1747892343@nixpkgs.nixlore.dev>
-In-Reply-To: <406488@nixpkgs.nixlore.dev>
-References: <406488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-lenses: build with required version of Cabal
+Date: Thu, 22 May 2025 07:24:09 +0000
+Message-ID: <406549.r2860086584@nixpkgs.nixlore.dev>
+In-Reply-To: <406549@nixpkgs.nixlore.dev>
+References: <406549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406488
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406549#pullrequestreview-2860086584
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218a02803ba5d26453f94559895f3d1b90705976.
+Approved.
+
+Thank you!
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

@@ -1,17 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keras: skip hanging test on aarch64-linux
-Date: Thu, 22 May 2025 20:38:56 +0000
-Message-ID: <409729.r2862517672@nixpkgs.nixlore.dev>
-In-Reply-To: <409729@nixpkgs.nixlore.dev>
-References: <409729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] rustc: put the linker for the target platform first
+Date: Thu, 22 May 2025 20:39:26 +0000
+Message-ID: <409892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409729#pullrequestreview-2862517672
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.05`, triggered by a label in #408710.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409892
+base-commit: d7fecac5f949ee61c6136db891fa4eb6d7e79a2b

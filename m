@@ -1,55 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-music: 5.50.0 -> 5.51.1
-Date: Thu, 22 May 2025 12:10:02 +0000
-Message-ID: <409751.patch.920034523974@nixpkgs.nixlore.dev>
-In-Reply-To: <409751@nixpkgs.nixlore.dev>
-References: <409751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdiscid: 0.6.4 -> 0.6.5
+Date: Thu, 22 May 2025 12:10:06 +0000
+Message-ID: <409699.c2900999492@nixpkgs.nixlore.dev>
+In-Reply-To: <409699@nixpkgs.nixlore.dev>
+References: <409699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409751/commits/920034523974484395b1198b3aef2446a702ad5b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409699#issuecomment-2900999492
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit accb7207bc449161fa60ffbaeb54161704fac39a)
----
- pkgs/by-name/ya/yandex-music/package.nix  | 4 ++--
- pkgs/by-name/ya/yandex-music/ym_info.json | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-index 524b64a7dfc0..4830d8c30667 100644
---- a/pkgs/by-name/ya/yandex-music/package.nix
-+++ b/pkgs/by-name/ya/yandex-music/package.nix
-@@ -29,13 +29,13 @@ assert lib.assertMsg (trayStyle >= 1 && trayStyle <= 3) "Tray style must be with
- assert lib.assertMsg (vibeAnimationMaxFps >= 0) "Vibe animation max FPS must be greater then 0";
- stdenvNoCC.mkDerivation rec {
-   pname = "yandex-music";
--  version = "5.50.0";
-+  version = "5.51.1";
- 
-   src = fetchFromGitHub {
-     owner = "cucumber-sp";
-     repo = "yandex-music-linux";
-     rev = "v${version}";
--    hash = "sha256-xn/9LjRLm6CNLrnrLiYr9deeo09iRMEKCRFuM3SELjw=";
-+    hash = "sha256-jk/u0a6rnLDANHebtJ9yTAeFSIPg/CEIqm0oZnGdD0k=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
-index 53080379232f..4013bff5e2c5 100644
---- a/pkgs/by-name/ya/yandex-music/ym_info.json
-+++ b/pkgs/by-name/ya/yandex-music/ym_info.json
-@@ -1,6 +1,6 @@
- {
--  "version": "5.50.0",
--  "exe_name": "Yandex_Music_x64_5.50.0.exe",
--  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.50.0.exe",
--  "exe_hash": "sha256-l0QyY8iJkBO0hPUZ1gA0wyJgppO46nURa3L7JzxRBG0="
-+  "version": "5.51.1",
-+  "exe_name": "Yandex_Music_x64_5.51.1.exe",
-+  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.51.1.exe",
-+  "exe_hash": "sha256-iu7DqcFs9/4aw46eIgWKIYyZ6fIzoW6XkiqdpERup/M="
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409699`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 41 packages built:
+
+- abcde
+- cyanrip
+- isrcsubmit
+- isrcsubmit.dist
+- kdePackages.audex
+- kdePackages.audex.debug
+- kdePackages.audex.dev
+- kdePackages.audex.devtools
+- kdePackages.audiocd-kio
+- kdePackages.audiocd-kio.debug
+- kdePackages.audiocd-kio.dev
+- kdePackages.audiocd-kio.devtools
+- kdePackages.k3b
+- kdePackages.k3b.debug
+- kdePackages.k3b.dev
+- kdePackages.k3b.devtools
+- kdePackages.libkcddb
+- kdePackages.libkcddb.debug
+- kdePackages.libkcddb.dev
+- kdePackages.libkcddb.devtools
+- libdiscid
+- libmusicbrainz (libmusicbrainz3)
+- libmusicbrainz5
+- libsForQt5.libkcddb (plasma5Packages.libkcddb)
+- soundkonverter (libsForQt5.soundkonverter)
+- nemo-preview
+- perl538Packages.MusicBrainzDiscID
+- perl538Packages.MusicBrainzDiscID.devdoc
+- perl540Packages.MusicBrainzDiscID
+- perl540Packages.MusicBrainzDiscID.devdoc
+- picard
+- picard.dist
+- python312Packages.discid
+- python312Packages.discid.dist
+- python313Packages.discid
+- python313Packages.discid.dist
+- sound-juicer
+- tellico
+- whipper
+- whipper.dist
+- whipper.man

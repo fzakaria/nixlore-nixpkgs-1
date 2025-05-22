@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
-Date: Thu, 22 May 2025 20:11:40 +0000
-Message-ID: <409858.c2902434021@nixpkgs.nixlore.dev>
-In-Reply-To: <409858@nixpkgs.nixlore.dev>
-References: <409858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/eval: remove left-over stats.json
+Date: Thu, 22 May 2025 20:17:22 +0000
+Message-ID: <409880.merged.1747945042@nixpkgs.nixlore.dev>
+In-Reply-To: <409880@nixpkgs.nixlore.dev>
+References: <409880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2902434021
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409880
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is extremely likely fixed in 6.14.8.
+Merged into release-24.11 as 5c25235156af3480a6dd78b085c1adda473d8a3b.

@@ -1,46 +1,92 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "thtrf" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spedread: init at 2.4.7-fixed
-Date: Thu, 22 May 2025 11:12:23 +0000
-Message-ID: <409720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spedread: init at 2.4.7-fixed
+Date: Thu, 22 May 2025 11:12:24 +0000
+Message-ID: <409720.patch.6298c6279a90@nixpkgs.nixlore.dev>
+In-Reply-To: <409720@nixpkgs.nixlore.dev>
+References: <409720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409720/commits/6298c6279a90a025712ea8fce57471ac9604fe12
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spedread/package.nix | 67 ++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spedread/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409720
-base-commit: 4a1f05392943474e920b7a4652b7d4a84eb24d5f
+diff --git a/pkgs/by-name/sp/spedread/package.nix b/pkgs/by-name/sp/spedread/package.nix
+new file mode 100644
+index 000000000000..050a2461e252
+--- /dev/null
++++ b/pkgs/by-name/sp/spedread/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  glib,
++  gtk4,
++  libadwaita,
++  wrapGAppsHook4,
++  appstream-glib,
++  desktop-file-utils,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "spedread";
++  version = "2.4.7-fixed";
++
++  src = fetchFromGitHub {
++    owner = "Darazaki";
++    repo = "Spedread";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wbSayADL2J+GEJWreiyTWtgXjdXC1bloRq1iHRS0VFc=";
++  };
++
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "meson.add_install_script('build-aux/meson/postinstall.py')" ""
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    vala
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  postInstall = ''
++    gtk4-update-icon-cache -qtf "$out/share/icons/hicolor"
++    update-desktop-database -q "$out/share/applications"
++    glib-compile-schemas "$out/share/glib-2.0/schemas"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Rapid word display tool for improved reading focus and reduced eye movement";
++    homepage = "https://github.com/Darazaki/Spedread";
++    changelog = "https://github.com/Darazaki/Spedread/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ thtrf ];
++    platforms = lib.platforms.linux;
++    mainProgram = "spedread";
++  };
++})

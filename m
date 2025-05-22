@@ -1,32 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leo-editor: update meta.homepage
-Date: Thu, 22 May 2025 13:20:54 +0000
-Message-ID: <409767.patch.e6ee64c4d465@nixpkgs.nixlore.dev>
-In-Reply-To: <409767@nixpkgs.nixlore.dev>
-References: <409767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mint-l-theme: 1.9.9 -> 2.0.0
+Date: Thu, 22 May 2025 13:21:36 +0000
+Message-ID: <409598.merged.1747920096@nixpkgs.nixlore.dev>
+In-Reply-To: <409598@nixpkgs.nixlore.dev>
+References: <409598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409767/commits/e6ee64c4d4657e625c8e2246d50155ba1b0f9ec9
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409598
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.homepage seems outdated
----
- pkgs/applications/editors/leo-editor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-index b4d32534e284..2672900910ad 100644
---- a/pkgs/applications/editors/leo-editor/default.nix
-+++ b/pkgs/applications/editors/leo-editor/default.nix
-@@ -99,7 +99,7 @@ mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "http://leoeditor.com";
-+    homepage = "https://leo-editor.github.io/leo-editor/";
-     description = "A powerful folding editor";
-     longDescription = "Leo is a PIM, IDE and outliner that accelerates the work flow of programmers, authors and web designers.";
-     license = licenses.mit;
+Merged into master as 95a0a6e6c052c0864bc0bd866bab41ebaa1c9788.

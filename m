@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.0.2 -> 24.1.0
-Date: Thu, 22 May 2025 06:48:49 +0000
-Message-ID: <409544.merged.1747896529@nixpkgs.nixlore.dev>
-In-Reply-To: <409544@nixpkgs.nixlore.dev>
-References: <409544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.0.0 -> 18.0.1
+Date: Thu, 22 May 2025 07:12:04 +0000
+Message-ID: <409536.rc2101812467@nixpkgs.nixlore.dev>
+In-Reply-To: <409536.patch.3b258c1272ce@nixpkgs.nixlore.dev>
+References: <409536@nixpkgs.nixlore.dev> <409536.patch.3b258c1272ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409544
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409536#discussion_r2101812467
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ccb6cb597e20a411f9b5799d6da44713d16c32cd.
+> diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile
+> @@ -333,9 +333,6 @@ gem 'connection_pool', '~> 2.4', feature_category: :shared
+>  # Redis session store
+>  gem 'redis-actionpack', '~> 5.5.0', feature_category: :redis
+>  
+> -# Discord integration
+> -gem 'discordrb-webhooks', '~> 3.5', require: false, feature_category: :integrations
+> -
+
+The discord integration "could cause DoS" according to the release notes. Is the upstream mitigation for the issue to remove the integration?

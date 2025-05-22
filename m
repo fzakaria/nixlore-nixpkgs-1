@@ -1,33 +1,21 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wesnoth: 1.18.4 -> 1.18.5
-Date: Thu, 22 May 2025 09:47:36 +0000
-Message-ID: <409664.c2900589805@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 09:48:32 +0000
+Message-ID: <409664.r2860556118@nixpkgs.nixlore.dev>
 In-Reply-To: <409664@nixpkgs.nixlore.dev>
 References: <409664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409664#issuecomment-2900589805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409664#pullrequestreview-2860556118
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds and runs on both darwin and linux
 
-Command: `nixpkgs-review pr 409664`
+https://github.com/user-attachments/assets/43a91041-ac09-4e2f-ae34-77973d5dd6fb
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth (wesnoth-dev)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth (wesnoth-dev)
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

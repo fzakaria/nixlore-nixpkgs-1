@@ -1,15 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: remove emulator support
-Date: Thu, 22 May 2025 05:57:24 +0000
-Message-ID: <408028.c2900006903@nixpkgs.nixlore.dev>
-In-Reply-To: <408028@nixpkgs.nixlore.dev>
-References: <408028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.openusd: 25.02a -> 25.05; opensubdiv: fix static target path
+Date: Thu, 22 May 2025 16:15:28 +0000
+Message-ID: <408041.merged.1747930528@nixpkgs.nixlore.dev>
+In-Reply-To: <408041@nixpkgs.nixlore.dev>
+References: <408041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408028#issuecomment-2900006903
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408041
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa updated, because official docs changed in PR 406310, so I update my config here.
+Merged into master as 0e8202c6c6b9bda9c6a53700111c7cf50b35f0c8.

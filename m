@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jikken: 0.8.2 -> 0.8.2-develop
-Date: Thu, 22 May 2025 11:37:39 +0000
-Message-ID: <409730.patch.08aa0574a902@nixpkgs.nixlore.dev>
-In-Reply-To: <409730@nixpkgs.nixlore.dev>
-References: <409730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion: 4.0.3 -> 4.0.4
+Date: Thu, 22 May 2025 11:38:07 +0000
+Message-ID: <409724.r2860891811@nixpkgs.nixlore.dev>
+In-Reply-To: <409724@nixpkgs.nixlore.dev>
+References: <409724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409730/commits/08aa0574a902851c4aee90080070cfeb3c1e6551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409724#pullrequestreview-2860891811
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jikken/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ji/jikken/package.nix b/pkgs/by-name/ji/jikken/package.nix
-index 414fdbf372a0..df004ed7267e 100644
---- a/pkgs/by-name/ji/jikken/package.nix
-+++ b/pkgs/by-name/ji/jikken/package.nix
-@@ -10,13 +10,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "jikken";
--  version = "0.8.2";
-+  version = "0.8.2-develop";
- 
-   src = fetchFromGitHub {
-     owner = "jikkenio";
-     repo = "jikken";
-     rev = "v${version}";
--    hash = "sha256-8A9b9Ms/unv+qQRd5jiTV/6SJa6ZYLsE0fK97ohacPI=";
-+    hash = "sha256-ZoqHPvlQSh+deXwAvwb7WNNjC9pGSJs4oGSZl6DfbWE=";
-   };
- 
-   useFetchCargoVendor = true;
+Diff LGTM. If upstream has "fixed" the missing parts, this should work as intended.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

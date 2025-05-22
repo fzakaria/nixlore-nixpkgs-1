@@ -1,54 +1,32 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.git: 2.29pre20250409_e76bbe41 -> 2.30pre20250521_76a4d4c2
-Date: Thu, 22 May 2025 00:31:30 +0000
-Message-ID: <409591.patch.70582d29dc8c@nixpkgs.nixlore.dev>
-In-Reply-To: <409591@nixpkgs.nixlore.dev>
-References: <409591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fasthenry: fix build with gcc 14
+Date: Thu, 22 May 2025 00:33:23 +0000
+Message-ID: <409573.rc2101400275@nixpkgs.nixlore.dev>
+In-Reply-To: <409573.patch.afc5cef25629@nixpkgs.nixlore.dev>
+References: <409573@nixpkgs.nixlore.dev> <409573.patch.afc5cef25629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409591/commits/70582d29dc8c08176009ca75c3ef7bdf8ad974f2
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409573#discussion_r2101400275
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NixOS/nix/compare/e76bbe41...76a4d4c2
----
- pkgs/tools/package-management/nix/default.nix      | 6 +++---
- pkgs/tools/package-management/nix/dependencies.nix | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fa/fasthenry/package.nix b/pkgs/by-name/fa/fasthenry/package.nix
+> @@ -17,53 +17,42 @@ stdenv.mkDerivation rec {
+> [...]
+> -    mkdir -p $out/share/doc/${pname}-${version}
+> -    cp -r doc/* $out/share/doc/${pname}-${version}
+> -    mkdir -p $out/share/${pname}-${version}/examples
+> -    cp -r examples/* $out/share/${pname}-${version}/examples
+> +    mkdir -p $out/share/doc/
+> +    cp -r doc/* $out/share/doc/
+> +    mkdir -p $out/share/examples
+> +    cp -r examples/* $out/share/examples
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 713f8341f87f..9818b0c9a254 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -187,14 +187,14 @@ lib.makeExtensible (
-       };
- 
-       nixComponents_git = nixDependencies.callPackage ./modular/packages.nix rec {
--        version = "2.29pre20250409_${lib.substring 0 8 src.rev}";
-+        version = "2.30pre20250521_${lib.substring 0 8 src.rev}";
-         inherit (self.nix_2_24.meta) maintainers teams;
-         otherSplices = generateSplicesForNixComponents "nixComponents_git";
-         src = fetchFromGitHub {
-           owner = "NixOS";
-           repo = "nix";
--          rev = "e76bbe413e86e3208bb9824e339d59af25327101";
--          hash = "sha256-Aqnj5+sA7B4ZRympuyfWPPK83iomKHEHMYhlwslI8iA=";
-+          rev = "76a4d4c2913a1654dddd195b034ff7e66cb3e96f";
-+          hash = "sha256-OA22Ig72oV6reHN8HMlimmnrsxpNzqyzi4h6YBVzzEA=";
-         };
-       };
- 
-diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
-index 73bce4a9f04e..a736181cf563 100644
---- a/pkgs/tools/package-management/nix/dependencies.nix
-+++ b/pkgs/tools/package-management/nix/dependencies.nix
-@@ -72,6 +72,7 @@ regular@{
-     aws-sdk-cpp =
-       (regular.aws-sdk-cpp.override {
-         apis = [
-+          "identity-management"
-           "s3"
-           "transfer"
-         ];
+I *think* it's preferred to have an extra layer in `share/doc/` so that there are no file collisions in case the share directories were to be merged together with other packages.
+In this case, I think `share/doc/fasthenry/` would be fine.
+
+I guess `share/examples/` has an even higher chance of collision than docs...
+
+Though, I don't know the exact policy about this... so, do whatever you think is better.

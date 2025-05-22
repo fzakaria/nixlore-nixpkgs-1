@@ -1,27 +1,26 @@
-From: "rummik" <rummik@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aseprite: 1.3.7 -> 1.3.13
-Date: Wed, 21 May 2025 20:36:54 +0000
-Message-ID: <377614.rc2101123658@nixpkgs.nixlore.dev>
-In-Reply-To: <377614.patch.415318fedf90@nixpkgs.nixlore.dev>
-References: <377614@nixpkgs.nixlore.dev> <377614.patch.415318fedf90@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 09:43:19 +0000
+Message-ID: <377614.c2900576658@nixpkgs.nixlore.dev>
+In-Reply-To: <377614@nixpkgs.nixlore.dev>
+References: <377614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377614#discussion_r2101123658
-X-GitHub-Login: rummik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377614#issuecomment-2900576658
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
-> @@ -33,15 +33,37 @@
-> [...]
-> +  sourceRoot = "aseprite-source";
-> +
-> +  postUnpack = ''
-> +    # Link additional translations. Note: Although there's an English
-> +    # translation in the strings repo, it might not be up-to-date with the
-> +    # existing file, so it's important to not clobber the existing file when
-> +    # bringing in the translations.
-> +    cp --symbolic-link --no-clobber $PWD/aseprite-strings/* ./aseprite-source/data/strings
+## `nixpkgs-review` result
 
-Removing `--symbolic-link` here should fix translations.  May also want to update the comment since it's being copied rather than linked
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377614`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aseprite

@@ -1,108 +1,125 @@
-From: "Yasir-Zafar" <Yasir-Zafar@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: melonDS: fails to resolve audio backends when launched on NixOS due to missing `pipewire-0.3` symbols
-Date: Thu, 22 May 2025 18:30:29 +0000
-Message-ID: <409850@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] stockfish: add updateScript
+Date: Thu, 22 May 2025 18:30:30 +0000
+Message-ID: <409849.patch.b153f78ae7c0@nixpkgs.nixlore.dev>
+In-Reply-To: <409849@nixpkgs.nixlore.dev>
+References: <409849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409850
-X-GitHub-Login: Yasir-Zafar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409849/commits/b153f78ae7c0826606d508116ed9e570440f8a18
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Describe the bug
-
-On NixOS, launching melonDS results in missing audio output and logs messages like the following:
-```
-
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-```
-When the emulator is has a game loaded, it fails to produce any audio, and does not get configured through apps like pavucontrol
-
-### Steps to reproduce
-
-1. Install pipewire through services.pipewire.enable
-2. install melonDS through environment.systemPackages
-3. Run melonDS in a terminal
-
-### Expected behaviour
-
-There should be audio when playing a game through the emulator
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-melonDS 1.0
-https://melonds.kuribo64.net
-Opened "/home/boi/.config/melonDS/melonDS.toml" with FileMode 0x1 (effective mode "rb")
-Opened "/home/boi/.config/melonDS/melonDS.toml" with FileMode 0x20 (effective mode "ab")
-Opened "/home/boi/.config/melonDS/melonDS.toml" with FileMode 0x1 (effective mode "rb")
-MP comm init OK
-Audio output frequency: 48000 Hz
-EGL Version: 1.5
-EGL Extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_buffer_age EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_EXT_present_opaque EGL_EXT_query_reset_notification_strategy EGL_EXT_surface_compression EGL_EXT_swap_buffers_with_damage EGL_IMG_context_priority EGL_KHR_cl_event2 EGL_KHR_config_attribs EGL_KHR_context_flush_control EGL_KHR_create_context EGL_KHR_create_context_no_error EGL_KHR_fence_sync EGL_KHR_get_all_proc_addresses EGL_KHR_gl_colorspace EGL_KHR_gl_renderbuffer_image EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_image_base EGL_KHR_no_config_context EGL_KHR_partial_update EGL_KHR_reusable_sync EGL_KHR_surfaceless_context EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_wait_sync EGL_MESA_configless_context EGL_MESA_drm_image EGL_MESA_gl_interop EGL_MESA_image_dma_buf_export EGL_MESA_query_driver EGL_MESA_x11_native_visual_id EGL_WL_bind_wayland_display EGL_WL_create_wayland_buffer_from_image 
-Trying version 4.3 (Core)
-Got version 4.3 (Core)
-Created a OpenGL context
-GL_VENDOR: Intel
-GL_RENDERER: Mesa Intel(R) HD Graphics 620 (KBL GT2F)
-GL_VERSION: 4.6 (Core Profile) Mesa 25.0.6
-GL_SHADING_LANGUAGE_VERSION: 4.60
-```
-### Additional context
-
-If use the following snippet is used in a terminal:
-
-`env LD_LIBRARY_PATH=/run/current-system/sw/lib melonDS`
-
-it works as intended.
-
-I am not sure this a bug on the developers part on or on in regards to packaging, however I can confirm the audio works, using pipewire, on the same version, on other distros.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.6, NixOS, 25.11 (Xantusia), 25.11.20250518.292fa7d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/5zmr5mg0myhxy4mxniy87l31yqf0z64a-wkjmkjrfr9ik1blw8zmv9g5xjl412py8-source`
-
-### Notify maintainers
-
-[Artemis Tosini](https://github.com/artemist) <[me@artem.ist](mailto:me@artem.ist)>
-[Benjamin Staffin](https://github.com/benley) <[benley@gmail.com](mailto:benley@gmail.com)>
-[Scott Hamilton](https://github.com/SCOTT-HAMILTON) <[sgn.hamilton@protonmail.com](mailto:sgn.hamilton@protonmail.com)>
-[✉️ Mail to all maintainers](mailto:me@artem.ist,benley@gmail.com,sgn.hamilton@protonmail.com)
-
-@artemist @benley @SCOTT-HAMILTON
-
 ---
+ pkgs/by-name/st/stockfish/package.nix | 39 ++++++++++++++++++++++++---
+ pkgs/by-name/st/stockfish/update.bash | 20 ++++++++++++++
+ 2 files changed, 55 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/st/stockfish/update.bash
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/409850
+diff --git a/pkgs/by-name/st/stockfish/package.nix b/pkgs/by-name/st/stockfish/package.nix
+index ce899bd21d90..9aea351623ff 100644
+--- a/pkgs/by-name/st/stockfish/package.nix
++++ b/pkgs/by-name/st/stockfish/package.nix
+@@ -3,6 +3,11 @@
+   stdenv,
+   fetchurl,
+   fetchFromGitHub,
++  _experimental-update-script-combinators,
++  nix-update-script,
++  writeShellApplication,
++  nix,
++  gnugrep,
+ }:
+ 
+ let
+@@ -24,16 +29,18 @@ let
+ 
+   # These files can be found in src/evaluate.h
+   nnueBigFile = "nn-1111cefa1111.nnue";
++  nnueBigHash = "sha256-ERHO+hERa3cWG9SxTatMUPJuWSDHVvSGFZK+Pc1t4XQ=";
+   nnueBig = fetchurl {
+     name = nnueBigFile;
+     url = "https://tests.stockfishchess.org/api/nn/${nnueBigFile}";
+-    sha256 = "sha256-ERHO+hERa3cWG9SxTatMUPJuWSDHVvSGFZK+Pc1t4XQ=";
++    hash = nnueBigHash;
+   };
+   nnueSmallFile = "nn-37f18f62d772.nnue";
++  nnueSmallHash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
+   nnueSmall = fetchurl {
+     name = nnueSmallFile;
+     url = "https://tests.stockfishchess.org/api/nn/${nnueSmallFile}";
+-    sha256 = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
++    hash = nnueSmallHash;
+   };
+ in
+ 
+@@ -44,8 +51,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "official-stockfish";
+     repo = "Stockfish";
+-    rev = "sf_${version}";
+-    sha256 = "sha256-oXvLaC5TEUPlHjhm7tOxpNPY88QxYHFw+Cev3Q8NEeQ=";
++    tag = "sf_${version}";
++    hash = "sha256-oXvLaC5TEUPlHjhm7tOxpNPY88QxYHFw+Cev3Q8NEeQ=";
+   };
+ 
+   postUnpack = ''
+@@ -63,6 +70,30 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru = {
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script {
++        extraArgs = [ "--version-regex=^sf_([\\d.]+)$" ];
++      })
++      (lib.getExe (writeShellApplication {
++        name = "${pname}-nnue-updater";
++        runtimeInputs = [
++          nix
++          gnugrep
++        ];
++        runtimeEnv = {
++          PNAME = pname;
++          PKG_FILE = builtins.toString ./package.nix;
++          NNUE_BIG_FILE = nnueBigFile;
++          NNUE_BIG_HASH = nnueBigHash;
++          NNUE_SMALL_FILE = nnueSmallFile;
++          NNUE_SMALL_HASH = nnueSmallHash;
++        };
++        text = builtins.readFile ./update.bash;
++      }))
++    ];
++  };
++
+   meta = with lib; {
+     homepage = "https://stockfishchess.org/";
+     description = "Strong open source chess engine";
+diff --git a/pkgs/by-name/st/stockfish/update.bash b/pkgs/by-name/st/stockfish/update.bash
+new file mode 100644
+index 000000000000..aaf294fd027d
+--- /dev/null
++++ b/pkgs/by-name/st/stockfish/update.bash
+@@ -0,0 +1,20 @@
++new_src="$(nix-build --attr "pkgs.$PNAME.src" --no-out-link)"
++new_nnue_big_file="$(grep --perl-regexp --only-matching 'EvalFileDefaultNameBig "\Knn-(\w+).nnue' "$new_src/src/evaluate.h")"
++new_nnue_small_file="$(grep --perl-regexp --only-matching 'EvalFileDefaultNameSmall "\Knn-(\w+).nnue' "$new_src/src/evaluate.h")"
++new_nnue_big_hash="$(
++    nix hash convert --hash-algo sha256 "$(
++        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/$new_nnue_big_file"
++    )"
++)"
++new_nnue_small_hash="$(
++    nix hash convert --hash-algo sha256 "$(
++        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/$new_nnue_small_file"
++    )"
++)"
++
++pkg_body="$(<"$PKG_FILE")"
++pkg_body="${pkg_body//"$NNUE_BIG_FILE"/"$new_nnue_big_file"}"
++pkg_body="${pkg_body//"$NNUE_BIG_HASH"/"$new_nnue_big_hash"}"
++pkg_body="${pkg_body//"$NNUE_SMALL_FILE"/"$new_nnue_small_file"}"
++pkg_body="${pkg_body//"$NNUE_SMALL_HASH"/"$new_nnue_small_hash"}"
++echo "$pkg_body" >"$PKG_FILE"

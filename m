@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cozette: install psf fonts
-Date: Thu, 22 May 2025 04:59:23 +0000
-Message-ID: <406514.c2899905847@nixpkgs.nixlore.dev>
-In-Reply-To: <406514@nixpkgs.nixlore.dev>
-References: <406514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: init at 0.20.0
+Date: Thu, 22 May 2025 05:39:03 +0000
+Message-ID: <406488.merged.1747892343@nixpkgs.nixlore.dev>
+In-Reply-To: <406488@nixpkgs.nixlore.dev>
+References: <406488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406514#issuecomment-2899905847
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406488
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a draft state PR in https://github.com/NixOS/nixpkgs/pull/371226 cc: @jeslinmx
+Merged into master as 218a02803ba5d26453f94559895f3d1b90705976.

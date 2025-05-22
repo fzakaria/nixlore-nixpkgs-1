@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
-Date: Thu, 22 May 2025 20:21:30 +0000
-Message-ID: <407718.closed.1747945290@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 20:21:31 +0000
+Message-ID: <407718.reopened.1747945291@nixpkgs.nixlore.dev>
 In-Reply-To: <407718@nixpkgs.nixlore.dev>
 References: <407718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

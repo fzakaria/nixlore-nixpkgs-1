@@ -1,32 +1,51 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fasthenry: fix build with gcc 14
-Date: Thu, 22 May 2025 00:33:23 +0000
-Message-ID: <409573.rc2101400275@nixpkgs.nixlore.dev>
-In-Reply-To: <409573.patch.afc5cef25629@nixpkgs.nixlore.dev>
-References: <409573@nixpkgs.nixlore.dev> <409573.patch.afc5cef25629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circt: fix build failure on darwin
+Date: Thu, 22 May 2025 00:40:52 +0000
+Message-ID: <409592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409573#discussion_r2101400275
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409592
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fasthenry/package.nix b/pkgs/by-name/fa/fasthenry/package.nix
-> @@ -17,53 +17,42 @@ stdenv.mkDerivation rec {
-> [...]
-> -    mkdir -p $out/share/doc/${pname}-${version}
-> -    cp -r doc/* $out/share/doc/${pname}-${version}
-> -    mkdir -p $out/share/${pname}-${version}/examples
-> -    cp -r examples/* $out/share/${pname}-${version}/examples
-> +    mkdir -p $out/share/doc/
-> +    cp -r doc/* $out/share/doc/
-> +    mkdir -p $out/share/examples
-> +    cp -r examples/* $out/share/examples
+A recent update to circt caused a build failure on darwin. #407746
+It was caused by a patch applied on nixpkgs, that was fixed (or removed?) in https://github.com/llvm/circt/commit/2cba9d8af71c7f42df94e06e4c590aa89eb5d52e.
 
-I *think* it's preferred to have an extra layer in `share/doc/` so that there are no file collisions in case the share directories were to be merged together with other packages.
-In this case, I think `share/doc/fasthenry/` would be fine.
+ZHF: #403336
 
-I guess `share/examples/` has an even higher chance of collision than docs...
+## Things done
 
-Though, I don't know the exact policy about this... so, do whatever you think is better.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409592
+base-commit: 89eac1578109c167c46ec3d4ca0f1d133753be81

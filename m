@@ -1,74 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velocity: make Nix register dependencies of native libraries
-Date: Thu, 22 May 2025 11:27:03 +0000
-Message-ID: <409725.patch.3643b0d814a2@nixpkgs.nixlore.dev>
-In-Reply-To: <409725@nixpkgs.nixlore.dev>
-References: <409725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lixPackageSets.{lix_2_92,lix_2_93,git}.lix: fix building on darwin
+Date: Thu, 22 May 2025 11:27:49 +0000
+Message-ID: <409726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409725/commits/3643b0d814a21a8d43062a1ca12053719e95b667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix and enable strictDeps.
+Bot-based backport to `release-25.05`, triggered by a label in #408251.
 
-(cherry picked from commit d0027f93ac816422a13cf062e82c345e85538c5f)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/ve/velocity/package.nix | 35 +++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index 0440719e89f0..391cc5e91fd6 100644
---- a/pkgs/by-name/ve/velocity/package.nix
-+++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -44,19 +44,21 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-CJVUEwYnpXDaYgXoi1Qk0uyB/CHM3UDQzQfhtDxDKdE=";
-   };
- 
--  nativeBuildInputs =
--    [
--      gradle_jdk17
--      makeBinaryWrapper
--    ]
--    ++ lib.optionals withVelocityNative [
--      # libraries for velocity-native
--      openssl
--      libdeflate
--
--      # needed for building velocity-native jni
--      jdk17
--    ];
-+  nativeBuildInputs = [
-+    gradle_jdk17
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = lib.optionals withVelocityNative [
-+    # libraries for velocity-native
-+    openssl
-+    libdeflate
-+
-+    # needed for building velocity-native jni
-+    jdk17
-+  ];
-+
-+  strictDeps = true;
- 
-   mitmCache = gradle_jdk17.fetchDeps {
-     inherit (finalAttrs) pname;
-@@ -99,6 +101,13 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper ${lib.getExe jre_headless} "$out/bin/velocity" \
-       --append-flags "-jar $out/share/velocity/velocity.jar"
- 
-+    ${lib.optionalString withVelocityNative ''
-+      # Nix doesn't pick up references in compressed JAR file
-+      mkdir $out/nix-support
-+      echo ${lib.getLib openssl} >> $out/nix-support/runtime-dependencies
-+      echo ${lib.getLib libdeflate} >> $out/nix-support/runtime-dependencies
-+    ''}
-+
-     runHook postInstall
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/409726
+base-commit: 031f393b527440d88264ecb88c16cb3a1fe153a0

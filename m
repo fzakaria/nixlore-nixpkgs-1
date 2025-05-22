@@ -1,33 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Thu, 22 May 2025 01:46:56 +0000
-Message-ID: <406531.rc2101464226@nixpkgs.nixlore.dev>
-In-Reply-To: <406531@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-lenses: build with required version of Cabal
+Date: Thu, 22 May 2025 04:30:14 +0000
+Message-ID: <406549.rc2101599616@nixpkgs.nixlore.dev>
+In-Reply-To: <406549.rc2089617435@nixpkgs.nixlore.dev>
+References: <406549@nixpkgs.nixlore.dev> <406549.rc2089617435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2101464226
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406549#discussion_r2101599616
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/data/cuda.nix b/pkgs/development/cuda-modules/_cuda/data/cuda.nix
-> @@ -0,0 +1,355 @@
-> [...]
-> +      "10.1f"
-> +      "10.3"
-> +      "10.3a"
-> +      "10.3f"
-> +    ];
-> +    ```
-> +  */
-> +  allSortedCudaCapabilities = lib.sort lib.versionOlder (lib.attrNames cudaData.cudaCapabilityToInfo);
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -650,7 +650,6 @@ broken-packages:
+>    - cabal-install-ghc72 # failure in job https://hydra.nixos.org/build/233246160 at 2023-09-02
+>    - cabal-install-ghc74 # failure in job https://hydra.nixos.org/build/233226625 at 2023-09-02
+>    - cabalish # failure in job https://hydra.nixos.org/build/233193578 at 2023-09-02
+> -  - cabal-lenses # failure in job https://hydra.nixos.org/build/233247565 at 2023-09-02
 
-Just one last bit: let's move `_cuda/data` to something like `_cuda/static-data` (`_cuda/seed-data`), otherwise it'll be a mass rename in the next PR.
-
-I'll then move `allSortedCudaCapabilities` to "db" and remove `cudaData` from the arguments here, so that the "static" bit is free of fixpoints. The motivation for giving the "db" (rather than `cudaData`) a short name is that it's the finalized and validated fixpoint that we only ever want to consume.
-
-> `fixups` now `cudaFixups`
-
-We only need to disambiguate `lib`, otherwise there's no need for tautology like `_cuda.cudaFixups`? Even `cudaLib` we could consume as `_cuda.lib`
+I have re-targeted to `haskell-updates`, and modified the `broken` status directly in `hackagePackages.nix`. I thought this was preferable to regenerating all the packages. Although my change to `hackagePackages.nix` will get overwritten next time there's a regeneration, the change in `broken.yaml` will ensure it doesn't get marked as broken again.

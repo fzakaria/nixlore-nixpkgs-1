@@ -1,42 +1,25 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neo4j: fix and enable strictDeps
-Date: Thu, 22 May 2025 05:11:31 +0000
-Message-ID: <409641.patch.c44e43f87238@nixpkgs.nixlore.dev>
-In-Reply-To: <409641@nixpkgs.nixlore.dev>
-References: <409641@nixpkgs.nixlore.dev>
+Subject: Package Request: open-webui/mcpo
+Date: Thu, 22 May 2025 05:12:33 +0000
+Message-ID: <409642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409641/commits/c44e43f872388b5408aa024c104f059cfbac4f0b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409642
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-neo4j-admin is a bash script.
+**Project description**
 
-(cherry picked from commit c08e5ee6d92552fb0ac40a3c821aa2e70aadad47)
+A simple, secure MCP-to-OpenAPI proxy server 
+
+**Metadata**
+    source URL: https://github.com/open-webui/mcpo
+    license: MIT
+    platforms: Linux
+
+Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
 ---
- pkgs/by-name/ne/neo4j/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ne/neo4j/package.nix b/pkgs/by-name/ne/neo4j/package.nix
-index a6f80296a53f..6d70883fe9d6 100644
---- a/pkgs/by-name/ne/neo4j/package.nix
-+++ b/pkgs/by-name/ne/neo4j/package.nix
-@@ -7,6 +7,7 @@
-   openjdk17,
-   which,
-   gawk,
-+  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,6 +20,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ bashNonInteractive ];
-+  strictDeps = true;
- 
-   installPhase = ''
-     mkdir -p "$out/share/neo4j"
+GitHub: https://github.com/NixOS/nixpkgs/issues/409642

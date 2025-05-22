@@ -1,19 +1,15 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.39 -> 0.16.41
-Date: Thu, 22 May 2025 20:30:50 +0000
-Message-ID: <409798.r2862501298@nixpkgs.nixlore.dev>
-In-Reply-To: <409798@nixpkgs.nixlore.dev>
-References: <409798@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
+Date: Thu, 22 May 2025 20:30:56 +0000
+Message-ID: <409858.c2902494387@nixpkgs.nixlore.dev>
+In-Reply-To: <409858@nixpkgs.nixlore.dev>
+References: <409858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409798#pullrequestreview-2862501298
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2902494387
+X-GitHub-Login: nicolasdumitru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
+Sounds great! When can we expect 6.14.8 in nixpkgs (at least as the latest kernel version)? Until then, is there a way to test 6.14.8 right now?

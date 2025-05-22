@@ -1,17 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: fix build failure on darwin
-Date: Thu, 22 May 2025 01:32:33 +0000
-Message-ID: <409592.r2859523935@nixpkgs.nixlore.dev>
-In-Reply-To: <409592@nixpkgs.nixlore.dev>
-References: <409592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.31.0 -> 2.31.1
+Date: Thu, 22 May 2025 01:38:36 +0000
+Message-ID: <409576.c2899657476@nixpkgs.nixlore.dev>
+In-Reply-To: <409576@nixpkgs.nixlore.dev>
+References: <409576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409592#pullrequestreview-2859523935
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409576#issuecomment-2899657476
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409576`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

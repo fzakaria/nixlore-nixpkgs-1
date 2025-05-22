@@ -1,56 +1,20 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Don't trigger the evaluation of apple-sdk in Linux stdenv
-Date: Thu, 22 May 2025 03:32:24 +0000
-Message-ID: <409629.patch.b4c44dd08ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <409629@nixpkgs.nixlore.dev>
-References: <409629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] Don't trigger the evaluation of apple-sdk in Linux stdenv
+Date: Thu, 22 May 2025 03:32:39 +0000
+Message-ID: <409630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409629/commits/b4c44dd08ac00f5ea0868914c50b83f78b545feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409630
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During the Apple SDK revamp of #346043, cc-wrapper and bintools-wrapper
-were modified to automatically add a fallback SDK if $DEVELOPER_DIR is
-not set [^1]. However, because of the order of the && operands,
-apple-sdk is always evaluated even when it's not needed.
+Bot-based backport to `release-25.05`, triggered by a label in #409574.
 
-Flip the && operands so we only trigger the evaluation when targeting
-Darwin.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-[^1]: 51755b0c00881bfe1602db0eb689efd2c66bcc20
-
-(cherry picked from commit 5953ae56d8550d2a5433aa54b62ec9fa3595915e)
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 2 +-
- pkgs/build-support/cc-wrapper/default.nix       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 643083378dd1..76700976caf5 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -481,7 +481,7 @@ stdenvNoCC.mkDerivation {
-         darwinMinVersionVariable
-         ;
-     }
--    // lib.optionalAttrs (apple-sdk != null && stdenvNoCC.targetPlatform.isDarwin) {
-+    // lib.optionalAttrs (stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null) {
-       # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
-       fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
-     };
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 365619a7fa85..2f8864ce65c7 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -863,7 +863,7 @@ stdenvNoCC.mkDerivation {
-       # These will become empty strings when not targeting Darwin.
-       inherit (targetPlatform) darwinMinVersion darwinMinVersionVariable;
-     }
--    // lib.optionalAttrs (apple-sdk != null && stdenvNoCC.targetPlatform.isDarwin) {
-+    // lib.optionalAttrs (stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null) {
-       # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
-       fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/409630
+base-commit: f2b166b81310a6545c8db0f90c0288fdec15bca9

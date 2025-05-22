@@ -1,48 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] serigy: init at 1.1
-Date: Thu, 22 May 2025 06:23:51 +0000
-Message-ID: <409654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] serigy: init at 1.1
+Date: Thu, 22 May 2025 06:23:52 +0000
+Message-ID: <409654.patch.6db423908fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <409654@nixpkgs.nixlore.dev>
+References: <409654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409654/commits/6db423908fd4726dd547df8d8f8fd52db72c10b5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Serigy Pin your clipboard. https://github.com/CleoMenezesJr/Serigy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/serigy/package.nix | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/se/serigy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409654
-base-commit: 460bf975055f3e03b0a61c821213c6ebaf3d4493
+diff --git a/pkgs/by-name/se/serigy/package.nix b/pkgs/by-name/se/serigy/package.nix
+new file mode 100644
+index 000000000000..75530d9159c4
+--- /dev/null
++++ b/pkgs/by-name/se/serigy/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook4,
++  blueprint-compiler,
++  desktop-file-utils,
++  libadwaita,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "serigy";
++  version = "1.1";
++  pyproject = false; # uses meson
++
++  src = fetchFromGitHub {
++    owner = "CleoMenezesJr";
++    repo = "Serigy";
++    tag = version;
++    hash = "sha256-1PlGR7aX7Ekrbe7+Qm0E1h6yl6CzdIcV2R3MSIIeH6o=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/setup_dialog.py \
++      --replace-fail "flatpak run io.github.cleomenezesjr.Serigy" "serigy"
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    blueprint-compiler
++    wrapGAppsHook4
++    desktop-file-utils
++    pkg-config
++  ];
++
++  buildInputs = [ libadwaita ];
++
++  dependencies = with python3Packages; [ pygobject3 ];
++
++  strictDeps = true;
++
++  postInstallCheck = ''
++    mesonCheckPhase
++  '';
++
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/CleoMenezesJr/Serigy";
++    description = "Store important information from your clipboard selectively and securely";
++    mainProgram = "serigy";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++}

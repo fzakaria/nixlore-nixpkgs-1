@@ -1,27 +1,19 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tigervnc: 1.14.0 -> 1.15.0, also use `tag` / `hash` / `finalAttrs`
-Date: Thu, 22 May 2025 07:53:57 +0000
-Message-ID: <409035.rc2101892721@nixpkgs.nixlore.dev>
-In-Reply-To: <409035.rc2101382342@nixpkgs.nixlore.dev>
-References: <409035@nixpkgs.nixlore.dev> <409035.rc2101382342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpng: add a hook for libpng-config users
+Date: Thu, 22 May 2025 08:02:31 +0000
+Message-ID: <408783.r2860204169@nixpkgs.nixlore.dev>
+In-Reply-To: <408783@nixpkgs.nixlore.dev>
+References: <408783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409035#discussion_r2101892721
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408783#pullrequestreview-2860204169
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
-> @@ -25,25 +24,17 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "TigerVNC";
->      repo = "tigervnc";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-TgVV/4MRsQHYKpDf9L5eHMLVpdwvNy1KPDIe7xMlQ9o=";
-> +    tag = "v${finalAttrs.version}";
-> +    sha256 = "sha256-ZuuvRJe/lAqULWObPxGHVJrDPCTK4IVSqX0K1rWOctw=";
+Approved.
 
-You're right, @Defelo !  Done and branch got updated.
+Looks OK.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

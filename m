@@ -1,31 +1,26 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.lldb-manpages: fix building
-Date: Thu, 22 May 2025 23:39:37 +0000
-Message-ID: <409958.patch.02260cbf40bc@nixpkgs.nixlore.dev>
-In-Reply-To: <409958@nixpkgs.nixlore.dev>
-References: <409958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.torrent-preview init at 0-unstable-2025-05-22
+Date: Thu, 22 May 2025 23:39:41 +0000
+Message-ID: <409954.c2902860646@nixpkgs.nixlore.dev>
+In-Reply-To: <409954@nixpkgs.nixlore.dev>
+References: <409954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409958/commits/02260cbf40bcfba6d5d7a96b7010a6b7f9153d0b
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409954#issuecomment-2902860646
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/lldb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-index 3be8102e5315..7dc2906cda0d 100644
---- a/pkgs/development/compilers/llvm/common/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (
-       "dev"
-     ];
- 
--    sourceRoot = lib.optional (lib.versionAtLeast release_version "13") "${finalAttrs.src.name}/${finalAttrs.pname}";
-+    sourceRoot = lib.optional (lib.versionAtLeast release_version "13") "${finalAttrs.src.name}/lldb";
- 
-     patches =
-       let
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409954`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.torrent-preview

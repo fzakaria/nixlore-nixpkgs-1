@@ -1,27 +1,27 @@
-From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deutex: init at 5.2.3
-Date: Thu, 22 May 2025 12:25:37 +0000
-Message-ID: <409483.rc2102432776@nixpkgs.nixlore.dev>
-In-Reply-To: <409483.rc2101531934@nixpkgs.nixlore.dev>
-References: <409483@nixpkgs.nixlore.dev> <409483.rc2101531934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxydetox: init at 0.12.0
+Date: Thu, 22 May 2025 12:31:34 +0000
+Message-ID: <409479.rc2102444449@nixpkgs.nixlore.dev>
+In-Reply-To: <409479.patch.ba99d1400d8c@nixpkgs.nixlore.dev>
+References: <409479@nixpkgs.nixlore.dev> <409479.patch.ba99d1400d8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409483#discussion_r2102432776
-X-GitHub-Login: TheTaoOfSu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409479#discussion_r2102444449
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deutex/package.nix b/pkgs/by-name/de/deutex/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/nixos/modules/services/networking/proxydetox.nix b/nixos/modules/services/networking/proxydetox.nix
+> @@ -0,0 +1,212 @@
 > [...]
-> +stdenv.mkDerivation {
-> +  pname = "deutex";
-> +  version = "5.2.3";
+> +      default = "proxydetox";
+> +      description = "User account under which proxydetos runs.";
+> +    };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Doom-Utils";
-> +    repo = "deutex";
-> +    tag = "v5.2.3";
+> +    group = mkOption {
+> +      type = types.str;
+> +      default = "proxydetox";
+> +      description = "Group under which proxydetos runs.";
 
-This is probably a good idea to minimize the chance of mistaken mismatches, thanks for suggesting it. Change made.
+`:s/s/x/`?

@@ -1,30 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
-Date: Thu, 22 May 2025 17:45:45 +0000
-Message-ID: <409458.rc2103100954@nixpkgs.nixlore.dev>
-In-Reply-To: <409458.patch.d69e4c1df409@nixpkgs.nixlore.dev>
-References: <409458@nixpkgs.nixlore.dev> <409458.patch.d69e4c1df409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: reenable OpenGL on darwin
+Date: Thu, 22 May 2025 17:48:32 +0000
+Message-ID: <409525.merged.1747936112@nixpkgs.nixlore.dev>
+In-Reply-To: <409525@nixpkgs.nixlore.dev>
+References: <409525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#discussion_r2103100954
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409525
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wordfence-cli/package.nix b/pkgs/by-name/wo/wordfence-cli/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +
-> +    postPatch = ''
-> +      substituteInPlace wordfence/util/library.py \
-> +        --replace '@PCRE_OUT@' "${pcre.out}" \
-> +        --replace '@HS_OUT@'  "${hyperscan.out}"
-> +    '';
-> +
-> +    format = "pyproject";
-
-the format field will probably be deprecated soon
-```suggestion
-    pyproject = true;
-```
+Merged into staging as 573776c791a29c77fd4db178e2aa0784b4b657d1.

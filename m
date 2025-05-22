@@ -1,15 +1,15 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: yandex-music
-Date: Wed, 21 May 2025 21:17:31 +0000
-Message-ID: <401199.c2899271286@nixpkgs.nixlore.dev>
+Date: Thu, 22 May 2025 06:00:43 +0000
+Message-ID: <401199.c2900012240@nixpkgs.nixlore.dev>
 In-Reply-To: <401199@nixpkgs.nixlore.dev>
 References: <401199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401199#issuecomment-2899271286
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401199#issuecomment-2900012240
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ein-shved I think the issue is back; I've updated my flake.lock which used to fix it when it occurred in 25.05, but to no avail.
+Yes, it is. Trying to deal with author.

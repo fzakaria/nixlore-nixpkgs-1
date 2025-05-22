@@ -1,50 +1,88 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-cloud-kms: refactor
-Date: Thu, 22 May 2025 22:33:22 +0000
-Message-ID: <409933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-cloud-kms: refactor
+Date: Thu, 22 May 2025 22:33:23 +0000
+Message-ID: <409933.patch.91afc8d4bee8@nixpkgs.nixlore.dev>
+In-Reply-To: <409933@nixpkgs.nixlore.dev>
+References: <409933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409933/commits/91afc8d4bee8dd81003335c475ba9b455d41fbc1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Use Github source, enable update script, add maintainer.
-
-Tracking: #407693
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../google-cloud-kms/default.nix              | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409933
-base-commit: cf6b628eae68dfe71d82fdf246e315e83d6ff65c
+diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
+index 4dc7048dd737..e54bac921456 100644
+--- a/pkgs/development/python-modules/google-cloud-kms/default.nix
++++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  gitUpdater,
+   google-api-core,
+   grpc-google-iam-v1,
+   mock,
+@@ -9,7 +10,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
+ 
+@@ -18,17 +18,18 @@ buildPythonPackage rec {
+   version = "3.4.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "google_cloud_kms";
+-    inherit version;
+-    hash = "sha256-9BqX3B7SlAgM2LZaOFvHPeMlPG+PtnPcneWWlZhZbqU=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "google-cloud-python";
++    tag = "google-cloud-kms-v${version}";
++    hash = "sha256-5PzidE1CWN+pt7+gcAtbuXyL/pq6cnn0MCRkBfmeUSw=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  sourceRoot = "${src.name}/packages/google-cloud-kms";
++
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     grpc-google-iam-v1
+     google-api-core
+     proto-plus
+@@ -53,11 +54,15 @@ buildPythonPackage rec {
+     "google.cloud.kms_v1"
+   ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "google-cloud-kms-v";
++  };
++
++  meta = {
+     description = "Cloud Key Management Service (KMS) API API client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-kms";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-kms-v${version}/packages/google-cloud-kms/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/${src.tag}/packages/google-cloud-kms/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sarahec ];
+   };
+ }

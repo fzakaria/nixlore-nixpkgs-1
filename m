@@ -1,26 +1,22 @@
-From: "Felipe-9" <Felipe-9@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.eza-preview init at 0-unstable-2025-05-22
-Date: Thu, 22 May 2025 23:11:56 +0000
-Message-ID: <409946.c2902827425@nixpkgs.nixlore.dev>
-In-Reply-To: <409946@nixpkgs.nixlore.dev>
-References: <409946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] writeReferencesToFile: remove entirely
+Date: Thu, 22 May 2025 23:15:31 +0000
+Message-ID: <409948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409946#issuecomment-2902827425
-X-GitHub-Login: Felipe-9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409948
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It's been long enough.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 409946`
+- [x] Removed the thing
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.eza-preview
+GitHub: https://github.com/NixOS/nixpkgs/pull/409948
+base-commit: 624e03aa1a239110509671588f11dfaf95849533

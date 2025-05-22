@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.71.2 -> 2.71.29
-Date: Thu, 22 May 2025 08:53:25 +0000
-Message-ID: <409679.patch.4989c7fe62b0@nixpkgs.nixlore.dev>
-In-Reply-To: <409679@nixpkgs.nixlore.dev>
-References: <409679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xaos: 4.3.3 -> 4.3.4
+Date: Thu, 22 May 2025 08:56:22 +0000
+Message-ID: <409675.c2900433128@nixpkgs.nixlore.dev>
+In-Reply-To: <409675@nixpkgs.nixlore.dev>
+References: <409675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409679/commits/4989c7fe62b0698c9c7f302b071643358589c5aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409675#issuecomment-2900433128
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index 619f9aaa31a7..e8d8753d0b06 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.71.2";
-+  version = "2.71.29";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lMzqeqf7VOe3vqiC481OpwY2c8WwewBbiwfut7TE1S8=";
-+    hash = "sha256-i3rXmquVDfOv02q7XiY50SOeJeFBGGfJH4WsNYALk28=";
-   };
- 
-   postPatch = ''
+![image](https://github.com/user-attachments/assets/263dc5dd-7105-4691-9cd2-e80dd45eb99a)

@@ -1,37 +1,48 @@
-From: "Thomas Boerger" <thomas@webhippie.de>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-view-secret: use underscore for binary name
-Date: Thu, 22 May 2025 10:34:45 +0000
-Message-ID: <409703.patch.8a0497375a75@nixpkgs.nixlore.dev>
-In-Reply-To: <409703@nixpkgs.nixlore.dev>
-References: <409703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectl-get-all: init at 1.4.1
+Date: Thu, 22 May 2025 10:40:25 +0000
+Message-ID: <409704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409703/commits/8a0497375a758b7b0feb65c6df3147f7f17dfe03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409704
 X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-view-secret/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Kubectl get-all plugin. Like `kubectl get all`, but get really all resources. Already used with the same definition at https://github.com/tboerger/darwin-config/blob/8065b425b28db417d0a4a336789de187808b899b/overlays/kubectl-get-all/default.nix.
 
-diff --git a/pkgs/by-name/ku/kubectl-view-secret/package.nix b/pkgs/by-name/ku/kubectl-view-secret/package.nix
-index 63df059f6cb3..728582f4b727 100644
---- a/pkgs/by-name/ku/kubectl-view-secret/package.nix
-+++ b/pkgs/by-name/ku/kubectl-view-secret/package.nix
-@@ -20,12 +20,12 @@ buildGoModule rec {
-   subPackages = [ "./cmd/" ];
- 
-   postInstall = ''
--    mv $out/bin/cmd $out/bin/kubectl-view-secret
-+    mv $out/bin/cmd $out/bin/kubectl-view_secret
-   '';
- 
-   meta = with lib; {
-     description = "Kubernetes CLI plugin to decode Kubernetes secrets";
--    mainProgram = "kubectl-view-secret";
-+    mainProgram = "kubectl-view_secret";
-     homepage = "https://github.com/elsesiy/kubectl-view-secret";
-     changelog = "https://github.com/elsesiy/kubectl-view-secret/releases/tag/v${version}";
-     license = licenses.mit;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409704
+base-commit: 5145e06dda8d1debc7433a3e083e7f30206e4a40

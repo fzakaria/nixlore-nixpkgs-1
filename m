@@ -1,15 +1,15 @@
-From: "apt-install-coffee" <apt-install-coffee@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: add feat_os_unix_musl for musl targets.
-Date: Wed, 21 May 2025 07:24:36 +0000
-Message-ID: <355812.c2896887740@nixpkgs.nixlore.dev>
-In-Reply-To: <355812@nixpkgs.nixlore.dev>
-References: <355812@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Thu, 22 May 2025 18:29:16 +0000
+Message-ID: <355847.c2902191853@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355812#issuecomment-2896887740
-X-GitHub-Login: apt-install-coffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2902191853
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed, as the issue was fixed upstream
+Adding https://github.com/NixOS/nixpkgs/pull/409482#issuecomment-2902173831 to the list so it's not forgotten. I guess I'll fix it at some point.

@@ -1,17 +1,15 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
-Date: Thu, 22 May 2025 10:50:26 +0000
-Message-ID: <409441.c2900773124@nixpkgs.nixlore.dev>
-In-Reply-To: <409441@nixpkgs.nixlore.dev>
-References: <409441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.0.0 -> 18.0.1
+Date: Thu, 22 May 2025 11:05:23 +0000
+Message-ID: <409536.merged.1747911923@nixpkgs.nixlore.dev>
+In-Reply-To: <409536@nixpkgs.nixlore.dev>
+References: <409536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2900773124
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409536
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to give more information. For the desktop-portal part I'm still getting `note: run with RUST_BACKTRACE=1 environment variable to display a backtrace`.
-
-I guess the variable is not properly picked up from the desktop portal, how do I make sure it runs with rust backtrace?
+Merged into master as 4a1f05392943474e920b7a4652b7d4a84eb24d5f.

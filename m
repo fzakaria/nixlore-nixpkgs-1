@@ -1,15 +1,16 @@
-From: "docbobo" <docbobo@users.noreply.github.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Wed, 21 May 2025 07:16:47 +0000
-Message-ID: <372184.c2896865318@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: Re: GTG / Getting Things Gnome - does not start (Python: No module named 'imp')
+Date: Thu, 22 May 2025 08:11:29 +0000
+Message-ID: <372104.c2900312490@nixpkgs.nixlore.dev>
+In-Reply-To: <372104@nixpkgs.nixlore.dev>
+References: <372104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#issuecomment-2896865318
-X-GitHub-Login: docbobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372104#issuecomment-2900312490
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to have a closer look at that. Probably not happening before the weekend. Given that this PR has been open since January, I haven't been refreshing it with every single igir release.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/405210
+Closed by https://github.com/NixOS/nixpkgs/pull/405285

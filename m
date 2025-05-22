@@ -1,10 +1,12 @@
-From: "adamjhf" <adamjhf@users.noreply.github.com>
+From: "adamjhf" <git@freeth.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-leptos: 0.2.28 -> 0.2.35
-Date: Thu, 22 May 2025 11:42:59 +0000
-Message-ID: <409736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-leptos: 0.2.28 -> 0.2.35
+Date: Thu, 22 May 2025 11:43:00 +0000
+Message-ID: <409736.patch.20b282da75d8@nixpkgs.nixlore.dev>
+In-Reply-To: <409736@nixpkgs.nixlore.dev>
+References: <409736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409736/commits/20b282da75d816cca2c6fb30b39d340569020622
 X-GitHub-Login: adamjhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 cargo-leptos: 0.2.28 -> 0.2.35
 
-## Things done
+cargo-leptos: fix darwin
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+cargo-leptos: remove vendored-openssl
 
+cargo-leptos: fix idmail build
+
+x
+
+cargo-leptos 2
+
+cargo-leptos
+
+remove idmail change
+
+revert idmail
 ---
+ pkgs/by-name/ca/cargo-leptos/package.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409736
-base-commit: 7ab490624e297ff96f52858bb32b504516b8bb61
+diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
+index 21527f9b2e59..cffa2be21f6e 100644
+--- a/pkgs/by-name/ca/cargo-leptos/package.nix
++++ b/pkgs/by-name/ca/cargo-leptos/package.nix
+@@ -1,21 +1,37 @@
+ {
+   fetchFromGitHub,
+   lib,
++  stdenv,
+   rustPlatform,
++  pkg-config,
++  openssl,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-leptos";
+-  version = "0.2.28";
++  version = "0.2.35";
+ 
+   src = fetchFromGitHub {
+     owner = "leptos-rs";
+     repo = "cargo-leptos";
+     rev = "v${version}";
+-    hash = "sha256-SjpfM963Zux+H5QhK8prvDLuI56fP5PqX5gcVbthRx4=";
++    hash = "sha256-CNktytEm6+5QTPAlxNz07+s7gue9dA5zZM82YQOWFSw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Da9ei4yAOfhSQmQgrUDZCmMeJXTfGnYhI1+L0JT/ECs=";
++  cargoHash = "sha256-O/JyB47UP6rLeAG1rt1dXhaKfZ71QPg7qAeciHAvrAk=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  env =
++    {
++      OPENSSL_NO_VENDOR = 1;
++    }
++    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++      # Fix for C++ compiler version on darwin for wasm-opt
++      CRATE_CC_NO_DEFAULTS = 1;
++    };
+ 
+   # https://github.com/leptos-rs/cargo-leptos#dependencies
+   buildFeatures = [ "no_downloads" ]; # cargo-leptos will try to install missing dependencies on its own otherwise

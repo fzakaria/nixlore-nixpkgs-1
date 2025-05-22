@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wadler-lindig: 0.1.5 -> 0.1.6
-Date: Thu, 22 May 2025 18:42:20 +0000
-Message-ID: <408600.merged.1747939340@nixpkgs.nixlore.dev>
-In-Reply-To: <408600@nixpkgs.nixlore.dev>
-References: <408600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-files: fix tests involving io-uring
+Date: Thu, 22 May 2025 22:43:02 +0000
+Message-ID: <408602.rc2103495789@nixpkgs.nixlore.dev>
+In-Reply-To: <408602.rc2098837815@nixpkgs.nixlore.dev>
+References: <408602@nixpkgs.nixlore.dev> <408602.rc2098837815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408600
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408602#discussion_r2103495789
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8efb5202ca73b30d6ead10ad427c2ff3c8ce1c11.
+> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+> @@ -23,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    };
+>  
+>    useFetchCargoVendor = true;
+> -  cargoHash = "sha256-7AOdSk9XIXFCDyCus3XgOK3ZBVa4CvX+NFM0jHf7Wbs=";
+> +  cargoHash = "sha256-5W6HF/dvZ7mQjodOoOt+GCw2lMg5qV5cH9zbdEyMBls=";
+> +  cargoPatches = [
+> +    ./0001-cherry-pick-commits-necessary-to-temporarily-disable.patch
+
+Yea, not sure why I thought `fetchpatch` was more sensible here. This is fine.

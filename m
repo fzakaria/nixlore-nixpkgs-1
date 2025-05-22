@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprlandPlugins.hyprfocus: 0-unstable-2025-01-04 -> 0-unstable-2025-04-01
-Date: Thu, 22 May 2025 13:52:52 +0000
-Message-ID: <396134.c2901316690@nixpkgs.nixlore.dev>
-In-Reply-To: <396134@nixpkgs.nixlore.dev>
-References: <396134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-optimus: blacklist "nvidia_uvm"
+Date: Thu, 22 May 2025 16:18:55 +0000
+Message-ID: <396074.c2901835499@nixpkgs.nixlore.dev>
+In-Reply-To: <396074@nixpkgs.nixlore.dev>
+References: <396074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396134#issuecomment-2901316690
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396074#issuecomment-2901835499
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2385
+sorry for requesting review but you guys are the only people I feel comfortable sharing :D

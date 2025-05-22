@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlx-cli: 0.8.5 -> 0.8.6
-Date: Thu, 22 May 2025 22:01:25 +0000
-Message-ID: <409917.patch.1173388b8195@nixpkgs.nixlore.dev>
-In-Reply-To: <409917@nixpkgs.nixlore.dev>
-References: <409917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cx-freeze: 8.2.0 -> 8.3.0
+Date: Thu, 22 May 2025 22:02:07 +0000
+Message-ID: <409876.merged.1747951327@nixpkgs.nixlore.dev>
+In-Reply-To: <409876@nixpkgs.nixlore.dev>
+References: <409876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409917/commits/1173388b81950da15b686128c1f8c6a1d6ca3b76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409876
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlx-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sq/sqlx-cli/package.nix b/pkgs/by-name/sq/sqlx-cli/package.nix
-index bb62459a145f..04e8db58e9bb 100644
---- a/pkgs/by-name/sq/sqlx-cli/package.nix
-+++ b/pkgs/by-name/sq/sqlx-cli/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sqlx-cli";
--  version = "0.8.5";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "launchbadge";
-     repo = "sqlx";
-     rev = "v${version}";
--    hash = "sha256-R6T8sXuHlunXvqxQ95EKd+fdkPUZU8nTFkg9WBJWeRA=";
-+    hash = "sha256-Trnyrc17KWhX8QizKyBvXhTM7HHEqtywWgNqvQNMOAY=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ILv9sVBKhF+KDPfTsxYorRlx33tPolNE8KSNdNajzBc=";
-+  cargoHash = "sha256-FxvzCe+dRfMUcPWA4lp4L6FJaSpMiXTqEyhzk+Dv1B8=";
- 
-   buildNoDefaultFeatures = true;
-   buildFeatures = [
+Merged into master as a0c9547f653daf1f3d45fdcd8d1dcf24642fbce8.

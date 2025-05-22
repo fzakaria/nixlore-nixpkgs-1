@@ -1,21 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: tidy up the boot menu
-Date: Thu, 22 May 2025 15:58:25 +0000
-Message-ID: <406421.c2901769763@nixpkgs.nixlore.dev>
-In-Reply-To: <406421@nixpkgs.nixlore.dev>
-References: <406421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable EFI on supported platforms
+Date: Thu, 22 May 2025 18:24:12 +0000
+Message-ID: <406320.merged.1747938252@nixpkgs.nixlore.dev>
+In-Reply-To: <406320@nixpkgs.nixlore.dev>
+References: <406320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421#issuecomment-2901769763
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406320
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Out of topic for this: anyone knows how to configure the font size and configure the font style?
-> 
-> small font is making my head hurt :P
-
-boot.loader.limine.style.graphicalTerminal.font allows changing (supported) font settings
-
-Font family can't be changed, because it's not implemented upstream.
+Merged into master as 7abfa48dd518d3bc8db1f9359cbd2b62a44006ad.

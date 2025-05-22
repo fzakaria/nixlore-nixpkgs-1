@@ -1,50 +1,48 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tailscale: re-enable `packet_filter_test.go`
-Date: Thu, 22 May 2025 11:25:35 +0000
-Message-ID: <409723.patch.69984d594fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <409723@nixpkgs.nixlore.dev>
-References: <409723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notion: 4.0.3 -> 4.0.4
+Date: Thu, 22 May 2025 11:26:30 +0000
+Message-ID: <409724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409723/commits/69984d594fc4d175fd0cf0762f98801dc598b99d
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409724
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Kenichi Kamiya <kachick1@gmail.com>
----
- pkgs/by-name/ta/tailscale/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+removes the need for patches
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 1e13641427d5..54b850dba942 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -95,12 +95,10 @@ buildGoModule {
-     # want but also limits the tests
-     unset subPackages
- 
--    # several tests hang
--    rm tsnet/tsnet_test.go
--
--    # new test, probably missing import
--    # reported: https://github.com/tailscale/tailscale/issues/16051
--    rm tsnet/packet_filter_test.go
-+    # several tests hang, but keeping the file for tsnet/packet_filter_test.go
-+    # packet_filter_test issue: https://github.com/tailscale/tailscale/issues/16051
-+    substituteInPlace tsnet/tsnet_test.go \
-+      --replace-fail 'func Test' 'func skippedTest'
-   '';
- 
-   checkFlags =
-@@ -148,6 +146,9 @@ buildGoModule {
-           # timeout 10m
-           "TestTaildropIntegration"
-           "TestTaildropIntegration_Fresh"
-+
-+          # context deadline exceeded
-+          "TestPacketFilterFromNetmap"
-         ]
-         ++ lib.optionals stdenv.hostPlatform.isDarwin [
-           # syscall default route interface en0 differs from netstat
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409724
+base-commit: 51ec34bc87c5dceecad2bb95aec350fbf78d3d15

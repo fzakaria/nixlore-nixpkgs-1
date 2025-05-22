@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 1.59.0 -> 2.0.0
-Date: Thu, 22 May 2025 21:53:14 +0000
-Message-ID: <409551.merged.1747950794@nixpkgs.nixlore.dev>
-In-Reply-To: <409551@nixpkgs.nixlore.dev>
-References: <409551@nixpkgs.nixlore.dev>
+Subject: Re: beeper: Icon does not display correctly in KDE taskbar/menu
+Date: Thu, 22 May 2025 22:08:05 +0000
+Message-ID: <409406.c2902686040@nixpkgs.nixlore.dev>
+In-Reply-To: <409406@nixpkgs.nixlore.dev>
+References: <409406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409551
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409406#issuecomment-2902686040
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a1c185f66baea4982eb4c725fd564484d4fe17b.
+Glad I was able to help! If you see in the linked thread, this also stumped me for days because I swore I had removed it 😆

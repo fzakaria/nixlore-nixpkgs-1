@@ -1,41 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: 0.5.8 -> 0.5.10
-Date: Thu, 22 May 2025 11:50:23 +0000
-Message-ID: <409747.patch.49842e98a730@nixpkgs.nixlore.dev>
-In-Reply-To: <409747@nixpkgs.nixlore.dev>
-References: <409747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
+Date: Thu, 22 May 2025 11:51:39 +0000
+Message-ID: <409743.r2860927276@nixpkgs.nixlore.dev>
+In-Reply-To: <409743@nixpkgs.nixlore.dev>
+References: <409743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409747/commits/49842e98a730949807386d1698f5dc662439f37b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#pullrequestreview-2860927276
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.5.8...0.5.10
----
- pkgs/development/libraries/pipewire/wireplumber.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index d3f60a42cf7e..c2779fa06991 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wireplumber";
--  version = "0.5.8";
-+  version = "0.5.10";
- 
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     owner = "pipewire";
-     repo = "wireplumber";
-     rev = version;
--    hash = "sha256-RILzGhFQEpwGlpLbTzw7qrXIX3uNQZfJJ4d5ftXZzzw=";
-+    hash = "sha256-CZjVCy9FKTBO7C5f+vOejJyVjo2a5YoOKgqzH+w2k3w=";
-   };
- 
-   nativeBuildInputs =
+A version bump for fluent-bit from 3.2.6 to 4.0.2 to support dynamic linking against libzstd, sqlite, and msgpack, thereby preventing conflicts with multiple libzstd versions. Key changes include:
+- Removal of the curl and zlib dependencies.
+- Update of the version number and source hash.
+- Modification of dependency names in the build inputs (e.g. switching to libnghttp2.dev and adding sqlite.dev).
+
+Comments suppressed due to low confidence (3)
+**pkgs/by-name/fl/fluent-bit/package.nix:7**
+* Please confirm that removing 'curl' is intentional for the updated build process, and consider adding a comment to document this change if necessary.
+```
+-  curl,
+```
+**pkgs/by-name/fl/fluent-bit/package.nix:24**
+* Verify that the removal of 'zlib' is fully supported by the new dynamic linking setup, and add a brief note explaining the rationale if it isn’t already documented elsewhere.
+```
+-  zlib,
+```
+**pkgs/by-name/fl/fluent-bit/package.nix:75**
+* Confirm that the switch to 'libnghttp2.dev' is required with the new version and document the reason for this change if it affects the build process.
+```
++      libnghttp2.dev
+```

@@ -1,17 +1,47 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.1385 -> 9.1.1401
-Date: Thu, 22 May 2025 18:05:24 +0000
-Message-ID: <409697.c2902114667@nixpkgs.nixlore.dev>
-In-Reply-To: <409697@nixpkgs.nixlore.dev>
-References: <409697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: fix `sixel` feature support
+Date: Thu, 22 May 2025 18:05:29 +0000
+Message-ID: <409823.c2902114865@nixpkgs.nixlore.dev>
+In-Reply-To: <409823@nixpkgs.nixlore.dev>
+References: <409823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409697#issuecomment-2902114667
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409823#issuecomment-2902114865
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please do a rebase instead of a merge commit, so we have just one commit in the PR.
+## `nixpkgs-review` result
 
-Whoops, hoped the github UI did that. Fixing it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409823`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- presenterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- presenterm
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- presenterm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- presenterm

@@ -1,47 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tailwindcss-language-server: remove unnecessary `let ... in`
-Date: Thu, 22 May 2025 20:18:56 +0000
-Message-ID: <409882.patch.cff20563e7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] tailwindcss-language-server: use `tag` in `fetchFromGitHub`
+Date: Thu, 22 May 2025 20:18:57 +0000
+Message-ID: <409882.patch.78757becf51b@nixpkgs.nixlore.dev>
 In-Reply-To: <409882@nixpkgs.nixlore.dev>
 References: <409882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409882/commits/cff20563e7ff81a08f87d8f8da153ce0c7e46cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409882/commits/78757becf51bb2ed1bf4eae02a97a958a996ced8
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tailwindcss-language-server/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/ta/tailwindcss-language-server/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ta/tailwindcss-language-server/package.nix b/pkgs/by-name/ta/tailwindcss-language-server/package.nix
-index 2a3d43c70141..93891d2194c6 100644
+index 93891d2194c6..8b383fed284c 100644
 --- a/pkgs/by-name/ta/tailwindcss-language-server/package.nix
 +++ b/pkgs/by-name/ta/tailwindcss-language-server/package.nix
-@@ -7,12 +7,9 @@
-   cacert,
- }:
- 
--let
--  version = "0.14.4";
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tailwindcss-language-server";
--  inherit version;
-+  version = "0.14.4";
- 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "tailwindlabs";
-@@ -37,9 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm_9.configHook
-   ];
+     repo = "tailwindcss-intellisense";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ZSKvD0OnI+/i5MHHlrgYbcaa8g95fVwjb2oryaEParQ=";
+   };
  
--  buildInputs = [
--    nodejs_latest
--  ];
-+  buildInputs = [ nodejs_latest ];
- 
-   pnpmWorkspaces = [ "@tailwindcss/language-server..." ];
-   prePnpmInstall = ''

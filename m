@@ -1,84 +1,50 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-testutils: refactor
+Subject: [PATCH 1/7] mask: use finalAttrs pattern
 Date: Thu, 22 May 2025 22:57:31 +0000
-Message-ID: <409941.patch.9637b1269e53@nixpkgs.nixlore.dev>
-In-Reply-To: <409941@nixpkgs.nixlore.dev>
-References: <409941@nixpkgs.nixlore.dev>
+Message-ID: <409942.patch.8a39c749167c@nixpkgs.nixlore.dev>
+In-Reply-To: <409942@nixpkgs.nixlore.dev>
+References: <409942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409941/commits/9637b1269e53e480f0e55df70d8b5f5700200abf
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942/commits/8a39c749167c58f732e46fc29fe34cc66d4ef612
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build from github repo, modernize, enable tests, and add maintainer
 ---
- .../google-cloud-testutils/default.nix        | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ pkgs/by-name/ma/mask/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-index c5b6f750cbb3..e1f04575aaf1 100644
---- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-@@ -2,42 +2,45 @@
-   lib,
-   buildPythonPackage,
-   click,
--  fetchPypi,
-+  fetchFromGitHub,
-   google-auth,
-   packaging,
--  pythonOlder,
-+  pytestCheckHook,
-+  setuptools,
+diff --git a/pkgs/by-name/ma/mask/package.nix b/pkgs/by-name/ma/mask/package.nix
+index d1b1e0ff96ce..9cfff96a47e5 100644
+--- a/pkgs/by-name/ma/mask/package.nix
++++ b/pkgs/by-name/ma/mask/package.nix
+@@ -4,14 +4,14 @@
+   rustPlatform,
  }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-testutils";
-   version = "1.6.0";
--  format = "setuptools";
-+  pyproject = true;
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mask";
+   version = "0.11.6";
  
--  disabled = pythonOlder "3.7";
--
--  src = fetchPypi {
--    pname = "google_cloud_testutils";
--    inherit version;
--    hash = "sha256-wuCpUpc5Iny6MFoh7u9d175wL9DWHz4ZLM1f+DE+V6U=";
-+  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "python-test-utils";
-+    tag = "v${version}";
-+    hash = "sha256-WxEFtYiWSl9ZmaduucdVpiCb2SUEVwUdY8jG8GHni7M=";
+   src = fetchFromGitHub {
+     owner = "jacobdeichert";
+     repo = "mask";
+-    rev = "mask/${version}";
++    rev = "mask/${finalAttrs.version}";
+     hash = "sha256-xGD23pso5iS+9dmfTMNtR6YqUqKnzJTzMl+OnRGpL3g=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     click
-     google-auth
-     packaging
-   ];
- 
--  # does not contain tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "test_utils" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "System test utilities for google-cloud-python";
-     mainProgram = "lower-bound-checker";
-     homepage = "https://github.com/googleapis/python-test-utils";
-     changelog = "https://github.com/googleapis/python-test-utils/blob/v${version}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = [ ];
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.sarahec ];
+@@ -25,8 +25,8 @@ rustPlatform.buildRustPackage rec {
+     description = "CLI task runner defined by a simple markdown file";
+     mainProgram = "mask";
+     homepage = "https://github.com/jacobdeichert/mask";
+-    changelog = "https://github.com/jacobdeichert/mask/blob/mask/${version}/CHANGELOG.md";
++    changelog = "https://github.com/jacobdeichert/mask/blob/mask/${finalAttrs.version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
    };
- }
+-}
++})

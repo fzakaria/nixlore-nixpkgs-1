@@ -1,193 +1,101 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] spotify: add macOS support to update script
-Date: Thu, 22 May 2025 14:29:37 +0000
-Message-ID: <409788.patch.cbeeccddb04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] spotify/linux: allow overriding `version` and `rev`
+Date: Thu, 22 May 2025 14:29:38 +0000
+Message-ID: <409788.patch.ee0fd4e0aee1@nixpkgs.nixlore.dev>
 In-Reply-To: <409788@nixpkgs.nixlore.dev>
 References: <409788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409788/commits/cbeeccddb04ca6c68b462bf0d543f45ad3d822f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409788/commits/ee0fd4e0aee172d4bc98f4aa7b56ba46c4e9005f
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spotify/update.sh | 162 ++++++++++++++++++------------
- 1 file changed, 95 insertions(+), 67 deletions(-)
+ pkgs/by-name/sp/spotify/linux.nix | 43 +++++++++++++++----------------
+ 1 file changed, 21 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spotify/update.sh b/pkgs/by-name/sp/spotify/update.sh
-index d7f40c782902..65f986f5668a 100755
---- a/pkgs/by-name/sp/spotify/update.sh
-+++ b/pkgs/by-name/sp/spotify/update.sh
-@@ -1,5 +1,6 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i bash -p curl jq git gnused gnugrep
-+#! nix-shell -i bash -p common-updater-scripts curl jq git gnused gnugrep libplist undmg
-+set -euo pipefail
+diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
+index 7a5eb5793fb6..2f7ee2f543da 100644
+--- a/pkgs/by-name/sp/spotify/linux.nix
++++ b/pkgs/by-name/sp/spotify/linux.nix
+@@ -48,20 +48,6 @@
+ }:
  
+ let
+-  # TO UPDATE: just execute the ./update.sh script (won't do anything if there is no update)
+-  # "rev" decides what is actually being downloaded
+-  # If an update breaks things, one of those might have valuable info:
+-  # https://aur.archlinux.org/packages/spotify/
+-  # https://community.spotify.com/t5/Desktop-Linux
+-  version = "1.2.59.514.g834e17d4";
+-  # To get the latest stable revision:
+-  # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
+-  # To get general information:
+-  # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
+-  # More examples of api usage:
+-  # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
+-  rev = "86";
+-
+   deps = [
+     alsa-lib
+     at-spi2-atk
+@@ -110,11 +96,24 @@ let
+     xorg.libXtst
+     zlib
+   ];
+-
+ in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname;
  
- # executing this script without arguments will
-@@ -20,69 +21,96 @@
+-stdenv.mkDerivation {
+-  inherit pname version;
++  # TO UPDATE: just execute the ./update.sh script (won't do anything if there is no update)
++  # "rev" decides what is actually being downloaded
++  # If an update breaks things, one of those might have valuable info:
++  # https://aur.archlinux.org/packages/spotify/
++  # https://community.spotify.com/t5/Desktop-Linux
++  version = "1.2.59.514.g834e17d4";
++
++  # To get the latest stable revision:
++  # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
++  # To get general information:
++  # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
++  # More examples of api usage:
++  # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
++  rev = "86";
  
- channel="${1:-stable}" # stable/candidate/edge
- nixpkgs="$(git rev-parse --show-toplevel)"
--spotify_nix="$nixpkgs/pkgs/by-name/sp/spotify/linux.nix"
--
--
--#
--# find the newest stable spotify version avaiable on snapcraft
--#
--
--# create bash array from snap info
--snap_info=($(
--  curl -s -H 'X-Ubuntu-Series: 16' \
--    "https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=$channel" \
--  | jq --raw-output \
--    '.revision,.download_sha512,.version,.last_updated'
--))
--
--# "revision" is the actual version identifier on snapcraft, the "version" is
--# just for human consumption. Revision is just an integer that gets increased
--# by one every (stable or unstable) release.
--revision="${snap_info[0]}"
--# We need to escape the slashes
--hash="$(nix-hash --to-sri --type sha512 ${snap_info[1]} | sed 's|/|\\/|g')"
--upstream_version="${snap_info[2]}"
--last_updated="${snap_info[3]}"
--echo "Latest $channel release is $upstream_version from $last_updated."
--#
--# read the current spotify version from the currently *committed* nix expression
--#
--
--current_nix_version=$(
--  grep 'version\s*=' "$spotify_nix" \
--  | sed -Ene 's/.*"(.*)".*/\1/p'
--)
--
--echo "Current nix version: $current_nix_version"
--
--#
--# update the nix expression if the versions differ
--#
--
--if [[ "$current_nix_version" = "$upstream_version" ]]; then
--  echo "Spotify is already up-to-date"
--  exit 0
--fi
--
--echo "Updating from ${current_nix_version} to ${upstream_version}, released on ${last_updated}"
--
--# search-and-replace revision, hash and version
--sed --regexp-extended \
--  -e 's/rev\s*=\s*"[0-9]+"\s*;/rev = "'"${revision}"'";/' \
--  -e 's/hash\s*=\s*"[^"]*"\s*;/hash = "'"${hash}"'";/' \
--  -e 's/version\s*=\s*".*"\s*;/version = "'"${upstream_version}"'";/' \
--  -i "$spotify_nix"
--
--#
--# try to build the updated version
--#
--
--export NIXPKGS_ALLOW_UNFREE=1
--if ! nix-build -A spotify "$nixpkgs"; then
--  echo "The updated spotify failed to build."
--  exit 1
--fi
--
--# Commit changes
--git add "$spotify_nix"
--git commit -m "spotify: ${current_nix_version} -> ${upstream_version}"
-+
-+update_linux() {
-+  nix_file="$nixpkgs/pkgs/by-name/sp/spotify/linux.nix"
-+  #
-+  # find the newest stable spotify version available on snapcraft
-+  #
-+
-+  # create bash array from snap info
-+  snap_info=($(
-+    curl -s -H 'X-Ubuntu-Series: 16' \
-+      "https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=$channel" \
-+    | jq --raw-output \
-+      '.revision,.download_sha512,.version,.last_updated'
-+  ))
-+
-+  # "revision" is the actual version identifier on snapcraft, the "version" is
-+  # just for human consumption. Revision is just an integer that gets increased
-+  # by one every (stable or unstable) release.
-+  revision="${snap_info[0]}"
-+  # We need to escape the slashes
-+  hash="$(nix-hash --to-sri --type sha512 ${snap_info[1]} | sed 's|/|\\/|g')"
-+  upstream_version="${snap_info[2]}"
-+  last_updated="${snap_info[3]}"
-+  echo "Latest $channel release for Spotify on Linux is $upstream_version from $last_updated."
-+  #
-+  # read the current spotify version from the currently *committed* nix expression
-+  #
-+
-+  current_nix_version=$(
-+    grep 'version\s*=' "$nix_file" \
-+    | sed -Ene 's/.*"(.*)".*/\1/p'
-+  )
-+
-+  echo "Current Spotify for Linux version in Nixpkgs: $current_nix_version"
-+
-+  #
-+  # update the nix expression if the versions differ
-+  #
-+
-+  if [[ "$current_nix_version" = "$upstream_version" ]]; then
-+    echo "Spotify on Linux is already up-to-date"
-+    return
-+  fi
-+
-+  echo "Updating Spotify on Linux from ${current_nix_version} to ${upstream_version}, released on ${last_updated}"
-+
-+  # search-and-replace revision, hash and version
-+  sed --regexp-extended \
-+    -e 's/rev\s*=\s*"[0-9]+"\s*;/rev = "'"${revision}"'";/' \
-+    -e 's/hash\s*=\s*"[^"]*"\s*;/hash = "'"${hash}"'";/' \
-+    -e 's/version\s*=\s*".*"\s*;/version = "'"${upstream_version}"'";/' \
-+    -i "$nix_file"
-+}
-+
-+update_macos() {
-+  nix_file="$nixpkgs/pkgs/by-name/sp/spotify/darwin.nix"
-+
-+  tmp_dir=$(mktemp -d)
-+  trap 'rm -rf "$tmp_dir"' EXIT
-+
-+  pushd $tmp_dir
-+
-+  x86_64_url="https://download.scdn.co/Spotify.dmg"
-+  aarch64_url="https://download.scdn.co/SpotifyARM64.dmg"
-+
-+  curl -OL $aarch64_url
-+  undmg SpotifyARM64.dmg
-+  upstream_version=$(plistutil -i Spotify.app/Contents/Info.plist -f json -o - | jq -r '.CFBundleVersion')
-+
-+  popd
-+
-+  current_nix_version=$(
-+    grep 'version\s*=' "$nix_file" \
-+    | sed -Ene 's/.*"(.*)".*/\1/p'
-+  )
-+
-+  if [[ "$current_nix_version" != "$upstream_version" ]]; then
-+    archive_url="https://web.archive.org/save"
-+    archived_x86_64_url=$(curl -s -I -L -o /dev/null "$archive_url/$x86_64_url" -w '%{url_effective}')
-+    archived_aarch64_url=$(curl -s -I -L -o /dev/null "$archive_url/$aarch64_url" -w '%{url_effective}')
-+
-+    update-source-version "pkgsCross.x86_64-darwin.spotify" "$upstream_version" "" "$archived_x86_64_url" \
-+      --file=$nix_file \
-+      --ignore-same-version
-+
-+    update-source-version "pkgsCross.aarch64-darwin.spotify" "$upstream_version" "" "$archived_aarch64_url" \
-+      --file=$nix_file \
-+      --ignore-same-version
-+  fi
-+}
-+
-+update_linux
-+update_macos
+   # fetch from snapcraft instead of the debian repository most repos fetch from.
+   # That is a bit more cumbersome. But the debian repository only keeps the last
+@@ -125,8 +124,8 @@ stdenv.mkDerivation {
+   # spotify ourselves:
+   # https://community.spotify.com/t5/Desktop-Linux/Redistribute-Spotify-on-Linux-Distributions/td-p/1695334
+   src = fetchurl {
+-    name = "spotify-${version}-${rev}.snap";
+-    url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
++    name = "spotify-${finalAttrs.version}-${finalAttrs.rev}.snap";
++    url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${finalAttrs.rev}.snap";
+     hash = "sha512-b9VlPwZ6JJ7Kt2p0ji1qtTJQHZE9d4KBO3iqQwsYh6k+ljtV/mSdinZi+B//Yb+KXhMErd0oaVzIpCCMqft6FQ==";
+   };
+ 
+@@ -151,10 +150,10 @@ stdenv.mkDerivation {
+       echo "You probably chose the wrong revision."
+       exit 1
+     fi
+-    if ! grep -q '${version}' meta/snap.yaml; then
++    if ! grep -q '${finalAttrs.version}' meta/snap.yaml; then
+       echo "Package version differs from version found in snap metadata:"
+       grep 'version: ' meta/snap.yaml
+-      echo "While the nix package specifies: ${version}."
++      echo "While the nix package specifies: ${finalAttrs.version}."
+       echo "You probably chose the wrong revision or forgot to update the nix version."
+       exit 1
+     fi
+@@ -238,4 +237,4 @@ stdenv.mkDerivation {
+       ma27
+     ];
+   };
+-}
++})

@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add test for specialisations
-Date: Thu, 22 May 2025 17:41:45 +0000
-Message-ID: <409535.c2902060192@nixpkgs.nixlore.dev>
-In-Reply-To: <409535@nixpkgs.nixlore.dev>
-References: <409535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
+Date: Thu, 22 May 2025 17:45:45 +0000
+Message-ID: <409458.rc2103100954@nixpkgs.nixlore.dev>
+In-Reply-To: <409458.patch.d69e4c1df409@nixpkgs.nixlore.dev>
+References: <409458@nixpkgs.nixlore.dev> <409458.patch.d69e4c1df409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409535#issuecomment-2902060192
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#discussion_r2103100954
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/wo/wordfence-cli/package.nix b/pkgs/by-name/wo/wordfence-cli/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +
+> +    postPatch = ''
+> +      substituteInPlace wordfence/util/library.py \
+> +        --replace '@PCRE_OUT@' "${pcre.out}" \
+> +        --replace '@HS_OUT@'  "${hyperscan.out}"
+> +    '';
+> +
+> +    format = "pyproject";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-409535-to-release-25.05 origin/release-25.05
-cd .worktree/backport-409535-to-release-25.05
-git switch --create backport-409535-to-release-25.05
-git cherry-pick -x 771d70fb47e41f70704fde7bb0c7dde063bbbab6
+the format field will probably be deprecated soon
+```suggestion
+    pyproject = true;
 ```

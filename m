@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vkravets" <vkravets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ax-platform: 0.5.0 -> 1.0.0
-Date: Thu, 22 May 2025 17:51:37 +0000
-Message-ID: <409735.merged.1747936297@nixpkgs.nixlore.dev>
-In-Reply-To: <409735@nixpkgs.nixlore.dev>
-References: <409735@nixpkgs.nixlore.dev>
+Subject: Re: Branch `nixpkgs-25.05-darwin` use 25.11 version while build
+Date: Thu, 22 May 2025 17:52:21 +0000
+Message-ID: <409677.c2902084172@nixpkgs.nixlore.dev>
+In-Reply-To: <409677@nixpkgs.nixlore.dev>
+References: <409677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409735
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409677#issuecomment-2902084172
+X-GitHub-Login: vkravets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bb7c43f3fea8982111ac664947871a6bd60e3e6.
+it's a system wide wraper on top of darwin system, I'm already pass 2-3 release without any errors thus I don't know why this happens only yesterday and the first build of 25.05 pass without any problem

@@ -1,31 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] tokei: add defelo as maintainer
-Date: Thu, 22 May 2025 21:42:58 +0000
-Message-ID: <409910.patch.d29618c87379@nixpkgs.nixlore.dev>
-In-Reply-To: <409910@nixpkgs.nixlore.dev>
-References: <409910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] golly: fix build on darwin
+Date: Thu, 22 May 2025 21:43:09 +0000
+Message-ID: <409886.merged.1747950189@nixpkgs.nixlore.dev>
+In-Reply-To: <409886@nixpkgs.nixlore.dev>
+References: <409886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409910/commits/d29618c87379d75ade9d62e7c111a1d2b76e5510
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409886
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tokei/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/to/tokei/package.nix b/pkgs/by-name/to/tokei/package.nix
-index 7205d245dd54..da60731d9992 100644
---- a/pkgs/by-name/to/tokei/package.nix
-+++ b/pkgs/by-name/to/tokei/package.nix
-@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20 # or
-       mit
-     ];
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ defelo ];
-     mainProgram = "tokei";
-   };
- })
+Merged into release-25.05 as bd6e146876abeb28d1ff042ae59131256e3cba48.

@@ -1,15 +1,17 @@
-From: "VAWVAW" <VAWVAW@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Fix merging log configuration
-Date: Thu, 22 May 2025 18:17:53 +0000
-Message-ID: <409839.c2902160565@nixpkgs.nixlore.dev>
-In-Reply-To: <409839@nixpkgs.nixlore.dev>
-References: <409839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nltk-data: make searchable, add all downloadables"
+Date: Thu, 22 May 2025 18:18:42 +0000
+Message-ID: <409843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409839#issuecomment-2902160565
-X-GitHub-Login: VAWVAW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409843
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27, @SuperSandro2000 you last touched this in #260008. Could you please take a look at this fix.
+Reverts NixOS/nixpkgs#409482 as it broke alias eval which was only revealed in [some eval runs](https://github.com/NixOS/nixpkgs/actions/runs/15192282422/job/42732421246?pr=407738#step:9:498).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409843
+base-commit: 460bf975055f3e03b0a61c821213c6ebaf3d4493

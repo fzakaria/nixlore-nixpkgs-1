@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] gitlab: 18.0.0 -> 18.0.1
-Date: Thu, 22 May 2025 11:05:59 +0000
-Message-ID: <409718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt-dlp: 2025.4.30 -> 2025.5.22
+Date: Thu, 22 May 2025 11:06:00 +0000
+Message-ID: <409717.patch.74595d480b79@nixpkgs.nixlore.dev>
+In-Reply-To: <409717@nixpkgs.nixlore.dev>
+References: <409717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409717/commits/74595d480b792ab83c888cbe4b12fc2a2cbf1e2a
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409536.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.05.22
+Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.04.30...2025.05.22
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409718
-base-commit: 07112542792045fec342eef7dffbbf2ced2b0997
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 85195dade4aa..40c5e97d731b 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.4.30";
++  version = "2025.5.22";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "yt_dlp";
+-    hash = "sha256-0BNn0MOulONcseLsy3p8cOGBxMpEj07iN08mSJ0mNgM=";
++    hash = "sha256-6nOFTF2rwSTymjWo+um8XUIu8yMb6+6ivfqCrBkanCk=";
+   };
+ 
+   build-system = with python3Packages; [

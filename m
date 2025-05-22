@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Branch `nixpkgs-25.05-darwin` use 25.11 version while build
+Subject: Re: [PATCH 0/1] jikken: 0.8.2 -> 0.8.2-develop
 Date: Thu, 22 May 2025 17:34:36 +0000
-Message-ID: <409677.c2902043513@nixpkgs.nixlore.dev>
-In-Reply-To: <409677@nixpkgs.nixlore.dev>
-References: <409677@nixpkgs.nixlore.dev>
+Message-ID: <409730.closed.1747935276@nixpkgs.nixlore.dev>
+In-Reply-To: <409730@nixpkgs.nixlore.dev>
+References: <409730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409677#issuecomment-2902043513
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409730
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, then it must be due to nix-darwin, which isn't defined in your lockfile. How do you keep track of its version?
-
-(Why I think this is the case: nix-darwin's flake.lock mentions the commit I found: https://github.com/nix-darwin/nix-darwin/blob/master/flake.lock#L9)
+Closed without merging.

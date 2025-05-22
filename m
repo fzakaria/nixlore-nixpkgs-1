@@ -1,19 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intiface-central: 2.6.5 -> 2.6.7
-Date: Wed, 21 May 2025 20:29:39 +0000
-Message-ID: <408601.r2859032657@nixpkgs.nixlore.dev>
-In-Reply-To: <408601@nixpkgs.nixlore.dev>
-References: <408601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] thunderbird-esr(-bin): 128.10.0 -> 128.10.1, thunderbird-latest: 138.0 -> 138.0.1
+Date: Thu, 22 May 2025 07:24:54 +0000
+Message-ID: <408640.merged.1747898694@nixpkgs.nixlore.dev>
+In-Reply-To: <408640@nixpkgs.nixlore.dev>
+References: <408640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408601#pullrequestreview-2859032657
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408640
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-nixpkgs-review doesn't seem to want to build this but building from this branch directly works and looks good
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Merged into release-24.11 as 5f9f736accea595c20442646b7d24d5026a0ebc3.

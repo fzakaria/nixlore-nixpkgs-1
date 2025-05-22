@@ -1,25 +1,14 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-cloud-testutils: 1.6.0 -> 1.6.4
+Subject: [PATCH 0/7] mask: enable tests, modernize, adopt
 Date: Thu, 22 May 2025 22:57:30 +0000
-Message-ID: <409941@nixpkgs.nixlore.dev>
+Message-ID: <409942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409941
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-1. modernized
-2. Built from GitHub instead of pypi
-3. Added maintainer
-4. Version bump
-
-changelog: https://github.com/googleapis/python-test-utils/releases/tag/v1.6.4
-
-diff: https://github.com/googleapis/python-test-utils/compare/v1.6.0...v1.6.4
-
-Tracking: #407693
 
 ## Things done
 
@@ -27,11 +16,11 @@ Tracking: #407693
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
-- [x] Tested, as applicable:
+- [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -43,7 +32,7 @@ Tracking: #407693
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -53,5 +42,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/409941
-base-commit: cf6b628eae68dfe71d82fdf246e315e83d6ff65c
+GitHub: https://github.com/NixOS/nixpkgs/pull/409942
+base-commit: 10d27a4b79b06ab6d915342c3d8fab96cbb3fa54

@@ -1,25 +1,59 @@
-From: "wellWINeo" <wellWINeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadowsocks: add `package` option
-Date: Thu, 22 May 2025 19:08:37 +0000
-Message-ID: <407592.rc2103234267@nixpkgs.nixlore.dev>
-In-Reply-To: <407592.rc2103129723@nixpkgs.nixlore.dev>
-References: <407592@nixpkgs.nixlore.dev> <407592.rc2103129723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.firebase-admin: test fixes
+Date: Thu, 22 May 2025 19:18:49 +0000
+Message-ID: <407774.c2902304363@nixpkgs.nixlore.dev>
+In-Reply-To: <407774@nixpkgs.nixlore.dev>
+References: <407774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407592#discussion_r2103234267
-X-GitHub-Login: wellWINeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407774#issuecomment-2902304363
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-> @@ -48,14 +64,27 @@ in
->          '';
->        };
->  
-> +      package = mkPackageOption pkgs "Shadowsocks" {
-> +        default = "shadowsocks-libev";
-> +        example = "services.shadowsocks.package = pkgs.shadowsocks-libev";
-> +        extraDescription = "Shadowsocks implementation package to use.";
+## `nixpkgs-review` result
 
-There is no `description` argument. As i found it's generated automatically, so extraDescription makes no sense. I'll remove it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407774`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firebase-admin
+- python312Packages.firebase-admin.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firebase-admin
+- python312Packages.firebase-admin.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firebase-admin
+- python312Packages.firebase-admin.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firebase-admin
+- python312Packages.firebase-admin.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist

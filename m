@@ -1,48 +1,83 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] livekit-ingress: init
-Date: Thu, 22 May 2025 12:58:39 +0000
-Message-ID: <409757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] livekit-ingress: init at 1.4.3
+Date: Thu, 22 May 2025 12:58:40 +0000
+Message-ID: <409757.patch.258237697456@nixpkgs.nixlore.dev>
+In-Reply-To: <409757@nixpkgs.nixlore.dev>
+References: <409757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409757/commits/25823769745660be1afca9bb3ba807a0e27b04da
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Draft because I'm running into some possibly-network-related weirdness and also because we might want to make the config more automagic?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/livekit-ingress/package.nix | 58 +++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/li/livekit-ingress/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409757
-base-commit: 1fa650463cf0f5abad01667859175c3092f7aa09
+diff --git a/pkgs/by-name/li/livekit-ingress/package.nix b/pkgs/by-name/li/livekit-ingress/package.nix
+new file mode 100644
+index 000000000000..96c9860a6cc6
+--- /dev/null
++++ b/pkgs/by-name/li/livekit-ingress/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  glib,
++  gst_all_1,
++}:
++
++buildGoModule rec {
++  pname = "livekit-ingress";
++  version = "1.4.3";
++
++  src = fetchFromGitHub {
++    owner = "livekit";
++    repo = "ingress";
++    tag = "v${version}";
++    hash = "sha256-gt1oIAKEBwQWqDCLSsRgoe7oIk5jDNReN+dFYUNnRUc=";
++  };
++
++  vendorHash = "sha256-fttI+xNzHiDWKGkl20oGJOcWffElmmqNd7gbb5FiQZc=";
++
++  subPackages = [ "cmd/server" ];
++
++  postInstall = ''
++    mv $out/bin/server $out/bin/ingress
++    wrapProgram $out/bin/ingress --suffix GST_PLUGIN_SYSTEM_PATH_1_0 ":" $GST_PLUGIN_SYSTEM_PATH_1_0
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = with gst_all_1; [
++    glib
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
++    gst-libav
++  ];
++
++  # there are no actual tests, and we don't need to spend
++  # another 5 minutes of cgo to figure that out
++  doCheck = false;
++
++  meta = {
++    description = "Ingest streams (RTMP/WHIP) or files (HLS, MP4) to LiveKit WebRTC";
++    changelog = "https://github.com/livekit/ingress/releases/tag/${src.tag}";
++    homepage = "https://github.com/livekit/ingress";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ k900 ];
++    mainProgram = "ingress";
++  };
++}

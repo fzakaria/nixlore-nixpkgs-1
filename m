@@ -1,25 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "iofq" <iofq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-files: fix tests involving io-uring
-Date: Thu, 22 May 2025 22:43:02 +0000
-Message-ID: <408602.rc2103495789@nixpkgs.nixlore.dev>
-In-Reply-To: <408602.rc2098837815@nixpkgs.nixlore.dev>
-References: <408602@nixpkgs.nixlore.dev> <408602.rc2098837815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] katrain: init at v1.17.0
+Date: Thu, 22 May 2025 22:54:18 +0000
+Message-ID: <408590.rc2103526349@nixpkgs.nixlore.dev>
+In-Reply-To: <408590.rc2097642351@nixpkgs.nixlore.dev>
+References: <408590@nixpkgs.nixlore.dev> <408590.rc2097642351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408602#discussion_r2103495789
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590#discussion_r2103526349
+X-GitHub-Login: iofq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-> @@ -23,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    };
->  
->    useFetchCargoVendor = true;
-> -  cargoHash = "sha256-7AOdSk9XIXFCDyCus3XgOK3ZBVa4CvX+NFM0jHf7Wbs=";
-> +  cargoHash = "sha256-5W6HF/dvZ7mQjodOoOt+GCw2lMg5qV5cH9zbdEyMBls=";
-> +  cargoPatches = [
-> +    ./0001-cherry-pick-commits-necessary-to-temporarily-disable.patch
+> diff --git a/pkgs/development/python-modules/ffpyplayer/default.nix b/pkgs/development/python-modules/ffpyplayer/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +    hash =
+> +      if stdenv.isDarwin then
+> +        "sha256-mPvggPi8KbOCuLqHxxHPcvqSt3BGWVgsLlTIFU8mlsU="
+> +      else
+> +        "sha256-+6aibWImMvNe6GNP/JSos0QQJq8NZ7X4v+MwpC4BPFw=";
+> +  };
+> +
 
-Yea, not sure why I thought `fetchpatch` was more sensible here. This is fine.
+I'm working on a PR to add arm64 wheels over at ffpyplayer and will circle back here when those are available.

@@ -1,62 +1,48 @@
-From: "Thomas Boerger" <thomas@webhippie.de>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-outdated: init at 0.4.1
-Date: Thu, 22 May 2025 10:54:33 +0000
-Message-ID: <409712.patch.359a33fc3220@nixpkgs.nixlore.dev>
-In-Reply-To: <409712@nixpkgs.nixlore.dev>
-References: <409712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectl-whoami: init at 0.0.46
+Date: Thu, 22 May 2025 10:54:41 +0000
+Message-ID: <409713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409712/commits/359a33fc3220544db467340d456682a2a4657d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409713
 X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-outdated/package.nix | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubectl-outdated/package.nix
+Kubectl whoami plugin. Get the subject name using the effective kubeconfig. Already used with the same definition at https://github.com/tboerger/darwin-config/blob/8065b425b28db417d0a4a336789de187808b899b/overlays/kubectl-whoami/default.nix.
 
-diff --git a/pkgs/by-name/ku/kubectl-outdated/package.nix b/pkgs/by-name/ku/kubectl-outdated/package.nix
-new file mode 100644
-index 000000000000..0c67b38eca38
---- /dev/null
-+++ b/pkgs/by-name/ku/kubectl-outdated/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "kubectl-outdated";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "replicatedhq";
-+    repo = "outdated";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-01rQAGSoAD/lMHSth4FvYXnvpW2zyXGQNKq70HQKPFU=";
-+  };
-+
-+  vendorHash = "sha256-EbLIsOqg4uQB6ER/H05zaFC6sTxCPIQUZUhRgW1i9KQ=";
-+
-+  subPackages = [ "cmd/outdated" ];
-+
-+  postInstall = ''
-+    mv $out/bin/outdated $out/bin/kubectl-outdated
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Find and report outdated images running in Kubernetes";
-+    mainProgram = "kubectl-outdated";
-+    homepage = "https://github.com/replicatedhq/outdated";
-+    changelog = "https://github.com/replicatedhq/outdated/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.tboerger ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409713
+base-commit: 4ed3050fe29b4159a492639e3a15333875dc4883

@@ -1,17 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5.1 -> 14.5.2
-Date: Thu, 22 May 2025 01:37:54 +0000
-Message-ID: <409497.r2859530582@nixpkgs.nixlore.dev>
-In-Reply-To: <409497@nixpkgs.nixlore.dev>
-References: <409497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: reenable OpenGL on darwin
+Date: Thu, 22 May 2025 01:43:18 +0000
+Message-ID: <409525.rc2101461652@nixpkgs.nixlore.dev>
+In-Reply-To: <409525.patch.57282c6a1c91@nixpkgs.nixlore.dev>
+References: <409525@nixpkgs.nixlore.dev> <409525.patch.57282c6a1c91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409497#pullrequestreview-2859530582
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409525#discussion_r2101461652
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -39,7 +39,7 @@
+>    ibusSupport ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin,
+>    jackSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+>    libdecorSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+> -  openglSupport ? lib.meta.availableOn stdenv.hostPlatform libGL,
+> +  openglSupport ? !stdenv.hostPlatform.isWindows,
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+```suggestion
+  openglSupport ? lib.meta.availableOn stdenv.hostPlatform libGL || stdenv.hostPlatform.isDarwin,
+```
+
+I think it'd be better to keep the current, slightly safer logic while adding a special case for Darwin

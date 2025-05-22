@@ -1,58 +1,27 @@
-From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rakudo_2025.04_=E2=86=92_2025.05?=
-Date: Thu, 22 May 2025 17:35:16 +0000
-Message-ID: <409830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
+Date: Thu, 22 May 2025 17:35:25 +0000
+Message-ID: <409743.rc2103084705@nixpkgs.nixlore.dev>
+In-Reply-To: <409743.rc2102370482@nixpkgs.nixlore.dev>
+References: <409743@nixpkgs.nixlore.dev> <409743.rc2102370482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409830
-X-GitHub-Login: habere-et-dispertire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#discussion_r2103084705
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+> @@ -72,19 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        arrow-glib
+>        c-ares
+> -      # Needed by rdkafka.
+> -      curl
+>        jemalloc
+>        libbacktrace
+> -      libnghttp2
+> +      libnghttp2.dev
 
-- Unstable (25.05)
-
-### Package name
-
-rakudo
-
-### Upstream version
-
-2025.05
-
-### Nixpkgs version
-
-2025.04
-
-### Changelog
-
-https://github.com/rakudo/rakudo/releases/tag/2025.05
-
-### Additional context
-
-Or:
-https://github.com/rakudo/rakudo/blob/main/docs/ChangeLog
-
-
-### Notify maintainers
-
-@stigtsp + @thoughtpolice = 🦋 + ꟛ = 🤟
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/409830
+Nevermind, I think things default to `out` (or whatever is declared first in the derivation's outputs list) which won't work because the C files (either in the `lib` or `dev` outputs for most packages) aren't present.

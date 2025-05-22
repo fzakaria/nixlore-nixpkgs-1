@@ -1,39 +1,58 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mask: add updateScript
-Date: Thu, 22 May 2025 22:57:35 +0000
-Message-ID: <409942.patch.b28032e3b2c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mask: enable tests
+Date: Thu, 22 May 2025 22:57:36 +0000
+Message-ID: <409942.patch.39a061a59785@nixpkgs.nixlore.dev>
 In-Reply-To: <409942@nixpkgs.nixlore.dev>
 References: <409942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942/commits/b28032e3b2c75d5cf998c25d77e5677210c5fdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942/commits/39a061a59785232b2a7b48b5c1612370afffd680
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mask/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ma/mask/package.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mask/package.nix b/pkgs/by-name/ma/mask/package.nix
-index 249f9595e3de..39ddbc4af853 100644
+index 39ddbc4af853..a33c9a0b76ec 100644
 --- a/pkgs/by-name/ma/mask/package.nix
 +++ b/pkgs/by-name/ma/mask/package.nix
-@@ -3,6 +3,7 @@
+@@ -1,9 +1,16 @@
+ {
+   lib,
++  stdenv,
    fetchFromGitHub,
    rustPlatform,
    versionCheckHook,
-+  nix-update-script,
+   nix-update-script,
++
++  # tests
++  nodejs,
++  python3,
++  php,
++  ruby,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
+@@ -20,8 +27,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-JaYr6J3NOwVIHzGO4wLkke5O/T/9WUDENPgLP5Fwyhg=";
  
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^mask/(.*)$" ]; };
+-  # tests require mask to be installed
+-  doCheck = false;
++  preCheck = ''
++    export PATH=$PATH:$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoBuildType
++  '';
 +
-   meta = {
-     description = "CLI task runner defined by a simple markdown file";
-     mainProgram = "mask";
++  nativeCheckInputs = [
++    nodejs
++    python3
++    php
++    ruby
++  ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";

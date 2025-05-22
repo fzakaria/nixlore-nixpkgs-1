@@ -1,46 +1,84 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mask: enable tests, modernize, adopt
-Date: Thu, 22 May 2025 22:57:30 +0000
-Message-ID: <409942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-cloud-testutils: refactor
+Date: Thu, 22 May 2025 22:57:31 +0000
+Message-ID: <409941.patch.9637b1269e53@nixpkgs.nixlore.dev>
+In-Reply-To: <409941@nixpkgs.nixlore.dev>
+References: <409941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409942
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409941/commits/9637b1269e53e480f0e55df70d8b5f5700200abf
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Build from github repo, modernize, enable tests, and add maintainer
 ---
+ .../google-cloud-testutils/default.nix        | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/409942
-base-commit: 10d27a4b79b06ab6d915342c3d8fab96cbb3fa54
+diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+index c5b6f750cbb3..e1f04575aaf1 100644
+--- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
++++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+@@ -2,42 +2,45 @@
+   lib,
+   buildPythonPackage,
+   click,
+-  fetchPypi,
++  fetchFromGitHub,
+   google-auth,
+   packaging,
+-  pythonOlder,
++  pytestCheckHook,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-testutils";
+   version = "1.6.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "google_cloud_testutils";
+-    inherit version;
+-    hash = "sha256-wuCpUpc5Iny6MFoh7u9d175wL9DWHz4ZLM1f+DE+V6U=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "python-test-utils";
++    tag = "v${version}";
++    hash = "sha256-WxEFtYiWSl9ZmaduucdVpiCb2SUEVwUdY8jG8GHni7M=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     click
+     google-auth
+     packaging
+   ];
+ 
+-  # does not contain tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "test_utils" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "System test utilities for google-cloud-python";
+     mainProgram = "lower-bound-checker";
+     homepage = "https://github.com/googleapis/python-test-utils";
+     changelog = "https://github.com/googleapis/python-test-utils/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sarahec ];
+   };
+ }

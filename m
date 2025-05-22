@@ -1,17 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serigy: init at 1.1
-Date: Thu, 22 May 2025 07:27:17 +0000
-Message-ID: <409654.c2900192295@nixpkgs.nixlore.dev>
-In-Reply-To: <409654@nixpkgs.nixlore.dev>
-References: <409654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] learn6502: init at 0.2.0
+Date: Thu, 22 May 2025 07:28:08 +0000
+Message-ID: <409659.rc2101842914@nixpkgs.nixlore.dev>
+In-Reply-To: <409659.patch.1b4bae067e5e@nixpkgs.nixlore.dev>
+References: <409659@nixpkgs.nixlore.dev> <409659.patch.1b4bae067e5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409654#issuecomment-2900192295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409659#discussion_r2101842914
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - [x]  Tested basic functionality of all binary files (usually in `./result/bin/`)
+> diff --git a/pkgs/by-name/le/learn6502/package.nix b/pkgs/by-name/le/learn6502/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    yarn-berry.yarnBerryConfigHook
+> +    meson
+> +    ninja
+> +    blueprint-compiler
+> +    gtksourceview5
 
-Take care, and don't mark PRs you've not checked as ready to review
+should be in `buildInputs`. Please add `strictDeps = true`

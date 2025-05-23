@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] issurge: init at 1.2.0
-Date: Fri, 23 May 2025 19:13:25 +0000
-Message-ID: <410164.rc2105271033@nixpkgs.nixlore.dev>
-In-Reply-To: <410164.patch.f5996d24ddd8@nixpkgs.nixlore.dev>
-References: <410164@nixpkgs.nixlore.dev> <410164.patch.f5996d24ddd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemat: 0.4.0 -> 0.4.1
+Date: Fri, 23 May 2025 19:13:57 +0000
+Message-ID: <410266.c2905540363@nixpkgs.nixlore.dev>
+In-Reply-To: <410266@nixpkgs.nixlore.dev>
+References: <410266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410164#discussion_r2105271033
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410266#issuecomment-2905540363
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-
-Add yourself in a separate commit, preceding the new content
+@NixOS/nixpkgs-merge-bot merge

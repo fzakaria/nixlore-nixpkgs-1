@@ -1,73 +1,88 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.snappy-15-knots: init at 1.2.1
-Date: Fri, 23 May 2025 00:13:25 +0000
-Message-ID: <409968.patch.4241937e06ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.spherogram: init at 2.3
+Date: Fri, 23 May 2025 00:13:26 +0000
+Message-ID: <409968.patch.3913817c5c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <409968@nixpkgs.nixlore.dev>
 References: <409968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/4241937e06ef79e09760d3769fa1e39484182100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/3913817c5c3a4de6a6d6233c408bb11d0ad93f25
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snappy-15-knots/default.nix               | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/snappy-15-knots/default.nix
+ .../python-modules/spherogram/default.nix     | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spherogram/default.nix
 
-diff --git a/pkgs/development/python-modules/snappy-15-knots/default.nix b/pkgs/development/python-modules/snappy-15-knots/default.nix
+diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
 new file mode 100644
-index 000000000000..b62293b35edc
+index 000000000000..8101f434bacf
 --- /dev/null
-+++ b/pkgs/development/python-modules/snappy-15-knots/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/spherogram/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  cython,
++  networkx,
++  decorator,
++  knot-floer-homology,
 +  snappy-manifolds,
++  snappy-15-knots,
++  include15CrossingKnots ? true,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "snappy-15-knots";
-+  version = "1.2.1";
++buildPythonPackage {
++  pname = "spherogram";
++  version = "2.3";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "snappy_15_knots";
-+    tag = "${version}_as_released";
-+    hash = "sha256-fhJhHZFf4XuW/0V6LOuV4qoFWke3oFP0KArDpXLWh9g=";
++    repo = "spherogram";
++    # release of version 2.3
++    rev = "8355b4087dfd211612d900ec990c28724115f124";
++    hash = "sha256-uqc+3xS4xulXR0tZlNuyC5Zz5OztR6c4PZWpsvU+4Pw=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    cython
++  ];
 +
-+  dependencies = [ snappy-manifolds ];
++  dependencies = [
++    networkx
++    decorator
++    snappy-manifolds
++    knot-floer-homology
++  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
 +
-+  pythonImportsCheck = [ "snappy_15_knots" ];
++  pythonImportsCheck = [ "spherogram" ];
 +
 +  meta = with lib; {
-+    description = "Database of snappy manifolds";
-+    homepage = "https://snappy.computop.org";
++    description = "Spherical diagrams for 3-manifold topology";
++    homepage = "https://snappy.computop.org/spherogram.html";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be013cf35508..c502b3f05968 100644
+index c502b3f05968..75d6efd260d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16192,6 +16192,8 @@ self: super: with self; {
+@@ -16362,6 +16362,8 @@ self: super: with self; {
  
-   snapcast = callPackage ../development/python-modules/snapcast { };
+   spglib = callPackage ../development/python-modules/spglib { };
  
-+  snappy-15-knots = callPackage ../development/python-modules/snappy-15-knots { };
++  spherogram = callPackage ../development/python-modules/spherogram { };
 +
-   snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
+   sphfile = callPackage ../development/python-modules/sphfile { };
  
-   snapshottest = callPackage ../development/python-modules/snapshottest { };
+   sphinx = callPackage ../development/python-modules/sphinx { };

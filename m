@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "palumbou" <palumbo.u+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] catppuccin-plymouth: fix variant selection
-Date: Fri, 23 May 2025 03:21:03 +0000
-Message-ID: <410015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catppuccin-plymouth: fix variant selection
+Date: Fri, 23 May 2025 03:21:04 +0000
+Message-ID: <410015.patch.d6cd99f80bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <410015@nixpkgs.nixlore.dev>
+References: <410015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410015/commits/d6cd99f80bc9d2f95cd70fcd48c42b598e98135c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407409.
+The package previously had an issue where it defined valid variants but did
+not properly connect the validation to the derivation. This resulted in only
+the default "macchiato" variant being accessible.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fixed by replacing `lib.checkListOfEnum` with `assert lib.assertOneOf`
+to properly validate and allow selection of all defined variants:
+"latte", "frappe", "macchiato" and "mocha".
 
+Tested by successfully building the package with each variant.
+
+(cherry picked from commit d71402645d131a704aa70dc1d36bfaf2c7d11d4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410015
-base-commit: 90576afade0f371c0e68c4af77966db76edab619
+ pkgs/by-name/ca/catppuccin-plymouth/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/catppuccin-plymouth/package.nix b/pkgs/by-name/ca/catppuccin-plymouth/package.nix
+index f863353db247..1cfd20d9dcbe 100644
+--- a/pkgs/by-name/ca/catppuccin-plymouth/package.nix
++++ b/pkgs/by-name/ca/catppuccin-plymouth/package.nix
+@@ -15,9 +15,9 @@ let
+     "mocha"
+   ];
+ in
+-lib.checkListOfEnum "${pname}: color variant" validVariants [ variant ]
++assert lib.assertOneOf "${pname}: color variant" variant validVariants;
+ 
+-  stdenvNoCC.mkDerivation
++stdenvNoCC.mkDerivation
+   (finalAttrs: {
+     inherit pname;
+     version = "0-unstable-2024-10-19";

@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.26.1 -> 11.26.2
-Date: Fri, 23 May 2025 09:27:10 +0000
-Message-ID: <409881.r2863807392@nixpkgs.nixlore.dev>
-In-Reply-To: <409881@nixpkgs.nixlore.dev>
-References: <409881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove runging-grass from maintainers
+Date: Fri, 23 May 2025 09:35:06 +0000
+Message-ID: <410007.merged.1747992906@nixpkgs.nixlore.dev>
+In-Reply-To: <410007@nixpkgs.nixlore.dev>
+References: <410007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409881#pullrequestreview-2863807392
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410007
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Smoke-tested as usual.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Merged into master as 4fedf57b147a717f7e3c9c1a165cd8c2cba16ff8.

@@ -1,27 +1,34 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] base91: init at 0.1.0
-Date: Fri, 23 May 2025 15:08:45 +0000
-Message-ID: <409224.rc2104799361@nixpkgs.nixlore.dev>
-In-Reply-To: <409224.rc2104704282@nixpkgs.nixlore.dev>
-References: <409224@nixpkgs.nixlore.dev> <409224.rc2104704282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
+Date: Fri, 23 May 2025 15:15:47 +0000
+Message-ID: <409244.rc2104811524@nixpkgs.nixlore.dev>
+In-Reply-To: <409244.patch.82b0ae6601ef@nixpkgs.nixlore.dev>
+References: <409244@nixpkgs.nixlore.dev> <409244.patch.82b0ae6601ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409224#discussion_r2104799361
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#discussion_r2104811524
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/base91/package.nix b/pkgs/by-name/ba/base91/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/pymupdf4llm/default.nix b/pkgs/development/python-modules/pymupdf4llm/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    owner = "douzebis";
-> +    repo = "base91";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-Lx569OtNU0z884763FSByH0yXIq6GzeXyp5NVvMejco="; # update as needed
-> +  };
+> +  sourceRoot = "${src.name}/pymupdf4llm";
 > +
-> +  makeFlags = [
-> +    "CC=gcc"
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [ pymupdf ];
+> +
+> +  checkPhase = ''
+> +    python3 - <<'EOF'
 
-Thank you.
+```suggestion
+  checkPhase = ''
+    runHook preCheck
+
+    python3 - <<'EOF'
+```
+Could you add the `runHook` when overriding the default phase? This would help downstream users who want to run `preCheck` and/or `postCheck` phases.
+Reference: https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases

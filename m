@@ -1,15 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkosi: can't call ukify with python because it is wrapped
-Date: Fri, 23 May 2025 01:09:08 +0000
-Message-ID: <397962.c2902986629@nixpkgs.nixlore.dev>
-In-Reply-To: <397962@nixpkgs.nixlore.dev>
-References: <397962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-discord-presence: init at 0.7.0
+Date: Fri, 23 May 2025 19:02:24 +0000
+Message-ID: <398012.c2905506046@nixpkgs.nixlore.dev>
+In-Reply-To: <398012@nixpkgs.nixlore.dev>
+References: <398012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397962#issuecomment-2902986629
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398012#issuecomment-2905506046
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue with https://github.com/NixOS/nixpkgs/pull/402220 and I have to try and use the unwrapped Python files. Not sure what the solution is to this but it's really inconvenient.
+Superseded by #410264.

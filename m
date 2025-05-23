@@ -1,27 +1,47 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
-Date: Fri, 23 May 2025 07:55:06 +0000
-Message-ID: <409743.rc2104034202@nixpkgs.nixlore.dev>
-In-Reply-To: <409743.rc2102927686@nixpkgs.nixlore.dev>
-References: <409743@nixpkgs.nixlore.dev> <409743.rc2102927686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: 0-unstable-2025-04-24 -> 0-unstable-2025-05-16
+Date: Fri, 23 May 2025 08:05:00 +0000
+Message-ID: <409953.c2903621610@nixpkgs.nixlore.dev>
+In-Reply-To: <409953@nixpkgs.nixlore.dev>
+References: <409953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#discussion_r2104034202
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409953#issuecomment-2903621610
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
-> @@ -72,19 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        openssl
->        rdkafka
-> -      # Needed by rdkafka.
-> -      zlib
-> -      # Needed by rdkafka.
-> +      sqlite.dev
->        zstd
->      ]
+## `nixpkgs-review` result
 
-Yep good catch. I'll add it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409953`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sonarlint-nvim

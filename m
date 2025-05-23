@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.mkDerivation: correct requiredSystemFeatures gccarch condition
-Date: Fri, 23 May 2025 01:59:51 +0000
-Message-ID: <403960.merged.1747965591@nixpkgs.nixlore.dev>
-In-Reply-To: <403960@nixpkgs.nixlore.dev>
-References: <403960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-graphical-base: disable hyper-v guest on exotic platforms
+Date: Fri, 23 May 2025 13:29:37 +0000
+Message-ID: <403737.merged.1748006977@nixpkgs.nixlore.dev>
+In-Reply-To: <403737@nixpkgs.nixlore.dev>
+References: <403737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403737
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd629844390bf83a9858e469e9ad28d866644fa.
+Merged into master as fef2e4ea93120fddfec88711309f2b529e938a3f.

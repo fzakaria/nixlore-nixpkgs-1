@@ -1,51 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gaugePlugins.java: 0.11.4 -> 0.12.0
-Date: Fri, 23 May 2025 07:56:02 +0000
-Message-ID: <410074.patch.1bafb802cdf0@nixpkgs.nixlore.dev>
-In-Reply-To: <410074@nixpkgs.nixlore.dev>
-References: <410074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05]: playwright-driver: use upstream chromium build
+Date: Fri, 23 May 2025 08:01:54 +0000
+Message-ID: <410070.c2903614642@nixpkgs.nixlore.dev>
+In-Reply-To: <410070@nixpkgs.nixlore.dev>
+References: <410070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410074/commits/1bafb802cdf0e7ef4c424bfeccc1aedbf985a2de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410070#issuecomment-2903614642
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/gauge/plugins/java/data.json         | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/gauge/plugins/java/data.json b/pkgs/development/tools/gauge/plugins/java/data.json
-index b21aee66319c..1c0861f5cdb6 100644
---- a/pkgs/development/tools/gauge/plugins/java/data.json
-+++ b/pkgs/development/tools/gauge/plugins/java/data.json
-@@ -1,19 +1,19 @@
- {
--  "version": "0.11.4",
-+  "version": "0.12.0",
-   "aarch64-darwin": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.11.4/gauge-java-0.11.4-darwin.arm64.zip",
--    "hash": "sha256-+GuJZRmxQQzHBsiiXRDF4CJPF1tc7iaTYb4nnYwUYso="
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.arm64.zip",
-+    "hash": "sha256-vN0FqYT/73+OPGIYEsPwB+eSQ6n5SrFwlHfFybBDpEo="
-   },
-   "x86_64-darwin": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.11.4/gauge-java-0.11.4-darwin.x86_64.zip",
--    "hash": "sha256-nVNxxzbEUHlOdHFkaxLqylAZAN1l4dpSbrtoI59bUeQ="
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.x86_64.zip",
-+    "hash": "sha256-loKFJzvFshMY206t1z01d4q5jTxKtB0o7nmN4qFWDDQ="
-   },
-   "aarch64-linux": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.11.4/gauge-java-0.11.4-linux.arm64.zip",
--    "hash": "sha256-mxCyeu2+hOnikVP2UcMExslt7j3TO1NScFRsYiOoUus="
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.arm64.zip",
-+    "hash": "sha256-z6nclV/gUDR/jTA4DKaP1HVwuM3U3IVljbYzrlGF15A="
-   },
-   "x86_64-linux": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.11.4/gauge-java-0.11.4-linux.x86_64.zip",
--    "hash": "sha256-YoEBequRqEaCGB8b+yWLXsJ14cw7yq1L32+PbYmkcdY="
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.x86_64.zip",
-+    "hash": "sha256-raJK4VslnzF53JsywITcBOpCN6dKgctqF3oDwNt9lsI="
-   }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410070`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 23 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist

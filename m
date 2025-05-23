@@ -1,34 +1,67 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.clang-unwrapped: enable debug info
-Date: Fri, 23 May 2025 17:59:18 +0000
-Message-ID: <410246.patch.5ee5336a2d32@nixpkgs.nixlore.dev>
-In-Reply-To: <410246@nixpkgs.nixlore.dev>
-References: <410246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3: 3.0.2 -> 3.0.4
+Date: Fri, 23 May 2025 18:01:29 +0000
+Message-ID: <410243.c2905372247@nixpkgs.nixlore.dev>
+In-Reply-To: <410243@nixpkgs.nixlore.dev>
+References: <410243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410246/commits/5ee5336a2d32458da319ad7a8ad6f07a2b0da0fc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410243#issuecomment-2905372247
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This increases the memory required to link by quite a bit, but it
-should be fine for Hydra, and people building themselves with
-insufficient RAM can either disable it, or just decrease --cores.
----
- pkgs/development/compilers/llvm/common/clang/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index f3d434b6ac57..e7cc34baee06 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -201,6 +201,8 @@ stdenv.mkDerivation (
-       "python"
-     ];
- 
-+    separateDebugInfo = true;
-+
-     postInstall =
-       ''
-         ln -sv $out/bin/clang $out/bin/cpp
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410243`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- gimp3Plugins.bimp
+- gimp3Plugins.exposureBlend
+- gimp3Plugins.farbfeld
+- gimp3Plugins.fourier
+- gimp3Plugins.gimplensfun
+- gimp3Plugins.lqrPlugin
+- gimp3Plugins.resynthesizer
+- gimp3Plugins.texturize
+- gimp3Plugins.waveletSharpen
+- gimpPlugins.exposureBlend
+
+  :white_check_mark: 29 packages built:
+
+- babl
+- babl.dev
+- babl.devdoc
+- ctx
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gimp (gimpPlugins.gimp)
+- gimp-with-plugins
+- gimp.dev (gimpPlugins.gimp.dev)
+- gimp3 (gimp3Plugins.gimp)
+- gimp3-with-plugins
+- gimp3.dev (gimp3Plugins.gimp.dev)
+- gimp3.devdoc (gimp3Plugins.gimp.devdoc)
+- gimp3Plugins.gmic
+- gimp3Plugins.lightning
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gnome-photos
+- gnome-photos.installedTests
+- toppler

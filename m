@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.7 -> 1.9.8
-Date: Fri, 23 May 2025 20:21:52 +0000
-Message-ID: <409611.merged.1748031712@nixpkgs.nixlore.dev>
-In-Reply-To: <409611@nixpkgs.nixlore.dev>
-References: <409611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-mapkubeapis: 0.5.2 -> 0.6.1
+Date: Fri, 23 May 2025 20:22:58 +0000
+Message-ID: <409608.r2865628014@nixpkgs.nixlore.dev>
+In-Reply-To: <409608@nixpkgs.nixlore.dev>
+References: <409608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409608#pullrequestreview-2865628014
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dab21fd44cd8f21aa8b2493994adf1e8c27d66e2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

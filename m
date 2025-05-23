@@ -1,15 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
-Date: Fri, 23 May 2025 14:28:43 +0000
-Message-ID: <410179.c2904613243@nixpkgs.nixlore.dev>
-In-Reply-To: <410179@nixpkgs.nixlore.dev>
-References: <410179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] maintainers: remove my gpg key
+Date: Fri, 23 May 2025 14:29:28 +0000
+Message-ID: <410188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#issuecomment-2904613243
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, basically no rebuilds anymore! So it was indeed only that!
+Bot-based backport to `release-24.11`, triggered by a label in #409935.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410188
+base-commit: 546abd8b5c52a22da9d73ee45bc288d2746b12c0

@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbovnc: 3.1.4 -> 3.2
-Date: Fri, 23 May 2025 22:32:36 +0000
-Message-ID: <410000.merged.1748039556@nixpkgs.nixlore.dev>
-In-Reply-To: <410000@nixpkgs.nixlore.dev>
-References: <410000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2025-03-18 -> 0-unstable-2025-05-18
+Date: Fri, 23 May 2025 23:28:42 +0000
+Message-ID: <409761.r2865871703@nixpkgs.nixlore.dev>
+In-Reply-To: <409761@nixpkgs.nixlore.dev>
+References: <409761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410000
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409761#pullrequestreview-2865871703
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79d99fd96fecb19f11770e9706b2e4b51d86883d.
+Approved.
+
+Reviewed-by: majiru <majiru@users.noreply.github.com>

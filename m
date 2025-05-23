@@ -1,19 +1,23 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
-Date: Fri, 23 May 2025 20:59:50 +0000
-Message-ID: <410211.r2865712681@nixpkgs.nixlore.dev>
-In-Reply-To: <410211@nixpkgs.nixlore.dev>
-References: <410211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cairosvg: 2.7.1 -> 2.8.2
+Date: Fri, 23 May 2025 21:01:45 +0000
+Message-ID: <410268.rc2105418477@nixpkgs.nixlore.dev>
+In-Reply-To: <410268.rc2105412293@nixpkgs.nixlore.dev>
+References: <410268@nixpkgs.nixlore.dev> <410268.rc2105412293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211#pullrequestreview-2865712681
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410268#discussion_r2105418477
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
+> @@ -59,7 +57,7 @@ buildPythonPackage rec {
+>  
+>    meta = {
+>      homepage = "https://cairosvg.org";
+> -    changelog = "https://github.com/Kozea/CairoSVG/releases/tag/${version}";
+> +    changelog = "https://github.com/Kozea/CairoSVG/releases/tag/${src.tag}";
 
-looks great, welcome to the club and good luck nixxing
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Agreed. `update.nix` changed it and I'll change it back.

@@ -1,18 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Anton-4" <Anton-4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dunst: init module
-Date: Fri, 23 May 2025 11:58:12 +0000
-Message-ID: <387511.c2904189605@nixpkgs.nixlore.dev>
-In-Reply-To: <387511@nixpkgs.nixlore.dev>
-References: <387511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] roc: init at alpha3
+Date: Fri, 23 May 2025 12:12:56 +0000
+Message-ID: <387308.c2904224749@nixpkgs.nixlore.dev>
+In-Reply-To: <387308@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387511#issuecomment-2904189605
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#issuecomment-2904224749
+X-GitHub-Login: Anton-4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dunst-project/dunst#make-parameters
-(Can't link the exact subheading, it's "Notes on default of XDG_CONFIG_DIRS", the first one after the list)
-
-TLDR: Dunst is already aware of XDG_CONFIG_DIRS, and NixOS already includes `/etc/xdg` in there, so no need to tweak the build flags
+I apologize for the hiccups here @siraben , I tested my original package.nix on all platforms but did not do so after enabling more extensive tests. I would now like to limit the package to linux x64 to avoid further issues.

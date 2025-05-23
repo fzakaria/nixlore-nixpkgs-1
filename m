@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] vault: 1.19.3 -> 1.19.4, vault-bin: 1.19.3 -> 1.19.4
-Date: Fri, 23 May 2025 00:47:02 +0000
-Message-ID: <409914.r2862895588@nixpkgs.nixlore.dev>
-In-Reply-To: <409914@nixpkgs.nixlore.dev>
-References: <409914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlx-cli: 0.8.5 -> 0.8.6
+Date: Fri, 23 May 2025 00:48:05 +0000
+Message-ID: <409917.c2902963228@nixpkgs.nixlore.dev>
+In-Reply-To: <409917@nixpkgs.nixlore.dev>
+References: <409917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409914#pullrequestreview-2862895588
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409917#issuecomment-2902963228
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

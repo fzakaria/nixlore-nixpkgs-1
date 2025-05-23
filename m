@@ -1,17 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] dotnet: may 2025 releases
-Date: Fri, 23 May 2025 06:28:54 +0000
-Message-ID: <409985.r2863337862@nixpkgs.nixlore.dev>
-In-Reply-To: <409985@nixpkgs.nixlore.dev>
-References: <409985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/i18n: Re-add special handling of LANGUAGE
+Date: Fri, 23 May 2025 06:30:20 +0000
+Message-ID: <410054.c2903406609@nixpkgs.nixlore.dev>
+In-Reply-To: <410054@nixpkgs.nixlore.dev>
+References: <410054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409985#pullrequestreview-2863337862
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410054#issuecomment-2903406609
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As justified in:
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-2897287185

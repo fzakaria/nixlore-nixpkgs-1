@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boto3-stubs: 1.38.19 -> 1.38.21
-Date: Fri, 23 May 2025 20:08:07 +0000
-Message-ID: <409590.closed.1748030887@nixpkgs.nixlore.dev>
-In-Reply-To: <409590@nixpkgs.nixlore.dev>
-References: <409590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: 3.3.4 -> 3.3.5
+Date: Fri, 23 May 2025 20:09:52 +0000
+Message-ID: <409589.r2865602274@nixpkgs.nixlore.dev>
+In-Reply-To: <409589@nixpkgs.nixlore.dev>
+References: <409589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409589#pullrequestreview-2865602274
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

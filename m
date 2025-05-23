@@ -1,35 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: allow nix-output-monitor to be optional
-Date: Fri, 23 May 2025 07:25:33 +0000
-Message-ID: <405648.rc2103980277@nixpkgs.nixlore.dev>
-In-Reply-To: <405648.patch.13de0db6b8c2@nixpkgs.nixlore.dev>
-References: <405648@nixpkgs.nixlore.dev> <405648.patch.13de0db6b8c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgdboop: init at 1.3.1
+Date: Fri, 23 May 2025 08:26:39 +0000
+Message-ID: <405710.rc2104091245@nixpkgs.nixlore.dev>
+In-Reply-To: <405710@nixpkgs.nixlore.dev>
+References: <405710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405648#discussion_r2103980277
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405710#discussion_r2104091245
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-> @@ -7,14 +7,14 @@
-> [...]
->    nvd,
-> -  nix-output-monitor,
-> +  # Make optional as nom is AGPL. This mirrors nix-community/nh/package.nix
-> +  use-nom ? true,
-> +  nix-output-monitor ? null,
->    buildPackages,
->  }:
-> +assert use-nom -> nix-output-monitor != null;
+> diff --git a/pkgs/os-specific/linux/xpad/default.nix b/pkgs/os-specific/linux/xpad/default.nix
 
-I am not sure why this is set to null?
-```suggestion
-  use-nom ? true,
-  nix-output-monitor,
-  buildPackages,
-}:
-```
-
-just this would not leave nom in the closure if use-nom is false.
+What is this?

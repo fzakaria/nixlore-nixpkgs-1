@@ -1,17 +1,19 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.10.5 -> 4.11.0
-Date: Fri, 23 May 2025 07:42:02 +0000
-Message-ID: <409916.r2863516373@nixpkgs.nixlore.dev>
-In-Reply-To: <409916@nixpkgs.nixlore.dev>
-References: <409916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartsynchronize: 4.6.1 -> 4.6.2
+Date: Fri, 23 May 2025 07:42:20 +0000
+Message-ID: <409973.r2863517088@nixpkgs.nixlore.dev>
+In-Reply-To: <409973@nixpkgs.nixlore.dev>
+References: <409973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409916#pullrequestreview-2863516373
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409973#pullrequestreview-2863517088
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+Looks good to me
+
+Reviewed-by: tmssngr <tmssngr@users.noreply.github.com>

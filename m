@@ -1,15 +1,31 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/rl-2505: fix renovate release notes link
-Date: Fri, 23 May 2025 19:54:16 +0000
-Message-ID: <410286.merged.1748030056@nixpkgs.nixlore.dev>
-In-Reply-To: <410286@nixpkgs.nixlore.dev>
-References: <410286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1384 -> 3.0.1385
+Date: Fri, 23 May 2025 19:54:37 +0000
+Message-ID: <410098.c2905659154@nixpkgs.nixlore.dev>
+In-Reply-To: <410098@nixpkgs.nixlore.dev>
+References: <410098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410286
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410098#issuecomment-2905659154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 52e9f466fa44a586aab4b505ff69184a6d5b5705.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

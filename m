@@ -1,38 +1,38 @@
-From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mattermostLatest: 10.8.0 -> 10.8.1
-Date: Fri, 23 May 2025 05:44:07 +0000
-Message-ID: <410047.patch.1a4e2c816cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mattermost: 9.11.13 -> 9.11.16
+Date: Fri, 23 May 2025 05:44:08 +0000
+Message-ID: <410047.patch.455f36ae973f@nixpkgs.nixlore.dev>
 In-Reply-To: <410047@nixpkgs.nixlore.dev>
 References: <410047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410047/commits/1a4e2c816cf896daa522153f579027de7a692de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410047/commits/455f36ae973f8852f39be1c8a62805c97b7a229f
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes MMSA-2025-00491 (rated as a critical vuln).
+Fixes:
 
-(cherry picked from commit 45e21093c32f7da9f3083c97f2091b88f04f116a)
+- MMSA-2025-00448 (Medium)
+- MMSA-2025-00468 (Low)
+- MMSA-2025-00491 (Critical)
 ---
- pkgs/by-name/ma/mattermostLatest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mattermost/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index c8b423013b10..1a79e395ed91 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,9 +11,9 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.8.0";
--    srcHash = "sha256-JfMQXwRXb3KdZssi5z4KU+X6oBu4+SZRN7KeCBd2Q1E=";
--    vendorHash = "sha256-K51Ps1hvi4O0sCYAiAhYHJa2Igpt1dF16VUJPA3S3XA=";
-+    version = "10.8.1";
-+    srcHash = "sha256-bgXdLCH/lL9LFPfFk5uwdd61+fnG/WrzftWWH+BNcTY=";
-+    vendorHash = "sha256-OJCVcD/k3AuZJzsJsayw413mTwIaodd+iHqy5akNDSw=";
-     npmDepsHash = "sha256-iddiDUXW9o6bCvswxCQTk9GbaZ1Kk0RN7RY9dPrClXQ=";
-     lockfileOverlay = ''
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index f96df40ffda7..399d0589569b 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -17,8 +17,8 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(9\\.11\\.[0-9]+)$";
+-    version = "9.11.13";
+-    srcHash = "sha256-pr753+avMUFrAPKdOs5apziZC92sgFdw9hXyNem9JNA=";
++    version = "9.11.16";
++    srcHash = "sha256-NWjAYegSufB/qRewc6yOcnLXxULGZ5DHK5+5OQ5CcBw=";
+     vendorHash = "sha256-H+IquwSfKfHxXnrSTMe2tjpQj4/T4ljAp9Uz5oMi5wU=";
+     npmDepsHash = "sha256-Kk0Bbx/Rs5xpwSpgpm9BSMMEMKmO6kgKgyv/oDIAZ7w=";
+   },

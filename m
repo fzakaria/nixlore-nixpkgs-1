@@ -1,54 +1,60 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "Frost-Phoenix" <Frost-Phoenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.openafs: Patch for Linux kernel 6.14
-Date: Fri, 23 May 2025 14:24:14 +0000
-Message-ID: <410182.patch.c0e040611d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <410182@nixpkgs.nixlore.dev>
-References: <410182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_superfile_1.2.1_=E2=86=92_1.3.0?=
+Date: Fri, 23 May 2025 14:24:48 +0000
+Message-ID: <410183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410182/commits/c0e040611d2ff69d53f1858b573487dd43de2e4b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410183
+X-GitHub-Login: Frost-Phoenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 84357787467ccd6deb5412d654158f576bc2b17a)
----
- pkgs/servers/openafs/1.8/module.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 4ef747213d19..2ca0e2b9ca51 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   which,
-   autoconf,
-   automake,
-@@ -26,7 +27,20 @@ stdenv.mkDerivation {
-   version = "${version}-${kernel.modDirVersion}";
-   inherit src;
- 
--  patches = [ ];
-+  patches = [
-+    # LINUX: Refactor afs_linux_dentry_revalidate()
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16276/revisions/c1d074317e5c8cb8212e0b19a29f7d710bcabb32/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-8ga9ks9pr6pWaV2t67v+FaG0yVExhqELkvkpdLvO8Nc=";
-+    })
-+    # Linux-6.14: Handle dops.d_revalidate with parent
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16277/revisions/0051bd0ee82b05e8caacdc0596e5b62609bebd2e/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-08jedwZ1KX1RSs8y9sh7BUvv5xK9tlzZ6uBOR4kS0Jo=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     autoconf
+- Unstable (25.05)
+
+### Package name
+
+superfile
+
+### Upstream version
+
+1.3.0
+
+### Nixpkgs version
+
+1.2.1
+
+### Changelog
+
+https://github.com/yorukot/superfile/releases/tag/v1.3.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@momeemt @redyf 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410183

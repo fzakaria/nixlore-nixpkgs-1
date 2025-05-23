@@ -1,27 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcgroup: fix static build
-Date: Fri, 23 May 2025 12:42:30 +0000
-Message-ID: <404243.rc2104509098@nixpkgs.nixlore.dev>
-In-Reply-To: <404243.rc2103717423@nixpkgs.nixlore.dev>
-References: <404243@nixpkgs.nixlore.dev> <404243.rc2103717423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andcli: init at 2.1.3
+Date: Fri, 23 May 2025 13:09:20 +0000
+Message-ID: <404465.rc2104556344@nixpkgs.nixlore.dev>
+In-Reply-To: <404465.patch.007a2be65fdd@nixpkgs.nixlore.dev>
+References: <404465@nixpkgs.nixlore.dev> <404465.patch.007a2be65fdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2104509098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465#discussion_r2104556344
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
-> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    [
-> +      (lib.enableFeature enableSystemd "systemd")
-> +    ]
-> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
-> +    #
-> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
-> +    # target platform is broken.
-> +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +  vendorHash = "sha256-C5XW3nxTUjcH6YaFYSxuKdtMF5SvrbOjErWIQXNwSJA=";
+> +
+> +  meta = {
+> +    homepage = "https://github.com/tjblackheart/andcli";
+> +    description = "2FA TUI for your shell";
+> +    changelog = "https://github.com/tjblackheart/andcli/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ Cameo007 ];
 
-Oh I missed a `!`
+missing `mainProgram`

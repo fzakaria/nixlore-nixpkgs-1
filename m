@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.413 -> 0.0.415
-Date: Fri, 23 May 2025 06:13:34 +0000
-Message-ID: <410052.patch.a15c45aff5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <410052@nixpkgs.nixlore.dev>
-References: <410052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: Re-add special handling of LANGUAGE
+Date: Fri, 23 May 2025 06:13:50 +0000
+Message-ID: <409777.rc2103877148@nixpkgs.nixlore.dev>
+In-Reply-To: <409777.rc2102719092@nixpkgs.nixlore.dev>
+References: <409777@nixpkgs.nixlore.dev> <409777.rc2102719092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410052/commits/a15c45aff5c303d97c2ec25a0f698c8a57458d64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409777#discussion_r2103877148
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+> @@ -92,6 +94,14 @@ in
+> [...]
+> +
+> +          Note that if a `LANGUAGE` key is used in this option, it is ignored
+> +          when computing the locales required to be installed, because the
+> +          possible values of this key are more diverse and flexible then the
+> +          others. See also:
+> +
+> +          - https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html
+> +          - https://www.gnu.org/software/gettext/manual/html_node/Charset-conversion.html
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 16a70c1b0534..f50ee079751a 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.413";
-+  version = "0.0.415";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-aOa2vSm2yT29I/jeFBWAc/td43O6j8yv9Y4ALjtfYE8=";
-+    hash = "sha256-mWiY2HbOE7R9ltunpSLiM84iscTuSJTQtWCbk2O/HIQ=";
-   };
- 
--  vendorHash = "sha256-OBFzi8n29gnyMvwLYsmJz8oLLvR2i6YRNrfWxkRwC/s=";
-+  vendorHash = "sha256-waO9D0wSluzLl0pULeWMCYKh5IUqcS+VIvwDVwedx64=";
- 
-   subPackages = [
-     "cmd/nsc"
+Thanks for your comments. I edited that paragraph to include only the 1st link.

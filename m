@@ -1,13 +1,13 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcgroup: fix static build
-Date: Fri, 23 May 2025 12:41:15 +0000
-Message-ID: <404243.rc2104506907@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 12:42:30 +0000
+Message-ID: <404243.rc2104509098@nixpkgs.nixlore.dev>
 In-Reply-To: <404243.rc2103717423@nixpkgs.nixlore.dev>
 References: <404243@nixpkgs.nixlore.dev> <404243.rc2103717423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2104506907
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2104509098
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # target platform is broken.
 > +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-That inverts the condition. Doesn't look right.
+Oh I missed a `!`

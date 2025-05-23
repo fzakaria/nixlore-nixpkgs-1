@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.0 -> 1.0.2
-Date: Fri, 23 May 2025 21:23:48 +0000
-Message-ID: <410076.merged.1748035428@nixpkgs.nixlore.dev>
-In-Reply-To: <410076@nixpkgs.nixlore.dev>
-References: <410076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: 2.7.0 -> 3.0.0
+Date: Fri, 23 May 2025 21:24:20 +0000
+Message-ID: <410075.r2865762239@nixpkgs.nixlore.dev>
+In-Reply-To: <410075@nixpkgs.nixlore.dev>
+References: <410075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410075#pullrequestreview-2865762239
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a0433abefef87a09399f608e26dc37b1b9945b9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

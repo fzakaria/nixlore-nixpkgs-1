@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.google-cloud-testutils: 1.6.0 -> 1.6.4
-Date: Fri, 23 May 2025 21:15:28 +0000
-Message-ID: <409941.closed.1748034928@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 21:15:29 +0000
+Message-ID: <409941.reopened.1748034929@nixpkgs.nixlore.dev>
 In-Reply-To: <409941@nixpkgs.nixlore.dev>
 References: <409941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

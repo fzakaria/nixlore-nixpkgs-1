@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2147 -> 2.0.2154
-Date: Thu, 22 May 2025 23:14:18 +0000
-Message-ID: <407680.merged.1747955658@nixpkgs.nixlore.dev>
-In-Reply-To: <407680@nixpkgs.nixlore.dev>
-References: <407680@nixpkgs.nixlore.dev>
+Subject: Re: Tracking bug: Update google Python libraries
+Date: Fri, 23 May 2025 00:12:17 +0000
+Message-ID: <407693.c2902920278@nixpkgs.nixlore.dev>
+In-Reply-To: <407693@nixpkgs.nixlore.dev>
+References: <407693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407680
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407693#issuecomment-2902920278
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 624e03aa1a239110509671588f11dfaf95849533.
+@fabaff that's the list for now. I want to look at https://github.com/googleapis/google-cloud-python and see what other libraries should be migrated. But not today -- my boss (me) thinks I have some writing to do.

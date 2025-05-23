@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
-Date: Fri, 23 May 2025 15:39:48 +0000
-Message-ID: <409458.rc2104858392@nixpkgs.nixlore.dev>
-In-Reply-To: <409458.rc2103116805@nixpkgs.nixlore.dev>
-References: <409458@nixpkgs.nixlore.dev> <409458.rc2103116805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
+Date: Fri, 23 May 2025 15:42:20 +0000
+Message-ID: <409244.rc2104865235@nixpkgs.nixlore.dev>
+In-Reply-To: <409244.rc2104811524@nixpkgs.nixlore.dev>
+References: <409244@nixpkgs.nixlore.dev> <409244.rc2104811524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#discussion_r2104858392
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#discussion_r2104865235
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wordfence-cli/package.nix b/pkgs/by-name/wo/wordfence-cli/package.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/development/python-modules/pymupdf4llm/default.nix b/pkgs/development/python-modules/pymupdf4llm/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +      changelog = "https://github.com/wordfence/wordfence-cli/releases";
-> +      license = licenses.gpl3;
-> +      maintainers = with maintainers; [
-> +        am-on
-> +      ];
-> +      platforms = [
-> +        "x86_64-linux"
-> +      ];
+> +  sourceRoot = "${src.name}/pymupdf4llm";
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [ pymupdf ];
+> +
+> +  checkPhase = ''
+> +    python3 - <<'EOF'
 
-I see, well just leave it as is then.
+I'm sorry, I missed the manual. fixed.

@@ -1,50 +1,47 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/rl-2505: fix renovate release notes link
-Date: Fri, 23 May 2025 19:41:09 +0000
-Message-ID: <410280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/rl-2505: fix renovate release notes link
+Date: Fri, 23 May 2025 19:41:10 +0000
+Message-ID: <410280.patch.87170c742193@nixpkgs.nixlore.dev>
+In-Reply-To: <410280@nixpkgs.nixlore.dev>
+References: <410280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410280/commits/87170c742193d0b15ea4b678a6fed61af381503f
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream had the brilliant idea of deleting their major version upgrade notes without setting up any form of redirects to the new places (https://github.com/renovatebot/renovate/pull/35788), so the current link is broken.
+Upstream had the brilliant idea of deleting their major version upgrade
+notes without setting up any form of redirects to the new places
+(https://github.com/renovatebot/renovate/pull/35788), so the current
+link is broken.
 
 Also removes a duplicate release notes entry for renovate.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/release-notes/rl-2505.section.md | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410280
-base-commit: 00d3ed84420e7fb55508972e540b0b7bf1868553
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 65026b4df91a..2651ebb072d7 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -74,7 +74,7 @@
+   configuration settings. Notably, it now defaults to listening on a socket
+   rather than a port. See [Migrating from version 1.x](https://github.com/roehling/postsrsd/blob/2.0.10/README.rst#migrating-from-version-1x) and [Postfix Setup](https://github.com/roehling/postsrsd?tab=readme-ov-file#postfix-setup) for details.
+ 
+-- `renovate` was updated to v39. See the [upstream release notes](https://docs.renovatebot.com/release-notes-for-major-versions/#version-39) for breaking changes.
++- `renovate` was updated to v39. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/39.0.0) for breaking changes.
+   Like upstream's docker images, renovate now runs on NodeJS 22.
+ 
+ - The hand written `perlPackages.SearchXapian` bindings have been dropped in favor of the (mostly compatible)
+@@ -323,9 +323,6 @@
+ 
+ - `tldr` now uses [`tldr-python-client`](https://github.com/tldr-pages/tldr-python-client) instead of [`tldr-c-client`](https://github.com/tldr-pages/tldr-c-client) which is unmaintained.
+ 
+-- `renovate` was updated to v39. See the [upstream release notes](https://docs.renovatebot.com/release-notes-for-major-versions/#version-39) for breaking changes.
+-  Like upstream's docker images, renovate now runs on NodeJS 22.
+-
+ - The behavior of the `networking.nat.externalIP` and `networking.nat.externalIPv6` options has been changed. `networking.nat.forwardPorts` now only forwards packets destined for the specified IP addresses.
+ 
+ - `python3Packages.bpycv` has been removed due to being incompatible with Blender 4 and unmaintained.

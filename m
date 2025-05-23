@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] Add bootloadhid
-Date: Fri, 23 May 2025 12:47:43 +0000
-Message-ID: <410149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thetaoofsu
+Date: Fri, 23 May 2025 12:47:44 +0000
+Message-ID: <410149.patch.b1af56092e6f@nixpkgs.nixlore.dev>
+In-Reply-To: <410149@nixpkgs.nixlore.dev>
+References: <410149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410149/commits/b1af56092e6faef9eb770eab0207f03028176a37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409104.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ed8e18ad6a22122e6b7640a3ee13d85be74c1bbf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410149
-base-commit: 58ae1937444c3d8c1659d2b7c8712e7a78b18c2d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f4dd5a246ca..6edbaa4c441f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24581,6 +24581,12 @@
+     githubId = 6579555;
+     name = "Jeroen Jetten";
+   };
++  thetaoofsu = {
++    email = "TheTaoOfSu@protonmail.com";
++    github = "TheTaoOfSu";
++    githubId = 45526311;
++    name = "TheTaoOfSu";
++  };
+   theuni = {
+     email = "ct@flyingcircus.io";
+     github = "ctheune";

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ext4magic: add patch to fix segfault
-Date: Fri, 23 May 2025 12:55:16 +0000
-Message-ID: <410136.merged.1748004916@nixpkgs.nixlore.dev>
-In-Reply-To: <410136@nixpkgs.nixlore.dev>
-References: <410136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snakemake: 9.4.0 -> 9.5.0
+Date: Fri, 23 May 2025 12:55:39 +0000
+Message-ID: <410068.merged.1748004939@nixpkgs.nixlore.dev>
+In-Reply-To: <410068@nixpkgs.nixlore.dev>
+References: <410068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410136
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410068
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 779f282eebfd0032a481f70d446608efc0934ddd.
+Merged into master as a45772137a9f93bdc2b3373f9870af5eeaec2a1d.

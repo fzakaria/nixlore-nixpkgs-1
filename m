@@ -1,41 +1,19 @@
-From: "4ever2" <3417013+4ever2@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.ElmExtraction:_0.1.0_=E2=86=92_0.1.1?=
-Date: Fri, 23 May 2025 09:31:43 +0000
-Message-ID: <410093.patch.60c29f8d2346@nixpkgs.nixlore.dev>
-In-Reply-To: <410093@nixpkgs.nixlore.dev>
-References: <410093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] limine, nixos/limine, nixosTests.limine: inherit pkgs.limine maintainers, add johnrtitor
+Date: Fri, 23 May 2025 09:37:20 +0000
+Message-ID: <410094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410093/commits/60c29f8d2346918ea85052c984647fd21697540d
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410094
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/ElmExtraction/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+It makes sense that limine maintainers would also maintain its modules and tests. So instead of fragmenting maintainer entries, just reuse.
 
-diff --git a/pkgs/development/coq-modules/ElmExtraction/default.nix b/pkgs/development/coq-modules/ElmExtraction/default.nix
-index cb4bc717f1d2..3116eb98b251 100644
---- a/pkgs/development/coq-modules/ElmExtraction/default.nix
-+++ b/pkgs/development/coq-modules/ElmExtraction/default.nix
-@@ -25,15 +25,16 @@ mkCoqDerivation {
-       [
-         {
-           cases = [
--            (range "8.17" "8.20")
-+            (range "8.17" "9.0")
-             (range "1.3.1" "1.3.4")
-           ];
--          out = "0.1.0";
-+          out = "0.1.1";
-         }
-       ]
-       null;
- 
-   release."0.1.0".sha256 = "EWjubBHsxAl2HuRAfJI3B9qzP2mj89eh0CUc8y7/7Ds=";
-+  release."0.1.1".sha256 = "SDSyXqtOQlW9m9yH8OC909fsC/ePhKkSiY+BoQE76vk=";
- 
-   releaseRev = v: "v${v}";
- 
+In addition, add myself to limine maintainers list. I have recently taken an interest to limine after secureBoot support (it just seems superior to systemd-boot). I am willing to review and merge Limine PRs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410094
+base-commit: 4fedf57b147a717f7e3c9c1a165cd8c2cba16ff8

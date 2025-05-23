@@ -1,15 +1,134 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: disable parallel testing
-Date: Fri, 23 May 2025 09:56:05 +0000
-Message-ID: <409651.merged.1747994165@nixpkgs.nixlore.dev>
-In-Reply-To: <409651@nixpkgs.nixlore.dev>
-References: <409651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.6 -> 0.7.7
+Date: Fri, 23 May 2025 09:58:20 +0000
+Message-ID: <409937.c2903918563@nixpkgs.nixlore.dev>
+In-Reply-To: <409937@nixpkgs.nixlore.dev>
+References: <409937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409651
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409937#issuecomment-2903918563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fb8086fbdd97e86f52ee6d7723f311306cb0a81.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409937 --skip-package-regex home-assistant.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 19 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 18 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 13 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- uv
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 13 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- uv

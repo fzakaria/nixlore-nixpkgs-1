@@ -1,91 +1,55 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cairosvg: cleanup
-Date: Fri, 23 May 2025 19:10:44 +0000
-Message-ID: <410268.patch.c26e829bd41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cairosvg: 2.7.1 -> 2.8.2
+Date: Fri, 23 May 2025 19:10:45 +0000
+Message-ID: <410268.patch.8493b639e188@nixpkgs.nixlore.dev>
 In-Reply-To: <410268@nixpkgs.nixlore.dev>
 References: <410268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410268/commits/c26e829bd41d01b51b118ad9590672cad0d58872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410268/commits/8493b639e18851f4e4fbc6a201b26c3d9a5ab46b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build from GitHub, modernize build
+changelog: https://github.com/Kozea/CairoSVG/releases/tag/2.8.2
+
+diff: https://github.com/Kozea/CairoSVG/compare/2.7.1...2.8.2
 ---
- .../python-modules/cairosvg/default.nix       | 34 ++++++++++---------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/cairosvg/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index 0d81670d4493..422ae376abd9 100644
+index 422ae376abd9..e3971469736f 100644
 --- a/pkgs/development/python-modules/cairosvg/default.nix
 +++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -1,14 +1,20 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   cairocffi,
-   cssselect2,
-   defusedxml,
--  fetchPypi,
-   pillow,
--  pytestCheckHook,
--  setuptools,
-   tinycss2,
-+
-+  # testing
-+  pytestCheckHook,
- }:
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-@@ -16,15 +22,16 @@ buildPythonPackage rec {
-   version = "2.7.1";
+   pname = "cairosvg";
+-  version = "2.7.1";
++  version = "2.8.2";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "CairoSVG";
--    inherit version;
--    hash = "sha256-QyUx1yNHKRuanr+2d3AmtgdWP9hxnEbudC2wrvcnG6A=";
-+  src = fetchFromGitHub {
-+    owner = "Kozea";
-+    repo = "CairoSVG";
-+    rev = version;
-+    hash = "sha256-uam53zT2V7aR8daVNOWlZZiexIZPotJxLO2Jg2JQewQ=";
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "CairoSVG";
+-    rev = version;
+-    hash = "sha256-uam53zT2V7aR8daVNOWlZZiexIZPotJxLO2Jg2JQewQ=";
++    tag = version;
++    hash = "sha256-KWUZA8pcHMnDEkAYZt3zDzPNynhGBuLZuagNPfHF8EA=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cairocffi
-     cssselect2
-     defusedxml
-@@ -32,18 +39,13 @@ buildPythonPackage rec {
-     tinycss2
-   ];
- 
--  propagatedNativeBuildInputs = [ cairocffi ];
-+  nativeBuildInputs = [ cairocffi ];
+   build-system = [ setuptools ];
+@@ -43,11 +43,6 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [ pytestCheckHook ];
  
-   postPatch = ''
-     substituteInPlace setup.cfg \
--      --replace "pytest-runner" "" \
--      --replace "pytest-flake8" "" \
--      --replace "pytest-isort" "" \
--      --replace "pytest-cov" "" \
--      --replace "--flake8" "" \
--      --replace "--isort" ""
-+      --replace-fail "console-scripts" "console_scripts"
-   '';
- 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace-fail "console-scripts" "console_scripts"
+-  '';
+-
    pytestFlagsArray = [ "cairosvg/test_api.py" ];
+ 
+   pythonImportsCheck = [ "cairosvg" ];

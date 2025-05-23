@@ -1,21 +1,15 @@
-From: "guilledk" <guilledk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: `enableDebug` optional argument to CPython to enable `"--with-pydebug"` during build
-Date: Fri, 23 May 2025 01:27:49 +0000
-Message-ID: <409943.c2903006604@nixpkgs.nixlore.dev>
-In-Reply-To: <409943@nixpkgs.nixlore.dev>
-References: <409943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serigy: init at 1.1
+Date: Fri, 23 May 2025 01:30:01 +0000
+Message-ID: <409654.merged.1747963801@nixpkgs.nixlore.dev>
+In-Reply-To: <409654@nixpkgs.nixlore.dev>
+References: <409654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409943#issuecomment-2903006604
-X-GitHub-Login: guilledk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409654
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feel free to share the motivation and instructions on the wiki! https://wiki.nixos.org/wiki/Python
-
-Just added it to wiki: https://wiki.nixos.org/wiki/Python#Debug_Build
-
-Thanks for quick merge!
-
-@mweinelt
+Merged into master as f105552e9409810558521096bfc89fc98e8fa60b.

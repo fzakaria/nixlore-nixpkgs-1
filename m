@@ -1,32 +1,20 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.lldb-manpages: fix building
-Date: Fri, 23 May 2025 03:15:38 +0000
-Message-ID: <410012.patch.69a4741a6c52@nixpkgs.nixlore.dev>
-In-Reply-To: <410012@nixpkgs.nixlore.dev>
-References: <410012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ulauncher: revert back to webkitgtk_4_0 to fix startup error
+Date: Fri, 23 May 2025 03:16:12 +0000
+Message-ID: <410013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410012/commits/69a4741a6c520c5383172dd8bb02fc95f707f9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410013
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02260cbf40bcfba6d5d7a96b7010a6b7f9153d0b)
----
- pkgs/development/compilers/llvm/common/lldb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #409640.
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-index 3be8102e5315..7dc2906cda0d 100644
---- a/pkgs/development/compilers/llvm/common/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (
-       "dev"
-     ];
- 
--    sourceRoot = lib.optional (lib.versionAtLeast release_version "13") "${finalAttrs.src.name}/${finalAttrs.pname}";
-+    sourceRoot = lib.optional (lib.versionAtLeast release_version "13") "${finalAttrs.src.name}/lldb";
- 
-     patches =
-       let
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410013
+base-commit: 90576afade0f371c0e68c4af77966db76edab619

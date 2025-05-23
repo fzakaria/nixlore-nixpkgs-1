@@ -1,34 +1,27 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.typedunits: Disable fractional rounding test on aarch64
-Date: Fri, 23 May 2025 00:53:42 +0000
-Message-ID: <409974.patch.837569c583e8@nixpkgs.nixlore.dev>
-In-Reply-To: <409974@nixpkgs.nixlore.dev>
-References: <409974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xh: modernize, adopt
+Date: Fri, 23 May 2025 00:54:06 +0000
+Message-ID: <409911.rc2103617610@nixpkgs.nixlore.dev>
+In-Reply-To: <409911.patch.73f10046fc13@nixpkgs.nixlore.dev>
+References: <409911@nixpkgs.nixlore.dev> <409911.patch.73f10046fc13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974/commits/837569c583e8e3032d5179b80c3cdec47357add0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409911#discussion_r2103617610
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/quantumlib/TypedUnits/issues/14
+> diff --git a/pkgs/by-name/xh/xh/package.nix b/pkgs/by-name/xh/xh/package.nix
+> @@ -59,15 +61,21 @@ rustPlatform.buildRustPackage rec {
+>      $out/bin/xhs --help > /dev/null
+>    '';
+>  
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-(cherry picked from commit eb9e26b2dcf8ed273452663ce8f7c83873a6df8a)
----
- pkgs/development/python-modules/typedunits/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I've confirmed that the latest versions do not use non-stable release tags. :+1: 
 
-diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
-index 3f0ed6e1d4ac..941db335c3e0 100644
---- a/pkgs/development/python-modules/typedunits/default.nix
-+++ b/pkgs/development/python-modules/typedunits/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage {
-     pytestCheckHook
-   ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = lib.optionals stdenv.hostPlatform.isAarch [
-     # Rounding differences
-     "test_float_to_twelths_frac"
-   ];
+https://github.com/ducaale/xh/tags

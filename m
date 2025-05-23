@@ -1,74 +1,71 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python3Packages.knot-floer-homology: init at 1.2.2
-Date: Fri, 23 May 2025 00:13:23 +0000
-Message-ID: <409968.patch.b85e503dbcc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python3Packages.snappy-manifolds: init at 1.2.1
+Date: Fri, 23 May 2025 00:13:24 +0000
+Message-ID: <409968.patch.139bbfdb1f08@nixpkgs.nixlore.dev>
 In-Reply-To: <409968@nixpkgs.nixlore.dev>
 References: <409968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/b85e503dbcc29e97cc93a4e903fcc973988a9853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/139bbfdb1f086d7d697e5b16cb7e7a21045df509
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../knot-floer-homology/default.nix           | 35 +++++++++++++++++++
+ .../snappy-manifolds/default.nix              | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/knot-floer-homology/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snappy-manifolds/default.nix
 
-diff --git a/pkgs/development/python-modules/knot-floer-homology/default.nix b/pkgs/development/python-modules/knot-floer-homology/default.nix
+diff --git a/pkgs/development/python-modules/snappy-manifolds/default.nix b/pkgs/development/python-modules/snappy-manifolds/default.nix
 new file mode 100644
-index 000000000000..4798fc263eb5
+index 000000000000..c4a9bd6fbc05
 --- /dev/null
-+++ b/pkgs/development/python-modules/knot-floer-homology/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/snappy-manifolds/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  cython,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "knot-floer-homology";
-+  version = "1.2.2";
++buildPythonPackage {
++  pname = "snappy-manifolds";
++  version = "1.2.1";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "knot_floer_homology";
-+    tag = "${version}_as_released";
-+    hash = "sha256:1np0qq9g6jrsld53gp7lailzybw12mzm04g12drk0mcl0vs683qv";
++    repo = "snappy_manifolds";
++    # release of version 1.2.1
++    rev = "f63ac1535344d9a8f73b6e5f9269703bde4c6af3";
++    hash = "sha256-vxG3z6zWzG4S11fBxYGn4/c2f2sWOCIrzT+R27TR144=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    cython
-+  ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "knot_floer_homology" ];
++  pythonImportsCheck = [ "snappy_manifolds" ];
 +
 +  meta = with lib; {
-+    description = "Python wrapper for Zoltán Szabó's HFK Calculator";
-+    homepage = "https://github.com/3-manifolds/knot_floer_homology";
++    description = "Database of snappy manifolds";
++    homepage = "https://snappy.computop.org";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00e39036ca27..f400762a5ef3 100644
+index f400762a5ef3..be013cf35508 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7550,6 +7550,8 @@ self: super: with self; {
+@@ -16192,6 +16192,8 @@ self: super: with self; {
  
-   knocki = callPackage ../development/python-modules/knocki { };
+   snapcast = callPackage ../development/python-modules/snapcast { };
  
-+  knot-floer-homology = callPackage ../development/python-modules/knot-floer-homology { };
++  snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
 +
-   knx-frontend = callPackage ../development/python-modules/knx-frontend { };
+   snapshottest = callPackage ../development/python-modules/snapshottest { };
  
-   kombu = callPackage ../development/python-modules/kombu { };
+   snaptime = callPackage ../development/python-modules/snaptime { };

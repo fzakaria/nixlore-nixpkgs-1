@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.41 -> 0.9.43
-Date: Fri, 23 May 2025 12:26:42 +0000
-Message-ID: <408784.c2904258738@nixpkgs.nixlore.dev>
-In-Reply-To: <408784@nixpkgs.nixlore.dev>
-References: <408784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.gradio: 5.29.0 -> 5.29.1
+Date: Fri, 23 May 2025 12:52:21 +0000
+Message-ID: <408890.merged.1748004741@nixpkgs.nixlore.dev>
+In-Reply-To: <408890@nixpkgs.nixlore.dev>
+References: <408890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408784#issuecomment-2904258738
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408890
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to backport if you need
+Merged into master as 4f4c90821020a8aaa095816af47710e78aa59b24.

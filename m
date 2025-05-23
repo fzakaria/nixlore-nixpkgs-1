@@ -1,50 +1,76 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "Tali Auster" <me@tali.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/chrysalis: init module
-Date: Fri, 23 May 2025 18:26:55 +0000
-Message-ID: <410253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/chrysalis: init module
+Date: Fri, 23 May 2025 18:26:56 +0000
+Message-ID: <410253.patch.b14a77638b78@nixpkgs.nixlore.dev>
+In-Reply-To: <410253@nixpkgs.nixlore.dev>
+References: <410253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410253/commits/b14a77638b78e34baa05153b6bf1931d0f634162
 X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a `programs.chrysalis.enable` option which automatically installs the requisite udev rules. Please let me know if there's anything I can do to improve this PR. Thanks!
-
-@herrwiese @nshalman
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2511.section.md   |  1 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/chrysalis.nix          | 25 +++++++++++++++++++
+ 3 files changed, 27 insertions(+)
+ create mode 100644 nixos/modules/programs/chrysalis.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410253
-base-commit: 8c727b29865c9bcfd1ef46b5c8c4fe760ea8f49b
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 65bac7327ed9..e7d3a819b4db 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -11,6 +11,7 @@
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ - [gtklock](https://github.com/jovanlanik/gtklock), a GTK-based lockscreen for Wayland. Available as [programs.gtklock](#opt-programs.gtklock.enable).
++- [Chrysalis](https://github.com/keyboardio/Chrysalis), a graphical configurator for Kaleidoscope-powered keyboards. Available as [programs.chrysalis](#opt-programs.chrysalis.enable).
+ 
+ ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ff65ce2125f1..431682db2b58 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -180,6 +180,7 @@
+   ./programs/cdemu.nix
+   ./programs/cfs-zen-tweaks.nix
+   ./programs/chromium.nix
++  ./programs/chrysalis.nix
+   ./programs/clash-verge.nix
+   ./programs/cnping.nix
+   ./programs/command-not-found/command-not-found.nix
+diff --git a/nixos/modules/programs/chrysalis.nix b/nixos/modules/programs/chrysalis.nix
+new file mode 100644
+index 000000000000..7fc473101123
+--- /dev/null
++++ b/nixos/modules/programs/chrysalis.nix
+@@ -0,0 +1,25 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.chrysalis;
++in
++{
++  options = {
++    programs.chrysalis = {
++      enable = lib.mkEnableOption "Chrysalis";
++      package = lib.mkPackageOption pkgs "Chrysalis" { default = "chrysalis"; };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    services.udev.packages = [ cfg.package ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ atalii ];
++}

@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-gemini: 0.19.1 -> 0.20
-Date: Fri, 23 May 2025 04:48:15 +0000
-Message-ID: <410035.patch.ce954b1f1e13@nixpkgs.nixlore.dev>
-In-Reply-To: <410035@nixpkgs.nixlore.dev>
-References: <410035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailscale: 1.82.5 -> 1.84.0
+Date: Fri, 23 May 2025 04:50:50 +0000
+Message-ID: <409723.c2903256374@nixpkgs.nixlore.dev>
+In-Reply-To: <409723@nixpkgs.nixlore.dev>
+References: <409723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410035/commits/ce954b1f1e132a64cd4f166930cdf055e0dacc74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409723#issuecomment-2903256374
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-gemini/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
-index 1ca6ec49a151..0d0c33a4c446 100644
---- a/pkgs/development/python-modules/llm-gemini/default.nix
-+++ b/pkgs/development/python-modules/llm-gemini/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "llm-gemini";
--  version = "0.19.1";
-+  version = "0.20";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-gemini";
-     tag = version;
--    hash = "sha256-znN+4hhQNDvDy6Wzad9TpR1m1i6tOPvWrCdCocaf8N8=";
-+    hash = "sha256-haaJtJ9RqV5/n/j8PNXPS7zc332W+gU20x0wGPRdzOQ=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409723`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale
+
+Tested Locally

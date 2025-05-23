@@ -1,15 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snort: 3.7.2.0 -> 3.7.4.0
-Date: Fri, 23 May 2025 19:06:58 +0000
-Message-ID: <410241.c2905516069@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 19:07:04 +0000
+Message-ID: <410241.merged.1748027224@nixpkgs.nixlore.dev>
 In-Reply-To: <410241@nixpkgs.nixlore.dev>
 References: <410241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410241#issuecomment-2905516069
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410241
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as bd12c9b1cc2a06c719fc65773660ba1ca91e03a8.

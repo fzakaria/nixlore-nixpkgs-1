@@ -1,19 +1,47 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartsynchronize: 4.6.1 -> 4.6.2
-Date: Fri, 23 May 2025 07:42:20 +0000
-Message-ID: <409973.r2863517088@nixpkgs.nixlore.dev>
-In-Reply-To: <409973@nixpkgs.nixlore.dev>
-References: <409973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 1.3.0 -> 1.3.1
+Date: Fri, 23 May 2025 07:45:50 +0000
+Message-ID: <410029.c2903575241@nixpkgs.nixlore.dev>
+In-Reply-To: <410029@nixpkgs.nixlore.dev>
+References: <410029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409973#pullrequestreview-2863517088
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410029#issuecomment-2903575241
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: tmssngr <tmssngr@users.noreply.github.com>
+Command: `nixpkgs-review pr 410029`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp

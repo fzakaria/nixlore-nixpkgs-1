@@ -1,35 +1,34 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.cirq-regetti: relax qcs-sdk-python dep
-Date: Fri, 23 May 2025 00:53:41 +0000
-Message-ID: <409974.patch.b6e0f9642c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.typedunits: Disable fractional rounding test on aarch64
+Date: Fri, 23 May 2025 00:53:42 +0000
+Message-ID: <409974.patch.837569c583e8@nixpkgs.nixlore.dev>
 In-Reply-To: <409974@nixpkgs.nixlore.dev>
 References: <409974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974/commits/b6e0f9642c4be728939ac1ea0c116af310acfe4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974/commits/837569c583e8e3032d5179b80c3cdec47357add0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba1bad39d82f3ed2ba09faf725c787d927dcef00)
----
- pkgs/development/python-modules/cirq-rigetti/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+see https://github.com/quantumlib/TypedUnits/issues/14
 
-diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
-index 209089bcf6b3..d78ad727a150 100644
---- a/pkgs/development/python-modules/cirq-rigetti/default.nix
-+++ b/pkgs/development/python-modules/cirq-rigetti/default.nix
-@@ -14,7 +14,10 @@ buildPythonPackage rec {
+(cherry picked from commit eb9e26b2dcf8ed273452663ce8f7c83873a6df8a)
+---
+ pkgs/development/python-modules/typedunits/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
+index 3f0ed6e1d4ac..941db335c3e0 100644
+--- a/pkgs/development/python-modules/typedunits/default.nix
++++ b/pkgs/development/python-modules/typedunits/default.nix
+@@ -42,7 +42,7 @@ buildPythonPackage {
+     pytestCheckHook
+   ];
  
-   sourceRoot = "${src.name}/${pname}";
- 
--  pythonRelaxDeps = [ "pyquil" ];
-+  pythonRelaxDeps = [
-+    "pyquil"
-+    "qcs-sdk-python"
-+  ];
- 
-   postPatch = ''
-     # Remove outdated test
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = lib.optionals stdenv.hostPlatform.isAarch [
+     # Rounding differences
+     "test_float_to_twelths_frac"
+   ];

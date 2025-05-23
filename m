@@ -1,26 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfn-nag: update gems
-Date: Fri, 23 May 2025 14:22:10 +0000
-Message-ID: <410170.c2904594357@nixpkgs.nixlore.dev>
-In-Reply-To: <410170@nixpkgs.nixlore.dev>
-References: <410170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proksi: 0.5.3-unstable-2025-05-12 -> 0.5.3-unstable-2025-05-19
+Date: Fri, 23 May 2025 14:22:26 +0000
+Message-ID: <410171.merged.1748010146@nixpkgs.nixlore.dev>
+In-Reply-To: <410171@nixpkgs.nixlore.dev>
+References: <410171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410170#issuecomment-2904594357
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410171
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410170`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cfn-nag
+Merged into master as 6135f3a80210489a121f40851e0e237e1cd19a6b.

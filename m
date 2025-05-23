@@ -1,59 +1,48 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdevelop: 5.5.229 -> 5.5.231
-Date: Fri, 23 May 2025 21:20:18 +0000
-Message-ID: <410318.patch.b0f6bd05f44e@nixpkgs.nixlore.dev>
-In-Reply-To: <410318@nixpkgs.nixlore.dev>
-References: <410318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc14: 14.2.1.20250322 -> 14.3.0
+Date: Fri, 23 May 2025 21:21:00 +0000
+Message-ID: <410319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410318/commits/b0f6bd05f44e90fb7ca7ad749d4c72b1f1e12c75
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410319
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdevelop/darwin.nix  | 2 +-
- pkgs/by-name/gd/gdevelop/linux.nix   | 2 +-
- pkgs/by-name/gd/gdevelop/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Changes: https://lists.gnu.org/archive/html/info-gnu/2025-05/msg00004.html
 
-diff --git a/pkgs/by-name/gd/gdevelop/darwin.nix b/pkgs/by-name/gd/gdevelop/darwin.nix
-index 3126b72c43a9..b9be44d4d918 100644
---- a/pkgs/by-name/gd/gdevelop/darwin.nix
-+++ b/pkgs/by-name/gd/gdevelop/darwin.nix
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}-universal-mac.zip";
--    hash = "sha256-0FT4JHGJKy6UapuV2tXKzWm0Esr6DPqu38PllUbUtrY=";
-+    hash = "sha256-zvPum8vTEXS0LbwBpzGNmcsm3s7u2oAJBhGYvlV1PWw=";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/by-name/gd/gdevelop/linux.nix b/pkgs/by-name/gd/gdevelop/linux.nix
-index 9817ec1b6b2c..8d32c18c0f52 100644
---- a/pkgs/by-name/gd/gdevelop/linux.nix
-+++ b/pkgs/by-name/gd/gdevelop/linux.nix
-@@ -13,7 +13,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}.AppImage";
--        hash = "sha256-KV6gzPiu/45ibdzMG707vd10F6qLcm+afwJWa6WlywU=";
-+        hash = "sha256-RjpiIy4NqZ9QCevwWR6cKLobbsFjneq+Vhr/t0JfvgU=";
-       }
-     else
-       throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
-diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
-index 5ab41784a71e..57a9427762bc 100644
---- a/pkgs/by-name/gd/gdevelop/package.nix
-+++ b/pkgs/by-name/gd/gdevelop/package.nix
-@@ -5,7 +5,7 @@
-   ...
- }:
- let
--  version = "5.5.229";
-+  version = "5.5.231";
-   pname = "gdevelop";
-   meta = {
-     description = "Graphical Game Development Studio";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410319
+base-commit: 3d7372384dd44b7ce4ad6c9e0bbc1e0c53baff92

@@ -1,39 +1,57 @@
 From: "Felipe Pinto" <felipealexandrepinto@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add felipe-9
-Date: Fri, 23 May 2025 15:55:02 +0000
-Message-ID: <410211.patch.dc98b7073212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
+Date: Fri, 23 May 2025 15:55:03 +0000
+Message-ID: <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
 In-Reply-To: <410211@nixpkgs.nixlore.dev>
 References: <410211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211/commits/dc98b7073212fd5a4ed939e23575f8d01983f7fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211/commits/220971dbaa93dbcf4f570042ebf24f8f6226fdb2
 X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../ya/yazi/plugins/wl-clipboard/default.nix  | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7628b396dff5..15c5821f2ad8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8028,6 +8028,16 @@
-     githubId = 26925347;
-     keys = [ { fingerprint = "0797 D238 9769 CA1E 57B7 2ED9 2BA7 8116 87C9 0DE4"; } ];
-   };
-+  felipe-9 = {
-+    name = "Felipe Pinto";
-+    email = "felipealexandrepinto@icloud.com";
-+    github = "Felipe-9";
-+    githubId = 32753781;
-+    keys = [
-+      { fingerprint = "1533 0D57 3312 0936 AB38  3C9B 7D36 1E4B 83CD AEFB"; }
-+      { fingerprint = "2BD0 AD01 F91D A0DC 47DF  0AEE 7AA1 649F 6B71 42F2"; }
-+    ];
+diff --git a/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
+new file mode 100644
+index 000000000000..a331f9d045ce
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++mkYaziPlugin {
++  pname = "wl-clipboard.yazi";
++  version = "0-unstable-2025-05-22";
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r . $out
++    mv $out/init.lua $out/main.lua
++
++    runHook postInstall
++  '';
++
++  src = fetchFromGitHub {
++    owner = "grappas";
++    repo = "wl-clipboard.yazi";
++    rev = "c4edc4f6adf088521f11d0acf2b70610c31924f0";
++    hash = "sha256-jlZgN93HjfK+7H27Ifk7fs0jJaIdnOyY1wKxHz1wX2c=";
 +  };
-   felipeqq2 = {
-     name = "Felipe Silva";
-     email = "nixpkgs@felipeqq2.rocks";
++
++  meta = {
++    description = "Wayland implementation of a simple system clipboard for yazi file manager";
++    homepage = "https://github.com/grappas/wl-clipboard.yazi";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.felipe-9 ];
++  };
++}

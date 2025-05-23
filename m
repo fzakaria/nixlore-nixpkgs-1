@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
-Date: Fri, 23 May 2025 21:50:51 +0000
-Message-ID: <410265.c2905893662@nixpkgs.nixlore.dev>
-In-Reply-To: <410265@nixpkgs.nixlore.dev>
-References: <410265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.61.1 -> 0.62.1
+Date: Fri, 23 May 2025 21:51:59 +0000
+Message-ID: <410313.merged.1748037119@nixpkgs.nixlore.dev>
+In-Reply-To: <410313@nixpkgs.nixlore.dev>
+References: <410313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#issuecomment-2905893662
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410313
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You shouldn't use pkgs also, define all your packages within the inputs. (appImageTools, fetchurl, etc.)
+Merged into master as cf9469f2ac92798ce91461aa6fdc528f2363346d.

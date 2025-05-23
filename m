@@ -1,42 +1,27 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: Improve lazyAttrsOf, attrsWith/lazy
-Date: Fri, 23 May 2025 17:23:16 +0000
-Message-ID: <410113.rc2105086571@nixpkgs.nixlore.dev>
-In-Reply-To: <410113@nixpkgs.nixlore.dev>
-References: <410113@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 17:27:17 +0000
+Message-ID: <410113.rc2105100666@nixpkgs.nixlore.dev>
+In-Reply-To: <410113.rc2104638455@nixpkgs.nixlore.dev>
+References: <410113@nixpkgs.nixlore.dev> <410113.rc2104638455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410113#discussion_r2105086571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410113#discussion_r2105100666
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-> @@ -400,44 +400,100 @@ Composed types are types that take a type as parameter. `listOf
+> @@ -400,44 +400,55 @@ Composed types are types that take a type as parameter. `listOf
 > [...]
-> +        - performance is worse, if any of the values are expensive to evaluate
-> +
-> +      **Recommendation**
-> +
-> +      If the attribute set is used _in aggregate_ (e.g. `attrNames`, `toJSON`), use the default `lazy = false;`, so that `mkIf` conditions are evaluated *before* the attribute names are returned.
-> +
-> +      If the attribute set is used _individually_ (e.g. `config.foo`), use `lazy = true;` so that `mkIf` conditions are evaluated *after* the attribute names are returned.
-> +      This will be more robust and efficient, as the attribute values are not computed until it is needed.
+> -    version of `types.attrsOf
+> -          `, allowing attributes to depend on each other.
+> +:   _Shorthand for `types.attrsWith { lazy = true; elemType = t; }`._
+>  
+> -    ::: {.warning}
+> -    This version does not fully support conditional definitions! With an
+> -    option `foo` of this type and a definition
+> -    `foo.attr = lib.mkIf false 10`, evaluating `foo ? attr` will return
 
-I'm not sure whether we absolutely need to point out it's a recommendation, because there's little opinion involved. It's just a fact that these are reasonable things to do. Another issue is that it's not clear who's recommending and why. Also a bold-print phrase in a paragraph is just not the right document structure. So if you insist it's a recommendation, how about:
-
-```suggestion
-      Maintainers of this code recommend:
-      - If the attribute set is used _in aggregate_ (e.g. `attrNames`, `toJSON`), use the default `lazy = false;`, so that `mkIf` conditions are evaluated *before* the attribute names are returned.
-      - If attributes are accessed _in isolation_ (e.g. `config.foo`), use `lazy = true;` so that `mkIf` conditions are evaluated *after* the attribute names are returned.
-        This will be more robust and efficient, as the attribute values are not computed until it is needed.
-```
-
-Otherwise why not just:
-```suggestion
-      If the attribute set is used _in aggregate_ (e.g. `attrNames`, `toJSON`), use the default `lazy = false;`, so that `mkIf` conditions are evaluated *before* the attribute names are returned.
-
-      If attributes are accessed _in isolation_ (e.g. `config.foo`), use `lazy = true;` so that `mkIf` conditions are evaluated *after* the attribute names are returned.
-      This will be more robust and efficient, as the attribute values are not computed until it is needed.
-```
+It's an *illustration*, and I'd appreciate if we treated it like an example, which is always very good to have. I don't mind where it lives, and it's fine to move it over if you want to ease the flow on these commonly used items here. Also the piece on `emptyValue` would be gone entirely. Admittedly it's a niche use case, but this reference documentation, the level of detail is not bounded from above here.

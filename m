@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nltk-data: make searchable, add all downloadables
-Date: Fri, 23 May 2025 12:09:16 +0000
-Message-ID: <409952.c2904216254@nixpkgs.nixlore.dev>
-In-Reply-To: <409952@nixpkgs.nixlore.dev>
-References: <409952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] hyprlandPlugins.hy3: 0.48.0 -> 0.49.0
+Date: Fri, 23 May 2025 12:10:35 +0000
+Message-ID: <409793.merged.1748002235@nixpkgs.nixlore.dev>
+In-Reply-To: <409793@nixpkgs.nixlore.dev>
+References: <409793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409952#issuecomment-2904216254
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409793
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, leaving another 24h before merging.
+Merged into release-25.05 as 49189325fd9bc0c756ed4276a9049a45ccbee80f.

@@ -1,19 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
-Date: Fri, 23 May 2025 17:57:29 +0000
-Message-ID: <409848.c2905363683@nixpkgs.nixlore.dev>
-In-Reply-To: <409848@nixpkgs.nixlore.dev>
-References: <409848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbovnc: 3.1.4 -> 3.2
+Date: Fri, 23 May 2025 18:02:27 +0000
+Message-ID: <410000.c2905374690@nixpkgs.nixlore.dev>
+In-Reply-To: <410000@nixpkgs.nixlore.dev>
+References: <410000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-2905363683
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410000#issuecomment-2905374690
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `staging` process takes a while, the change will not reach `unstable` immediately.
-
-Until then, you can either try to unset `NIX_SSL_CERT_FILE`, remove `NIX_SSL_CERT_FILE` from `lib/fetchers.nix` or disable the sandbox temporarily.
-
-Is your nix installation user-only or system-wide?
+Suggesting as reviewers perhaps @wolfgangwalther @wamserma

@@ -1,60 +1,20 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gimp3_3.0.2_=E2=86=92_3.0.4?=
-Date: Fri, 23 May 2025 10:16:47 +0000
-Message-ID: <410103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] plant-it: init at 0.10.0
+Date: Fri, 23 May 2025 10:17:49 +0000
+Message-ID: <410104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410103
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-25.05`, triggered by a label in #404158.
 
-- Unstable (25.11)
-
-### Package name
-
-gimp3
-
-### Upstream version
-
-3.0.4
-
-### Nixpkgs version
-
-3.0.2
-
-### Changelog
-
-https://www.gimp.org/news/2025/05/18/gimp-3-0-4-released/
-
-### Additional context
-
-Same for `gimp3-with-plugins` package:)
-
-### Notify maintainers
-
-@jtojnar 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/410103
+GitHub: https://github.com/NixOS/nixpkgs/pull/410104
+base-commit: fa89de23e9c07341f2f228d16c3ee4a90f60b581

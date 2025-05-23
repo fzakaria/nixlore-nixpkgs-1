@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucida-downloader: init at 0.2.0
-Date: Fri, 23 May 2025 02:28:13 +0000
-Message-ID: <409561.r2862992442@nixpkgs.nixlore.dev>
-In-Reply-To: <409561@nixpkgs.nixlore.dev>
-References: <409561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add tahlonbrahic
+Date: Fri, 23 May 2025 02:31:30 +0000
+Message-ID: <409999.r2862995435@nixpkgs.nixlore.dev>
+In-Reply-To: <409999@nixpkgs.nixlore.dev>
+References: <409999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409561#pullrequestreview-2862992442
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409999#pullrequestreview-2862995435
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Welcome to Nixpkgs!
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

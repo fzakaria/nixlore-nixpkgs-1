@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-netapp: refactor
-Date: Fri, 23 May 2025 21:00:19 +0000
-Message-ID: <409951.reopened.1748034019@nixpkgs.nixlore.dev>
-In-Reply-To: <409951@nixpkgs.nixlore.dev>
-References: <409951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-gemini: 0.19.1 -> 0.20
+Date: Fri, 23 May 2025 21:13:52 +0000
+Message-ID: <410035.merged.1748034832@nixpkgs.nixlore.dev>
+In-Reply-To: <410035@nixpkgs.nixlore.dev>
+References: <410035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410035
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 0e1908e1380f81a1ad80924ea12b025aa9e47025.

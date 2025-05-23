@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protolint: 0.54.0 -> 0.55.5
-Date: Fri, 23 May 2025 20:45:54 +0000
-Message-ID: <409944.merged.1748033154@nixpkgs.nixlore.dev>
-In-Reply-To: <409944@nixpkgs.nixlore.dev>
-References: <409944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250519 -> 20250522
+Date: Fri, 23 May 2025 20:46:21 +0000
+Message-ID: <409932.r2865680960@nixpkgs.nixlore.dev>
+In-Reply-To: <409932@nixpkgs.nixlore.dev>
+References: <409932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409932#pullrequestreview-2865680960
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30e72385f920aa1eb3327d535935b129f1a00bef.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

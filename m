@@ -1,15 +1,15 @@
-From: "dyamon" <dyamon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
-Date: Fri, 23 May 2025 14:48:57 +0000
-Message-ID: <409848.c2904689375@nixpkgs.nixlore.dev>
-In-Reply-To: <409848@nixpkgs.nixlore.dev>
-References: <409848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.10.5 -> 4.11.0
+Date: Fri, 23 May 2025 14:51:05 +0000
+Message-ID: <409916.merged.1748011865@nixpkgs.nixlore.dev>
+In-Reply-To: <409916@nixpkgs.nixlore.dev>
+References: <409916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-2904689375
-X-GitHub-Login: dyamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409916
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok, cool. Thanks for the explanation.
+Merged into master as 171151d5b1791297659148a26aeba0d999a89964.

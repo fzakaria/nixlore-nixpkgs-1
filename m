@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-cnpg: 1.25.1 -> 1.26.0
-Date: Fri, 23 May 2025 19:56:19 +0000
-Message-ID: <410290.patch.113626a19572@nixpkgs.nixlore.dev>
-In-Reply-To: <410290@nixpkgs.nixlore.dev>
-References: <410290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prowler: 5.6.0 -> 5.7.1, python313Packages.dash: 3.0.3 -> 3.0.4, python313Packages.dash-bootstrap-components: 2.0.2 -> 2.0.3
+Date: Fri, 23 May 2025 19:57:10 +0000
+Message-ID: <410102.c2905668235@nixpkgs.nixlore.dev>
+In-Reply-To: <410102@nixpkgs.nixlore.dev>
+References: <410102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410290/commits/113626a1957228e29ee4af1c77711dbd7462ccb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410102#issuecomment-2905668235
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-cnpg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubectl-cnpg/package.nix b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-index 5db7f96f0baa..67a7d3f61704 100644
---- a/pkgs/by-name/ku/kubectl-cnpg/package.nix
-+++ b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-cnpg";
--  version = "1.25.1";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudnative-pg";
-     repo = "cloudnative-pg";
-     rev = "v${version}";
--    hash = "sha256-lAcCOHYtEO2v08REvJXvx+S6YzOsh6EcSUTmOXcpks8=";
-+    hash = "sha256-IYHzgP9KDNGlNe1znWKv/IST1if9Nnn2cP9rerAIgkY=";
-   };
- 
--  vendorHash = "sha256-KTGvOAAhJ3eP7gSrG4yF2bwX0D/vlzeeH7iHixfLwrM=";
-+  vendorHash = "sha256-mJyriMf2/2J1ol4gBxgmEdNT1qWCBnwKwIB0yyubxc4=";
- 
-   subPackages = [ "cmd/kubectl-cnpg" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410102`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- picosnitch
+- picosnitch.dist
+
+  :white_check_mark: 24 packages built:
+
+- das
+- das.dist
+- prowler
+- prowler.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.fmpy
+- python312Packages.fmpy.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.fmpy
+- python313Packages.fmpy.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigil: 2.4.2 -> 2.5.0
-Date: Fri, 23 May 2025 01:01:57 +0000
-Message-ID: <409978.patch.cd583c95d6da@nixpkgs.nixlore.dev>
-In-Reply-To: <409978@nixpkgs.nixlore.dev>
-References: <409978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: `enableDebug` optional argument to CPython to enable `"--with-pydebug"` during build
+Date: Fri, 23 May 2025 01:06:06 +0000
+Message-ID: <409943.c2902983356@nixpkgs.nixlore.dev>
+In-Reply-To: <409943@nixpkgs.nixlore.dev>
+References: <409943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409978/commits/cd583c95d6daa70041f4e49e5976cf94d0ebc153
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409943#issuecomment-2902983356
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-index 9fdb16fe57a7..63c88a4e4e26 100644
---- a/pkgs/by-name/si/sigil/package.nix
-+++ b/pkgs/by-name/si/sigil/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sigil";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     repo = "Sigil";
-     owner = "Sigil-Ebook";
-     tag = version;
--    hash = "sha256-/lnSNamLkPLG8tn0w8F0zFyypMUXyMhgxA2WyQFegKw=";
-+    hash = "sha256-M+RWaptT4zAvoHTHOQrZRufS23SJtso9VKCl7RwiCpc=";
-   };
- 
-   pythonPath = with python3Packages; [ lxml ];
+Absolutely. The commit should start with the scope of the change per the contributing guidelines. So make it `cpython: ...` and squash your remaining changes into one commit.

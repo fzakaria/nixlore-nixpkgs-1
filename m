@@ -1,15 +1,15 @@
-From: "Devarctico" <Devarctico@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tibia_10.90_=E2=86=9215.00.249ccc?=
-Date: Fri, 23 May 2025 04:54:14 +0000
-Message-ID: <407208.c2903260404@nixpkgs.nixlore.dev>
-In-Reply-To: <407208@nixpkgs.nixlore.dev>
-References: <407208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navicat-premium: 17.2.2 -> 17.2.3
+Date: Fri, 23 May 2025 06:28:11 +0000
+Message-ID: <407491.merged.1747981691@nixpkgs.nixlore.dev>
+In-Reply-To: <407491@nixpkgs.nixlore.dev>
+References: <407491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407208#issuecomment-2903260404
-X-GitHub-Login: Devarctico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407491
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How long do these types of updates typically take? I'd like to become the maintainer for this package, but I haven't been able to create the correct env to run the Linux binary within NixOS.
+Merged into master as 62d40312bc63c97a7c59a295b5311247466dc27e.

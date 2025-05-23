@@ -1,96 +1,30 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] R: 4.4.3 -> 4.5.0
-Date: Fri, 23 May 2025 06:19:39 +0000
-Message-ID: <399350.c2903388750@nixpkgs.nixlore.dev>
-In-Reply-To: <399350@nixpkgs.nixlore.dev>
-References: <399350@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 06:21:50 +0000
+Message-ID: <399350.rc2103887011@nixpkgs.nixlore.dev>
+In-Reply-To: <399350.patch.f4352695bfd9@nixpkgs.nixlore.dev>
+References: <399350@nixpkgs.nixlore.dev> <399350.patch.f4352695bfd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350#issuecomment-2903388750
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350#discussion_r2103887011
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+> @@ -51,15 +51,15 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+> [...]
+>    src =
+>      let
+>        inherit (finalAttrs) pname version;
+>      in
+>      fetchurl {
+>        url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
+> -      sha256 = "sha256-DZPSJEQt6iU8KwhvCI220NPP2bWSzVSW6MshQ+kPyeg=";
+> +      sha256 = "sha256-OzPqET4NHdyXk4dNWUnOwsc4b2bkq/sc75rsIoRsPOE=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399350`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.orange3
-- python312Packages.orange3.dist
-- python313Packages.orange3
-- python313Packages.orange3.dist
-
-  :x: 4 packages failed to build:
-
-- python312Packages.cnvkit
-- python312Packages.cnvkit.dist
-- python313Packages.cnvkit
-- python313Packages.cnvkit.dist
-
-  :white_check_mark: 57 packages built:
-
-- R
-- R.tex
-- cantor
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- git-unroll
-- golden-cheetah-bin
-- jasp-desktop
-- jetbrains.dataspell
-- labplot
-- ocamlPackages.ocaml-r
-- postgresql13Packages.plr
-- postgresql14Packages.plr
-- postgresql15Packages.plr
-- postgresql16Packages.plr
-- postgresql17Packages.plr
-- python312Packages.flyingsquid
-- python312Packages.flyingsquid.dist
-- python312Packages.pgmpy
-- python312Packages.pgmpy.dist
-- python312Packages.radian
-- python312Packages.radian.dist
-- python312Packages.rchitect
-- python312Packages.rchitect.dist
-- python312Packages.rpy2
-- python312Packages.rpy2.dist
-- python312Packages.xgboost
-- python312Packages.xgboost.dist
-- python313Packages.flyingsquid
-- python313Packages.flyingsquid.dist
-- python313Packages.pgmpy
-- python313Packages.pgmpy.dist
-- python313Packages.radian
-- python313Packages.radian.dist
-- python313Packages.rchitect
-- python313Packages.rchitect.dist
-- python313Packages.rpy2
-- python313Packages.rpy2.dist
-- python313Packages.xgboost
-- python313Packages.xgboost.dist
-- quarto
-- rWrapper
-- radianWrapper
-- resorter
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- spark
-- spark_3_4
-- spip
-- vscode-extensions.reditorsupport.r
-- xgboost
-- xgboostWithCuda
+Optional:
+```suggestion
+      hash = "sha256-OzPqET4NHdyXk4dNWUnOwsc4b2bkq/sc75rsIoRsPOE=";
+```

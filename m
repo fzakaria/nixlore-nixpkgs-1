@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.413 -> 0.0.415
-Date: Fri, 23 May 2025 14:15:39 +0000
-Message-ID: <410052.c2904574017@nixpkgs.nixlore.dev>
-In-Reply-To: <410052@nixpkgs.nixlore.dev>
-References: <410052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.323.0 -> 2.324.0
+Date: Fri, 23 May 2025 14:24:37 +0000
+Message-ID: <409719.merged.1748010277@nixpkgs.nixlore.dev>
+In-Reply-To: <409719@nixpkgs.nixlore.dev>
+References: <409719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410052#issuecomment-2904574017
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409719
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 7ba94f2ff8959d6d9671c1d0e5562e35afd32f1e.

@@ -1,17 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] echoip: fix version attribute, add updateScript
-Date: Fri, 23 May 2025 06:48:30 +0000
-Message-ID: <409921.r2863376143@nixpkgs.nixlore.dev>
-In-Reply-To: <409921@nixpkgs.nixlore.dev>
-References: <409921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.40.7 -> 2.40.9
+Date: Fri, 23 May 2025 06:52:20 +0000
+Message-ID: <410055.c2903447633@nixpkgs.nixlore.dev>
+In-Reply-To: <410055@nixpkgs.nixlore.dev>
+References: <410055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409921#pullrequestreview-2863376143
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410055#issuecomment-2903447633
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

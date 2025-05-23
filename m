@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.16.5 -> 0.17.0
-Date: Fri, 23 May 2025 19:59:53 +0000
-Message-ID: <409407.merged.1748030393@nixpkgs.nixlore.dev>
-In-Reply-To: <409407@nixpkgs.nixlore.dev>
-References: <409407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lout: 3.43.1 -> 3.43.2
+Date: Fri, 23 May 2025 20:00:17 +0000
+Message-ID: <409403.r2865579890@nixpkgs.nixlore.dev>
+In-Reply-To: <409403@nixpkgs.nixlore.dev>
+References: <409403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409403#pullrequestreview-2865579890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db71cd882c78c4a4ef4974991869c5d6bed495e9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

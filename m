@@ -1,17 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
-Date: Fri, 23 May 2025 20:21:08 +0000
-Message-ID: <409858.c2905728570@nixpkgs.nixlore.dev>
-In-Reply-To: <409858@nixpkgs.nixlore.dev>
-References: <409858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.7 -> 1.9.8
+Date: Fri, 23 May 2025 20:21:43 +0000
+Message-ID: <409611.r2865624903@nixpkgs.nixlore.dev>
+In-Reply-To: <409611@nixpkgs.nixlore.dev>
+References: <409611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2905728570
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409611#pullrequestreview-2865624903
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=v6.14.8~28
-- #409832
-- https://nixpk.gs/pr-tracker.html?pr=409832
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

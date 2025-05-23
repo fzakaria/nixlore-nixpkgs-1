@@ -1,40 +1,49 @@
-From: "Jennifer Graul" <jgraul@relaix.net>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librenms: use php instead of php82
-Date: Fri, 23 May 2025 11:30:45 +0000
-Message-ID: <410125.patch.c0962292fb88@nixpkgs.nixlore.dev>
-In-Reply-To: <410125@nixpkgs.nixlore.dev>
-References: <410125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskbook: init at 0.3.0
+Date: Fri, 23 May 2025 11:34:05 +0000
+Message-ID: <410126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410125/commits/c0962292fb8899f1ff0746fe61a431f0df02fe37
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librenms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The base repo doesn't provide a `package-lock.json`, so we need to provide it ourself (like [spoof](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/sp/spoof) does)
+I've opened a https://github.com/klaudiosinani/taskbook/pull/206 to get a `package-lock.json` upstreamed, but no response yet.
 
-diff --git a/pkgs/by-name/li/librenms/package.nix b/pkgs/by-name/li/librenms/package.nix
-index 5d7ea073b901..283375f60e15 100644
---- a/pkgs/by-name/li/librenms/package.nix
-+++ b/pkgs/by-name/li/librenms/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   unixtools,
--  php82,
-+  php,
-   python3,
-   makeWrapper,
-   nixosTests,
-@@ -23,7 +23,7 @@
- }:
- 
- let
--  phpPackage = php82.withExtensions ({ enabled, all }: enabled ++ [ all.memcached ]);
-+  phpPackage = php.withExtensions ({ enabled, all }: enabled ++ [ all.memcached ]);
- in
- phpPackage.buildComposerProject2 rec {
-   pname = "librenms";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410126
+base-commit: 66d930cb8792aea66f1bb2562f26f08d2ce8c3db

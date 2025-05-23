@@ -1,19 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: remove fsagbuya as maintainer
-Date: Fri, 23 May 2025 07:27:38 +0000
-Message-ID: <410066.r2863474117@nixpkgs.nixlore.dev>
-In-Reply-To: <410066@nixpkgs.nixlore.dev>
-References: <410066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] json-schema-catalog-rs: init at 0.1.1
+Date: Fri, 23 May 2025 07:31:30 +0000
+Message-ID: <410067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410066#pullrequestreview-2863474117
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #409475.
 
-Thank you for your work!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410067
+base-commit: e4b8c79e538f771226dd5c3ce59edb2117cc98f6

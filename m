@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.kenlm: init at 0.3.0
-Date: Fri, 23 May 2025 23:50:30 +0000
-Message-ID: <410349.patch.e03ec1d66a9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyctcdecode: init at 0.5.0
+Date: Fri, 23 May 2025 23:50:31 +0000
+Message-ID: <410349.patch.b02e2a69fe2f@nixpkgs.nixlore.dev>
 In-Reply-To: <410349@nixpkgs.nixlore.dev>
 References: <410349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410349/commits/e03ec1d66a9e4d496f30b648889ce4bcde1c158d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410349/commits/b02e2a69fe2f497330fa20cc7d9c13ccd4661877
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,68 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/kenlm/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/kenlm/default.nix
+ .../python-modules/pyctcdecode/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyctcdecode/default.nix
 
-diff --git a/pkgs/development/python-modules/kenlm/default.nix b/pkgs/development/python-modules/kenlm/default.nix
+diff --git a/pkgs/development/python-modules/pyctcdecode/default.nix b/pkgs/development/python-modules/pyctcdecode/default.nix
 new file mode 100644
-index 000000000000..85a75aebd3e6
+index 000000000000..ae130406cf5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/kenlm/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pyctcdecode/default.nix
+@@ -0,0 +1,34 @@
 +{
-+  fetchPypi,
 +  buildPythonPackage,
++  fetchPypi,
++  unittestCheckHook,
 +  lib,
-+  cmake,
-+  boost,
-+  eigen,
-+  zlib,
-+  bzip2,
-+  xz,
++  numpy,
++  pygtrie,
++  kenlm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "kenlm";
-+  version = "0.3.0";
++  pname = "pyctcdecode";
++  version = "0.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-xGKLuftjyKb5JAA1uLA3OFz8QEy3LpM89Ih4KR7aweg=";
++    hash = "sha256-87yzE+Q8oWpUk4s+d7CzdTKGU7upMmaCQ9t0X95ROiw=";
 +  };
 +
-+  preBuild = ''
-+    cd ..
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    boost
-+    eigen
-+    zlib
-+    bzip2
-+    xz
++  propagatedBuildInputs = [
++    numpy
++    pygtrie
++    kenlm
 +  ];
 +
++  nativeCheckInputs = [ unittestCheckHook ];
++
 +  meta = {
-+    description = "Faster and Smaller Language Model Queries";
-+    license = lib.licenses.lgpl21;
++    description = "CTC beam search decoder for speech recognition";
++    homepage = "https://github.com/kensho-technologies/pyctcdecode";
 +    maintainers = [ lib.maintainers.lucasew ];
++    license = lib.licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 764bab2093a5..f5cd46aedd04 100644
+index f5cd46aedd04..53fa6b61120e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7467,6 +7467,8 @@ self: super: with self; {
+@@ -12163,6 +12163,8 @@ self: super: with self; {
  
-   keke = callPackage ../development/python-modules/keke { };
+   pyct = callPackage ../development/python-modules/pyct { };
  
-+  kenlm = callPackage ../development/python-modules/kenlm { };
++  pyctcdecode = callPackage ../development/python-modules/pyctcdecode { };
 +
-   keras = callPackage ../development/python-modules/keras { };
+   pyctr = callPackage ../development/python-modules/pyctr { };
  
-   kerberos = callPackage ../development/python-modules/kerberos { };
+   pycuda = callPackage ../development/python-modules/pycuda { inherit (pkgs.stdenv) mkDerivation; };

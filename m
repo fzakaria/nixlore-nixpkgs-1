@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.opower: 0.12.0 -> 0.12.1
-Date: Fri, 23 May 2025 21:28:36 +0000
-Message-ID: <410108.merged.1748035716@nixpkgs.nixlore.dev>
-In-Reply-To: <410108@nixpkgs.nixlore.dev>
-References: <410108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.types-html5lib: 1.1.11.20241018 -> 1.1.11.20250516
+Date: Fri, 23 May 2025 21:28:49 +0000
+Message-ID: <410106.r2865767194@nixpkgs.nixlore.dev>
+In-Reply-To: <410106@nixpkgs.nixlore.dev>
+References: <410106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410106#pullrequestreview-2865767194
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbc6fa6e9faf89945ed411b58e0476f5185b9dd4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

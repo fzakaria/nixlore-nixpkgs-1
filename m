@@ -1,15 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plant-it: init at 0.10.0
-Date: Fri, 23 May 2025 02:19:20 +0000
-Message-ID: <404158.merged.1747966760@nixpkgs.nixlore.dev>
-In-Reply-To: <404158@nixpkgs.nixlore.dev>
-References: <404158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcgroup: fix static build
+Date: Fri, 23 May 2025 03:23:26 +0000
+Message-ID: <404243.rc2103717423@nixpkgs.nixlore.dev>
+In-Reply-To: <404243.patch.deb0b2908f17@nixpkgs.nixlore.dev>
+References: <404243@nixpkgs.nixlore.dev> <404243.patch.deb0b2908f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2103717423
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1adac0d2f5e4edc42b943000d7e18c3d911d6af8.
+> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
+> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +    [
+> +      (lib.enableFeature enableSystemd "systemd")
+> +    ]
+> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
+> +    #
+> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
+> +    # target platform is broken.
+> +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+
+```suggestion
+    ++ lib.optionals (lib.system.equals stdenv.buildPlatform stdenv.hostPlatform) [
+```

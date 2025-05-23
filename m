@@ -1,21 +1,53 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic-utils: init
-Date: Fri, 23 May 2025 19:54:48 +0000
-Message-ID: <410283.r2865563838@nixpkgs.nixlore.dev>
-In-Reply-To: <410283@nixpkgs.nixlore.dev>
-References: <410283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.asdf-standard: 1.1.1 -> 1.2.0
+Date: Fri, 23 May 2025 19:55:07 +0000
+Message-ID: <410110.c2905660700@nixpkgs.nixlore.dev>
+In-Reply-To: <410110@nixpkgs.nixlore.dev>
+References: <410110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410283#pullrequestreview-2865563838
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410110#issuecomment-2905660700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I don't want to be a spoilsport, but creating a team just to maintain a few packages is a waste. The point of a team is to maintain a relatively large ecosystem on Nixpkgs like a DE (GNOME, KDE), or compiler toolchain (stdenv, llvm).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-NixOS/cosmic team was created to maintain and coordinate cosmic packages, modules and integration in Nixpkgs. Even if they don't take ownership of cosmic-utils packages and there are just a few more cosmic-utils packages in Nixpkgs, that alone doesn't warrant and justify a separate team. 
+Command: `nixpkgs-review pr 410110`
 
-Commiters, feel free to unblock this by dismissing this review if you think otherwise.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.asdf
+- python312Packages.asdf-astropy
+- python312Packages.asdf-astropy.dist
+- python312Packages.asdf-coordinates-schemas
+- python312Packages.asdf-coordinates-schemas.dist
+- python312Packages.asdf-standard
+- python312Packages.asdf-standard.dist
+- python312Packages.asdf-transform-schemas
+- python312Packages.asdf-transform-schemas.dist
+- python312Packages.asdf-wcs-schemas
+- python312Packages.asdf-wcs-schemas.dist
+- python312Packages.asdf.dist
+- python312Packages.gwcs
+- python312Packages.gwcs.dist
+- python313Packages.asdf
+- python313Packages.asdf-astropy
+- python313Packages.asdf-astropy.dist
+- python313Packages.asdf-coordinates-schemas
+- python313Packages.asdf-coordinates-schemas.dist
+- python313Packages.asdf-standard
+- python313Packages.asdf-standard.dist
+- python313Packages.asdf-transform-schemas
+- python313Packages.asdf-transform-schemas.dist
+- python313Packages.asdf-wcs-schemas
+- python313Packages.asdf-wcs-schemas.dist
+- python313Packages.asdf.dist
+- python313Packages.gwcs
+- python313Packages.gwcs.dist

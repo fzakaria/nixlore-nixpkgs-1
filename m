@@ -1,50 +1,46 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "tombojer" <tombojer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPython*: fix the disabled functionality for overrideAttrs-
-Date: Fri, 23 May 2025 20:53:24 +0000
-Message-ID: <410309.patch.4d309f5d8c56@nixpkgs.nixlore.dev>
-In-Reply-To: <410309@nixpkgs.nixlore.dev>
-References: <410309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wezterm: 0-unstable-2025-02-23 -> 0-unstable-2025-05-18
+Date: Fri, 23 May 2025 20:53:38 +0000
+Message-ID: <410310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410309/commits/4d309f5d8c562b7ba5d9ef0624b902d468ada061
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410310
+X-GitHub-Login: tombojer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb3a41f312d0a25779a544935440f9a9897071da)
----
- .../python/mk-python-derivation.nix           | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index b5aa006ba212..8c441dfcf28d 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -472,11 +472,21 @@ let
-   # This derivation transformation function must be independent to `attrs`
-   # for fixed-point arguments support in the future.
-   transformDrv =
--    drv:
--    extendDerivation (
--      drv.disabled
--      -> throw "${removePrefix namePrefix drv.name} not supported for interpreter ${python.executable}"
--    ) { } (toPythonModule drv);
-+    let
-+      # Workaround to make the `lib.extendDerivation`-based disabled functionality
-+      # respect `<pkg>.overrideAttrs`
-+      # It doesn't cover `<pkg>.<output>.overrideAttrs`.
-+      disablePythonPackage =
-+        drv:
-+        extendDerivation (
-+          drv.disabled
-+          -> throw "${removePrefix namePrefix drv.name} not supported for interpreter ${python.executable}"
-+        ) { } drv
-+        // {
-+          overrideAttrs = fdrv: disablePythonPackage (drv.overrideAttrs fdrv);
-+        };
-+    in
-+    drv: disablePythonPackage (toPythonModule drv);
- 
- in
- transformDrv self
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410310
+base-commit: be269002dd1bc299d2f27d8c4b5e38be53d46c1c

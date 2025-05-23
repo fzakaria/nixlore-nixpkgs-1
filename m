@@ -1,23 +1,17 @@
-From: "guilledk" <guilledk@users.noreply.github.com>
+From: "0xcharly" <0xcharly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: `enableDebug` optional argument to CPython to enable `"--with-pydebug"` during build
-Date: Fri, 23 May 2025 01:10:51 +0000
-Message-ID: <409943.rc2103628239@nixpkgs.nixlore.dev>
-In-Reply-To: <409943.rc2103627014@nixpkgs.nixlore.dev>
-References: <409943@nixpkgs.nixlore.dev> <409943.rc2103627014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] hyprlandPlugins.hy3: 0.48.0 -> 0.49.0
+Date: Fri, 23 May 2025 01:12:32 +0000
+Message-ID: <409793.c2902990362@nixpkgs.nixlore.dev>
+In-Reply-To: <409793@nixpkgs.nixlore.dev>
+References: <409793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409943#discussion_r2103628239
-X-GitHub-Login: guilledk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409793#issuecomment-2902990362
+X-GitHub-Login: 0xcharly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -755,6 +759,8 @@ stdenv.mkDerivation (finalAttrs: {
->            --replace-fail "from sphinx.util import status_iterator" "from sphinx.util.display import status_iterator"
->        '';
->  
-> +      debugEnabled = enableDebug;
-> +
+Looping in maintainers: @aacebedo @JohnRTitor.
 
-Left over from when I had added some tests for the package aliases, so not likely, removing and pushing with `-f`
+This is my first contribution, so let me know if I'm missing something or if I misunderstood how the backport process works.

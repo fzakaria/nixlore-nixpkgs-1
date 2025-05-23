@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triforce-lv2: 0.3.0 -> 0.3.2
-Date: Fri, 23 May 2025 20:21:06 +0000
-Message-ID: <409613.merged.1748031666@nixpkgs.nixlore.dev>
-In-Reply-To: <409613@nixpkgs.nixlore.dev>
-References: <409613@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
+Date: Fri, 23 May 2025 20:21:08 +0000
+Message-ID: <409858.c2905728570@nixpkgs.nixlore.dev>
+In-Reply-To: <409858@nixpkgs.nixlore.dev>
+References: <409858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409613
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2905728570
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799b3b14a6e7b3f95e2f3bb9d6202cb10ccbc6cf.
+- https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=v6.14.8~28
+- #409832
+- https://nixpk.gs/pr-tracker.html?pr=409832

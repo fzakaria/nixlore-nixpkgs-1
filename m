@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dsully" <dsully@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nh: allow nix-output-monitor to be optional
-Date: Fri, 23 May 2025 14:29:24 +0000
-Message-ID: <405648.rc2104720600@nixpkgs.nixlore.dev>
-In-Reply-To: <405648.patch.13de0db6b8c2@nixpkgs.nixlore.dev>
-References: <405648@nixpkgs.nixlore.dev> <405648.patch.13de0db6b8c2@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 14:33:43 +0000
+Message-ID: <405648.rc2104729982@nixpkgs.nixlore.dev>
+In-Reply-To: <405648.rc2104720600@nixpkgs.nixlore.dev>
+References: <405648@nixpkgs.nixlore.dev> <405648.rc2104720600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405648#discussion_r2104720600
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405648#discussion_r2104729982
+X-GitHub-Login: dsully
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Make optional as nom is AGPL. This mirrors nix-community/nh/package.nix
 > +  use-nom ? true,
 
-```suggestion
-  useNom ? true,
-```
+Hi- I was mirroring what was in https://github.com/nix-community/nh/blob/master/package.nix
 
-We usually use camel case for options
+What's the preference here?

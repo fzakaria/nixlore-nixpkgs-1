@@ -1,48 +1,66 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: allow specifying missingHashes when overriding src
-Date: Fri, 23 May 2025 21:11:16 +0000
-Message-ID: <410314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: allow specifying missingHashes when overriding src
+Date: Fri, 23 May 2025 21:11:17 +0000
+Message-ID: <410314.patch.fe619b0cc35f@nixpkgs.nixlore.dev>
+In-Reply-To: <410314@nixpkgs.nixlore.dev>
+References: <410314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410314/commits/fe619b0cc35f96030891b9529c344bb8eb2ddda8
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-overriding the mastodon source with a patched version that also adds new platform-specific yarn dependencies broke with #401777. this pr makes it possible to have a `srcOverride` containing the `missingHashes` file required by the new yarn fetcher for such dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mastodon/default.nix | 3 +++
+ pkgs/servers/mastodon/source.nix  | 1 +
+ pkgs/servers/mastodon/update.sh   | 1 +
+ 3 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410314
-base-commit: a49592d896caec385aebdb54678092886b8838af
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 54e0c8624d94..095358d55656 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -19,6 +19,7 @@
+   srcOverride ? callPackage ./source.nix { inherit patches; },
+   gemset ? ./. + "/gemset.nix",
+   yarnHash ? srcOverride.yarnHash,
++  yarnMissingHashes ? srcOverride.yarnMissingHashes,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -36,9 +37,11 @@ stdenv.mkDerivation rec {
+     pname = "${pname}-modules";
+     inherit src version;
+ 
++    missingHashes = yarnMissingHashes;
+     yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
+       inherit src;
+       hash = yarnHash;
++      missingHashes = yarnMissingHashes;
+     };
+ 
+     nativeBuildInputs = [
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index b1c8389786c1..4dcc524f01b3 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -19,4 +19,5 @@ in
+ // {
+   inherit version;
+   yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
++  yarnMissingHashes = null;
+ }
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+index 330e53676b7a..ca1c52d77872 100755
+--- a/pkgs/servers/mastodon/update.sh
++++ b/pkgs/servers/mastodon/update.sh
+@@ -102,6 +102,7 @@ in
+ // {
+   inherit version;
+   yarnHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++  yarnMissingHashes = null;
+ }
+ EOF
+ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./source.nix {}')"

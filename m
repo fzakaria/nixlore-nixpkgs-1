@@ -1,27 +1,26 @@
-From: "DerrikMilligan" <DerrikMilligan@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rdt-client: init at 2.0.112
-Date: Fri, 23 May 2025 18:05:08 +0000
-Message-ID: <409140.rc2105187549@nixpkgs.nixlore.dev>
-In-Reply-To: <409140.rc2104949810@nixpkgs.nixlore.dev>
-References: <409140@nixpkgs.nixlore.dev> <409140.rc2104949810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrok 3.19.1 -> 3.22.1
+Date: Fri, 23 May 2025 18:59:07 +0000
+Message-ID: <409166.c2905498018@nixpkgs.nixlore.dev>
+In-Reply-To: <409166@nixpkgs.nixlore.dev>
+References: <409166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409140#discussion_r2105187549
-X-GitHub-Login: DerrikMilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409166#issuecomment-2905498018
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/rdt-client.nix b/nixos/modules/services/torrent/rdt-client.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +        description = "Directory containing the database.";
-> +      };
-> +
-> +      logDir = mkOption {
-> +        type = path;
-> +        default = "${cfg.dataDir}/log";
-> +        defaultText = "\${cfg.dataDir}/log";
-> +        description = "Directory where the logs will be stored";
+## `nixpkgs-review` result
 
-Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409166`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ngrok

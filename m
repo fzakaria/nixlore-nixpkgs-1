@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wpsoffice-cn_11.1.0.11723_=E2=86=92_12.1.0.?= =?utf-8?q?17885?=
-Date: Thu, 15 May 2025 05:46:26 +0000
-Message-ID: <342772.closed.1747287986@nixpkgs.nixlore.dev>
-In-Reply-To: <342772@nixpkgs.nixlore.dev>
-References: <342772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: Add alsa-plugins path to ALSA_PLUGIN_DIR
+Date: Fri, 23 May 2025 09:41:47 +0000
+Message-ID: <342987.c2903875833@nixpkgs.nixlore.dev>
+In-Reply-To: <342987@nixpkgs.nixlore.dev>
+References: <342987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342772
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342987#issuecomment-2903875833
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The package has been removed https://github.com/NixOS/nixpkgs/pull/407617

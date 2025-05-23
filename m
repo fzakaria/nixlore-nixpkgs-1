@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
-Date: Fri, 23 May 2025 19:08:57 +0000
-Message-ID: <410234.c2905521719@nixpkgs.nixlore.dev>
-In-Reply-To: <410234@nixpkgs.nixlore.dev>
-References: <410234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.16.1 -> 2.17.0
+Date: Fri, 23 May 2025 19:09:14 +0000
+Message-ID: <410216.r2865426653@nixpkgs.nixlore.dev>
+In-Reply-To: <410216@nixpkgs.nixlore.dev>
+References: <410216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#issuecomment-2905521719
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410216#pullrequestreview-2865426653
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also read `CONTRIBUTING.md` and `pkgs/README.md`
+Changes requested.

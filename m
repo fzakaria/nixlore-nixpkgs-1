@@ -1,50 +1,80 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] nixosTests.turbovnc-headless-server: Remove expected-failing test.
-Date: Fri, 23 May 2025 02:41:32 +0000
-Message-ID: <410005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.turbovnc-headless-server: Remove expected-failing test.
+Date: Fri, 23 May 2025 02:41:33 +0000
+Message-ID: <410005.patch.862e9ee91c71@nixpkgs.nixlore.dev>
+In-Reply-To: <410005@nixpkgs.nixlore.dev>
+References: <410005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410005/commits/862e9ee91c715b7d887636a8eb18ec0906d5c628
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
+It doesn't fail as expected anymore because
+`LIBGL_DRIVERS_PATH` was removed in Mesa 24.2,
+and apparently there's no replacement for it:
+https://github.com/NixOS/nixpkgs/issues/328923
 
-Backport of the test-fixing commit from #410000.
+Given that it was removed, and
+https://www.phoronix.com/news/Mesa-24.2-Modern-Interfaces
+and
+https://www.supergoodcode.com/long-road-to-DRIL/
+saying that removes the problem it originally caused
+(also for us), this test is probably superfluous
+because the thing it guards against is gone.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e1a5818d487c7d021fe9f53f323970d4a8f29f03)
 ---
+ nixos/tests/turbovnc-headless-server.nix | 23 -----------------------
+ 1 file changed, 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410005
-base-commit: a31d70c365319287ed7e592b888773349ac68d0d
+diff --git a/nixos/tests/turbovnc-headless-server.nix b/nixos/tests/turbovnc-headless-server.nix
+index f51968e29b29..6b3ade7179ff 100644
+--- a/nixos/tests/turbovnc-headless-server.nix
++++ b/nixos/tests/turbovnc-headless-server.nix
+@@ -120,24 +120,6 @@ import ./make-test-python.nix (
+           )
+ 
+ 
+-      # Checks that we detect glxgears failing when
+-      # `LIBGL_DRIVERS_PATH=/nonexistent` is set
+-      # (in which case software rendering should not work).
+-      def test_glxgears_failing_with_bad_driver_path():
+-          machine.execute(
+-              # Note trailing & for backgrounding.
+-              "(env DISPLAY=:0 LIBGL_DRIVERS_PATH=/nonexistent glxgears -info | tee /tmp/glxgears-should-fail.stdout) 3>&1 1>&2 2>&3 | tee /tmp/glxgears-should-fail.stderr >&2 &"
+-          )
+-          machine.wait_until_succeeds("test -f /tmp/glxgears-should-fail.stderr")
+-          wait_until_terminated_or_succeeds(
+-              termination_check_shell_command="pidof glxgears",
+-              success_check_shell_command="grep 'MESA-LOADER: failed to open swrast' /tmp/glxgears-should-fail.stderr",
+-              get_detail_message_fn=lambda: "Contents of /tmp/glxgears-should-fail.stderr:\n"
+-              + machine.succeed("cat /tmp/glxgears-should-fail.stderr"),
+-          )
+-          machine.wait_until_fails("pidof glxgears")
+-
+-
+       # Starts glxgears, backgrounding it. Waits until it prints the `GL_RENDERER`.
+       # Does not quit glxgears.
+       def test_glxgears_prints_renderer():
+@@ -158,9 +140,6 @@ import ./make-test-python.nix (
+           start_xvnc()
+           wait_until_xvnc_glx_ready()
+ 
+-      with subtest("Ensure bad driver path makes glxgears fail"):
+-          test_glxgears_failing_with_bad_driver_path()
+-
+       with subtest("Run 3D application (glxgears)"):
+           test_glxgears_prints_renderer()
+ 
+@@ -170,8 +149,6 @@ import ./make-test-python.nix (
+       # Copy files down.
+       machine.copy_from_vm("/tmp/glxgears.png")
+       machine.copy_from_vm("/tmp/glxgears.stdout")
+-      machine.copy_from_vm("/tmp/glxgears-should-fail.stdout")
+-      machine.copy_from_vm("/tmp/glxgears-should-fail.stderr")
+       machine.copy_from_vm("/tmp/Xvnc.stdout")
+       machine.copy_from_vm("/tmp/Xvnc.stderr")
+     '';

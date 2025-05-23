@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.23 -> 2.28.24
-Date: Fri, 23 May 2025 05:57:57 +0000
-Message-ID: <410034.c2903352666@nixpkgs.nixlore.dev>
-In-Reply-To: <410034@nixpkgs.nixlore.dev>
-References: <410034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] yandex-music: 5.50.0 -> 5.51.1
+Date: Fri, 23 May 2025 05:59:52 +0000
+Message-ID: <409751.r2863287372@nixpkgs.nixlore.dev>
+In-Reply-To: <409751@nixpkgs.nixlore.dev>
+References: <409751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410034#issuecomment-2903352666
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409751#pullrequestreview-2863287372
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: ein-shved <ein-shved@users.noreply.github.com>

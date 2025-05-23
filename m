@@ -1,69 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "francishamel" <francishamel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] superfile: 1.2.1 -> 1.3.1
-Date: Fri, 23 May 2025 15:03:11 +0000
-Message-ID: <410196.patch.6c49f13575b9@nixpkgs.nixlore.dev>
-In-Reply-To: <410196@nixpkgs.nixlore.dev>
-References: <410196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cook-cli_0.10.0_=E2=86=92_0.12.1?=
+Date: Fri, 23 May 2025 15:03:33 +0000
+Message-ID: <410197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410196/commits/6c49f13575b9b639ab80629c6a1d3a862476a9bf
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410197
+X-GitHub-Login: francishamel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added tests that reference the home directory, so added
-writetableTmpDirAsHomeHook. I also added passthru.updateScript.
+### Nixpkgs version
 
-Diff: https://github.com/yorukot/superfile/compare/refs/tags/v1.2.1...refs/tags/v1.3.1
+Please select a version.
 
-Changelogs:
-* https://github.com/yorukot/superfile/blob/v1.3.0/changelog.md
-* https://github.com/yorukot/superfile/releases/tag/v1.3.1
+### Package name
+
+cook-cli
+
+### Upstream version
+
+0.12.1
+
+### Nixpkgs version
+
+0.10.0
+
+### Changelog
+
+https://github.com/cooklang/cookcli/blob/main/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@emilioziniades 
+
 ---
- pkgs/by-name/su/superfile/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
-index 67c4cebfbe82..66c8a76d3ab1 100644
---- a/pkgs/by-name/su/superfile/package.nix
-+++ b/pkgs/by-name/su/superfile/package.nix
-@@ -2,9 +2,11 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
- }:
- let
--  version = "1.2.1";
-+  version = "1.3.1";
-   tag = "v${version}";
- in
- buildGoModule {
-@@ -15,16 +17,23 @@ buildGoModule {
-     owner = "yorukot";
-     repo = "superfile";
-     inherit tag;
--    hash = "sha256-yClDrDpt6QUWeAtWkG0tkmFqnaviRixz6Kez0q4cRuk=";
-+    hash = "sha256-GlPePeINZ6KL3RRqfQQFYsEdd+70bRJcMqMVnUmgo/I=";
-   };
- 
--  vendorHash = "sha256-STiuaNcmoviHBXGcSPPs39sICsks3Z8I3ANdnlUqA/k=";
-+  vendorHash = "sha256-ArsB0B67ymuzxTXfaUuWiRrgVCrZhmGMbJUl2u+thUw=";
- 
-   ldflags = [
-     "-s"
-     "-w"
-   ];
- 
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  # Upstream notes that this could be flakey, and it consistently fails for me.
-+  checkFlags = [ "-skip=^TestReturnDirElement/Sort_by_Date$" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Pretty fancy and modern terminal file manager";
-     homepage = "https://github.com/yorukot/superfile";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410197

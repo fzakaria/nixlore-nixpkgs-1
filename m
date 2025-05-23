@@ -1,17 +1,17 @@
-From: "matthew-levan" <matthew-levan@users.noreply.github.com>
+From: "vkravets" <vkravets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 3.3 -> 3.4
-Date: Fri, 23 May 2025 09:06:00 +0000
-Message-ID: <410037.r2863751544@nixpkgs.nixlore.dev>
-In-Reply-To: <410037@nixpkgs.nixlore.dev>
-References: <410037@nixpkgs.nixlore.dev>
+Subject: Re: Branch `nixpkgs-25.05-darwin` use 25.11 version while build
+Date: Fri, 23 May 2025 09:06:45 +0000
+Message-ID: <409677.c2903786620@nixpkgs.nixlore.dev>
+In-Reply-To: <409677@nixpkgs.nixlore.dev>
+References: <409677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410037#pullrequestreview-2863751544
-X-GitHub-Login: matthew-levan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409677#issuecomment-2903786620
+X-GitHub-Login: vkravets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hm, it seems nix-darwin process of migratin to new version has been changed, since from 24.03 I do nothing except changing the version of nixpkg and home-manager.
 
-Reviewed-by: matthew-levan <matthew-levan@users.noreply.github.com>
+Ok Thanks fixed by @eclairevoyant post

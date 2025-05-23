@@ -1,15 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.types-html5lib: 1.1.11.20241018 -> 1.1.11.20250516
-Date: Fri, 23 May 2025 21:28:54 +0000
-Message-ID: <410106.merged.1748035734@nixpkgs.nixlore.dev>
-In-Reply-To: <410106@nixpkgs.nixlore.dev>
-References: <410106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdevelop: added update script, 5.5.229 -> 5.5.231
+Date: Fri, 23 May 2025 21:28:56 +0000
+Message-ID: <410318.c2905858967@nixpkgs.nixlore.dev>
+In-Reply-To: <410318@nixpkgs.nixlore.dev>
+References: <410318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410106
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410318#issuecomment-2905858967
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db27231a126f5803a9de075fcbd84c02e4d7f2ba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410318`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gdevelop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gdevelop
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gdevelop

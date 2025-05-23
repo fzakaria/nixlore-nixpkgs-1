@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemat: init at 0.4.0
-Date: Fri, 23 May 2025 02:55:26 +0000
-Message-ID: <401101.merged.1747968926@nixpkgs.nixlore.dev>
-In-Reply-To: <401101@nixpkgs.nixlore.dev>
-References: <401101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] shaderc: 2024.0 -> 2025.2, koboldcpp: 1.86.2 -> 1.92
+Date: Fri, 23 May 2025 17:46:14 +0000
+Message-ID: <401421.c2905317294@nixpkgs.nixlore.dev>
+In-Reply-To: <401421@nixpkgs.nixlore.dev>
+References: <401421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401101
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401421#issuecomment-2905317294
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c94d7bd23517d436a513b6db3446a7dd852fcd.
+@ofborg eval

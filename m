@@ -1,12 +1,12 @@
 From: "alienzj" <alienzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
-Date: Fri, 23 May 2025 03:00:48 +0000
-Message-ID: <409262.rc2103703493@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 03:01:12 +0000
+Message-ID: <409262.rc2103703742@nixpkgs.nixlore.dev>
 In-Reply-To: <409262.rc2103684450@nixpkgs.nixlore.dev>
 References: <409262@nixpkgs.nixlore.dev> <409262.rc2103684450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2103703493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2103703742
 X-GitHub-Login: alienzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gnome.section.md#gdkpixbuf-loaders-ssec-gnome-gdk-pixbuf-loaders
+https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/gdk-pixbuf.section.md#gdk-pixbuf-setup-hook-gdk-pixbuf

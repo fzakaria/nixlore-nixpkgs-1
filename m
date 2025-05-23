@@ -1,27 +1,27 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] andcli: init at 2.1.3
-Date: Fri, 23 May 2025 17:28:34 +0000
-Message-ID: <404465.rc2105105559@nixpkgs.nixlore.dev>
-In-Reply-To: <404465.rc2104557694@nixpkgs.nixlore.dev>
-References: <404465@nixpkgs.nixlore.dev> <404465.rc2104557694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcgroup: fix static build
+Date: Fri, 23 May 2025 19:02:52 +0000
+Message-ID: <404243.rc2105256724@nixpkgs.nixlore.dev>
+In-Reply-To: <404243.rc2103717423@nixpkgs.nixlore.dev>
+References: <404243@nixpkgs.nixlore.dev> <404243.rc2103717423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465#discussion_r2105105559
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2105256724
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
+> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
 > [...]
-> +    owner = "tjblackheart";
-> +    repo = "andcli";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-MfhChaowSkCggeyubYdlcmU3+dd+yXlVrgdr85xjlI8=";
-> +  };
-> +
-> +  vendorHash = "sha256-C5XW3nxTUjcH6YaFYSxuKdtMF5SvrbOjErWIQXNwSJA=";
-> +
+> +    [
+> +      (lib.enableFeature enableSystemd "systemd")
+> +    ]
+> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
+> +    #
+> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
+> +    # target platform is broken.
+> +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-I'll remove the block (or comment it out?) and leave a notice
+Okay, updated. TIL that `!` goes inside parens, not outside.

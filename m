@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LaPingvino" <LaPingvino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.92.0 -> 0.92.2
-Date: Fri, 23 May 2025 21:53:03 +0000
-Message-ID: <410298.merged.1748037183@nixpkgs.nixlore.dev>
-In-Reply-To: <410298@nixpkgs.nixlore.dev>
-References: <410298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
+Date: Fri, 23 May 2025 21:54:11 +0000
+Message-ID: <410265.c2905898239@nixpkgs.nixlore.dev>
+In-Reply-To: <410265@nixpkgs.nixlore.dev>
+References: <410265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410298
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#issuecomment-2905898239
+X-GitHub-Login: LaPingvino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 975effa704a27d7020b667ccd105d687edf47acc.
+> You shouldn't use pkgs also, define all your packages within the inputs. (appImageTools, fetchurl, etc.)
+
+Can you expand on this?

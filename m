@@ -1,31 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
-Date: Fri, 23 May 2025 18:06:04 +0000
-Message-ID: <400408.rc2105188632@nixpkgs.nixlore.dev>
-In-Reply-To: <400408.rc2103234567@nixpkgs.nixlore.dev>
-References: <400408@nixpkgs.nixlore.dev> <400408.rc2103234567@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 18:21:36 +0000
+Message-ID: <400408.c2905408774@nixpkgs.nixlore.dev>
+In-Reply-To: <400408@nixpkgs.nixlore.dev>
+References: <400408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#discussion_r2105188632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2905408774
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -356,14 +359,16 @@ let
-> [...]
->        dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || !stdenv.hasCC;
->  
-> -      hardeningDisable' =
-> -        if
-> -          any (x: x == "fortify") hardeningDisable
-> +      concretizeFlagImplications =
-> +        flag: impliesFlags: list:
-> +        if any (x: x == flag) list then unique (list ++ impliesFlags) else list;
+re the test failures - you should find that all the failing tests are marked `broken` or won't evaluate for all platforms.
 
-I've been hoping for the sort-based `uniq` from #119286 to be included for a while now for exactly this reason, but it feels like I'm the only one interested in it.
+Trying to recall the exact expression I used for this, think it's something along the lines of:
 
-It's done in nix instead of bash in attempt to avoid rebuilds for equivalent flag-sets (though it doesn't yet do this fully - if I had the above, faster `uniq` implementation, I would add more calls to it to make it watertight).
-
-You do raise a point though - I could reduce these all to a single `unique` call (which we already do for `fortify`/`fortify3`).
+`nix-build -E 'let pkgs = (import ./. {}); in pkgs.lib.filterAttrs (k: v: (builtins.tryEval v).success && v ? drvPath && (builtins.tryEval v.drvPath).success) pkgs.tests.hardeningFlags'`

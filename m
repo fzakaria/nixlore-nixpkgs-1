@@ -1,21 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Wed, 21 May 2025 20:02:01 +0000
-Message-ID: <369283.c2899097156@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-transition-table: fix build failure
+Date: Fri, 23 May 2025 09:20:33 +0000
+Message-ID: <369369.c2903822211@nixpkgs.nixlore.dev>
+In-Reply-To: <369369@nixpkgs.nixlore.dev>
+References: <369369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2899097156
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369369#issuecomment-2903822211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @cherrypiejam The file `pkgs/by-name/ty/typst/typst-packages-from-universe.toml` is 3 month old in `NixOS/nixpkgs`. Is there an automated procedure to update it ?
-> 
-> There's an script `./maintainers/scripts/update-typst-packages.py` for that. It will create `typst-packages-from-universe.toml` under the current working directory.
-> 
-> It wouldn't be 3 month old tho cuz I think I updated it one a month ago. I am happy to integrate it if there's a CI for automatic nixpkgs updating
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Yeah we should automate the updates. Perhaps @emaryn could help ?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-369369-to-release-24.11 origin/release-24.11
+cd .worktree/backport-369369-to-release-24.11
+git switch --create backport-369369-to-release-24.11
+git cherry-pick -x a50278845b4b44f89ff437801eb67dd53720f964
+```

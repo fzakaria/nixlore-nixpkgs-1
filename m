@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ext4magic: add patch to fix segfault
-Date: Fri, 23 May 2025 14:31:16 +0000
-Message-ID: <410135.merged.1748010676@nixpkgs.nixlore.dev>
-In-Reply-To: <410135@nixpkgs.nixlore.dev>
-References: <410135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] neovide, neovim-gtk, neovim-qt-unwrapped: minor refreshment
+Date: Fri, 23 May 2025 14:31:26 +0000
+Message-ID: <410134.merged.1748010686@nixpkgs.nixlore.dev>
+In-Reply-To: <410134@nixpkgs.nixlore.dev>
+References: <410134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410134
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9e7f11d435f542f9d4d86eed9d0a17a0919b91c1.
+Merged into release-25.05 as 3d840c10d3cb027209df35949dc8f169b1bf3074.

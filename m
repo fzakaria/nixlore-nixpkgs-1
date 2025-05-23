@@ -1,23 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
-Date: Fri, 23 May 2025 05:28:50 +0000
-Message-ID: <410016.rc2103831038@nixpkgs.nixlore.dev>
-In-Reply-To: <410016.r2863229081@nixpkgs.nixlore.dev>
-References: <410016@nixpkgs.nixlore.dev> <410016.r2863229081@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 05:30:40 +0000
+Message-ID: <410016.r2863229081@nixpkgs.nixlore.dev>
+In-Reply-To: <410016@nixpkgs.nixlore.dev>
+References: <410016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#discussion_r2103831038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#pullrequestreview-2863229081
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/em100/package.nix b/pkgs/by-name/em/em100/package.nix
-> @@ -7,7 +7,7 @@
->    stdenv,
->  }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation (finalAttrs: {
-
-Is it useful here?
+Changes requested.

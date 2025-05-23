@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shuttle: 0.54.0 -> 0.55.0
-Date: Fri, 23 May 2025 20:12:44 +0000
-Message-ID: <409567.merged.1748031164@nixpkgs.nixlore.dev>
-In-Reply-To: <409567@nixpkgs.nixlore.dev>
-References: <409567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msgraph-sdk: 1.30.0 -> 1.31.0
+Date: Fri, 23 May 2025 20:14:55 +0000
+Message-ID: <409658.r2865610610@nixpkgs.nixlore.dev>
+In-Reply-To: <409658@nixpkgs.nixlore.dev>
+References: <409658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409658#pullrequestreview-2865610610
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c448c3c3152bbc980f02040ab150f3aeb866946.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

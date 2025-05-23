@@ -1,49 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cucumber: 9.2.0 -> 9.2.1
-Date: Fri, 23 May 2025 13:19:56 +0000
-Message-ID: <410161.c2904403895@nixpkgs.nixlore.dev>
-In-Reply-To: <410161@nixpkgs.nixlore.dev>
-References: <410161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.s2: fix build
+Date: Fri, 23 May 2025 13:25:12 +0000
+Message-ID: <410080.rc2104588010@nixpkgs.nixlore.dev>
+In-Reply-To: <410080.rc2104561943@nixpkgs.nixlore.dev>
+References: <410080@nixpkgs.nixlore.dev> <410080.rc2104561943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410161#issuecomment-2904403895
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410080#discussion_r2104588010
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1190,7 +1190,10 @@ let
+>      tfevents = [ pkgs.protobuf ];
+>      rsvg = [ pkgs.librsvg.dev ];
+>      ssh = with pkgs; [ libssh ];
+> -    s2 = [ pkgs.openssl.dev ];
+> +    s2 = with pkgs; [
+> +      abseil-cpp_202407
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 410161`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15211135522
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cucumber
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cucumber
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cucumber
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cucumber
+I thought that fixing the version would be more robust. If abseil-cpp gets updated, it might break s2 again.

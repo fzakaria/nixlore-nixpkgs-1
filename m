@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.unsloth: 2025.4.1 -> 2025.5.9
-Date: Fri, 23 May 2025 20:28:06 +0000
-Message-ID: <407424.c2905741587@nixpkgs.nixlore.dev>
-In-Reply-To: <407424@nixpkgs.nixlore.dev>
-References: <407424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: Add openusd plugin
+Date: Fri, 23 May 2025 20:40:50 +0000
+Message-ID: <407347.c2905764216@nixpkgs.nixlore.dev>
+In-Reply-To: <407347@nixpkgs.nixlore.dev>
+References: <407347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424#issuecomment-2905741587
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347#issuecomment-2905764216
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407424`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
+@qbisi that does seem to fix it, thanks for the catch! do you want to open a pr or should i?

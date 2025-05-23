@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sanic: 24.12.0 -> 25.3.0
-Date: Fri, 23 May 2025 06:24:43 +0000
-Message-ID: <409599.r2863330178@nixpkgs.nixlore.dev>
-In-Reply-To: <409599@nixpkgs.nixlore.dev>
-References: <409599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: Re-add special handling of LANGUAGE
+Date: Fri, 23 May 2025 06:25:03 +0000
+Message-ID: <409777.c2903397659@nixpkgs.nixlore.dev>
+In-Reply-To: <409777@nixpkgs.nixlore.dev>
+References: <409777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409599#pullrequestreview-2863330178
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409777#issuecomment-2903397659
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Verified the docs of this option look OK:
 
-I presume this depends on https://github.com/NixOS/nixpkgs/pull/409605?
-
-Otherwise diff LGTM.
-
-Could you tell us whether it works as expected at runtime?
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+![image](https://github.com/user-attachments/assets/d5bb6a91-ba11-466e-a705-47485efebc46)

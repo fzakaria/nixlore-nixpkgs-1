@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.lldb-manpages: fix building
-Date: Fri, 23 May 2025 03:15:03 +0000
-Message-ID: <409958.merged.1747970103@nixpkgs.nixlore.dev>
-In-Reply-To: <409958@nixpkgs.nixlore.dev>
-References: <409958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] selinux-sandbox: fix building
+Date: Fri, 23 May 2025 03:15:20 +0000
+Message-ID: <410011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409958
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48ed520055c12c7b0f2f6de1ece9c910b1be515.
+Bot-based backport to `release-25.05`, triggered by a label in #409960.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410011
+base-commit: 90576afade0f371c0e68c4af77966db76edab619

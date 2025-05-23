@@ -1,19 +1,29 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
-Date: Fri, 23 May 2025 16:54:51 +0000
-Message-ID: <391368.c2905116224@nixpkgs.nixlore.dev>
-In-Reply-To: <391368@nixpkgs.nixlore.dev>
-References: <391368@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 17:01:51 +0000
+Message-ID: <391368.rc2105052166@nixpkgs.nixlore.dev>
+In-Reply-To: <391368.rc2104163983@nixpkgs.nixlore.dev>
+References: <391368@nixpkgs.nixlore.dev> <391368.rc2104163983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#issuecomment-2905116224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#discussion_r2105052166
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failures on Darwin is expected. And GHA aarch64 runner doesn't support building NixOS tests. 
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -929,6 +952,16 @@ in
+> [...]
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        If enabled for legacy MBR VMs, the VM image will have a separate boot
+> +        partition mounted at /boot.
+> +        useBootPartition is ignored if useEFIBoot == true.
+> +      '';
+> +    };
 
-Secureboot test failure is also expected on GHA (I have no idea why).
+I wonder if this should be named "useMBRBoot" or "useBootOnMBR"? 
 
-Since, @lzcunt seems to be busy, I will adopt this PR, push the changes myself and try to get this going. I hope that's fine with you.
+Thoughts? @Aleksanaa

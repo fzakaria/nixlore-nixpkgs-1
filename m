@@ -1,23 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-file-transfer: 4.4 -> 4.5
-Date: Fri, 23 May 2025 08:10:14 +0000
-Message-ID: <407241.rc2104059711@nixpkgs.nixlore.dev>
-In-Reply-To: <407241.patch.231eb1df8fd3@nixpkgs.nixlore.dev>
-References: <407241@nixpkgs.nixlore.dev> <407241.patch.231eb1df8fd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.10.2 -> 0.10.3
+Date: Fri, 23 May 2025 09:14:28 +0000
+Message-ID: <407329.c2903806455@nixpkgs.nixlore.dev>
+In-Reply-To: <407329@nixpkgs.nixlore.dev>
+References: <407329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407241#discussion_r2104059711
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407329#issuecomment-2903806455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16170,7 +16170,7 @@ with pkgs;
->  
->    ### MISC
->  
-> -  android-file-transfer = libsForQt5.callPackage ../tools/filesystems/android-file-transfer { };
-> +  android-file-transfer = callPackage ../tools/filesystems/android-file-transfer { };
+## `nixpkgs-review` result
 
-You can move to by-name directly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist

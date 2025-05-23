@@ -1,35 +1,161 @@
 From: "Amir Yalon" <git@please.nospammail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add amiryal
-Date: Fri, 23 May 2025 09:57:46 +0000
-Message-ID: <410096.patch.f4ff3b27f7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aqualung: init at 2.0
+Date: Fri, 23 May 2025 09:57:47 +0000
+Message-ID: <410096.patch.13bb3e179fbe@nixpkgs.nixlore.dev>
 In-Reply-To: <410096@nixpkgs.nixlore.dev>
 References: <410096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410096/commits/f4ff3b27f7fc46344aab5d784e2a9d62e5962eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410096/commits/13bb3e179fbe811035e7ba428c1d99b7773aa745
 X-GitHub-Login: amiryal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/aq/aqualung/package.nix | 136 +++++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/aq/aqualung/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 612d969dccb8..828233b34a19 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1602,6 +1602,12 @@
-     githubId = 5149377;
-     name = "Amine Chikhaoui";
-   };
-+  amiryal = {
-+    email = "nixpkgs-maintainer@please.nospammail.net";
-+    github = "amiryal";
-+    githubId = 105565;
-+    name = "Amir Yalon";
+diff --git a/pkgs/by-name/aq/aqualung/package.nix b/pkgs/by-name/aq/aqualung/package.nix
+new file mode 100644
+index 000000000000..8aed3fa33a8d
+--- /dev/null
++++ b/pkgs/by-name/aq/aqualung/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  stdenv,
++  autoreconfHook,
++  pkg-config,
++  fetchFromGitHub,
++  fetchpatch,
++  nix-update-script,
++
++  # Mandatory
++  gtk3,
++  libxml2,
++
++  # Optional
++  enableLadspa ? true,
++  lrdf,
++  enableCdda ? true,
++  libcdio,
++  libcdio-paranoia,
++  enableCddb ? true,
++  libcddb,
++  enableSrc ? true,
++  libsamplerate,
++  # enableIfp ? true, # FIXME: find the right dependency to support the iRiver iFP driver if it exists in nixpkgs
++  enableLua ? true,
++  lua,
++
++  # File I/O
++  enableSndfile ? true,
++  libsndfile,
++  enableFlac ? true,
++  flac,
++  enableVorbis ? true,
++  libvorbis,
++  enableSpeex ? true,
++  liboggz,
++  speex,
++  enableMpeg ? true,
++  libmad,
++  enableLame ? true,
++  lame,
++  enableMod ? true,
++  libmodplug,
++  enableMpc ? true,
++  libmpcdec,
++  enableMac ? true,
++  monkeys-audio,
++  enableWavpack ? true,
++  wavpack,
++  enableLavc ? true,
++  ffmpeg,
++
++  # Output
++  enableSndio ? true,
++  sndio,
++  enableAlsa ? true,
++  alsa-lib,
++  enableJack ? true,
++  libjack2,
++  enablePulse ? true,
++  pulseaudio,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "aqualung";
++  version = "2.0";
++  strictDeps = true;
++  __structuredAttrs = true;
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++  buildInputs = [
++    gtk3
++    libxml2
++  ]
++  ++ lib.optional enableLadspa lrdf
++  ++ lib.optionals enableCdda [
++    libcdio
++    libcdio-paranoia
++  ]
++  ++ lib.optional enableCddb libcddb
++  ++ lib.optional enableSrc libsamplerate
++  ++ lib.optional enableLua lua
++
++  ++ lib.optional enableSndfile libsndfile
++  ++ lib.optional enableFlac flac
++  ++ lib.optional enableVorbis libvorbis
++  ++ lib.optionals enableSpeex [
++    liboggz
++    speex
++  ]
++  ++ lib.optional enableMpeg libmad
++  ++ lib.optional enableLame lame
++  ++ lib.optional enableMod libmodplug
++  ++ lib.optional enableMpc libmpcdec
++  ++ lib.optional enableMac monkeys-audio
++  ++ lib.optional enableWavpack wavpack
++  ++ lib.optional enableLavc ffmpeg
++
++  ++ lib.optional enableSndio sndio
++  ++ lib.optional enableAlsa alsa-lib
++  ++ lib.optional enableJack libjack2
++  ++ lib.optional enablePulse pulseaudio;
++  src = fetchFromGitHub {
++    owner = "jeremyevans";
++    repo = "aqualung";
++    tag = finalAttrs.version;
++    hash = "sha256-jUz5iOvXJTxsF4EA35RyxBawcen+flULlpZs9p67YsA=";
 +  };
-   amozeo = {
-     email = "wroclaw223@outlook.com";
-     github = "amozeo";
++  patches =
++    [ ]
++    # use avcodec_free_context in place of avcodec_close in supported versions of ffmpeg
++    ++ lib.optional (lib.versionAtLeast ffmpeg.version "3.3") (fetchpatch {
++      url = "https://github.com/jeremyevans/aqualung/commit/d830ac5898412280ea02faebe82509a8129dac59.patch";
++      hash = "sha256-YMWlfK4242q3DoCcmfIeP3xQk2Ot05ifs2AN5CCDcco=";
++    });
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    homepage = "https://aqualung.jeremyevans.net/";
++    description = "Gapless music player";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "aqualung";
++    maintainers = with lib.maintainers; [ amiryal ];
++    platforms = lib.platforms.all;
++
++    # Source for longDescription: https://github.com/jeremyevans/aqualung/blob/5e0226f7ddd871be4fc4f0854a5e125bde3d7918/index.md
++    # (Converted with html2markdown from nixpkgs#html2text.)
++    longDescription = ''
++      Aqualung is an advanced music player originally targeted at the GNU/Linux
++      operating system, today also running on FreeBSD and OpenBSD, with native ports
++      to Mac OS X and even Microsoft Windows. It plays audio CDs, internet radio
++      streams and podcasts as well as soundfiles in just about any audio format and
++      has the feature of _**inserting no gaps**_ between adjacent tracks.
++    '';
++  };
++})

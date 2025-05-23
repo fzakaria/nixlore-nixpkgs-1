@@ -1,63 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
-Date: Fri, 23 May 2025 09:35:39 +0000
-Message-ID: <391368.c2903859583@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 16:54:51 +0000
+Message-ID: <391368.c2905116224@nixpkgs.nixlore.dev>
 In-Reply-To: <391368@nixpkgs.nixlore.dev>
 References: <391368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#issuecomment-2903859583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#issuecomment-2905116224
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Build failures on Darwin is expected. And GHA aarch64 runner doesn't support building NixOS tests. 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Secureboot test failure is also expected on GHA (I have no idea why).
 
-Command: `nixpkgs-review pr 391368`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15206918840
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- limine.passthru.tests.secureBoot
-
-  :white_check_mark: 4 packages built:
-
-- limine.passthru.tests.bios
-- limine.passthru.tests.checksum
-- limine.passthru.tests.specialisations
-- limine.passthru.tests.uefi
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- limine.passthru.tests.checksum
-- limine.passthru.tests.secureBoot
-- limine.passthru.tests.specialisations
-- limine.passthru.tests.uefi
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- limine.passthru.tests.checksum
-- limine.passthru.tests.specialisations
-- limine.passthru.tests.uefi
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- limine.passthru.tests.checksum
-- limine.passthru.tests.specialisations
-- limine.passthru.tests.uefi
+Since, @lzcunt seems to be busy, I will adopt this PR, push the changes myself and try to get this going. I hope that's fine with you.

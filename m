@@ -1,51 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.onnx: 1.17.0 -> 1.18.0
-Date: Fri, 23 May 2025 15:11:50 +0000
-Message-ID: <410199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.onnx: 1.17.0 -> 1.18.0
+Date: Fri, 23 May 2025 15:11:51 +0000
+Message-ID: <410199.patch.a2e7a3c2f992@nixpkgs.nixlore.dev>
+In-Reply-To: <410199@nixpkgs.nixlore.dev>
+References: <410199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410199/commits/a2e7a3c2f99228f645e2bfe779b48a6dbe75531e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/onnx/onnx/compare/refs/tags/v1.17.0...refs/tags/v1.18.0
+
 Changelog: https://github.com/onnx/onnx/releases/tag/v1.18.0
-
-cc @acairncross
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/onnx/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410199
-base-commit: f68e717ff85a404f0c0f0e7c1072152ba03f627a
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index f0fa2543f0b8..dfdd52372c14 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -15,13 +15,17 @@
+ 
+   # dependencies
+   numpy,
++  typing-extensions,
+ 
++  # tests
+   google-re2,
++  ml-dtypes,
+   nbval,
+   parameterized,
+   pillow,
+   pytestCheckHook,
+   tabulate,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -29,14 +33,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "onnx";
+-  version = "1.17.0";
++  version = "1.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "onnx";
+     repo = "onnx";
+     tag = "v${version}";
+-    hash = "sha256-9oORW0YlQ6SphqfbjcYb0dTlHc+1gzy9quH/Lj6By8Q=";
++    hash = "sha256-UhtF+CWuyv5/Pq/5agLL4Y95YNP63W2BraprhRqJOag=";
+   };
+ 
+   build-system = [
+@@ -54,15 +58,18 @@ buildPythonPackage rec {
+   dependencies = [
+     protobuf
+     numpy
++    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
+     google-re2
++    ml-dtypes
+     nbval
+     parameterized
+     pillow
+     pytestCheckHook
+     tabulate
++    writableTmpDirAsHomeHook
+   ];
+ 
+   postPatch = ''
+@@ -92,11 +99,9 @@ buildPythonPackage rec {
+   # The setup.py does all the configuration
+   dontUseCmakeConfigure = true;
+ 
++  # detecting source dir as a python package confuses pytest
+   preCheck = ''
+-    export HOME=$(mktemp -d)
+-
+-    # detecting source dir as a python package confuses pytest
+-    mv onnx/__init__.py onnx/__init__.py.hidden
++    rm onnx/__init__.py
+   '';
+ 
+   pytestFlagsArray = [

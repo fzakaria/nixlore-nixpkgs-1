@@ -1,27 +1,23 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucida-downloader: init at 0.2.0
-Date: Fri, 23 May 2025 05:34:58 +0000
-Message-ID: <409561.rc2103836452@nixpkgs.nixlore.dev>
-In-Reply-To: <409561.rc2103688571@nixpkgs.nixlore.dev>
-References: <409561@nixpkgs.nixlore.dev> <409561.rc2103688571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
+Date: Fri, 23 May 2025 05:35:45 +0000
+Message-ID: <410016.rc2103837110@nixpkgs.nixlore.dev>
+In-Reply-To: <410016.rc2103831038@nixpkgs.nixlore.dev>
+References: <410016@nixpkgs.nixlore.dev> <410016.rc2103831038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409561#discussion_r2103836452
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#discussion_r2103837110
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    description = "Multithreaded client for downloading music for free with lucida";
-> +    homepage = "https://github.com/jelni/lucida-downloader";
-> +    license = lib.licenses.gpl3Plus;
-> +    mainProgram = "lucida";
-> +    maintainers = with lib.maintainers; [
-> +      surfaceflinger
-> +    ];
-> +    platforms = lib.platforms.linux;
+> diff --git a/pkgs/by-name/em/em100/package.nix b/pkgs/by-name/em/em100/package.nix
+> @@ -7,7 +7,7 @@
+>    stdenv,
+>  }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation (finalAttrs: {
 
-How can I know without darwin machine? Unless I should be adding it everywhere blindly
+It's not useful at this point. I've just added it for consistency. Do you want me to remove it?

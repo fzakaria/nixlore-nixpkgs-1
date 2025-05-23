@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
-Date: Fri, 23 May 2025 14:27:31 +0000
-Message-ID: <410016.c2904609619@nixpkgs.nixlore.dev>
-In-Reply-To: <410016@nixpkgs.nixlore.dev>
-References: <410016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svix-server: 1.65.0 -> 1.66.0
+Date: Fri, 23 May 2025 14:28:05 +0000
+Message-ID: <409884.c2904611373@nixpkgs.nixlore.dev>
+In-Reply-To: <409884@nixpkgs.nixlore.dev>
+References: <409884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#issuecomment-2904609619
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409884#issuecomment-2904611373
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There must be one commit per package so that the CI can build the package on Github.
+## `nixpkgs-review` result
 
-We don't have to, the author is probably aiming for 0 rebuilds.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409884`
+Commit: `d4cc3c2829a07377c057f0cddcb0d56e13a9ae02`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- svix-server

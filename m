@@ -1,49 +1,33 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linux-rt_5_15: 5.15.179-rt84 -> 5.15.183-rt85
-Date: Fri, 23 May 2025 21:18:53 +0000
-Message-ID: <410317.patch.f49642dccc26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] linux_latest-libre: 19792 -> 19795
+Date: Fri, 23 May 2025 21:18:54 +0000
+Message-ID: <410317.patch.35ab705fff6f@nixpkgs.nixlore.dev>
 In-Reply-To: <410317@nixpkgs.nixlore.dev>
 References: <410317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410317/commits/f49642dccc26790506173ad72af67d1faff77c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410317/commits/35ab705fff6f4c1b2dca0125347db3d80b358e62
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index d7724c5d1046..0db95f0059c7 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 3420af2b3188..62ea09bef719 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -5,8 +5,8 @@
+   linux,
+   scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19792";
+-    sha256 = "1ygpb3i0m6zi2jhxl9kasf54blygsv7qh45nafv4shfk8bg80sn6";
++    rev = "19795";
++    sha256 = "1gcg9n5b2yyd3nhzf4v8xiy7xxnizmk33bwnp6c768vckxbzmhdh";
+   },
+   ...
  }@args:
- 
- let
--  version = "5.15.179-rt84"; # updated by ./update-rt.sh
-+  version = "5.15.183-rt85"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in
-@@ -29,7 +29,7 @@ buildLinux (
- 
-     src = fetchurl {
-       url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--      sha256 = "0vqk4wd0cacigz42gigdzbj415hcdn2k2m01yr7k8pcv3rxs86ck";
-+      sha256 = "1s4fqm83api3xk0b443b4bhgrx7bx6n8bchdpmzahqadk9i7yvyh";
-     };
- 
-     kernelPatches =
-@@ -38,7 +38,7 @@ buildLinux (
-           name = "rt";
-           patch = fetchurl {
-             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--            sha256 = "0p2yq4ahv0rwynivvlldhalpw65ka6hmjxh26p3pi5qrv3rbwja1";
-+            sha256 = "1jlrnjr2cwlfqxzq27wzz0r57bpissxs0s3nbdaj4bk92cd527c3";
-           };
-         };
-       in

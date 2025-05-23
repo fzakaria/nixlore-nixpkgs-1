@@ -1,15 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove runging-grass from maintainers
-Date: Fri, 23 May 2025 03:31:48 +0000
-Message-ID: <410007.r2863049417@nixpkgs.nixlore.dev>
-In-Reply-To: <410007@nixpkgs.nixlore.dev>
-References: <410007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] netbird: fix typo in warning message
+Date: Fri, 23 May 2025 03:32:45 +0000
+Message-ID: <410021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410007#pullrequestreview-2863049417
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please remove the merge commit `Merge branch 'NixOS:master`.  Then I think it is good to go.
+Bot-based backport to `release-25.05`, triggered by a label in #406819.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410021
+base-commit: 90576afade0f371c0e68c4af77966db76edab619

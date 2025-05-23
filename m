@@ -1,23 +1,49 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.16.1 -> 2.17.0
+Subject: [PATCH 1/1] neuron: 8.2.6 -> 8.2.7
 Date: Fri, 23 May 2025 19:30:02 +0000
-Message-ID: <410216.rc2105293234@nixpkgs.nixlore.dev>
-In-Reply-To: <410216.rc2105247185@nixpkgs.nixlore.dev>
-References: <410216@nixpkgs.nixlore.dev> <410216.rc2105247185@nixpkgs.nixlore.dev>
+Message-ID: <410275.patch.ada07fa89d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <410275@nixpkgs.nixlore.dev>
+References: <410275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410216#discussion_r2105293234
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410275/commits/ada07fa89d7c24a9d84d291d1b645863e4705871
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-> @@ -3,12 +3,11 @@
->    stdenv,
->    fetchFromGitHub,
->    nix-update-script,
-> -  pnpm_9,
-> +  pnpm_10,
+---
+ pkgs/by-name/ne/neuron/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Ah, I did not realise.  Could you please instead put a comment stating this as the reason for pinning?
+diff --git a/pkgs/by-name/ne/neuron/package.nix b/pkgs/by-name/ne/neuron/package.nix
+index d6b7098654bc..5456114455d3 100644
+--- a/pkgs/by-name/ne/neuron/package.nix
++++ b/pkgs/by-name/ne/neuron/package.nix
+@@ -24,7 +24,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neuron";
+-  version = "8.2.6";
++  version = "8.2.7";
+ 
+   # format is for pythonModule conversion
+   format = "other";
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       python3.pkgs.mpi4py
+     ]
+     ++ optionals useRx3d [
+-      python3.pkgs.cython_0 # NOTE: cython<3 is required as of 8.2.6
++      python3.pkgs.cython_0 # NOTE: cython<3 is required as of 8.2.7
+       python3.pkgs.numpy
+     ];
+ 
+@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "nrn";
+     rev = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-xASBpsF8rIzrb5G+4Qi6rvWC2wqL7nAGlSeMsBAI6WM=";
++    hash = "sha256-dmpx0Wud0IhdFvvTJuW/w1Uq6vFYaNal9n27LAqV1Qc=";
+   };
+ 
+   meta = with lib; {

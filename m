@@ -1,24 +1,20 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kaldi
-Date: Fri, 23 May 2025 12:16:18 +0000
-Message-ID: <410123.c2904232985@nixpkgs.nixlore.dev>
-In-Reply-To: <410123@nixpkgs.nixlore.dev>
-References: <410123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] neovide, neovim-gtk, neovim-qt-unwrapped: minor refreshment
+Date: Fri, 23 May 2025 12:16:48 +0000
+Message-ID: <410134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410123#issuecomment-2904232985
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to
-```
-fc9c33366b98237cc759cdd90ef6058f5a1cb9dd is the first bad commit
-commit fc9c33366b98237cc759cdd90ef6058f5a1cb9dd
-Merge: 585f76290ed6 58af658f998b
-Author: Vladimír Čunát <v@cunat.cz>
-Date:   Mon Dec 23 14:57:53 2024 +0100
+Bot-based backport to `release-25.05`, triggered by a label in #409377.
 
-    staging-next 2024-12-04 (#361878)
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410134
+base-commit: 49189325fd9bc0c756ed4276a9049a45ccbee80f

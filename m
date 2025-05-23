@@ -1,15 +1,16 @@
-From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] bootloadhid: init at 0-unstable-2012-12-08
-Date: Fri, 23 May 2025 12:46:29 +0000
-Message-ID: <409464.closed.1748004389@nixpkgs.nixlore.dev>
-In-Reply-To: <409464@nixpkgs.nixlore.dev>
-References: <409464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bootloadhid
+Date: Fri, 23 May 2025 12:47:29 +0000
+Message-ID: <409104.c2904312704@nixpkgs.nixlore.dev>
+In-Reply-To: <409104@nixpkgs.nixlore.dev>
+References: <409104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409464
-X-GitHub-Login: TheTaoOfSu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409104#issuecomment-2904312704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-24.11`:
+- #410148

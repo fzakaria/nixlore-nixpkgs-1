@@ -1,12 +1,12 @@
 From: "TheTaoOfSu" <TheTaoOfSu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] deutex: init at 5.2.3
-Date: Fri, 23 May 2025 20:20:49 +0000
-Message-ID: <410145.c2905728009@nixpkgs.nixlore.dev>
-In-Reply-To: <410145@nixpkgs.nixlore.dev>
-References: <410145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] deutex: init at 5.2.3
+Date: Fri, 23 May 2025 20:21:14 +0000
+Message-ID: <410144.c2905728734@nixpkgs.nixlore.dev>
+In-Reply-To: <410144@nixpkgs.nixlore.dev>
+References: <410144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410145#issuecomment-2905728009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410144#issuecomment-2905728734
 X-GitHub-Login: TheTaoOfSu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

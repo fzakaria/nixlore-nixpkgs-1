@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.blink-cmp: 1.3.0 -> 1.3.1
-Date: Fri, 23 May 2025 04:06:03 +0000
-Message-ID: <410029.patch.a3fa8c260689@nixpkgs.nixlore.dev>
-In-Reply-To: <410029@nixpkgs.nixlore.dev>
-References: <410029@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: failure to launch
+Date: Fri, 23 May 2025 04:19:01 +0000
+Message-ID: <410022.c2903202043@nixpkgs.nixlore.dev>
+In-Reply-To: <410022@nixpkgs.nixlore.dev>
+References: <410022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410029/commits/a3fa8c260689305d6068534671f6e974a3d3a3c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410022#issuecomment-2903202043
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/blink-cmp/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems like this is [actually a chromium bug](https://github.com/electron/electron/issues/32760#issuecomment-2750550343). Could you try using an older version like so?
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-index 26735f7a0be4..45cc5167fcfd 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-@@ -8,12 +8,12 @@
-   gitMinimal,
- }:
- let
--  version = "1.3.0";
-+  version = "1.3.1";
-   src = fetchFromGitHub {
-     owner = "Saghen";
-     repo = "blink.cmp";
-     tag = "v${version}";
--    hash = "sha256-8lyDDrsh3sY7l0i0TPyhL69Oq0l63+/QPnLaU/mhq5A=";
-+    hash = "sha256-ZMq7zXXP3QL73zNfgDNi7xipmrbNwBoFPzK4K0dr6Zs=";
-   };
-   blink-fuzzy-lib = rustPlatform.buildRustPackage {
-     inherit version src;
+```nix
+{ pkgs, ... }:
+
+{
+  environment.systemPackages = [
+    (pkgs.vesktop.override { electron = pkgs.electron_34; })
+  ];  
+}
+```
+
+`electron_36` (soon to be the default?) may also work
+
+Alternatively, it seems this problem stems from hardware acceleration, so disabling that (in Vesktop's settings. It won't respect normal Electron/Chromium flags) might fix it

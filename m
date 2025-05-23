@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dyamon" <dyamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.torrent-preview init at 0-unstable-2025-05-22
-Date: Fri, 23 May 2025 17:28:16 +0000
-Message-ID: <409954.r2865190942@nixpkgs.nixlore.dev>
-In-Reply-To: <409954@nixpkgs.nixlore.dev>
-References: <409954@nixpkgs.nixlore.dev>
+Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
+Date: Fri, 23 May 2025 17:42:19 +0000
+Message-ID: <409848.c2905298372@nixpkgs.nixlore.dev>
+In-Reply-To: <409848@nixpkgs.nixlore.dev>
+References: <409848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409954#pullrequestreview-2865190942
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-2905298372
+X-GitHub-Login: dyamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I see that the backport PR is merged but updating my system I still get the same error.

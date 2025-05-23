@@ -1,58 +1,77 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zoom-us: allow to select xdg-desktop-portal packages
-Date: Fri, 23 May 2025 06:40:53 +0000
-Message-ID: <403064.c2903425493@nixpkgs.nixlore.dev>
-In-Reply-To: <403064@nixpkgs.nixlore.dev>
-References: <403064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.craft-application: 4.10.0 -> 5.3.0
+Date: Fri, 23 May 2025 08:21:14 +0000
+Message-ID: <403264.c2903668034@nixpkgs.nixlore.dev>
+In-Reply-To: <403264@nixpkgs.nixlore.dev>
+References: <403264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#issuecomment-2903425493
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403264#issuecomment-2903668034
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the branch
+## `nixpkgs-review` result
 
-* backward-rebased onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/commit/2795c506fe8fb7b03c36ccb51f75b6df0ab2553f) -- this avoids a lot of package rebuilds when testing
-* squashed [@philiptaron's commit](https://github.com/NixOS/nixpkgs/pull/403064/commits/a5cd70c1a332c63a48858e72aa6b5912416fef34) into the package and module commit
-* added the [idea of a second packages argument](https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2103111989)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Some remarks on the code:
+Command: `nixpkgs-review pr 403264`
+Commit: `e90eadb0ae3ec1e4064ce4dc9dcf4bd2a9160537`
 
-* In contrast to [@philiptaron's commit](https://github.com/NixOS/nixpkgs/pull/403064/commits/a5cd70c1a332c63a48858e72aa6b5912416fef34), I have rearranged the `linuxGetDependencies` function as to avoid the `let .. in`.
-* I renamed the `extraPkgs` to `targetPkgsFixed` to stick to the original name `targetPkgs` of the `buildFHSEnv` mechanism.
+---
+### `x86_64-linux`
 
-I hope this is OK.
+  :x: 2 packages failed to build:
 
-After backporting the pull request locally onto [current `nixos-24.11`](https://github.com/NixOS/nixpkgs/commit/2baa12ff69913392faf0ace833bc54bba297ea95), I tested some of these items in Plasma5/X11/Pulseaudio (unchecked means "not tested"):
+- charmcraft
+- charmcraft.dist
 
-- [x] sidebar loads (albeit empty on my installation, cf. https://github.com/NixOS/nixpkgs/issues/344931 )
-- [x] audio is "detected" by zoom: microphone VU-meter shows amplitude (not tested in VirtualBox)
-- [x] audio is produced: "Test speaker" generates audible ting-a-ling (not tested in VirtualBox)
-- [ ] other participant's audio in video conference is audible (not tested in VirtualBox)
-- [ ] other participants can hear me
-- [x] sending camera picture in video conference works
-- [ ] participant's camera video is received in video conference
-- [x] screen sharing sends screen to other participants
-- [ ] participant's shared screen is displayed
-- [x] "Participants" dialog box is shown (cf. https://github.com/NixOS/nixpkgs/issues/116355 )
-- [x] reading team chat messages works as expected
-- [x] settings dialog is shown/useable
-- [x] SSO works: Zoom starts Firefox, then Firefox calls back to Zoom after login, as usual
-- [ ] writing team chat messages
-- [ ] sidebar shows content
-- [ ] Pipewire
-- [ ] Wayland
-- [ ] xdg-desktop-portal (cf. https://github.com/NixOS/nixpkgs/issues/359533 )
-- [ ] Darwin
+  :white_check_mark: 20 packages built:
 
-> I pushed to your branch because I thought it was the lowest impact way of collaborating together, and because (as a committer) I had the rights to do so.
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python312Packages.craft-providers
+- python312Packages.craft-providers.dist
+- python312Packages.logassert
+- python312Packages.logassert.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- python313Packages.craft-providers
+- python313Packages.craft-providers.dist
+- python313Packages.logassert
+- python313Packages.logassert.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist
 
-That's very much OK -- I'm just not used to that and therefore careful.
+---
 
-> My one request is to add Co-authored-by as commits get squashed together.
+Error logs: `x86_64-linux`
 
-Thanks for that hint.  I have to admit I wouldn't have thought about that, without any ill-meaning.  And please have a look at the credits in the commit message and tell me if something is not OK.
-
-Note: Zoom released a new version.  A superficial test caused problems (the settings dialog won't show up).  I will investigate and maybe open a separate PR for the update.  *sigh*
+charmcraft
+<pre>  File "/nix/store/hwmzgi2sy0kpji6ncyq57rdr3xlsspds-python3.12-craft-application-5.2.0/lib/python3.12/site-packages/craft_application/git/__init__.py", line 27, in <module>
+    from ._git_repo import (
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/nix/store/flh9b1l4y7zmmrik73gcmksvp7win5q2-python3.12-pytest-8.3.5/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 185, in exec_module
+    exec(co, module.__dict__)
+  File "/nix/store/hwmzgi2sy0kpji6ncyq57rdr3xlsspds-python3.12-craft-application-5.2.0/lib/python3.12/site-packages/craft_application/git/_git_repo.py", line 45, in <module>
+    import pygit2  # type: ignore[import-untyped]
+    ^^^^^^^^^^^^^
+  File "/nix/store/vhs5kpk3bwhz5b3p9mmbj2202mxjd7xp-python3.12-pygit2-1.17.0/lib/python3.12/site-packages/pygit2/__init__.py", line 225, in <module>
+    settings = Settings()
+               ^^^^^^^^^^
+  File "/nix/store/vhs5kpk3bwhz5b3p9mmbj2202mxjd7xp-python3.12-pygit2-1.17.0/lib/python3.12/site-packages/pygit2/settings.py", line 56, in __init__
+    self._initialize_tls_certificate_locations()
+  File "/nix/store/vhs5kpk3bwhz5b3p9mmbj2202mxjd7xp-python3.12-pygit2-1.17.0/lib/python3.12/site-packages/pygit2/settings.py", line 62, in _initialize_tls_certificate_locations
+    self.set_ssl_cert_locations(
+  File "/nix/store/vhs5kpk3bwhz5b3p9mmbj2202mxjd7xp-python3.12-pygit2-1.17.0/lib/python3.12/site-packages/pygit2/settings.py", line 191, in set_ssl_cert_locations
+    option(Option.SET_SSL_CERT_LOCATIONS, cert_file, cert_dir)
+_pygit2.GitError: OpenSSL error: failed to load certificates: error:00000000:lib(0)::reason(0)</pre>

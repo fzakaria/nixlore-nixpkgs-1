@@ -1,45 +1,37 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedpyright: 1.29.1 -> 1.29.2
-Date: Fri, 23 May 2025 13:41:24 +0000
-Message-ID: <410169.patch.cbcb9f78bdb7@nixpkgs.nixlore.dev>
-In-Reply-To: <410169@nixpkgs.nixlore.dev>
-References: <410169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Improve lazyAttrsOf, attrsWith/lazy
+Date: Fri, 23 May 2025 13:41:50 +0000
+Message-ID: <410113.rc2104624323@nixpkgs.nixlore.dev>
+In-Reply-To: <410113@nixpkgs.nixlore.dev>
+References: <410113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410169/commits/cbcb9f78bdb7e50c0bda9a61032b930b7c09fb11
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410113#discussion_r2104624323
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DetachHead/basedpyright/releases/tag/v1.29.2
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -400,44 +400,55 @@ Composed types are types that take a type as parameter. `listOf
+> [...]
+>      `elemType` (Required)
+>      : Specifies the type of the values contained in the attribute set.
+>  
+>      `lazy`
+> -    : Determines whether the attribute set is lazily evaluated. See: `types.lazyAttrsOf`
+> +    : Determines whether the set of attribute names is evaluated before or after evaluating any attribute values.
+> +
+> +      `lazy = true` is a preferable choice in principle, but requires extra effort if the option value is used in aggregate (e.g. `attrNames` or `toJSON`).
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/ba/basedpyright/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```suggestion
+```
 
-diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-index 31dbedb36fe3..f65ebd810d35 100644
---- a/pkgs/by-name/ba/basedpyright/package.nix
-+++ b/pkgs/by-name/ba/basedpyright/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "basedpyright";
--  version = "1.29.1";
-+  version = "1.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "detachhead";
-     repo = "basedpyright";
-     tag = "v${version}";
--    hash = "sha256-DUcrR4UwqbP968QYPsjivf2FOUL6hwr5ZAGH+qA8Xtw=";
-+    hash = "sha256-xzbIAzZS6kCrFDcbh7uFWV8Rbs91yx25RVKeGMSM5Dc=";
-   };
- 
--  npmDepsHash = "sha256-wzetOJxHJXK7oY1cwOG9YOrKKIDhFPD17em6UQ2859M=";
-+  npmDepsHash = "sha256-s2Bavzd1IGuI7HfdKLAsFWHmr1RxBZO/21KXt060jbI=";
-   npmWorkspace = "packages/pyright";
- 
-   preBuild = ''
+Since you're adding a trade-off/recommendation at the end, no need to duplicate it. Putting the conclusion up front is also more than slightly confusing because it's unclear why it's preferrable. At the very least I'd rather have it say
+
+```suggestion
+
+      `lazy = true` is a preferable choice in principle, but requires extra effort if the option value is used as a whole (e.g. `attrNames` or `toJSON`).
+```
+
+because it's not clear at this point what you may mean by "in aggregate" -- that only gets somewhat transparent by mentioning those details about mutual access etc.

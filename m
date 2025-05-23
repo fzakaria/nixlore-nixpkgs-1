@@ -1,27 +1,29 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
-Date: Fri, 23 May 2025 18:47:47 +0000
-Message-ID: <409743.rc2105235416@nixpkgs.nixlore.dev>
-In-Reply-To: <409743.rc2102370482@nixpkgs.nixlore.dev>
-References: <409743@nixpkgs.nixlore.dev> <409743.rc2102370482@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: failure to launch
+Date: Fri, 23 May 2025 19:07:35 +0000
+Message-ID: <410022.c2905517592@nixpkgs.nixlore.dev>
+In-Reply-To: <410022@nixpkgs.nixlore.dev>
+References: <410022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#discussion_r2105235416
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410022#issuecomment-2905517592
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
-> @@ -72,19 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        arrow-glib
->        c-ares
-> -      # Needed by rdkafka.
-> -      curl
->        jemalloc
->        libbacktrace
-> -      libnghttp2
-> +      libnghttp2.dev
+> Seems like this is [actually a chromium bug](https://github.com/electron/electron/issues/32760#issuecomment-2750550343). Could you try using an older version like so?
+> 
+> { pkgs, ... }:
+> 
+> {
+>   environment.systemPackages = [
+>     (pkgs.vesktop.override { electron = pkgs.electron_34; })
+>   ];  
+> }
+> 
+> `electron_36` (soon to be the default?) may also work
+> 
+> Alternatively, it seems this problem stems from hardware acceleration, so disabling that (in Vesktop's settings. It won't respect normal Electron/Chromium flags) might fix it
 
-Should we just swap to `nghttp2.dev`?
+This didn't work, but what worked was deleting the `~/.config/vesktop` folder.

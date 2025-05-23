@@ -1,52 +1,28 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.21.0 -> 1.21.1
-Date: Fri, 23 May 2025 20:54:54 +0000
-Message-ID: <410311.patch.56cc6915b76b@nixpkgs.nixlore.dev>
-In-Reply-To: <410311@nixpkgs.nixlore.dev>
-References: <410311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: fix missing dependency for SOCKS support
+Date: Fri, 23 May 2025 20:55:11 +0000
+Message-ID: <410260.c2905791261@nixpkgs.nixlore.dev>
+In-Reply-To: <410260@nixpkgs.nixlore.dev>
+References: <410260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410311/commits/56cc6915b76bfd4afbd2742f4666d7f86591a1dc
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410260#issuecomment-2905791261
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/consul/compare/refs/tags/v1.21.0...refs/tags/v1.21.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/hashicorp/consul/releases/tag/v1.21.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410260`
+Commit: `09ae6dfdd5994c694a8f40e7a199e9092abd9cf9`
+
 ---
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index 674a6c6eb5c4..e6c24dbd212a 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-KNBsOKd+GzxhmvM2aItnoYpob8cZ7Wzjp1fi7IRlLnk=";
-+    hash = "sha256-bkBjKvSJapkiqCKENR+mG3sWYTBUZf9klw2UHqgccdc=";
-   };
- 
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-l0fhZVsaoQnKVN2/3ioS/T7YSNTarOy84PxZ9Xx40t4=";
-+  vendorHash = "sha256-06tLz04hFZ2HqpetKMRfFY2JJI4TgedzKYpwcVbemfU=";
- 
-   doCheck = false;
- 
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

@@ -1,39 +1,116 @@
 From: "palumbou" <palumbo.u+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] catppuccin-plymouth: fix formatting using nixpkgs-fmt and statix
-Date: Fri, 23 May 2025 03:21:05 +0000
-Message-ID: <410015.patch.f8356eef665a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] catppuccin-plymouth: fix formatting using "nix fmt" as written in the CONTRIBUTING.md documentation
+Date: Fri, 23 May 2025 03:21:06 +0000
+Message-ID: <410015.patch.ad30ac89b64e@nixpkgs.nixlore.dev>
 In-Reply-To: <410015@nixpkgs.nixlore.dev>
 References: <410015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410015/commits/f8356eef665a22ce29d08edb4a6d281011f19940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410015/commits/ad30ac89b64edd9deea9ff0544b0d005f0a1920c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 203e62674242242dca4c1504f5cbc10d1edc904d)
+(cherry picked from commit def8389c97748118172e7d273fcba8c2e00c2178)
 ---
- pkgs/by-name/ca/catppuccin-plymouth/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../ca/catppuccin-plymouth/package.nix        | 85 +++++++++----------
+ 1 file changed, 42 insertions(+), 43 deletions(-)
 
 diff --git a/pkgs/by-name/ca/catppuccin-plymouth/package.nix b/pkgs/by-name/ca/catppuccin-plymouth/package.nix
-index 1cfd20d9dcbe..77b52ef5970d 100644
+index 77b52ef5970d..590c55241455 100644
 --- a/pkgs/by-name/ca/catppuccin-plymouth/package.nix
 +++ b/pkgs/by-name/ca/catppuccin-plymouth/package.nix
 @@ -1,9 +1,9 @@
--{
--  stdenvNoCC,
--  lib,
--  fetchFromGitHub,
--  unstableGitUpdater,
--  variant ? "macchiato",
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+, unstableGitUpdater
-+, variant ? "macchiato"
-+,
+-{ stdenvNoCC
+-, lib
+-, fetchFromGitHub
+-, unstableGitUpdater
+-, variant ? "macchiato"
+-,
++{
++  stdenvNoCC,
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  variant ? "macchiato",
  }:
  
  let
+@@ -17,40 +17,39 @@ let
+ in
+ assert lib.assertOneOf "${pname}: color variant" variant validVariants;
+ 
+-stdenvNoCC.mkDerivation
+-  (finalAttrs: {
+-    inherit pname;
+-    version = "0-unstable-2024-10-19";
+-
+-    src = fetchFromGitHub {
+-      owner = "catppuccin";
+-      repo = "plymouth";
+-      rev = "e0f58d6fcf3dbc2d35dfc4fec394217fbfa92666";
+-      hash = "sha256-He6ER1QNrJCUthFoBBGHBINouW/tozxQy3R79F5tsuo=";
+-    };
+-
+-    sourceRoot = "${finalAttrs.src.name}/themes/catppuccin-${variant}";
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' catppuccin-${variant}.plymouth
+-      mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
+-      cp * $out/share/plymouth/themes/catppuccin-${variant}
+-
+-      runHook postInstall
+-    '';
+-
+-    passthru.updateScript = unstableGitUpdater { };
+-
+-    meta = {
+-      description = "Soothing pastel theme for Plymouth";
+-      homepage = "https://github.com/catppuccin/plymouth";
+-      license = lib.licenses.mit;
+-      platforms = lib.platforms.linux;
+-      maintainers = with lib.maintainers; [
+-        johnrtitor
+-        spectre256
+-      ];
+-    };
+-  })
++stdenvNoCC.mkDerivation (finalAttrs: {
++  inherit pname;
++  version = "0-unstable-2024-10-19";
++
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "plymouth";
++    rev = "e0f58d6fcf3dbc2d35dfc4fec394217fbfa92666";
++    hash = "sha256-He6ER1QNrJCUthFoBBGHBINouW/tozxQy3R79F5tsuo=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/themes/catppuccin-${variant}";
++
++  installPhase = ''
++    runHook preInstall
++
++    sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' catppuccin-${variant}.plymouth
++    mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
++    cp * $out/share/plymouth/themes/catppuccin-${variant}
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Soothing pastel theme for Plymouth";
++    homepage = "https://github.com/catppuccin/plymouth";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      johnrtitor
++      spectre256
++    ];
++  };
++})

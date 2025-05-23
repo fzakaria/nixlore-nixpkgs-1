@@ -1,82 +1,56 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] pkgs/top-level/all-packages.nix: add ccCross & ccCrossChooser
-Date: Fri, 23 May 2025 06:52:58 +0000
-Message-ID: <410056.patch.016bb55b4bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] pkgs/top-level/all-packages.nix: make bintools-unwrapped into bintoolsChooser
+Date: Fri, 23 May 2025 06:52:59 +0000
+Message-ID: <410056.patch.52f7c7e373e2@nixpkgs.nixlore.dev>
 In-Reply-To: <410056@nixpkgs.nixlore.dev>
 References: <410056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/016bb55b4bf69ee37f5272180870d35f4b1c8588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/52f7c7e373e2b48d2314958aa297dc9a7cc2eeb3
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/cross/default.nix   |  8 +-------
- pkgs/top-level/all-packages.nix | 32 ++++++++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index 69ea14be5c83..cb9d9e7f9b3b 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -118,14 +118,8 @@ lib.init bootStages
-                 throw "no C compiler provided for this platform"
-               else if crossSystem.isDarwin then
-                 buildPackages.llvmPackages.libcxxClang
--              else if crossSystem.useLLVM or false then
--                buildPackages.llvmPackages.clang
--              else if crossSystem.useZig or false then
--                buildPackages.zig.cc
--              else if crossSystem.useArocc or false then
--                buildPackages.arocc
-               else
--                buildPackages.gcc;
-+                buildPackages.ccCross;
- 
-           };
-         in
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 863a571655fe..8a55e8f024c3 100644
+index 8a55e8f024c3..c567b9710f96 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8269,6 +8269,38 @@ with pkgs;
-           "libgcc"
-       );
- 
-+  # We can choose:
-+  ccCrossChooser =
+@@ -7025,20 +7025,24 @@ with pkgs;
+   #
+   # In other words, try to only use this in wrappers, and only use those
+   # wrappers from the next stage.
+-  bintools-unwrapped =
+-    let
+-      inherit (stdenv.targetPlatform) linker;
+-    in
+-    if linker == "lld" then
++
++  bintoolsChooser =
 +    name:
 +    if name == null then
 +      null
-+    else if name == "gcc" then
-+      gcc
-+    else if name == "clang" then
-+      llvmPackages.clang
-+    else if name == "arocc" then
-+      arocc
-+    else if name == "zig" then
-+      zig.cc
-+    else
-+      throw "Unknown CC ${name}";
++    else if name == "lld" then
+       llvmPackages.bintools-unwrapped
+-    else if linker == "cctools" then
++    else if name == "cctools" then
+       darwin.binutils-unwrapped
+-    else if linker == "bfd" then
++    else if name == "bfd" then
+       binutils-unwrapped
+-    else if linker == "gold" then
++    else if name == "gold" then
+       binutils-unwrapped.override { enableGoldDefault = true; }
+     else
+-      null;
++      throw "Unknown linker/bintools ${name}";
 +
-+  ccCross =
-+    if stdenv.targetPlatform == stdenv.buildPlatform then
-+      null
-+    else
-+      # TODO: use cc when https://github.com/NixOS/nixpkgs/pull/365057 is merged
-+      ccCrossChooser (
-+        if stdenv.targetPlatform.useLLVM or stdenv.targetPlatform.isDarwin then
-+          "clang"
-+        else if stdenv.targetPlatform.useArocc or false then
-+          "arocc"
-+        else if stdenv.targetPlatform.useZig or false then
-+          "zig"
-+        else
-+          "gcc"
-+      );
++  bintools-unwrapped = bintoolsChooser stdenv.targetPlatform.linker;
 +
-   # We can choose:
-   libcCrossChooser =
-     name:
+   bintoolsNoLibc = wrapBintoolsWith {
+     bintools = bintools-unwrapped;
+     libc = preLibcCrossHeaders;

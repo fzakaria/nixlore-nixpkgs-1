@@ -1,27 +1,22 @@
-From: "cameronyule" <cameronyule@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.mlx: 0.21.1 -> 0.26.3
-Date: Fri, 23 May 2025 16:15:22 +0000
-Message-ID: <410209.c2904998119@nixpkgs.nixlore.dev>
-In-Reply-To: <410209@nixpkgs.nixlore.dev>
-References: <410209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-render-docs: make error message on broken redirects less verbose
+Date: Fri, 23 May 2025 16:15:48 +0000
+Message-ID: <410219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410209#issuecomment-2904998119
-X-GitHub-Login: cameronyule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410219
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `nixpkgs-review` result
+thanks @roberth for fostering complaint-driven development
 
-Generated using [nixpkgs-review](https://github.com/Mic92/nixpkgs-review).
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-### `aarch64-darwin`
-
-✅ 4 packages built:
-python312Packages.mlx
-python312Packages.mlx.dist
-python313Packages.mlx
-python313Packages.mlx.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/410219
+base-commit: 766a203ac71765eb2604b7c13327b300e0cac601

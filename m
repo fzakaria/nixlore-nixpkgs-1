@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.1 -> 0.95.3
-Date: Fri, 23 May 2025 12:42:32 +0000
-Message-ID: <409436.closed.1748004152@nixpkgs.nixlore.dev>
-In-Reply-To: <409436@nixpkgs.nixlore.dev>
-References: <409436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deutex: init at 5.2.3
+Date: Fri, 23 May 2025 12:44:16 +0000
+Message-ID: <409483.c2904303269@nixpkgs.nixlore.dev>
+In-Reply-To: <409483@nixpkgs.nixlore.dev>
+References: <409483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409436
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409483#issuecomment-2904303269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Git push to origin failed for release-24.11 with exitcode 1

@@ -1,29 +1,15 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.15.1 -> 0.16
-Date: Fri, 23 May 2025 07:16:50 +0000
-Message-ID: <409893.c2903503061@nixpkgs.nixlore.dev>
-In-Reply-To: <409893@nixpkgs.nixlore.dev>
-References: <409893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nwg-dock-hyprland: 0.4.5 -> 0.4.6
+Date: Fri, 23 May 2025 07:17:45 +0000
+Message-ID: <409993.merged.1747984665@nixpkgs.nixlore.dev>
+In-Reply-To: <409993@nixpkgs.nixlore.dev>
+References: <409993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409893#issuecomment-2903503061
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409993
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409893`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
+Merged into release-25.05 as 955de76601e072d8caa0095fe66cef8c7b013706.

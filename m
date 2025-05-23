@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.12.0 -> 4.13.0
-Date: Fri, 23 May 2025 19:50:49 +0000
-Message-ID: <409268.merged.1748029849@nixpkgs.nixlore.dev>
-In-Reply-To: <409268@nixpkgs.nixlore.dev>
-References: <409268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mendeley: 2.132.1 -> 2.134.0
+Date: Fri, 23 May 2025 19:53:34 +0000
+Message-ID: <409450.r2865559679@nixpkgs.nixlore.dev>
+In-Reply-To: <409450@nixpkgs.nixlore.dev>
+References: <409450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409268
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409450#pullrequestreview-2865559679
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df4e885a2cbc70e5c4102c87623a2696a143c924.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

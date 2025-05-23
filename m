@@ -1,55 +1,63 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.spherogram: init at 2.3
-Date: Fri, 23 May 2025 00:13:26 +0000
-Message-ID: <409968.patch.3913817c5c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.snappy: init at 3.2
+Date: Fri, 23 May 2025 00:13:27 +0000
+Message-ID: <409968.patch.a53f10aacca9@nixpkgs.nixlore.dev>
 In-Reply-To: <409968@nixpkgs.nixlore.dev>
 References: <409968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/3913817c5c3a4de6a6d6233c408bb11d0ad93f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/a53f10aacca9db06bae45a25df9b0020763527b4
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spherogram/default.nix     | 49 +++++++++++++++++++
+ .../python-modules/snappy/default.nix         | 86 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/spherogram/default.nix
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snappy/default.nix
 
-diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
+diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
 new file mode 100644
-index 000000000000..8101f434bacf
+index 000000000000..567a22a66126
 --- /dev/null
-+++ b/pkgs/development/python-modules/spherogram/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/snappy/default.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  cython,
-+  networkx,
-+  decorator,
-+  knot-floer-homology,
-+  snappy-manifolds,
 +  snappy-15-knots,
++  cypari,
++  fxrays,
++  ipython,
++  low-index,
++  packaging,
++  pickleshare,
++  plink,
++  pypng,
++  pyx,
++  spherogram,
++  tkinter-gl,
++  libGL,
++  libX11,
 +  include15CrossingKnots ? true,
 +}:
 +
-+buildPythonPackage {
-+  pname = "spherogram";
-+  version = "2.3";
++buildPythonPackage rec {
++  pname = "snappy";
++  version = "3.2";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "spherogram";
-+    # release of version 2.3
-+    rev = "8355b4087dfd211612d900ec990c28724115f124";
-+    hash = "sha256-uqc+3xS4xulXR0tZlNuyC5Zz5OztR6c4PZWpsvU+4Pw=";
++    repo = "SnapPy";
++    tag = "${version}_as_released";
++    hash = "sha256:0njfy1q0s5wx5hhllgibqvdgjp1asfhx72dz61rbxc234nxz20r3";
 +  };
 +
 +  build-system = [
@@ -57,32 +65,61 @@ index 000000000000..8101f434bacf
 +    cython
 +  ];
 +
++  buildInputs = [
++    libGL
++    libX11
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "/usr/include/GL" "${libGL.dev}/include/GL"
++  '';
++
++  preBuild = ''
++    export SNAPPY_ALWAYS_BUILD_CYOPENGL="True"
++    export NIX_CFLAGS_COMPILE="-I${libGL.dev}/include -I${libX11.dev}/include"
++  '';
++
++  postInstall = ''
++    cp -r $PWD/freedesktop/share $out/
++    substituteInPlace $out/share/applications/snappy.desktop \
++      --replace "Exec=/usr/bin/env python3 -m snappy.app" "Exec=$out/bin/SnapPy"
++  '';
++
 +  dependencies = [
-+    networkx
-+    decorator
-+    snappy-manifolds
-+    knot-floer-homology
++    cypari
++    fxrays
++    ipython
++    low-index
++    packaging
++    pickleshare
++    plink
++    pypng
++    pyx
++    spherogram
++    tkinter-gl
 +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
 +
-+  pythonImportsCheck = [ "spherogram" ];
++  pythonImportsCheck = [ "snappy" ];
 +
 +  meta = with lib; {
-+    description = "Spherical diagrams for 3-manifold topology";
-+    homepage = "https://snappy.computop.org/spherogram.html";
++    description = "A program for studying the topology and geometry of 3-manifolds, with a focus on hyperbolic structures.";
++    homepage = "https://snappy.computop.org";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ noiioiu ];
++    platforms = with platforms; linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c502b3f05968..75d6efd260d9 100644
+index 75d6efd260d9..db54fd9f4b0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16362,6 +16362,8 @@ self: super: with self; {
+@@ -16192,6 +16192,8 @@ self: super: with self; {
  
-   spglib = callPackage ../development/python-modules/spglib { };
+   snapcast = callPackage ../development/python-modules/snapcast { };
  
-+  spherogram = callPackage ../development/python-modules/spherogram { };
++  snappy = callPackage ../development/python-modules/snappy { };
 +
-   sphfile = callPackage ../development/python-modules/sphfile { };
+   snappy-15-knots = callPackage ../development/python-modules/snappy-15-knots { };
  
-   sphinx = callPackage ../development/python-modules/sphinx { };
+   snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };

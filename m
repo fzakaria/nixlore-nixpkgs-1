@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire.doc: does not deterministically create links in API docs
-Date: Thu, 27 Mar 2025 09:37:56 +0000
-Message-ID: <290896.closed.1743068276@nixpkgs.nixlore.dev>
-In-Reply-To: <290896@nixpkgs.nixlore.dev>
-References: <290896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdriverio: init at 8.32.2
+Date: Fri, 23 May 2025 12:56:14 +0000
+Message-ID: <290867.closed.1748004974@nixpkgs.nixlore.dev>
+In-Reply-To: <290867@nixpkgs.nixlore.dev>
+References: <290867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290896
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290867
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

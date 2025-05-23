@@ -1,12 +1,12 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Fri, 23 May 2025 10:48:07 +0000
-Message-ID: <394871.rc2104331406@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 10:48:57 +0000
+Message-ID: <394871.rc2104332689@nixpkgs.nixlore.dev>
 In-Reply-To: <394871.patch.b1b41e622519@nixpkgs.nixlore.dev>
 References: <394871@nixpkgs.nixlore.dev> <394871.patch.b1b41e622519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2104331406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2104332689
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ka/kaminpar/package.nix b/pkgs/by-name/ka/kaminpar/package.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +    (lib.cmakeBool "KAMINPAR_BUILD_WITH_MTUNE_NATIVE" false)
-> +    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-> +    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KASSERT" "${kassert-src}")
-> +    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KAGEN" "${kagen-src}")
-> +    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${google-test-src}")
 > +  ];
 > +
 > +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Parallel heuristic solver for the balanced k-way graph partitioning problem";
+> +    homepage = "https://github.com/KaHIP/KaMinPar";
+> +    changelog = "https://github.com/KaHIP/KaMinPar/releases/tag/v${finalAttrs.version}";
 
-common nix-update-script is not needed.
+use ${finalAttrs.src.tag} in replace of v${finalAttrs.version}

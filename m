@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: typos in rl-2505
-Date: Fri, 23 May 2025 12:45:55 +0000
-Message-ID: <398712.closed.1748004355@nixpkgs.nixlore.dev>
-In-Reply-To: <398712@nixpkgs.nixlore.dev>
-References: <398712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: enable frame pointers by default.
+Date: Fri, 23 May 2025 22:16:35 +0000
+Message-ID: <399014.c2905929149@nixpkgs.nixlore.dev>
+In-Reply-To: <399014@nixpkgs.nixlore.dev>
+References: <399014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398712
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399014#issuecomment-2905929149
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+With 25.05 out the door, it seems we have a nice opportunity to make 25.11 profileable ;-) !

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 5.2.0 -> 5.3.0
-Date: Fri, 23 May 2025 19:56:45 +0000
-Message-ID: <409449.merged.1748030205@nixpkgs.nixlore.dev>
-In-Reply-To: <409449@nixpkgs.nixlore.dev>
-References: <409449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20250519 -> 1.0.2.20250521
+Date: Fri, 23 May 2025 19:57:02 +0000
+Message-ID: <409368.merged.1748030222@nixpkgs.nixlore.dev>
+In-Reply-To: <409368@nixpkgs.nixlore.dev>
+References: <409368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409449
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b2f4d06c13a78cc0455de5a03de8cb35dbd2a5.
+Merged into master as 3e2dcd86e092f127fe62e109a865b342192605bc.

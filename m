@@ -1,16 +1,27 @@
-From: "vkravets" <vkravets@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Branch `nixpkgs-25.05-darwin` use 25.11 version while build
-Date: Fri, 23 May 2025 11:26:42 +0000
-Message-ID: <409677.c2904122083@nixpkgs.nixlore.dev>
-In-Reply-To: <409677@nixpkgs.nixlore.dev>
-References: <409677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.snappy: init at 3.2
+Date: Fri, 23 May 2025 11:45:44 +0000
+Message-ID: <409968.rc2104420836@nixpkgs.nixlore.dev>
+In-Reply-To: <409968.patch.1e97453ed0ab@nixpkgs.nixlore.dev>
+References: <409968@nixpkgs.nixlore.dev> <409968.patch.1e97453ed0ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409677#issuecomment-2904122083
-X-GitHub-Login: vkravets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968#discussion_r2104420836
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologise this defenetly was the issue with nix-darwin, not nix-pkgs...
-I've found the roor couse of it https://github.com/nix-darwin/nix-darwin/issues/1284
+> diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "tkinter-gl";
+> +  version = "1.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.11";
+> +
+> +  src = fetchPypi {
+
+`fetchFromGitHub` is preferred

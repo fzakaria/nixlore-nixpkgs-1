@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] qmk: add bootloadhid as a propagatedBuildInput for hardware support
-Date: Fri, 23 May 2025 12:45:42 +0000
-Message-ID: <410146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmk: add bootloadhid as a propagatedBuildInput to support flashing more hardware
+Date: Fri, 23 May 2025 12:45:43 +0000
+Message-ID: <410146.patch.f4e76817336c@nixpkgs.nixlore.dev>
+In-Reply-To: <410146@nixpkgs.nixlore.dev>
+References: <410146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410146/commits/f4e76817336c180a6d86b90f4e9601276e59839c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #409805.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6fb834fb3c13efa4ffb5dbada174f1da1b195653)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410146
-base-commit: c62beb4f38abbce39acd529223a9bb11fe46210f
+ pkgs/by-name/qm/qmk/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/qm/qmk/package.nix b/pkgs/by-name/qm/qmk/package.nix
+index a249f661a993..987acd399487 100644
+--- a/pkgs/by-name/qm/qmk/package.nix
++++ b/pkgs/by-name/qm/qmk/package.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   pkgsCross,
+   avrdude,
++  bootloadhid,
+   dfu-programmer,
+   dfu-util,
+   wb32-dfu-updater,
+@@ -42,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
+     ++ [
+       # Binaries need to be in the path so this is in propagatedBuildInputs
+       avrdude
++      bootloadhid
+       dfu-programmer
+       dfu-util
+       wb32-dfu-updater

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] fractal: 11 -> 11.1
-Date: Fri, 23 May 2025 07:40:34 +0000
-Message-ID: <409826.merged.1747986034@nixpkgs.nixlore.dev>
-In-Reply-To: <409826@nixpkgs.nixlore.dev>
-References: <409826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.10.5 -> 4.11.0
+Date: Fri, 23 May 2025 07:42:02 +0000
+Message-ID: <409916.r2863516373@nixpkgs.nixlore.dev>
+In-Reply-To: <409916@nixpkgs.nixlore.dev>
+References: <409916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409826
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409916#pullrequestreview-2863516373
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5518e8787bdede5252c7dbc2c6702b7cd3c297a3.
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>

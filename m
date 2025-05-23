@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstation: 0.4.3 -> 0.5.0
-Date: Fri, 23 May 2025 19:31:11 +0000
-Message-ID: <410271.c2905587147@nixpkgs.nixlore.dev>
-In-Reply-To: <410271@nixpkgs.nixlore.dev>
-References: <410271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "sdl3: reenable OpenGL on darwin"
+Date: Fri, 23 May 2025 19:32:07 +0000
+Message-ID: <410252.merged.1748028727@nixpkgs.nixlore.dev>
+In-Reply-To: <410252@nixpkgs.nixlore.dev>
+References: <410252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410271#issuecomment-2905587147
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410252
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into staging as fc13d16b9d0bb3f61ca52aaf45d315647aff6cb3.

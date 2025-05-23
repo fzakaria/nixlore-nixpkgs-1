@@ -1,22 +1,20 @@
-From: "LaPingvino" <LaPingvino@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] dolt-workbench: init at 0.3.20
-Date: Fri, 23 May 2025 16:54:54 +0000
-Message-ID: <410230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cfn-changeset-viewer: init at 0.1.0
+Date: Fri, 23 May 2025 16:56:04 +0000
+Message-ID: <410231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410230
-X-GitHub-Login: LaPingvino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410231
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Adding a package for Dolt Workbench following the first experimental Linux release. It uses the officially provided Appimage for this. Dolt is already provided and is a git-style versioned database system with MySQL compatible interaction.
 
 ## Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
-  - [ ] aarch64-linux (exists but is a different appimage)
+  - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
@@ -34,7 +32,7 @@ Adding a package for Dolt Workbench following the first experimental Linux relea
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -44,5 +42,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410230
-base-commit: 063f43f2dbdef86376cc29ad646c45c46e93234c
+GitHub: https://github.com/NixOS/nixpkgs/pull/410231
+base-commit: b14fa7d0b838c72639eeb3d41b52f297ef8773ea

@@ -1,17 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tree-sitter v0.25.3 (with `webUISupport` enabled)
-Date: Fri, 23 May 2025 00:37:53 +0000
-Message-ID: <409511.c2902951577@nixpkgs.nixlore.dev>
-In-Reply-To: <409511@nixpkgs.nixlore.dev>
-References: <409511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
+Date: Fri, 23 May 2025 02:32:50 +0000
+Message-ID: <409262.rc2103684450@nixpkgs.nixlore.dev>
+In-Reply-To: <409262.patch.e340fef5de52@nixpkgs.nixlore.dev>
+References: <409262@nixpkgs.nixlore.dev> <409262.patch.e340fef5de52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409511#issuecomment-2902951577
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2103684450
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it seems that the `EM_CACHE` environment variable isn't applying?
+> diff --git a/pkgs/by-name/la/lan-mouse/package.nix b/pkgs/by-name/la/lan-mouse/package.nix
+> @@ -45,11 +46,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  postInstall = ''
+> +    wrapProgram $out/bin/lan-mouse \
+> +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+> +
+> +    install -Dm444 de.feschber.LanMouse.desktop -t $out/share/applications
+> +    install -Dm444 lan-mouse-gtk/resources/de.feschber.LanMouse.svg -t $out/share/icons/hicolor/scalable/apps
+> +  '';
+> +
 
-https://github.com/emscripten-core/emscripten/blob/ad45783681d2d6d665cc6f05abaf4ce44a378e2a/docs/emcc.txt#L471-L473
+Still don't know what it is trying to achieve. Maybe add a comment.

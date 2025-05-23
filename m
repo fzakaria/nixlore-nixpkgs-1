@@ -1,41 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotslash: 0.5.2 -> 0.5.3
-Date: Fri, 23 May 2025 14:19:05 +0000
-Message-ID: <410181.patch.e03ac54c95d3@nixpkgs.nixlore.dev>
-In-Reply-To: <410181@nixpkgs.nixlore.dev>
-References: <410181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdfried: init at 0.12.1
+Date: Fri, 23 May 2025 14:19:12 +0000
+Message-ID: <410180.rc2104700496@nixpkgs.nixlore.dev>
+In-Reply-To: <410180.patch.e0d3828e91f7@nixpkgs.nixlore.dev>
+References: <410180@nixpkgs.nixlore.dev> <410180.patch.e0d3828e91f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410181/commits/e03ac54c95d3857e4fff130c93d9bf5f5636bbbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410180#discussion_r2104700496
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotslash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      command = "mdfried --version";
+> +    };
+> +  };
+> +
+> +  meta = {
+> +    description = "A markdown viewer TUI for the terminal, with big text and image rendering";
+> +    homepage = "https://github.com/benjajaja/mdfried";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/do/dotslash/package.nix b/pkgs/by-name/do/dotslash/package.nix
-index 4b1f8c21e26d..cabf25500197 100644
---- a/pkgs/by-name/do/dotslash/package.nix
-+++ b/pkgs/by-name/do/dotslash/package.nix
-@@ -9,15 +9,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotslash";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-Djoi3x6FZZORnnE5Ly8VibfdzVNPef45JvL83fAJqAQ=";
-+    hash = "sha256-csggbV5IyO9TlhN8S/E3LRfqqFJvj4cshByC6S7qpDk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-PLiVHq5GrCf/C8AxZyKmWPr47PvU6HxpBad8dxJXhHs=";
-+  cargoHash = "sha256-FyFrKaV5itdr0HtE5Ize21mwCwHRTzmIt+kmB972s9M=";
-   doCheck = false; # http tests
- 
-   passthru = {
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
+
+https://github.com/benjajaja/mdfried/blob/d552cbaa4ba6b73091871b549fbc5b39552ec95f/Cargo.toml#L13
+
+`gpl3` is deprecated in favor of `gpl3Only` or `gpl3Plus`

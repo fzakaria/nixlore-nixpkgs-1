@@ -1,75 +1,48 @@
-From: "Alex James" <git@alextjam.es>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerd-font-patcher: update patches for 3.4.0
-Date: Fri, 23 May 2025 19:01:30 +0000
-Message-ID: <410263.patch.89cba0436971@nixpkgs.nixlore.dev>
-In-Reply-To: <410263@nixpkgs.nixlore.dev>
-References: <410263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-discord-presence: init at 0.8.0
+Date: Fri, 23 May 2025 19:02:01 +0000
+Message-ID: <410264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410263/commits/89cba0436971a7ee587b77f6b938d5ae6094a893
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410264
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the commits included in 3.4.0 [1] broke the patch to update the
-path to the glyphs directory [2]. Replace the `postPatch` hook with an
-explicit patch to update the paths in the font-patcher script.
+Supersedes #398012, instead inits at 0.8.0 and adds nix-update-script.
 
-[1]: https://github.com/ryanoasis/nerd-fonts/commit/34a14990b042c90b3ff90871bc1d3f3978130acc
-[2]: https://github.com/NixOS/nixpkgs/pull/409580#issuecomment-2903671914
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ne/nerd-font-patcher/package.nix | 10 +++------
- .../ne/nerd-font-patcher/use-nix-paths.patch  | 22 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/ne/nerd-font-patcher/use-nix-paths.patch
 
-diff --git a/pkgs/by-name/ne/nerd-font-patcher/package.nix b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-index bb66a717bda7..44b1f3136fe8 100644
---- a/pkgs/by-name/ne/nerd-font-patcher/package.nix
-+++ b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-@@ -18,13 +18,9 @@ python3Packages.buildPythonApplication rec {
- 
-   format = "other";
- 
--  postPatch = ''
--    sed -i font-patcher \
--      -e 's,__dir__ + "/src,"'$out'/share/,'
--    sed -i font-patcher \
--      -e  's,/bin/scripts/name_parser,/../lib/name_parser,'
--  '';
--  # Note: we cannot use $out for second substitution
-+  patches = [
-+    ./use-nix-paths.patch
-+  ];
- 
-   dontBuild = true;
- 
-diff --git a/pkgs/by-name/ne/nerd-font-patcher/use-nix-paths.patch b/pkgs/by-name/ne/nerd-font-patcher/use-nix-paths.patch
-new file mode 100644
-index 000000000000..02fb78916a9b
---- /dev/null
-+++ b/pkgs/by-name/ne/nerd-font-patcher/use-nix-paths.patch
-@@ -0,0 +1,22 @@
-+diff --git a/font-patcher b/font-patcher
-+index c48039f2c..e776adfbc 100755
-+--- a/font-patcher
-++++ b/font-patcher
-+@@ -38,7 +38,7 @@ except ImportError:
-+         )
-+     )
-+ 
-+-sys.path.insert(0, os.path.join(os.path.abspath(os.path.dirname(sys.argv[0])), 'bin', 'scripts', 'name_parser'))
-++sys.path.insert(0, os.path.join(os.path.abspath(os.path.dirname(sys.argv[0])), '..', 'lib', 'name_parser'))
-+ try:
-+     from FontnameParser import FontnameParser
-+     from FontnameTools import FontnameTools
-+@@ -2075,7 +2075,7 @@ def setup_arguments():
-+     expert_group.add_argument('--configfile',                              dest='configfile',       default=False, type=str,            help='Specify a file path for configuration file (see sample: src/config.sample.cfg)')
-+     expert_group.add_argument('--custom',                                  dest='custom',           default=False, type=str,            help='Specify a custom symbol font, all glyphs will be copied; absolute path suggested')
-+     expert_group.add_argument('--dry',                                     dest='dry_run',          default=False, action='store_true', help='Do neither patch nor store the font, to check naming')
-+-    expert_group.add_argument('--glyphdir',                                dest='glyphdir',         default=__dir__ + "/src/glyphs/", type=str, help='Path to glyphs to be used for patching')
-++    expert_group.add_argument('--glyphdir',                                dest='glyphdir',         default=__dir__ + "/../share/glyphs/", type=str, help='Path to glyphs to be used for patching')
-+     expert_group.add_argument('--has-no-italic',                           dest='noitalic',         default=False, action='store_true', help='Font family does not have Italic (but Oblique), to help create correct RIBBI set')
-+     expert_group.add_argument('--metrics',                                 dest='metrics',          default=None, choices=get_metrics_names(), help='Select vertical metrics source (for problematic cases)')
-+     expert_group.add_argument('--name',                                    dest='force_name',       default=None, type=str,             help='Specify naming source (\'full\', \'postscript\', \'filename\', or concrete free name-string)')
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410264
+base-commit: 8c727b29865c9bcfd1ef46b5c8c4fe760ea8f49b

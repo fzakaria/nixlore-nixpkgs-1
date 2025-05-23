@@ -1,59 +1,20 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] neovim-gtk: use `finalAttrs`, remove `with lib`
-Date: Fri, 23 May 2025 12:16:51 +0000
-Message-ID: <410134.patch.c7cd3d76b4c9@nixpkgs.nixlore.dev>
-In-Reply-To: <410134@nixpkgs.nixlore.dev>
-References: <410134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ext4magic: add patch to fix segfault
+Date: Fri, 23 May 2025 12:17:49 +0000
+Message-ID: <410135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410134/commits/c7cd3d76b4c95939f7e15f980a0671a397c498f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410135
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d88309158fbf0bf2d13bec68e9e54f7d5b7fedbd)
----
- pkgs/by-name/ne/neovim-gtk/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #408805.
 
-diff --git a/pkgs/by-name/ne/neovim-gtk/package.nix b/pkgs/by-name/ne/neovim-gtk/package.nix
-index 44ec67d0fb25..d1483fc8e71a 100644
---- a/pkgs/by-name/ne/neovim-gtk/package.nix
-+++ b/pkgs/by-name/ne/neovim-gtk/package.nix
-@@ -10,14 +10,14 @@
-   vte-gtk4,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "neovim-gtk";
-   version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Lyude";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "neovim-gtk";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-inva7pYwOw3bXvFeKZ4aKSQ65iCat5HxM+NME8jN4/I=";
-   };
- 
-@@ -42,11 +42,13 @@ rustPlatform.buildRustPackage rec {
-     make PREFIX=$out install-resources
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Gtk ui for neovim";
-     homepage = "https://github.com/Lyude/neovim-gtk";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ aleksana ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      aleksana
-+    ];
-     mainProgram = "nvim-gtk";
-   };
--}
-+})
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410135
+base-commit: 529318cbb6be66b6903abbd33b97cedef3bb5172

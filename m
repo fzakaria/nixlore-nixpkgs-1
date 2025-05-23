@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ext4magic: add patch to fix segfault
-Date: Fri, 23 May 2025 12:17:49 +0000
-Message-ID: <410135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ext4magic: add patch to fix segfault
+Date: Fri, 23 May 2025 12:17:50 +0000
+Message-ID: <410135.patch.10d9ee0a6296@nixpkgs.nixlore.dev>
+In-Reply-To: <410135@nixpkgs.nixlore.dev>
+References: <410135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410135/commits/10d9ee0a629684ecc5b6e2954c957591d94d49f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #408805.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=854497
+(cherry picked from commit 704bda7d2028ecd4206472fb93b04932396b2c89)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410135
-base-commit: 529318cbb6be66b6903abbd33b97cedef3bb5172
+ pkgs/by-name/ex/ext4magic/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ex/ext4magic/package.nix b/pkgs/by-name/ex/ext4magic/package.nix
+index 0822231ffc36..16942d313983 100644
+--- a/pkgs/by-name/ex/ext4magic/package.nix
++++ b/pkgs/by-name/ex/ext4magic/package.nix
+@@ -22,9 +22,13 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       url = "https://sourceforge.net/p/ext4magic/tickets/10/attachment/ext4magic-0.3.2-i_dir_acl.patch";
+-      sha256 = "1accydd8kigid68yir2fbihm3r3x8ws3iyznp25snkx41w6y6x8c";
++      hash = "sha256-DHXjDQ+kT6uLuPb7ODRHfeRRYVxO5OiRafHFiVrzjKk=";
+     })
+     ./glibc-fix.patch
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext4magic/-/raw/0e52341dbe8681a6e1a59d902e5e33ec13be1cbe/debian/patches/fix-segfault-extent-free.patch";
++      hash = "sha256-MI363/E676E8ZH41k/XnQ2kdWzKAp5uQF/h2FN7X/x8=";
++    })
+   ];
+ 
+   buildInputs = [

@@ -1,31 +1,20 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove my gpg key
-Date: Fri, 23 May 2025 14:29:29 +0000
-Message-ID: <410188.patch.4339ad106f05@nixpkgs.nixlore.dev>
-In-Reply-To: <410188@nixpkgs.nixlore.dev>
-References: <410188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers: remove my gpg key
+Date: Fri, 23 May 2025 14:29:44 +0000
+Message-ID: <410189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410188/commits/4339ad106f05ac2a92ea7911bd52a548a6ad562a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410189
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75e677c32e01fb41d0128e4ff77c1d5bc1053ef1)
----
- maintainers/maintainer-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #409935.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1d3b785ca488..1eb0e9a79829 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6460,7 +6460,6 @@
-     email = "fedi.jamoussi@protonmail.ch";
-     github = "eljamm";
-     githubId = 83901271;
--    keys = [ { fingerprint = "FF59 E027 4EE2 E792 512B  BDC8 7630 FDF7 C8FB 1F3F"; } ];
-   };
-   elkowar = {
-     email = "thereal.elkowar@gmail.com";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410189
+base-commit: cf6267fb09266196d9be54a9ca8da766f53a651a

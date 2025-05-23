@@ -1,15 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proksi: 0.5.3-unstable-2025-05-12 -> 0.5.3-unstable-2025-05-19
-Date: Fri, 23 May 2025 14:22:26 +0000
-Message-ID: <410171.merged.1748010146@nixpkgs.nixlore.dev>
-In-Reply-To: <410171@nixpkgs.nixlore.dev>
-References: <410171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linuxPackages.openafs: Patch for Linux kernel 6.14
+Date: Fri, 23 May 2025 14:24:13 +0000
+Message-ID: <410182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410171
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6135f3a80210489a121f40851e0e237e1cd19a6b.
+Bot-based backport to `release-25.05`, triggered by a label in #393507.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410182
+base-commit: cf6267fb09266196d9be54a9ca8da766f53a651a

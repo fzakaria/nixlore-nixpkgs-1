@@ -1,43 +1,27 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.84.1 -> 2.84.2
-Date: Fri, 23 May 2025 13:29:03 +0000
-Message-ID: <410166.patch.7208740a433e@nixpkgs.nixlore.dev>
-In-Reply-To: <410166@nixpkgs.nixlore.dev>
-References: <410166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.s2: fix build
+Date: Fri, 23 May 2025 13:31:22 +0000
+Message-ID: <410080.rc2104604399@nixpkgs.nixlore.dev>
+In-Reply-To: <410080.rc2104564896@nixpkgs.nixlore.dev>
+References: <410080@nixpkgs.nixlore.dev> <410080.rc2104564896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410166/commits/7208740a433e245b8be5b0655a5a66d2b743d413
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410080#discussion_r2104604399
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/releases/2.84.2
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -2127,6 +2130,17 @@ let
+> [...]
+> +        substituteInPlace configure \
+> +          --replace-fail "PKGCONFIG_LIBS=\`pkg-config --libs absl_s2\`" 'PKGCONFIG_LIBS=" \
+> +            -L${lib.getLib pkgs.abseil-cpp_202407}/lib \
+> +            -labsl_flags_internal \
+> +            -labsl_flags_reflection \
+> +            -labsl_log_internal_check_op \
+> +          "'
+> +      '';
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/gl/glib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index a6485367bad9..233aa038d297 100644
---- a/pkgs/by-name/gl/glib/package.nix
-+++ b/pkgs/by-name/gl/glib/package.nix
-@@ -74,7 +74,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.84.1";
-+  version = "2.84.2";
- 
-   outputs = [
-     "bin"
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    hash = "sha256-K0vC7ElhGl/DX4asqFXy7QGW5p5TCSura7czlr8weJo=";
-+    hash = "sha256-iOlg3ZNwV0B9YfyztFqGBwSyWSPDeuJHi4Xy7LWkAh8=";
-   };
- 
-   patches =
+Adding `pkg-config` is not enough, even adding it and doing the first substitute is not sufficient, as the compiler complains about undefined symbols.

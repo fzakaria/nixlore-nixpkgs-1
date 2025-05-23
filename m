@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-kms: refactor
-Date: Fri, 23 May 2025 21:18:20 +0000
-Message-ID: <409933.reopened.1748035100@nixpkgs.nixlore.dev>
-In-Reply-To: <409933@nixpkgs.nixlore.dev>
-References: <409933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 20.1.0 -> 20.2.0
+Date: Fri, 23 May 2025 21:18:38 +0000
+Message-ID: <410010.merged.1748035118@nixpkgs.nixlore.dev>
+In-Reply-To: <410010@nixpkgs.nixlore.dev>
+References: <410010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410010
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 07bcc29d5b7c8571a025c3bfa3c4c0e7cb85b81c.

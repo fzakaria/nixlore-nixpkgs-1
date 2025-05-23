@@ -1,32 +1,52 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] doc/rl2511: mention `crossStdenv` in favor over `pkgsCross`
-Date: Fri, 23 May 2025 06:53:03 +0000
-Message-ID: <410056.patch.0be7afc703a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] armTrustedFirmware: use crossStdenv instead of pkgsCross
+Date: Fri, 23 May 2025 06:53:04 +0000
+Message-ID: <410056.patch.f561a2620976@nixpkgs.nixlore.dev>
 In-Reply-To: <410056@nixpkgs.nixlore.dev>
 References: <410056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/0be7afc703a72e0296554c40b81cd3439abaa2ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/f561a2620976a9bbd0c8c89e68120a3a56631a52
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2511.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/misc/arm-trusted-firmware/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 33a2138756b7..bd6b6a6330ad 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -9,6 +9,9 @@
-   and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
-   supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 743e429c0051..364612a4e117 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   fetchFromGitLab,
+   openssl,
+-  pkgsCross,
++  crossStdenv,
+   buildPackages,
  
-+- A new cross compilation mechanism called `crossStdenv` has been added. It is recommended to use `crossStdenv` as
-+  variants such as `pkgsCross`, `pkgsLLVM`, and `pkgsStatic` usage will no longer be permitted to be used in nixpkgs.
-+
- ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
+   # Warning: this blob (hdcp.bin) runs on the main CPU (not the GPU) at
+@@ -60,17 +60,17 @@ let
+         depsBuildBuild = [ buildPackages.stdenv.cc ];
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+         # For Cortex-M0 firmware in RK3399
+-        nativeBuildInputs = [ pkgsCross.arm-embedded.stdenv.cc ];
++        nativeBuildInputs = [ crossStdenv.libc.newlib.configs.arm-none-eabi.cc ];
+         # Make the new toolchain guessing (from 2.11+) happy
+         # https://github.com/ARM-software/arm-trusted-firmware/blob/4ec2948fe3f65dba2f19e691e702f7de2949179c/make_helpers/toolchains/rk3399-m0.mk#L21-L22
+-        rk3399-m0-oc = "${pkgsCross.arm-embedded.stdenv.cc.targetPrefix}objcopy";
++        rk3399-m0-oc = "${crossStdenv.libc.newlib.configs.arm-none-eabi.cc.targetPrefix}objcopy";
+ 
+         buildInputs = [ openssl ];
+ 
+         makeFlags =
+           [
+             "HOSTCC=$(CC_FOR_BUILD)"
+-            "M0_CROSS_COMPILE=${pkgsCross.arm-embedded.stdenv.cc.targetPrefix}"
++            "M0_CROSS_COMPILE=${crossStdenv.libc.newlib.configs.arm-none-eabi.cc.targetPrefix}"
+             "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+             # Make the new toolchain guessing (from 2.11+) happy
+             "CC=${stdenv.cc.targetPrefix}cc"

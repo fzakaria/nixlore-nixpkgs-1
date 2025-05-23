@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemat: 0.4.0 -> 0.4.1
-Date: Fri, 23 May 2025 19:14:04 +0000
-Message-ID: <410266.merged.1748027644@nixpkgs.nixlore.dev>
-In-Reply-To: <410266@nixpkgs.nixlore.dev>
-References: <410266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] issurge: init at 1.2.0
+Date: Fri, 23 May 2025 19:14:05 +0000
+Message-ID: <410164.r2865467457@nixpkgs.nixlore.dev>
+In-Reply-To: <410164@nixpkgs.nixlore.dev>
+References: <410164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410266
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410164#pullrequestreview-2865467457
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 239e7a2d023a64f11e3518d2ef69c470a73a51a7.
+Changes requested.
+
+Also squash the rest of the commits, new files are created in a single commit

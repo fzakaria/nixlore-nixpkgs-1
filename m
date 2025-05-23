@@ -1,46 +1,112 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melos: 6.2.0 -> 6.3.2
-Date: Fri, 23 May 2025 07:07:10 +0000
-Message-ID: <410061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melos: 6.2.0 -> 6.3.2
+Date: Fri, 23 May 2025 07:07:11 +0000
+Message-ID: <410061.patch.6e809040cc7a@nixpkgs.nixlore.dev>
+In-Reply-To: <410061@nixpkgs.nixlore.dev>
+References: <410061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410061/commits/6e809040cc7a7e17357eb98ca7a98a57807b9f7d
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/melos/package.nix       |  4 +--
+ pkgs/by-name/me/melos/pubspec.lock.json | 40 +++++++++----------------
+ 2 files changed, 16 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410061
-base-commit: 6313641178fe18c9fc1b69a0cdeed52808d90018
+diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
+index 4d9654af977c..a821d74fdb66 100644
+--- a/pkgs/by-name/me/melos/package.nix
++++ b/pkgs/by-name/me/melos/package.nix
+@@ -5,12 +5,12 @@
+ }:
+ let
+   pname = "melos";
+-  version = "6.2.0";
++  version = "6.3.2";
+   src = fetchFromGitHub {
+     owner = "invertase";
+     repo = "melos";
+     rev = "melos-v${version}";
+-    hash = "sha256-00K/LwrwjvO4LnXM2PDooQMJ6sXcJy9FBErtEwoMZlM=";
++    hash = "sha256-hD4UlQPFugRqtOZecyT/6wV3vFocoQ6OO5w+SZsYdO0=";
+   };
+ in
+ buildDartApplication {
+diff --git a/pkgs/by-name/me/melos/pubspec.lock.json b/pkgs/by-name/me/melos/pubspec.lock.json
+index 959553a3e607..3b04d9d91464 100644
+--- a/pkgs/by-name/me/melos/pubspec.lock.json
++++ b/pkgs/by-name/me/melos/pubspec.lock.json
+@@ -100,6 +100,16 @@
+       "source": "hosted",
+       "version": "1.3.1"
+     },
++    "checked_yaml": {
++      "dependency": "transitive",
++      "description": {
++        "name": "checked_yaml",
++        "sha256": "feb6bed21949061731a7a75fc5d2aa727cf160b91af9a3e464c5e3a32e28b5ff",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "2.0.3"
++    },
+     "cli_launcher": {
+       "dependency": "direct main",
+       "description": {
+@@ -470,25 +480,15 @@
+       "source": "hosted",
+       "version": "0.4.0"
+     },
+-    "pubspec": {
++    "pubspec_parse": {
+       "dependency": "direct main",
+       "description": {
+-        "name": "pubspec",
+-        "sha256": "f534a50a2b4d48dc3bc0ec147c8bd7c304280fff23b153f3f11803c4d49d927e",
++        "name": "pubspec_parse",
++        "sha256": "81876843eb50dc2e1e5b151792c9a985c5ed2536914115ed04e9c8528f6647b0",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "2.3.0"
+-    },
+-    "quiver": {
+-      "dependency": "transitive",
+-      "description": {
+-        "name": "quiver",
+-        "sha256": "b1c1ac5ce6688d77f65f3375a9abb9319b3cb32486bdc7a1e0fdf004d7ba4e47",
+-        "url": "https://pub.dev"
+-      },
+-      "source": "hosted",
+-      "version": "3.2.1"
++      "version": "1.4.0"
+     },
+     "shelf": {
+       "dependency": "transitive",
+@@ -650,16 +650,6 @@
+       "source": "hosted",
+       "version": "1.3.2"
+     },
+-    "uri": {
+-      "dependency": "transitive",
+-      "description": {
+-        "name": "uri",
+-        "sha256": "889eea21e953187c6099802b7b4cf5219ba8f3518f604a1033064d45b1b8268a",
+-        "url": "https://pub.dev"
+-      },
+-      "source": "hosted",
+-      "version": "1.0.0"
+-    },
+     "vm_service": {
+       "dependency": "transitive",
+       "description": {
+@@ -745,5 +735,3 @@
+     "dart": ">=3.3.0 <4.0.0"
+   }
+ }
+-
+-

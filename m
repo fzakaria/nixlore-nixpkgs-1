@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] musicpod: 2.11.4 -> 2.12.0
-Date: Fri, 23 May 2025 07:32:13 +0000
-Message-ID: <410065.merged.1747985533@nixpkgs.nixlore.dev>
-In-Reply-To: <410065@nixpkgs.nixlore.dev>
-References: <410065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: remove fsagbuya as maintainer
+Date: Fri, 23 May 2025 07:34:14 +0000
+Message-ID: <410066.merged.1747985654@nixpkgs.nixlore.dev>
+In-Reply-To: <410066@nixpkgs.nixlore.dev>
+References: <410066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410066
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3b4043f39d7e7ed912f3bcac2531bd515d3ff921.
+Merged into master as 9af0272ef7067ae2bd386d3100098861c1dcf7e8.

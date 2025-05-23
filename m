@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.mpltoolbox: init at 25.04.0
-Date: Fri, 23 May 2025 11:04:24 +0000
-Message-ID: <410117.patch.36fc8a258f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.plopp: init at 25.06.0
+Date: Fri, 23 May 2025 11:04:25 +0000
+Message-ID: <410117.patch.acf24778de9d@nixpkgs.nixlore.dev>
 In-Reply-To: <410117@nixpkgs.nixlore.dev>
 References: <410117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410117/commits/36fc8a258f582264a8fbc1b062e48868a7d2112d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410117/commits/acf24778de9d2b1347d33329ef023f81a48961d7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpltoolbox/default.nix     | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/mpltoolbox/default.nix
+ .../python-modules/plopp/default.nix          | 117 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 119 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plopp/default.nix
 
-diff --git a/pkgs/development/python-modules/mpltoolbox/default.nix b/pkgs/development/python-modules/mpltoolbox/default.nix
+diff --git a/pkgs/development/python-modules/plopp/default.nix b/pkgs/development/python-modules/plopp/default.nix
 new file mode 100644
-index 000000000000..ddada447daf3
+index 000000000000..581dbb51e5d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpltoolbox/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/plopp/default.nix
+@@ -0,0 +1,117 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,22 +33,42 @@ index 000000000000..ddada447daf3
 +  setuptools,
 +  setuptools-scm,
 +
-+  # tests
++  # dependencies
++  lazy-loader,
 +  matplotlib,
-+  ipympl,
++
++  # tests
 +  pytestCheckHook,
++  anywidget,
++  graphviz,
++  h5py,
++  ipympl,
++  ipywidgets,
++  mpltoolbox,
++  pandas,
++  plotly,
++  pooch,
++  pyarrow,
++  pythreejs,
++  scipp,
++  scipy,
++  xarray,
++
++  # tests data
++  symlinkJoin,
++  fetchurl,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mpltoolbox";
-+  version = "25.04.0";
++  pname = "plopp";
++  version = "25.06.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "scipp";
-+    repo = "mpltoolbox";
++    repo = "plopp";
 +    tag = version;
-+    hash = "sha256-+LqPTlVbSxuewWuPNUfGdgQjWFxo7s2i3e21WkNNK78=";
++    hash = "sha256-SwF0bUU/DAAJ5+0WvZgwqEw6IoaqdbKj0GkCgffGclA=";
 +  };
 +
 +  build-system = [
@@ -57,35 +77,80 @@ index 000000000000..ddada447daf3
 +  ];
 +
 +  dependencies = [
++    lazy-loader
 +    matplotlib
 +  ];
 +
 +  nativeCheckInputs = [
-+    ipympl
 +    pytestCheckHook
++    anywidget
++    graphviz
++    h5py
++    ipympl
++    ipywidgets
++    mpltoolbox
++    pandas
++    plotly
++    pooch
++    pyarrow
++    pythreejs
++    scipp
++    scipy
++    xarray
 +  ];
 +
++  env = {
++    # See: https://github.com/scipp/plopp/blob/25.05.0/src/plopp/data/examples.py
++    PLOPP_DATA_DIR =
++      let
++        # NOTE this might be changed by upstream in the future.
++        _version = "1";
++      in
++      symlinkJoin {
++        name = "plopp-test-data";
++        paths =
++          lib.mapAttrsToList
++            (
++              file: hash:
++              fetchurl {
++                url = "https://public.esss.dk/groups/scipp/plopp/${_version}/${file}";
++                inherit hash;
++                downloadToTemp = true;
++                recursiveHash = true;
++                postFetch = ''
++                  mkdir -p $out/${_version}
++                  mv $downloadedFile $out/${_version}/${file}
++                '';
++              }
++            )
++            {
++              "nyc_taxi_data.h5" = "sha256-hso8ESM+uLRf4y2CW/7dpAmm/kysAfJY3b+5vz78w4Q=";
++              "teapot.h5" = "sha256-i6hOw72ce1cBT6FMQTdCEKVe0WOMOjApKperGHoPW34=";
++            };
++      };
++  };
++
 +  pythonImportsCheck = [
-+    "mpltoolbox"
++    "plopp"
 +  ];
 +
 +  meta = {
-+    description = "Interactive tools for Matplotlib";
-+    homepage = "https://scipp.github.io/mpltoolbox/";
++    description = "Visualization library for scipp";
++    homepage = "https://scipp.github.io/plopp/";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 209144e104ef..d0a5d125c149 100644
+index d0a5d125c149..5904d0e75cfc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9369,6 +9369,8 @@ self: super: with self; {
+@@ -11520,6 +11520,8 @@ self: super: with self; {
  
-   mplleaflet = callPackage ../development/python-modules/mplleaflet { };
+   ploomber-extension = callPackage ../development/python-modules/ploomber-extension { };
  
-+  mpltoolbox = callPackage ../development/python-modules/mpltoolbox { };
++  plopp = callPackage ../development/python-modules/plopp { };
 +
-   mpmath = callPackage ../development/python-modules/mpmath { };
+   plotext = callPackage ../development/python-modules/plotext { };
  
-   mpris-server = callPackage ../development/python-modules/mpris-server { };
+   plotille = callPackage ../development/python-modules/plotille { };

@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking bug: Update google Python libraries
-Date: Fri, 23 May 2025 00:12:17 +0000
-Message-ID: <407693.c2902920278@nixpkgs.nixlore.dev>
-In-Reply-To: <407693@nixpkgs.nixlore.dev>
-References: <407693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
+Date: Fri, 23 May 2025 00:30:09 +0000
+Message-ID: <407718.c2902941569@nixpkgs.nixlore.dev>
+In-Reply-To: <407718@nixpkgs.nixlore.dev>
+References: <407718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407693#issuecomment-2902920278
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407718#issuecomment-2902941569
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff that's the list for now. I want to look at https://github.com/googleapis/google-cloud-python and see what other libraries should be migrated. But not today -- my boss (me) thinks I have some writing to do.
+> Now that I understand the purpose of `python-modules`, this is back on `master` due to minimal rebuilds.
+
+You are confusing `python-modules` (the directory below which all python libraries are, and `python-updates` the branch on which we regularly do mass upgrades.

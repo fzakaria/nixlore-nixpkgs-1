@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
-Date: Fri, 23 May 2025 06:17:16 +0000
-Message-ID: <400934.rc2103881245@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 06:34:47 +0000
+Message-ID: <400934.rc2103903446@nixpkgs.nixlore.dev>
 In-Reply-To: <400934.rc2068131588@nixpkgs.nixlore.dev>
 References: <400934@nixpkgs.nixlore.dev> <400934.rc2068131588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2103881245
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2103903446
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -  See [Nixpkgs Maintainers](./maintainers/README.md) for details.
 > +- Check for unnecessary whitespace with `git diff --check` before committing.
 
-> > (1) The CI job using nixfmt, (2) the CI job using editorconfig (do these CI jobs overlap?)
-> 
-> It's one CI job that does both.
+I don't understand why those are relevant. We changed it, so that `treefmt` is the only entrypoint to all of the formatting needs, for both CI and locally. So users should really not need to know about the implementation details of that, aka that nixfmt or editorconfig-checker are run. After all, there is also keep-sorted and actionlint in that, too. And possibly more in the future.
 
-Thanks for the info. If so, I'd enumerate these as follows: (1) The editorconfig settings, (2) CI job that runs nixfmt and editorconfig, and (3) the treefmt settings.
+Note that there is a whole formatting section in the same file, which does already talk about nixfmt and editorconfig separately.

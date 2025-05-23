@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: update changelog url
+Subject: [PATCH 0/1] [Backport release-25.05] tree-sitter: update changelog url
 Date: Fri, 23 May 2025 12:11:38 +0000
-Message-ID: <410128.c2904221565@nixpkgs.nixlore.dev>
-In-Reply-To: <410128@nixpkgs.nixlore.dev>
-References: <410128@nixpkgs.nixlore.dev>
+Message-ID: <410133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410128#issuecomment-2904221565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410133
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #410133
+Bot-based backport to `release-25.05`, triggered by a label in #410128.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410133
+base-commit: 49189325fd9bc0c756ed4276a9049a45ccbee80f

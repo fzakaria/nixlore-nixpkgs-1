@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
-Date: Fri, 23 May 2025 20:25:54 +0000
-Message-ID: <410204.c2905737496@nixpkgs.nixlore.dev>
-In-Reply-To: <410204@nixpkgs.nixlore.dev>
-References: <410204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] issurge: init at 1.2.0
+Date: Fri, 23 May 2025 20:26:17 +0000
+Message-ID: <410164.r2865633575@nixpkgs.nixlore.dev>
+In-Reply-To: <410164@nixpkgs.nixlore.dev>
+References: <410164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#issuecomment-2905737496
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410164#pullrequestreview-2865633575
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `comby` and `ligo`.
+Approved.
+
+Now looks perfect. Welcome to Nixpkgs and good luck in nixxing 🤝
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>

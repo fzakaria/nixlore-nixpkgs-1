@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LaPingvino" <LaPingvino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shlib: 1.6 -> 1.7
-Date: Fri, 23 May 2025 20:39:46 +0000
-Message-ID: <410198.merged.1748032786@nixpkgs.nixlore.dev>
-In-Reply-To: <410198@nixpkgs.nixlore.dev>
-References: <410198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
+Date: Fri, 23 May 2025 20:41:18 +0000
+Message-ID: <410265.rc2105391040@nixpkgs.nixlore.dev>
+In-Reply-To: <410265.rc2105369973@nixpkgs.nixlore.dev>
+References: <410265@nixpkgs.nixlore.dev> <410265.rc2105369973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410198
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#discussion_r2105391040
+X-GitHub-Login: LaPingvino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfdb3a15e7f53bfeea03d40623e5e0d028324029.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2,18 +2,18 @@
+>    List of NixOS maintainers.
+
+Thanks, the checks gave an issue there, so sorry about that!

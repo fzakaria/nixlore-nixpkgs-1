@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartsynchronize: 4.6.1 -> 4.6.2
-Date: Fri, 23 May 2025 00:49:18 +0000
-Message-ID: <409973.patch.2fc65403f506@nixpkgs.nixlore.dev>
-In-Reply-To: <409973@nixpkgs.nixlore.dev>
-References: <409973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-25.05] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
+Date: Fri, 23 May 2025 00:53:34 +0000
+Message-ID: <409974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409973/commits/2fc65403f506d06077f28d4bdc4861f18b311431
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartsynchronize/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407718.
 
-diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
-index 5dffdf8e96b8..9cdf139c0b23 100644
---- a/pkgs/by-name/sm/smartsynchronize/package.nix
-+++ b/pkgs/by-name/sm/smartsynchronize/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "smartsynchronize";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src = fetchurl {
-     url = "https://www.syntevo.com/downloads/smartsynchronize/smartsynchronize-linux-${
-       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }.tar.gz";
--    hash = "sha256-oc1GFwiA6LPbCsCsGGENEz9ktcu0NINfQ9dsL27VIpI=";
-+    hash = "sha256-78CidB6d7FJH17rRT3N9tCCHNZyeyOy7DOepxVDLPUM=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/409974
+base-commit: 79e2c4f398a28e3fdc57ee57eb91c6ad89b6ee4d

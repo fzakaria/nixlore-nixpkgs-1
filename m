@@ -1,29 +1,19 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cs50: init at 9.4.0
-Date: Fri, 23 May 2025 17:37:03 +0000
-Message-ID: <410240.c2905271746@nixpkgs.nixlore.dev>
-In-Reply-To: <410240@nixpkgs.nixlore.dev>
-References: <410240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
+Date: Fri, 23 May 2025 17:37:04 +0000
+Message-ID: <410179.r2865227292@nixpkgs.nixlore.dev>
+In-Reply-To: <410179@nixpkgs.nixlore.dev>
+References: <410179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410240#issuecomment-2905271746
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#pullrequestreview-2865227292
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm fine with this, and with backporting this change. It's also ok to backport without the SDL3 change to prevent it from being broken on 25.05 for an extended period.
 
-Command: `nixpkgs-review pr 410240`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.cs50
-- python312Packages.cs50.dist
-- python313Packages.cs50
-- python313Packages.cs50.dist
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

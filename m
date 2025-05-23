@@ -1,17 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.filecheck: 0.0.24 -> 1.0.1
-Date: Mon, 19 May 2025 12:51:53 +0000
-Message-ID: <391568.c2890899084@nixpkgs.nixlore.dev>
-In-Reply-To: <391568@nixpkgs.nixlore.dev>
-References: <391568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-fmt: 1.4.0 -> 2.10.0
+Date: Fri, 23 May 2025 12:11:05 +0000
+Message-ID: <391575.rc2104459204@nixpkgs.nixlore.dev>
+In-Reply-To: <391575.patch.cb9e77237352@nixpkgs.nixlore.dev>
+References: <391575@nixpkgs.nixlore.dev> <391575.patch.cb9e77237352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391568#issuecomment-2890899084
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391575#discussion_r2104459204
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you point me at how I can get the right hash for the build script? I was under the assumption that the build would fail with a wrong hash (and then print the expected value), but CI appears to succeed, even with a blank hash. What is the expected way of obtaining such a hash?
+> diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
+> @@ -1,29 +1,33 @@
+> [...]
+> -    hash = "sha256-yq7DMrt+g5wM/tynI7Cf6MBJs/d+fP3IppndKnTJMTw=";
+> +    tag = "v${version}";
+> +    hash = "sha256-ICxuNVFHMP8qjOMvWSuestsLWBU3bDVMd1D2TCaugNA=";
+>    };
+>  
+> -  vendorHash = "sha256-GazDEm/qv0nh8vYT+Tf0n4QDGHlcYtbMIj5rlZBvpKo=";
+> +  postPatch = ''
+> +    cp ${./package-lock.json} package-lock.json
 
-@AntonLydike It looks like the correct hash is `sha256-orOfrXqIT/qgwPtEcuuJSK3fwmdRPjx4LmzTshxNN0I=` per https://github.com/NixOS/nixpkgs/pull/391568/checks?check_run_id=39728976447. The other way to get this is with [nix-prefetch-git](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/nix-prefetch-scripts/default.nix), which returns the same hash when run like so: `nix-prefetch-git https://github.com/antonlydike/filecheck.git v1.0.1`.
+Upstream [includes bun.lock](https://github.com/mistweaverco/kulala-fmt/blob/v2.10.0/bun.lock), can't we use it until resolving https://github.com/NixOS/nixpkgs/issues/335534?
+https://github.com/NixOS/nixpkgs/blob/affb6b1b6556ee12b94330057a88f8fc344496ff/pkgs/by-name/he/helix-gpt/package.nix#L27
+
+https://github.com/NixOS/nixpkgs/blob/bab385dd73ec557b1c5af0536a78963f1a6175aa/doc/languages-frameworks/javascript.section.md?plain=1#L39-L58

@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] fasthenry: fix build with gcc 14
-Date: Fri, 23 May 2025 02:57:23 +0000
-Message-ID: <410008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fasthenry: fix build
+Date: Fri, 23 May 2025 02:57:24 +0000
+Message-ID: <410008.patch.cbe848490cf9@nixpkgs.nixlore.dev>
+In-Reply-To: <410008@nixpkgs.nixlore.dev>
+References: <410008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410008/commits/cbe848490cf9ab0cd9d348a7aa6fbebd9ffc456a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409573.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9aaa4ac521a67cc84b41b9c05e499e1c1ec40dd3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410008
-base-commit: 4d98ad776b70a2737e81baab7581033e4cca6e6f
+ pkgs/by-name/fa/fasthenry/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/fa/fasthenry/package.nix b/pkgs/by-name/fa/fasthenry/package.nix
+index a48cc020e71a..b4595615ea6b 100644
+--- a/pkgs/by-name/fa/fasthenry/package.nix
++++ b/pkgs/by-name/fa/fasthenry/package.nix
+@@ -23,6 +23,13 @@ stdenv.mkDerivation rec {
+ 
+   dontConfigure = true;
+ 
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=implicit-function-declaration"
++    "-Wno-error=implicit-int"
++    "-Wno-error=return-mismatch"
++  ];
++
++
+   preBuild =
+     ''
+       makeFlagsArray=(

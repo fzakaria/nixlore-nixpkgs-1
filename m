@@ -1,26 +1,17 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dps8m: 3.0.1 -> 3.1.0
-Date: Fri, 23 May 2025 15:50:18 +0000
-Message-ID: <410150.c2904905908@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 15:50:22 +0000
+Message-ID: <410150.r2864900030@nixpkgs.nixlore.dev>
 In-Reply-To: <410150@nixpkgs.nixlore.dev>
 References: <410150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410150#issuecomment-2904905908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410150#pullrequestreview-2864900030
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410150`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dps8m
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>

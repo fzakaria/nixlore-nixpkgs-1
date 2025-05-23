@@ -1,26 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aseprite: 1.3.7 -> 1.3.13
-Date: Thu, 22 May 2025 09:43:19 +0000
-Message-ID: <377614.c2900576658@nixpkgs.nixlore.dev>
-In-Reply-To: <377614@nixpkgs.nixlore.dev>
-References: <377614@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 07:52:40 +0000
+Message-ID: <377614.rc2104029914@nixpkgs.nixlore.dev>
+In-Reply-To: <377614.patch.415318fedf90@nixpkgs.nixlore.dev>
+References: <377614@nixpkgs.nixlore.dev> <377614.patch.415318fedf90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377614#issuecomment-2900576658
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377614#discussion_r2104029914
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
+> @@ -33,15 +33,37 @@
+> [...]
+> -    hash = "sha256-75kYJXmyags0cW2D5Ksq1uUrFSCAkFOdmn7Ya/6jLXc=";
+> -  };
+> +  srcs = [
+> +    (fetchFromGitHub {
+> +      name = "aseprite-source";
+> +      owner = "aseprite";
+> +      repo = "aseprite";
+> +      rev = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377614`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aseprite
+```suggestion
+      tag = "v${finalAttrs.version}";
+```

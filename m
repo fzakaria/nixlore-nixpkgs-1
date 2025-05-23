@@ -1,17 +1,15 @@
-From: "tscolari" <tscolari@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vanta Agent
-Date: Tue, 13 May 2025 12:37:18 +0000
-Message-ID: <327619.c2876342285@nixpkgs.nixlore.dev>
-In-Reply-To: <327619@nixpkgs.nixlore.dev>
-References: <327619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_clickhouse_v24.3.2.23_=E2=86=92_v25.x?=
+Date: Fri, 23 May 2025 15:49:07 +0000
+Message-ID: <327700.c2904902110@nixpkgs.nixlore.dev>
+In-Reply-To: <327700@nixpkgs.nixlore.dev>
+References: <327700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327619#issuecomment-2876342285
-X-GitHub-Login: tscolari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327700#issuecomment-2904902110
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paholg it looks like https://github.com/tscolari/nixpkgs/tree/main/pkgs/vanta works from the Vanta side now.
-There were a few tricks to make it work (e.g. mount a fake `os-release` to make it believe it's Ubuntu and to give it enough permissions in the procfs).
-I could try to make a PR to nixkgs, but I'm not sure what would be the best way to handle the `vanta.conf` - right now I'm manually creating it.
+So, hopefully https://github.com/skim-rs/skim/pull/783 will fix the issue with Nix+the Rust git module thing I [commented on above](https://github.com/NixOS/nixpkgs/issues/327700#issuecomment-2336811447)

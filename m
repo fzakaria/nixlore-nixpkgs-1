@@ -1,210 +1,35 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] playwright-driver: use upstream chromium build
-Date: Fri, 23 May 2025 07:51:07 +0000
-Message-ID: <410070.patch.79390aac8b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] playwright: add myself as a maintainer
+Date: Fri, 23 May 2025 07:51:08 +0000
+Message-ID: <410070.patch.98de75a8277b@nixpkgs.nixlore.dev>
 In-Reply-To: <410070@nixpkgs.nixlore.dev>
 References: <410070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410070/commits/79390aac8b9cd4b4286d02357cf7a24a3e374bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410070/commits/98de75a8277b269fe7f3e5ecffc4dcaff235effe
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the exact chromium version upstream uses for playwright, to prevent breaking from browser updates in nixpkgs.
-
-(cherry picked from commit 18f34890d2ed06220fc75d64f692623814fb1ca1)
+(cherry picked from commit 9424a47a657f423d3d12ded83fced9974f87a7d9)
 ---
- pkgs/development/web/playwright/chromium.nix | 109 ++++++++++++++++---
- pkgs/development/web/playwright/driver.nix   |  39 +++++--
- 2 files changed, 120 insertions(+), 28 deletions(-)
+ pkgs/development/web/playwright/driver.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
-index 31f6686c8e71..ffc93fc2a18c 100644
---- a/pkgs/development/web/playwright/chromium.nix
-+++ b/pkgs/development/web/playwright/chromium.nix
-@@ -8,27 +8,102 @@
-   suffix,
-   system,
-   throwSystem,
-+  lib,
-+  alsa-lib,
-+  at-spi2-atk,
-+  atk,
-+  autoPatchelfHook,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  glib,
-+  gobject-introspection,
-+  libGL,
-+  libgbm,
-+  libgcc,
-+  libxkbcommon,
-+  nspr,
-+  nss,
-+  pango,
-+  patchelf,
-+  pciutils,
-+  stdenv,
-+  systemd,
-+  vulkan-loader,
-+  xorg,
-   ...
- }:
- let
--  chromium-linux =
--    runCommand "playwright-chromium"
--      {
--        nativeBuildInputs = [
--          makeWrapper
--        ];
--      }
--      ''
--        mkdir -p $out/chrome-linux
-+  chromium-linux = stdenv.mkDerivation {
-+    name = "playwright-chromium";
-+    src = fetchzip {
-+      url = "https://playwright.azureedge.net/builds/chromium/${revision}/chromium-${suffix}.zip";
-+      hash =
-+        {
-+          x86_64-linux = "sha256-9bK8HOGoQY5kYYfJypYHeuAoVlXIh/1tv1IsXPpUTpA=";
-+          aarch64-linux = "sha256-KL6tYnPDszXjCHiSNOPHLtz839JPljSOoP7biQfTTAI=";
-+        }
-+        .${system} or throwSystem;
-+    };
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+      patchelf
-+      makeWrapper
-+    ];
-+    buildInputs = [
-+      alsa-lib
-+      at-spi2-atk
-+      atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      glib
-+      gobject-introspection
-+      libgbm
-+      libgcc
-+      libxkbcommon
-+      nspr
-+      nss
-+      pango
-+      stdenv.cc.cc.lib
-+      systemd
-+      xorg.libX11
-+      xorg.libXcomposite
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXrandr
-+      xorg.libxcb
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/chrome-linux
-+      cp -R . $out/chrome-linux
- 
--        # See here for the Chrome options:
--        # https://github.com/NixOS/nixpkgs/issues/136207#issuecomment-908637738
--        # We add --disable-gpu to be able to run in gpu-less environments such
--        # as headless nixos test vms.
--        makeWrapper ${chromium}/bin/chromium $out/chrome-linux/chrome \
--          --set-default SSL_CERT_FILE /etc/ssl/certs/ca-bundle.crt \
--          --set-default FONTCONFIG_FILE ${fontconfig_file}
--      '';
-+      wrapProgram $out/chrome-linux/chrome \
-+        --set-default SSL_CERT_FILE /etc/ssl/certs/ca-bundle.crt \
-+        --set-default FONTCONFIG_FILE ${fontconfig_file}
-+
-+      runHook postInstall
-+    '';
-+
-+    appendRunpaths = lib.makeLibraryPath [
-+      libGL
-+      vulkan-loader
-+      pciutils
-+    ];
-+
-+    postFixup = ''
-+      # replace bundled vulkan-loader since we are also already adding our own to RPATH
-+      rm "$out/chrome-linux/libvulkan.so.1"
-+      ln -s -t "$out/chrome-linux" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
-+    '';
-+  };
-   chromium-darwin = fetchzip {
-     url = "https://playwright.azureedge.net/builds/chromium/${revision}/chromium-${suffix}.zip";
-     stripRoot = false;
 diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
-index f924ccac5b10..6a4880ae1d78 100644
+index 6a4880ae1d78..7d714b9f14f0 100644
 --- a/pkgs/development/web/playwright/driver.nix
 +++ b/pkgs/development/web/playwright/driver.nix
-@@ -174,6 +174,7 @@ let
-         withWebkit = false;
-         withChromiumHeadlessShell = false;
-       };
-+      inherit components;
+@@ -149,7 +149,10 @@ let
+       description = "Framework for Web Testing and Automation";
+       homepage = "https://playwright.dev";
+       license = lib.licenses.asl20;
+-      maintainers = with lib.maintainers; [ kalekseev ];
++      maintainers = with lib.maintainers; [
++        kalekseev
++        marie
++      ];
+       inherit (nodejs.meta) platforms;
      };
-   });
- 
-@@ -202,6 +203,32 @@ let
-     };
-   });
- 
-+  components = {
-+    chromium = callPackage ./chromium.nix {
-+      inherit suffix system throwSystem;
-+      inherit (playwright-core.passthru.browsersJSON.chromium) revision;
-+      fontconfig_file = makeFontsConf {
-+        fontDirectories = [ ];
-+      };
-+    };
-+    chromium-headless-shell = callPackage ./chromium-headless-shell.nix {
-+      inherit suffix system throwSystem;
-+      inherit (playwright-core.passthru.browsersJSON.chromium) revision;
-+    };
-+    firefox = callPackage ./firefox.nix {
-+      inherit suffix system throwSystem;
-+      inherit (playwright-core.passthru.browsersJSON.firefox) revision;
-+    };
-+    webkit = callPackage ./webkit.nix {
-+      inherit suffix system throwSystem;
-+      inherit (playwright-core.passthru.browsersJSON.webkit) revision;
-+    };
-+    ffmpeg = callPackage ./ffmpeg.nix {
-+      inherit suffix system throwSystem;
-+      inherit (playwright-core.passthru.browsersJSON.ffmpeg) revision;
-+    };
-+  };
-+
-   browsers = lib.makeOverridable (
-     {
-       withChromium ? true,
-@@ -232,17 +259,7 @@ let
-           lib.nameValuePair
-             # TODO check platform for revisionOverrides
-             "${lib.replaceStrings [ "-" ] [ "_" ] name}-${value.revision}"
--            (
--              callPackage (./. + "/${name}.nix") (
--                {
--                  inherit suffix system throwSystem;
--                  inherit (value) revision;
--                }
--                // lib.optionalAttrs (name == "chromium") {
--                  inherit fontconfig_file;
--                }
--              )
--            )
-+            components.${name}
-         ) browsers
-       )
-     )
+   };

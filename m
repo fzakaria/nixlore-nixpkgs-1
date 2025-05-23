@@ -1,17 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/i3: enable i3lock using programs.i3lock module
-Date: Thu, 22 May 2025 22:24:02 +0000
-Message-ID: <408167.c2902739439@nixpkgs.nixlore.dev>
-In-Reply-To: <408167@nixpkgs.nixlore.dev>
-References: <408167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.32.7 -> 3.34.0
+Date: Fri, 23 May 2025 02:15:10 +0000
+Message-ID: <408060.c2903060210@nixpkgs.nixlore.dev>
+In-Reply-To: <408060@nixpkgs.nixlore.dev>
+References: <408060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408167#issuecomment-2902739439
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408060#issuecomment-2903060210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the extraPackages option was removed
-
-Yeah no, this almost certainly won't make 25.05. It is API-breaking. The freeze was *weeks* ago. The release is tomorrow. I can't see this PR happening.
+Successfully created backport PR for `release-25.05`:
+- #409994

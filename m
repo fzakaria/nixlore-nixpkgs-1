@@ -1,40 +1,34 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] dust: enable tests
-Date: Fri, 23 May 2025 15:55:24 +0000
-Message-ID: <410212.patch.813693e40cb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] dust: add defelo as maintainer
+Date: Fri, 23 May 2025 15:55:25 +0000
+Message-ID: <410212.patch.680dda8cf1f6@nixpkgs.nixlore.dev>
 In-Reply-To: <410212@nixpkgs.nixlore.dev>
 References: <410212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410212/commits/813693e40cb544e0678533e55cda2a0ce2f01560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410212/commits/680dda8cf1f6efce2affeb2aeeb3f9d089c90e48
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dust/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/du/dust/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 5d5a33ce0db5..a0eb8ecc462d 100644
+index a0eb8ecc462d..bbcfa8fd96be 100644
 --- a/pkgs/by-name/du/dust/package.nix
 +++ b/pkgs/by-name/du/dust/package.nix
-@@ -31,7 +31,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  doCheck = false;
-+  checkFlags = [
-+    # disable tests that depend on the unicode files we removed above
-+    "--skip=test_show_files_by_type"
-+  ];
-+
-+  preCheck = ''
-+    # These tests depend on the disk format of the build host.
-+    rm tests/test_exact_output.rs
-+    rm tests/tests_symlinks.rs
-+  '';
- 
-   postInstall = ''
-     installManPage man-page/dust.1
+@@ -59,7 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/bootandy/dust";
+     changelog = "https://github.com/bootandy/dust/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ aaronjheng ];
++    maintainers = with lib.maintainers; [
++      aaronjheng
++      defelo
++    ];
+     mainProgram = "dust";
+   };
+ })

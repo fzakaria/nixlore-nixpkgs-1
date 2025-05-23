@@ -1,17 +1,27 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.lizard: Update Lizard to fix test failures
-Date: Fri, 23 May 2025 11:59:16 +0000
-Message-ID: <410129.r2864173324@nixpkgs.nixlore.dev>
-In-Reply-To: <410129@nixpkgs.nixlore.dev>
-References: <410129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-vlm: init at 0.3.3
+Date: Fri, 23 May 2025 11:59:43 +0000
+Message-ID: <410121.rc2104441965@nixpkgs.nixlore.dev>
+In-Reply-To: <410121.rc2104404378@nixpkgs.nixlore.dev>
+References: <410121@nixpkgs.nixlore.dev> <410121.rc2104404378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410129#pullrequestreview-2864173324
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410121#discussion_r2104441965
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+> @@ -65,28 +72,38 @@ buildPythonPackage rec {
+> [...]
+> +  meta = {
+>      homepage = "https://github.com/ml-explore/mlx";
+>      description = "Array framework for Apple silicon";
+>      changelog = "https://github.com/ml-explore/mlx/releases/tag/v${version}";
+> -    license = licenses.mit;
+> +    license = lib.licenses.mit;
+>      platforms = [ "aarch64-darwin" ];
+> -    maintainers = with maintainers; [
 
-Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>
+Sure, I gathered them in a "cleanup" commit.

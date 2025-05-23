@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cairosvg: 2.7.1 -> 2.8.2
-Date: Fri, 23 May 2025 21:11:57 +0000
-Message-ID: <410268.closed.1748034717@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 21:11:58 +0000
+Message-ID: <410268.reopened.1748034718@nixpkgs.nixlore.dev>
 In-Reply-To: <410268@nixpkgs.nixlore.dev>
 References: <410268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,111 +1,571 @@
-From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: cs50 (python package)
-Date: Fri, 23 May 2025 17:07:48 +0000
-Message-ID: <410233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.onnx: 1.17.0 -> 1.18.0
+Date: Fri, 23 May 2025 17:07:59 +0000
+Message-ID: <410199.c2905174106@nixpkgs.nixlore.dev>
+In-Reply-To: <410199@nixpkgs.nixlore.dev>
+References: <410199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410233
-X-GitHub-Login: goyalyashpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410199#issuecomment-2905174106
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**CS50-Python**
-python3Packages.cs50
+## `nixpkgs-review` result
 
-### Project description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-CS50 library for Python
-
-### Metadata
-
-[gh:cs50/python-cs50]: https://github.com/cs50/python-cs50/ "This is CS50\'s library for Python."
-[cs50.rtfd.io]: https://cs50.rtfd.io/libraries/cs50/python/ "CS50 Library for Python — CS50 Docs"
-
-[pypi:cs50]: https://pypi.org/project/cs50/ "cs50 · PyPI"
-[nixpkgs:libcs50]: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/li/libcs50/package.nix#L29 "nixpkgs/pkgs/by-name/li/libcs50/package.nix at nixos-unstable · NixOS/nixpkgs · GitHub"
-[search.nixos:cs50]: https://search.nixos.org/packages?&show=libcs50&query=cs50&channel=unstable "NixOS Search - Packages - cs50"
-
-[gh:nixos/nixpkgs#?q]: https://github.com/NixOS/nixpkgs/issues?q=cs50 "libcs50: init at 11.0.2 by t-spr · Pull Request #234804 · NixOS/nixpkgs"
-
-[gh-releases]: https://github.com/cs50/python-cs50/releases "Releases · cs50/python-cs50"
-[pypi-files]: https://pypi.org/project/cs50/#files "cs50 · PyPI"
-
-- pages:
-    * docs URL: [cs50.rtfd.io]
-    * source URL: [gh:cs50/python-cs50]
-    * license: GPL-v3
-
-- packages & distribution formats:
-    * pypi URL: [pypi:cs50]
-    * [gh-releases] (`tar.gz`, `zip`)
-    * [pypi-files] (`tar.gz`, `whl`)
-
-- systems:
-    pypi, and python platform independent i think?  it worked on windows 10, & linux.
-
-[stars]: https://github.com/cs50/python-cs50/stargazers
-[forks]: https://github.com/cs50/python-cs50/forks
-[watchers]: https://github.com/cs50/python-cs50/watchers
-
-[i-stars]: https://img.shields.io/github/stars/cs50/python-cs50
-[i-forks]: https://img.shields.io/github/forks/cs50/python-cs50
-[i-watchers]: https://img.shields.io/github/watchers/cs50/python-cs50
-
-[total]: https://img.shields.io/github/downloads/cs50/python-cs50/total.svg
-[latest/total]: https://img.shields.io/github/downloads/cs50/python-cs50/latest/total.svg
-
-[i-pypi]: https://img.shields.io/pypi/dm/cs50 "PyPI - Downloads"
-[i-pepy]: https://static.pepy.tech/badge/cs50 "PyPI - Total Downloads"
-[_]: https://img.shields.io/pepy/dt/cs50 "Pepy Total Downloads"
-[i-gh]: https://img.shields.io/github/downloads/cs50/python-cs50/total "GitHub Downloads (all assets, all releases)"
-
-[pepy]: https://pepy.tech/projects/cs50 "cs50 download stats"
-[pypistats]: https://pypistats.org/packages/cs50 "PyPI Download Stats"
-[sharex]: https://getsharex.com/downloads?repo=cs50/python-cs50 "Downloads - cs50 on ShareX"
-
-- popularity:
-
-    | .  | .  | .  | .
-	|--- |--- |--- |---
-	| Source Repo:
- [gh:cs50/python-cs50]  | [![i-stars]][stars]
- 722  | [![i-forks]][forks]
- 277  | [![i-watchers]][watchers]
- 57
-	| Downloads:  | [![i-pepy]][pepy]
- 796k  | [![i-pypi]][pypistats]
- 6.2k/month  | [![i-gh]][sharex]
- 54
-
-### Additional Context
-
-- The existing [nixpkgs:libcs50] is the "CS50 library for C".
-- It was added in [#234804][gh:nixos/nixpkgs#?q].
-- Search link: [search.nixos:cs50].
-
-CS50 is Harvard University's series of MOOC courses related to field of Computer Science.  And these libraries are helper libraries to ease some tasks for students in their educational endeavour.
-
-### I assert that this issue is relevant for Nixpkgs
-
-[open pull request]: https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22
-[Nixpkgs Unstable]: https://search.nixos.org/packages?channel=unstable
-[duplicate of any known issue]: https://github.com/NixOS/nixpkgs/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22
-[NixOS Code of Conduct]: https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md
-
-* [x]  I assert that this package does not yet exist in an [open pull request] or in [Nixpkgs Unstable].
-* [x]  I assert that this is not a [duplicate of any known issue].
-* [x]  I assert that I have read the [NixOS Code of Conduct] and agree to abide by it.
-
-### For this package's maintainers:
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-
-[issues you find important]: ../issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-Add a 👍 [reaction] to [issues you find important].
+Command: `nixpkgs-review pr 410199`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/410233
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 20 packages failed to build:
+
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.onnxslim
+- python312Packages.onnxslim.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python313Packages.onnxconverter-common
+- python313Packages.onnxconverter-common.dist
+- python313Packages.onnxmltools
+- python313Packages.onnxmltools.dist
+- python313Packages.onnxruntime-tools
+- python313Packages.onnxruntime-tools.dist
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python313Packages.skl2onnx
+- python313Packages.skl2onnx.dist
+
+  :white_check_mark: 140 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- deface
+- deface.dist
+- exo
+- exo.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.onnx
+- python313Packages.onnx.dist
+- python313Packages.pytorch-pfn-extras
+- python313Packages.pytorch-pfn-extras.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- rocmPackages.migraphx (rocmPackages_6.migraphx)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_6.mivisionx, rocmPackages_6.mivisionx-hip)
+- rocmPackages.mivisionx-cpu (rocmPackages_6.mivisionx-cpu)
+- unstructured-api
+- vectorcode
+- vectorcode.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 18 packages marked as broken and skipped:
+
+- deface
+- deface.dist
+- khoj
+- khoj.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- vectorcode
+- vectorcode.dist
+
+  :x: 20 packages failed to build:
+
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.onnxslim
+- python312Packages.onnxslim.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python313Packages.onnxconverter-common
+- python313Packages.onnxconverter-common.dist
+- python313Packages.onnxmltools
+- python313Packages.onnxmltools.dist
+- python313Packages.onnxruntime-tools
+- python313Packages.onnxruntime-tools.dist
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python313Packages.skl2onnx
+- python313Packages.skl2onnx.dist
+
+  :white_check_mark: 118 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.onnx
+- python313Packages.onnx.dist
+- python313Packages.pytorch-pfn-extras
+- python313Packages.pytorch-pfn-extras.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :x: 20 packages failed to build:
+
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.onnxslim
+- python312Packages.onnxslim.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python313Packages.onnxconverter-common
+- python313Packages.onnxconverter-common.dist
+- python313Packages.onnxmltools
+- python313Packages.onnxmltools.dist
+- python313Packages.onnxruntime-tools
+- python313Packages.onnxruntime-tools.dist
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python313Packages.skl2onnx
+- python313Packages.skl2onnx.dist
+
+  :white_check_mark: 33 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- deface
+- deface.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.onnx
+- python313Packages.onnx.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- unstructured-api
+- vectorcode
+- vectorcode.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 22 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 20 packages failed to build:
+
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.onnxslim
+- python312Packages.onnxslim.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python313Packages.onnxconverter-common
+- python313Packages.onnxconverter-common.dist
+- python313Packages.onnxmltools
+- python313Packages.onnxmltools.dist
+- python313Packages.onnxruntime-tools
+- python313Packages.onnxruntime-tools.dist
+- python313Packages.onnxslim
+- python313Packages.onnxslim.dist
+- python313Packages.skl2onnx
+- python313Packages.skl2onnx.dist
+
+  :white_check_mark: 73 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- deface
+- deface.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.onnx
+- python313Packages.onnx.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- unstructured-api
+- vectorcode
+- vectorcode.dist

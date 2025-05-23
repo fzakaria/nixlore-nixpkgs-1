@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gnomeExtensions.arcmenu: 63 -> 65
-Date: Fri, 23 May 2025 01:37:20 +0000
-Message-ID: <408326.merged.1747964240@nixpkgs.nixlore.dev>
-In-Reply-To: <408326@nixpkgs.nixlore.dev>
-References: <408326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2025-05-18: Python 3.13
+Date: Fri, 23 May 2025 01:45:56 +0000
+Message-ID: <408185.c2903026455@nixpkgs.nixlore.dev>
+In-Reply-To: <408185@nixpkgs.nixlore.dev>
+References: <408185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408326
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408185#issuecomment-2903026455
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 326ecfa0d52367fdcf13ccda0043a09bcde44794.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/82

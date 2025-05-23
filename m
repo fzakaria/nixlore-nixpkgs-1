@@ -1,19 +1,83 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
-Date: Fri, 23 May 2025 15:27:07 +0000
-Message-ID: <410179.c2904811579@nixpkgs.nixlore.dev>
-In-Reply-To: <410179@nixpkgs.nixlore.dev>
-References: <410179@nixpkgs.nixlore.dev>
+Subject: Tilix: Desktop Files Ignore new-instance-mode
+Date: Fri, 23 May 2025 15:28:57 +0000
+Message-ID: <410203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#issuecomment-2904811579
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410203
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that stubs can be nicer in some places, but a problem with them is that they don’t catch incorrect uses like `"${pkg}/lib"`, which are frequently wrong when the library is actually provided by the platform. Something that can inertly be in `buildInputs` but doesn’t allow string interpolation or other access can be helpful for that. Previously we set `libGL` to the Darwin framework package, which has been an empty stub since 24.11, but we moved to `null` as part of adding warnings to those. Any one fixed “real” package would be tough to pick for various reasons. But I would be open to a specifically‐assigned “system‐provided” package value that does something to prevent use of its `outPath` and so on. (Just not rushing that through for 25.05!)
+### Nixpkgs version
 
-In any case, forbidding `null` in `buildInputs` would be a vastly breaking change, both in‐tree and for out‐of‐tree overrides, so I think we would need a very long deprecation period indeed if we wanted to ban it to the point where a `false` response here would be consistent.
+- Unstable (25.05)
 
-(FWIW, `buildInputs` elements can also be nested lists, which is pretty awkward…)
+### Describe the bug
+
+When opening Tilix directly from its executable in the bin folder, and with new-instance-mode set to new-session in its preferences, a new session will be created in an existing window.
+
+However, when launching from the desktop file, it will instead open new windows, ignoring new-instance-mode
+
+### Steps to reproduce
+
+1. Go to preferences and set On New Instance to new session
+2. Run tilix from the system's bin folder several times
+3. Notice how each time a new session or tab is created in an existing window
+4. Run tilix from its desktop file
+5. Notice how new windows are created instead
+
+### Expected behaviour
+
+Tilix should be have as it would if run from its executable instead of creating new windows
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Running Cinnamon 6.4.7
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.29, NixOS, 25.11 (Xantusia), 25.11.20250520.2795c50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/p893dkrzm5rxvhnqh092prgi1a7dzmcy-source`
+
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410203

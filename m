@@ -1,24 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20.libc: fix by removing scudo
-Date: Fri, 23 May 2025 20:25:51 +0000
-Message-ID: <409966.rc2105370814@nixpkgs.nixlore.dev>
-In-Reply-To: <409966.rc2104902718@nixpkgs.nixlore.dev>
-References: <409966@nixpkgs.nixlore.dev> <409966.rc2104902718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.13.1 -> 1.13.2
+Date: Fri, 23 May 2025 20:26:18 +0000
+Message-ID: <409689.r2865633608@nixpkgs.nixlore.dev>
+In-Reply-To: <409689@nixpkgs.nixlore.dev>
+References: <409689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409966#discussion_r2105370814
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409689#pullrequestreview-2865633608
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-> @@ -79,12 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
->        (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc;compiler-rt")
->        # Tests requires the host to have a libc.
->        (lib.cmakeBool "LLVM_INCLUDE_TESTS" (stdenv.cc.libc != null))
-> -      (lib.cmakeBool "LLVM_LIBC_INCLUDE_SCUDO" true)
-> -      (lib.cmakeBool "COMPILER_RT_BUILD_SCUDO_STANDALONE_WITH_LLVM_LIBC" true)
-> -      (lib.cmakeBool "COMPILER_RT_BUILD_GWP_ASAN" false)
+Approved.
 
-Oh lol :melting_face:
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

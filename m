@@ -1,20 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] neovide, neovim-gtk, neovim-qt-unwrapped: minor refreshment
-Date: Fri, 23 May 2025 12:16:48 +0000
-Message-ID: <410134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovide: use `finalAttrs`, remove `with lib`
+Date: Fri, 23 May 2025 12:16:49 +0000
+Message-ID: <410134.patch.6adeba369be3@nixpkgs.nixlore.dev>
+In-Reply-To: <410134@nixpkgs.nixlore.dev>
+References: <410134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410134/commits/6adeba369be39052491645b5ba39fe98d50f2363
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #409377.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6cead234cb25993868e603435b4d020ec7a66165)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410134
-base-commit: 49189325fd9bc0c756ed4276a9049a45ccbee80f
+ pkgs/by-name/ne/neovide/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
+index 79d69da40353..924dd60f6743 100644
+--- a/pkgs/by-name/ne/neovide/package.nix
++++ b/pkgs/by-name/ne/neovide/package.nix
+@@ -24,14 +24,14 @@
+   wayland,
+ }:
+ 
+-rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
++rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
+   pname = "neovide";
+   version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "neovide";
+     repo = "neovide";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-MLiLddF53OXDPYuJbTAscezxN09mxZkuSOZtQz07JSE=";
+   };
+ 
+@@ -122,15 +122,17 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+       install -m444 -Dt $out/share/applications assets/neovide.desktop
+     '';
+ 
+-  disallowedReferences = [ SKIA_SOURCE_DIR ];
++  disallowedReferences = [ finalAttrs.SKIA_SOURCE_DIR ];
+ 
+   meta = {
+     description = "Neovide is a simple, no-nonsense, cross-platform graphical user interface for Neovim";
+     mainProgram = "neovide";
+     homepage = "https://neovide.dev/";
+-    changelog = "https://github.com/neovide/neovide/releases/tag/${version}";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [ ck3d ];
++    changelog = "https://github.com/neovide/neovide/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      ck3d
++    ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})

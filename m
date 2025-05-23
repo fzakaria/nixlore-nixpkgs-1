@@ -1,17 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
-Date: Fri, 23 May 2025 14:22:01 +0000
-Message-ID: <410179.r2864610316@nixpkgs.nixlore.dev>
-In-Reply-To: <410179@nixpkgs.nixlore.dev>
-References: <410179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfn-nag: update gems
+Date: Fri, 23 May 2025 14:22:10 +0000
+Message-ID: <410170.c2904594357@nixpkgs.nixlore.dev>
+In-Reply-To: <410170@nixpkgs.nixlore.dev>
+References: <410170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#pullrequestreview-2864610316
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410170#issuecomment-2904594357
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410170`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfn-nag

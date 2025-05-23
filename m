@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 2.132.1 -> 2.134.0
-Date: Fri, 23 May 2025 19:53:40 +0000
-Message-ID: <409450.merged.1748030020@nixpkgs.nixlore.dev>
-In-Reply-To: <409450@nixpkgs.nixlore.dev>
-References: <409450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20250519 -> 1.0.2.20250521
+Date: Fri, 23 May 2025 19:56:07 +0000
+Message-ID: <409368.c2905664358@nixpkgs.nixlore.dev>
+In-Reply-To: <409368@nixpkgs.nixlore.dev>
+References: <409368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409450
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409368#issuecomment-2905664358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0a43f66b4120926cdc415ce7a4db43fd013ec8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409368`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

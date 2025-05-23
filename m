@@ -1,37 +1,20 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-shader-compiler: Include libdxil.so and dxv
-Date: Fri, 23 May 2025 12:24:09 +0000
-Message-ID: <410138.patch.e4e9c7200cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <410138@nixpkgs.nixlore.dev>
-References: <410138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rquickshare: clean up dependencies, don't use applyPatches
+Date: Fri, 23 May 2025 12:28:43 +0000
+Message-ID: <410139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410138/commits/e4e9c7200cb86281d918a048a2830a212a8d63b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410139
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit closes #407788
+Bot-based backport to `release-25.05`, triggered by a label in #407775.
 
-Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
-(cherry picked from commit b31bb4443652de548eb9a95a03be1a764a5271a0)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/tools/graphics/directx-shader-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-index 1b961436ad4b..c2c4c004d823 100644
---- a/pkgs/tools/graphics/directx-shader-compiler/default.nix
-+++ b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-@@ -45,8 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin $out/lib $dev/include
--    mv bin/dxc* $out/bin/
--    mv lib/libdxcompiler.so* lib/libdxcompiler.*dylib $out/lib/
-+    mv bin/{dxc,dxv}* $out/bin/
-+    mv lib/lib*.so* lib/lib*.*dylib $out/lib/
-     cp -r $src/include/dxc $dev/include/
-     runHook postInstall
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/410139
+base-commit: 1a7b9de19217f78ec91347056eaf570ac7860d68

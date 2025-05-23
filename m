@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-transition-table: fix build failure
-Date: Fri, 23 May 2025 09:20:49 +0000
-Message-ID: <369369.c2903822813@nixpkgs.nixlore.dev>
-In-Reply-To: <369369@nixpkgs.nixlore.dev>
-References: <369369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Fri, 23 May 2025 19:56:50 +0000
+Message-ID: <369283.c2905666687@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369369#issuecomment-2903822813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2905666687
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> Run this in typst's update script? Currently, most update scripts are for single packages.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-369369-to-release-25.05 origin/release-25.05
-cd .worktree/backport-369369-to-release-25.05
-git switch --create backport-369369-to-release-25.05
-git cherry-pick -x a50278845b4b44f89ff437801eb67dd53720f964
-```
+What's the constraint here tho? This script could be run less frequently (bidaily or weekly?) since it fetches all packages from the Typst universe

@@ -1,35 +1,20 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: Enable ACPI_DEBUG
-Date: Fri, 23 May 2025 22:09:18 +0000
-Message-ID: <410324.patch.fb78afbbd0ea@nixpkgs.nixlore.dev>
-In-Reply-To: <410324@nixpkgs.nixlore.dev>
-References: <410324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] examine: init at 1.0.0
+Date: Fri, 23 May 2025 22:11:09 +0000
+Message-ID: <410325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410324/commits/fb78afbbd0ea83eed2e02d6f8d5a43719fb438df
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #410303.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 0c5ee542de44..15668f239c73 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -134,6 +134,12 @@ let
-         # APEI Generic Hardware Error Source
-         ACPI_APEI_GHES = (option yes);
- 
-+        # Without this, on some hardware the kernel fails at some
-+        # point after the EFI stub has executed but before a console
-+        # is set up. Regardless, it's good to have the extra debug
-+        # anyway.
-+        ACPI_DEBUG = yes;
-+
-         # Enable lazy RCUs for power savings:
-         # https://lore.kernel.org/rcu/20221019225138.GA2499943@paulmck-ThinkPad-P17-Gen-1/
-         # RCU_LAZY depends on RCU_NOCB_CPU depends on NO_HZ_FULL
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410325
+base-commit: 7bfd24cd8a0a742ff8efbcba65823f0f37a8477b

@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kaldi
-Date: Fri, 23 May 2025 19:04:38 +0000
-Message-ID: <410123.c2905510763@nixpkgs.nixlore.dev>
-In-Reply-To: <410123@nixpkgs.nixlore.dev>
-References: <410123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snort: 3.7.2.0 -> 3.7.4.0
+Date: Fri, 23 May 2025 19:05:57 +0000
+Message-ID: <410241.c2905513475@nixpkgs.nixlore.dev>
+In-Reply-To: <410241@nixpkgs.nixlore.dev>
+References: <410241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410123#issuecomment-2905510763
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410241#issuecomment-2905513475
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/accessibility-kaldi-fails-to-build-nixos-25-05/64658/2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410241`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snort
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snort

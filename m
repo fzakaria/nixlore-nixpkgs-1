@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emanueljg" <emanueljg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: Add openusd plugin
-Date: Fri, 23 May 2025 12:52:47 +0000
-Message-ID: <407347.merged.1748004767@nixpkgs.nixlore.dev>
-In-Reply-To: <407347@nixpkgs.nixlore.dev>
-References: <407347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Feat/build deno package
+Date: Fri, 23 May 2025 14:50:02 +0000
+Message-ID: <407434.c2904693093@nixpkgs.nixlore.dev>
+In-Reply-To: <407434@nixpkgs.nixlore.dev>
+References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#issuecomment-2904693093
+X-GitHub-Login: emanueljg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d7f746bcab7ddd4ff1bceb432e6e163f59a56b8.
+How does this relate to https://github.com/NixOS/nixpkgs/pull/326003? Does it supersede it?

@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: exclude apple code signatures when unpacking DMG with 7zz
-Date: Sat, 10 May 2025 06:13:05 +0000
-Message-ID: <364450.merged.1746857585@nixpkgs.nixlore.dev>
-In-Reply-To: <364450@nixpkgs.nixlore.dev>
-References: <364450@nixpkgs.nixlore.dev>
+Subject: Re: whatsapp-for-mac on aarch64-darwin does not build
+Date: Fri, 23 May 2025 18:01:55 +0000
+Message-ID: <364195.c2905373140@nixpkgs.nixlore.dev>
+In-Reply-To: <364195@nixpkgs.nixlore.dev>
+References: <364195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364450
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364195#issuecomment-2905373140
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33cced64c104ee2c60fb671799bd7b4c57b6ddcd.
+Just got this issue on aarch-darwin

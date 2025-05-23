@@ -1,41 +1,56 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python313Packages.scipp: mark as broken on Darwin
-Date: Fri, 23 May 2025 11:04:26 +0000
-Message-ID: <410117.patch.fc0fe857a143@nixpkgs.nixlore.dev>
-In-Reply-To: <410117@nixpkgs.nixlore.dev>
-References: <410117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.51.0 -> 0.51.1
+Date: Fri, 23 May 2025 11:10:40 +0000
+Message-ID: <410112.r2864059345@nixpkgs.nixlore.dev>
+In-Reply-To: <410112@nixpkgs.nixlore.dev>
+References: <410112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410117/commits/fc0fe857a1431b2cc8b0ab4a80d442f9eacf2da7
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410112#pullrequestreview-2864059345
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipp/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
-index 2980d84d4908..9cfb79fe914a 100644
---- a/pkgs/development/python-modules/scipp/default.nix
-+++ b/pkgs/development/python-modules/scipp/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -103,5 +104,11 @@ buildPythonPackage rec {
-     homepage = "https://scipp.github.io";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ doronbehar ];
-+    # Got:
-+    #
-+    #   error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
-+    #
-+    # Needs debugging along with upstream.
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+LGTM :+1:
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410112`
+Commit: `b47cac5d69e79b0e5696cae1cbd840260aed3b9b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

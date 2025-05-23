@@ -1,19 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
-Date: Fri, 23 May 2025 18:21:36 +0000
-Message-ID: <400408.c2905408774@nixpkgs.nixlore.dev>
-In-Reply-To: <400408@nixpkgs.nixlore.dev>
-References: <400408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin: drop broken/unused miscellanea
+Date: Fri, 23 May 2025 21:06:08 +0000
+Message-ID: <400406.c2905819106@nixpkgs.nixlore.dev>
+In-Reply-To: <400406@nixpkgs.nixlore.dev>
+References: <400406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2905408774
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400406#issuecomment-2905819106
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re the test failures - you should find that all the failing tests are marked `broken` or won't evaluate for all platforms.
+This breaks when building tauri apps locally since SetFile is required I would say make a function so the user can make aliases to commands.
 
-Trying to recall the exact expression I used for this, think it's something along the lines of:
+like:
 
-`nix-build -E 'let pkgs = (import ./. {}); in pkgs.lib.filterAttrs (k: v: (builtins.tryEval v).success && v ? drvPath && (builtins.tryEval v.drvPath).success) pkgs.tests.hardeningFlags'`
+```
+  fakeSystemDep = name: pkgs.lib.overrideDerivation
+    (pkgs.writeScriptBin name ''
+      #!${pkgs.runtimeShell}
+      echo >&2 "$@"
+    '')
+    (drv: {
+      name = "${name}-stub";
+    });
+```

@@ -1,33 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ptrca" <ptrca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.emmanuelbeziat.vscode-great-icons: 2.1.118 -> 2.1.119
-Date: Fri, 23 May 2025 06:02:50 +0000
-Message-ID: <410050.patch.a05da0eba783@nixpkgs.nixlore.dev>
-In-Reply-To: <410050@nixpkgs.nixlore.dev>
-References: <410050@nixpkgs.nixlore.dev>
+Subject: Re: binwalk: this derivation has bad 'meta.outputsToInstall'
+Date: Fri, 23 May 2025 06:03:22 +0000
+Message-ID: <409801.c2903361228@nixpkgs.nixlore.dev>
+In-Reply-To: <409801@nixpkgs.nixlore.dev>
+References: <409801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410050/commits/a05da0eba7838b4d1b296e16984000dc139020c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409801#issuecomment-2903361228
+X-GitHub-Login: ptrca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 62eed5b9ce84..cabb4c7ee39c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1734,8 +1734,8 @@ let
-         mktplcRef = {
-           name = "vscode-great-icons";
-           publisher = "emmanuelbeziat";
--          version = "2.1.118";
--          hash = "sha256-nc3MsBnvof9MxFsGLRojlGQ4jUK+ia4k2GPCEBSHpuI=";
-+          version = "2.1.119";
-+          hash = "sha256-mE9VU5K/+NLjHk/XQ7fb+wZ9FNAfsIwmPu7IAoei8Iw=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+I don't know. However instaling binwalk inside a new empty profile do succeed.
+So maybe it's related to that issue. But I'm a newbie so don't trust my words.

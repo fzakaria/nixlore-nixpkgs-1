@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DerrikMilligan" <DerrikMilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rdt-client: init at 2.0.112
-Date: Fri, 23 May 2025 16:09:49 +0000
-Message-ID: <409140.rc2104933243@nixpkgs.nixlore.dev>
-In-Reply-To: <409140.patch.c511669f332d@nixpkgs.nixlore.dev>
-References: <409140@nixpkgs.nixlore.dev> <409140.patch.c511669f332d@nixpkgs.nixlore.dev>
+Date: Fri, 23 May 2025 16:10:42 +0000
+Message-ID: <409140.rc2104937289@nixpkgs.nixlore.dev>
+In-Reply-To: <409140.rc2104874128@nixpkgs.nixlore.dev>
+References: <409140@nixpkgs.nixlore.dev> <409140.rc2104874128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409140#discussion_r2104933243
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409140#discussion_r2104937289
+X-GitHub-Login: DerrikMilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/rd/rdt-client/package.nix b/pkgs/by-name/rd/rdt-client/package.nix
-> @@ -0,0 +1,74 @@
+> @@ -0,0 +1,78 @@
 > [...]
-> +    pname = "${pname}-frontend";
-> +    src = "${src}/client";
-> +    npmDepsHash = "sha256-QChMUzIj2m6E2U0CRmuyKAvP/gE5Wp8SqHxFFFz9abQ=";
+> +  executables = [ "RdtClient.Web" ];
 > +
-> +    # Need to override the output path defined in client/angular.json
-> +    npmBuildFlags = "-- --output-path=${placeholder "out"}/dist";
+> +  # This patch allows us to override the appsettings.json with environment variables or command line args
+> +  patches = [ ./allow-easier-config.diff ];
 > +
-> +    passthru.updatescript = nix-update-script { };
+> +  postInstall = ''
+> +    mkdir -p $out/lib/${pname}/wwwroot
+> +    cp -r ${frontend}/dist/browser/* $out/lib/${pname}/wwwroot/
 
-The update script won't be accessible, because `frontend` is not exposed as an attribute anywhere. There must be a better pattern for that somewhere.
+Okay they're removed.

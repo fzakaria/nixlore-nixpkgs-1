@@ -1,47 +1,58 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: =?utf-8?q?=E5=A5=94=E8=B7=91=E7=9A=84=E5=B0=8F=E8=8D=89?= <hi@grass.show>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove runging-grass from maintainers
-Date: Fri, 23 May 2025 02:50:33 +0000
-Message-ID: <410007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove runging-grass from maintainers
+Date: Fri, 23 May 2025 02:50:34 +0000
+Message-ID: <410007.patch.a490d1fbedee@nixpkgs.nixlore.dev>
+In-Reply-To: <410007@nixpkgs.nixlore.dev>
+References: <410007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410007/commits/a490d1fbedeedea484d1d07432cc8637e0479fa6
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages/codeium/default.nix    | 2 +-
+ pkgs/by-name/an/anytype/package.nix                             | 1 -
+ pkgs/by-name/li/listen1/package.nix                             | 2 +-
+ 3 files changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410007
-base-commit: 9af0272ef7067ae2bd386d3100098861c1dcf7e8
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+index bb6ad95c94b5..1a4400b6e785 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+@@ -30,7 +30,7 @@ melpaBuild {
+     description = "Free, ultrafast Copilot alternative for Emacs";
+     homepage = "https://github.com/Exafunction/codeium.el";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.running-grass ];
++    maintainers = [ ];
+     inherit (codeium.meta) platforms;
+     sourceProvenance = [ lib.sourceTypes.fromSource ];
+   };
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index d59a40637481..268e3734b812 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -123,7 +123,6 @@ buildNpmPackage {
+     license = lib.licenses.unfreeRedistributable;
+     mainProgram = "anytype";
+     maintainers = with lib.maintainers; [
+-      running-grass
+       autrimpo
+       adda
+     ];
+diff --git a/pkgs/by-name/li/listen1/package.nix b/pkgs/by-name/li/listen1/package.nix
+index f159d5d42514..30f32f42b0e1 100644
+--- a/pkgs/by-name/li/listen1/package.nix
++++ b/pkgs/by-name/li/listen1/package.nix
+@@ -28,7 +28,7 @@ appimageTools.wrapType2 {
+     description = "One for all free music in China";
+     homepage = "http://listen1.github.io/listen1/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ running-grass ];
++    maintainers = with maintainers; [ ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     mainProgram = "listen1";

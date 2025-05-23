@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.26.1 -> 11.26.2
-Date: Fri, 23 May 2025 12:25:00 +0000
-Message-ID: <409881.merged.1748003100@nixpkgs.nixlore.dev>
-In-Reply-To: <409881@nixpkgs.nixlore.dev>
-References: <409881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] echoip: fix version attribute, add updateScript
+Date: Fri, 23 May 2025 12:33:28 +0000
+Message-ID: <409921.merged.1748003608@nixpkgs.nixlore.dev>
+In-Reply-To: <409921@nixpkgs.nixlore.dev>
+References: <409921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409881
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409921
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 210d6d2f4bce0f0d32f36881fdeedceeabdcad15.
+Merged into master as 871e93274a42a84ea8b023e799e66d0168b3ccf3.

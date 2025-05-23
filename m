@@ -1,15 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3packages.mlxtend: 0.23.3->0.23.4, python3packages.mlxtend: fix scikit-learn >=1.6.0 compat
-Date: Wed, 21 May 2025 00:07:23 +0000
-Message-ID: <392453.merged.1747786043@nixpkgs.nixlore.dev>
-In-Reply-To: <392453@nixpkgs.nixlore.dev>
-References: <392453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell-generic-builder: fix bug when buildTarget does not depend on library
+Date: Fri, 23 May 2025 10:28:37 +0000
+Message-ID: <392228.c2903994407@nixpkgs.nixlore.dev>
+In-Reply-To: <392228@nixpkgs.nixlore.dev>
+References: <392228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392453
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228#issuecomment-2903994407
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4484c3bbdb2f215354eb7c2d9601860440d2da5a.
+> (not actionable for this PR, just thinking out loud)
+> 
+> When looking at this, I wonder whether we should teach `cabal2nix` to represent the different build targets in a cabal file separately, including their respective dependencies. And then we could have the generic builder build each separately.
+
+This is something I would also be keen on. I created an issue for it here: https://github.com/NixOS/cabal2nix/issues/603. Someone else also has some similar work here: https://github.com/NixOS/cabal2nix/pull/624.
+
+A key issue with something like this is that it would cause an explosion in the size of the generated nix code, so it would have to be an optional thing that isn't enabled in nixpkgs (if I understand the maintainer's viewpoint correctly).

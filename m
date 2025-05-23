@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aqualung: init at 2.0
-Date: Fri, 23 May 2025 14:35:59 +0000
-Message-ID: <410096.r2864655611@nixpkgs.nixlore.dev>
-In-Reply-To: <410096@nixpkgs.nixlore.dev>
-References: <410096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers: remove my gpg key
+Date: Fri, 23 May 2025 14:36:27 +0000
+Message-ID: <410189.c2904642433@nixpkgs.nixlore.dev>
+In-Reply-To: <410189@nixpkgs.nixlore.dev>
+References: <410189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410096#pullrequestreview-2864655611
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410189#issuecomment-2904642433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM, will try to build it myself later. The default set of enabled integrations could be subject to future bikeshedding but I'm happy with how it currently stands
+> I don't think this should be committed. CC @leona-ya
+
+There's no way this can break anything. It should be because gpg key leaked, lost, or for some other reason, putting it here may cause misunderstandings.

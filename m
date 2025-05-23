@@ -1,40 +1,16 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.0 -> 1.0.2
+Subject: Re: [PATCH 0/1] eask-cli: 0.11.4 -> 0.11.5
 Date: Fri, 23 May 2025 17:19:49 +0000
-Message-ID: <410076.c2905198954@nixpkgs.nixlore.dev>
-In-Reply-To: <410076@nixpkgs.nixlore.dev>
-References: <410076@nixpkgs.nixlore.dev>
+Message-ID: <410205.c2905198938@nixpkgs.nixlore.dev>
+In-Reply-To: <410205@nixpkgs.nixlore.dev>
+References: <410205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410076#issuecomment-2905198954
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410205#issuecomment-2905198938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410076`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- claude-code
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+Successfully created backport PR for `release-25.05`:
+- #410238

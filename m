@@ -1,15 +1,20 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_16: 16.5.9 -> 16.5.10
-Date: Fri, 23 May 2025 19:47:54 +0000
-Message-ID: <410247.merged.1748029674@nixpkgs.nixlore.dev>
-In-Reply-To: <410247@nixpkgs.nixlore.dev>
-References: <410247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] teleport_16: 16.5.9 -> 16.5.10
+Date: Fri, 23 May 2025 19:48:29 +0000
+Message-ID: <410285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410247
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff114d7c4e560c2b48648fbc6229df80dc402c78.
+Bot-based backport to `release-25.05`, triggered by a label in #410247.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410285
+base-commit: 11cb3517b3af6af300dd6c055aeda73c9bf52c48

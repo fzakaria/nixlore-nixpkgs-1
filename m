@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: add bootloadhid as a propagatedBuildInput for hardware support
-Date: Fri, 23 May 2025 12:22:42 +0000
-Message-ID: <409805.merged.1748002962@nixpkgs.nixlore.dev>
-In-Reply-To: <409805@nixpkgs.nixlore.dev>
-References: <409805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] akkoma-admin-fe: Fix build for x86_64-darwin
+Date: Fri, 23 May 2025 12:23:00 +0000
+Message-ID: <410014.merged.1748002980@nixpkgs.nixlore.dev>
+In-Reply-To: <410014@nixpkgs.nixlore.dev>
+References: <410014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410014
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b26ac34bc3be5cade96fc06830ef2d42e44b3d1c.
+Merged into release-25.05 as 1a7b9de19217f78ec91347056eaf570ac7860d68.

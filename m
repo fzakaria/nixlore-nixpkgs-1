@@ -1,97 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytorch-metric-learning: cleanup, fix on darwin
-Date: Fri, 23 May 2025 13:44:36 +0000
-Message-ID: <410143.c2904475963@nixpkgs.nixlore.dev>
-In-Reply-To: <410143@nixpkgs.nixlore.dev>
-References: <410143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Improve lazyAttrsOf, attrsWith/lazy
+Date: Fri, 23 May 2025 13:44:44 +0000
+Message-ID: <410113.rc2104629675@nixpkgs.nixlore.dev>
+In-Reply-To: <410113@nixpkgs.nixlore.dev>
+References: <410113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410143#issuecomment-2904475963
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410113#discussion_r2104629675
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -400,44 +400,55 @@ Composed types are types that take a type as parameter. `listOf
+> [...]
+> +        - performance is worse, if any of the values are expensive to evaluate
+> +
+> +      **Recommendation**
+> +
+> +      If the attribute set is used _in aggregate_ (e.g. `attrNames`, `toJSON`), use the default `lazy = false;` option, so that `mkIf` conditions are evaluated *before* the attribute names are returned.
+> +
+> +      If the attribute set is used _individually_ (e.g. `config.foo`), use `lazy = true;` so that `mkIf` conditions are evaluated *after* the attribute names are returned.
+> +      This will result in a more robust and efficient evaluation, as the attribute values are not evaluated until it is needed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+      This will be more robust and efficient, as the attribute values are not computed until it is needed.
+```
 
-Command: `nixpkgs-review pr 410143`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Although it's not clear to me how exactly this is more robust.

@@ -1,76 +1,102 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.plink: init at 2.4.6
-Date: Fri, 23 May 2025 00:13:20 +0000
-Message-ID: <409968.patch.e3b9409e56af@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.cypari: init at 2.5.5
+Date: Fri, 23 May 2025 00:13:21 +0000
+Message-ID: <409968.patch.3d1cc9c9f028@nixpkgs.nixlore.dev>
 In-Reply-To: <409968@nixpkgs.nixlore.dev>
 References: <409968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/e3b9409e56afb2f1f3bec4add34117574ece05fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968/commits/3d1cc9c9f02885f09ba909e80c41f3196adf2a56
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plink/default.nix          | 37 +++++++++++++++++++
+ .../python-modules/cypari/default.nix         | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/plink/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cypari/default.nix
 
-diff --git a/pkgs/development/python-modules/plink/default.nix b/pkgs/development/python-modules/plink/default.nix
+diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
 new file mode 100644
-index 000000000000..cdf89f0311d3
+index 000000000000..36dc96afd7e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/plink/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/cypari/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchurl,
 +  setuptools,
-+  sphinx,
-+  tkinter,
++  cython,
++  bash,
++  perl,
++  gnum4,
++  texliveBasic,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "plink";
-+  version = "2.4.6";
++  pname = "cypari";
++  version = "2.5.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "plink";
++    repo = "CyPari";
 +    tag = "${version}_as_released";
-+    hash = "sha256-+WUyQvQY9Fx47GikzJ4gcCpSIjvk5756FP0bDdF6Ack=";
++    hash = "sha256:0ikglb00ll3zyw46mipc6j53jh2j2avm41929hj667h3mga4x7s4";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    sphinx
++  pariVersion = "pari-2.15.4";
++  pariSrc = fetchurl {
++    url = "https://pari.math.u-bordeaux.fr/pub/pari/OLD/2.15/${pariVersion}.tar.gz";
++    hash = "sha256-w1Rb/uDG37QLd/tLurr5mdguYAabn20ovLbPAEyMXA8=";
++  };
++
++  gmpVersion = "gmp-6.3.0";
++  gmpSrc = fetchurl {
++    url = "https://ftp.gnu.org/gnu/gmp/${gmpVersion}.tar.bz2";
++    hash = "sha256-rCghGnz7YJuuLiyNYFjWbI/pZDT3QM9v4uR7AA0cIMs=";
++  };
++
++  NIX_LDFLAGS = "-lc";
++
++  postPatch = ''
++    substituteInPlace ./setup.py --replace "/bin/bash" "${bash}/bin/bash"
++    ln -s ${pariSrc} ${pariVersion}.tar.gz
++    ln -s ${gmpSrc} ${gmpVersion}.tar.bz2
++  '';
++
++  build-system = [ setuptools ];
++
++  nativeBuildInputs = [
++    cython
++    gnum4
++    perl
++    texliveBasic
 +  ];
 +
-+  dependencies = [ tkinter ];
-+
-+  pythonImportsCheck = [ "plink" ];
++  pythonImportsCheck = [ "cypari" ];
 +
 +  meta = with lib; {
-+    description = "A full featured Tk-based knot and link editor";
-+    homepage = "https://3-manifolds.github.io/PLink";
++    description = "Sage's PARI extension, modified to stand alone.";
++    homepage = "https://github.com/3-manifolds/CyPari";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2c722618ca4..04ef991dfaea 100644
+index 04ef991dfaea..79b1369823b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11333,6 +11333,8 @@ self: super: with self; {
+@@ -3110,6 +3110,8 @@ self: super: with self; {
  
-   plfit = toPythonModule (pkgs.plfit.override { inherit (self) python; });
+   cynthion = callPackage ../development/python-modules/cynthion { };
  
-+  plink = callPackage ../development/python-modules/plink { };
++  cypari = callPackage ../development/python-modules/cypari { };
 +
-   plone-testing = callPackage ../development/python-modules/plone-testing { };
+   cypari2 = callPackage ../development/python-modules/cypari2 { };
  
-   ploomber-core = callPackage ../development/python-modules/ploomber-core { };
+   cypherpunkpay = callPackage ../development/python-modules/cypherpunkpay { };

@@ -1,31 +1,20 @@
-From: "uncenter" <uncenter@uncenter.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: update changelog url
-Date: Fri, 23 May 2025 11:48:34 +0000
-Message-ID: <410128.patch.e5c404044142@nixpkgs.nixlore.dev>
-In-Reply-To: <410128@nixpkgs.nixlore.dev>
-References: <410128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.lizard: Update Lizard to fix test failures
+Date: Fri, 23 May 2025 11:51:56 +0000
+Message-ID: <410129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410128/commits/e5c404044142a01ad34335d24d084f7fafeb85e7
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/tree-sitter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #409278.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index a481b11d95fe..58fb87efa5bf 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -254,7 +254,7 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/tree-sitter/tree-sitter";
-     description = "Parser generator tool and an incremental parsing library";
-     mainProgram = "tree-sitter";
--    changelog = "https://github.com/tree-sitter/tree-sitter/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/tree-sitter/tree-sitter/releases/tag/v${version}";
-     longDescription = ''
-       Tree-sitter is a parser generator tool and an incremental parsing library.
-       It can build a concrete syntax tree for a source file and efficiently update the syntax tree as the source file is edited.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410129
+base-commit: 3756de4e62900113eb213065099b4ac3e59f7fd9

@@ -1,41 +1,38 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] dust: add versionCheckHook
-Date: Fri, 23 May 2025 15:55:21 +0000
-Message-ID: <410212.patch.f10d01c45a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] dust: add updateScript
+Date: Fri, 23 May 2025 15:55:22 +0000
+Message-ID: <410212.patch.b8f6858e45ea@nixpkgs.nixlore.dev>
 In-Reply-To: <410212@nixpkgs.nixlore.dev>
 References: <410212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410212/commits/f10d01c45a2df6662d460d36e82183a634becb67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410212/commits/b8f6858e45ea7b4ce568fa305918fd3f060b2625
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dust/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/du/dust/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 60a2b9b47dac..824561c36c4b 100644
+index 824561c36c4b..fbb8e932daa8 100644
 --- a/pkgs/by-name/du/dust/package.nix
 +++ b/pkgs/by-name/du/dust/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
+@@ -4,6 +4,7 @@
    rustPlatform,
    installShellFiles,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -36,6 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellCompletion completions/dust.{bash,fish} --zsh completions/_dust
-   '';
+@@ -42,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/dust";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "du + rust = dust. Like du but more intuitive";

@@ -1,58 +1,55 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] pkgs/top-level/all-packages.nix: add unwinderlibCross & unwinderlibCrossChooser
-Date: Fri, 23 May 2025 06:52:56 +0000
-Message-ID: <410056.patch.53e6116722a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] pkgs/top-level/all-packages.nix: add rtlibCross & rtlibCrossChooser
+Date: Fri, 23 May 2025 06:52:57 +0000
+Message-ID: <410056.patch.8aa9ba79c4fa@nixpkgs.nixlore.dev>
 In-Reply-To: <410056@nixpkgs.nixlore.dev>
 References: <410056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/53e6116722a599cc2e080da10898242da04eebe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056/commits/8aa9ba79c4fa057864cc16ab83def629af52bed5
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/top-level/all-packages.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 113ff779dd60..a5c4059cf48b 100644
+index a5c4059cf48b..863a571655fe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8210,6 +8210,37 @@ with pkgs;
-           "libstdcxx"
+@@ -8241,6 +8241,34 @@ with pkgs;
+           "libgcc_s"
        );
  
-+  unwinderlibCrossChooser =
++  rtlibCrossChooser =
 +    name:
 +    if name == null then
 +      null
-+    else if name == "libunwind" then
-+      llvmPackages.libunwind
-+    else if name == "libunwind-system" then
-+      darwin.libunwind
-+    else if name == "libgcc_s" then
++    else if name == "compiler-rt" then
++      llvmPackages.compiler-rt
++    else if name == "libgcc" then
 +      libgcc
 +    else
-+      throw "Unknown unwinderlib ${name}";
++      throw "Unknown rtlib ${name}";
 +
-+  unwinderlibCross =
++  rtlibCross =
 +    if stdenv.targetPlatform == stdenv.buildPlatform then
 +      null
 +    else
-+      # TODO: use unwinderlib when https://github.com/NixOS/nixpkgs/pull/365057 is merged
-+      unwinderlibCrossChooser (
++      # TODO: use rtlib when https://github.com/NixOS/nixpkgs/pull/365057 is merged
++      rtlibCrossChooser (
 +        if
 +          stdenv.targetPlatform.useLLVM
 +          || (stdenv.targetPlatform.useArocc or false)
 +          || (stdenv.targetPlatform.useZig or false)
++          || (stdenv.targetPlatform.isDarwin)
 +        then
-+          "libunwind"
-+        else if stdenv.targetPlatform.isDarwin then
-+          "libunwind-system"
++          "compiler-rt"
 +        else
-+          "libgcc_s"
++          "libgcc"
 +      );
 +
    # We can choose:

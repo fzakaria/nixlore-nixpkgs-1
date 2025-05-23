@@ -1,60 +1,87 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.units-llnl: init at 0.13.1
-Date: Fri, 23 May 2025 11:04:22 +0000
-Message-ID: <410117.patch.ce41489714d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python313Packages.scipp: init at 25.05.1
+Date: Fri, 23 May 2025 11:04:23 +0000
+Message-ID: <410117.patch.e1431afa505f@nixpkgs.nixlore.dev>
 In-Reply-To: <410117@nixpkgs.nixlore.dev>
 References: <410117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410117/commits/ce41489714d4ea53b5ee66a3c74b35ceb7301429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410117/commits/e1431afa505f2651715062fff17e331aea55c173
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/units-llnl/default.nix     | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/units-llnl/default.nix
+ .../python-modules/scipp/default.nix          | 107 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scipp/default.nix
 
-diff --git a/pkgs/development/python-modules/units-llnl/default.nix b/pkgs/development/python-modules/units-llnl/default.nix
+diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
 new file mode 100644
-index 000000000000..03d0cfda1515
+index 000000000000..2980d84d4908
 --- /dev/null
-+++ b/pkgs/development/python-modules/units-llnl/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/scipp/default.nix
+@@ -0,0 +1,107 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  units-llnl,
++  fetchFromGitHub,
 +
 +  # build-system
-+  nanobind,
 +  scikit-build-core,
++  setuptools,
++  setuptools-scm,
 +
 +  # nativeBuildInputs
 +  cmake,
-+  # NOTE that if top-level units-llnl package uses cmakeFlags other then
-+  # Nixpkgs' default, the build might fail, and you'd want to pick only the
-+  # cmakeFlags that don't cause a failure. See also:
-+  # https://github.com/scipp/scipp/issues/3705
-+  cmakeFlags ? units-llnl.cmakeFlags,
 +  ninja,
++
++  # dependencies
++  numpy,
++  units-llnl,
++
++  # buildInputs
++  boost,
++  eigen,
++  gtest,
++  pybind11,
++  tbb_2022_0,
++
++  # tests
++  pytestCheckHook,
++  scipy,
++  beautifulsoup4,
++  ipython,
++  matplotlib,
++  pandas,
++  numba,
++  xarray,
++  h5py,
++  hypothesis,
 +}:
 +
-+buildPythonPackage {
-+  inherit (units-llnl)
-+    pname
-+    version
-+    src
-+    meta
-+    ;
++buildPythonPackage rec {
++  pname = "scipp";
++  version = "25.05.1";
 +  pyproject = true;
 +
++  src = fetchFromGitHub {
++    owner = "scipp";
++    repo = "Scipp";
++    # https://github.com/scipp/scipp/pull/3722
++    tag = version;
++    hash = "sha256-AanXb+nF/YIZFuzG5UnoNPX97WScfPKuoSBY18uYt9k=";
++  };
++  env = {
++    SKIP_CONAN = "true";
++  };
++
 +  build-system = [
-+    nanobind
 +    scikit-build-core
++    setuptools
++    setuptools-scm
 +  ];
 +
 +  nativeBuildInputs = [
@@ -62,36 +89,58 @@ index 000000000000..03d0cfda1515
 +    ninja
 +  ];
 +  dontUseCmakeConfigure = true;
-+  env = {
-+    SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" (
-+      cmakeFlags
-+      ++ [
-+        (lib.cmakeBool "UNITS_BUILD_PYTHON_LIBRARY" true)
-+      ]
-+    );
-+  };
 +
-+  # Also upstream turns off testing for the python build so it seems, see:
-+  # https://github.com/LLNL/units/blob/v0.13.1/pyproject.toml#L65-L66 However
-+  # they do seem to use pytest for their CI, but in our case it fails due to
-+  # missing googletest Python modules, which we don't know how to build.
-+  doCheck = false;
-+  passthru = {
-+    top-level = units-llnl;
++  dependencies = [
++    numpy
++  ];
++
++  buildInputs = [
++    boost
++    eigen
++    gtest
++    pybind11
++    units-llnl.passthru.top-level
++    tbb_2022_0
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    scipy
++    beautifulsoup4
++    ipython
++    matplotlib
++    pandas
++    numba
++    xarray
++    h5py
++    hypothesis
++  ];
++  pytestFlagsArray = [
++    # See https://github.com/scipp/scipp/issues/3721
++    "--hypothesis-profile=ci"
++  ];
++
++  pythonImportsCheck = [
++    "scipp"
++  ];
++
++  meta = {
++    description = "Multi-dimensional data arrays with labeled dimensions";
++    homepage = "https://scipp.github.io";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35539f3ee485..5d4d3954d3c8 100644
+index 5d4d3954d3c8..209144e104ef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18748,6 +18748,10 @@ self: super: with self; {
+@@ -15829,6 +15829,8 @@ self: super: with self; {
  
-   unique-log-filter = callPackage ../development/python-modules/unique-log-filter { };
+   scim2-tester = callPackage ../development/python-modules/scim2-tester { };
  
-+  units-llnl = callPackage ../development/python-modules/units-llnl {
-+    inherit (pkgs) units-llnl;
-+  };
++  scipp = callPackage ../development/python-modules/scipp { };
 +
-   unittest-data-provider = callPackage ../development/python-modules/unittest-data-provider { };
+   scipy = callPackage ../development/python-modules/scipy { };
  
-   unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+   scmrepo = callPackage ../development/python-modules/scmrepo { };

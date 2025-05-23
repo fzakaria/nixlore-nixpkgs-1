@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_parabolic:_2025.1.4_=E2=86=92_2025.5.4;_libnick?= =?utf-8?q?:_2025.3.3_=E2=86=92_2025.5.3?=
-Date: Fri, 23 May 2025 17:37:13 +0000
-Message-ID: <407480.c2905272641@nixpkgs.nixlore.dev>
-In-Reply-To: <407480@nixpkgs.nixlore.dev>
-References: <407480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: Add openusd plugin
+Date: Fri, 23 May 2025 18:09:09 +0000
+Message-ID: <407347.c2905389689@nixpkgs.nixlore.dev>
+In-Reply-To: <407347@nixpkgs.nixlore.dev>
+References: <407347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407480#issuecomment-2905272641
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347#issuecomment-2905389689
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt6 version fails to build after rebasing on master.
+Broken  merge
+> CMake Error at /nix/store/wphngc22a7aphbp5pi5jqmqlsqmisgn5-cmake-3.31.6/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+       >   Could not find a package configuration file provided by "OpenSubdiv"

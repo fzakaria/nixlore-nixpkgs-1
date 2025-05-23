@@ -1,57 +1,46 @@
-From: "Felipe Pinto" <felipealexandrepinto@icloud.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yaziPlugins.wl-clipboard: init at 0-unstable-2025-05-22
-Date: Fri, 23 May 2025 15:55:03 +0000
-Message-ID: <410211.patch.220971dbaa93@nixpkgs.nixlore.dev>
-In-Reply-To: <410211@nixpkgs.nixlore.dev>
-References: <410211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] dust: enable tests, modernize, adopt
+Date: Fri, 23 May 2025 15:55:18 +0000
+Message-ID: <410212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410211/commits/220971dbaa93dbcf4f570042ebf24f8f6226fdb2
-X-GitHub-Login: Felipe-9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410212
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ya/yazi/plugins/wl-clipboard/default.nix  | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
-new file mode 100644
-index 000000000000..a331f9d045ce
---- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/wl-clipboard/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkYaziPlugin,
-+}:
-+mkYaziPlugin {
-+  pname = "wl-clipboard.yazi";
-+  version = "0-unstable-2025-05-22";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r . $out
-+    mv $out/init.lua $out/main.lua
-+
-+    runHook postInstall
-+  '';
-+
-+  src = fetchFromGitHub {
-+    owner = "grappas";
-+    repo = "wl-clipboard.yazi";
-+    rev = "c4edc4f6adf088521f11d0acf2b70610c31924f0";
-+    hash = "sha256-jlZgN93HjfK+7H27Ifk7fs0jJaIdnOyY1wKxHz1wX2c=";
-+  };
-+
-+  meta = {
-+    description = "Wayland implementation of a simple system clipboard for yazi file manager";
-+    homepage = "https://github.com/grappas/wl-clipboard.yazi";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.felipe-9 ];
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410212
+base-commit: d97f7636a3322a09c79f3c19be3eed40026d08b7

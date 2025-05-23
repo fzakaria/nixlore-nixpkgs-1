@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.92.0 -> 0.92.2
-Date: Fri, 23 May 2025 20:54:16 +0000
-Message-ID: <410298.c2905789111@nixpkgs.nixlore.dev>
-In-Reply-To: <410298@nixpkgs.nixlore.dev>
-References: <410298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] enroot: init at 3.5.0
+Date: Fri, 23 May 2025 20:54:37 +0000
+Message-ID: <410272.c2905790326@nixpkgs.nixlore.dev>
+In-Reply-To: <410272@nixpkgs.nixlore.dev>
+References: <410272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410298#issuecomment-2905789111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410272#issuecomment-2905790326
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 410298`
+Command: `nixpkgs-review pr 410272`
+Commit: `95062858d7af5a50f6a4752535ef9b80037fa31a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- grype
-- sbomnix
-- sbomnix.dist
+- enroot

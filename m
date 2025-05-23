@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db-tools: 1.11.0 -> 1.12.0
-Date: Fri, 23 May 2025 06:24:11 +0000
-Message-ID: <409171.merged.1747981451@nixpkgs.nixlore.dev>
-In-Reply-To: <409171@nixpkgs.nixlore.dev>
-References: <409171@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: LANGUAGE is not processed properly
+Date: Fri, 23 May 2025 06:25:16 +0000
+Message-ID: <409306.closed.1747981516@nixpkgs.nixlore.dev>
+In-Reply-To: <409306@nixpkgs.nixlore.dev>
+References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409171
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3221f2223c4b70c8f1b187b8d9da3c4c8bc180.
+Closed.

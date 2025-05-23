@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pop" <gm@miao.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] netbird: fix typo in warning message
-Date: Fri, 23 May 2025 03:32:45 +0000
-Message-ID: <410021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: fix typo in warning message (#406819)
+Date: Fri, 23 May 2025 03:32:46 +0000
+Message-ID: <410021.patch.298a25eeec51@nixpkgs.nixlore.dev>
+In-Reply-To: <410021@nixpkgs.nixlore.dev>
+References: <410021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410021/commits/298a25eeec515b733146f2e6c174eb0cdf8d40e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #406819.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 017276a4aa686d92e142f14f7dad42d3d2ca8535)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410021
-base-commit: 90576afade0f371c0e68c4af77966db76edab619
+ nixos/modules/services/networking/netbird/dashboard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/netbird/dashboard.nix b/nixos/modules/services/networking/netbird/dashboard.nix
+index 788b724231be..8d1cbe7f6de1 100644
+--- a/nixos/modules/services/networking/netbird/dashboard.nix
++++ b/nixos/modules/services/networking/netbird/dashboard.nix
+@@ -87,7 +87,7 @@ in
+     assertions = [
+       {
+         assertion = hasAttr "AUTH_AUTHORITY" cfg.settings;
+-        message = "The setting AUTH_AUTHORITY is required for the dasboard to function.";
++        message = "The setting AUTH_AUTHORITY is required for the dashboard to function.";
+       }
+     ];
+ 

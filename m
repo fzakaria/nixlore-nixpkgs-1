@@ -1,19 +1,15 @@
-From: "gwennlbh" <gwennlbh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] doc: mention adding maintainers must be done in a separate commit
-Date: Fri, 23 May 2025 20:49:23 +0000
-Message-ID: <410292.rc2105399225@nixpkgs.nixlore.dev>
-In-Reply-To: <410292.rc2105393858@nixpkgs.nixlore.dev>
-References: <410292@nixpkgs.nixlore.dev> <410292.rc2105393858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Fri, 23 May 2025 20:49:39 +0000
+Message-ID: <410097.merged.1748033379@nixpkgs.nixlore.dev>
+In-Reply-To: <410097@nixpkgs.nixlore.dev>
+References: <410097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410292#discussion_r2105399225
-X-GitHub-Login: gwennlbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-
-i think its a crlf vs lf thing, how annoying
-
-i even tried using a online crlf to lf converter but it seems like it's still adding `\r`s everywhere ;(
+Merged into master as 0a5aa6a57a27cd446259c1ea98730078fb884781.

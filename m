@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squirreldisk: use cargo-tauri.hook, add darwin support, refactor
-Date: Fri, 23 May 2025 01:47:11 +0000
-Message-ID: <406914.merged.1747964831@nixpkgs.nixlore.dev>
-In-Reply-To: <406914@nixpkgs.nixlore.dev>
-References: <406914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: fix typo in warning message
+Date: Fri, 23 May 2025 03:32:04 +0000
+Message-ID: <406819.merged.1747971124@nixpkgs.nixlore.dev>
+In-Reply-To: <406819@nixpkgs.nixlore.dev>
+References: <406819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406914
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406819
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ddeb97d6c2c94b298f2d62f6932c2aad889877.
+Merged into master as 017276a4aa686d92e142f14f7dad42d3d2ca8535.

@@ -1,32 +1,35 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-desktop: fix literal inclusion of '$out' (#410214)
-Date: Fri, 23 May 2025 16:04:24 +0000
-Message-ID: <410215.patch.75d860112a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <410215@nixpkgs.nixlore.dev>
-References: <410215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Improve lazyAttrsOf, attrsWith/lazy
+Date: Fri, 23 May 2025 16:07:43 +0000
+Message-ID: <410113.rc2104918455@nixpkgs.nixlore.dev>
+In-Reply-To: <410113.rc2104617091@nixpkgs.nixlore.dev>
+References: <410113@nixpkgs.nixlore.dev> <410113.rc2104617091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410215/commits/75d860112a8b2eae0aead23d8f4b7e220209b40d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410113#discussion_r2104918455
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 766a203ac71765eb2604b7c13327b300e0cac601)
----
- pkgs/by-name/en/ente-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -400,44 +400,55 @@ Composed types are types that take a type as parameter. `listOf
+> [...]
+>      `lazy`
+> -    : Determines whether the attribute set is lazily evaluated. See: `types.lazyAttrsOf`
+> +    : Determines whether the set of attribute names is evaluated before or after evaluating any attribute values.
+> +
+> +      `lazy = true` is a preferable choice in principle, but requires extra effort if the option value is used in aggregate (e.g. `attrNames` or `toJSON`).
+> +
+> +      When `lazy`, the attribute names are determined by looking at the definitions without evaluating them.
+> +      If only a `mkIf false` occurs in an attribute, this may result in an error when the attribute value is accessed.
 
-diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
-index da825fa1e6ef..4b4831c60a18 100644
---- a/pkgs/by-name/en/ente-desktop/package.nix
-+++ b/pkgs/by-name/en/ente-desktop/package.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Path to vips (otherwise it looks within the electron derivation)
-   postPatch = ''
-     substituteInPlace src/main/services/image.ts src/main.ts \
--      --replace-fail "process.resourcesPath" '"$out/share/ente-desktop/resources"'
-+      --replace-fail "process.resourcesPath" "\"$out/share/ente-desktop/resources\""
-   '';
- 
-   postConfigure = ''
+>  Technically this should be "if all definitions are mkIf false", but that's overly mechanistic IMO.
+
+May be just me, but it gets across the idea rather clearly.
+
+```suggestion
+      If all definitions in the attribute are `mkIf false ...`, this may result in an error when the attribute value is accessed.
+```
+
+(the ... is optional, but indicates there's some actual value behind the mkIf implied)

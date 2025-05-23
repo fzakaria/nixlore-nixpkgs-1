@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sensorpro-ble: 0.7.0 -> 0.7.1
-Date: Fri, 23 May 2025 21:52:15 +0000
-Message-ID: <410301.merged.1748037135@nixpkgs.nixlore.dev>
-In-Reply-To: <410301@nixpkgs.nixlore.dev>
-References: <410301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.92.0 -> 0.92.2
+Date: Fri, 23 May 2025 21:53:03 +0000
+Message-ID: <410298.merged.1748037183@nixpkgs.nixlore.dev>
+In-Reply-To: <410298@nixpkgs.nixlore.dev>
+References: <410298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410298
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a324f79b6b7bdf8d810f31cc41df8fa05ae396e0.
+Merged into master as 975effa704a27d7020b667ccd105d687edf47acc.

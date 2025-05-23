@@ -1,17 +1,19 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] yandex-music: 5.50.0 -> 5.51.1
-Date: Fri, 23 May 2025 05:59:52 +0000
-Message-ID: <409751.r2863287372@nixpkgs.nixlore.dev>
-In-Reply-To: <409751@nixpkgs.nixlore.dev>
-References: <409751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
+Date: Fri, 23 May 2025 06:00:39 +0000
+Message-ID: <410016.r2863288500@nixpkgs.nixlore.dev>
+In-Reply-To: <410016@nixpkgs.nixlore.dev>
+References: <410016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409751#pullrequestreview-2863287372
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#pullrequestreview-2863288500
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ein-shved <ein-shved@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

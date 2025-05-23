@@ -1,48 +1,57 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-discord-presence: init at 0.8.0
-Date: Fri, 23 May 2025 19:02:01 +0000
-Message-ID: <410264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-discord-presence: init at 0.8.0
+Date: Fri, 23 May 2025 19:02:02 +0000
+Message-ID: <410264.patch.537e9ee383a2@nixpkgs.nixlore.dev>
+In-Reply-To: <410264@nixpkgs.nixlore.dev>
+References: <410264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410264/commits/537e9ee383a2429d2d0fcb34ece1f9e299e8fca2
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #398012, instead inits at 0.8.0 and adds nix-update-script.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ze/zed-discord-presence/package.nix       | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zed-discord-presence/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410264
-base-commit: 8c727b29865c9bcfd1ef46b5c8c4fe760ea8f49b
+diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
+new file mode 100644
+index 000000000000..0e2b2007fcb8
+--- /dev/null
++++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zed-discord-presence";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "xhyrom";
++    repo = "zed-discord-presence";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6KpjJajibMY7pBR5XhZf2KPBkBMkdcYKutifNdF3Hko=";
++  };
++
++  cargoBuildFlags = [ "--package discord-presence-lsp" ];
++  cargoHash = "sha256-2hQHhrbUYKDtFX8ZiDpVYrd9/g6bCi9XL0VwKDWFE+s=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Discord rich presence for Zed";
++    homepage = "https://github.com/xhyrom/zed-discord-presence";
++    changelog = "https://github.com/xhyrom/zed-discord-presence/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ bddvlpr ];
++    mainProgram = "discord-presence-lsp";
++  };
++})

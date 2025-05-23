@@ -1,31 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1384 -> 3.0.1385
-Date: Fri, 23 May 2025 19:54:37 +0000
-Message-ID: <410098.c2905659154@nixpkgs.nixlore.dev>
-In-Reply-To: <410098@nixpkgs.nixlore.dev>
-References: <410098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic-utils: init
+Date: Fri, 23 May 2025 19:54:48 +0000
+Message-ID: <410283.r2865563838@nixpkgs.nixlore.dev>
+In-Reply-To: <410283@nixpkgs.nixlore.dev>
+References: <410283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410098#issuecomment-2905659154
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410283#pullrequestreview-2865563838
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't want to be a spoilsport, but creating a team just to maintain a few packages is a waste. The point of a team is to maintain a relatively large ecosystem on Nixpkgs like a DE (GNOME, KDE), or compiler toolchain (stdenv, llvm).
 
-Command: `nixpkgs-review pr 410098`
+NixOS/cosmic team was created to maintain and coordinate cosmic packages, modules and integration in Nixpkgs. Even if they don't take ownership of cosmic-utils packages and there are just a few more cosmic-utils packages in Nixpkgs, that alone doesn't warrant and justify a separate team. 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Commiters, feel free to unblock this by dismissing this review if you think otherwise.

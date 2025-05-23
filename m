@@ -1,66 +1,15 @@
-From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: allow specifying missingHashes when overriding src
-Date: Fri, 23 May 2025 21:11:17 +0000
-Message-ID: <410314.patch.fe619b0cc35f@nixpkgs.nixlore.dev>
-In-Reply-To: <410314@nixpkgs.nixlore.dev>
-References: <410314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cairosvg: 2.7.1 -> 2.8.2
+Date: Fri, 23 May 2025 21:11:57 +0000
+Message-ID: <410268.closed.1748034717@nixpkgs.nixlore.dev>
+In-Reply-To: <410268@nixpkgs.nixlore.dev>
+References: <410268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410314/commits/fe619b0cc35f96030891b9529c344bb8eb2ddda8
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mastodon/default.nix | 3 +++
- pkgs/servers/mastodon/source.nix  | 1 +
- pkgs/servers/mastodon/update.sh   | 1 +
- 3 files changed, 5 insertions(+)
-
-diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index 54e0c8624d94..095358d55656 100644
---- a/pkgs/servers/mastodon/default.nix
-+++ b/pkgs/servers/mastodon/default.nix
-@@ -19,6 +19,7 @@
-   srcOverride ? callPackage ./source.nix { inherit patches; },
-   gemset ? ./. + "/gemset.nix",
-   yarnHash ? srcOverride.yarnHash,
-+  yarnMissingHashes ? srcOverride.yarnMissingHashes,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -36,9 +37,11 @@ stdenv.mkDerivation rec {
-     pname = "${pname}-modules";
-     inherit src version;
- 
-+    missingHashes = yarnMissingHashes;
-     yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
-       inherit src;
-       hash = yarnHash;
-+      missingHashes = yarnMissingHashes;
-     };
- 
-     nativeBuildInputs = [
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index b1c8389786c1..4dcc524f01b3 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -19,4 +19,5 @@ in
- // {
-   inherit version;
-   yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
-+  yarnMissingHashes = null;
- }
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 330e53676b7a..ca1c52d77872 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -102,6 +102,7 @@ in
- // {
-   inherit version;
-   yarnHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-+  yarnMissingHashes = null;
- }
- EOF
- SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./source.nix {}')"
+Closed without merging.

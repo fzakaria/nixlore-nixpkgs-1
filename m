@@ -1,29 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
-Date: Fri, 23 May 2025 00:01:13 +0000
-Message-ID: <402220.rc2103582073@nixpkgs.nixlore.dev>
-In-Reply-To: <402220.rc2091427223@nixpkgs.nixlore.dev>
-References: <402220@nixpkgs.nixlore.dev> <402220.rc2091427223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
+Date: Fri, 23 May 2025 02:35:48 +0000
+Message-ID: <402237.merged.1747967748@nixpkgs.nixlore.dev>
+In-Reply-To: <402237@nixpkgs.nixlore.dev>
+References: <402237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#discussion_r2103582073
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +      filelock
-> +      pillow
-> +      psutil
-> +      pygobject3
-> +      pynput
-> +      requests
-> +      vdf
-> +    ]
-
-Interesting. I bet there are others with this same issue. Not sure if this warrants a tree wide fix.
-
-Found one [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/bo/bottles-unwrapped/package.nix).
+Merged into master as 204a8eca421c4ae74c284d457efbea0afe2b210a.

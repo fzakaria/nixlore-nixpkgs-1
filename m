@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.functions-framework: 3.8.2 -> 3.8.3
-Date: Fri, 23 May 2025 19:50:31 +0000
-Message-ID: <409864.c2905645115@nixpkgs.nixlore.dev>
-In-Reply-To: <409864@nixpkgs.nixlore.dev>
-References: <409864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
+Date: Fri, 23 May 2025 19:57:26 +0000
+Message-ID: <410016.c2905669152@nixpkgs.nixlore.dev>
+In-Reply-To: <410016@nixpkgs.nixlore.dev>
+References: <410016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409864#issuecomment-2905645115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016#issuecomment-2905669152
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > There must be one commit per package so that the CI can build the package on Github.
+> 
+> We don't have to, the author is probably aiming for 0 rebuilds.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409864`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.functions-framework
-- python312Packages.functions-framework.dist
-- python313Packages.functions-framework
-- python313Packages.functions-framework.dist
+Rather to avoid PR spam and these are packages I am working on. If anyone wants to make sure everything still builds, we could trigger Ofborg manually.

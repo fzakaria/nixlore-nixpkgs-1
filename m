@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] darwin: drop broken/unused miscellanea
-Date: Fri, 23 May 2025 22:41:23 +0000
-Message-ID: <400406.c2905959582@nixpkgs.nixlore.dev>
-In-Reply-To: <400406@nixpkgs.nixlore.dev>
-References: <400406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
+Date: Sat, 24 May 2025 00:35:41 +0000
+Message-ID: <400408.c2906108949@nixpkgs.nixlore.dev>
+In-Reply-To: <400408@nixpkgs.nixlore.dev>
+References: <400408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400406#issuecomment-2905959582
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2906108949
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our Tauri support never used this, so I don’t see how it could have broken anything.
+Oh hold on, no I know what the failures are - a new version of debian-devscripts has landed that has a new flag I need to add, `--nobranchprotection`..

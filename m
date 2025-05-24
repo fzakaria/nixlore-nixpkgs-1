@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.4.6.* -> 6.4.10.*
-Date: Sat, 24 May 2025 15:48:52 +0000
-Message-ID: <410244.merged.1748101732@nixpkgs.nixlore.dev>
-In-Reply-To: <410244@nixpkgs.nixlore.dev>
-References: <410244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-tree-sitter-unwrapped: 1.1.3 -> 2.0.0
+Date: Sat, 24 May 2025 15:50:11 +0000
+Message-ID: <410478.r2866369052@nixpkgs.nixlore.dev>
+In-Reply-To: <410478@nixpkgs.nixlore.dev>
+References: <410478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410244
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410478#pullrequestreview-2866369052
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9de8d96a1da105fe736d58ab03fc1dbff9586b1.
+Approved.
+
+Tested, working
+
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>

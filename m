@@ -1,17 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pkgs/top-level/stage.nix: add crossStdenv
-Date: Sat, 24 May 2025 14:16:23 +0000
-Message-ID: <410056.c2906855318@nixpkgs.nixlore.dev>
-In-Reply-To: <410056@nixpkgs.nixlore.dev>
-References: <410056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ugrep: 7.4.2 -> 7.4.3
+Date: Sat, 24 May 2025 14:17:14 +0000
+Message-ID: <410492.merged.1748096234@nixpkgs.nixlore.dev>
+In-Reply-To: <410492@nixpkgs.nixlore.dev>
+References: <410492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056#issuecomment-2906855318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410492
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So
-- What's the final goal(s) of `crossStdenv` refactor?
-- How should we change our use cases of `pkgsCross`?
+Merged into release-25.05 as c7af1e9128d40fd16ff5ae94a5c4abb45853b996.

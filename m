@@ -1,32 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
-Date: Sat, 24 May 2025 01:31:06 +0000
-Message-ID: <409206.c2906261262@nixpkgs.nixlore.dev>
-In-Reply-To: <409206@nixpkgs.nixlore.dev>
-References: <409206@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Sat, 24 May 2025 04:59:25 +0000
+Message-ID: <409441.c2906420890@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#issuecomment-2906261262
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2906420890
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409206`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-- nixpkgs-manual
+Do you see `full` in the output of `echo $RUST_BACKTRACE`? If not, can you try adding it via `environment.variables.RUST_BACKTRACE = "full";`?

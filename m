@@ -1,107 +1,46 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.oic: init at 1.7.0
-Date: Sat, 24 May 2025 02:30:44 +0000
-Message-ID: <410379.patch.edf597637797@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Python.gfal2-python: 1.12.2 -> 1.13.0, unbroken
+Date: Sat, 24 May 2025 02:30:45 +0000
+Message-ID: <410379.patch.f05a1313c81d@nixpkgs.nixlore.dev>
 In-Reply-To: <410379@nixpkgs.nixlore.dev>
 References: <410379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410379/commits/edf597637797d5af079dde91ae8c0a917d0dea97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410379/commits/f05a1313c81dd01c14af9504a19cd51778b811db
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oic/default.nix            | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/oic/default.nix
+ pkgs/development/python-modules/gfal2-python/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oic/default.nix b/pkgs/development/python-modules/oic/default.nix
-new file mode 100644
-index 000000000000..3d222a196417
---- /dev/null
-+++ b/pkgs/development/python-modules/oic/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  requests,
-+  pycryptodomex,
-+  pydantic-settings,
-+  pyjwkest,
-+  mako,
-+  cryptography,
-+  defusedxml,
-+
-+  # tests
-+  pytestCheckHook,
-+  freezegun,
-+  responses,
-+  testfixtures,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "oic";
-+  version = "1.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "CZ-NIC";
-+    repo = "pyoidc";
-+    tag = version;
-+    hash = "sha256-7qEK1HWLEGCKu+gDAfbyT1a+sM9fVOfjtkqZ33GWv6U=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    requests
-+    pycryptodomex
-+    pydantic-settings
-+    pyjwkest
-+    mako
-+    cryptography
-+    defusedxml
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    freezegun
-+    responses
-+    testfixtures
-+  ];
-+
-+  pythonImportsCheck = [ "oic" ];
-+
-+  meta = {
-+    description = "OpenID Connect implementation in Python";
-+    homepage = "https://github.com/CZ-NIC/pyoidc";
-+    changelog = "https://github.com/CZ-NIC/pyoidc/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9e2c49d1ee5..87345aebe3ff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10278,6 +10278,8 @@ self: super: with self; {
- 
-   ohme = callPackage ../development/python-modules/ohme { };
- 
-+  oic = callPackage ../development/python-modules/oic { };
-+
-   okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
- 
-   okta = callPackage ../development/python-modules/okta { };
+diff --git a/pkgs/development/python-modules/gfal2-python/default.nix b/pkgs/development/python-modules/gfal2-python/default.nix
+index 52cb5ad1b227..03cd735683ca 100644
+--- a/pkgs/development/python-modules/gfal2-python/default.nix
++++ b/pkgs/development/python-modules/gfal2-python/default.nix
+@@ -13,12 +13,12 @@
+ }:
+ buildPythonPackage rec {
+   pname = "gfal2-python";
+-  version = "1.12.2";
++  version = "1.13.0";
+   src = fetchFromGitHub {
+     owner = "cern-fts";
+     repo = "gfal2-python";
+     rev = "v${version}";
+-    hash = "sha256-Xk+gLTrqfWb0kGB6QhnM62zAHVFb8rRAqCIBxn0V824=";
++    hash = "sha256-TF8EwT1UEtB9lhfq8Jkn9rrSkSxMSLzuAywfB23K1kE=";
+   };
+   nativeBuildInputs = [
+     cmake
+@@ -44,8 +44,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/cern-fts/gfal2-python";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ShamrockLee ];
+-    # It currently fails to build against Python 3.12 or later,
+-    # complaining CMake faililng to find Python include path, library path and site package path.
+-    broken = pythonAtLeast "3.12";
+   };
+ }

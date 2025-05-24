@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] plasma5Packages.kinfocenter: fix with `--inherit-argv0`
-Date: Sat, 24 May 2025 08:12:15 +0000
-Message-ID: <410245.c2906616661@nixpkgs.nixlore.dev>
-In-Reply-To: <410245@nixpkgs.nixlore.dev>
-References: <410245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.5.8 -> 25.5.10
+Date: Sat, 24 May 2025 08:15:49 +0000
+Message-ID: <410412.r2866224526@nixpkgs.nixlore.dev>
+In-Reply-To: <410412@nixpkgs.nixlore.dev>
+References: <410412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410245#issuecomment-2906616661
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410412#pullrequestreview-2866224526
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're dropping Plasma 5 in days.
+Approved.
+
+Looks good to me!
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>

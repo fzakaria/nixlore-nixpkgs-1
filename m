@@ -1,39 +1,19 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 2.5.1 -> 2.5.2
-Date: Sat, 24 May 2025 23:11:44 +0000
-Message-ID: <410656.patch.57b892912c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <410656@nixpkgs.nixlore.dev>
-References: <410656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.veikk-linux-driver: fix build
+Date: Sat, 24 May 2025 23:11:47 +0000
+Message-ID: <410649.c2907349727@nixpkgs.nixlore.dev>
+In-Reply-To: <410649@nixpkgs.nixlore.dev>
+References: <410649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410656/commits/57b892912c4d9ae0083d16cd2a6db790df2d70be
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410649#issuecomment-2907349727
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ❌ 1 package failed to build:
+> 
+>     * linuxKernel.packages.linux_5_4.veikk-linux-driver
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 1c298715b44a..505e75df85a7 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -57,14 +57,14 @@
-   withML ? true,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.5.1";
-+  version = "2.5.2";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-77k93mg7iED53k38jATbS2Y1N0eLKhjo0RYyinApkuE=";
-+    hash = "sha256-QsExU7/fdDHekNa+7WnWGiAKAsR1mqyJU34OXA1vB7c=";
-     fetchSubmodules = true;
-   };
- 
+Linux 5.4 is [currently broken on aarch64](https://hydra.nixos.org/build/298183913)

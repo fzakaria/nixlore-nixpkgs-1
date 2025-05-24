@@ -1,15 +1,19 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion-qt5: remove
-Date: Sat, 24 May 2025 12:55:56 +0000
-Message-ID: <410503.c2906818740@nixpkgs.nixlore.dev>
-In-Reply-To: <410503@nixpkgs.nixlore.dev>
-References: <410503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: 4192 -> 4200, sublime4-dev: 4196 -> 4199
+Date: Sat, 24 May 2025 12:56:02 +0000
+Message-ID: <410435.r2866286902@nixpkgs.nixlore.dev>
+In-Reply-To: <410435@nixpkgs.nixlore.dev>
+References: <410435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410503#issuecomment-2906818740
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410435#pullrequestreview-2866286902
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Since you are tagged as the maintainer, can you check that I didn't miss something obvious? 🙂
+Approved.
+
+Thanks. [News](https://www.sublimetext.com/blog/articles/sublime-text-4200) look okay, tested basic functionality, no underlinked ELF files.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

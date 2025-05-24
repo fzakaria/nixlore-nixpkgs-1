@@ -1,17 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: ensure consistency between module option links
-Date: Sat, 24 May 2025 13:36:26 +0000
-Message-ID: <410452.r2866308236@nixpkgs.nixlore.dev>
-In-Reply-To: <410452@nixpkgs.nixlore.dev>
-References: <410452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
+Date: Sat, 24 May 2025 13:36:36 +0000
+Message-ID: <410234.rc2105823360@nixpkgs.nixlore.dev>
+In-Reply-To: <410234@nixpkgs.nixlore.dev>
+References: <410234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410452#pullrequestreview-2866308236
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2105823360
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix b/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  pname = "g-golf-adw-1-examples";
+> +  version = "0.8.1";
+> +
+> +  src = fetchurl {
+> +    url = "mirror://gnu/g-golf/g-golf-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-yl5pSENYcOqx7TUWmzSXHhj02HuCr+ak4UsTtDIxjyI=";
+> +  };
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+You can `inherit (g-golf) version src`, if they are meant to be the same. So you don't bother updating every package.

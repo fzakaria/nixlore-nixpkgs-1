@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.5.3 -> 25.5.8
-Date: Sat, 24 May 2025 05:50:34 +0000
-Message-ID: <408597.c2906471588@nixpkgs.nixlore.dev>
-In-Reply-To: <408597@nixpkgs.nixlore.dev>
-References: <408597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guix: Fix guile-ssh dependency for daemon offload
+Date: Sat, 24 May 2025 07:03:56 +0000
+Message-ID: <408558.r2866198588@nixpkgs.nixlore.dev>
+In-Reply-To: <408558@nixpkgs.nixlore.dev>
+References: <408558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408597#issuecomment-2906471588
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408558#pullrequestreview-2866198588
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to implicitly fix the build: https://github.com/NixOS/nixpkgs/pull/410412
+Approved.
+
+LGTM, and welcome as a maintainer!
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

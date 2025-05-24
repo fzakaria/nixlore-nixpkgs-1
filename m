@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readsb: 3.14.1641 -> 3.14.1666
+Subject: [PATCH 1/1] jumppad: 0.19.0 -> 0.20.0
 Date: Sat, 24 May 2025 13:30:08 +0000
-Message-ID: <410521.patch.7c54874aec73@nixpkgs.nixlore.dev>
-In-Reply-To: <410521@nixpkgs.nixlore.dev>
-References: <410521@nixpkgs.nixlore.dev>
+Message-ID: <410522.patch.4cc110b72d68@nixpkgs.nixlore.dev>
+In-Reply-To: <410522@nixpkgs.nixlore.dev>
+References: <410522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410521/commits/7c54874aec734d946ddfc549eb0ffc26c992a1fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410522/commits/4cc110b72d685e0ae88448e49827e8d20dbc0294
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/readsb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ju/jumppad/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/readsb/package.nix b/pkgs/by-name/re/readsb/package.nix
-index 45da067f9758..70a1a993e37e 100644
---- a/pkgs/by-name/re/readsb/package.nix
-+++ b/pkgs/by-name/re/readsb/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/ju/jumppad/package.nix b/pkgs/by-name/ju/jumppad/package.nix
+index 66cc90d457cb..07166a513a97 100644
+--- a/pkgs/by-name/ju/jumppad/package.nix
++++ b/pkgs/by-name/ju/jumppad/package.nix
+@@ -6,15 +6,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "readsb";
--  version = "3.14.1641";
-+  version = "3.14.1666";
+ buildGoModule rec {
+   pname = "jumppad";
+-  version = "0.19.0";
++  version = "0.20.0";
  
    src = fetchFromGitHub {
-     owner = "wiedehopf";
-     repo = "readsb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-viz/oADxdduan6W0FsetEqifR6fcyeoEZvEnoO/K5/g=";
-+    hash = "sha256-gsiWUi8rLyugmCxzEFRz6vgxNhYa72AekiKPqyFcPPo=";
+     owner = "jumppad-labs";
+     repo = "jumppad";
+     rev = version;
+-    hash = "sha256-dzxFNOMFXbygTs4WIrG7aZ7LlEpkxepTgOP/QVq9z8s=";
++    hash = "sha256-g46sbsAa0c7smCDMDLhGIJ8KlpEH9gHSV4/uRLQjxL8=";
    };
+-  vendorHash = "sha256-BuXbizA/OJiP11kSIO476tWPYPzGTKmzPHeyIqs8pWc=";
++  vendorHash = "sha256-ZYcjlOt0y5fhbMmxTgr8vAFO8vhqLDTNKonYf0f1J58=";
  
-   strictDeps = true;
+   subPackages = [ "." ];
+ 

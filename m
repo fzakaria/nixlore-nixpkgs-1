@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] freecad: 1.0.0 -> 1.0.1, adopt, clean up
-Date: Sat, 24 May 2025 01:13:54 +0000
-Message-ID: <409606.merged.1748049234@nixpkgs.nixlore.dev>
-In-Reply-To: <409606@nixpkgs.nixlore.dev>
-References: <409606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: Apply some more hardening settings
+Date: Sat, 24 May 2025 01:54:46 +0000
+Message-ID: <410041.r2866017421@nixpkgs.nixlore.dev>
+In-Reply-To: <410041@nixpkgs.nixlore.dev>
+References: <410041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409606
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410041#pullrequestreview-2866017421
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ed6c15b914c63d8e499d5d948dc0cf3de6cdd951.
+Approved.
+
+Diff LGTM, and the tests pass, thanks!
+
+Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>

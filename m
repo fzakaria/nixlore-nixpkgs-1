@@ -1,19 +1,31 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Sat, 24 May 2025 09:38:47 +0000
-Message-ID: <392804.c2906705920@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 10:00:44 +0000
+Message-ID: <392804.c2906728860@nixpkgs.nixlore.dev>
 In-Reply-To: <392804@nixpkgs.nixlore.dev>
 References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2906705920
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2906728860
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should build at least these tests.
+## `nixpkgs-review` result
 
-first three built; nixos-generate-config not
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-edit: https://gist.github.com/s0me1newithhand7s/ca8dd5c99e09cfa5d5d7932ce9ba3eb5
+Command: `nixpkgs-review pr 392804`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15225871009
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.gnome
+- nixosTests.gnome-flashback
+- nixosTests.gnome-xorg
+- nixosTests.nixos-generate-config

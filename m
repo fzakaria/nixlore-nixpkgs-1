@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
-Date: Sat, 24 May 2025 13:35:15 +0000
-Message-ID: <410234.rc2105823094@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 13:35:38 +0000
+Message-ID: <410234.rc2105823154@nixpkgs.nixlore.dev>
 In-Reply-To: <410234@nixpkgs.nixlore.dev>
 References: <410234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2105823094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2105823154
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix b/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix
 > @@ -0,0 +1,73 @@
 > [...]
-> +    guile-cairo
-> +    gobject-introspection
-> +    libadwaita
-> +  ];
-> +
-> +  sourceRoot = "g-golf-${finalAttrs.version}/examples/adw-1/demo";
-> +
-> +  buildPhase = ''
+> +  guile-cairo,
+> +  glib,
+> +  gobject-introspection,
+> +  libadwaita,
+> +  callPackage,
+> +  g-golf,
+> +  texinfo,
+> +  ...
 
 ```suggestion
-  postBuild = ''
 ```
+
+and others

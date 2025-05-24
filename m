@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python312Packages.]onnxruntime: 1.21.0 -> 1.22.0
-Date: Fri, 23 May 2025 23:33:17 +0000
-Message-ID: <409347.r2865873959@nixpkgs.nixlore.dev>
-In-Reply-To: <409347@nixpkgs.nixlore.dev>
-References: <409347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
+Date: Sat, 24 May 2025 00:37:36 +0000
+Message-ID: <409206.c2906114997@nixpkgs.nixlore.dev>
+In-Reply-To: <409206@nixpkgs.nixlore.dev>
+References: <409206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409347#pullrequestreview-2865873959
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#issuecomment-2906114997
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested CUDA build, but not sure what reverse dependencies should be tested
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+I spotted that the release note was accidentally moved out of the "incompatibilities" section to "other changes" (https://github.com/NixOS/nixpkgs/pull/393738/files#r2105545829), so I've moved it back to "incompatibilities" in an extra commit on this PR.

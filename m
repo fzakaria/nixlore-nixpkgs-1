@@ -1,17 +1,47 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/rl2505: move variants to 25.05
-Date: Sat, 24 May 2025 01:21:08 +0000
-Message-ID: <410359.c2906254645@nixpkgs.nixlore.dev>
-In-Reply-To: <410359@nixpkgs.nixlore.dev>
-References: <410359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.36.0 -> 0.38.0
+Date: Sat, 24 May 2025 01:21:53 +0000
+Message-ID: <410333.c2906255120@nixpkgs.nixlore.dev>
+In-Reply-To: <410333@nixpkgs.nixlore.dev>
+References: <410333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410359#issuecomment-2906254645
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410333#issuecomment-2906255120
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. Merge & backport this PR
+## `nixpkgs-review` result
 
-Feels like that could be done as part of https://github.com/NixOS/nixpkgs/pull/410362, but either way it achieves the same result if you backport this PR :+1:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410333`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- harper

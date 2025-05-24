@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: handle subflakes correctly
-Date: Sat, 24 May 2025 12:57:57 +0000
-Message-ID: <410498.r2866287744@nixpkgs.nixlore.dev>
-In-Reply-To: <410498@nixpkgs.nixlore.dev>
-References: <410498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"nixos-rebuild-ng:_fix_repl_behaving_dif?= =?utf-8?q?ferently_on_git_flakes=E2=80=A6?=
+Date: Sat, 24 May 2025 12:58:10 +0000
+Message-ID: <410487.c2906819720@nixpkgs.nixlore.dev>
+In-Reply-To: <410487@nixpkgs.nixlore.dev>
+References: <410487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410498#pullrequestreview-2866287744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410487#issuecomment-2906819720
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Replaced by: https://github.com/NixOS/nixpkgs/pull/410498.

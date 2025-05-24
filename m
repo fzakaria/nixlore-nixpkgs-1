@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asn1: 3.0.1 -> 3.1.0
-Date: Sat, 24 May 2025 21:14:35 +0000
-Message-ID: <410587.merged.1748121275@nixpkgs.nixlore.dev>
-In-Reply-To: <410587@nixpkgs.nixlore.dev>
-References: <410587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] docbook_sgml_dtd: fix unreachable source
+Date: Sat, 24 May 2025 21:15:04 +0000
+Message-ID: <410630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410587
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410630
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de762107b08a32b3a4fc122e0df4eaf22dd6e642.
+Bot-based backport to `release-25.05`, triggered by a label in #404879.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410630
+base-commit: 9c585ee62c6a7295a1a706b18018042e7a3ba93f

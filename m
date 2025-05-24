@@ -1,35 +1,36 @@
-From: "Ilia" <istudyatuni@gmail.com>
+From: "Nelson-numerical-software" <Nelson-numerical-software@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sublime4-dev: 4196 -> 4199
-Date: Sat, 24 May 2025 07:36:39 +0000
-Message-ID: <410435.patch.9ccbac1b5019@nixpkgs.nixlore.dev>
-In-Reply-To: <410435@nixpkgs.nixlore.dev>
-References: <410435@nixpkgs.nixlore.dev>
+Subject: Package request: Nelson
+Date: Sat, 24 May 2025 07:37:19 +0000
+Message-ID: <410436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410435/commits/9ccbac1b5019de0f0796cff377a190b98a591d53
-X-GitHub-Login: istudyatuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410436
+X-GitHub-Login: Nelson-numerical-software
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index cc602aee5516..6e2a275f9e36 100644
---- a/pkgs/applications/editors/sublime/4/packages.nix
-+++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -11,9 +11,9 @@ in
-   } { };
- 
-   sublime4-dev = common {
--    buildVersion = "4196";
-+    buildVersion = "4199";
-     dev = true;
--    x64sha256 = "lsvPDqN9YkhDl/4LjLoHkV+Po9lTJpS498awzMMCh3c=";
--    aarch64sha256 = "Bwy69jCKkj8AT8WeMXJ3C+yUk+PArHETyp1ZvMXjR5A=";
-+    x64sha256 = "Nrhwv+ox/SW21c8wZtuX9mzHQ+o9ghsI50dU2kDvCX0=";
-+    aarch64sha256 = "3vCXj53f2Qlt/Ab3hNNng+Y4Ch85Dp0G8srTVBtd6zU=";
-   } { };
- }
+Nelson is a powerful, open-source numerical computational language, developed to provide a comprehensive and intuitive environment for engineers, scientists, and students. With over 1,200 built-in functions, Nelson supports a wide range of tasks, from basic algebra to advanced numerical simulations.
+
+Originally inspired by languages like MATLAB© and GNU Octave, Nelson offers users a lightweight yet feature-rich experience. It is designed to be easy to learn and use, with an emphasis on performance and flexibility.
+
+### Upstream homepage
+https://nelson-lang.github.io/nelson-website/
+
+### Source URL
+https://github.com/nelson-lang/nelson
+https://github.com/nelson-lang/nelson/blob/master/nelson.nix
+
+### License
+GNU LGPLv3
+
+Platforms
+x86_64-linux, aarch64-linux
+
+Additional context
+No response
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410436

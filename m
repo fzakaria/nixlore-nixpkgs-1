@@ -1,28 +1,52 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
-Date: Sat, 24 May 2025 00:06:52 +0000
-Message-ID: <410179.c2906063205@nixpkgs.nixlore.dev>
-In-Reply-To: <410179@nixpkgs.nixlore.dev>
-References: <410179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] home-assistant: 2025.5.2 -> 2025.5.3
+Date: Sat, 24 May 2025 00:11:02 +0000
+Message-ID: <410354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#issuecomment-2906063205
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This revert is wrong, and the previous behaviour is a bug that results in some very questionable override behaviour at almost every call site.
+https://github.com/home-assistant/core/releases/tag/2025.5.3
+https://github.com/DeebotUniverse/client.py/releases/tag/13.2.1
+https://github.com/rajlaud/pysqueezebox/releases/tag/v0.12.1
+https://github.com/zweckj/pylamarzocco/releases/tag/v2.0.4
+https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.2
 
-Making `lib.meta.availableOn stdenv.hostPlatform null` evaluate to `true` isn't just weird & surprising, but makes it so that what almost every caller _actually_ wants to do is:
-`fooSupport ? libfoo != null && lib.meta.availableOn stdenv.hostPlatform libfoo`
+## Things done
 
-while the intuitive caller code:
-`fooSupport ? lib.meta.availableOn stdenv.hostPlatform libfoo`
-results in `fooSupport` being `true` when `libfoo` is null (i.e. not available), & only false when indicated through some meta platform attribute.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This is weird, inconsistent & clearly not what almost any caller actually had in mind, possibly none apart from SDL3.
+---
 
-> Sorry about the rush to revert here after no feedback on your PR and weeks of it being merged, especially as you did put it up before the freeze; with the timing of the release and the unexpected post‐freeze breaking change that only surfaced in the past few days it wasn’t viable to wait to hear back from you. I do think that treating null as always available is the correct approach, but I’m happy to discuss the change again in depth if you wanted to re‐propose it for 25.11 – I just want to make sure 25.05 goes smoothly in this regard.
+Add a :+1: [reaction] to [pull requests you find important].
 
-This whole rushed process is incredibly dissappointing & highly demotivational. I expect better.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410354
+base-commit: 3fce8baaff0f9a044b7e87ed3788ba301410e980

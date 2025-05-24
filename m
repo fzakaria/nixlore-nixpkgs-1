@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
-Date: Mon, 28 Apr 2025 16:58:53 +0000
-Message-ID: <294183.closed.1745859533@nixpkgs.nixlore.dev>
-In-Reply-To: <294183@nixpkgs.nixlore.dev>
-References: <294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: allow using a different vmopts file in remote-dev-server
+Date: Sat, 24 May 2025 12:43:38 +0000
+Message-ID: <294515.closed.1748090618@nixpkgs.nixlore.dev>
+In-Reply-To: <294515@nixpkgs.nixlore.dev>
+References: <294515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294515
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

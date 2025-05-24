@@ -1,17 +1,21 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyphen: add Russian dictionary, update readmeFileName values
-Date: Sat, 24 May 2025 10:13:17 +0000
-Message-ID: <395142.r2866251001@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 13:38:47 +0000
+Message-ID: <395142.c2906837928@nixpkgs.nixlore.dev>
 In-Reply-To: <395142@nixpkgs.nixlore.dev>
 References: <395142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395142#pullrequestreview-2866251001
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395142#issuecomment-2906837928
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I also don't know if it's relevant, but after looking closely it all makes sense:
 
-Reviewed-by: agvantibo-again <agvantibo-again@users.noreply.github.com>
+> Redistribution and use in source and binary forms, with or without
+> modification, are permitted provided that the following conditions
+> are met:
+> * Redistributions of source code must retain the above copyright
+>   notice, this list of conditions and the following disclaimer.

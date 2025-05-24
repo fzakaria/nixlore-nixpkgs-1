@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xh: modernize, adopt
-Date: Sat, 24 May 2025 22:02:17 +0000
-Message-ID: <409911.merged.1748124137@nixpkgs.nixlore.dev>
-In-Reply-To: <409911@nixpkgs.nixlore.dev>
-References: <409911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-get-all: init at 1.4.1
+Date: Sat, 24 May 2025 22:04:30 +0000
+Message-ID: <409704.rc2105971441@nixpkgs.nixlore.dev>
+In-Reply-To: <409704.rc2105896870@nixpkgs.nixlore.dev>
+References: <409704@nixpkgs.nixlore.dev> <409704.rc2105896870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409911
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409704#discussion_r2105971441
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a022584ff726b55038c4b5e0cc326d0bfae5d0c.
+> diff --git a/pkgs/by-name/ku/kubectl-get-all/package.nix b/pkgs/by-name/ku/kubectl-get-all/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "kubectl-get-all";
+> +  version = "1.4.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "stackitcloud";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-fVe9PY5MFX6Yc31dLi6C1bXZ39Em+Piq4EWoQce8srY=";
+
+I've set `tag` and `hash` now, but why should the repo get hard-coded?

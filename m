@@ -1,15 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11docker: 7.6.0 -> 7.6.0-unstable-2024-04-04
-Date: Sat, 24 May 2025 01:53:47 +0000
-Message-ID: <404602.merged.1748051627@nixpkgs.nixlore.dev>
-In-Reply-To: <404602@nixpkgs.nixlore.dev>
-References: <404602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-cpufreq: 2.5.0 -> 2.6.0
+Date: Sat, 24 May 2025 01:54:57 +0000
+Message-ID: <404772.c2906288273@nixpkgs.nixlore.dev>
+In-Reply-To: <404772@nixpkgs.nixlore.dev>
+References: <404772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404602
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404772#issuecomment-2906288273
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf1e03c04fbd0547ff8a75ba3d2f4ea1892920a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404772`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- auto-cpufreq
+- auto-cpufreq.dist

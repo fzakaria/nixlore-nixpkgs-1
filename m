@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nnd: init at 0.19
-Date: Sat, 24 May 2025 15:57:03 +0000
-Message-ID: <405806.c2906903596@nixpkgs.nixlore.dev>
-In-Reply-To: <405806@nixpkgs.nixlore.dev>
-References: <405806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kombu: 5.5.2 -> 5.5.3
+Date: Sat, 24 May 2025 17:31:45 +0000
+Message-ID: <405737.merged.1748107905@nixpkgs.nixlore.dev>
+In-Reply-To: <405737@nixpkgs.nixlore.dev>
+References: <405737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405806#issuecomment-2906903596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405737
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2391
+Merged into master as ded628eea9fdab5952a3173c739c08692ad4aee6.

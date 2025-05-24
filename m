@@ -1,51 +1,96 @@
-From: "Gerardo Doro" <gerrydoro97@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvscode-server: 1.88.1 -> 1.99.3; unbreak
-Date: Sat, 24 May 2025 23:04:30 +0000
-Message-ID: <410655.patch.1a8b4cb52286@nixpkgs.nixlore.dev>
-In-Reply-To: <410655@nixpkgs.nixlore.dev>
-References: <410655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.veikk-linux-driver: fix build
+Date: Sat, 24 May 2025 23:09:41 +0000
+Message-ID: <410649.c2907341976@nixpkgs.nixlore.dev>
+In-Reply-To: <410649@nixpkgs.nixlore.dev>
+References: <410649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410655/commits/1a8b4cb5228658e600ffbad3c3c5dcab93f1be1e
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410649#issuecomment-2907341976
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Herwig Hochleitner <herwig@bendlas.net>
----
- pkgs/servers/openvscode-server/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-index 945119f5a86e..e50c2c2b9874 100644
---- a/pkgs/servers/openvscode-server/default.nix
-+++ b/pkgs/servers/openvscode-server/default.nix
-@@ -206,16 +206,27 @@ stdenv.mkDerivation (finalAttrs: {
-         fi
-         exit 0
-       ' \;
-+    ''
-+    + ''
-+      runHook postConfigure
-     '';
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     npm run gulp vscode-reh-web-${vsBuildTarget}-min
-+
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out
-     cp -R -T ../vscode-reh-web-${vsBuildTarget} $out
-     ln -sf ${nodejs}/bin/node $out
-+
-+    runHook postInstall
-   '';
- 
-   passthru.tests = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410649`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15231706627
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.veikk-linux-driver
+- linuxPackages_5_4_hardened.veikk-linux-driver
+
+  :white_check_mark: 22 packages built:
+
+- linuxKernel.packages.linux_5_10.veikk-linux-driver
+- linuxPackages_5_10_hardened.veikk-linux-driver (linuxKernel.packages.linux_5_10_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_5_15.veikk-linux-driver
+- linuxPackages_5_15_hardened.veikk-linux-driver (linuxKernel.packages.linux_5_15_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_5_4.veikk-linux-driver
+- linuxKernel.packages.linux_6_1.veikk-linux-driver
+- linuxPackages.veikk-linux-driver (linuxKernel.packages.linux_6_12.veikk-linux-driver)
+- linuxPackages_hardened.veikk-linux-driver (linuxPackages_6_12_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_13.veikk-linux-driver
+- linuxPackages_6_13_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_13_hardened.veikk-linux-driver)
+- linuxPackages_latest.veikk-linux-driver (linuxKernel.packages.linux_6_14.veikk-linux-driver)
+- linuxPackages_6_14_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_14_hardened.veikk-linux-driver)
+- linuxPackages_6_1_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_1_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_6.veikk-linux-driver
+- linuxPackages_6_6_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_6_hardened.veikk-linux-driver)
+- linuxPackages_ham.veikk-linux-driver (linuxKernel.packages.linux_ham.veikk-linux-driver)
+- linuxPackages_latest-libre.veikk-linux-driver (linuxKernel.packages.linux_latest_libre.veikk-linux-driver)
+- linuxPackages-libre.veikk-linux-driver (linuxKernel.packages.linux_libre.veikk-linux-driver)
+- linuxPackages_lqx.veikk-linux-driver (linuxKernel.packages.linux_lqx.veikk-linux-driver)
+- linuxPackages_xanmod.veikk-linux-driver (linuxKernel.packages.linux_xanmod.veikk-linux-driver)
+- linuxPackages_xanmod_latest.veikk-linux-driver (linuxKernel.packages.linux_xanmod_latest.veikk-linux-driver, linuxPackages_xanmod_stable.veikk-linux-driver)
+- linuxPackages_zen.veikk-linux-driver (linuxKernel.packages.linux_zen.veikk-linux-driver)
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_lqx.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod_latest.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod_stable.veikk-linux-driver
+- linuxKernel.packages.linux_zen.veikk-linux-driver
+- linuxPackages_5_4_hardened.veikk-linux-driver
+- linuxPackages_lqx.veikk-linux-driver
+- linuxPackages_xanmod.veikk-linux-driver
+- linuxPackages_xanmod_latest.veikk-linux-driver
+- linuxPackages_xanmod_stable.veikk-linux-driver
+- linuxPackages_zen.veikk-linux-driver
+
+  :x: 1 package failed to build:
+
+- linuxKernel.packages.linux_5_4.veikk-linux-driver
+
+  :white_check_mark: 17 packages built:
+
+- linuxKernel.packages.linux_5_10.veikk-linux-driver
+- linuxPackages_5_10_hardened.veikk-linux-driver (linuxKernel.packages.linux_5_10_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_5_15.veikk-linux-driver
+- linuxPackages_5_15_hardened.veikk-linux-driver (linuxKernel.packages.linux_5_15_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_1.veikk-linux-driver
+- linuxPackages.veikk-linux-driver (linuxKernel.packages.linux_6_12.veikk-linux-driver)
+- linuxPackages_hardened.veikk-linux-driver (linuxPackages_6_12_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_13.veikk-linux-driver
+- linuxPackages_6_13_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_13_hardened.veikk-linux-driver)
+- linuxPackages_latest.veikk-linux-driver (linuxKernel.packages.linux_6_14.veikk-linux-driver)
+- linuxPackages_6_14_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_14_hardened.veikk-linux-driver)
+- linuxPackages_6_1_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_1_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_6.veikk-linux-driver
+- linuxPackages_6_6_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_6_hardened.veikk-linux-driver)
+- linuxPackages_ham.veikk-linux-driver (linuxKernel.packages.linux_ham.veikk-linux-driver)
+- linuxPackages_latest-libre.veikk-linux-driver (linuxKernel.packages.linux_latest_libre.veikk-linux-driver)
+- linuxPackages-libre.veikk-linux-driver (linuxKernel.packages.linux_libre.veikk-linux-driver)

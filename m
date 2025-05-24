@@ -1,34 +1,41 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] fix
-Date: Sat, 24 May 2025 14:43:18 +0000
-Message-ID: <410550.patch.ab59b644f5e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] fix
+Date: Sat, 24 May 2025 14:43:19 +0000
+Message-ID: <410550.patch.3be0362afe91@nixpkgs.nixlore.dev>
 In-Reply-To: <410550@nixpkgs.nixlore.dev>
 References: <410550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410550/commits/ab59b644f5e32221e1b171b57a9623576b8594ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410550/commits/3be0362afe9142360da2b5616f09f9be69d90fe4
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libuv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/djangorestframework/default.nix           | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index 949fb489eb23..9a83efc5f0b4 100644
---- a/pkgs/by-name/li/libuv/package.nix
-+++ b/pkgs/by-name/li/libuv/package.nix
-@@ -171,9 +171,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # https://github.com/NixOS/nixpkgs/issues/219466
-   separateDebugInfo = !stdenv.hostPlatform.isStatic;
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index 294c729d0bf7..40019a8cfb23 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -12,7 +12,6 @@
+   pytz,
  
--  doCheck =
-+  doCheck = false;
-     # routinely hangs on powerpc64le
--    !stdenv.hostPlatform.isPower64;
-+    # !stdenv.hostPlatform.isPower64;
+   # optional-dependencies
+-  coreapi,
+   coreschema,
+   django-guardian,
+   inflection,
+@@ -54,10 +53,6 @@ buildPythonPackage rec {
+         psycopg2
+         pygments
+         pyyaml
+-      ]
+-      ++ lib.optionals (pythonOlder "3.13") [
+-        # broken on 3.13
+-        coreapi
+       ];
+   };
  
-   # Some of the tests use localhost networking.
-   __darwinAllowLocalNetworking = true;

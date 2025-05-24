@@ -1,27 +1,15 @@
 From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectl-get-all: init at 1.4.1
-Date: Sat, 24 May 2025 22:35:36 +0000
-Message-ID: <409704.rc2105990014@nixpkgs.nixlore.dev>
-In-Reply-To: <409704.rc2105982257@nixpkgs.nixlore.dev>
-References: <409704@nixpkgs.nixlore.dev> <409704.rc2105982257@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 22:37:09 +0000
+Message-ID: <409704.c2907247606@nixpkgs.nixlore.dev>
+In-Reply-To: <409704@nixpkgs.nixlore.dev>
+References: <409704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409704#discussion_r2105990014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409704#issuecomment-2907247606
 X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-get-all/package.nix b/pkgs/by-name/ku/kubectl-get-all/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "kubectl-get-all";
-> +  version = "1.4.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "stackitcloud";
-> +    repo = "kubectl-get-all";
-> +    tag = "v${version}";
-
-Thanks, that's it 🙈
+Thanks for all the reviews and hints, this should be fine now.

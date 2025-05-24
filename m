@@ -1,53 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/backport: avoid retriggering workflows after adding "has: port to stable" label
-Date: Sat, 24 May 2025 07:30:36 +0000
-Message-ID: <410433.patch.2437cdd85af4@nixpkgs.nixlore.dev>
-In-Reply-To: <410433@nixpkgs.nixlore.dev>
-References: <410433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.2.17 -> 0.2.24
+Date: Sat, 24 May 2025 07:32:04 +0000
+Message-ID: <410355.c2906548388@nixpkgs.nixlore.dev>
+In-Reply-To: <410355@nixpkgs.nixlore.dev>
+References: <410355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410433/commits/2437cdd85af408c9d9c47c61bfb0ce96e4190ffd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410355#issuecomment-2906548388
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After creating the backport successfully, we previously created the
-"has: port to stable" label with the Nixpkgs CI App's token. This would
-trigger another labeled event for the backport workflow. This only
-appears as "skipped", so doesn't use any resources, but it clutters the
-GitHub Actions output with useless skipped workflows.
-
-Using `github.token` does not trigger any other workflows so avoids that
-problem.
-
-(cherry picked from commit 2566f9dcb469b06241519a8185863d67773f943a)
----
- .github/workflows/backport.yml | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index aee4258f7bb7..840382d99726 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -9,7 +9,9 @@ on:
-   pull_request_target:
-     types: [closed, labeled]
- 
--permissions: {}
-+permissions:
-+  contents: read
-+  pull-requests: write
- 
- jobs:
-   backport:
-@@ -48,7 +50,8 @@ jobs:
-       - name: "Add 'has: port to stable' label"
-         if: steps.backport.outputs.created_pull_numbers != ''
-         env:
--          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-+          # Not the app on purpose to avoid triggering another workflow run after adding this label
-+          GH_TOKEN: ${{ github.token }}
-           REPOSITORY: ${{ github.repository }}
-           NUMBER: ${{ github.event.number }}
-         run: |
+Already being done in https://github.com/NixOS/nixpkgs/pull/408857.

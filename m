@@ -1,47 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminator: 2.1.4 -> 2.1.5
-Date: Sat, 24 May 2025 03:12:10 +0000
-Message-ID: <410389.patch.6d354996bbcb@nixpkgs.nixlore.dev>
-In-Reply-To: <410389@nixpkgs.nixlore.dev>
-References: <410389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Sat, 24 May 2025 03:13:46 +0000
+Message-ID: <410376.c2906341787@nixpkgs.nixlore.dev>
+In-Reply-To: <410376@nixpkgs.nixlore.dev>
+References: <410376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410389/commits/6d354996bbcb11ceb25a1122e8a42fa8a4e4c443
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410376#issuecomment-2906341787
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terminator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terminator/package.nix b/pkgs/by-name/te/terminator/package.nix
-index 56aba34e433c..ef0f20639709 100644
---- a/pkgs/by-name/te/terminator/package.nix
-+++ b/pkgs/by-name/te/terminator/package.nix
-@@ -16,13 +16,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "terminator";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "gnome-terminator";
-     repo = "terminator";
-     tag = "v${version}";
--    hash = "sha256-0468d/sAM/UOiaSspwWaOGogoE8/Idth0G4CMCXWFFo=";
-+    hash = "sha256-RM/7jUWGDV0EdMyMeLsCrvevH+5hZSJVAKmtalxNKG8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -78,7 +78,7 @@ python3.pkgs.buildPythonApplication rec {
-       quadkonsole, etc. in that the main focus is arranging terminals in grids
-       (tabs is the most common default method, which Terminator also supports).
-     '';
--    changelog = "https://github.com/gnome-terminator/terminator/releases/tag/v${version}";
-+    changelog = "https://github.com/gnome-terminator/terminator/releases/tag/${src.tag}";
-     homepage = "https://github.com/gnome-terminator/terminator";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ bjornfor ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410376`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15222326966
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- animeko
+
+  :white_check_mark: 25 packages built:
+
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jcef
+- jetbrains.jcef.unpacked
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside

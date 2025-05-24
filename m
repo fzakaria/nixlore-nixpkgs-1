@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: use finalAttrs
-Date: Sat, 24 May 2025 15:25:10 +0000
-Message-ID: <404934.c2906890806@nixpkgs.nixlore.dev>
-In-Reply-To: <404934@nixpkgs.nixlore.dev>
-References: <404934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bdffont: 0.0.30 -> 0.0.31
+Date: Sat, 24 May 2025 16:57:43 +0000
+Message-ID: <404979.merged.1748105863@nixpkgs.nixlore.dev>
+In-Reply-To: <404979@nixpkgs.nixlore.dev>
+References: <404979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404934#issuecomment-2906890806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404979
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5498
+Merged into master as 9e600ae0018736f5b30e9f26c5684703b3caab5a.

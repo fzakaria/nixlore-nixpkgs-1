@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jetbrains: add and improve tests
-Date: Sat, 24 May 2025 14:04:04 +0000
-Message-ID: <403994.merged.1748095444@nixpkgs.nixlore.dev>
-In-Reply-To: <403994@nixpkgs.nixlore.dev>
-References: <403994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ac-library: 1.5.1 -> 1.6
+Date: Sat, 24 May 2025 18:13:38 +0000
+Message-ID: <403590.c2906960612@nixpkgs.nixlore.dev>
+In-Reply-To: <403590@nixpkgs.nixlore.dev>
+References: <403590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403994
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403590#issuecomment-2906960612
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f22dc972ea982861fabc60dba4ab474d17440f8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403590`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ac-library
+- ac-library.dev

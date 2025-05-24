@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] R: 4.4.3 -> 4.5.0
-Date: Sat, 24 May 2025 00:12:47 +0000
-Message-ID: <399350.c2906072727@nixpkgs.nixlore.dev>
-In-Reply-To: <399350@nixpkgs.nixlore.dev>
-References: <399350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] exercise-timer: init at 1.8.1
+Date: Sat, 24 May 2025 08:15:20 +0000
+Message-ID: <399361.c2906618322@nixpkgs.nixlore.dev>
+In-Reply-To: <399361@nixpkgs.nixlore.dev>
+References: <399361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350#issuecomment-2906072727
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399361#issuecomment-2906618322
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looked OK last I checked, and I can handle possible (unlikely) last-minute Sage problems in follow-up PRs. Feel free to merge the R upgrade, and thanks for the hard work here!
+With 25.05 released and 24.11 on its way out, do we still need this backport?

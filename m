@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python312Packages.]onnxruntime: 1.21.0 -> 1.22.0
-Date: Sat, 24 May 2025 07:08:28 +0000
-Message-ID: <409347.merged.1748070508@nixpkgs.nixlore.dev>
-In-Reply-To: <409347@nixpkgs.nixlore.dev>
-References: <409347@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dokploy
+Date: Sat, 24 May 2025 07:15:25 +0000
+Message-ID: <409321.c2906535526@nixpkgs.nixlore.dev>
+In-Reply-To: <409321@nixpkgs.nixlore.dev>
+References: <409321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409347
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409321#issuecomment-2906535526
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bff8f4c866f9718ba82306b1a6d6b9f6f9c9bb1.
+At the moment, I don't have the knowledge to make a meaningful contribution here and unfortunately I don't have the time to familiarize myself with it in depth. But I don't rule out the possibility of providing support here. I would then get in touch with you.

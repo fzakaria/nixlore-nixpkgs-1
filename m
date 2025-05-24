@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clash-verge: harden systemd service; nixos/clash-verge: readd tunMode
-Date: Sat, 24 May 2025 06:54:33 +0000
-Message-ID: <402545.merged.1748069673@nixpkgs.nixlore.dev>
-In-Reply-To: <402545@nixpkgs.nixlore.dev>
-References: <402545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: 2024.3.1.1 -> 2025.1.1.1, refactor
+Date: Sat, 24 May 2025 09:05:55 +0000
+Message-ID: <402057.c2906663278@nixpkgs.nixlore.dev>
+In-Reply-To: <402057@nixpkgs.nixlore.dev>
+References: <402057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402545
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402057#issuecomment-2906663278
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0191ef9253b207d0d7aa4e143b5f5417e36130b7.
+I'm unfortunately still not able to build this (see error above).

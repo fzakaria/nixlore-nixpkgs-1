@@ -1,27 +1,29 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arq: init at 7.35.1
-Date: Sat, 24 May 2025 13:33:50 +0000
-Message-ID: <410408.rc2105822809@nixpkgs.nixlore.dev>
-In-Reply-To: <410408.rc2105822306@nixpkgs.nixlore.dev>
-References: <410408@nixpkgs.nixlore.dev> <410408.rc2105822306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
+Date: Sat, 24 May 2025 13:35:15 +0000
+Message-ID: <410234.rc2105823094@nixpkgs.nixlore.dev>
+In-Reply-To: <410234@nixpkgs.nixlore.dev>
+References: <410234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410408#discussion_r2105822809
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2105823094
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arq/package.nix b/pkgs/by-name/ar/arq/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix b/pkgs/by-name/g-/g-golf-adw-1-examples/package.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  cpio,
-> +  xar,
-> +}:
+> +    guile-cairo
+> +    gobject-introspection
+> +    libadwaita
+> +  ];
 > +
-> +stdenv.mkDerivation (finalAttrs: {
+> +  sourceRoot = "g-golf-${finalAttrs.version}/examples/adw-1/demo";
+> +
+> +  buildPhase = ''
 
-Fixed 👍
+```suggestion
+  postBuild = ''
+```

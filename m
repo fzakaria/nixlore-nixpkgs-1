@@ -1,88 +1,86 @@
 From: "Valentine Briese" <valentinegb@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pymp4: init at 1.4.0
-Date: Sat, 24 May 2025 01:58:49 +0000
-Message-ID: <410377.patch.8f15d6bf918b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pywidevine: init at 1.8.0
+Date: Sat, 24 May 2025 01:58:50 +0000
+Message-ID: <410377.patch.57b8642e5837@nixpkgs.nixlore.dev>
 In-Reply-To: <410377@nixpkgs.nixlore.dev>
 References: <410377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410377/commits/8f15d6bf918b3b4f3c94f34a59edc19f8ac9722d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410377/commits/57b8642e583742cbb7493d81483613148d0fc359
 X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymp4/default.nix          | 49 +++++++++++++++++++
+ .../python-modules/pywidevine/default.nix     | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymp4/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywidevine/default.nix
 
-diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
+diff --git a/pkgs/development/python-modules/pywidevine/default.nix b/pkgs/development/python-modules/pywidevine/default.nix
 new file mode 100644
-index 000000000000..f3c5c5d9ee5c
+index 000000000000..f1958eb355fe
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymp4/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pywidevine/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
 +  fetchPypi,
 +
 +  # build-system
 +  poetry-core,
 +
-+  # nativeCheckInputs
-+  pytestCheckHook,
++  # dependencies
++  pyyaml,
++  unidecode,
++  click,
++  protobuf4,
++  pycryptodome,
++  pymp4,
++  requests,
 +}:
 +buildPythonPackage rec {
-+  pname = "pymp4";
-+  version = "1.4.0";
++  pname = "pywidevine";
++  version = "1.8.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "beardypig";
-+    repo = "pymp4";
-+    rev = "v${version}";
-+    hash = "sha256-gX9ovkA5+siYXmZ+StyQHRKrqS0NkKw0c/0SeUFcOqU=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-wU8/4oZEc0FrnKpz2aISUaAtchOObVTYwaP0S3prBck=";
 +  };
 +
 +  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    # pymp4 (as of v1.4.0) requires exactly v2.8.8 of construct
-+    (buildPythonPackage rec {
-+      pname = "construct";
-+      version = "2.8.8";
-+
-+      src = fetchPypi {
-+        inherit pname version;
-+        hash = "sha256-G4S4FH9v0VvPZLc3w+isUQCBGtgMgwy0slRRQFEcQVc=";
-+      };
-+    })
++    pyyaml
++    unidecode
++    click
++    protobuf4
++    pycryptodome
++    pymp4
++    requests
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
 +  meta = {
-+    description = "MP4 parser and toolkit";
-+    homepage = "https://github.com/beardypig/pymp4";
-+    changelog = "https://github.com/beardypig/pymp4/releases/tag/v${version}";
-+    license = with lib.licenses; [ asl20 ];
++    description = "Python implementation of Google's Widevine DRM CDM";
++    homepage = "https://github.com/devine-dl/pywidevine";
++    changelog = "https://github.com/devine-dl/pywidevine/releases/tag/v${version}";
++    license = with lib.licenses; [ gpl3Only ];
 +    maintainers = with lib.maintainers; [ valentinegb ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b464469fa31f..3e37f49fd5c8 100644
+index 3e37f49fd5c8..0582ca01f149 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12864,6 +12864,8 @@ self: super: with self; {
+@@ -14636,6 +14636,8 @@ self: super: with self; {
  
-   pymorphy3-dicts-uk = callPackage ../development/python-modules/pymorphy3/dicts-uk.nix { };
+   pywfa = callPackage ../development/python-modules/pywfa { };
  
-+  pymp4 = callPackage ../development/python-modules/pymp4 { };
++  pywidevine = callPackage ../development/python-modules/pywidevine { };
 +
-   pympler = callPackage ../development/python-modules/pympler { };
+   pywikibot = callPackage ../development/python-modules/pywikibot { };
  
-   pymsgbox = callPackage ../development/python-modules/pymsgbox { };
+   pywilight = callPackage ../development/python-modules/pywilight { };

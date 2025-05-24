@@ -1,11 +1,11 @@
-From: "alastortenebris" <alastortenebris@users.noreply.github.com>
+From: "rastarr" <rastarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: QT Applications Cannot Launch QT Applications Installed On The Host System
-Date: Sat, 24 May 2025 03:18:55 +0000
-Message-ID: <410390@nixpkgs.nixlore.dev>
+Subject: nixos/clipgrab: segmentation fault
+Date: Sat, 24 May 2025 03:23:18 +0000
+Message-ID: <410391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410390
-X-GitHub-Login: alastortenebris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410391
+X-GitHub-Login: rastarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-When using a nix installed qt app, attempting to launch a qt app installed on the host system throws a `This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vkkhrdisplay, vnc, xcb, wayland-egl, wayland.` error.
+Clipgrab used to work just fine but now seg faults with this error -
+
+`QObject::connect: signal not found in QTreeView
+Use of deprecated not thread-safe setter, use setUrlRequestInterceptor instead.
+zsh: segmentation fault (core dumped)  clipgrab`
+
+I had a friend also test with the same error message
+
+Any chance a maintainer could investigate?
+Thank you so much
 
 ### Steps to reproduce
 
-Install a QT App (Let's use Calibre for example).
-Have Calibre attempt to open the containing folder.
+install latest clipgrab package
 
 ### Expected behaviour
 
-Dolphin (the host file manager) opens.
+i'd expect no seg fault and the program to download a video
 
 ### Screenshots
 
@@ -34,28 +42,28 @@ _No response_
 ### Relevant log output
 
 ```console
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vkkhrdisplay, vnc, xcb, wayland-egl, wayland.
+QObject::connect: signal not found in QTreeView
+Use of deprecated not thread-safe setter, use setUrlRequestInterceptor instead.
+zsh: segmentation fault (core dumped)  clipgrab
 ```
 
 ### Additional context
 
-I also tested this with nomacs. The QT app failed to launch with the error above, but the GTK app launched with no issues.
+_No response_
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.14.6-105.bazzite.fc42.x86_64, Bazzite, 42.20250522.0 (Kinoite), Stable (F42.20250522)`
+ - host os: `Linux 6.14.7, NixOS, 25.11 (Xantusia), 25.11.20250520.2795c50`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/baj76wzp79rg1l7lvygym26mz95a6czz-nixpkgs/nixpkgs`
-
+ - nixpkgs: `/nix/store/p893dkrzm5rxvhnqh092prgi1a7dzmcy-source`
 
 ### Notify maintainers
 
 
+@infinisil
 
 ---
 
@@ -65,7 +73,7 @@ I also tested this with nomacs. The QT app failed to launch with the error above
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -76,4 +84,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/410390
+GitHub: https://github.com/NixOS/nixpkgs/issues/410391

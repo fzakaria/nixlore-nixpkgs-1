@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aviatrix: 3.2.1 -> 8.0.0
-Date: Sat, 24 May 2025 04:22:43 +0000
-Message-ID: <410401.patch.03f47ba6093c@nixpkgs.nixlore.dev>
-In-Reply-To: <410401@nixpkgs.nixlore.dev>
-References: <410401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
+Date: Sat, 24 May 2025 04:22:48 +0000
+Message-ID: <410265.rc2105698536@nixpkgs.nixlore.dev>
+In-Reply-To: <410265.patch.95972a8689d1@nixpkgs.nixlore.dev>
+References: <410265@nixpkgs.nixlore.dev> <410265.patch.95972a8689d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410401/commits/03f47ba6093c320834c8fc14237cf2b81d8d56d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#discussion_r2105698536
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dolt-workbench/package.nix b/pkgs/by-name/do/dolt-workbench/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  # vscode likes to kill the parent so that the
+> +  # gui application isn't attached to the terminal session
+> +  dieWithParent = false;
+> +
+> +  meta = {
+> +    description = "A web-based UI for Dolt databases";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1a134ed23c0e..390cebb9d7ef 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -108,11 +108,11 @@
-     "vendorHash": "sha256-2NSP0jGFchh3roqSKxCRbkQ+8lNiGRo4JivvBj6wqdg="
-   },
-   "aviatrix": {
--    "hash": "sha256-t19AY2TWOEZpJNbqZevZ6pdzAdUARjmmB8fJjW/LGKM=",
-+    "hash": "sha256-sk0AU0Gqynpl1z+AXRqW1/F56pV4uTrO332622NrzX0=",
-     "homepage": "https://registry.terraform.io/providers/AviatrixSystems/aviatrix",
-     "owner": "AviatrixSystems",
-     "repo": "terraform-provider-aviatrix",
--    "rev": "v3.2.1",
-+    "rev": "v8.0.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+From @nyabinary:
+Didn't realize I went past this lol, very tired today.
+```suggestion
+    description = "Web-based UI for Dolt databases";
+```

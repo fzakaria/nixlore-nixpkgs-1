@@ -1,52 +1,70 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: 1.1.3 -> 1.1.4
+Subject: [PATCH 1/1] cue: use finalAttrs
 Date: Sat, 24 May 2025 13:13:40 +0000
-Message-ID: <410509.patch.d27e83138e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <410509@nixpkgs.nixlore.dev>
-References: <410509@nixpkgs.nixlore.dev>
+Message-ID: <410510.patch.8d5b47e9b88f@nixpkgs.nixlore.dev>
+In-Reply-To: <410510@nixpkgs.nixlore.dev>
+References: <410510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410509/commits/d27e83138e6fd80dd1c293cb391b66b22f6b2e2d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410510/commits/8d5b47e9b88fcee77431773f52b36f6c6e8f1f41
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Legcord/Legcord/releases/tag/v1.1.4
-(cherry picked from commit fdfddf7503e9f9d200271cbebc07506e9531027b)
 ---
- pkgs/by-name/le/legcord/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/cu/cue/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 2b493f03ba00..70641f0a7add 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -13,16 +13,15 @@
-   libpulseaudio,
-   nix-update-script,
+diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
+index 213b86e3f54c..6c767afc5dbc 100644
+--- a/pkgs/by-name/cu/cue/package.nix
++++ b/pkgs/by-name/cu/cue/package.nix
+@@ -5,18 +5,17 @@
+   stdenv,
+   installShellFiles,
+   testers,
+-  cue,
+   callPackage,
  }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "legcord";
--  version = "1.1.3";
-+  version = "1.1.4";
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "cue";
+   version = "0.13.0";
  
    src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e8RhTx16y0hxXoOSztIs5pvI7Vzc9vKUsp1RRbt4Q78=";
-+    hash = "sha256-e2ylcK4hjQNUGFn6AefwG+yJOiWiDOKEGeMSwOXBY6I=";
+     owner = "cue-lang";
+     repo = "cue";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RvdjZ3wSc3IhQvYJL989x33qOtVZ4paoQTLFzWF9xj0=";
    };
  
-   nativeBuildInputs = [
-@@ -45,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +28,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X cuelang.org/go/cmd/cue/cmd.version=v${version}"
++    "-X cuelang.org/go/cmd/cue/cmd.version=v${finalAttrs.version}"
+   ];
  
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-gLjpnpLKJCOOFidSR9r64cBVkMg38/slMsJ7KolScWI=";
-+    hash = "sha256-nobOORfhwlGEvNt+MfDKd3rXor6tJHDulz5oD1BGY4I=";
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -44,9 +43,9 @@ buildGoModule rec {
+     tests = {
+       test-001-all-good = callPackage ./tests/001-all-good.nix { };
+       version = testers.testVersion {
+-        package = cue;
++        package = finalAttrs.finalPackage;
+         command = "cue version";
+-        version = "v${version}";
++        version = "v${finalAttrs.version}";
+       };
+     };
    };
- 
-   buildPhase = ''
+@@ -58,4 +57,4 @@ buildGoModule rec {
+     maintainers = with lib.maintainers; [ aaronjheng ];
+     mainProgram = "cue";
+   };
+-}
++})

@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goto: 2.1.0-unstable-2020-11-15 -> 2.0.0-unstable-2020-11-15
-Date: Sat, 24 May 2025 14:26:03 +0000
-Message-ID: <410544.patch.7e9ee50484a3@nixpkgs.nixlore.dev>
-In-Reply-To: <410544@nixpkgs.nixlore.dev>
-References: <410544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] unzoo: drop
+Date: Sat, 24 May 2025 14:26:34 +0000
+Message-ID: <410545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410544/commits/7e9ee50484a3160dc922f0cbe399077a2e72bf49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goto/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #410540.
 
-diff --git a/pkgs/by-name/go/goto/package.nix b/pkgs/by-name/go/goto/package.nix
-index 3a36d160a2cc..67a271dfcb93 100644
---- a/pkgs/by-name/go/goto/package.nix
-+++ b/pkgs/by-name/go/goto/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "goto";
--  version = "2.1.0-unstable-2020-11-15";
-+  version = "2.0.0-unstable-2020-11-15";
- 
-   src = fetchFromGitHub {
-     owner = "iridakos";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410545
+base-commit: 393d00a8e05fe2aa33d99dec3b5878081d5799fa

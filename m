@@ -1,46 +1,85 @@
-From: "ttrssreal" <ttrssreal@users.noreply.github.com>
+From: "Jess" <jess@jessie.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ladybird: 0-unstable-2025-05-18 -> 0-unstable-2025-05-24
-Date: Sat, 24 May 2025 09:33:40 +0000
-Message-ID: <410459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: 0-unstable-2025-05-18 -> 0-unstable-2025-05-24
+Date: Sat, 24 May 2025 09:33:41 +0000
+Message-ID: <410459.patch.1265ef48d9f0@nixpkgs.nixlore.dev>
+In-Reply-To: <410459@nixpkgs.nixlore.dev>
+References: <410459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410459/commits/1265ef48d9f0b0917c8fe44552d1925656450544
 X-GitHub-Login: ttrssreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../la/ladybird/001-revert-fake-skia-update.patch | 13 +++++++++++++
+ pkgs/by-name/la/ladybird/package.nix              | 15 ++++++++++++---
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/la/ladybird/001-revert-fake-skia-update.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410459
-base-commit: 5cfc4245bffc785ee24636c5f3c04d346d005dae
+diff --git a/pkgs/by-name/la/ladybird/001-revert-fake-skia-update.patch b/pkgs/by-name/la/ladybird/001-revert-fake-skia-update.patch
+new file mode 100644
+index 000000000000..257fa212fc55
+--- /dev/null
++++ b/pkgs/by-name/la/ladybird/001-revert-fake-skia-update.patch
+@@ -0,0 +1,13 @@
++diff --git a/vcpkg.json b/vcpkg.json
++index 5a824884b2..e4193aa45f 100644
++--- a/vcpkg.json
+++++ b/vcpkg.json
++@@ -199,7 +199,7 @@
++     },
++     {
++       "name": "skia",
++-      "version": "134#2"
+++      "version": "129#0"
++     },
++     {
++       "name": "sqlite3",
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index 528f69b2e0ec..45cc7bd1b20d 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -29,6 +29,7 @@
+   nixosTests,
+   unstableGitUpdater,
+   apple-sdk_14,
++  libtommath,
+ }:
+ 
+ let
+@@ -37,15 +38,22 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2025-05-18";
++  version = "0-unstable-2025-05-24";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdWebBrowser";
+     repo = "ladybird";
+-    rev = "4d039fc3d4bf2ca9bf85c482d0b989c2128567ba";
+-    hash = "sha256-J29UpFxyKEdHvIOMl3DhvtxIKtEgi6weZsk2UU0py8k=";
++    rev = "fbd1f771613fc6f13fcc20dcad04c7065633a2c2";
++    hash = "sha256-Gtfnq46JrzfpcapMr6Ez+5BNQ59H/Djsgp7n6QvMSUM=";
+   };
+ 
++  patches = [
++    # Revert https://github.com/LadybirdBrowser/ladybird/commit/51d189198d3fc61141fc367dc315c7f50492a57e
++    # This commit doesn't update the skia used by ladybird vcpkg, but it does update the skia that
++    # that cmake wants.
++    ./001-revert-fake-skia-update.patch
++  ];
++
+   postPatch = ''
+     sed -i '/iconutil/d' UI/CMakeLists.txt
+ 
+@@ -86,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     python3
+     qt6Packages.wrapQtAppsHook
++    libtommath
+   ];
+ 
+   buildInputs =

@@ -1,64 +1,144 @@
 From: "Timon Schelling" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-appraiser: init at 0.2.6
-Date: Sat, 24 May 2025 20:30:46 +0000
-Message-ID: <410618.patch.a3eecef5694b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.washan.cargo-appraiser: init at 0.2.2
+Date: Sat, 24 May 2025 20:30:47 +0000
+Message-ID: <410618.patch.10fa757089d1@nixpkgs.nixlore.dev>
 In-Reply-To: <410618@nixpkgs.nixlore.dev>
 References: <410618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410618/commits/a3eecef5694b462d0098a234b8d626b0e84946b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410618/commits/10fa757089d101873050c10eac2e3c1c2eaa9efc
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-appraiser/package.nix | 40 +++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-appraiser/package.nix
+ .../editors/vscode/extensions/default.nix     |   2 +
+ .../washan.cargo-appraiser/default.nix        | 106 ++++++++++++++++++
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/washan.cargo-appraiser/default.nix
 
-diff --git a/pkgs/by-name/ca/cargo-appraiser/package.nix b/pkgs/by-name/ca/cargo-appraiser/package.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index aeabf8f13601..573ddab461d3 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -5315,6 +5315,8 @@ let
+ 
+       wgsl-analyzer.wgsl-analyzer = callPackage ./wgsl-analyzer.wgsl-analyzer { };
+ 
++      washan.cargo-appraiser = callPackage ./washan.cargo-appraiser { };
++
+       wholroyd.jinja = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "jinja";
+diff --git a/pkgs/applications/editors/vscode/extensions/washan.cargo-appraiser/default.nix b/pkgs/applications/editors/vscode/extensions/washan.cargo-appraiser/default.nix
 new file mode 100644
-index 000000000000..4f75e1641a79
+index 000000000000..63bc9f64eca1
 --- /dev/null
-+++ b/pkgs/by-name/ca/cargo-appraiser/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/applications/editors/vscode/extensions/washan.cargo-appraiser/default.nix
+@@ -0,0 +1,106 @@
 +{
 +  lib,
-+  rustPlatform,
 +  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
++  stdenv,
++  nodejs,
++  pnpm,
++  vsce,
++  unzip,
++  jq,
++  moreutils,
++  cargo-appraiser,
++  setDefaultServerPath ? true,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cargo-appraiser";
-+  version = "0.2.6";
++let
++  name = "cargo-appraiser";
++  publisher = "washan";
++  owner = "washanhanzi";
++  version = "0.2.2";
++  releaseTag = "vscode/v${version}";
++  extId = "${publisher}.${name}";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vscode-extension-${publisher}-${name}";
++  inherit version;
 +
 +  src = fetchFromGitHub {
-+    owner = "washanhanzi";
-+    repo = "cargo-appraiser";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XNh+mHom+XpGq8Pz/PZgIXL6f/MHHSlTDzeJbRfgVVY=";
++    inherit owner;
++    repo = name;
++    tag = releaseTag;
++    hash = "sha256-7EIEAXAScZrMV5NXh9T5Os2+mh/iKIvaonAsjogvDW8=";
 +  };
 +
-+  cargoHash = "sha256-1p79uBDSgKJs2Ttws7evkr/amnQJ/gaeEX1NUNBhrnE=";
++  extSubDir = "editor/code";
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.extSubDir}";
++    fetcherVersion = 2;
++    hash = "sha256-Jl8ezMkuio2p3ToZ9Ka4Tc+uYqCfuE57AruzrFBbnXA=";
++  };
 +
-+  checkFlags = [
-+    # uses hardcoded absolute filepath that does not exist
-+    "--skip=controller::audit::tests::test_audit_workspace"
-+    # uses hardcoded absolute windows filepath
-+    "--skip=usecase::document::tests::test_parse"
++  pnpmRoot = finalAttrs.extSubDir;
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm.configHook
++    vsce
++    unzip
++  ]
++  ++ lib.optional setDefaultServerPath [
++    jq
++    moreutils
 +  ];
 +
++  postPatch = lib.optionalString setDefaultServerPath ''
++    pushd ${finalAttrs.extSubDir}
++
++    jq '(.contributes.configuration[] | select(.title == "cargo-appraiser") | .properties."cargo-appraiser.serverPath".default) = $s' \
++      --arg s "${lib.getExe cargo-appraiser}" \
++      package.json | sponge package.json
++
++    popd
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    pushd ${finalAttrs.extSubDir}
++
++    pnpm run build
++
++    mkdir -p dist
++    unzip ./*.vsix 'extension/*' -d ./dist
++
++    popd
++
++    runHook postBuild
++  '';
++
++  installPrefix = "share/vscode/extensions/${extId}";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/$installPrefix
++    mv ${finalAttrs.extSubDir}/dist/extension/* $out/$installPrefix
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    vscodeExtPublisher = publisher;
++    vscodeExtName = name;
++    vscodeExtUniqueId = extId;
++  };
++
 +  meta = {
-+    description = "LSP server for Cargo.toml files";
-+    mainProgram = "cargo-appraiser";
-+    homepage = "https://github.com/washanhanzi/cargo-appraiser";
-+    changelog = "https://github.com/washanhanzi/cargo-appraiser/releases/tag/v${finalAttrs.version}";
++    description = "VS Code extension that integrates cargo-appraiser, a LSP server for Cargo.toml files, into VS Code";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=${extId}";
++    homepage = "https://github.com/${owner}/${name}";
++    changelog = "https://github.com/${owner}/${name}/releases/tag/${releaseTag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ timon ];
 +  };

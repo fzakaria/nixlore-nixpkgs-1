@@ -1,155 +1,51 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.shufflecake: 0.5.1 -> 0.5.2; fix build with gcc 14
-Date: Sat, 24 May 2025 22:49:35 +0000
-Message-ID: <410642.c2907279008@nixpkgs.nixlore.dev>
-In-Reply-To: <410642@nixpkgs.nixlore.dev>
-References: <410642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove unreferenced patch files
+Date: Sat, 24 May 2025 22:50:07 +0000
+Message-ID: <410651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410642#issuecomment-2907279008
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410651
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Repeat of https://github.com/NixOS/nixpkgs/pull/271362 part of https://github.com/NixOS/nixpkgs/issues/346453, should be 0 rebuilds
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Candidates located with `fd \\.patch$ pkgs/ -x bash -c 'rg -F "{/}" pkgs/ -q || echo {}'`. This cleanup become non-trivial due to the amount of logic in nixpkgs that globs for patches.
+I see no easy way to check for which patches are actually used and not automatically due to all the (cross)system filtering logic spread about.
 
-Command: `nixpkgs-review pr 410642`
+## Things done
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15231609436
-
----
-### `x86_64-linux`
-
-  :fast_forward: 18 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_10.shufflecake
-- linuxKernel.packages.linux_5_10.shufflecake.bin
-- linuxKernel.packages.linux_5_10_hardened.shufflecake
-- linuxKernel.packages.linux_5_10_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_15.shufflecake
-- linuxKernel.packages.linux_5_15.shufflecake.bin
-- linuxKernel.packages.linux_5_15_hardened.shufflecake
-- linuxKernel.packages.linux_5_15_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_4.shufflecake
-- linuxKernel.packages.linux_5_4.shufflecake.bin
-- linuxKernel.packages.linux_5_4_hardened.shufflecake
-- linuxKernel.packages.linux_5_4_hardened.shufflecake.bin
-- linuxPackages_5_10_hardened.shufflecake
-- linuxPackages_5_10_hardened.shufflecake.bin
-- linuxPackages_5_15_hardened.shufflecake
-- linuxPackages_5_15_hardened.shufflecake.bin
-- linuxPackages_5_4_hardened.shufflecake
-- linuxPackages_5_4_hardened.shufflecake.bin
-
-  :white_check_mark: 34 packages built:
-
-- linuxKernel.packages.linux_6_1.shufflecake
-- linuxKernel.packages.linux_6_1.shufflecake.bin
-- linuxPackages.shufflecake (linuxKernel.packages.linux_6_12.shufflecake)
-- linuxPackages.shufflecake.bin (linuxKernel.packages.linux_6_12.shufflecake.bin)
-- linuxPackages_hardened.shufflecake (linuxPackages_6_12_hardened.shufflecake)
-- linuxPackages_hardened.shufflecake.bin (linuxPackages_6_12_hardened.shufflecake.bin)
-- linuxKernel.packages.linux_6_13.shufflecake
-- linuxKernel.packages.linux_6_13.shufflecake.bin
-- linuxPackages_6_13_hardened.shufflecake (linuxKernel.packages.linux_6_13_hardened.shufflecake)
-- linuxPackages_6_13_hardened.shufflecake.bin (linuxKernel.packages.linux_6_13_hardened.shufflecake.bin)
-- linuxPackages_latest.shufflecake (linuxKernel.packages.linux_6_14.shufflecake)
-- linuxPackages_latest.shufflecake.bin (linuxKernel.packages.linux_6_14.shufflecake.bin)
-- linuxPackages_6_14_hardened.shufflecake (linuxKernel.packages.linux_6_14_hardened.shufflecake)
-- linuxPackages_6_14_hardened.shufflecake.bin (linuxKernel.packages.linux_6_14_hardened.shufflecake.bin)
-- linuxPackages_6_1_hardened.shufflecake (linuxKernel.packages.linux_6_1_hardened.shufflecake)
-- linuxPackages_6_1_hardened.shufflecake.bin (linuxKernel.packages.linux_6_1_hardened.shufflecake.bin)
-- linuxKernel.packages.linux_6_6.shufflecake
-- linuxKernel.packages.linux_6_6.shufflecake.bin
-- linuxPackages_6_6_hardened.shufflecake (linuxKernel.packages.linux_6_6_hardened.shufflecake)
-- linuxPackages_6_6_hardened.shufflecake.bin (linuxKernel.packages.linux_6_6_hardened.shufflecake.bin)
-- linuxPackages_ham.shufflecake (linuxKernel.packages.linux_ham.shufflecake)
-- linuxPackages_ham.shufflecake.bin (linuxKernel.packages.linux_ham.shufflecake.bin)
-- linuxPackages_latest-libre.shufflecake (linuxKernel.packages.linux_latest_libre.shufflecake)
-- linuxPackages_latest-libre.shufflecake.bin (linuxKernel.packages.linux_latest_libre.shufflecake.bin)
-- linuxPackages-libre.shufflecake (linuxKernel.packages.linux_libre.shufflecake)
-- linuxPackages-libre.shufflecake.bin (linuxKernel.packages.linux_libre.shufflecake.bin)
-- linuxPackages_lqx.shufflecake (linuxKernel.packages.linux_lqx.shufflecake)
-- linuxPackages_lqx.shufflecake.bin (linuxKernel.packages.linux_lqx.shufflecake.bin)
-- linuxPackages_xanmod.shufflecake (linuxKernel.packages.linux_xanmod.shufflecake)
-- linuxPackages_xanmod.shufflecake.bin (linuxKernel.packages.linux_xanmod.shufflecake.bin)
-- linuxPackages_xanmod_latest.shufflecake (linuxKernel.packages.linux_xanmod_latest.shufflecake, linuxPackages_xanmod_stable.shufflecake)
-- linuxPackages_xanmod_latest.shufflecake.bin (linuxKernel.packages.linux_xanmod_latest.shufflecake.bin, linuxPackages_xanmod_stable.shufflecake.bin)
-- linuxPackages_zen.shufflecake (linuxKernel.packages.linux_zen.shufflecake)
-- linuxPackages_zen.shufflecake.bin (linuxKernel.packages.linux_zen.shufflecake.bin)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 38 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- linuxKernel.packages.linux_5_10.shufflecake
-- linuxKernel.packages.linux_5_10.shufflecake.bin
-- linuxKernel.packages.linux_5_10_hardened.shufflecake
-- linuxKernel.packages.linux_5_10_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_15.shufflecake
-- linuxKernel.packages.linux_5_15.shufflecake.bin
-- linuxKernel.packages.linux_5_15_hardened.shufflecake
-- linuxKernel.packages.linux_5_15_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_4.shufflecake
-- linuxKernel.packages.linux_5_4.shufflecake.bin
-- linuxKernel.packages.linux_5_4_hardened.shufflecake
-- linuxKernel.packages.linux_5_4_hardened.shufflecake.bin
-- linuxKernel.packages.linux_lqx.shufflecake
-- linuxKernel.packages.linux_lqx.shufflecake.bin
-- linuxKernel.packages.linux_xanmod.shufflecake
-- linuxKernel.packages.linux_xanmod.shufflecake.bin
-- linuxKernel.packages.linux_xanmod_latest.shufflecake
-- linuxKernel.packages.linux_xanmod_latest.shufflecake.bin
-- linuxKernel.packages.linux_xanmod_stable.shufflecake
-- linuxKernel.packages.linux_xanmod_stable.shufflecake.bin
-- linuxKernel.packages.linux_zen.shufflecake
-- linuxKernel.packages.linux_zen.shufflecake.bin
-- linuxPackages_5_10_hardened.shufflecake
-- linuxPackages_5_10_hardened.shufflecake.bin
-- linuxPackages_5_15_hardened.shufflecake
-- linuxPackages_5_15_hardened.shufflecake.bin
-- linuxPackages_5_4_hardened.shufflecake
-- linuxPackages_5_4_hardened.shufflecake.bin
-- linuxPackages_lqx.shufflecake
-- linuxPackages_lqx.shufflecake.bin
-- linuxPackages_xanmod.shufflecake
-- linuxPackages_xanmod.shufflecake.bin
-- linuxPackages_xanmod_latest.shufflecake
-- linuxPackages_xanmod_latest.shufflecake.bin
-- linuxPackages_xanmod_stable.shufflecake
-- linuxPackages_xanmod_stable.shufflecake.bin
-- linuxPackages_zen.shufflecake
-- linuxPackages_zen.shufflecake.bin
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 26 packages built:
-
-- linuxKernel.packages.linux_6_1.shufflecake
-- linuxKernel.packages.linux_6_1.shufflecake.bin
-- linuxPackages.shufflecake (linuxKernel.packages.linux_6_12.shufflecake)
-- linuxPackages.shufflecake.bin (linuxKernel.packages.linux_6_12.shufflecake.bin)
-- linuxPackages_hardened.shufflecake (linuxPackages_6_12_hardened.shufflecake)
-- linuxPackages_hardened.shufflecake.bin (linuxPackages_6_12_hardened.shufflecake.bin)
-- linuxKernel.packages.linux_6_13.shufflecake
-- linuxKernel.packages.linux_6_13.shufflecake.bin
-- linuxPackages_6_13_hardened.shufflecake (linuxKernel.packages.linux_6_13_hardened.shufflecake)
-- linuxPackages_6_13_hardened.shufflecake.bin (linuxKernel.packages.linux_6_13_hardened.shufflecake.bin)
-- linuxPackages_latest.shufflecake (linuxKernel.packages.linux_6_14.shufflecake)
-- linuxPackages_latest.shufflecake.bin (linuxKernel.packages.linux_6_14.shufflecake.bin)
-- linuxPackages_6_14_hardened.shufflecake (linuxKernel.packages.linux_6_14_hardened.shufflecake)
-- linuxPackages_6_14_hardened.shufflecake.bin (linuxKernel.packages.linux_6_14_hardened.shufflecake.bin)
-- linuxPackages_6_1_hardened.shufflecake (linuxKernel.packages.linux_6_1_hardened.shufflecake)
-- linuxPackages_6_1_hardened.shufflecake.bin (linuxKernel.packages.linux_6_1_hardened.shufflecake.bin)
-- linuxKernel.packages.linux_6_6.shufflecake
-- linuxKernel.packages.linux_6_6.shufflecake.bin
-- linuxPackages_6_6_hardened.shufflecake (linuxKernel.packages.linux_6_6_hardened.shufflecake)
-- linuxPackages_6_6_hardened.shufflecake.bin (linuxKernel.packages.linux_6_6_hardened.shufflecake.bin)
-- linuxPackages_ham.shufflecake (linuxKernel.packages.linux_ham.shufflecake)
-- linuxPackages_ham.shufflecake.bin (linuxKernel.packages.linux_ham.shufflecake.bin)
-- linuxPackages_latest-libre.shufflecake (linuxKernel.packages.linux_latest_libre.shufflecake)
-- linuxPackages_latest-libre.shufflecake.bin (linuxKernel.packages.linux_latest_libre.shufflecake.bin)
-- linuxPackages-libre.shufflecake (linuxKernel.packages.linux_libre.shufflecake)
-- linuxPackages-libre.shufflecake.bin (linuxKernel.packages.linux_libre.shufflecake.bin)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410651
+base-commit: 5145e06dda8d1debc7433a3e083e7f30206e4a40

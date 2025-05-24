@@ -1,17 +1,18 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prowlarr: add configurable dataDir and user/group options
-Date: Sat, 24 May 2025 05:21:55 +0000
-Message-ID: <408902.c2906446006@nixpkgs.nixlore.dev>
-In-Reply-To: <408902@nixpkgs.nixlore.dev>
-References: <408902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-qldb-shell: don't vendor Cargo.lock
+Date: Sat, 24 May 2025 05:23:41 +0000
+Message-ID: <409038.c2906449785@nixpkgs.nixlore.dev>
+In-Reply-To: <409038@nixpkgs.nixlore.dev>
+References: <409038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408902#issuecomment-2906446006
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409038#issuecomment-2906449785
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The simplest way, for anyone reading, is to delete the symlink at /var/lib/prowlarr, move the files in /var/lib/private/prowlarr to /var/lib/prowlarr, then recursively change their owner to 'prowlarr' (or whatever user/group you choose) with chown
+Thank you @TomaSajt, I have not used QLDB for a while and have thus been neglecting this package. I will approve this for now.
 
-I just rolled back to prior unstable.  It seems like the module will be going back to using DynamicUser - will this not break that when the update comes out?
+But given QLDB is being deprecated I will start the process of removing these packages:
+https://docs.aws.amazon.com/qldb/latest/developerguide/document-history.html

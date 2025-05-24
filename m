@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] rpcs3: use cubeb from nixpkgs
-Date: Sat, 24 May 2025 21:52:34 +0000
-Message-ID: <410640.patch.ec5887903e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] pcsx2: use cubeb from nixpkgs
+Date: Sat, 24 May 2025 21:52:35 +0000
+Message-ID: <410640.patch.9d9fc4258d08@nixpkgs.nixlore.dev>
 In-Reply-To: <410640@nixpkgs.nixlore.dev>
 References: <410640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410640/commits/ec5887903e975835f1bc4f97926ee7e8a0caf84e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410640/commits/9d9fc4258d0816251396b747ed7be126c01d507a
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,109 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- ...cmake-add-option-to-use-system-cubeb.patch | 46 +++++++++++++++++++
- pkgs/by-name/rp/rpcs3/package.nix             |  6 ++-
- 2 files changed, 51 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/rp/rpcs3/0001-cmake-add-option-to-use-system-cubeb.patch
+ pkgs/by-name/pc/pcsx2/package.nix             | 27 ++++++++++++-----
+ .../pc/pcsx2/remove-cubeb-vendor.patch        | 29 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
 
-diff --git a/pkgs/by-name/rp/rpcs3/0001-cmake-add-option-to-use-system-cubeb.patch b/pkgs/by-name/rp/rpcs3/0001-cmake-add-option-to-use-system-cubeb.patch
-new file mode 100644
-index 000000000000..0ae9f29ca514
---- /dev/null
-+++ b/pkgs/by-name/rp/rpcs3/0001-cmake-add-option-to-use-system-cubeb.patch
-@@ -0,0 +1,46 @@
-+From 5af2b630da7a6a450ec6bc4f07fc7ad9a825361d Mon Sep 17 00:00:00 2001
-+From: Marcin Serwin <marcin@serwin.dev>
-+Date: Sat, 24 May 2025 18:51:09 +0200
-+Subject: [PATCH] cmake: add option to use system cubeb
+diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
+index 9aaf2bbedb34..e8375dc46f57 100644
+--- a/pkgs/by-name/pc/pcsx2/package.nix
++++ b/pkgs/by-name/pc/pcsx2/package.nix
+@@ -25,6 +25,7 @@
+   wayland,
+   zip,
+   zstd,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -36,6 +37,16 @@ let
+     qtwayland
+     wrapQtAppsHook
+     ;
 +
-+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
-+---
-+ 3rdparty/CMakeLists.txt | 9 ++++++++-
-+ CMakeLists.txt          | 1 +
-+ 2 files changed, 9 insertions(+), 1 deletion(-)
-+
-+diff --git a/3rdparty/CMakeLists.txt b/3rdparty/CMakeLists.txt
-+index 044fd464e..6c49a889b 100644
-+--- a/3rdparty/CMakeLists.txt
-++++ b/3rdparty/CMakeLists.txt
-+@@ -131,7 +131,14 @@ add_subdirectory(stblib)
-+ add_subdirectory(discord-rpc)
-+ 
-+ # Cubeb
-+-add_subdirectory(cubeb EXCLUDE_FROM_ALL)
-++if(USE_SYSTEM_CUBEB)
-++	find_package(cubeb REQUIRED GLOBAL)
-++	message(STATUS "Using system cubeb version '${cubeb_VERSION}'")
-++	add_library(3rdparty::cubeb ALIAS cubeb::cubeb)
-++else()
-++	message(STATUS "Using static cubeb from 3rdparty")
-++	add_subdirectory(cubeb EXCLUDE_FROM_ALL)
-++endif()
-+ 
-+ # SoundTouch
-+ add_subdirectory(SoundTouch EXCLUDE_FROM_ALL)
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9d2edd836..39aa150c2 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -31,6 +31,7 @@ option(USE_SYSTEM_FFMPEG "Prefer system ffmpeg instead of the prebuild one" OFF)
-+ option(USE_SYSTEM_OPENAL "Prefer system OpenAL instead of the prebuild one" ON)
-+ option(USE_SYSTEM_CURL "Prefer system Curl instead of the prebuild one" ON)
-+ option(USE_SYSTEM_OPENCV "Prefer system OpenCV instead of the builtin one" ON)
-++option(USE_SYSTEM_CUBEB "Prefer system cubeb instead of the builtin one" OFF)
-+ option(HAS_MEMORY_BREAKPOINTS "Add support for memory breakpoints to the interpreter" OFF)
-+ option(USE_LTO "Use LTO for building" ON)
-+ option(BUILD_RPCS3_TESTS "Build RPCS3 unit tests." OFF)
-+-- 
-+2.49.0
-+
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 2c00a3dc91d6..93166a211e2f 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -63,6 +63,9 @@ stdenv.mkDerivation {
++  cubeb' = cubeb.overrideAttrs (old: {
++    patches = (old.patches or [ ]) ++ [
++      (fetchpatch {
++        url = "https://github.com/PCSX2/pcsx2/commit/430e31abe4a9e09567cb542f1416b011bb9b6ef9.patch";
++        stripLen = 2;
++        hash = "sha256-bbH0c1X3lMeX6hfNKObhcq5xraFpicFV3mODQGYudvQ=";
++      })
++    ];
++  });
+ in
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   inherit (sources.pcsx2) pname version src;
+@@ -43,6 +54,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
    patches = [
-     # Modified from https://github.com/RPCS3/rpcs3/pull/17009; doesn't apply cleanly due to intermediate commits
-     ./fix-qt6.9-compilation.patch
+     # Remove PCSX2_GIT_REV
+     ./0000-define-rev.patch
 +
-+    # https://github.com/RPCS3/rpcs3/pull/17246
-+    ./0001-cmake-add-option-to-use-system-cubeb.patch
++    ./remove-cubeb-vendor.patch
    ];
  
-   passthru.updateScript = ./update.sh;
-@@ -89,6 +92,7 @@ stdenv.mkDerivation {
-     (lib.cmakeBool "USE_SYSTEM_FLATBUFFERS" true)
-     (lib.cmakeBool "USE_SYSTEM_SDL" true)
-     (lib.cmakeBool "USE_SYSTEM_OPENCV" true)
-+    (lib.cmakeBool "USE_SYSTEM_CUBEB" true)
-     (lib.cmakeBool "USE_SDL" true)
-     (lib.cmakeBool "WITH_LLVM" true)
-     (lib.cmakeBool "BUILD_LLVM" false)
-@@ -130,8 +134,8 @@ stdenv.mkDerivation {
-       llvm_18
-       libSM
-       opencv
-+      cubeb
-     ]
--    ++ cubeb.passthru.backendLibs
-     ++ lib.optional faudioSupport faudio
-     ++ lib.optionals waylandSupport [
-       wayland
+   cmakeFlags = [
+@@ -80,7 +93,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     vulkan-headers
+     wayland
+     zstd
+-  ] ++ cubeb.passthru.backendLibs;
++    cubeb'
++  ];
+ 
+   strictDeps = true;
+ 
+@@ -94,13 +108,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+ 
+   qtWrapperArgs =
+     let
+-      libs = lib.makeLibraryPath (
+-        [
+-          vulkan-loader
+-          shaderc
+-        ]
+-        ++ cubeb.passthru.backendLibs
+-      );
++      libs = lib.makeLibraryPath ([
++        vulkan-loader
++        shaderc
++      ]);
+     in
+     [ "--prefix LD_LIBRARY_PATH : ${libs}" ];
+ 
+diff --git a/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch b/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
+new file mode 100644
+index 000000000000..2c98f22746dd
+--- /dev/null
++++ b/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
+@@ -0,0 +1,29 @@
++diff --git a/cmake/SearchForStuff.cmake b/cmake/SearchForStuff.cmake
++index ff66f9c..e177c90 100644
++--- a/cmake/SearchForStuff.cmake
+++++ b/cmake/SearchForStuff.cmake
++@@ -100,9 +100,8 @@ if(USE_VULKAN)
++ 	add_subdirectory(3rdparty/vulkan EXCLUDE_FROM_ALL)
++ endif()
++ 
++-add_subdirectory(3rdparty/cubeb EXCLUDE_FROM_ALL)
++-disable_compiler_warnings_for_target(cubeb)
++-disable_compiler_warnings_for_target(speex)
+++find_package(cubeb REQUIRED GLOBAL)
+++add_library(cubeb ALIAS cubeb::cubeb)
++ 
++ # Find the Qt components that we need.
++ find_package(Qt6 6.7.2 COMPONENTS CoreTools Core GuiTools Gui WidgetsTools Widgets LinguistTools REQUIRED)
++diff --git a/pcsx2/Host/CubebAudioStream.cpp b/pcsx2/Host/CubebAudioStream.cpp
++index 4cd9993..604635d 100644
++--- a/pcsx2/Host/CubebAudioStream.cpp
+++++ b/pcsx2/Host/CubebAudioStream.cpp
++@@ -288,7 +288,7 @@ std::vector<std::pair<std::string, std::string>> AudioStream::GetCubebDriverName
++ 	std::vector<std::pair<std::string, std::string>> names;
++ 	names.emplace_back(std::string(), TRANSLATE_STR("AudioStream", "Default"));
++ 
++-	const char** cubeb_names = cubeb_get_backend_names();
+++	const char* const* cubeb_names = cubeb_get_backend_names();
++ 	for (u32 i = 0; cubeb_names[i] != nullptr; i++)
++ 		names.emplace_back(cubeb_names[i], cubeb_names[i]);
++ 

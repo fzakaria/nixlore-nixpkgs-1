@@ -1,34 +1,31 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] postgis: Fix RiscV cross-compilation
-Date: Sat, 24 May 2025 14:43:12 +0000
-Message-ID: <410550.patch.f2ea8134af1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] fixes
+Date: Sat, 24 May 2025 14:43:13 +0000
+Message-ID: <410550.patch.bd81318af0ce@nixpkgs.nixlore.dev>
 In-Reply-To: <410550@nixpkgs.nixlore.dev>
 References: <410550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410550/commits/f2ea8134af1f9b4a81f1ca4c0688c6835716a583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410550/commits/bd81318af0ce27a4e808980352896b76a4201afc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/postgis.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/fr/froide-govplan/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 09c547075135..9f669e065bf2 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -94,8 +94,10 @@ postgresqlBuildExtension (finalAttrs: {
-   configureFlags = [
-     "--with-pgconfig=${postgresql.pg_config}/bin/pg_config"
-     "--with-gdalconfig=${gdal}/bin/gdal-config"
--    "--with-jsondir=${json_c.dev}"
-+    #"--with-jsondir=${json_c.dev}"
-     "--disable-extension-upgrades-install"
-+    "--with-xml2config=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
-+    "--without-json"
-   ] ++ lib.optional withSfcgal "--with-sfcgal=${sfcgal}/bin/sfcgal-config";
- 
-   makeFlags = [
+diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
+index cad713bb1957..1ad9e38e7170 100644
+--- a/pkgs/by-name/fr/froide-govplan/package.nix
++++ b/pkgs/by-name/fr/froide-govplan/package.nix
+@@ -104,7 +104,7 @@ python.pkgs.buildPythonApplication rec {
+     cp -r project $out/${python.sitePackages}/froide_govplan/
+     cp -r froide_govplan/locale $out/${python.sitePackages}/froide_govplan/
+     makeWrapper $out/${python.sitePackages}/froide_govplan/manage.py $out/bin/froide-govplan \
+-      --prefix PYTHONPATH : ${passthru.pythonPath}:$out/${python.sitePackages} \
++      --prefix PYTHONPATH : "${python3Packages.makePythonPath dependencies}" \
+       --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
+       --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
+   '';

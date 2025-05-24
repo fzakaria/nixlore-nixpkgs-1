@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwlb: 0-unstable-2025-05-05 -> 0-unstable-2025-05-20
-Date: Sat, 24 May 2025 06:19:16 +0000
-Message-ID: <409252.c2906496499@nixpkgs.nixlore.dev>
-In-Reply-To: <409252@nixpkgs.nixlore.dev>
-References: <409252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]onnxruntime: 1.21.0 -> 1.22.0
+Date: Sat, 24 May 2025 07:08:02 +0000
+Message-ID: <409347.c2906528593@nixpkgs.nixlore.dev>
+In-Reply-To: <409347@nixpkgs.nixlore.dev>
+References: <409347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409252#issuecomment-2906496499
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409347#issuecomment-2906528593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> tested CUDA build, but not sure what reverse dependencies should be tested
+
+Thanks! I tested `ultralytics` (YOLO inference) on CUDA and it worked fine.

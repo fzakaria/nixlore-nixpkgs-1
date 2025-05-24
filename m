@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncspot: ueberzug -> ueberzugpp
-Date: Sat, 24 May 2025 17:35:44 +0000
-Message-ID: <410527.c2906945609@nixpkgs.nixlore.dev>
-In-Reply-To: <410527@nixpkgs.nixlore.dev>
-References: <410527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 4.8.3 -> 4.8.4
+Date: Sat, 24 May 2025 17:36:27 +0000
+Message-ID: <410158.c2906945925@nixpkgs.nixlore.dev>
+In-Reply-To: <410158@nixpkgs.nixlore.dev>
+References: <410158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410527#issuecomment-2906945609
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410158#issuecomment-2906945925
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should be converted to an assert, telling people `withCover` simply doesn't work, and remove ueberzug. In principe, all problems that are not discovered until compile time or during usage should be reported in evaluation process.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rssguard

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use `finalAttrs` pattern on a subset of packages
-Date: Sat, 24 May 2025 06:56:33 +0000
-Message-ID: <410016.merged.1748069793@nixpkgs.nixlore.dev>
-In-Reply-To: <410016@nixpkgs.nixlore.dev>
-References: <410016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-compat: 25.1.5 -> 25.5.0
+Date: Sat, 24 May 2025 07:03:54 +0000
+Message-ID: <409727.r2866198556@nixpkgs.nixlore.dev>
+In-Reply-To: <409727@nixpkgs.nixlore.dev>
+References: <409727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410016
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409727#pullrequestreview-2866198556
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d425a551a4b8d8892f94a0f1edb1c118c6964700.
+Approved.
+
+Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>

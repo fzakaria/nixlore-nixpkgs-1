@@ -1,17 +1,17 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Sat, 24 May 2025 08:33:09 +0000
-Message-ID: <379731.c2906631629@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 09:00:49 +0000
+Message-ID: <379731.c2906648701@nixpkgs.nixlore.dev>
 In-Reply-To: <379731@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2906631629
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2906648701
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we could add a warning on `gnome-keyring.enable`, that the option will be replaced with the newer module in the future? Instead of fully deprecating it yet. 
+As far I can see this new module/option is `gcr-ssh-agent`, so it only handles the ssh keys or can handle other credentials as well? ie, the credentials saved by Chrome or VSCode
 
-As per upstream gcr, it has completely replaced gnome-keyring, so it'd make sense to inform the module users.
++ We should check if this is fully compatible with seahorse (the graphical UI).

@@ -1,28 +1,27 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: Add option for non-compressed 3D libraries
-Date: Sat, 24 May 2025 13:33:35 +0000
-Message-ID: <410513.c2906835846@nixpkgs.nixlore.dev>
-In-Reply-To: <410513@nixpkgs.nixlore.dev>
-References: <410513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arq: init at 7.35.1
+Date: Sat, 24 May 2025 13:33:50 +0000
+Message-ID: <410408.rc2105822809@nixpkgs.nixlore.dev>
+In-Reply-To: <410408.rc2105822306@nixpkgs.nixlore.dev>
+References: <410408@nixpkgs.nixlore.dev> <410408.rc2105822306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410513#issuecomment-2906835846
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410408#discussion_r2105822809
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ar/arq/package.nix b/pkgs/by-name/ar/arq/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+> +  cpio,
+> +  xar,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410513`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kicad-small
-- kicad-testing-small
-- kicad-unstable-small
+Fixed 👍

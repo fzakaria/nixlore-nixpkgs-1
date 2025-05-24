@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gitlab-container-registry: fix build on darwin with sandbox
-Date: Sat, 24 May 2025 15:40:07 +0000
-Message-ID: <410564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-container-registry: fix build on darwin with sandbox
+Date: Sat, 24 May 2025 15:40:08 +0000
+Message-ID: <410564.patch.28e34f4613ff@nixpkgs.nixlore.dev>
+In-Reply-To: <410564@nixpkgs.nixlore.dev>
+References: <410564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410564/commits/28e34f4613ff8356375e8bac1b430aa6e12ad7b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #409721.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3277dd227d0298a06702b684c0937c0100a2ef9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410564
-base-commit: 5d060af66016f19ceda20d9de5ca5ed94269264c
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index 4b25e5bde792..3cf8d5dd2eb0 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -33,6 +33,8 @@ buildGoModule rec {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "GitLab Docker toolset to pack, ship, store, and deliver content";
+     license = licenses.asl20;

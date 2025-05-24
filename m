@@ -1,42 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.mcpadapt: 0.1.5 -> 0.1.9
-Date: Sat, 24 May 2025 21:42:28 +0000
-Message-ID: <410636.patch.86e581ec89b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.smolagents: 1.13.0 -> 1.16.1
+Date: Sat, 24 May 2025 21:42:29 +0000
+Message-ID: <410636.patch.daeba3186a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <410636@nixpkgs.nixlore.dev>
 References: <410636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410636/commits/86e581ec89b428924132400a29ad945527da17c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410636/commits/daeba3186a9b96aeb49998ec00736aed2abbe8b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grll/mcpadapt/compare/refs/tags/v0.1.5...refs/tags/v0.1.9
-
-Changelog: https://github.com/grll/mcpadapt/releases/tag/v0.1.9
+Changelog: https://github.com/huggingface/smolagents/releases/tag/v1.16.1
 ---
- pkgs/development/python-modules/mcpadapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/smolagents/default.nix           | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
-index 46fef3318315..9fc6a0e2ea92 100644
---- a/pkgs/development/python-modules/mcpadapt/default.nix
-+++ b/pkgs/development/python-modules/mcpadapt/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+index c7a795e44ee1..f89b1a595f62 100644
+--- a/pkgs/development/python-modules/smolagents/default.nix
++++ b/pkgs/development/python-modules/smolagents/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   accelerate,
+   buildPythonPackage,
++  boto3,
+   docker,
+   duckduckgo-search,
+   fetchFromGitHub,
+@@ -33,21 +34,19 @@
  
  buildPythonPackage rec {
-   pname = "mcpadapt";
--  version = "0.1.5";
-+  version = "0.1.9";
+   pname = "smolagents";
+-  version = "1.13.0";
++  version = "1.16.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "grll";
-     repo = "mcpadapt";
+     owner = "huggingface";
+     repo = "smolagents";
      tag = "v${version}";
--    hash = "sha256-crxruowqZ5/tLH61w+M/862rbwELEnUktFuiZCOEBfw=";
-+    hash = "sha256-sczXScP1wDUntAwVEfiGfJe0ghBpqPQH1YaXhFGj97Y=";
+-    hash = "sha256-LZW2MsBowr2ttl3V5J3AlIxZijo++DwT02gBVaXXBXs=";
++    hash = "sha256-4G55fASE8D4UfqO7/j+2VjqdQ8FxFPLkYO2pl5sSlxw=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];
+ 
+-  pythonRelaxDeps = [
+-    "pillow"
+-  ];
++  pythonRelaxDeps = [ "pillow" ];
+ 
+   dependencies = [
+     duckduckgo-search
+@@ -63,6 +62,7 @@ buildPythonPackage rec {
+ 
+   optional-dependencies = {
+     audio = [ soundfile ];
++    bedrock = [ boto3 ];
+     docker = [
+       docker
+       websocket-client
+@@ -118,9 +118,10 @@ buildPythonPackage rec {
+       "test_ddgs_with_kwargs"
+       "test_e2b_executor_instantiation"
+       "test_flatten_messages_as_text_for_all_models"
+-      "test_from_mcp"
++      "mcp"
+       "test_import_smolagents_without_extras"
+       "test_vision_web_browser_main"
++      "test_multiple_servers"
+       # Tests require network access
+       "test_agent_type_output"
+       "test_call_different_providers_without_key"

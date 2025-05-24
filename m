@@ -1,44 +1,15 @@
-From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.plugins.civicrm: bump civicrm to 6.2.0 and fix install
-Date: Sat, 24 May 2025 11:03:03 +0000
-Message-ID: <410483.patch.8b06db0131f3@nixpkgs.nixlore.dev>
-In-Reply-To: <410483@nixpkgs.nixlore.dev>
-References: <410483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] plasma5Packages.kinfocenter: fix with `--inherit-argv0`
+Date: Sat, 24 May 2025 11:04:39 +0000
+Message-ID: <410245.merged.1748084679@nixpkgs.nixlore.dev>
+In-Reply-To: <410245@nixpkgs.nixlore.dev>
+References: <410245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410483/commits/8b06db0131f34860685fefe8791f0ff28e360d7b
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410245
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-apps/wordpress/packages/thirdparty.nix        | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-index 535e57b526ca..62b2cf19103a 100644
---- a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-+++ b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-@@ -6,13 +6,18 @@
- {
-   plugins.civicrm = stdenv.mkDerivation rec {
-     pname = "civicrm";
--    version = "5.56.0";
-+    version = "6.2.0";
-     src = fetchzip {
-       inherit version;
-       name = pname;
--      url = "https://storage.googleapis.com/${pname}/${pname}-stable/${version}/${pname}-${version}-wordpress.zip";
--      hash = "sha256-XsNFxVL0LF+OHlsqjjTV41x9ERLwMDq9BnKKP3Px2aI=";
-+      url = "https://download.civicrm.org/${pname}-${version}-wordpress.zip";
-+      hash = "sha256-Bx1rixRbqJsiMrIIkzTGeqLIc5raiNoUVTsoxZ6q9uU=";
-     };
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r ./ -T $out
-+      runHook postInstall
-+    '';
-     meta.license = lib.licenses.agpl3Only;
-   };
-   themes = {
+Merged into release-25.05 as c0e82e2db2526ed372e085c39b4526afb17bc89a.

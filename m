@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "xan-verse" <xan-verse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-browser-transition: init at 0.1.3
-Date: Sat, 24 May 2025 22:11:31 +0000
-Message-ID: <409039.r2866530307@nixpkgs.nixlore.dev>
-In-Reply-To: <409039@nixpkgs.nixlore.dev>
-References: <409039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Add sxwm window manager as a new package
+Date: Sat, 24 May 2025 22:18:35 +0000
+Message-ID: <408696.r2866540533@nixpkgs.nixlore.dev>
+In-Reply-To: <408696@nixpkgs.nixlore.dev>
+References: <408696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409039#pullrequestreview-2866530307
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696#pullrequestreview-2866540533
+X-GitHub-Login: xan-verse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Code has been reviewed
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Edit: Missed a tiny detail, now it's good

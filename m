@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ZhiZe-ZG" <ZhiZe-ZG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gancio: 1.25.1 -> 1.26.1
-Date: Sat, 24 May 2025 11:04:30 +0000
-Message-ID: <404574.merged.1748084670@nixpkgs.nixlore.dev>
-In-Reply-To: <404574@nixpkgs.nixlore.dev>
-References: <404574@nixpkgs.nixlore.dev>
+Subject: Re: powershell: PowerShell failed to inherit bash environment variables correctly, resulting in input method problems.
+Date: Sat, 24 May 2025 12:59:25 +0000
+Message-ID: <404647.c2906820227@nixpkgs.nixlore.dev>
+In-Reply-To: <404647@nixpkgs.nixlore.dev>
+References: <404647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404574
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404647#issuecomment-2906820227
+X-GitHub-Login: ZhiZe-ZG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5c34d4edd5a387859ce1549e30b494dfc6665ea9.
+The `NIX_USER_PROFILE_DIR` was removed?
+<https://github.com/NixOS/nix/issues/3257>

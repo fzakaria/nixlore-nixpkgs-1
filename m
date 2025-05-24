@@ -1,33 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Nelson-numerical-software" <Nelson-numerical-software@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_OWNERS:_add_more_standard_environment=E2=80=93r?= =?utf-8?q?elated_libraries?=
-Date: Sat, 24 May 2025 15:08:17 +0000
-Message-ID: <410455.r2866352002@nixpkgs.nixlore.dev>
-In-Reply-To: <410455@nixpkgs.nixlore.dev>
-References: <410455@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Nelson
+Date: Sat, 24 May 2025 15:20:36 +0000
+Message-ID: <410436.c2906888983@nixpkgs.nixlore.dev>
+In-Reply-To: <410436@nixpkgs.nixlore.dev>
+References: <410436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410455#pullrequestreview-2866352002
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410436#issuecomment-2906888983
+X-GitHub-Login: Nelson-numerical-software
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I notice in this file that many of the directories listed in `OWNERS` do not have a trailing slash, yet some do; some directories are globbed, and others are not.
+Thanks for the feedback — noted.
 
-In total, it looks like there are four ways to write OWNERS for a subdirectory:
+I'll take care of maintaining the existing Nix expression outside of Nixpkgs for now, no worries. That said, I’d like to clarify a few points.
 
-1. No trailing slash (`/lib/systems`)
-2. Trailing slash (`/lib/systems/`)
-3. Trailing glob (`/lib/systems/*`)
-4. Trailing double glob (`/lib/systems/**`)
+While it's true the project doesn't have a huge number of contributors, active development has been steady and focused. Quality doesn’t always come from quantity. More importantly, the language has already been downloaded over 30,000 times on Windows and is actively used in 32 countries — not bad for a niche of supposedly "5 people."
 
+I’m fully aware that language runtimes are non-trivial to maintain, which is why I didn’t make the request lightly. But to suggest the project has no traction or relevance is frankly misleading.
 
-Here's where the CI makes that decision:
-
-https://github.com/NixOS/nixpkgs/blob/b5a822b3e49a6c172935fce0243b10a53ccbac87/ci/request-reviews/get-code-owners.sh#L37
-
-And here's the match code, which definitely _looks_ like there's a difference in behavior between the four different ways:
-
-https://raw.githubusercontent.com/hmarr/codeowners/refs/heads/main/match.go
-
-I'm sort of confused about which way to go. Likely I need to stare at the file to see the behavior it produces.
+I'll keep building and growing the user base. When Nixpkgs is ready for it — or when maintainership is less of a bottleneck — I'll be happy to revisit the integration. Until then, I’ll do what I’ve always done: ship a working tool for NixOs and others platforms for my users.

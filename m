@@ -1,17 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kohighlights: init at 2.3.1.0
-Date: Sat, 24 May 2025 15:49:52 +0000
-Message-ID: <402909.c2906901024@nixpkgs.nixlore.dev>
-In-Reply-To: <402909@nixpkgs.nixlore.dev>
-References: <402909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.156 -> 2.173
+Date: Sat, 24 May 2025 21:32:32 +0000
+Message-ID: <402566.r2866471760@nixpkgs.nixlore.dev>
+In-Reply-To: <402566@nixpkgs.nixlore.dev>
+References: <402566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909#issuecomment-2906901024
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402566#pullrequestreview-2866471760
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  you did not squash your commit,
+Approved.
 
-Intentionally so, I think it is a seperate change.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

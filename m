@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix .desktop file by properly escaping use of cmake variable
-Date: Sat, 24 May 2025 10:24:45 +0000
-Message-ID: <410461.c2906756900@nixpkgs.nixlore.dev>
-In-Reply-To: <410461@nixpkgs.nixlore.dev>
-References: <410461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/get-merge-commit: support merge conflicts, run as step in main jobs
+Date: Sat, 24 May 2025 10:25:02 +0000
+Message-ID: <410430.merged.1748082302@nixpkgs.nixlore.dev>
+In-Reply-To: <410430@nixpkgs.nixlore.dev>
+References: <410430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410461#issuecomment-2906756900
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410430
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have checked and it is working perfectly, will merge now.
+Merged into master as b29abce2e6521b37f2ea9b20ea94d5198ce936cb.

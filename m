@@ -1,112 +1,132 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] testers.hasCmakeConfigModules: add self tests
-Date: Sat, 24 May 2025 13:21:47 +0000
-Message-ID: <410516.patch.e4ab873cc1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] c-blosc2: add cmake-config and propagate buildInputs
+Date: Sat, 24 May 2025 13:21:48 +0000
+Message-ID: <410516.patch.bb3d46c99436@nixpkgs.nixlore.dev>
 In-Reply-To: <410516@nixpkgs.nixlore.dev>
 References: <410516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410516/commits/e4ab873cc1e63bbd704d580ac7cc2269839a5381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410516/commits/bb3d46c9943623f078d3fcd46a336b3c5d9346c0
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../testers/hasCmakeConfigModules/tests.nix   | 73 +++++++++++++++++++
- pkgs/build-support/testers/test/default.nix   |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/build-support/testers/hasCmakeConfigModules/tests.nix
+ pkgs/by-name/ad/adios2/package.nix       |  6 ------
+ pkgs/development/libraries/c-blosc/1.nix | 14 +++++++++-----
+ pkgs/development/libraries/c-blosc/2.nix | 14 +++++++++-----
+ 3 files changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/build-support/testers/hasCmakeConfigModules/tests.nix b/pkgs/build-support/testers/hasCmakeConfigModules/tests.nix
-new file mode 100644
-index 000000000000..d691916db82f
---- /dev/null
-+++ b/pkgs/build-support/testers/hasCmakeConfigModules/tests.nix
-@@ -0,0 +1,73 @@
-+# cd nixpkgs
-+# nix-build -A tests.testers.hasCmakeConfigModules
-+{
-+  lib,
-+  testers,
-+  boost,
-+  mpi,
-+  eigen,
-+  runCommand,
-+}:
-+
-+lib.recurseIntoAttrs {
-+
-+  boost-versions-match = testers.hasCmakeConfigModules {
-+    package = boost;
-+    moduleNames = [
-+      "Boost"
-+      "boost_math"
-+    ];
-+    versionCheck = true;
-+  };
-+
-+  boost-versions-mismatch = testers.testBuildFailure (
-+    testers.hasCmakeConfigModules {
-+      package = boost;
-+      moduleNames = [
-+        "Boost"
-+        "boost_math"
-+      ];
-+      version = "1.2.3"; # Deliberately-incorrect version number
-+      versionCheck = true;
-+    }
-+  );
-+
-+  boost-no-versionCheck = testers.hasCmakeConfigModules {
-+    package = boost;
-+    moduleNames = [
-+      "Boost"
-+      "boost_math"
-+    ];
-+    version = "1.2.3"; # Deliberately-incorrect version number
-+    versionCheck = false;
-+  };
-+
-+  boost-has-boost_mpi = testers.hasCmakeConfigModules {
-+    package = boost.override { useMpi = true; };
-+    moduleNames = [
-+      "boost_mpi"
-+    ];
-+    buildInputs = [ mpi ];
-+  };
-+
-+  boost_mpi-does-not-have-mpi = testers.testBuildFailure (
-+    testers.hasCmakeConfigModules {
-+      package = boost.override { useMpi = true; };
-+      moduleNames = [
-+        "boost_mpi"
-+      ];
-+    }
-+  );
-+
-+  eigen-has-Eigen = testers.hasCmakeConfigModules {
-+    package = eigen;
-+    moduleNames = [ "Eigen3" ];
-+  };
-+
-+  eigen-does-not-have-eigen = testers.testBuildFailure (
-+    testers.hasCmakeConfigModules {
-+      package = eigen;
-+      moduleNames = [ "eigen3" ];
-+    }
-+  );
-+}
-diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
-index fbcf6c0cad7d..ec54b7044c28 100644
---- a/pkgs/build-support/testers/test/default.nix
-+++ b/pkgs/build-support/testers/test/default.nix
-@@ -37,6 +37,8 @@ lib.recurseIntoAttrs {
+diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
+index 6dc9083f41dd..498e2246d258 100644
+--- a/pkgs/by-name/ad/adios2/package.nix
++++ b/pkgs/by-name/ad/adios2/package.nix
+@@ -11,7 +11,6 @@
+   python3Packages,
+   mpi,
+   bzip2,
+-  lz4,
+   c-blosc2,
+   hdf5-mpi,
+   libfabric,
+@@ -22,8 +21,6 @@
+   zeromq,
+   zfp,
+   zlib,
+-  zlib-ng,
+-  zstd,
+   ucx,
+   yaml-cpp,
+   nlohmann_json,
+@@ -69,7 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       mpi
+       bzip2
+-      lz4
+       c-blosc2
+       (hdf5-mpi.override { inherit mpi; })
+       libfabric
+@@ -80,8 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+       zeromq
+       zfp
+       zlib
+-      zlib-ng # required by c-blocs2
+-      zstd # required by c-blocs2
+       yaml-cpp
+       nlohmann_json
  
-   hasPkgConfigModules = pkgs.callPackage ../hasPkgConfigModules/tests.nix { };
+diff --git a/pkgs/development/libraries/c-blosc/1.nix b/pkgs/development/libraries/c-blosc/1.nix
+index 745521a686b7..6349063e3dd9 100644
+--- a/pkgs/development/libraries/c-blosc/1.nix
++++ b/pkgs/development/libraries/c-blosc/1.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  hasCmakeConfigModules = pkgs.callPackage ../hasCmakeConfigModules/tests.nix { };
-+
-   shellcheck = pkgs.callPackage ../shellcheck/tests.nix { };
+   nativeBuildInputs = [ cmake ];
  
-   shfmt = pkgs.callPackages ../shfmt/tests.nix { };
+-  buildInputs = [
++  propagatedBuildInputs = [
+     lz4
+     zlib
+     zstd
+@@ -54,15 +54,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = !static;
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "Blosc2" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
+ 
+   meta = with lib; {
+     description = "Blocking, shuffling and loss-less compression library";
+     homepage = "https://www.blosc.org";
+     changelog = "https://github.com/Blosc/c-blosc/releases/tag/v${finalAttrs.version}";
+-    pkgConfigModules = [
+-      "blosc"
+-    ];
++    pkgConfigModules = [ "blosc2" ];
+     license = licenses.bsd3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ ris ];
+diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
+index 507c862c27f1..9c47d90f9849 100644
+--- a/pkgs/development/libraries/c-blosc/2.nix
++++ b/pkgs/development/libraries/c-blosc/2.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [
++  propagatedBuildInputs = [
+     lz4
+     zlib-ng
+     zstd
+@@ -56,15 +56,19 @@ stdenv.mkDerivation (finalAttrs: {
+   # possibly https://github.com/Blosc/c-blosc2/issues/432
+   enableParallelChecking = false;
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "Blosc2" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
+ 
+   meta = with lib; {
+     description = "Fast, compressed, persistent binary data store library for C";
+     homepage = "https://www.blosc.org";
+     changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
+-    pkgConfigModules = [
+-      "blosc2"
+-    ];
++    pkgConfigModules = [ "blosc2" ];
+     license = licenses.bsd3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ ris ];

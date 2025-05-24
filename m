@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dukpy: 0.4.0 -> 0.5.0
-Date: Sat, 19 Apr 2025 20:58:42 +0000
-Message-ID: <354595.closed.1745096322@nixpkgs.nixlore.dev>
-In-Reply-To: <354595@nixpkgs.nixlore.dev>
-References: <354595@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Catnap
+Date: Sat, 24 May 2025 17:43:39 +0000
+Message-ID: <354603.c2906948964@nixpkgs.nixlore.dev>
+In-Reply-To: <354603@nixpkgs.nixlore.dev>
+References: <354603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354595
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354603#issuecomment-2906948964
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+opened #410591 but it is incomplete, needs some upstream fixes

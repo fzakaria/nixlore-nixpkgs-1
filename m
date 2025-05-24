@@ -1,48 +1,72 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procodile: 1.0.23 -> 1.0.26
-Date: Sat, 24 May 2025 14:35:33 +0000
-Message-ID: <410547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procodile: 1.0.23 -> 1.0.26
+Date: Sat, 24 May 2025 14:35:34 +0000
+Message-ID: <410547.patch.ace1b4233b46@nixpkgs.nixlore.dev>
+In-Reply-To: <410547@nixpkgs.nixlore.dev>
+References: <410547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410547/commits/ace1b4233b469bc3eaf27f7a7732472311310a2d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update procodile and switch to pname variables
+procodile: remove rec
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+procodile: remove pname
 ---
+ pkgs/by-name/pr/procodile/Gemfile.lock | 6 +++---
+ pkgs/by-name/pr/procodile/gemset.nix   | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410547
-base-commit: 670a9d0989605c141cc277062874627194e28781
+diff --git a/pkgs/by-name/pr/procodile/Gemfile.lock b/pkgs/by-name/pr/procodile/Gemfile.lock
+index f53a07d6657c..1efd63725204 100644
+--- a/pkgs/by-name/pr/procodile/Gemfile.lock
++++ b/pkgs/by-name/pr/procodile/Gemfile.lock
+@@ -1,8 +1,8 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    json (2.2.0)
+-    procodile (1.0.23)
++    json (2.12.2)
++    procodile (1.0.26)
+       json
+ 
+ PLATFORMS
+@@ -12,4 +12,4 @@ DEPENDENCIES
+   procodile
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.6.6
+diff --git a/pkgs/by-name/pr/procodile/gemset.nix b/pkgs/by-name/pr/procodile/gemset.nix
+index bfb2a2d6a5bc..015ac84b9a0f 100644
+--- a/pkgs/by-name/pr/procodile/gemset.nix
++++ b/pkgs/by-name/pr/procodile/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0sx97bm9by389rbzv8r1f43h06xcz8vwi3h5jv074gvparql7lcx";
++      sha256 = "1x5b8ipv6g0z44wgc45039k04smsyf95h2m5m67mqq35sa5a955s";
+       type = "gem";
+     };
+-    version = "2.2.0";
++    version = "2.12.2";
+   };
+   procodile = {
+     dependencies = [ "json" ];
+@@ -15,9 +15,9 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "025pbr1kah7cgs527n5q56m5agaa2smzac4rpmpk619xg4r1rdhs";
++      sha256 = "1f2xf460p0dd8871dfjm3mx669hiy4fz2n53za0pfrd6mvwx5qkq";
+       type = "gem";
+     };
+-    version = "1.0.23";
++    version = "1.0.26";
+   };
+ }

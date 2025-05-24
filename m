@@ -1,48 +1,75 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "thtrf" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
-Date: Sat, 24 May 2025 14:44:18 +0000
-Message-ID: <410551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.rtl8852bu: unstable-2024-05-25 -> unstable-2025-05-18; unbreak
+Date: Sat, 24 May 2025 14:44:19 +0000
+Message-ID: <410551.patch.3c05d8b1eb34@nixpkgs.nixlore.dev>
+In-Reply-To: <410551@nixpkgs.nixlore.dev>
+References: <410551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410551/commits/3c05d8b1eb3439d0843f35688febf17a7f34556b
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #410505
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/rtl8852bu/default.nix | 25 +++++++++++++-------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410551
-base-commit: e294e22e75943c2be2291e9c1c0b868873386f6f
+diff --git a/pkgs/os-specific/linux/rtl8852bu/default.nix b/pkgs/os-specific/linux/rtl8852bu/default.nix
+index db6c419a3541..6d94bb1bc191 100644
+--- a/pkgs/os-specific/linux/rtl8852bu/default.nix
++++ b/pkgs/os-specific/linux/rtl8852bu/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtl8852bu";
+-  version = "${kernel.version}-unstable-2024-05-25";
++  version = "${kernel.version}-unstable-2025-05-18";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+-    repo = pname;
+-    rev = "1acc7aa085bffec21a91fdc9e293378e06bf25e7";
+-    hash = "sha256-22vzAdzzM5YnfU8kRWSK3HXxw6BA4FOWXLdWEb7T5IE=";
++    repo = "rtl8852bu-20240418";
++    rev = "42de963695ffc7929a4905aed5c5d7da7c1c2715";
++    hash = "sha256-BvOw9MU4eibeMJEOkifKFatCUNGdujNUZav+4D9bYKY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,7 +30,10 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace ./Makefile \
+       --replace-fail /sbin/depmod \# \
+-      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/" \
++      --replace-fail 'cp -f $(MODULE_NAME).conf /etc/modprobe.d' \
++      'mkdir -p $out/etc/modprobe.d && cp -f $(MODULE_NAME).conf $out/etc/modprobe.d' \
++      --replace-fail "sh edit-options.sh" ""
+     substituteInPlace ./platform/i386_pc.mk \
+       --replace-fail /lib/modules "${kernel.dev}/lib/modules"
+   '';
+@@ -54,13 +57,19 @@ stdenv.mkDerivation rec {
+     nuke-refs $out/lib/modules/*/kernel/net/wireless/*.ko
+   '';
+ 
++  env.NIX_CFLAGS_COMPILE = "-Wno-designated-init"; # Similar to 79c1cf6
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Driver for Realtek rtl8852bu and rtl8832bu chipsets, provides the 8852bu mod";
+-    homepage = "https://github.com/morrownr/rtl8852bu";
++    homepage = "https://github.com/morrownr/rtl8852bu-20240418";
+     license = licenses.gpl2Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ lonyelon ];
++    platforms = [ "x86_64-linux" ];
++    broken = kernel.kernelOlder "6" && kernel.isHardened; # Similar to 79c1cf6
++    maintainers = with maintainers; [
++      lonyelon
++      thtrf
++    ];
+   };
+ }

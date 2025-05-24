@@ -1,23 +1,34 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/glance: glance-start-pre: install: invalid user 'glance'
-Date: Sat, 24 May 2025 15:40:23 +0000
-Message-ID: <409348.c2906897229@nixpkgs.nixlore.dev>
-In-Reply-To: <409348@nixpkgs.nixlore.dev>
-References: <409348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.7.0 -> 4.8.0
+Date: Sat, 24 May 2025 15:44:46 +0000
+Message-ID: <409531.r2866368028@nixpkgs.nixlore.dev>
+In-Reply-To: <409531@nixpkgs.nixlore.dev>
+References: <409531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409348#issuecomment-2906897229
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409531#pullrequestreview-2866368028
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just tried to deploy the configuration to the same machine again but it didn't fail and deployed successfully.
-> 
-> Maybe it's because on the first attempt to apply the change systemd created the missing user and on the second attempt change application did not fail due to the rollback after the first change application attempt leaving the trace of the missing user behind.
-> 
-> I have no idea if that is what actually happened but sounds plausible.
-> 
-> I guess I can't keep this issue open when I can't even reproduce the issue myself. But when you have time please check what could be the cause of this non-atomic NixOS behavior.
+Approved.
 
-Anecdotally, experiencing the same behavior.  `install: invalid user 'glance'` followed by `FileNotFoundError: [Errno 2] No such file or directory: '/run/glance/glance.yaml'` in glance-start-pre leading to failed start; succeeds upon restarting the glance unit.
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409531`
+Commit: `a26a6033b3df43d8dab82f2944d7aeb3d96d345b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>

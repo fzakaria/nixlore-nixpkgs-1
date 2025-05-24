@@ -1,59 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
-Date: Sat, 24 May 2025 09:26:06 +0000
-Message-ID: <409206.c2906695175@nixpkgs.nixlore.dev>
-In-Reply-To: <409206@nixpkgs.nixlore.dev>
-References: <409206@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 09:43:13 +0000
+Message-ID: <409206.rc2105773211@nixpkgs.nixlore.dev>
+In-Reply-To: <409206.rc2105568876@nixpkgs.nixlore.dev>
+References: <409206@nixpkgs.nixlore.dev> <409206.rc2105568876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#issuecomment-2906695175
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#discussion_r2105773211
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -247,6 +247,10 @@
+>  - `strawberry` has been updated to 1.2, which drops support for the VLC backend and Qt 5. The `strawberry-qt5` package
+>    and `withGstreamer`/`withVlc` override options have been removed due to this.
+>  
+> +- `nexusmods-app` has been upgraded from a version with an incompatible app state format. Before upgrading, you **must reset all app state** (mods, games, settings, etc). NexusMods.App will crash if any state from a version older than 0.7.0 is still present.
+> +  - Typically, you can can reset to a clean state by running `NexusMods.App uninstall-app`. See Nexus Mod's [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall) documentation for more detail and alternative methods.
+> +  - This should not be necessary going forward, because loading app state from 0.7.0 or newer is now supported. This is documented in the [0.7.1 changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.7.1).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409206`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-- nixpkgs-manual
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+```suggestion
+- `nexusmods-app` has been upgraded from version 0.6.3 to 0.11.3. If you were running a version older than 0.7.0, then before upgrading, you **must reset all app state** (mods, games, settings, etc). Otherwise, NexusMods.App will crash due to app state files incompatibility.
+  - Typically, you can can reset to a clean state by running `NexusMods.App uninstall-app`. See Nexus Mod's [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall) documentation for more detail and alternative methods.
+  - This should not be necessary going forward, because loading app state from 0.7.0 or newer is now supported. This is documented in the [0.7.1 changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.7.1).
+```

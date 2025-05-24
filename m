@@ -1,39 +1,84 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.meta.availableOn: Return false if pkg parameter is null"
-Date: Sat, 24 May 2025 08:52:21 +0000
-Message-ID: <410179.c2906644477@nixpkgs.nixlore.dev>
-In-Reply-To: <410179@nixpkgs.nixlore.dev>
-References: <410179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycelium: 0.6.0 -> 0.6.1
+Date: Sat, 24 May 2025 08:52:40 +0000
+Message-ID: <410367.c2906644682@nixpkgs.nixlore.dev>
+In-Reply-To: <410367@nixpkgs.nixlore.dev>
+References: <410367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410179#issuecomment-2906644477
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410367#issuecomment-2906644682
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: I do want to emphasize up‐front that I *am* sorry about this and I think clearly there were procedural failings here that led to this. I’m disappointed too that everything went the way it did, even though I do think this was the right call in the circumstances that I found myself in yesterday. I also regret not checking my mail more diligently the past few days, because if I had seen the `sdl3` bug report and workaround sooner this could have been slightly less rushed. More on that further down, but discussion of the actual change first.
-
-> Making `lib.meta.availableOn stdenv.hostPlatform null` evaluate to `true` isn't just weird & surprising, but makes it so that what almost every caller _actually_ wants to do is: `fooSupport ? libfoo != null && lib.meta.availableOn stdenv.hostPlatform libfoo`
-> 
-> while the intuitive caller code: `fooSupport ? lib.meta.availableOn stdenv.hostPlatform libfoo` results in `fooSupport` being `true` when `libfoo` is null (i.e. not available), & only false when indicated through some meta platform attribute.
-
-The point is that `libfoo` being `null` does *not* reliably mean it’s not available. When packages are defined as `null` it as (or more) often means that the package is *not needed* but its functionality is available. It’s not just Darwin; `libintl` has been `null` on glibc‐based platforms and `gettext` on other platforms since 2018, which means your change would break availability checks for `libintl` on Musl, Darwin, and FreeBSD. `libuuid` is another example that has been this way since 2009(!).
-
-It’s okay to think that using `null` for that is bad and should be changed, but I simply don’t think it’s true that a package being set to `null` usually means that it should be considered unavailable outside of overrides, and I think it’s a bad interface to pick `null` there – because a package can write `buildInputs = [ package-that-might-be-unavailable ];` expecting it to always work and silently get nothing rather than an error. `null`’s behaviour as a build input makes much more sense in the case where the fundamental request can be satisfied but no explicit input is required.
-
-If a package exposes a `fooSupport` parameter, the correct way to use the override interface is of course to pass `fooSupport` explicitly. If a package has locally‐defined, non‐exported support check that conditions solely on availability checks – which FWIW I don’t think is the right way to define a public interface that deliberately lets you omit features anyway – you can work around it by passing an explicitly unavailable package, but I think that if a package wants to offer a toggle for a dependency like that it should export the flag as a parameter. If it’s really committed to the behaviour of `null` as the interface for overriding a dependency that needs explicit flag‐passing logic, then yes, it could add `pkg != null && …`, but I don’t think that’s the common case (and clearly in the case of `sdl3` it would produce obviously wrong results).
-
-I think that `null` as an override only works well when the logic is as simple as including a dependency or not. And it doesn’t work at all if you want to allow disabling OpenGL on Darwin, or `gettext` support on glibc platforms – any build system doing auto‐detection will still find those because they’re always present, and that’s why `null` is used for those cases.
-
-As for weird and surprising – tastes differ, I guess. I found the `null` behaviour very surprising and I still think it’s wrong even in theory.
-
-But as @K900 said, this isn’t really about the change itself; it’s about the decisions that seemed necessary to make given the timing and circumstances of its merge and discovery.
-
-> This whole rushed process is incredibly dissappointing & highly demotivational. I expect better.
-
-I’m sorry about that, but we’re talking about an incompatible change to `lib` that was merged after freeze without substantive review, and AFAICT only discovered by anyone else on release day because of a real‐world in‐tree breakage. Not reverting would have been committing to supporting the behaviour for the entirety of 25.05 and, if the consensus is against it, figuring out how to safely revert back the behaviour of a function that has AFAIK always behaved this way. If the release was not hours away, I would have preferred to wait much longer for feedback. FWIW, I did try to poll opinions in the development room on Matrix to get as much data about how people feel about the semantics and it did not seem like anyone thought `null` inputs should behave this way.
-
-I think the correct thing is probably something like `inherentPackage` and `unavailablePackage` stubs. `inherentPackage` can make sure you don’t try to look at its `outPath` too hard and `unavailablePackage` can prevent accidental use of interfaces that are just plain unsupported on a given system. Then we can decide whether we want to save `null` solely for the case of quickly overriding to drop a dependency that doesn’t need any feature flag logic, or whether we want to very gradually deprecate `null` as a build input entirely and tell people to pass an empty stub package for such cases.
-
-So – I know it’s absolutely not your fault that the change you proposed before the freeze was merged after it, and I do feel bad about how this went. But this happened hours before release and it looked like we were about to ship as stable a non‐release‐noted breaking change to a fundamental function that seemingly nobody other than the person merging it had really seen, that broke a pre‐existing in‐tree user, that was merged after the freeze, and that everyone present seemed to agree incorrect. That seemed to me a risk too big to take, even if, in the fullness of time, consensus decided that your change was the right direction to go in after all. I really am sorry and understand that it’s demotivating, but I guess all I can ask is how you think I should have handled the situation better?
+Yeah, added a bit of sleeping and some more peer listing for debugging purposes, and the test succeeds:
+```
+peer1: waiting for unit mycelium.service
+peer1: (finished: waiting for unit mycelium.service, in 0.03 seconds)
+peer2: waiting for unit mycelium.service
+peer2: (finished: waiting for unit mycelium.service, in 0.02 seconds)
+peer1: must succeed: mycelium peers list >&2
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Protocol | Socket            | Type   | Connection | Rx total | Tx total | Discovered | Last connection |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Tcp      | 192.168.1.12:9651 | Static | Alive      | 0.00 B   | 0.00 B   | 0s         | 0s              |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Quic     | 192.168.1.12:9651 | Static | Alive      | 0.00 B   | 0.00 B   | 0s         | 0s              |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1: (finished: must succeed: mycelium peers list >&2, in 0.02 seconds)
+peer2: must succeed: mycelium peers list >&2
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Protocol | Socket                          | Type               | Connection | Rx total | Tx total | Discovered | Last connection |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Tcp      | [::ffff:192.168.1.11]:44386     | Inbound            | Alive      | 0.00 B   | 0.00 B   | 0s         | 0s              |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Tcp      | [fe80::5054:ff:fe12:101%3]:9651 | LinkLocalDiscovery | Dead       | 0.00 B   | 0.00 B   | 0s         | Never connected |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2: (finished: must succeed: mycelium peers list >&2, in 0.03 seconds)
+peer1: must succeed: sleep 2
+peer1: (finished: must succeed: sleep 2, in 2.01 seconds)
+peer1: must succeed: mycelium peers list >&2
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Protocol | Socket            | Type   | Connection | Rx total | Tx total | Discovered | Last connection |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Tcp      | 192.168.1.12:9651 | Static | Alive      | 0.00 B   | 0.00 B   | 2s         | 2s              |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1 # | Quic     | 192.168.1.12:9651 | Static | Alive      | 0.00 B   | 0.00 B   | 2s         | 2s              |
+peer1 # +----------+-------------------+--------+------------+----------+----------+------------+-----------------+
+peer1: (finished: must succeed: mycelium peers list >&2, in 0.02 seconds)
+peer2: must succeed: mycelium peers list >&2
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Protocol | Socket                          | Type               | Connection | Rx total | Tx total | Discovered | Last connection |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Tcp      | [::ffff:192.168.1.11]:44386     | Inbound            | Alive      | 0.00 B   | 0.00 B   | 2s         | 2s              |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2 # | Tcp      | [fe80::5054:ff:fe12:101%3]:9651 | LinkLocalDiscovery | Dead       | 0.00 B   | 0.00 B   | 2s         | Never connected |
+peer2 # +----------+---------------------------------+--------------------+------------+----------+----------+------------+-----------------+
+peer2: (finished: must succeed: mycelium peers list >&2, in 0.02 seconds)
+peer1: must succeed: mycelium peers list | grep 192.168.1.12
+peer1: (finished: must succeed: mycelium peers list | grep 192.168.1.12, in 0.01 seconds)
+peer2: must succeed: mycelium peers list | grep 192.168.1.11
+peer2: (finished: must succeed: mycelium peers list | grep 192.168.1.11, in 0.01 seconds)
+peer1: must succeed: ping -c5 5b6:6776:fee0:c1f3:db00:b6a8:d013:d38f
+peer2 # [   14.563222] mycelium[918]: 2025-05-24T08:49:02.315900Z  INFO mycelium::peer_manager: Accepted new inbound quic peer remote=[::ffff:192.168.1.11]:9651
+peer1 # [   14.674478] mycelium[1000]: 2025-05-24T08:49:02.389093Z  INFO mycelium::router: Acquired route subnet=5b6:6776:fee0:c1f3::/64 peer="TCP 192.168.1.11:44386 <-> 192.168.1.12:9651"
+peer2 # [   14.564430] mycelium[918]: 2025-05-24T08:49:02.315930Z  INFO add_peer: mycelium::peer_manager: Added new peer peer.endpoint=Quic [::ffff:192.168.1.11]:9651
+peer2 # [   14.664769] mycelium[918]: 2025-05-24T08:49:02.417730Z  INFO mycelium::router: Acquired route subnet=538:f40f:1c51:9bd9::/64 peer="TCP [::ffff:192.168.1.12]:9651 <-> [::ffff:192.168.1.11]:44386"
+peer2 # [   15.184170] mycelium[918]: 2025-05-24T08:49:02.937087Z  INFO connect_peer: mycelium::peer_manager: Connected to new peer endpoint.proto=Tcp endpoint.address=[fe80::5054:ff:fe12:101%3]:9651
+peer1 # [   15.295158] mycelium[1000]: 2025-05-24T08:49:03.009832Z  INFO mycelium::peer_manager: Accepted new inbound peer
+peer1 # [   15.296633] mycelium[1000]: 2025-05-24T08:49:03.011353Z  INFO add_peer: mycelium::peer_manager: Added new peer peer.endpoint=Tcp [fe80::5054:ff:fe12:102%3]:56926
+peer1: (finished: must succeed: ping -c5 5b6:6776:fee0:c1f3:db00:b6a8:d013:d38f, in 4.03 seconds)
+peer2: must succeed: ping -c5 538:f40f:1c51:9bd9:9569:d3f6:d0a1:b2df
+peer2: (finished: must succeed: ping -c5 538:f40f:1c51:9bd9:9569:d3f6:d0a1:b2df, in 4.08 seconds)
+(finished: run the VM test script, in 23.26 seconds)
+test script finished in 23.33s
+cleanup
+kill machine (pid 11)
+qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/bin/python3.12)
+kill machine (pid 33)
+qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/bin/python3.12)
+kill vlan (pid 9)
+(finished: cleanup, in 0.01 seconds)
+```
+I guess we can restructure the test to try to pinging the IP first, be a bit more graceful, and then peek at the peer list, rather than immediately assuming we see the other node it in the peer list right after startup.

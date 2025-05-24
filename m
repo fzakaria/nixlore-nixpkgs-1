@@ -1,19 +1,33 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.rucio: init at 32.8.6
-Date: Sat, 24 May 2025 18:08:09 +0000
-Message-ID: <410379.rc2105896926@nixpkgs.nixlore.dev>
-In-Reply-To: <410379.patch.f05a1313c81d@nixpkgs.nixlore.dev>
-References: <410379@nixpkgs.nixlore.dev> <410379.patch.f05a1313c81d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mos: 3.4.1 -> 3.5.0
+Date: Sat, 24 May 2025 18:08:14 +0000
+Message-ID: <410520.c2906958597@nixpkgs.nixlore.dev>
+In-Reply-To: <410520@nixpkgs.nixlore.dev>
+References: <410520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410379#discussion_r2105896926
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410520#issuecomment-2906958597
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gfal2-python/default.nix b/pkgs/development/python-modules/gfal2-python/default.nix
+## `nixpkgs-review` result
 
-This gfal2-python update should be backported, as it fixes `python313Packages.gfal2-python`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@veprbl How do you feel about backporting this PR?
+Command: `nixpkgs-review pr 410520`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mos
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mos

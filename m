@@ -1,20 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] libapparmor: avoid generating __pycache__ in tests
-Date: Sat, 24 May 2025 10:44:04 +0000
-Message-ID: <410474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libapparmor: avoid generating __pycache__ in tests
+Date: Sat, 24 May 2025 10:44:05 +0000
+Message-ID: <410474.patch.d30c9ed4228e@nixpkgs.nixlore.dev>
+In-Reply-To: <410474@nixpkgs.nixlore.dev>
+References: <410474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410474/commits/d30c9ed4228eb6a3b3e1577fb2b4d4824a6fff59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #409081.
+Upstream PR: https://gitlab.com/apparmor/apparmor/-/merge_requests/1697
+Closes https://github.com/NixOS/nixpkgs/issues/409032
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+The upstream Make procedure spawns apparmor tests in a stripped environment.
+This results in pycache files that contain the actual current timestamp.
+Solution: Don't generate pyc files while running tests.
+`setup.py` will already correctly generate the `__pycache__`,
+respecting the reproducibility flags.
 
+(cherry picked from commit 6c085c8ead0779b20a55e6936c31607e62561e46)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410474
-base-commit: 920f28afc45c66253f740b7a08b96e2dae559313
+ pkgs/by-name/li/libapparmor/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
+index a0b305a85653..37f941e3dac6 100644
+--- a/pkgs/by-name/li/libapparmor/package.nix
++++ b/pkgs/by-name/li/libapparmor/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
++  fetchpatch2,
+   autoreconfHook,
+   autoconf-archive,
+   pkg-config,
+@@ -42,6 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+   sourceRoot = "${finalAttrs.src.name}/libraries/libapparmor";
+ 
++  patches = [
++    # avoid creating non-reproducible pycache in check phase
++    # https://gitlab.com/apparmor/apparmor/-/merge_requests/1697
++    # remove on next release
++    (fetchpatch2 {
++      url = "https://gitlab.com/apparmor/apparmor/-/commit/b50ee983522f0efb5920676db545ae25b2e8998d.patch";
++      hash = "sha256-AXl0osJHX4uUGppiOuHjpvlSRChqGyRCqv+8TYoLYMk=";
++      stripLen = 2;
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace swig/perl/Makefile.am \
+       --replace-fail install_vendor install_site

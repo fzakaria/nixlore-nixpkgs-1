@@ -1,15 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Sat, 24 May 2025 21:35:04 +0000
-Message-ID: <385143.c2907086964@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 22:44:15 +0000
+Message-ID: <385143.rc2105995042@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2907086964
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2105995042
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took me a while, but I finally got to handling the review. Hopefully this can land soon! :tada: (Though the current CI failure is something I've literally never seen, and I don't understand how any eval of my PR code could lead to a path with a trailing `/`… smells like a false positive but I'm not sure… and apparently the matrix chat agrees with me so I'll probably land while disregarding the failure if there are no objecting concerns in a reasonable amount of time)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -1,12 +1,84 @@
+> [...]
+> +    ${lib.concatMapStrings (
+> +      desyncId:
+> +      let
+> +        file = desyncFile desyncId;
+> +      in
+> +      ''
+> +
+> +        echo "Trying to upgrade ${file}"
+
+`file` is already shell-escaped thanks to `desyncFile`, so having it inside the quotes here might do some funky stuff.

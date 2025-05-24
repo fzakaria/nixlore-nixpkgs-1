@@ -1,48 +1,84 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendht: 3.2.0 -> 3.4.0
-Date: Sat, 24 May 2025 18:16:47 +0000
-Message-ID: <410596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendht: 3.2.0 -> 3.4.0
+Date: Sat, 24 May 2025 18:16:48 +0000
+Message-ID: <410596.patch.b8c8b5c847fb@nixpkgs.nixlore.dev>
+In-Reply-To: <410596@nixpkgs.nixlore.dev>
+References: <410596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410596/commits/b8c8b5c847fbedfb3825a3b292692c07e903ea78
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/savoirfairelinux/opendht/compare/5237f0a3b3eb8965f294de706ad73596569ae1dd...v3.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opendht/package.nix | 30 ++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410596
-base-commit: 886356e9f87a19221db51e90adb55599a1eb28e2
+diff --git a/pkgs/by-name/op/opendht/package.nix b/pkgs/by-name/op/opendht/package.nix
+index cecc8ee47b0b..eb6b2b8c5168 100644
+--- a/pkgs/by-name/op/opendht/package.nix
++++ b/pkgs/by-name/op/opendht/package.nix
+@@ -15,21 +15,32 @@
+   llhttp,
+   openssl,
+   fmt,
++  fetchpatch2,
++  nix-update-script,
+   enableProxyServerAndClient ? false,
+   enablePushNotifications ? false,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "opendht";
+-  version = "3.2.0-unstable-2025-01-05";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "savoirfairelinux";
+     repo = "opendht";
+-    rev = "5237f0a3b3eb8965f294de706ad73596569ae1dd";
+-    hash = "sha256-qErVKyZQR/asJ8qr0sRDaXZ8jUV7RaSLnJka5baWa7Q=";
++    tag = "v${version}";
++    hash = "sha256-WNN4aCZiJuz9CgEKIzFmy50HBj0ZL/d1uU7L518lPhk=";
+   };
+ 
++  patches = lib.optionals enableProxyServerAndClient [
++    # Remove this patch when switching to using shared llhttp
++    (fetchpatch2 {
++      url = "https://github.com/savoirfairelinux/opendht/commit/2bc46e9657c94adcce2479807a0a04c2f783bd4e.patch?full_index=1";
++      hash = "sha256-znft836nPx8uvfHm0fQE9h+l5G006Im6IJOrsmElx6w=";
++      revert = true;
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -61,13 +72,6 @@ stdenv.mkDerivation {
+       "-DOPENDHT_PUSH_NOTIFICATIONS=ON"
+     ];
+ 
+-  # https://github.com/savoirfairelinux/opendht/issues/612
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
+-      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
+-  '';
+-
+   outputs = [
+     "out"
+     "lib"
+@@ -75,6 +79,10 @@ stdenv.mkDerivation {
+     "man"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=v(.+)" ];
++  };
++
+   meta = with lib; {
+     description = "C++11 Kademlia distributed hash table implementation";
+     homepage = "https://github.com/savoirfairelinux/opendht";

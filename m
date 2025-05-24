@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2025-02-21 -> 9.0-2026-01-08
-Date: Wed, 14 May 2025 17:27:02 +0000
-Message-ID: <280181.c2881001925@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 21:45:48 +0000
+Message-ID: <280181.c2907113927@nixpkgs.nixlore.dev>
 In-Reply-To: <280181@nixpkgs.nixlore.dev>
 References: <280181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-2881001925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-2907113927
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ kicad-testing-small
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/da7mhp2lpqvkc5dijv944jwz1n3z9x40-kicad-testing-small-9.0-2025-05-14 \
+nix-store -r /nix/store/1ki4waw0rahfrvyp1l7kj89lgsymdwsw-kicad-testing-small-9.0-2025-05-24 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -62,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kicad-testing-small https://github.com/r-ryantm/nixpkgs/archive/9a1b7fa29d3594ad2860a9d1b4a1512183a3c2bc.tar.gz
+nix-build -A kicad-testing-small https://github.com/r-ryantm/nixpkgs/archive/3cbc6e82553e9c8f8e3d37d4500616ff8175fc18.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/9a1b7fa29d3594ad2860a9d1b4a1512183a3c2bc#kicad-testing-small
+nix build github:r-ryantm/nixpkgs/3cbc6e82553e9c8f8e3d37d4500616ff8175fc18#kicad-testing-small
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/da7mhp2lpqvkc5dijv944jwz1n3z9x40-kicad-testing-small-9.0-2025-05-14
-ls -la /nix/store/da7mhp2lpqvkc5dijv944jwz1n3z9x40-kicad-testing-small-9.0-2025-05-14/bin
+ls -la /nix/store/1ki4waw0rahfrvyp1l7kj89lgsymdwsw-kicad-testing-small-9.0-2025-05-24
+ls -la /nix/store/1ki4waw0rahfrvyp1l7kj89lgsymdwsw-kicad-testing-small-9.0-2025-05-24/bin
 ```
 ---
 

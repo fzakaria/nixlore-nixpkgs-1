@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomisc: 17.7.3 -> 17.7.7
-Date: Sat, 24 May 2025 08:58:06 +0000
-Message-ID: <403843.merged.1748077086@nixpkgs.nixlore.dev>
-In-Reply-To: <403843@nixpkgs.nixlore.dev>
-References: <403843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] anki: add withAddons
+Date: Sat, 24 May 2025 08:59:43 +0000
+Message-ID: <404045.rc2105764335@nixpkgs.nixlore.dev>
+In-Reply-To: <404045.patch.e9216c0d4cec@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev> <404045.patch.e9216c0d4cec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403843
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2105764335
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6265a58c76d1a9f9b8aca322e59d0dfc00cf061.
+> diff --git a/pkgs/games/anki/addons/default.nix b/pkgs/games/anki/addons/default.nix
+
+I can see this file becoming harder to read as more addons are added. I suggest splitting each addon to a separate directory and making a scope out of that (see [here](https://github.com/eljamm/nixpkgs/commit/597eda44df1ce84786a26a51955fbdcb7c28b755)).
+
+This will also make it easier to distinguish between addon inputs (vs having one big input list) and would be better for overriding a single addon's inputs, if needed.

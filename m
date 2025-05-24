@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python313Packages.py-synologydsm-api: 2.7.1 -> 2.7.2
-Date: Sat, 24 May 2025 00:11:03 +0000
-Message-ID: <410354.patch.ae1a9fd15dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python313Packages.pylamarzocco: 2.0.3 -> 2.0.4
+Date: Sat, 24 May 2025 00:11:04 +0000
+Message-ID: <410354.patch.7d7e1dd5a3e9@nixpkgs.nixlore.dev>
 In-Reply-To: <410354@nixpkgs.nixlore.dev>
 References: <410354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410354/commits/ae1a9fd15dabcf9f226fc95374a7d6099fe8fb7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410354/commits/7d7e1dd5a3e911498e5ef680e975edb497326855
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.2
+https://github.com/zweckj/pylamarzocco/releases/tag/v2.0.4
 ---
- .../development/python-modules/py-synologydsm-api/default.nix | 4 ++--
+ pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-index db4d5cbca45f..e6a202f12159 100644
---- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
-+++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index db12c570a113..7440a43e76db 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "py-synologydsm-api";
--  version = "2.7.1";
-+  version = "2.7.2";
+   pname = "pylamarzocco";
+-  version = "2.0.3";
++  version = "2.0.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mib1185";
-     repo = "py-synologydsm-api";
+   disabled = pythonOlder "3.12";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "zweckj";
+     repo = "pylamarzocco";
      tag = "v${version}";
--    hash = "sha256-Wra0H43eS6kVamavR1lUeonqSIz/BAJBlhoWshDDhZ0=";
-+    hash = "sha256-I9Ew3rBmgG+FuT66e8VgMa0WzAwr+ng5R8uYMzSyYyg=";
+-    hash = "sha256-zQbE+GMXwmdUSOd4xqgiC2QENFdLvcUS3JLKTz4rq8s=";
++    hash = "sha256-ING00Xz+ipEnwX+u4M6upN5aYX2JrKZS/ho6b72QyFw=";
    };
  
    build-system = [ setuptools ];

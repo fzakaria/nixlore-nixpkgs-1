@@ -1,122 +1,90 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/prowlarr: use DynamicUser again, configure bind mount for custom dataDirs
-Date: Sat, 24 May 2025 14:00:00 +0000
-Message-ID: <410531.patch.97557de1e29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/prowlarr: add subtest for dataDir migration
+Date: Sat, 24 May 2025 14:00:01 +0000
+Message-ID: <410531.patch.71d5f0f591c7@nixpkgs.nixlore.dev>
 In-Reply-To: <410531@nixpkgs.nixlore.dev>
 References: <410531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410531/commits/97557de1e29d0ee88e15b1536eaf59d6e212b0d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410531/commits/71d5f0f591c7ec68d2ca476aee4f57039cf51fd6
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/misc/servarr/prowlarr.nix        | 58 ++++++++-----------
- 1 file changed, 23 insertions(+), 35 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/prowlarr.nix  | 44 +++++++++++++++++++++++++++------------
+ 2 files changed, 32 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/misc/servarr/prowlarr.nix b/nixos/modules/services/misc/servarr/prowlarr.nix
-index b8d93bd6e8a4..9682df2b161f 100644
---- a/nixos/modules/services/misc/servarr/prowlarr.nix
-+++ b/nixos/modules/services/misc/servarr/prowlarr.nix
-@@ -7,6 +7,7 @@
- let
-   cfg = config.services.prowlarr;
-   servarr = import ./settings-options.nix { inherit lib pkgs; };
-+  isCustomDataDir = cfg.dataDir != "/var/lib/prowlarr";
- in
- {
-   options = {
-@@ -16,7 +17,12 @@ in
-       dataDir = lib.mkOption {
-         type = lib.types.str;
-         default = "/var/lib/prowlarr";
--        description = "The directory where Prowlarr stores its data files.";
-+        description = ''
-+          The directory where Prowlarr stores its data files.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 933eaab3b0a9..c03ed4767c77 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1125,7 +1125,7 @@ in
+   prosody = handleTest ./xmpp/prosody.nix { };
+   prosody-mysql = handleTest ./xmpp/prosody-mysql.nix { };
+   proxy = handleTest ./proxy.nix { };
+-  prowlarr = handleTest ./prowlarr.nix { };
++  prowlarr = runTest ./prowlarr.nix;
+   pt2-clone = handleTest ./pt2-clone.nix { };
+   pykms = handleTest ./pykms.nix { };
+   public-inbox = handleTest ./public-inbox.nix { };
+diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+index 859ce58b3b1b..c03475df0423 100644
+--- a/nixos/tests/prowlarr.nix
++++ b/nixos/tests/prowlarr.nix
+@@ -1,22 +1,40 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
++{ lib, config, ... }:
+ 
+-  {
+-    name = "prowlarr";
+-    meta.maintainers = with lib.maintainers; [ ];
++{
++  name = "prowlarr";
++  meta.maintainers = with lib.maintainers; [ ];
+ 
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.prowlarr.enable = true;
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.prowlarr.enable = true;
++      specialisation.customDataDir = {
++        inheritParentConfig = true;
++        configuration.services.prowlarr.dataDir = "/srv/prowlarr";
+       };
++    };
+ 
+-    testScript = ''
++  testScript = ''
++    def verify_prowlarr_works():
+       machine.wait_for_unit("prowlarr.service")
+       machine.wait_for_open_port(9696)
+       response = machine.succeed("curl --fail http://localhost:9696/")
+       assert '<title>Prowlarr</title>' in response, "Login page didn't load successfully"
+       machine.succeed("[ -d /var/lib/prowlarr ]")
+-    '';
+-  }
+-)
 +
-+          Note: A bind mount will be used to mount the directory at the expected location
-+          if a different value than `/var/lib/prowlarr` is used.
-+        '';
-       };
- 
-       package = lib.mkPackageOption pkgs "prowlarr" { };
-@@ -30,22 +36,6 @@ in
-       settings = servarr.mkServarrSettingsOptions "prowlarr" 9696;
- 
-       environmentFiles = servarr.mkServarrEnvironmentFiles "prowlarr";
--
--      user = lib.mkOption {
--        type = lib.types.str;
--        default = "prowlarr";
--        description = ''
--          User account under which Prowlarr runs.
--        '';
--      };
--
--      group = lib.mkOption {
--        type = lib.types.str;
--        default = "prowlarr";
--        description = ''
--          Group under which Prowlarr runs.
--        '';
--      };
-     };
-   };
- 
-@@ -55,38 +45,36 @@ in
-         description = "Prowlarr";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
--        environment = servarr.mkServarrSettingsEnvVars "PROWLARR" cfg.settings;
-+        environment = servarr.mkServarrSettingsEnvVars "PROWLARR" cfg.settings // {
-+          HOME = "/var/empty";
-+        };
- 
-         serviceConfig = {
-           Type = "simple";
--          User = cfg.user;
--          Group = cfg.group;
-+          DynamicUser = true;
-+          StateDirectory = "prowlarr";
-           EnvironmentFile = cfg.environmentFiles;
--          ExecStart = "${lib.getExe cfg.package} -nobrowser -data='${cfg.dataDir}'";
-+          ExecStart = "${lib.getExe cfg.package} -nobrowser -data=/var/lib/prowlarr";
-           Restart = "on-failure";
-         };
-       };
- 
--      tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = {
--        inherit (cfg) user group;
-+      tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = lib.mkIf isCustomDataDir {
-+        user = "root";
-+        group = "root";
-         mode = "0700";
-       };
--    };
--
--    networking.firewall = lib.mkIf cfg.openFirewall {
--      allowedTCPPorts = [ cfg.settings.server.port ];
--    };
- 
--    users.users = lib.mkIf (cfg.user == "prowlarr") {
--      prowlarr = {
--        isSystemUser = true;
--        group = cfg.group;
--        home = cfg.dataDir;
-+      mounts = lib.optional isCustomDataDir {
-+        what = cfg.dataDir;
-+        where = "/var/lib/private/prowlarr";
-+        options = "bind";
-+        wantedBy = [ "local-fs.target" ];
-       };
-     };
- 
--    users.groups = lib.mkIf (cfg.group == "prowlarr") {
--      prowlarr = { };
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.settings.server.port ];
-     };
-   };
- }
++    with subtest("Prowlarr starts and responds to requests"):
++      verify_prowlarr_works()
++
++    with subtest("Prowlarr data directory migration works"):
++      machine.systemctl("stop prowlarr.service")
++      machine.succeed("mkdir -p /tmp/prowlarr-migration")
++      machine.succeed("mv /var/lib/prowlarr/* /tmp/prowlarr-migration")
++      machine.succeed("${config.nodes.machine.system.build.toplevel}/specialisation/customDataDir/bin/switch-to-configuration test")
++      machine.wait_for_unit("var-lib-private-prowlarr.mount")
++      machine.succeed("mv /tmp/prowlarr-migration/* /var/lib/prowlarr")
++      machine.systemctl("restart prowlarr.service")
++      # Check that we're using a bind mount when using a non-default dataDir
++      machine.succeed("findmnt /var/lib/private/prowlarr | grep /srv/prowlarr")
++      verify_prowlarr_works()
++  '';
++}

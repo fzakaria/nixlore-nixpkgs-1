@@ -1,19 +1,20 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superfile: 1.2.1 -> 1.3.1
-Date: Sat, 24 May 2025 00:55:52 +0000
-Message-ID: <410196.r2865969761@nixpkgs.nixlore.dev>
-In-Reply-To: <410196@nixpkgs.nixlore.dev>
-References: <410196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] sing-box: clean up
+Date: Sat, 24 May 2025 00:56:22 +0000
+Message-ID: <410175.c2906187643@nixpkgs.nixlore.dev>
+In-Reply-To: <410175@nixpkgs.nixlore.dev>
+References: <410175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410196#pullrequestreview-2865969761
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410175#issuecomment-2906187643
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just FYI, it would be good to use `-x` when backporting commits.
 
-Stil works on `x86_64-linux`
+- It is possible to find out which commit is backported by just checking git log.
+- Some CI checks will run if `-x` is used.
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Her is the [doc](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes).

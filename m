@@ -1,27 +1,27 @@
-From: "LaPingvino" <LaPingvino@users.noreply.github.com>
+From: "KneeCapStealer" <KneeCapStealer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
-Date: Sat, 24 May 2025 00:13:27 +0000
-Message-ID: <410265.rc2105540786@nixpkgs.nixlore.dev>
-In-Reply-To: <410265.rc2105470044@nixpkgs.nixlore.dev>
-References: <410265@nixpkgs.nixlore.dev> <410265.rc2105470044@nixpkgs.nixlore.dev>
+Subject: Re: Corectrl can't find necesarry programs, I think it might be a spelling error in it's package script
+Date: Sat, 24 May 2025 00:14:53 +0000
+Message-ID: <410256.c2906075333@nixpkgs.nixlore.dev>
+In-Reply-To: <410256@nixpkgs.nixlore.dev>
+References: <410256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#discussion_r2105540786
-X-GitHub-Login: LaPingvino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410256#issuecomment-2906075333
+X-GitHub-Login: KneeCapStealer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolt-workbench/package.nix b/pkgs/by-name/do/dolt-workbench/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ];
-> +
-> +  # vscode likes to kill the parent so that the
-> +  # gui application isn't attached to the terminal session
-> +  dieWithParent = false;
-> +
-> +  extraPkgs =
-> +    pkgs: [
+I made a fork, and fixed the typo. It does fix the errors with vulkan and glxinfo, but it still doesn't work...
+I still get the following error messages: 
+```
+[24-05-25 02:10:38.358][I] Ignoring QT_STYLE_OVERRIDE environment variable.
+[24-05-25 02:10:38.369][I] No translation found for locale en_DK
+[24-05-25 02:10:38.369][I] Using en_EN translation.
+[24-05-25 02:10:38.739][W] Cannot start helper
+[24-05-25 02:10:38.739][W] Initialization failed
+[24-05-25 02:10:38.739][W] Exiting...
+```
+What to do?
 
-Turns out this change broke stuff, so brought this pkgs: back in.
+Edit: The package was compiled by running `nix run nixpkgs#nixpkgs-review -- rev HEAD`, and then `corectrl` in terminal

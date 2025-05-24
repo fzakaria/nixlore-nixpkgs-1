@@ -1,31 +1,17 @@
-From: "Lena Fuhrimann" <6780471+cloudlena@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove 1000101 from blockbook maintainers
-Date: Sat, 24 May 2025 10:21:05 +0000
-Message-ID: <410469.patch.6a07e51fe19c@nixpkgs.nixlore.dev>
-In-Reply-To: <410469@nixpkgs.nixlore.dev>
-References: <410469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] plasma5Packages.kinfocenter: fix with `--inherit-argv0`
+Date: Sat, 24 May 2025 10:21:08 +0000
+Message-ID: <410245.c2906754721@nixpkgs.nixlore.dev>
+In-Reply-To: <410245@nixpkgs.nixlore.dev>
+References: <410245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410469/commits/6a07e51fe19c8927e91e701b2f146ffa32ccf3d7
-X-GitHub-Login: cloudlena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410245#issuecomment-2906754721
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per their wish in https://github.com/NixOS/nixpkgs/pull/410469#issuecomment-2908132051
----
- pkgs/by-name/bl/blockbook/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> We're dropping Plasma 5 in days.
 
-diff --git a/pkgs/by-name/bl/blockbook/package.nix b/pkgs/by-name/bl/blockbook/package.nix
-index a2d908df991e..43f5bacc0f42 100644
---- a/pkgs/by-name/bl/blockbook/package.nix
-+++ b/pkgs/by-name/bl/blockbook/package.nix
-@@ -82,7 +82,6 @@ buildGoModule rec {
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [
-       mmahut
--      _1000101
-     ];
-     platforms = platforms.unix;
-     mainProgram = "blockbook";
+Oh, I didn't know that.  In that case: Can this be applied to 25.05 stable, where plasma5 is about to exist for the rest of the year?

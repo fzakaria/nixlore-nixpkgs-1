@@ -1,51 +1,22 @@
-From: "DashieTM" <fabio.lenherr@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremor-language-server: 0.12.4 -> 0.13.0-rc.11
-Date: Sat, 24 May 2025 13:00:17 +0000
-Message-ID: <410506.patch.d3f538587bdc@nixpkgs.nixlore.dev>
-In-Reply-To: <410506@nixpkgs.nixlore.dev>
-References: <410506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quaternion-qt5: remove
+Date: Sat, 24 May 2025 13:01:20 +0000
+Message-ID: <410503.rc2105811123@nixpkgs.nixlore.dev>
+In-Reply-To: <410503.patch.13be7c056b7e@nixpkgs.nixlore.dev>
+References: <410503@nixpkgs.nixlore.dev> <410503.patch.13be7c056b7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410506/commits/d3f538587bdcd76efd9c13640aa3d80b0111b59a
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410503#discussion_r2105811123
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tremor-rs/ls.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1932,9 +1932,7 @@ with pkgs;
+>      charles5
+>      ;
+>  
+> -  quaternion-qt5 =
 
-diff --git a/pkgs/tools/misc/tremor-rs/ls.nix b/pkgs/tools/misc/tremor-rs/ls.nix
-index 88f0db427d56..d53b9a85eec1 100644
---- a/pkgs/tools/misc/tremor-rs/ls.nix
-+++ b/pkgs/tools/misc/tremor-rs/ls.nix
-@@ -3,22 +3,23 @@
-   rustPlatform,
-   fetchFromGitHub,
- }:
--
- rustPlatform.buildRustPackage rec {
-   pname = "tremor-language-server";
--  version = "0.12.4";
-+  version = "0.13.0-rc.11";
- 
-   src = fetchFromGitHub {
-     owner = "tremor-rs";
-     repo = "tremor-language-server";
-     rev = "v${version}";
--    sha256 = "sha256-odYhpb3FkbIF1dc2DSpz3Lg+r39lhDKml9KGmbqJAtA=";
-+    sha256 = "sha256-gooHNSBEcqyTMOSBG7T01kSdCWKK98dbE8+nuwvQkS0=";
-   };
- 
--  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+  ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Hl0TY/xZaDybYjrGiRftZhFx8dns+ONuNcxzl8lBUMM=";
-+  cargoHash = "sha256-tMs5DRuWuMXIpj5YU4bR4mAlzv7nWycmzDOqMuihj7M=";
- 
-   meta = with lib; {
-     description = "Tremor Language Server (Trill)";
+Please add a notice in `pkgs/top-level/aliases.nix`, not here

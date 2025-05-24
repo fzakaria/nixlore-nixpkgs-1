@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] matrix-media-repo: 1.3.7 -> 1.3.8
-Date: Sat, 24 May 2025 08:21:32 +0000
-Message-ID: <400645.merged.1748074892@nixpkgs.nixlore.dev>
-In-Reply-To: <400645@nixpkgs.nixlore.dev>
-References: <400645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: stop passing --with-ld when cross compiling
+Date: Sat, 24 May 2025 21:55:22 +0000
+Message-ID: <400734.c2907138412@nixpkgs.nixlore.dev>
+In-Reply-To: <400734@nixpkgs.nixlore.dev>
+References: <400734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400645
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400734#issuecomment-2907138412
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5c19e3500298d0f83a876dbcab12df901eb9bdd8.
+Bisect says ac2c00e10fe959190bfba685e9615527ef3c12f5 `gcc: stop passing --with-ld when cross compiling` broke `bear` test in `staging` as:
+
+```
+$ nix build --no-link -f. -L bear
+...
+bear> The following tests FAILED:
+bear>     1 - bear::func_test (Failed)
+```

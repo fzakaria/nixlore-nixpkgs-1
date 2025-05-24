@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
-Date: Sat, 24 May 2025 12:29:47 +0000
-Message-ID: <410204.c2906808157@nixpkgs.nixlore.dev>
-In-Reply-To: <410204@nixpkgs.nixlore.dev>
-References: <410204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelorama: Unpin godot version
+Date: Sat, 24 May 2025 12:31:03 +0000
+Message-ID: <410497.c2906808663@nixpkgs.nixlore.dev>
+In-Reply-To: <410497@nixpkgs.nixlore.dev>
+References: <410497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#issuecomment-2906808157
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410497#issuecomment-2906808663
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl would this mean holding onto a 2.nix as well?
+For context, godot was pinned in 6a765878abb0d42631f56f324746eec859fcf296 (#387031). But, I suspect, this is no longer necessary since #394847.

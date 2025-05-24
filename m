@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] rke2: update to latest versions
-Date: Sat, 24 May 2025 08:34:42 +0000
-Message-ID: <404357.merged.1748075682@nixpkgs.nixlore.dev>
-In-Reply-To: <404357@nixpkgs.nixlore.dev>
-References: <404357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andcli: init at 2.1.3
+Date: Sat, 24 May 2025 08:54:36 +0000
+Message-ID: <404465.c2906645527@nixpkgs.nixlore.dev>
+In-Reply-To: <404465@nixpkgs.nixlore.dev>
+References: <404465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404357
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465#issuecomment-2906645527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f94b0302bc04c8377f39b988d467411452985a96.
+Successfully created backport PR for `release-25.05`:
+- #410447

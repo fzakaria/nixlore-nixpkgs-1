@@ -1,35 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.10.2 -> 0.11.3
-Date: Sat, 24 May 2025 00:52:33 +0000
-Message-ID: <409206.c2906170895@nixpkgs.nixlore.dev>
-In-Reply-To: <409206@nixpkgs.nixlore.dev>
-References: <409206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rl2511: update allowVariants entry
+Date: Sat, 24 May 2025 00:53:08 +0000
+Message-ID: <409484.rc2105602637@nixpkgs.nixlore.dev>
+In-Reply-To: <409484.rc2104676343@nixpkgs.nixlore.dev>
+References: <409484@nixpkgs.nixlore.dev> <409484.rc2104676343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409206#issuecomment-2906170895
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409484#discussion_r2105602637
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -3,7 +3,7 @@
+>  ## Highlights {#sec-nixpkgs-release-25.11-highlights}
+> 
+> -- Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc.
+> +- Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc. This option will be removed in a future release.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409206`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :x: 1 package failed to build:
-
-- nexusmods-app
-
-  :white_check_mark: 2 packages built:
-
-- nexusmods-app-unfree
-- nixpkgs-manual
+#410359

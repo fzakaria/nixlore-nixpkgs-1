@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] parabolic: patch executable paths
-Date: Sat, 24 May 2025 17:29:37 +0000
-Message-ID: <410484.merged.1748107777@nixpkgs.nixlore.dev>
-In-Reply-To: <410484@nixpkgs.nixlore.dev>
-References: <410484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: ueberzug -> ueberzugpp
+Date: Sat, 24 May 2025 17:31:13 +0000
+Message-ID: <410527.c2906943769@nixpkgs.nixlore.dev>
+In-Reply-To: <410527@nixpkgs.nixlore.dev>
+References: <410527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410484
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410527#issuecomment-2906943769
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as afd196b21de4a8986ed9c4014a5d9c653417192d.
+> So it doesn't work with ueberzugpp as well?
+
+Yeah

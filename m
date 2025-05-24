@@ -1,16 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "palumbou" <palumbou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: Add openusd plugin
-Date: Sat, 24 May 2025 00:54:43 +0000
-Message-ID: <407347.c2906179227@nixpkgs.nixlore.dev>
-In-Reply-To: <407347@nixpkgs.nixlore.dev>
-References: <407347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] catppuccin-plymouth: fix variant selection
+Date: Sat, 24 May 2025 06:39:54 +0000
+Message-ID: <407409.c2906509727@nixpkgs.nixlore.dev>
+In-Reply-To: <407409@nixpkgs.nixlore.dev>
+References: <407409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347#issuecomment-2906179227
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407409#issuecomment-2906509727
+X-GitHub-Login: palumbou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
-* https://github.com/NixOS/nixpkgs/pull/410361
+@Prince213 and @Aleksanaa thanks!
+Have a nice day!

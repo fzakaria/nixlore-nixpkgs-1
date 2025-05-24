@@ -1,26 +1,30 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-whoami: init at 0.0.46
-Date: Sat, 24 May 2025 17:55:44 +0000
-Message-ID: <409713.c2906953666@nixpkgs.nixlore.dev>
-In-Reply-To: <409713@nixpkgs.nixlore.dev>
-References: <409713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-outdated: init at 0.4.1
+Date: Sat, 24 May 2025 17:58:50 +0000
+Message-ID: <409712.rc2105895561@nixpkgs.nixlore.dev>
+In-Reply-To: <409712.patch.359a33fc3220@nixpkgs.nixlore.dev>
+References: <409712@nixpkgs.nixlore.dev> <409712.patch.359a33fc3220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409713#issuecomment-2906953666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409712#discussion_r2105895561
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ku/kubectl-outdated/package.nix b/pkgs/by-name/ku/kubectl-outdated/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "kubectl-outdated";
+> +  version = "0.4.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "replicatedhq";
+> +    repo = "outdated";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-01rQAGSoAD/lMHSth4FvYXnvpW2zyXGQNKq70HQKPFU=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409713`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kubectl-whoami
+```suggestion
+    tag = "v${version}";
+    hash = "sha256-01rQAGSoAD/lMHSth4FvYXnvpW2zyXGQNKq70HQKPFU=";
+```

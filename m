@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-tauri: 2.4.1 -> 2.5.0
-Date: Sat, 24 May 2025 08:18:41 +0000
-Message-ID: <401601.c2906620628@nixpkgs.nixlore.dev>
-In-Reply-To: <401601@nixpkgs.nixlore.dev>
-References: <401601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
+Date: Sat, 24 May 2025 10:51:13 +0000
+Message-ID: <401798.c2906768729@nixpkgs.nixlore.dev>
+In-Reply-To: <401798@nixpkgs.nixlore.dev>
+References: <401798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401601#issuecomment-2906620628
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#issuecomment-2906768729
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 25.05 released and 24.11 on its way out, do we still need this backport?
+> If they're already working on the new release it is probably fine to wait.
+
+The release is out! I've changed the version of the packages.

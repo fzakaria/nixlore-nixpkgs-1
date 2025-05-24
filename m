@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.versatile_thermostat: 7.3.0 -> 7.3.1
-Date: Sat, 24 May 2025 15:34:46 +0000
-Message-ID: <410394.merged.1748100886@nixpkgs.nixlore.dev>
-In-Reply-To: <410394@nixpkgs.nixlore.dev>
-References: <410394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.4.6.* -> 6.4.10.*
+Date: Sat, 24 May 2025 15:44:18 +0000
+Message-ID: <410244.r2866367951@nixpkgs.nixlore.dev>
+In-Reply-To: <410244@nixpkgs.nixlore.dev>
+References: <410244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410394
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410244#pullrequestreview-2866367951
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b897b6fca3a29b2b6c6b13e1d153bdb36d4151ca.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

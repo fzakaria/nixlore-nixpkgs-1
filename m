@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyrender: use llvmpipeHook
-Date: Sat, 24 May 2025 18:20:13 +0000
-Message-ID: <409603.rc2105898918@nixpkgs.nixlore.dev>
-In-Reply-To: <409603.rc2105368694@nixpkgs.nixlore.dev>
-References: <409603@nixpkgs.nixlore.dev> <409603.rc2105368694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.nltk: add data(Dir) passthru, run tests
+Date: Sat, 24 May 2025 19:33:46 +0000
+Message-ID: <409680.c2906990531@nixpkgs.nixlore.dev>
+In-Reply-To: <409680@nixpkgs.nixlore.dev>
+References: <409680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409603#discussion_r2105898918
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409680#issuecomment-2906990531
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrender/default.nix b/pkgs/development/python-modules/pyrender/default.nix
-> @@ -77,10 +79,16 @@ buildPythonPackage rec {
-> [...]
->    env.PYOPENGL_PLATFORM = "egl"; # enables headless rendering during check
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs =
-> +    [
-> +      pytestCheckHook
-> +    ]
-> +    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-
-:+1:
+This looks good to me, planing to merge in 24h or so.

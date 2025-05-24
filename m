@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avbroot: 3.16.0 -> 3.16.1
-Date: Sat, 24 May 2025 09:16:23 +0000
-Message-ID: <410454.patch.64ffb46946db@nixpkgs.nixlore.dev>
-In-Reply-To: <410454@nixpkgs.nixlore.dev>
-References: <410454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_OWNERS:_add_more_standard_environment=E2=80=93relat?= =?utf-8?q?ed_libraries?=
+Date: Sat, 24 May 2025 09:21:20 +0000
+Message-ID: <410455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410454/commits/64ffb46946dbc7546089deda30b3ee97d7a22f73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410455
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avbroot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think it makes sense for the `stdenv` team to handle review of changes to these libraries that have substantial effects on the things in their scope, like the semantics of `stdenv.mkDerivation`, override interfaces, `meta` handling, and so on. This is already how `lib/systems/` is handled, and it makes sense to me to extend it.
 
-diff --git a/pkgs/by-name/av/avbroot/package.nix b/pkgs/by-name/av/avbroot/package.nix
-index 049185a3a2d8..e487dceae5b8 100644
---- a/pkgs/by-name/av/avbroot/package.nix
-+++ b/pkgs/by-name/av/avbroot/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "avbroot";
--  version = "3.16.0";
-+  version = "3.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "chenxiaolong";
-     repo = "avbroot";
-     tag = "v${version}";
--    hash = "sha256-9tHDkKzqEynHsdzKGL0Ten2FccsqLOsKFBxqeisGGAU=";
-+    hash = "sha256-LasI6DmTQ7gOYyE7k5Aj22OtZnnD4hYbm0KDwVdqBRw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-GGqrxnFkmzFtoi9Tl5QcbZJwa7ZWYexF205nrxZ+57Q=";
-+  cargoHash = "sha256-BfOmfosBZp/7EhbqHDiBUE3wUx5dcFdQw/i0adtUFko=";
- 
-   nativeBuildInputs = [
-     pkg-config
+This would hopefully have helped avoid situations like <https://github.com/NixOS/nixpkgs/pull/403678> and <https://github.com/NixOS/nixpkgs/pull/410179>, where the `stdenv` team was unaware of the original change for weeks.
+
+---
+
+cc @NixOS/stdenv
+
+cc @infinisil @hsjobeki as existing owners.
+
+cc @alyssais @Ericson2314 for confirmation of whether they’re okay having their line copied for these additional files.
+
+cc @adisbladis – I hope this will do at least a little to help with the procedural issues that led to this unfortunate situation. I know you have done a lot of work on `check-meta.nix`, so perhaps you’d be interested in also being an owner of `lib/meta.nix` and possibly some of other these files as well? I didn’t want to add you without asking, though.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410455
+base-commit: 5e7e14d395a19c244ea8f1a779f91f5206df6123

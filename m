@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hashcube-dev" <hashcube-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-webapps: init at 1.0.2
-Date: Fri, 23 May 2025 23:05:47 +0000
-Message-ID: <408513.c2905997440@nixpkgs.nixlore.dev>
-In-Reply-To: <408513@nixpkgs.nixlore.dev>
-References: <408513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.1.3 -> 1.1.4
+Date: Sat, 24 May 2025 03:37:18 +0000
+Message-ID: <408531.r2866062709@nixpkgs.nixlore.dev>
+In-Reply-To: <408531@nixpkgs.nixlore.dev>
+References: <408531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408513#issuecomment-2905997440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408531#pullrequestreview-2866062709
+X-GitHub-Login: hashcube-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #410339
+Approved.
+
+Reviewed-by: hashcube-dev <hashcube-dev@users.noreply.github.com>

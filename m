@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: Fix missing pre/post hooks everywhere
-Date: Sat, 24 May 2025 13:32:53 +0000
-Message-ID: <318737.r2866307515@nixpkgs.nixlore.dev>
-In-Reply-To: <318737@nixpkgs.nixlore.dev>
-References: <318737@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 22:11:36 +0000
+Message-ID: <318737.rc2105975551@nixpkgs.nixlore.dev>
+In-Reply-To: <318737.rc2105820459@nixpkgs.nixlore.dev>
+References: <318737@nixpkgs.nixlore.dev> <318737.rc2105820459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318737#pullrequestreview-2866307515
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318737#discussion_r2105975551
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+> @@ -38,7 +38,11 @@ let
+> [...]
+>      doCheck = false;
+>      patchPhase = ''
+> +      runHook prePatch
+> +
+>        sed -i 's/Hello, world!/Hello, Nix!/g' src/hello.c
+> +
+> +      runHook postPatch
+>      '';
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Done.

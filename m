@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] pcsx2: use cubeb from nixpkgs
-Date: Sat, 24 May 2025 21:52:35 +0000
-Message-ID: <410640.patch.9d9fc4258d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] duckstation: use cubeb from nixpkgs
+Date: Sat, 24 May 2025 21:52:36 +0000
+Message-ID: <410640.patch.709d5b4e5c35@nixpkgs.nixlore.dev>
 In-Reply-To: <410640@nixpkgs.nixlore.dev>
 References: <410640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410640/commits/9d9fc4258d0816251396b747ed7be126c01d507a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410640/commits/709d5b4e5c3554764aea4cb01dbb3f1f305e0974
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,125 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/pc/pcsx2/package.nix             | 27 ++++++++++++-----
- .../pc/pcsx2/remove-cubeb-vendor.patch        | 29 +++++++++++++++++++
- 2 files changed, 48 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
+ pkgs/by-name/du/duckstation/package.nix       | 19 +++++-------
+ .../du/duckstation/remove-cubeb-vendor.patch  | 29 +++++++++++++++++++
+ pkgs/by-name/du/duckstation/sources.nix       | 12 ++++++++
+ 3 files changed, 49 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/du/duckstation/remove-cubeb-vendor.patch
 
-diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
-index 9aaf2bbedb34..e8375dc46f57 100644
---- a/pkgs/by-name/pc/pcsx2/package.nix
-+++ b/pkgs/by-name/pc/pcsx2/package.nix
-@@ -25,6 +25,7 @@
-   wayland,
-   zip,
-   zstd,
-+  fetchpatch,
+diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
+index 7f5705a5bd7c..e4c39a397c6a 100644
+--- a/pkgs/by-name/du/duckstation/package.nix
++++ b/pkgs/by-name/du/duckstation/package.nix
+@@ -6,9 +6,7 @@
+   callPackage,
+   cmake,
+   cpuinfo,
+-  cubeb,
+   curl,
+-  discord-rpc,
+   extra-cmake-modules,
+   libXrandr,
+   libbacktrace,
+@@ -42,6 +40,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     ./002-hardcode-vars.diff
+     # Fix NEON intrinsics usage
+     ./003-fix-NEON-intrinsics.patch
++    ./remove-cubeb-vendor.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -57,6 +56,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     cpuinfo
++    sources.cubeb
+     curl
+     libXrandr
+     libbacktrace
+@@ -70,7 +70,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     sources.soundtouch-patched
+     sources.spirv-cross-patched
+     wayland
+-  ] ++ cubeb.passthru.backendLibs;
++  ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_TESTS" true)
+@@ -115,14 +115,11 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+ 
+   qtWrapperArgs =
+     let
+-      libPath = lib.makeLibraryPath (
+-        [
+-          sources.shaderc-patched
+-          sources.spirv-cross-patched
+-          vulkan-loader
+-        ]
+-        ++ cubeb.passthru.backendLibs
+-      );
++      libPath = lib.makeLibraryPath ([
++        sources.shaderc-patched
++        sources.spirv-cross-patched
++        vulkan-loader
++      ]);
+     in
+     [
+       "--prefix LD_LIBRARY_PATH : ${libPath}"
+diff --git a/pkgs/by-name/du/duckstation/remove-cubeb-vendor.patch b/pkgs/by-name/du/duckstation/remove-cubeb-vendor.patch
+new file mode 100644
+index 000000000000..b28d522cbd50
+--- /dev/null
++++ b/pkgs/by-name/du/duckstation/remove-cubeb-vendor.patch
+@@ -0,0 +1,29 @@
++diff --git a/dep/CMakeLists.txt b/dep/CMakeLists.txt
++index af35687..8347825 100644
++--- a/dep/CMakeLists.txt
+++++ b/dep/CMakeLists.txt
++@@ -22,9 +22,8 @@ add_subdirectory(rcheevos EXCLUDE_FROM_ALL)
++ disable_compiler_warnings_for_target(rcheevos)
++ add_subdirectory(rapidyaml EXCLUDE_FROM_ALL)
++ disable_compiler_warnings_for_target(rapidyaml)
++-add_subdirectory(cubeb EXCLUDE_FROM_ALL)
++-disable_compiler_warnings_for_target(cubeb)
++-disable_compiler_warnings_for_target(speex)
+++find_package(cubeb REQUIRED GLOBAL)
+++add_library(cubeb ALIAS cubeb::cubeb)
++ add_subdirectory(kissfft EXCLUDE_FROM_ALL)
++ disable_compiler_warnings_for_target(kissfft)
++ 
++diff --git a/src/util/cubeb_audio_stream.cpp b/src/util/cubeb_audio_stream.cpp
++index 85579c4..526d168 100644
++--- a/src/util/cubeb_audio_stream.cpp
+++++ b/src/util/cubeb_audio_stream.cpp
++@@ -261,7 +261,7 @@ std::vector<std::pair<std::string, std::string>> AudioStream::GetCubebDriverName
++   std::vector<std::pair<std::string, std::string>> names;
++   names.emplace_back(std::string(), TRANSLATE_STR("AudioStream", "Default"));
++ 
++-  const char** cubeb_names = cubeb_get_backend_names();
+++  const char*const * cubeb_names = cubeb_get_backend_names();
++   for (u32 i = 0; cubeb_names[i] != nullptr; i++)
++     names.emplace_back(cubeb_names[i], cubeb_names[i]);
++   return names;
+diff --git a/pkgs/by-name/du/duckstation/sources.nix b/pkgs/by-name/du/duckstation/sources.nix
+index 228bcbc2aaba..42a24ede16c5 100644
+--- a/pkgs/by-name/du/duckstation/sources.nix
++++ b/pkgs/by-name/du/duckstation/sources.nix
+@@ -9,6 +9,7 @@
+   stdenv,
+   cmake,
+   ninja,
++  cubeb,
  }:
  
- let
-@@ -36,6 +37,16 @@ let
-     qtwayland
-     wrapQtAppsHook
-     ;
+ {
+@@ -163,4 +164,15 @@
+       platforms = lib.platforms.linux;
+     };
+   });
 +
-+  cubeb' = cubeb.overrideAttrs (old: {
++  cubeb = cubeb.overrideAttrs (old: {
++    pname = "cubeb-patched-for-duckstation";
 +    patches = (old.patches or [ ]) ++ [
 +      (fetchpatch {
 +        url = "https://github.com/PCSX2/pcsx2/commit/430e31abe4a9e09567cb542f1416b011bb9b6ef9.patch";
@@ -45,78 +141,4 @@ index 9aaf2bbedb34..e8375dc46f57 100644
 +      })
 +    ];
 +  });
- in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   inherit (sources.pcsx2) pname version src;
-@@ -43,6 +54,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Remove PCSX2_GIT_REV
-     ./0000-define-rev.patch
-+
-+    ./remove-cubeb-vendor.patch
-   ];
- 
-   cmakeFlags = [
-@@ -80,7 +93,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     vulkan-headers
-     wayland
-     zstd
--  ] ++ cubeb.passthru.backendLibs;
-+    cubeb'
-+  ];
- 
-   strictDeps = true;
- 
-@@ -94,13 +108,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
- 
-   qtWrapperArgs =
-     let
--      libs = lib.makeLibraryPath (
--        [
--          vulkan-loader
--          shaderc
--        ]
--        ++ cubeb.passthru.backendLibs
--      );
-+      libs = lib.makeLibraryPath ([
-+        vulkan-loader
-+        shaderc
-+      ]);
-     in
-     [ "--prefix LD_LIBRARY_PATH : ${libs}" ];
- 
-diff --git a/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch b/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
-new file mode 100644
-index 000000000000..2c98f22746dd
---- /dev/null
-+++ b/pkgs/by-name/pc/pcsx2/remove-cubeb-vendor.patch
-@@ -0,0 +1,29 @@
-+diff --git a/cmake/SearchForStuff.cmake b/cmake/SearchForStuff.cmake
-+index ff66f9c..e177c90 100644
-+--- a/cmake/SearchForStuff.cmake
-++++ b/cmake/SearchForStuff.cmake
-+@@ -100,9 +100,8 @@ if(USE_VULKAN)
-+ 	add_subdirectory(3rdparty/vulkan EXCLUDE_FROM_ALL)
-+ endif()
-+ 
-+-add_subdirectory(3rdparty/cubeb EXCLUDE_FROM_ALL)
-+-disable_compiler_warnings_for_target(cubeb)
-+-disable_compiler_warnings_for_target(speex)
-++find_package(cubeb REQUIRED GLOBAL)
-++add_library(cubeb ALIAS cubeb::cubeb)
-+ 
-+ # Find the Qt components that we need.
-+ find_package(Qt6 6.7.2 COMPONENTS CoreTools Core GuiTools Gui WidgetsTools Widgets LinguistTools REQUIRED)
-+diff --git a/pcsx2/Host/CubebAudioStream.cpp b/pcsx2/Host/CubebAudioStream.cpp
-+index 4cd9993..604635d 100644
-+--- a/pcsx2/Host/CubebAudioStream.cpp
-++++ b/pcsx2/Host/CubebAudioStream.cpp
-+@@ -288,7 +288,7 @@ std::vector<std::pair<std::string, std::string>> AudioStream::GetCubebDriverName
-+ 	std::vector<std::pair<std::string, std::string>> names;
-+ 	names.emplace_back(std::string(), TRANSLATE_STR("AudioStream", "Default"));
-+ 
-+-	const char** cubeb_names = cubeb_get_backend_names();
-++	const char* const* cubeb_names = cubeb_get_backend_names();
-+ 	for (u32 i = 0; cubeb_names[i] != nullptr; i++)
-+ 		names.emplace_back(cubeb_names[i], cubeb_names[i]);
-+ 
+ }

@@ -1,49 +1,94 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Xfce updates 2025-05-24
-Date: Sat, 24 May 2025 14:06:55 +0000
-Message-ID: <410534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xfce.xfce4-timer-plugin: 1.7.3 -> 1.8.0
+Date: Sat, 24 May 2025 14:06:56 +0000
+Message-ID: <410534.patch.9007ca07f5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <410534@nixpkgs.nixlore.dev>
+References: <410534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410534/commits/9007ca07f5ceace0b1567b691edd29ab01518285
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 4th PR for the mass autotools -> meson transition, previous:
-
-- https://github.com/NixOS/nixpkgs/pull/409074
-- https://github.com/NixOS/nixpkgs/pull/409413
-- https://github.com/NixOS/nixpkgs/pull/409803
-
-The 6 plugins today:
-
-https://github.com/user-attachments/assets/496ea417-15f3-40cb-87b8-584008b554dc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/panel-plugins/xfce4-timer-plugin/-/compare/xfce4-timer-plugin-1.7.3...xfce4-timer-plugin-1.8.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410534
-base-commit: 2f22dc972ea982861fabc60dba4ab474d17440f8
+ .../xfce4-timer-plugin/default.nix            | 36 +++++++++----------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+index fd379a3e2d9d..8d8f64079a5a 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+@@ -3,31 +3,32 @@
+   stdenv,
+   fetchurl,
+   gettext,
++  meson,
++  ninja,
+   pkg-config,
+   libxfce4util,
+   xfce4-panel,
+   libxfce4ui,
+   glib,
+   gtk3,
+-  hicolor-icon-theme,
+   gitUpdater,
+ }:
+ 
+-let
+-  category = "panel-plugins";
+-in
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-timer-plugin";
+-  version = "1.7.3";
++  version = "1.8.0";
+ 
+   src = fetchurl {
+-    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-rPTIYa+IYIuegCp2pLBYRr0wGJ4AhegmaAzBebbfTNM=";
++    url = "mirror://xfce/src/panel-plugins/xfce4-timer-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-timer-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-HTrDqixDRUAMAlZCd452Q6q0EEdiK6+c3AC7rHjon5k=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     gettext
++    meson
++    ninja
+     pkg-config
+   ];
+ 
+@@ -37,21 +38,18 @@ stdenv.mkDerivation rec {
+     xfce4-panel
+     glib
+     gtk3
+-    hicolor-icon-theme
+   ];
+ 
+-  hardeningDisable = [ "format" ];
+-
+   passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/${pname}";
+-    rev-prefix = "${pname}-";
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-timer-plugin";
++    rev-prefix = "xfce4-timer-plugin-";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://docs.xfce.org/panel-plugins/xfce4-timer-plugin";
+     description = "Simple countdown and alarm plugin for the Xfce panel";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Plus;
+-    teams = [ teams.xfce ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    teams = [ lib.teams.xfce ];
+   };
+-}
++})

@@ -1,17 +1,33 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cryptpad_2024.12.0_=E2=86=92_2025.3.0?=
-Date: Sat, 24 May 2025 07:53:04 +0000
-Message-ID: <404114.c2906588917@nixpkgs.nixlore.dev>
-In-Reply-To: <404114@nixpkgs.nixlore.dev>
-References: <404114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11]: graylog-6_1: init at 6.1.8
+Date: Sat, 24 May 2025 08:28:24 +0000
+Message-ID: <404325.c2906627609@nixpkgs.nixlore.dev>
+In-Reply-To: <404325@nixpkgs.nixlore.dev>
+References: <404325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404114#issuecomment-2906588917
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404325#issuecomment-2906627609
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopening as this apparently doesn't work (there's a dangling link to /build that is required...)
+## `nixpkgs-review` result
 
-I'll open a PR tomorrow once I'm done adding some more tests to catch if that happens again :|
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404325`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graylog-6_1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graylog-6_1

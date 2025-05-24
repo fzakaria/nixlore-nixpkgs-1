@@ -1,15 +1,17 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.14.0 -> 0.14.1
-Date: Sat, 24 May 2025 13:36:16 +0000
-Message-ID: <410322.c2906836867@nixpkgs.nixlore.dev>
-In-Reply-To: <410322@nixpkgs.nixlore.dev>
-References: <410322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: ensure consistency between module option links
+Date: Sat, 24 May 2025 13:36:26 +0000
+Message-ID: <410452.r2866308236@nixpkgs.nixlore.dev>
+In-Reply-To: <410452@nixpkgs.nixlore.dev>
+References: <410452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410322#issuecomment-2906836867
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410452#pullrequestreview-2866308236
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this be backported to 25.05?
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

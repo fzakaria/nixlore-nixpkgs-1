@@ -1,63 +1,50 @@
-From: "PAEPCKE, Michael" <git@paepcke.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: fix systemd after/wants targets
-Date: Sat, 24 May 2025 08:58:42 +0000
-Message-ID: <410449.patch.c5d1ccd47314@nixpkgs.nixlore.dev>
-In-Reply-To: <410449@nixpkgs.nixlore.dev>
-References: <410449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.mycelium: make less flaky
+Date: Sat, 24 May 2025 09:01:06 +0000
+Message-ID: <410450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410449/commits/c5d1ccd473148df373b253a9deb32fd1a8ff5344
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410450
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/atuin.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+We immediately expected for the other peer to be available in the peer list, right after startup, but that's racy.
 
-diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
-index 59bdae638870..e7a793fe834b 100644
---- a/nixos/modules/services/misc/atuin.nix
-+++ b/nixos/modules/services/misc/atuin.nix
-@@ -93,7 +93,12 @@ in
-     systemd.services.atuin = {
-       description = "atuin server";
-       requires = lib.optionals cfg.database.createLocally [ "postgresql.service" ];
--      after = [ "network.target" ] ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      after = [
-+        "network-online.target"
-+      ] ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-+      wants = [
-+        "network-online.target"
-+      ] ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
-       wantedBy = [ "multi-user.target" ];
- 
-       serviceConfig = {
-@@ -139,18 +144,14 @@ in
-         UMask = "0077";
-       };
- 
--      environment =
--        {
--          ATUIN_HOST = cfg.host;
--          ATUIN_PORT = toString cfg.port;
--          ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
--          ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
--          ATUIN_PATH = cfg.path;
--          ATUIN_CONFIG_DIR = "/run/atuin"; # required to start, but not used as configuration is via environment variables
--        }
--        // lib.optionalAttrs (cfg.database.uri != null) {
--          ATUIN_DB_URI = cfg.database.uri;
--        };
-+      environment = {
-+        ATUIN_HOST = cfg.host;
-+        ATUIN_PORT = toString cfg.port;
-+        ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
-+        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
-+        ATUIN_PATH = cfg.path;
-+        ATUIN_CONFIG_DIR = "/run/atuin"; # required to start, but not used as configuration is via environment variables
-+      } // lib.optionalAttrs (cfg.database.uri != null) { ATUIN_DB_URI = cfg.database.uri; };
-     };
- 
-     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+Instead try the pinging multiple times until it succeeds (max 10 times), then check the list of peers for completion.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410450
+base-commit: f6265a58c76d1a9f9b8aca322e59d0dfc00cf061

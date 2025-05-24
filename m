@@ -1,71 +1,29 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garble: 0.14.1 -> 0.14.2
-Date: Sat, 24 May 2025 09:20:32 +0000
-Message-ID: <403866.c2906689297@nixpkgs.nixlore.dev>
-In-Reply-To: <403866@nixpkgs.nixlore.dev>
-References: <403866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] anki: add withAddons
+Date: Sat, 24 May 2025 10:00:11 +0000
+Message-ID: <404045.rc2105776377@nixpkgs.nixlore.dev>
+In-Reply-To: <404045.patch.a6826b410364@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev> <404045.patch.a6826b410364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403866#issuecomment-2906689297
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2105776377
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/games/anki/patches/allow-setting-addons-folder.patch b/pkgs/games/anki/patches/allow-setting-addons-folder.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> +--- a/qt/aqt/profiles.py
+> ++++ b/qt/aqt/profiles.py
+> +@@ -310,7 +310,9 @@ def profileFolder(self, create: bool = True) -> str:
+> +         return path
+> + 
+> +     def addonFolder(self) -> str:
+> +-        return self._ensureExists(os.path.join(self.base, "addons21"))
+> ++        path = Path(os.environ.get("ANKI_ADDONS") or Path(self.base) / "addons21")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Do you know how difficult it would be to load both NixOS and Anki-installed addons? Sometimes I just want to try some addons before I decide if I want to use them or not and it would be useful to just install/delete them with Anki before going through the effort of packaging.
 
-Command: `nixpkgs-review pr 403866`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15225606277
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-403866-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/hnaaarbqr4dq9k19nbnaf9yfh741pvzf-garble-0.14.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-403866-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ry46q98p6mpif67j6b85xh6hk3c97nky-garble-0.14.2
-```
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- garble
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- garble
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- garble
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- garble
+**PS:** Conflict-wise, the former can be given a higher priority at load-time.

@@ -1,113 +1,103 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python313Packages.beautifulsoup4: 4.12.3 -> 4.13.4
-Date: Sat, 24 May 2025 01:39:56 +0000
-Message-ID: <410371.patch.a375a2bf06e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python313Packages.inline-snapshot: 0.21.3 -> 0.23.0
+Date: Sat, 24 May 2025 01:39:57 +0000
+Message-ID: <410371.patch.8c89e993c326@nixpkgs.nixlore.dev>
 In-Reply-To: <410371@nixpkgs.nixlore.dev>
 References: <410371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410371/commits/a375a2bf06e6f0554c8ef18f21e22e59e324f8c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410371/commits/8c89e993c326e4eec2ce636625bffa768f69f0a5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=4.13.4
+https://github.com/15r10nk/inline-snapshot/blob/0.23.0/CHANGELOG.md
 ---
- .../python-modules/beautifulsoup4/default.nix | 49 ++++++++++---------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+ .../inline-snapshot/default.nix               | 27 +++++++------------
+ 1 file changed, 9 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-index a0fbb4ade834..9c6875178742 100644
---- a/pkgs/development/python-modules/beautifulsoup4/default.nix
-+++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
-@@ -2,15 +2,26 @@
-   lib,
+diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
+index ed97e48bc1db..70919efda6b9 100644
+--- a/pkgs/development/python-modules/inline-snapshot/default.nix
++++ b/pkgs/development/python-modules/inline-snapshot/default.nix
+@@ -3,7 +3,6 @@
+   asttokens,
+   black,
    buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
--  chardet,
-+
-+  # build-system
-   hatchling,
-+
-+  # docs
-+  sphinxHook,
-+
-+  # dependencies
-+  soupsieve,
-+  typing-extensions,
-+
-+  # optional-dependencies
-+  chardet,
-+  charset-normalizer,
-+  faust-cchardet,
-   html5lib,
-   lxml,
-+
-+  # tests
-   pytestCheckHook,
--  pythonOlder,
--  soupsieve,
--  sphinxHook,
- 
-   # for passthru.tests
-   html-sanitizer,
-@@ -23,7 +34,7 @@
+-  click,
+   dirty-equals,
+   executing,
+   fetchFromGitHub,
+@@ -21,22 +20,18 @@
+   rich,
+   time-machine,
+   toml,
+-  types-toml,
+-  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "beautifulsoup4";
--  version = "4.12.3";
-+  version = "4.13.4";
+   pname = "inline-snapshot";
+-  version = "0.21.3";
++  version = "0.23.0";
    pyproject = true;
  
-   outputs = [
-@@ -31,39 +42,31 @@ buildPythonPackage rec {
-     "doc"
-   ];
- 
--  disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.10";
 -
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dOPRko7cBw0hdIGFxG4/szSQ8i9So63e6a7g9Pd4EFE=";
-+    hash = "sha256-27PE4c6uau/r2vJCMkcmDNBiQwpBDjjGbyuqUKhDcZU=";
+   src = fetchFromGitHub {
+     owner = "15r10nk";
+     repo = "inline-snapshot";
+     tag = version;
+-    hash = "sha256-ll2wSSTr2QEUXE5liYw+JhcYsTEcJCWWTFXRagd6fCw=";
++    hash = "sha256-UiVxG9W1lwvvoflVey4250iL8gL8Tm41LBo0ab0tTqk=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "tests.patch";
--      url = "https://git.launchpad.net/beautifulsoup/patch/?id=9786a62726de5a8caba10021c4d4a58c8a3e9e3f";
--      hash = "sha256-FOMoJjT0RgqKjbTLN/qCuc0HjhKeenMcgwb9Fp8atAY=";
--    })
--  ];
-+  build-system = [ hatchling ];
- 
--  nativeBuildInputs = [
--    hatchling
--    sphinxHook
--  ];
-+  nativeBuildInputs = [ sphinxHook ];
- 
--  propagatedBuildInputs = [
--    chardet
-+  dependencies = [
-     soupsieve
-+    typing-extensions
-   ];
- 
-   optional-dependencies = {
-+    chardet = [ chardet ];
-+    cchardet = [ faust-cchardet ];
-+    charset-normalizer = [ charset-normalizer ];
-     html5lib = [ html5lib ];
-     lxml = [ lxml ];
-   };
+   build-system = [ hatchling ];
+@@ -44,19 +39,15 @@ buildPythonPackage rec {
+   dependencies =
+     [
+       asttokens
+-      black
+-      click
+       executing
+       rich
+-      typing-extensions
++      toml
+     ]
+     ++ lib.optionals (pythonOlder "3.11") [
+-      types-toml
+       toml
+     ];
  
    nativeCheckInputs = [
+-    dirty-equals
+     freezegun
+     hypothesis
+     pydantic
+@@ -67,7 +58,12 @@ buildPythonPackage rec {
+     pytest-xdist
      pytestCheckHook
--  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+     time-machine
+-  ];
 +  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  optional-dependencies = {
++    black = [ black ];
++    dirty-equals = [ dirty-equals ];
++  };
  
-   pythonImportsCheck = [ "bs4" ];
+   pythonImportsCheck = [ "inline_snapshot" ];
  
+@@ -76,11 +72,6 @@ buildPythonPackage rec {
+     "tests/test_typing.py"
+   ];
+ 
+-  disabledTests = [
+-    # Tests for precise formatting
+-    "test_empty_sub_snapshot"
+-  ];
+-
+   meta = with lib; {
+     description = "Create and update inline snapshots in Python tests";
+     homepage = "https://github.com/15r10nk/inline-snapshot/";

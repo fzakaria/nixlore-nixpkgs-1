@@ -1,50 +1,70 @@
-From: "MathewHDYT" <MathewHDYT@users.noreply.github.com>
+From: "MathewHDYT" <48954742+MathewHDYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smatch: fix build by applying custom fix
-Date: Sat, 24 May 2025 15:02:52 +0000
-Message-ID: <410556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smatch: fix build by applying custom fix
+Date: Sat, 24 May 2025 15:02:53 +0000
+Message-ID: <410556.patch.6c3175a04289@nixpkgs.nixlore.dev>
+In-Reply-To: <410556@nixpkgs.nixlore.dev>
+References: <410556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410556/commits/6c3175a04289d9564cc1572a6b336ae8430591a3
 X-GitHub-Login: MathewHDYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Applied a custom patch that removes const from methods, that caused an invalid function being passed as an argument.
-
-#ZurichZHF
-
 ---
+ pkgs/by-name/sm/smatch/package.nix        |  1 +
+ pkgs/by-name/sm/smatch/remove_const.patch | 32 +++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smatch/remove_const.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410556
-base-commit: b5a822b3e49a6c172935fce0243b10a53ccbac87
+diff --git a/pkgs/by-name/sm/smatch/package.nix b/pkgs/by-name/sm/smatch/package.nix
+index b373f462a365..fe6514e15d92 100644
+--- a/pkgs/by-name/sm/smatch/package.nix
++++ b/pkgs/by-name/sm/smatch/package.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [ pkg-config ];
++  patches = [ ./remove_const.patch ];
+ 
+   buildInputs =
+     [
+diff --git a/pkgs/by-name/sm/smatch/remove_const.patch b/pkgs/by-name/sm/smatch/remove_const.patch
+new file mode 100644
+index 000000000000..6f2416d69187
+--- /dev/null
++++ b/pkgs/by-name/sm/smatch/remove_const.patch
+@@ -0,0 +1,32 @@
++diff --git a/smatch.h b/smatch.h
++index 36ae3497..ceb1907c 100644
++--- a/smatch.h
+++++ b/smatch.h
++@@ -1375,7 +1375,7 @@ bool buf_comp_has_bytes(struct expression *buf, struct expression *var);
++ bool buf_comp2_has_bytes(struct expression *buf_expr, struct expression *var);
++ 
++ /* smatch_untracked_param.c */
++-void mark_untracked(struct expression *expr, int param, const char *key, const char *value);
+++void mark_untracked(struct expression *expr, int param, char *key, char *value);
++ void add_untracked_param_hook(void (func)(struct expression *call, int param));
++ void add_lost_param_hook(void (func)(struct expression *call, int param));
++ void mark_all_params_untracked(int return_id, char *return_ranges, struct expression *expr);
++diff --git a/smatch_untracked_param.c b/smatch_untracked_param.c
++index 4bb3c244..d24958e7 100644
++--- a/smatch_untracked_param.c
+++++ b/smatch_untracked_param.c
++@@ -120,12 +120,12 @@ free:
++ 
++ }
++ 
++-void mark_untracked(struct expression *expr, int param, const char *key, const char *value)
+++void mark_untracked(struct expression *expr, int param, char *key, char *value)
++ {
++ 	mark_untracked_lost(expr, param, key, UNTRACKED_PARAM);
++ }
++ 
++-void mark_lost(struct expression *expr, int param, const char *key, const char *value)
+++void mark_lost(struct expression *expr, int param, char *key, char *value)
++ {
++ 	mark_untracked_lost(expr, param, key, LOST_PARAM);
++ }

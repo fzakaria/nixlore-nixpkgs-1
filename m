@@ -1,50 +1,78 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enroot: init at 3.5.0
-Date: Sat, 24 May 2025 01:52:43 +0000
-Message-ID: <410375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enroot: init at 3.5.0
+Date: Sat, 24 May 2025 01:52:44 +0000
+Message-ID: <410375.patch.4ed60fd7aa45@nixpkgs.nixlore.dev>
+In-Reply-To: <410375@nixpkgs.nixlore.dev>
+References: <410375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410375/commits/4ed60fd7aa459030e0275a04d686d3e48bdd92ed
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not broken version of #410272
-
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/en/enroot/package.nix | 52 ++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/en/enroot/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410375
-base-commit: aacfb6d4bbd5c172f40bf1fbec6fe271566c6255
+diff --git a/pkgs/by-name/en/enroot/package.nix b/pkgs/by-name/en/enroot/package.nix
+new file mode 100644
+index 000000000000..0cf1e5027bb2
+--- /dev/null
++++ b/pkgs/by-name/en/enroot/package.nix
+@@ -0,0 +1,52 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  flock,
++  gitUpdater,
++  bashInteractive,
++  lib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "enroot";
++  version = "3.5.0";
++
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "enroot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Sw4kfsb0Gi21At2pU8lt5wIfCih7VZ7Zf9/62xBKKRU=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail 'git submodule update' 'echo git submodule update'
++  '';
++
++  makeTarget = "install";
++  makeFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "prefix=/"
++  ];
++
++  nativeBuildInputs = [
++    flock
++  ];
++
++  buildInputs = [
++    bashInteractive
++  ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Simple yet powerful tool to turn traditional container/OS images into unprivileged sandboxes";
++    license = lib.licenses.asl20;
++    homepage = "https://github.com/NVIDIA/enroot";
++    changelog = "https://github.com/NVIDIA/enroot/releases/tag/v${finalAttrs.version}";
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.lucasew ];
++    mainProgram = "enroot";
++  };
++})

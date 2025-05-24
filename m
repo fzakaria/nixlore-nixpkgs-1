@@ -1,48 +1,33 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "Savchenko Dmitriy" <apicalium@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyphen-dict-ru-ru-libreoffice: init at 24.8
-Date: Sat, 24 May 2025 10:05:25 +0000
-Message-ID: <410463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyphen: removed unused bindings
+Date: Sat, 24 May 2025 10:05:26 +0000
+Message-ID: <410463.patch.7abf0e2fc276@nixpkgs.nixlore.dev>
+In-Reply-To: <410463@nixpkgs.nixlore.dev>
+References: <410463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410463/commits/7abf0e2fc27673ccec3e33ed5c6af2ef4ac701bc
 X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-As changes made affect the core logic of mkDictFromLibreOfficeGit, tested compilation of all hyphenDict packages that depend on it;
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- **N/A** Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/hyphen/dictionaries.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410463
-base-commit: 2d9d922a9a78f15586b53571370bf9b5d0629f6e
+diff --git a/pkgs/development/libraries/hyphen/dictionaries.nix b/pkgs/development/libraries/hyphen/dictionaries.nix
+index 01303652017a..863190ae9e61 100644
+--- a/pkgs/development/libraries/hyphen/dictionaries.nix
++++ b/pkgs/development/libraries/hyphen/dictionaries.nix
+@@ -9,10 +9,6 @@
+ }:
+ 
+ let
+-  libreofficeRepository = "https://anongit.freedesktop.org/git/libreoffice/dictionaries.git";
+-  libreofficeCommit = "9e27d044d98e65f89af8c86df722a77be827bdc8";
+-  libreofficeSubdir = "de";
+-
+   mkDictFromLibreofficeGit =
+     {
+       subdir,

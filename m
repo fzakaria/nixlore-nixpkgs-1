@@ -1,24 +1,20 @@
-From: "gerrydoro" <gerrydoro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cockpit: sscg command not found
-Date: Sat, 24 May 2025 23:43:44 +0000
-Message-ID: <410653.c2907446108@nixpkgs.nixlore.dev>
-In-Reply-To: <410653@nixpkgs.nixlore.dev>
-References: <410653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.52.0 -> 7.55.0
+Date: Sat, 24 May 2025 23:45:28 +0000
+Message-ID: <410662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410653#issuecomment-2907446108
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick discovery I just made: for some reason, after adding the following directive in my `configuration.nix`, it just started working again
+Bot-based backport to `release-25.05`, triggered by a label in #403255.
 
-```nix
-services.cockpit.settings.WebService.Origins = lib.mkForce "https://cockpit.mycool.domain wss://cockpit.mycool.domain";
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I really don't see the correlation between this instruction and the `sscg: command not found` error so, it might be worth keep this issue opened and continue investigating.
-
-If you instead think this should be closed. please do so.
-Thank you
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410662
+base-commit: db1aed32009f408e4048c1dd0beaf714dd34ed93

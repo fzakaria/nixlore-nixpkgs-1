@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcgroup: fix static build
-Date: Fri, 23 May 2025 19:02:52 +0000
-Message-ID: <404243.rc2105256724@nixpkgs.nixlore.dev>
-In-Reply-To: <404243.rc2103717423@nixpkgs.nixlore.dev>
-References: <404243@nixpkgs.nixlore.dev> <404243.rc2103717423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 2.8 -> 2.8.2
+Date: Sat, 24 May 2025 01:18:44 +0000
+Message-ID: <404105.merged.1748049524@nixpkgs.nixlore.dev>
+In-Reply-To: <404105@nixpkgs.nixlore.dev>
+References: <404105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2105256724
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404105
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
-> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
-> [...]
-> +    [
-> +      (lib.enableFeature enableSystemd "systemd")
-> +    ]
-> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
-> +    #
-> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
-> +    # target platform is broken.
-> +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-
-Okay, updated. TIL that `!` goes inside parens, not outside.
+Merged into master as 9ac7e8a33c14c8c452a5800e52b84f276f9ba60d.

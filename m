@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] libreoffice-fresh: 24.8.2.1 -> 24.8.5.2
-Date: Sat, 24 May 2025 08:07:15 +0000
-Message-ID: <392415.c2906612559@nixpkgs.nixlore.dev>
-In-Reply-To: <392415@nixpkgs.nixlore.dev>
-References: <392415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Support mounting images with more than 16 layers (backport to 24.11)
+Date: Sat, 24 May 2025 08:08:15 +0000
+Message-ID: <392435.c2906612939@nixpkgs.nixlore.dev>
+In-Reply-To: <392435@nixpkgs.nixlore.dev>
+References: <392435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392415#issuecomment-2906612559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392435#issuecomment-2906612939
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 25.05 released and 24.11 on its way out, do we still need this backport?
+Since the PR for master is not merged, yet, and 24.11 is on its way out, I am closing this one. Once the PR to master is merged, this could be backported to 25.05 instead.

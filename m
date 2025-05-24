@@ -1,22 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] doc: mention adding maintainers must be done in a separate commit
-Date: Sat, 24 May 2025 13:54:56 +0000
-Message-ID: <410292.rc2105829858@nixpkgs.nixlore.dev>
-In-Reply-To: <410292.rc2105813121@nixpkgs.nixlore.dev>
-References: <410292@nixpkgs.nixlore.dev> <410292.rc2105813121@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 13:55:12 +0000
+Message-ID: <410292.c2906845482@nixpkgs.nixlore.dev>
+In-Reply-To: <410292@nixpkgs.nixlore.dev>
+References: <410292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410292#discussion_r2105829858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410292#issuecomment-2906845482
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -40,6 +40,8 @@ In order to do so, add yourself to the
->  [`maintainer-list.nix`](./maintainer-list.nix), and then to the desired
->  package's `meta.maintainers` list, and send a PR with the changes.
->  
-> +If you're adding yourself as a maintainer as part of another PR (in which you become a maintainer of a package, for example), do your change to `maintainer-list.nix` in a separate commit.
-
-do -> make
+Please squash.

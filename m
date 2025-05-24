@@ -1,23 +1,17 @@
-From: "Nelson-numerical-software" <Nelson-numerical-software@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Nelson
-Date: Sat, 24 May 2025 15:20:36 +0000
-Message-ID: <410436.c2906888983@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 15:27:45 +0000
+Message-ID: <410436.c2906891796@nixpkgs.nixlore.dev>
 In-Reply-To: <410436@nixpkgs.nixlore.dev>
 References: <410436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410436#issuecomment-2906888983
-X-GitHub-Login: Nelson-numerical-software
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410436#issuecomment-2906891796
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback — noted.
+This is mostly a question of maintainability. If you believe the overlap of Nix users in Darwin and Linux and your users is big enough to warrant an addition to Nixpkgs, then feel free to open a PR to add the Nelson programs and maintain it whenever you release new updates.
 
-I'll take care of maintaining the existing Nix expression outside of Nixpkgs for now, no worries. That said, I’d like to clarify a few points.
-
-While it's true the project doesn't have a huge number of contributors, active development has been steady and focused. Quality doesn’t always come from quantity. More importantly, the language has already been downloaded over 30,000 times on Windows and is actively used in 32 countries — not bad for a niche of supposedly "5 people."
-
-I’m fully aware that language runtimes are non-trivial to maintain, which is why I didn’t make the request lightly. But to suggest the project has no traction or relevance is frankly misleading.
-
-I'll keep building and growing the user base. When Nixpkgs is ready for it — or when maintainership is less of a bottleneck — I'll be happy to revisit the integration. Until then, I’ll do what I’ve always done: ship a working tool for NixOs and others platforms for my users.
+My main concern was the package request itself; we removed the template to reduce the amount of packages added simply to resolve a request by people who don't really care about the package they've added, leading to more unmaintained software in the tree. If you packaged and maintained your software in-tree, I don't think anyone would be against it.

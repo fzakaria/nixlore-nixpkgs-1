@@ -1,51 +1,119 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Andreas Zweili" <andreas@zweili.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
-Date: Sat, 24 May 2025 14:06:43 +0000
-Message-ID: <410533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/librenms: add documentation
+Date: Sat, 24 May 2025 14:06:44 +0000
+Message-ID: <410533.patch.16508187424a@nixpkgs.nixlore.dev>
+In-Reply-To: <410533@nixpkgs.nixlore.dev>
+References: <410533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533/commits/16508187424a94ba204a9f425a0efdbb62fa61f1
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some basic documentation for LibreNMS.
-Extend the module to add support for Syslog.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/librenms.md | 76 +++++++++++++++++++
+ .../modules/services/monitoring/librenms.nix  |  6 +-
+ 2 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/monitoring/librenms.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-#ZurichZHF
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410533
-base-commit: ebfc767958e0237baef8cb61221534b648beb08e
+diff --git a/nixos/modules/services/monitoring/librenms.md b/nixos/modules/services/monitoring/librenms.md
+new file mode 100644
+index 000000000000..74ba27435b78
+--- /dev/null
++++ b/nixos/modules/services/monitoring/librenms.md
+@@ -0,0 +1,76 @@
++# LibreNMS {#module-services-librenms}
++
++[LibreNMS](https://www.librenms.org/) is a fully featured network monitoring system that provides a wealth of features and device support.
++The server setup can be automated using [services.librenms](#opt-services.librenms.enable).
++
++## Initial setup {#module-services-librenms-initial-setup}
++
++A basic configuration could look like this:
++
++```nix
++{
++  networking.firewall.allowedTCPPorts = [
++    80 # Required for the web interface.
++  ];
++  services.librenms = {
++    enable = true;
++    database = {
++      createLocally = true;
++      socket = "/run/mysqld/mysqld.sock";
++    };
++  };
++}
++```
++
++Create an admin user:
++
++```bash
++librenms-artisan user:add --role=admin admin
++```
++
++## Configuring LibreNMS
++
++If you want to configure LibreNMS you can use the [services.librenms.settings](#opt-services.librenms.settings) option.
++See https://docs.librenms.org/Support/Configuration/ for reference, all possible options are listed there.
++Be aware, that in case you want to extend a setting that is of type list, you will overwrite the defaults and not extend them.
++Therefore you have to include the defaults as well, if you want to use them.
++
++## Ignore certain mount points
++
++By default LibreNMS monitors every mount point including virtual devices.
++This can be hard to get an overview over the actual state of the system.
++
++To counter this you can configure LibreNMS to ignore specified mount points.
++LibreNMS upstream ignores these mount points by default: [Default Ignored mount points](https://github.com/librenms/librenms/blob/master/resources/definitions/config_definitions.json#L4596-L4602)
++When we want to extend that list we need to include the defaults as well, otherwise they get overwritten by our new list.
++
++```nix
++{
++  services.librenms = {
++    settings = {
++      ignore_mount = [
++        "/example/mount/point"
++        # defaults: https://github.com/librenms/librenms/blob/master/resources/definitions/config_definitions.json#L4596-L4602
++        "/compat/linux/proc"
++        "/compat/linux/sys"
++        "/dev"
++        "/kern"
++        "/mnt/cdrom"
++        "/proc"
++        "/sys/fs/cgroup"
++      ];
++      ignore_mount_string = [
++        "example_string"
++        # defaults: https://github.com/librenms/librenms/blob/master/resources/definitions/config_definitions.json#L4646-L4652
++        "packages"
++        "devfs"
++        "procfs"
++        "linprocfs"
++        "linsysfs"
++        "UMA"
++        "MALLOC"
++      ];
++    };
++  };
++}
++```
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index 3d8d3dbd8296..b56cd9384e4f 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -354,7 +354,11 @@ in
+       description = ''
+         Attrset of the LibreNMS configuration.
+         See <https://docs.librenms.org/Support/Configuration/> for reference.
+-        All possible options are listed [here](https://github.com/librenms/librenms/blob/master/resources/definitions/config_definitions.json).
++
++        All possible options and their defaults are listed [here](https://github.com/librenms/librenms/blob/master/misc/config_definitions.json).
++        Be aware, that in case you want to extend a setting that is of type list, you will overwrite the defaults and not extend them.
++        Therefore you have to include the defaults as well, if you want to use them.
++
+         See <https://docs.librenms.org/Extensions/Authentication/> for setting other authentication methods.
+       '';
+       default = { };

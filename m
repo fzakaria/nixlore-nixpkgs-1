@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] anki: add withAddons
-Date: Sat, 24 May 2025 08:59:43 +0000
-Message-ID: <404045.rc2105764335@nixpkgs.nixlore.dev>
-In-Reply-To: <404045.patch.e9216c0d4cec@nixpkgs.nixlore.dev>
-References: <404045@nixpkgs.nixlore.dev> <404045.patch.e9216c0d4cec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ase: 3.24.0 -> 3.25.0
+Date: Sat, 24 May 2025 09:03:17 +0000
+Message-ID: <403937.merged.1748077397@nixpkgs.nixlore.dev>
+In-Reply-To: <403937@nixpkgs.nixlore.dev>
+References: <403937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2105764335
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/addons/default.nix b/pkgs/games/anki/addons/default.nix
-
-I can see this file becoming harder to read as more addons are added. I suggest splitting each addon to a separate directory and making a scope out of that (see [here](https://github.com/eljamm/nixpkgs/commit/597eda44df1ce84786a26a51955fbdcb7c28b755)).
-
-This will also make it easier to distinguish between addon inputs (vs having one big input list) and would be better for overriding a single addon's inputs, if needed.
+Merged into master as ca4a90d7bc83fc928366d25791afd9dcb26a1349.

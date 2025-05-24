@@ -1,22 +1,15 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildNpmPackage: suggest to try npm-lockfile-fix
-Date: Sat, 24 May 2025 13:25:08 +0000
-Message-ID: <410517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kohighlights: remove double wrapping, use pyproject = false
+Date: Sat, 24 May 2025 13:25:31 +0000
+Message-ID: <410384.merged.1748093131@nixpkgs.nixlore.dev>
+In-Reply-To: <410384@nixpkgs.nixlore.dev>
+References: <410384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410517
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410384
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've experienced the issue where NPM doesn't add the `resolved` and `integrity` keys to `package-lock.json`, and as such the upstream lockfile isn't directly suitable for use with `fetchNpmDeps`.
-
-I'm suggesting that the error message below is modified to add a suggestion to try npm-lockfile-fix.
-
-https://github.com/NixOS/nixpkgs/blob/427334394f6d3c4c30d574a8431adfc2f17f2caa/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh#L92-L100
-
-https://github.com/NixOS/nixpkgs/blob/9a4eaf1b615f74f197c97b06c81f6d5aba7a85e9/pkgs/by-name/su/super-productivity/package.nix#L18-L27
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/410517
+Merged into master as bb8c8440fb0f9bf9a6f55dc88f857f00ef381156.

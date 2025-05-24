@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyang: 3.7.8 -> 3.12.2
-Date: Sat, 24 May 2025 17:26:14 +0000
-Message-ID: <404998.merged.1748107574@nixpkgs.nixlore.dev>
-In-Reply-To: <404998@nixpkgs.nixlore.dev>
-References: <404998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: add *bin files
+Date: Sat, 24 May 2025 20:18:34 +0000
+Message-ID: <405024.c2907006029@nixpkgs.nixlore.dev>
+In-Reply-To: <405024@nixpkgs.nixlore.dev>
+References: <405024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404998
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-2907006029
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa8a70d0fc795d80d8d3e257a1759cc89159126f.
+@s0me1newithhand7s Also, some executables (e.g. blockcheck) looking into $ZAPRET_BASE/files/fake/*.bin. $ZAPRET_BASE is set to $out/usr/share/zapret, so i think you need to link $out/usr/share/zapret/files to $out/share/fake

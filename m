@@ -1,15 +1,15 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.2.17 -> 0.2.24
-Date: Sat, 24 May 2025 07:32:04 +0000
-Message-ID: <410355.closed.1748071924@nixpkgs.nixlore.dev>
-In-Reply-To: <410355@nixpkgs.nixlore.dev>
-References: <410355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: avoid retriggering workflows after adding "has: port to stable" label
+Date: Sat, 24 May 2025 07:33:03 +0000
+Message-ID: <410099.c2906550777@nixpkgs.nixlore.dev>
+In-Reply-To: <410099@nixpkgs.nixlore.dev>
+References: <410099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410355
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410099#issuecomment-2906550777
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged, the backport job ran and added the "port to stable" label, but [no additional skipped run appears.](https://github.com/NixOS/nixpkgs/actions/workflows/backport.yml?query=branch%3Aci-backport-no-extra-run) Works.

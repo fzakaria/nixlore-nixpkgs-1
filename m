@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] workflows/get-merge-commit: support merge conflicts, run as step in main jobs
-Date: Sat, 24 May 2025 10:40:43 +0000
-Message-ID: <410471.c2906764560@nixpkgs.nixlore.dev>
-In-Reply-To: <410471@nixpkgs.nixlore.dev>
-References: <410471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20250401_b -> 20250501_a
+Date: Sat, 24 May 2025 10:42:29 +0000
+Message-ID: <410201.c2906765271@nixpkgs.nixlore.dev>
+In-Reply-To: <410201@nixpkgs.nixlore.dev>
+References: <410201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410471#issuecomment-2906764560
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410201#issuecomment-2906765271
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-410471-to-release-24.11 origin/release-24.11
-cd .worktree/backport-410471-to-release-24.11
-git switch --create backport-410471-to-release-24.11
-git cherry-pick -x 79ea708cc01146a9c6557df3cdc4ece7481f6b39 3e119410bbc0545e17e557198585640ac252f4ea e2a29971275bc417570400010af4feffa38c114c 30b698a54e435d8d4d18399b14f903286facd5da
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410201`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas

@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JS (normalc/ea)" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] parabolic: patch executable paths
-Date: Sat, 24 May 2025 11:05:11 +0000
-Message-ID: <410484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parabolic: patch out bypassing wrapped executables
+Date: Sat, 24 May 2025 11:05:12 +0000
+Message-ID: <410484.patch.c7f2a1e5f476@nixpkgs.nixlore.dev>
+In-Reply-To: <410484@nixpkgs.nixlore.dev>
+References: <410484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410484/commits/c7f2a1e5f476c82211a0b6975653153640e1d3c5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #407695.
+Resolves #406983.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Co-authored-by: Seth Flynn <getchoo@tuta.io>
+(cherry picked from commit e67aaa327a4dbeca5c0384c320400e12a887acb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410484
-base-commit: c0e82e2db2526ed372e085c39b4526afb17bc89a
+ pkgs/by-name/pa/parabolic/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/pa/parabolic/package.nix b/pkgs/by-name/pa/parabolic/package.nix
+index 093e8f024ba2..4f7c4b109e7b 100644
+--- a/pkgs/by-name/pa/parabolic/package.nix
++++ b/pkgs/by-name/pa/parabolic/package.nix
+@@ -40,6 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-B8/e5urhy5tAgHNd/PR3HlNQd0M0CxgC56nArFGlQ9c=";
+   };
+ 
++  # Patches desktop file/dbus service bypassing wrapped executable
++  postPatch = ''
++    substituteInPlace "resources/linux/org.nickvision.tubeconverter.desktop.in" \
++      --replace-fail "@CMAKE_INSTALL_FULL_LIBDIR@/@PROJECT_NAME@/@OUTPUT_NAME@" \
++                     "@PROJECT_NAME@"
++
++    substituteInPlace "resources/linux/org.nickvision.tubeconverter.service.in" \
++      --replace-fail "@CMAKE_INSTALL_FULL_LIBDIR@/@PROJECT_NAME@/@OUTPUT_NAME@" \
++                     "@CMAKE_INSTALL_FULL_BINDIR@/@PROJECT_NAME@"
++  '';
++
+   nativeBuildInputs =
+     [
+       cmake

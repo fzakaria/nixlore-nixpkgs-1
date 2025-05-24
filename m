@@ -1,24 +1,68 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llhttp: 9.2.1 -> 9.3.0
-Date: Sat, 24 May 2025 21:33:44 +0000
-Message-ID: <406115.rc2105948916@nixpkgs.nixlore.dev>
-In-Reply-To: <406115.patch.cc9c34ff0d3d@nixpkgs.nixlore.dev>
-References: <406115@nixpkgs.nixlore.dev> <406115.patch.cc9c34ff0d3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ijson: 3.3.0 -> 3.4.0
+Date: Sat, 24 May 2025 22:17:57 +0000
+Message-ID: <406426.c2907200728@nixpkgs.nixlore.dev>
+In-Reply-To: <406426@nixpkgs.nixlore.dev>
+References: <406426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406115#discussion_r2105948916
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406426#issuecomment-2907200728
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opendht/package.nix b/pkgs/by-name/op/opendht/package.nix
-> @@ -30,6 +31,17 @@ stdenv.mkDerivation {
->      hash = "sha256-qErVKyZQR/asJ8qr0sRDaXZ8jUV7RaSLnJka5baWa7Q=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://github.com/savoirfairelinux/opendht/commit/2c26030108ede63e74efcc2d9c23ad47fdc8372e.patch?full_index=1";
+## `nixpkgs-review` result
 
-This patch fails to apply on my end
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406426`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+
+  :white_check_mark: 38 packages built:
+
+- codecov-cli
+- codecov-cli.dist
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-plugins.synapse-http-antispam.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- python312Packages.azure-kusto-data
+- python312Packages.azure-kusto-data.dist
+- python312Packages.azure-kusto-ingest
+- python312Packages.azure-kusto-ingest.dist
+- python312Packages.ijson
+- python312Packages.ijson.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.pysnow
+- python312Packages.pysnow.dist
+- python313Packages.azure-kusto-data
+- python313Packages.azure-kusto-data.dist
+- python313Packages.azure-kusto-ingest
+- python313Packages.azure-kusto-ingest.dist
+- python313Packages.ijson
+- python313Packages.ijson.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.pysnow
+- python313Packages.pysnow.dist
+- vunnel
+- vunnel.dist

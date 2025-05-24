@@ -1,17 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ida-free: the archive link is 404
-Date: Sat, 24 May 2025 15:40:10 +0000
-Message-ID: <410560.c2906897140@nixpkgs.nixlore.dev>
-In-Reply-To: <410560@nixpkgs.nixlore.dev>
-References: <410560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gitlab-container-registry: fix build on darwin with sandbox
+Date: Sat, 24 May 2025 15:40:18 +0000
+Message-ID: <410565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410560#issuecomment-2906897140
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's incredibly concerning that we're effectively pirating ida-free, considering it requires a (free) license to download.
+Bot-based backport to `release-25.05`, triggered by a label in #409721.
 
-This needs to start using `requireFile` like yesterday.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410565
+base-commit: f28cd4e4b7da816ca5282ce8e455ba0f3c93ae91

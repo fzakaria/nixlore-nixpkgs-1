@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
-Date: Sat, 24 May 2025 00:35:41 +0000
-Message-ID: <400408.c2906108949@nixpkgs.nixlore.dev>
-In-Reply-To: <400408@nixpkgs.nixlore.dev>
-References: <400408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
+Date: Sat, 24 May 2025 00:54:12 +0000
+Message-ID: <400351.c2906177055@nixpkgs.nixlore.dev>
+In-Reply-To: <400351@nixpkgs.nixlore.dev>
+References: <400351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#issuecomment-2906108949
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#issuecomment-2906177055
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hold on, no I know what the failures are - a new version of debian-devscripts has landed that has a new flag I need to add, `--nobranchprotection`..
+As per @Ericson2314's request (https://github.com/NixOS/nixpkgs/pull/409484#issuecomment-2904859871), we're backporting this to 25.05

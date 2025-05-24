@@ -1,17 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] anki: add withAddons
-Date: Sat, 24 May 2025 13:43:03 +0000
-Message-ID: <404045.r2866232150@nixpkgs.nixlore.dev>
-In-Reply-To: <404045@nixpkgs.nixlore.dev>
-References: <404045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains: add and improve tests
+Date: Sat, 24 May 2025 14:03:56 +0000
+Message-ID: <403994.r2866321190@nixpkgs.nixlore.dev>
+In-Reply-To: <403994@nixpkgs.nixlore.dev>
+References: <403994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#pullrequestreview-2866232150
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403994#pullrequestreview-2866321190
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really cool, thanks! I've been testing it on some of my addons and it seems to be working properly for most of the ones I tried.
+Approved.
 
-I just have a few comments and suggestions, but other than that this looks good to me.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

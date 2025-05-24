@@ -1,15 +1,26 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.3.3635.12 -> 7.4.3684.38
-Date: Sat, 24 May 2025 17:10:24 +0000
-Message-ID: <409227.merged.1748106624@nixpkgs.nixlore.dev>
-In-Reply-To: <409227@nixpkgs.nixlore.dev>
-References: <409227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cynthion: 0.1.8 -> 0.2.0
+Date: Sat, 24 May 2025 17:40:40 +0000
+Message-ID: <409309.rc2105892167@nixpkgs.nixlore.dev>
+In-Reply-To: <409309.rc2105786998@nixpkgs.nixlore.dev>
+References: <409309@nixpkgs.nixlore.dev> <409309.rc2105786998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409227
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309#discussion_r2105892167
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 129e6d6327c4bdc0a73e33baa39a31a980a70a61.
+> diff --git a/pkgs/development/python-modules/luna-soc/default.nix b/pkgs/development/python-modules/luna-soc/default.nix
+> @@ -13,15 +13,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "luna-soc";
+> -  version = "0.2.2";
+> +  version = "0.3.2";
+>    pyproject = true;
+> -  disabled = pythonOlder "3.8";
+> +  disabled = pythonOlder "3.9";
+
+Fine by me, I just had these to be in line with the actual requirements of lib.

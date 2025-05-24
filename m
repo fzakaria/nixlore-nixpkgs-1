@@ -1,76 +1,151 @@
-From: "2-n" <2-n@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fvwm3: shebangs in python scripts are improperly modified
-Date: Sat, 24 May 2025 11:44:06 +0000
-Message-ID: <410493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] linuxPackages.openafs: Patch for Linux kernel 6.14
+Date: Sat, 24 May 2025 11:47:49 +0000
+Message-ID: <410176.c2906790646@nixpkgs.nixlore.dev>
+In-Reply-To: <410176@nixpkgs.nixlore.dev>
+References: <410176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410493
-X-GitHub-Login: 2-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410176#issuecomment-2906790646
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-A few scripts provided that use python don't get a nix shebang, they result in `#!:` instead of pointing to a nix path. Running causes this as it can't find anything, `/run/current-system/sw/bin/mksh: /etc/profiles/per-user/eli/bin/FvwmCommand: No such file or directory`. The command `FvwmCommand` is an example of one of these, `fvwm-menu-directory` uses perl and its shebang is correct. 
-
-### Steps to reproduce
-
-Install fvwm3, run FvwmCommand, error.
-
-### Expected behaviour
-
-shebang is corrected with nix paths properly alongside the others.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-/run/current-system/sw/bin/mksh: /etc/profiles/per-user/eli/bin/FvwmCommand: No such file or directory
-```
-
-### Additional context
-
-When modifying the script with working shebangs allows the script to work properly.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.8-cachyos, NixOS, 25.05 (Warbler), 25.05.20250522.55d1f92`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos-24.05, nixos-unstable"`
- - nixpkgs: `/nix/store/2g8wdl6qgkpk9dhj9rir7zkf9nxnjqzw-source`
-
-### Notify maintainers
-
-
+Command: `nixpkgs-review pr 410176`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 32 packages marked as broken and skipped:
 
+- linuxKernel.packages.linux_5_10_hardened.openafs
+- linuxKernel.packages.linux_5_10_hardened.openafs_1_8
+- linuxKernel.packages.linux_5_15_hardened.openafs
+- linuxKernel.packages.linux_5_15_hardened.openafs_1_8
+- linuxKernel.packages.linux_5_4_hardened.openafs
+- linuxKernel.packages.linux_5_4_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_12_hardened.openafs
+- linuxKernel.packages.linux_6_12_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_13_hardened.openafs
+- linuxKernel.packages.linux_6_13_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_1_hardened.openafs
+- linuxKernel.packages.linux_6_1_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_6_hardened.openafs
+- linuxKernel.packages.linux_6_6_hardened.openafs_1_8
+- linuxKernel.packages.linux_hardened.openafs
+- linuxKernel.packages.linux_hardened.openafs_1_8
+- linuxPackages_5_10_hardened.openafs
+- linuxPackages_5_10_hardened.openafs_1_8
+- linuxPackages_5_15_hardened.openafs
+- linuxPackages_5_15_hardened.openafs_1_8
+- linuxPackages_5_4_hardened.openafs
+- linuxPackages_5_4_hardened.openafs_1_8
+- linuxPackages_6_12_hardened.openafs
+- linuxPackages_6_12_hardened.openafs_1_8
+- linuxPackages_6_13_hardened.openafs
+- linuxPackages_6_13_hardened.openafs_1_8
+- linuxPackages_6_1_hardened.openafs
+- linuxPackages_6_1_hardened.openafs_1_8
+- linuxPackages_6_6_hardened.openafs
+- linuxPackages_6_6_hardened.openafs_1_8
+- linuxPackages_hardened.openafs
+- linuxPackages_hardened.openafs_1_8
 
-### I assert that this issue is relevant for Nixpkgs
+  :x: 1 package failed to build:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- linuxPackages_latest-libre.openafs (linuxKernel.packages.linux_latest_libre.openafs, linuxPackages_latest-libre.openafs_1_8)
 
-### Is this issue important to you?
+  :white_check_mark: 13 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- linuxKernel.packages.linux_5_10.openafs (linuxKernel.packages.linux_5_10.openafs_1_8)
+- linuxKernel.packages.linux_5_15.openafs (linuxKernel.packages.linux_5_15.openafs_1_8)
+- linuxKernel.packages.linux_5_4.openafs (linuxKernel.packages.linux_5_4.openafs_1_8)
+- linuxKernel.packages.linux_6_1.openafs (linuxKernel.packages.linux_6_1.openafs_1_8)
+- linuxKernel.packages.linux_6_12.openafs (linuxKernel.packages.linux_6_12.openafs_1_8)
+- linuxKernel.packages.linux_6_13.openafs (linuxKernel.packages.linux_6_13.openafs_1_8)
+- linuxPackages_latest.openafs (linuxKernel.packages.linux_6_14.openafs, linuxPackages_latest.openafs_1_8)
+- linuxPackages.openafs (linuxKernel.packages.linux_6_6.openafs, linuxPackages.openafs_1_8)
+- linuxPackages-libre.openafs (linuxKernel.packages.linux_libre.openafs, linuxPackages-libre.openafs_1_8)
+- linuxPackages_lqx.openafs (linuxKernel.packages.linux_lqx.openafs, linuxPackages_lqx.openafs_1_8)
+- linuxPackages_xanmod.openafs (linuxKernel.packages.linux_xanmod.openafs, linuxPackages_xanmod.openafs_1_8)
+- linuxPackages_xanmod_latest.openafs (linuxKernel.packages.linux_xanmod_latest.openafs, linuxPackages_xanmod_latest.openafs_1_8, linuxPackages_xanmod_stable.openafs, linuxPackages_xanmod_stable.openafs_1_8)
+- linuxPackages_zen.openafs (linuxKernel.packages.linux_zen.openafs, linuxPackages_zen.openafs_1_8)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/410493
+### `aarch64-linux`
+
+  :fast_forward: 52 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_10_hardened.openafs
+- linuxKernel.packages.linux_5_10_hardened.openafs_1_8
+- linuxKernel.packages.linux_5_15_hardened.openafs
+- linuxKernel.packages.linux_5_15_hardened.openafs_1_8
+- linuxKernel.packages.linux_5_4_hardened.openafs
+- linuxKernel.packages.linux_5_4_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_12_hardened.openafs
+- linuxKernel.packages.linux_6_12_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_13_hardened.openafs
+- linuxKernel.packages.linux_6_13_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_1_hardened.openafs
+- linuxKernel.packages.linux_6_1_hardened.openafs_1_8
+- linuxKernel.packages.linux_6_6_hardened.openafs
+- linuxKernel.packages.linux_6_6_hardened.openafs_1_8
+- linuxKernel.packages.linux_hardened.openafs
+- linuxKernel.packages.linux_hardened.openafs_1_8
+- linuxKernel.packages.linux_lqx.openafs
+- linuxKernel.packages.linux_lqx.openafs_1_8
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openafs_1_8
+- linuxKernel.packages.linux_xanmod_latest.openafs
+- linuxKernel.packages.linux_xanmod_latest.openafs_1_8
+- linuxKernel.packages.linux_xanmod_stable.openafs
+- linuxKernel.packages.linux_xanmod_stable.openafs_1_8
+- linuxKernel.packages.linux_zen.openafs
+- linuxKernel.packages.linux_zen.openafs_1_8
+- linuxPackages_5_10_hardened.openafs
+- linuxPackages_5_10_hardened.openafs_1_8
+- linuxPackages_5_15_hardened.openafs
+- linuxPackages_5_15_hardened.openafs_1_8
+- linuxPackages_5_4_hardened.openafs
+- linuxPackages_5_4_hardened.openafs_1_8
+- linuxPackages_6_12_hardened.openafs
+- linuxPackages_6_12_hardened.openafs_1_8
+- linuxPackages_6_13_hardened.openafs
+- linuxPackages_6_13_hardened.openafs_1_8
+- linuxPackages_6_1_hardened.openafs
+- linuxPackages_6_1_hardened.openafs_1_8
+- linuxPackages_6_6_hardened.openafs
+- linuxPackages_6_6_hardened.openafs_1_8
+- linuxPackages_hardened.openafs
+- linuxPackages_hardened.openafs_1_8
+- linuxPackages_lqx.openafs
+- linuxPackages_lqx.openafs_1_8
+- linuxPackages_xanmod.openafs
+- linuxPackages_xanmod.openafs_1_8
+- linuxPackages_xanmod_latest.openafs
+- linuxPackages_xanmod_latest.openafs_1_8
+- linuxPackages_xanmod_stable.openafs
+- linuxPackages_xanmod_stable.openafs_1_8
+- linuxPackages_zen.openafs
+- linuxPackages_zen.openafs_1_8
+
+  :x: 1 package failed to build:
+
+- linuxPackages_latest-libre.openafs (linuxKernel.packages.linux_latest_libre.openafs, linuxPackages_latest-libre.openafs_1_8)
+
+  :white_check_mark: 9 packages built:
+
+- linuxKernel.packages.linux_5_10.openafs (linuxKernel.packages.linux_5_10.openafs_1_8)
+- linuxKernel.packages.linux_5_15.openafs (linuxKernel.packages.linux_5_15.openafs_1_8)
+- linuxKernel.packages.linux_5_4.openafs (linuxKernel.packages.linux_5_4.openafs_1_8)
+- linuxKernel.packages.linux_6_1.openafs (linuxKernel.packages.linux_6_1.openafs_1_8)
+- linuxKernel.packages.linux_6_12.openafs (linuxKernel.packages.linux_6_12.openafs_1_8)
+- linuxKernel.packages.linux_6_13.openafs (linuxKernel.packages.linux_6_13.openafs_1_8)
+- linuxPackages_latest.openafs (linuxKernel.packages.linux_6_14.openafs, linuxPackages_latest.openafs_1_8)
+- linuxPackages.openafs (linuxKernel.packages.linux_6_6.openafs, linuxPackages.openafs_1_8)
+- linuxPackages-libre.openafs (linuxKernel.packages.linux_libre.openafs, linuxPackages-libre.openafs_1_8)

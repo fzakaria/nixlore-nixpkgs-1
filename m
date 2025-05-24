@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dns: 10.0.0 -> 10.1.0
-Date: Sat, 24 May 2025 14:14:55 +0000
-Message-ID: <410539.patch.5c64de12a2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <410539@nixpkgs.nixlore.dev>
-References: <410539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] grafana: 12.0.0 -> 12.0.0+security-01, fixes CVE-2025-4123 & CVE-2025-3580
+Date: Sat, 24 May 2025 14:15:38 +0000
+Message-ID: <410502.merged.1748096138@nixpkgs.nixlore.dev>
+In-Reply-To: <410502@nixpkgs.nixlore.dev>
+References: <410502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410539/commits/5c64de12a2fcce74ed211b7d6e3b2f2ca6abde6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410502
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
-index ed889526432b..7fb990255e8b 100644
---- a/pkgs/development/ocaml-modules/dns/default.nix
-+++ b/pkgs/development/ocaml-modules/dns/default.nix
-@@ -18,13 +18,13 @@
- 
- buildDunePackage rec {
-   pname = "dns";
--  version = "10.0.0";
-+  version = "10.1.0";
- 
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-dns/releases/download/v${version}/dns-${version}.tbz";
--    hash = "sha256-dPO9BjvTE0UrpxKrmtgPrgfV/2uG/E9Wd/BNYSMtFwI=";
-+    hash = "sha256-XG/qUUzsOccy5xdkZD6PuViN7gOMmRwYSsy+07QeN9I=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-25.05 as 6e2d72303d7fc453861a73f62b9c6444f8aa90ee.

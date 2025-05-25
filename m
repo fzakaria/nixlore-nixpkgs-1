@@ -1,71 +1,49 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "brandishcode" <brandishcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roslyn-ls: 5.0.0-1.25263.3 -> 5.0.0-1.25266.2
-Date: Sun, 25 May 2025 13:48:49 +0000
-Message-ID: <410806.patch.006f78adc7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <410806@nixpkgs.nixlore.dev>
-References: <410806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Sun, 25 May 2025 13:50:24 +0000
+Message-ID: <410796.c2907839374@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410806/commits/006f78adc7d07ea02040d701b656aa69434abd4c
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2907839374
+X-GitHub-Login: brandishcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roslyn-ls/deps.json   | 12 ++++++------
- pkgs/by-name/ro/roslyn-ls/package.nix |  6 +++---
- 2 files changed, 9 insertions(+), 9 deletions(-)
+@axelkar 
 
-diff --git a/pkgs/by-name/ro/roslyn-ls/deps.json b/pkgs/by-name/ro/roslyn-ls/deps.json
-index c6dee3bbd21d..728f6b4653fe 100644
---- a/pkgs/by-name/ro/roslyn-ls/deps.json
-+++ b/pkgs/by-name/ro/roslyn-ls/deps.json
-@@ -193,15 +193,15 @@
-   },
-   {
-     "pname": "Microsoft.DotNet.Arcade.Sdk",
--    "version": "9.0.0-beta.25255.5",
--    "hash": "sha256-AgHPYDKvoO3a2zoRSgnokC6XrF521V1lQ9KEPcKyS5E=",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/1a5f89f6-d8da-4080-b15f-242650c914a8/nuget/v3/flat2/microsoft.dotnet.arcade.sdk/9.0.0-beta.25255.5/microsoft.dotnet.arcade.sdk.9.0.0-beta.25255.5.nupkg"
-+    "version": "9.0.0-beta.25263.2",
-+    "hash": "sha256-mFVYybJiMi58vu+hT4VfXgWCWAXGeKxI7OwUQi2FO/A=",
-+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/1a5f89f6-d8da-4080-b15f-242650c914a8/nuget/v3/flat2/microsoft.dotnet.arcade.sdk/9.0.0-beta.25263.2/microsoft.dotnet.arcade.sdk.9.0.0-beta.25263.2.nupkg"
-   },
-   {
-     "pname": "Microsoft.DotNet.XliffTasks",
--    "version": "9.0.0-beta.25255.5",
--    "hash": "sha256-yigTPcb88S+1FUal0K/fL5pu5I/dmPACAo2sPOTDfZk=",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/1a5f89f6-d8da-4080-b15f-242650c914a8/nuget/v3/flat2/microsoft.dotnet.xlifftasks/9.0.0-beta.25255.5/microsoft.dotnet.xlifftasks.9.0.0-beta.25255.5.nupkg"
-+    "version": "9.0.0-beta.25263.2",
-+    "hash": "sha256-J86joC1OMlnjMppEBf9GwEbc0IdVJ/XjshBiZunH/EU=",
-+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/1a5f89f6-d8da-4080-b15f-242650c914a8/nuget/v3/flat2/microsoft.dotnet.xlifftasks/9.0.0-beta.25263.2/microsoft.dotnet.xlifftasks.9.0.0-beta.25263.2.nupkg"
-   },
-   {
-     "pname": "Microsoft.Extensions.Configuration",
-diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
-index 4c45c67694c9..60c5cb3b1360 100644
---- a/pkgs/by-name/ro/roslyn-ls/package.nix
-+++ b/pkgs/by-name/ro/roslyn-ls/package.nix
-@@ -32,18 +32,18 @@ in
- buildDotnetModule rec {
-   inherit pname dotnet-sdk dotnet-runtime;
- 
--  vsVersion = "2.78.15";
-+  vsVersion = "2.80.16";
-   src = fetchFromGitHub {
-     owner = "dotnet";
-     repo = "roslyn";
-     rev = "VSCode-CSharp-${vsVersion}";
--    hash = "sha256-Lim2f2//NFiMrZzvpREMlk6/5NWatVTiQrciAAxIiLY=";
-+    hash = "sha256-4kFu0bxbLZ31ifGluSrN9sN5EwzLg3bVHnh9iB9TGpA=";
-   };
- 
-   # versioned independently from vscode-csharp
-   # "roslyn" in here:
-   # https://github.com/dotnet/vscode-csharp/blob/main/package.json
--  version = "5.0.0-1.25263.3";
-+  version = "5.0.0-1.25266.2";
-   projectFile = "src/LanguageServer/${project}/${project}.csproj";
-   useDotnetFromEnv = true;
-   nugetDeps = ./deps.json;
+I am still new in nix, how do I actually test my package (right now I can confirm the changes by doing it locally by overriding `ranger` in my configuration). I tried `nix-build -A ranger --arg rangerGit true` but no luck, the version that gets created under `result` is still `1.9.4`.
+
+_My nixos configuration for ranger_
+```nix
+{
+  programs.ranger = {
+    enable = true;
+    package = pkgs.ranger.overrideAttrs (old: {
+      src = pkgs.fetchFromGitHub {
+        owner = "ranger";
+        repo = "ranger";
+        # url = "https://github.com/ranger/ranger";
+        rev = "b00f923911090204139c9e19ba42e9d80aa0889f";
+        hash = "sha256-ksWlopkqD/98hwVspIRIEGCN/L/OuVlVyXftfza4LhI=";
+      };
+
+      preConfigure = old.preConfigure + ''
+        substituteInPlace ranger/data/scope.sh \
+          --replace "# video/*)" "video/*)" \
+          --replace "#     # Get frame 10% into video" "    # Get frame 10% into video" \
+          --replace "#     ffmpegthumbnailer -i \"\''${FILE_PATH}\" -o \"\''${IMAGE_CACHE_PATH}\" -s 0 && exit 6" \
+              '    ffmpegthumbnailer -i "''${FILE_PATH}" -o "''${IMAGE_CACHE_PATH}" -s 0 && exit 6
+                    exit 1;;'
+      '';
+    });
+    extraConfig = ''
+      set preview_images_method sixel
+      set use_preview_script true
+    '';
+    extraPackages = with pkgs; [ ffmpegthumbnailer ];
+  };
+}
+```

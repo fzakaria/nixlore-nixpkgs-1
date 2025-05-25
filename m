@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotboris" <dotboris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] coredns: allow specifying position for externalPlugins
-Date: Wed, 21 May 2025 06:08:33 +0000
-Message-ID: <360798.c2896715275@nixpkgs.nixlore.dev>
-In-Reply-To: <360798@nixpkgs.nixlore.dev>
-References: <360798@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 23:20:22 +0000
+Message-ID: <360798.rc2106334232@nixpkgs.nixlore.dev>
+In-Reply-To: <360798.rc2097139033@nixpkgs.nixlore.dev>
+References: <360798@nixpkgs.nixlore.dev> <360798.rc2097139033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798#issuecomment-2896715275
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798#discussion_r2106334232
+X-GitHub-Login: dotboris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+> @@ -53,7 +34,35 @@ buildGoModule rec {
+> [...]
+> +          formatPlugin = { name, repo, ... }: "${name}:${repo}";
+> +        in
+> +        if position == "end-of-file" then
+> +          "echo ${formatPlugin plugin} >> plugin.cfg"
+> +        else if position == "start-of-file" then
+> +          "sed -i '1i ${formatPlugin plugin}' plugin.cfg"
+> +        else if lib.hasAttrByPath [ "before" ] position then
+> +          "sed -i '/^${position.before}:/i ${formatPlugin plugin}' plugin.cfg"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5481
+I just tested this and it doesn't fail, it does nothing. I'll look into generating an error for this.

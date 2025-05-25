@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
-Date: Sun, 25 May 2025 21:48:54 +0000
-Message-ID: <410837.c2908105966@nixpkgs.nixlore.dev>
-In-Reply-To: <410837@nixpkgs.nixlore.dev>
-References: <410837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelorama: Pin Godot version
+Date: Sun, 25 May 2025 21:50:09 +0000
+Message-ID: <410887.r2866951489@nixpkgs.nixlore.dev>
+In-Reply-To: <410887@nixpkgs.nixlore.dev>
+References: <410887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2908105966
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410887#pullrequestreview-2866951489
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec send you a fix for kindparse!
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

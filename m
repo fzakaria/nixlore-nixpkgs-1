@@ -1,31 +1,37 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.cashaddress: fix version
-Date: Sun, 25 May 2025 16:52:34 +0000
-Message-ID: <410853.patch.20dcb0382de9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.cashaddress: remove problematic with lib usage
+Date: Sun, 25 May 2025 16:52:35 +0000
+Message-ID: <410853.patch.853d9a1ae475@nixpkgs.nixlore.dev>
 In-Reply-To: <410853@nixpkgs.nixlore.dev>
 References: <410853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410853/commits/20dcb0382de905a39b27b66b84315a4c232017a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410853/commits/853d9a1ae47592dd224ac7bcf156ab89c7280a47
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cashaddress/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/cashaddress/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cashaddress/default.nix b/pkgs/development/python-modules/cashaddress/default.nix
-index ec7d20a9af68..f6338329bcc7 100644
+index f6338329bcc7..433bacc750d1 100644
 --- a/pkgs/development/python-modules/cashaddress/default.nix
 +++ b/pkgs/development/python-modules/cashaddress/default.nix
-@@ -9,7 +9,7 @@
+@@ -27,11 +27,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "cashaddress";
--  version = "1.0.6-unstable-2015-05-19";
-+  version = "1.0.6-unstable-2019-05-15";
-   pyproject = true;
+   pythonImportsCheck = [ "cashaddress" ];
  
-   disabled = pythonOlder "3.7";
+-  meta = with lib; {
++  meta = {
+     description = "Python tool for convert bitcoin cash legacy addresses";
+     homepage = "https://github.com/oskyk/cashaddress";
+     changelog = "https://github.com/oskyk/cashaddress/releases/tag/${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

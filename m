@@ -1,16 +1,21 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trimmomatic: fix build by switching to JDK 21
-Date: Sun, 25 May 2025 13:53:25 +0000
-Message-ID: <410808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trimmomatic: fix build by switching to JDK 21
+Date: Sun, 25 May 2025 13:53:26 +0000
+Message-ID: <410808.patch.1d9da023e6dd@nixpkgs.nixlore.dev>
+In-Reply-To: <410808@nixpkgs.nixlore.dev>
+References: <410808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410808/commits/1d9da023e6ddb5ee4ec7dd0e4632165b8c4bfa52
 X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, the invocation of jre_minimal in conjunction with JDK 11 leads to failures; `jlink` complains about a version mismatch with the target JRE version:
+For some reason, the invocation of jre_minimal in conjunction with
+JDK 11 leads to failures; `jlink` complains about a version mismatch
+with the target JRE version:
+
 ```
 Running phase: patchPhase
 Running phase: updateAutotoolsGnuConfigScriptsPhase
@@ -19,42 +24,31 @@ no configure script, doing nothing
 Running phase: buildPhase
 Error: jlink version 21.0 does not match target java.base version 11.0
 ```
-I didn't invest much time into figuring out how this happens, because simply switching to JDK 21 seems to at least fix the failing build.
 
-Part of #ZurichZHF
-Works towards https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I didn't invest much time into figuring out how this happens, because
+simply switching to JDK 21 seems to do at least fix the failing build.
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410808
-base-commit: 599a0e6560244005a8d1bc262c9858e976d78834
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1905b8625cf..95dcc364fe13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15635,14 +15635,14 @@ with pkgs;
+     ;
+ 
+   trimmomatic = callPackage ../applications/science/biology/trimmomatic {
+-    jdk = pkgs.jdk11_headless;
++    jdk = pkgs.jdk21_headless;
+     # Reduce closure size
+     jre = pkgs.jre_minimal.override {
+       modules = [
+         "java.base"
+         "java.logging"
+       ];
+-      jdk = pkgs.jdk11_headless;
++      jdk = pkgs.jdk21_headless;
+     };
+   };
+ 

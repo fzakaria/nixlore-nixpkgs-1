@@ -1,80 +1,21 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] check50: init at 3.3.11
-Date: Sun, 25 May 2025 20:05:49 +0000
-Message-ID: <410911.patch.201195910615@nixpkgs.nixlore.dev>
-In-Reply-To: <410911@nixpkgs.nixlore.dev>
-References: <410911@nixpkgs.nixlore.dev>
+Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
+Date: Sun, 25 May 2025 20:06:35 +0000
+Message-ID: <410837.c2908055238@nixpkgs.nixlore.dev>
+In-Reply-To: <410837@nixpkgs.nixlore.dev>
+References: <410837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410911/commits/201195910615a750300a5036e92f8f812aa0fd89
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2908055238
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ch/check50/package.nix | 54 +++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ch/check50/package.nix
+> `python3Packages.percol`: pinned rev is the latest. Not used by any other packages. [@k0ral](https://github.com/k0ral) is the maintainer. (Please check in here if you're using this.)
 
-diff --git a/pkgs/by-name/ch/check50/package.nix b/pkgs/by-name/ch/check50/package.nix
-new file mode 100644
-index 000000000000..4651da8a8150
---- /dev/null
-+++ b/pkgs/by-name/ch/check50/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "check50";
-+  version = "3.3.11";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cs50";
-+    repo = "check50";
-+    tag = "v${version}";
-+    hash = "sha256-+qyEMzAJG/fyIqj+0mk0HTxTlQk6sHZhvmfd9Hgj/aw=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    attrs
-+    beautifulsoup4
-+    jinja2
-+    lib50
-+    packaging
-+    pexpect
-+    pyyaml
-+    requests
-+    setuptools # required for import pkg_resources
-+    termcolor
-+  ];
-+
-+  pythonImportsCheck = [ "check50" ];
-+
-+  nativeCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  # no python tests
-+
-+  meta = {
-+    description = "Testing tool for checking student CS50 code";
-+    homepage = "https://cs50.readthedocs.io/projects/check50/en/latest/";
-+    downloadPage = "https://github.com/cs50/check50";
-+    changelog = "https://github.com/cs50/check50/releases/tag/v${version}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+    mainProgram = "check50";
-+  };
-+}
+As a matter of fact:
+- I'm not using `percol` anymore, so I personally won't miss it should you remove it from nixpkgs
+- although the project hasn't got any love for the past 6 years, it is still very much functional (as far as I've checked)
+
+The [commit history](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/development/python-modules/percol/default.nix) suggests that the derivation's version got upgraded by several people other than me, so there might still be users of that derivation.

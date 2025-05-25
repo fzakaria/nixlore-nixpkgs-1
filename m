@@ -1,106 +1,125 @@
-From: "Joshua Park" <123624726+joshprk@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/limine: revert install script to fix regression for certain firmware
-Date: Sun, 25 May 2025 02:06:47 +0000
-Message-ID: <410687.patch.23bfc090dc87@nixpkgs.nixlore.dev>
-In-Reply-To: <410687@nixpkgs.nixlore.dev>
-References: <410687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: substitute pname for strings (python3Packages.[s-z0-9_].*)
+Date: Sun, 25 May 2025 02:07:12 +0000
+Message-ID: <410688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410687/commits/23bfc090dc87ff649008bb43e8284d66709dfc28
-X-GitHub-Login: joshprk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410688
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boot/loader/limine/limine-install.py      | 43 +++----------------
- 1 file changed, 7 insertions(+), 36 deletions(-)
+Repeat of https://github.com/NixOS/nixpkgs/pull/410679, this time limited to `pkgs/development/python-modules/[s-zS-Z0-9_]`, part of https://github.com/NixOS/nixpkgs/issues/346453
 
-diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-index c775d65d4057..94d47a3169c1 100644
---- a/nixos/modules/system/boot/loader/limine/limine-install.py
-+++ b/nixos/modules/system/boot/loader/limine/limine-install.py
-@@ -168,29 +168,14 @@ def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
-     return entry
- 
- 
--def generate_config_entry(profile: str, gen: str, special: bool) -> str:
-+def generate_config_entry(profile: str, gen: str) -> str:
-     time = datetime.datetime.fromtimestamp(os.stat(get_system_path(profile,gen), follow_symlinks=False).st_mtime).strftime("%F %H:%M:%S")
-     boot_json = json.load(open(os.path.join(get_system_path(profile, gen), 'boot.json'), 'r'))
-     boot_spec = bootjson_to_bootspec(boot_json)
- 
--    specialisation_list = boot_spec.specialisations.items()
--    depth = 2
--    entry = ""
--
--    if len(specialisation_list) > 0:
--        depth += 1
--        entry += '/' * (depth-1)
--
--        if special:
--            entry += '+'
--
--        entry += f'Generation {gen}' + '\n'
--        entry += config_entry(depth, boot_spec, f'Default', str(time))
--    else:
--        entry += config_entry(depth, boot_spec, f'Generation {gen}', str(time))
--
--    for spec, spec_boot_spec in specialisation_list:
--        entry += config_entry(depth, spec_boot_spec, f'{spec}', str(time))
-+    entry = config_entry(2, boot_spec, f'Generation {gen}', time)
-+    for spec, spec_boot_spec in boot_spec.specialisations.items():
-+        entry += config_entry(2, spec_boot_spec, f'Generation {gen}, Specialisation {spec}', str(time))
-     return entry
- 
- 
-@@ -284,17 +269,13 @@ def main():
-     editor_enabled = 'yes' if config('enableEditor') else 'no'
-     hash_mismatch_panic = 'yes' if config('panicOnChecksumMismatch') else 'no'
- 
--    last_gen = get_gens()[-1]
--    last_gen_json = json.load(open(os.path.join(get_system_path('system', last_gen), 'boot.json'), 'r'))
--    last_gen_boot_spec = bootjson_to_bootspec(last_gen_json)
--
-     config_file = config('extraConfig') + '\n'
-     config_file += textwrap.dedent(f'''
-         timeout: {timeout}
-         editor_enabled: {editor_enabled}
-         hash_mismatch_panic: {hash_mismatch_panic}
-         graphics: yes
--        default_entry: {3 if len(last_gen_boot_spec.specialisations.items()) > 0 else 2}
-+        default_entry: 2
-     ''')
- 
-     for wallpaper in config('style', 'wallpapers'):
-@@ -326,11 +307,8 @@ def main():
-         group_name = 'default profile' if profile == 'system' else f"profile '{profile}'"
-         config_file += f'/+NixOS {group_name}\n'
- 
--        isFirst = True
--
-         for gen in sorted(gens, key=lambda x: x, reverse=True):
--            config_file += generate_config_entry(profile, gen, isFirst)
--            isFirst = False
-+            config_file += generate_config_entry(profile, gen)
- 
-     config_file_path = os.path.join(limine_dir, 'limine.conf')
-     config_file += '\n# NixOS boot entries end here\n\n'
-@@ -410,16 +388,9 @@ def main():
-                 efibootmgr = os.path.join(config('efiBootMgrPath'), 'bin', 'efibootmgr')
-                 efi_partition = find_mounted_device(config('efiMountPoint'))
-                 efi_disk = find_disk_device(efi_partition)
--
--                efibootmgr_output = subprocess.check_output([efibootmgr], stderr=subprocess.STDOUT, universal_newlines=True)
--                create_flag = '-c'
--                # Check the output of `efibootmgr` to find if limine is already installed and present in the boot record
--                if matches := re.findall(r'Boot[0-9a-fA-F]{4}\*? Limine', efibootmgr_output):
--                    create_flag = '-C' # if present, keep the same boot order
--
-                 efibootmgr_output = subprocess.check_output([
-                     efibootmgr,
--                    create_flag,
-+                    '-c',
-                     '-d', efi_disk,
-                     '-p', efi_partition.removeprefix(efi_disk).removeprefix('p'),
-                     '-l', f'\\efi\\limine\\{boot_file}',
+Should be zero rebuilds.
+
+All candidates were made using:
+```shell
+#!/usr/bin/env nix-shell
+#!nix-shell -I nixpkgs=. --pure -i bash -p ripgrep sd jq git git-wait lix util-linux
+
+export NIX_PATH= # no nixpkgs-overlay plz
+export NIXPKGS_ALLOW_UNFREE=1
+export NIXPKGS_ALLOW_INSECURE=1
+export NIXPKGS_ALLOW_BROKEN=1
+
+git-wait restore .
+
+test -s packages.json || ( set -x;
+  time nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f ./. -qaP --json --meta --drv-path --out-path --show-trace --no-allow-import-from-derivation --arg config '{ allowAliases = false; }' > packages.json
+)
+
+list_attrpath_fname_col() {
+    jq <packages.json 'to_entries[] | select(.value.meta.position==null|not) | "\(.key)\t\(.value.meta.position)"' -r |
+        sed -e "s#\t$(realpath .)/#\t#" |
+        sed -e 's#:\([0-9]*\)$#\t\1#' |
+        grep . |
+        grep -iv haskell |
+        grep -iv /top-level/ |
+        grep -iv chicken |
+        grep -E 'pkgs/development/python-modules/[s-zS-Z0-9_]' |
+        grep -iv build |
+        grep -E '/(package|default)\.nix'
+}
+
+while read attrpath fname col; do
+    grep -qE 'repo *= *("\$\{pname\}"|pname);' "$fname" || continue
+
+    echo | (
+
+        echo "$attrpath"
+        data="$(nix eval --log-format raw --impure --expr 'with import ./. {}; lib.attrsets.filterAttrsRecursive (n: v: !lib.isFunction v) { inherit ('"$attrpath"') pname drvPath passthru meta; drvPath2='"$attrpath"'.src.drvPath; }' --json)" || exit
+        test -n "$data" || exit
+        pname="$(jq <<<"$data" .pname -r)"
+        test -n "$pname" || exit
+
+        (set -x
+            sd -F '${pname}'  "$pname"         "$fname"
+            sd -F ' = pname;' " = \"$pname\";" "$fname"
+        )
+
+        data2="$(nix eval --log-format raw --impure --expr 'with import ./. {}; lib.attrsets.filterAttrsRecursive (n: v: !lib.isFunction v) { inherit ('"$attrpath"') pname drvPath passthru meta; drvPath2='"$attrpath"'.src.drvPath; }' --json)"
+        if [[ "$data" = "$data2" ]]; then
+            (set -x; git-wait add "$fname")
+        else
+            (set -x; git-wait restore "$fname")
+            exit
+        fi
+
+        (set -x
+            sd -F ' rec {' ' {' "$fname"
+        )
+
+        data3="$(nix eval --log-format raw --impure --expr 'with import ./. {}; lib.attrsets.filterAttrsRecursive (n: v: !lib.isFunction v) { inherit ('"$attrpath"') pname drvPath passthru meta; drvPath2='"$attrpath"'.src.drvPath; }' --json 2>/dev/null)"
+
+        if [[ "$data" = "$data3" ]]; then
+            (set -x; git-wait add "$fname")
+        else
+            (set -x; git-wait restore "$fname")
+        fi
+
+    )
+
+done < <(list_attrpath_fname_col)
+
+git restore .
+
+time nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f ./. -qaP --json --meta --drv-path --out-path --show-trace --no-allow-import-from-derivation --arg config '{ allowAliases = false; }' > packages2.json
+```
+`diff packages{,2}.json` is empty, indicating that no package nor src derivation has changed, nor have i introduced any eval failures. I checked and cherry-picked the changes using `GIT_DIFF_OPTS='-u20' git -c interactive.singleKey=true add --patch` along to some music. I then tested merging against master, staging and staging-next, and reverted one migration that would conflict with staging
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410688
+base-commit: a6c856ab10c252c5bb1ea9e917218b075af43537

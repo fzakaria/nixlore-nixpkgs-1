@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiodocker: unstable-2022-01-20 -> 0.24.0
-Date: Sun, 25 May 2025 16:08:14 +0000
-Message-ID: <410830.merged.1748189294@nixpkgs.nixlore.dev>
-In-Reply-To: <410830@nixpkgs.nixlore.dev>
-References: <410830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: revert install script to fix regression for certain firmware
+Date: Sun, 25 May 2025 16:08:23 +0000
+Message-ID: <410687.c2907917471@nixpkgs.nixlore.dev>
+In-Reply-To: <410687@nixpkgs.nixlore.dev>
+References: <410687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410830
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410687#issuecomment-2907917471
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f60a814a2c751d4e2444a590e777967c7e21b6ff.
+bisected the bad commit is 95030d7

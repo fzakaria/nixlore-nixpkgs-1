@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.67.0 -> 1.69.0
-Date: Sun, 25 May 2025 18:20:54 +0000
-Message-ID: <410885.patch.51d32532002a@nixpkgs.nixlore.dev>
-In-Reply-To: <410885@nixpkgs.nixlore.dev>
-References: <410885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cfclient: init at 2025.2
+Date: Sun, 25 May 2025 18:21:02 +0000
+Message-ID: <410846.rc2106272337@nixpkgs.nixlore.dev>
+In-Reply-To: <410846.patch.0b95d24dabdd@nixpkgs.nixlore.dev>
+References: <410846@nixpkgs.nixlore.dev> <410846.patch.0b95d24dabdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410885/commits/51d32532002aebc308388b3b9685babe9f5f595e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846#discussion_r2106272337
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/amazonwebservices.amazon-q-vscode/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    pyusb
+> +    pyserial
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-index a31f8a10bb37..35472c001333 100644
---- a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-   mktplcRef = {
-     name = "amazon-q-vscode";
-     publisher = "AmazonWebServices";
--    version = "1.67.0";
--    hash = "sha256-1GShGk0ulYlpJpcdai7T2n0p2v1qicLE4X2d7Pqx4Zc=";
-+    version = "1.69.0";
-+    hash = "sha256-DmkDkBItpcbCW3pQJ2j4SFJFubSL9jhfF66EDN96W5k=";
-   };
- 
-   meta = {
+Why? Add a comment, please

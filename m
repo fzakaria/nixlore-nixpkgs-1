@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] hadolint-sarif: 0.7.0 -> 0.8.0
-Date: Sun, 25 May 2025 10:00:07 +0000
-Message-ID: <410753.patch.bc47c240c794@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] sarif-fmt: 0.7.0 -> 0.8.0
+Date: Sun, 25 May 2025 10:00:08 +0000
+Message-ID: <410753.patch.2cb6f13eaf24@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/bc47c240c79472d4bd15dd4fc7a1abd3c3326318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/2cb6f13eaf24b75345948a715f7c3f4a6452ec7d
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc08b3d8e56c2ad35add3681866507b748f509d6)
+(cherry picked from commit d4a29cfde5c1aff546ad84e84c1fbcc280499ab8)
 ---
- pkgs/by-name/ha/hadolint-sarif/package.nix | 6 +++---
+ pkgs/by-name/sa/sarif-fmt/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hadolint-sarif/package.nix b/pkgs/by-name/ha/hadolint-sarif/package.nix
-index 02baea0f720c..3ec435ccb785 100644
---- a/pkgs/by-name/ha/hadolint-sarif/package.nix
-+++ b/pkgs/by-name/ha/hadolint-sarif/package.nix
-@@ -7,15 +7,15 @@
+diff --git a/pkgs/by-name/sa/sarif-fmt/package.nix b/pkgs/by-name/sa/sarif-fmt/package.nix
+index 121762365651..cba1bff8a1ef 100644
+--- a/pkgs/by-name/sa/sarif-fmt/package.nix
++++ b/pkgs/by-name/sa/sarif-fmt/package.nix
+@@ -8,15 +8,15 @@
  }:
  rustPlatform.buildRustPackage rec {
-   pname = "hadolint-sarif";
+   pname = "sarif-fmt";
 -  version = "0.7.0";
 +  version = "0.8.0";
  
    src = fetchCrate {
      inherit pname version;
--    hash = "sha256-HPGVqAk1bXzeblTc4AnCLsHB60CKFV8ImO+MFqM10YI=";
-+    hash = "sha256-7xvo194lCQpDtLgwX6rZEkwG3hYTp5czjw4GrEaivsI=";
+-    hash = "sha256-uQQ/UbmyPJbilxP2R+6KyBkf2dzGohN22xCCtU31y0s=";
++    hash = "sha256-Xc9uc//5wTBWJ89mcaC/4c8/xtTvnu8g2Aa1viUhluo=";
    };
  
    useFetchCargoVendor = true;
--  cargoHash = "sha256-1nl5Myr8o1gyvkpsdMVLjZqnLkULOmxUOT0NmVe+0Oo=";
-+  cargoHash = "sha256-R4fGlo65/suNozEzRaQ3k6Ys4CMBheT2+rHZZZuIstM=";
+-  cargoHash = "sha256-naABVC4z5tYfe/Y2Gw4wp2Ye9wIF0Wq7jqhelcRQY30=";
++  cargoHash = "sha256-h4g4+2yiqr3CTkSgv8fTHEVQwSunFfYFhIczSGA+M5U=";
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+   # `test_clippy` (the only test we enable) is broken on Darwin
+   # because `--enable-profiler` is not enabled in rustc on Darwin

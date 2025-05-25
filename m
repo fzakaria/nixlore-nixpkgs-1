@@ -1,77 +1,59 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lib/attrsets: add tests for getFirstOutput
-Date: Sun, 25 May 2025 12:27:24 +0000
-Message-ID: <410779.patch.d9f168c77c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lib/attrsets: make getFirstOutput support strings
+Date: Sun, 25 May 2025 12:27:25 +0000
+Message-ID: <410779.patch.0101a86ecdd1@nixpkgs.nixlore.dev>
 In-Reply-To: <410779@nixpkgs.nixlore.dev>
 References: <410779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410779/commits/d9f168c77c4d50935b6f8f331ef454a10cb2eac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410779/commits/0101a86ecdd1b8c9847bd3d2062f20b51a088b95
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/misc.nix | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ lib/attrsets.nix   |  3 ++-
+ lib/tests/misc.nix | 10 ++++++++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 0d8377ec6006..c319512d0813 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -61,6 +61,7 @@ let
-     genList
-     getExe
-     getExe'
-+    getFirstOutput
-     getLicenseFromSpdxIdOr
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index fc6bf84415b8..3842ad2cd348 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -28,6 +28,7 @@ let
      groupBy
-     groupBy'
-@@ -144,6 +145,16 @@ let
-       inherit expected;
-     };
- 
-+  basicTestDerivation = lib.extendDerivation true { } (derivation {
-+    name = "test";
-+    builder = "builder";
-+    system = "system";
-+    outputs = [
-+      "first"
-+      "second"
-+    ];
-+  });
-+
+     take
+     foldl
++    optionals
+     ;
  in
  
- runTests {
-@@ -2020,6 +2031,31 @@ runTests {
-     };
+@@ -1780,7 +1781,7 @@ rec {
+   getFirstOutput =
+     candidates: pkg:
+     let
+-      outputs = builtins.filter (name: hasAttr name pkg) candidates;
++      outputs = optionals (isAttrs pkg) (builtins.filter (name: hasAttr name pkg) candidates);
+       output = builtins.head outputs;
+     in
+     if pkg.outputSpecified or false || outputs == [ ] then pkg else pkg.${output};
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index c319512d0813..17aff1bc456c 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2056,6 +2056,16 @@ runTests {
+     expected = basicTestDerivation.second;
    };
  
-+  testGetFirstOutputFirst = {
-+    expr = getFirstOutput [ "out" "first" ] basicTestDerivation;
-+    expected = basicTestDerivation.first;
++  testGetFirstOutputWithPath = {
++    expr = getFirstOutput [ "out" "first" ] ./misc.nix;
++    expected = ./misc.nix;
 +  };
 +
-+  testGetFirstOutputSecond = {
-+    expr = getFirstOutput [ "out" "second" ] basicTestDerivation;
-+    expected = basicTestDerivation.second;
-+  };
-+
-+  testGetFirstOutputEmpty = {
-+    expr = getFirstOutput [ ] basicTestDerivation;
-+    expected = basicTestDerivation;
-+  };
-+
-+  testGetFirstOutputNonExisting = {
-+    expr = getFirstOutput [ "out" "third" ] basicTestDerivation;
-+    expected = basicTestDerivation;
-+  };
-+
-+  testGetFirstOutputWithOutputSpecified = {
-+    expr = getFirstOutput [ "out" "first" ] basicTestDerivation.second;
-+    expected = basicTestDerivation.second;
++  testGetFirstOutputWithString = {
++    expr = getFirstOutput [ "out" "first" ] "./misc.nix";
++    expected = "./misc.nix";
 +  };
 +
    testMergeAttrsListExample1 = {

@@ -1,15 +1,25 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.76.1 -> 1.77.0
-Date: Sun, 25 May 2025 06:04:50 +0000
-Message-ID: <410702.merged.1748153090@nixpkgs.nixlore.dev>
-In-Reply-To: <410702@nixpkgs.nixlore.dev>
-References: <410702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtl8852au: fix build
+Date: Sun, 25 May 2025 06:06:17 +0000
+Message-ID: <410672.rc2106095993@nixpkgs.nixlore.dev>
+In-Reply-To: <410672.patch.79c1cf6a24ae@nixpkgs.nixlore.dev>
+References: <410672@nixpkgs.nixlore.dev> <410672.patch.79c1cf6a24ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410672#discussion_r2106095993
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 36d0fbd80aabbb119791ff2aacc792f74b98e426.
+> diff --git a/pkgs/os-specific/linux/rtl8852au/default.nix b/pkgs/os-specific/linux/rtl8852au/default.nix
+> @@ -27,6 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      "format"
+>    ];
+>  
+> +  patches = [
+> +    # fix builds for kernels >= 6.13 and 6.14
+> +    (fetchpatch2 {
+> +      url = "https://patch-diff.githubusercontent.com/raw/lwfinger/rtl8852au/pull/115.patch";
+
+Please vendor the patch. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches

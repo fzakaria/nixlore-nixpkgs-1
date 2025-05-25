@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cromite: 135.0.7049.100 -> 137.0.7151.44
-Date: Sun, 25 May 2025 02:19:26 +0000
-Message-ID: <403794.c2907562042@nixpkgs.nixlore.dev>
-In-Reply-To: <403794@nixpkgs.nixlore.dev>
-References: <403794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwl: init module
+Date: Sun, 25 May 2025 13:05:55 +0000
+Message-ID: <403978.rc2106196570@nixpkgs.nixlore.dev>
+In-Reply-To: <403978.rc2105289131@nixpkgs.nixlore.dev>
+References: <403978@nixpkgs.nixlore.dev> <403978.rc2105289131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403794#issuecomment-2907562042
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#discussion_r2106196570
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -331,6 +331,7 @@
+>    ./programs/vivid.nix
+>    ./programs/wavemon.nix
+>    ./programs/wayland/cardboard.nix
+> +  ./programs/wayland/dwl.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2392
+done

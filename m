@@ -1,15 +1,26 @@
-From: "joshprk" <joshprk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: revert install script to fix regression for certain firmware
-Date: Sun, 25 May 2025 19:47:33 +0000
-Message-ID: <410687.c2908042738@nixpkgs.nixlore.dev>
-In-Reply-To: <410687@nixpkgs.nixlore.dev>
-References: <410687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytricia: remove
+Date: Sun, 25 May 2025 19:48:53 +0000
+Message-ID: <410910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410687#issuecomment-2908042738
-X-GitHub-Login: joshprk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410910
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The systemd-boot NixOS module has caused massive duplication of boot entries for me in the past, so that may be something to consider. I think it might be helpful to have a test that warns the user if the system is unbootable by parsing the entries in another PR which I was planning to send after I can start working on this
+Abandoned. Last change was to the README in 2022.
+
+Tracking: #410837
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410910
+base-commit: 0d247fe769abfebf533a5f292c1c183790baa185

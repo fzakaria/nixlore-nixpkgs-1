@@ -1,19 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lasuite-meet: init
-Date: Sun, 25 May 2025 19:29:27 +0000
-Message-ID: <407742.c2908030975@nixpkgs.nixlore.dev>
-In-Reply-To: <407742@nixpkgs.nixlore.dev>
-References: <407742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnatprove: fix building with gcc 14
+Date: Sun, 25 May 2025 20:06:40 +0000
+Message-ID: <407720.r2848213776@nixpkgs.nixlore.dev>
+In-Reply-To: <407720@nixpkgs.nixlore.dev>
+References: <407720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407742#issuecomment-2908030975
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407720#pullrequestreview-2848213776
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My config is here: https://gitlab.com/K900/nix/-/blob/master/machines/miyuki/meet.nix?ref_type=heads
-> 
-> For not redirecting to OIDC, you want `FRONTEND_IS_SILENT_LOGING_ENABLED = "0";` (sic!, typo should be fixed in the next release). No issues with Livekit that I can see.
+Approved.
 
-OK thanks! I'll investigate more on this livekit issue. (but maybe an issue with my configuration?)
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

@@ -1,24 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] workflows/eval: drop process job
-Date: Sun, 25 May 2025 17:26:51 +0000
-Message-ID: <410852.rc2106260944@nixpkgs.nixlore.dev>
-In-Reply-To: <410852.rc2106255408@nixpkgs.nixlore.dev>
-References: <410852@nixpkgs.nixlore.dev> <410852.rc2106255408@nixpkgs.nixlore.dev>
+Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
+Date: Sun, 25 May 2025 17:27:49 +0000
+Message-ID: <410837.c2907959593@nixpkgs.nixlore.dev>
+In-Reply-To: <410837@nixpkgs.nixlore.dev>
+References: <410837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410852#discussion_r2106260944
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2907959593
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -74,59 +74,24 @@ jobs:
->          run: |
->            nix-build untrusted/ci -A eval.singleSystem \
->              --argstr evalSystem "$MATRIX_SYSTEM" \
-> -            --arg chunkSize 10000
-> +            --arg chunkSize 10000 \
-> +            -o merged
+> pyparsing: currently has python 2 and python 3 versions. Remove the python2 one?
 
-Agreed, done.
+Worth a try. I think the only Python2 thing we need to keep alive is resholve.

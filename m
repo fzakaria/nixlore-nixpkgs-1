@@ -1,27 +1,15 @@
-From: "valentinegb" <valentinegb@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gamdl: init at 2.4.2
-Date: Sun, 25 May 2025 18:20:50 +0000
-Message-ID: <410377.rc2106272200@nixpkgs.nixlore.dev>
-In-Reply-To: <410377.rc2106187714@nixpkgs.nixlore.dev>
-References: <410377@nixpkgs.nixlore.dev> <410377.rc2106187714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: Enable ACPI_DEBUG
+Date: Sun, 25 May 2025 18:25:44 +0000
+Message-ID: <410324.c2907989444@nixpkgs.nixlore.dev>
+In-Reply-To: <410324@nixpkgs.nixlore.dev>
+References: <410324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410377#discussion_r2106272200
-X-GitHub-Login: valentinegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410324#issuecomment-2907989444
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  pname = "pymp4";
-> +  version = "1.4.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-vJ53cyqKFD00w4qoYqVBgHFiRpOOS/PgdYXRklK3e7U=";
-> +  };
-
-I found [this issue](https://github.com/beardypig/pymp4/issues/23) which describes tests failing in the exact manner they failed for me on my end. The issue mentions a change made in Python that v2.8.8 of construct is not compatible with.
+@alyssais Is there a branch I should merge into for that, or will you just make sure to merge this at the same time as the next batch?

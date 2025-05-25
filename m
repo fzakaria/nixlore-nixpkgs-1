@@ -1,26 +1,16 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: Enable ACPI_DEBUG
-Date: Sun, 25 May 2025 15:33:42 +0000
-Message-ID: <410324.rc2106235144@nixpkgs.nixlore.dev>
-In-Reply-To: <410324.rc2106161572@nixpkgs.nixlore.dev>
-References: <410324@nixpkgs.nixlore.dev> <410324.rc2106161572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 8.14 -> 8.14.1
+Date: Sun, 25 May 2025 15:41:24 +0000
+Message-ID: <410446.c2907902279@nixpkgs.nixlore.dev>
+In-Reply-To: <410446@nixpkgs.nixlore.dev>
+References: <410446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410324#discussion_r2106235144
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410446#issuecomment-2907902279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -134,6 +134,15 @@ let
->          # APEI Generic Hardware Error Source
->          ACPI_APEI_GHES = (option yes);
->  
-> +        # Without this, on some hardware the kernel fails at some
-> +        # point after the EFI stub has executed but before a console
-> +        # is set up.
-> +        # TODO: Figure out why that happens, in case this doesn't fix
-> +        # it for some hardware.
-
-That's fair. And considering the diff in the configfile itself is literally just the addition of `ACPI_DEBUG`, I doubt there's anything else one could configure to fix the same things. I'll just remove the  TODO.
+Successfully created backport PR for `release-25.05`:
+- #410828

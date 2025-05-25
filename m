@@ -1,13 +1,13 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Sun, 25 May 2025 20:12:34 +0000
-Message-ID: <395991.rc2106296048@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 20:40:14 +0000
+Message-ID: <395991.rc2106301845@nixpkgs.nixlore.dev>
 In-Reply-To: <395991.rc2106287890@nixpkgs.nixlore.dev>
 References: <395991@nixpkgs.nixlore.dev> <395991.rc2106287890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2106296048
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2106301845
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +- Neovim Wrapper: Added support for the `vim.o.exrc` option, as well as the `VIMINIT` environment variable, and sourcing of `sysinit.vim`.
 > +
 
-its good enough, especially because you made it shorter. It matches the format in the other document.
+LGTM: 
+![image](https://github.com/user-attachments/assets/b6fc4380-a9d6-44e2-ba03-268c16414f94)

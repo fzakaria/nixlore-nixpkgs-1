@@ -1,37 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.mcpadapt: 0.1.5 -> 0.1.9
-Date: Sun, 25 May 2025 12:13:42 +0000
-Message-ID: <410636.c2907790917@nixpkgs.nixlore.dev>
-In-Reply-To: <410636@nixpkgs.nixlore.dev>
-References: <410636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> pg_yregress/v0.3.0-unstable-2025-06-03
+Date: Sun, 25 May 2025 12:16:07 +0000
+Message-ID: <410685.r2866825220@nixpkgs.nixlore.dev>
+In-Reply-To: <410685@nixpkgs.nixlore.dev>
+References: <410685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410636#issuecomment-2907790917
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410685#pullrequestreview-2866825220
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410636`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
+We need some configuration for the update scripts for this, otherwise odd PRs like this will keep coming up. Or alternatively, disable r-ryantm auto-updates entirely for that package.

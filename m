@@ -1,25 +1,19 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Sun, 25 May 2025 20:40:14 +0000
-Message-ID: <395991.rc2106301845@nixpkgs.nixlore.dev>
-In-Reply-To: <395991.rc2106287890@nixpkgs.nixlore.dev>
-References: <395991@nixpkgs.nixlore.dev> <395991.rc2106287890@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 20:47:09 +0000
+Message-ID: <395991.r2866939486@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2106301845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#pullrequestreview-2866939486
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -33,4 +33,6 @@
->  
->  ### Additions and Improvements {#sec-nixpkgs-release-25.11-lib-additions-improvements}
->  
-> -- Create the first release note entry in this section!
-> +- Neovim Wrapper: Added support for the `vim.o.exrc` option, as well as the `VIMINIT` environment variable, and sourcing of `sysinit.vim`.
-> +
+Approved.
 
-LGTM: 
-![image](https://github.com/user-attachments/assets/b6fc4380-a9d6-44e2-ba03-268c16414f94)
+LGTM. Sorry my reviews were a bit piecemeal!
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

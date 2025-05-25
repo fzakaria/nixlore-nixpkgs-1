@@ -1,133 +1,111 @@
 From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cflib: init at 0.1.28
-Date: Sun, 25 May 2025 16:42:58 +0000
-Message-ID: <410846.patch.0b95d24dabdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cfclient: init at 2025.2
+Date: Sun, 25 May 2025 16:42:59 +0000
+Message-ID: <410846.patch.b6529db3f2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <410846@nixpkgs.nixlore.dev>
 References: <410846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846/commits/0b95d24dabddd50d7c12de449372e241e085cfa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846/commits/b6529db3f2d9c2b4c415baed15711c6967cd052f
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python library to communicate with and control the crazyflie micro
-quadcopters.
+The Crazyflie PC client enables flashing and controlling the Crazyflie.
+It implements the user interface and high-level control (for example
+gamepad handling). The communication with Crazyflie and the
+implementation of the CRTP protocol to control the Crazyflie is handled
+by the cflib project.
 
 Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
- .../python-modules/cflib/default.nix          | 90 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/python-modules/cflib/default.nix
+ pkgs/by-name/cf/cfclient/package.nix | 79 ++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/cf/cfclient/package.nix
 
-diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
+diff --git a/pkgs/by-name/cf/cfclient/package.nix b/pkgs/by-name/cf/cfclient/package.nix
 new file mode 100644
-index 000000000000..a76c9568643d
+index 000000000000..d744757fe5d5
 --- /dev/null
-+++ b/pkgs/development/python-modules/cflib/default.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/cf/cfclient/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  libusb-package,
-+  numpy,
-+  packaging,
-+  pyserial,
-+  pyusb,
-+  scipy,
-+  pytestCheckHook,
-+  pyyaml,
-+  udevCheckHook,
++  qt6,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "cflib";
-+  version = "0.1.28";
++python3Packages.buildPythonApplication rec {
++  pname = "cfclient";
++  version = "2025.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "bitcraze";
-+    repo = "crazyflie-lib-python";
++    repo = "crazyflie-clients-python";
 +    tag = version;
-+    hash = "sha256-vGqwQVD80NcFJosVAmqj66uxYNoVtAqzVhVQiuWP5yM=";
++    hash = "sha256-LCGTMLIfGH59KFwQACyuEQTh/zkGgzXd3e6MkFTgKhA=";
 +  };
 +
 +  strictDeps = true;
 +
-+  build-system = [
++  buildInputs = [
++    qt6.qtbase
++  ];
++
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++  ];
++
++  dontWrapQtApps = true;
++
++  build-system = with python3Packages; [
 +    setuptools
 +    setuptools-scm
 +  ];
 +
-+  pythonRelaxDeps = [ "numpy" ];
++  pythonRelaxDeps = [
++    "numpy"
++    "pyqt6"
++    "vispy"
++  ];
 +
-+  dependencies = [
-+    libusb-package
++  dependencies = with python3Packages; [
++    appdirs
++    cflib
 +    numpy
-+    packaging
++    pyopengl
 +    pyserial
-+    pyusb
-+    scipy
-+  ];
-+
-+  disabledTestPaths = [
-+    # exception: Cannot find a Crazyradio Dongle (HW required)
-+    "sys_test/single_cf_grounded/"
-+    "sys_test/swarm_test_rig/"
-+  ];
-+
-+  pythonImportsCheck = [ "cflib" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    pysdl2
++    pyqtgraph
++    pyqt6
++    pyqt6-sip
 +    pyyaml
++    pyzmq
++    scipy
++    setuptools
++    vispy
 +  ];
 +
-+  # The udevCheckHook is used to verify udev rules
-+  # requires diInstallCheck to be enabled, which is default for pythonPackages
-+  nativeInstallCheckInputs = [
-+    udevCheckHook
-+  ];
++  # No tests
++  doCheck = false;
 +
-+  # Install udev rules as defined
-+  # https://www.bitcraze.io/documentation/repository/crazyflie-lib-python/master/installation/usb_permissions/
-+  postInstall = ''
-+    # Install udev rules
-+    mkdir -p $out/etc/udev/rules.d
-+
-+    cat <<EOF > $out/etc/udev/rules.d/99-bitcraze.rules
-+    # Crazyradio (normal operation)
-+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="7777", MODE="0664", GROUP="plugdev"
-+    # Bootloader
-+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="0101", MODE="0664", GROUP="plugdev"
-+    # Crazyflie (over USB)
-+    SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0664", GROUP="plugdev"
-+    EOF
++  # Use wrapQtApp for Python scripts as the manual mentions that wrapQtAppsHook only applies to binaries
++  postFixup = ''
++    wrapQtApp "$out/bin/cfclient" \
++      --set QT_QPA_PLATFORM "wayland" \
++      --set XDG_CURRENT_DESKTOP "Wayland" \
++      ''${qtWrapperArgs[@]}
 +  '';
 +
 +  meta = {
-+    description = "Python library for the Crazyflie quadcopter by Bitcraze";
-+    homepage = "https://github.com/bitcraze/crazyflie-lib-python";
-+    changelog = "https://github.com/bitcraze/crazyflie-lib-python/releases/tag/${version}";
++    description = "Host applications and library for Crazyflie drones written in Python";
++    homepage = "https://github.com/bitcraze/crazyflie-clients-python";
++    changelog = "https://github.com/bitcraze/crazyflie-clients-python/releases/tag/${version}";
 +    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.brianmcgillion ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7a1e6b8d340..751cece0fb41 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2366,6 +2366,8 @@ self: super: with self; {
- 
-   cfgv = callPackage ../development/python-modules/cfgv { };
- 
-+  cflib = callPackage ../development/python-modules/cflib { };
-+
-   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
- 
-   cfn-lint = callPackage ../development/python-modules/cfn-lint { };

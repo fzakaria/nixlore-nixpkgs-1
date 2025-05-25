@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport jackett 0.22.1512 to 24.11
-Date: Sat, 24 May 2025 08:09:01 +0000
-Message-ID: <393728.closed.1748074141@nixpkgs.nixlore.dev>
-In-Reply-To: <393728@nixpkgs.nixlore.dev>
-References: <393728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkmm3: update homepage
+Date: Sun, 25 May 2025 11:12:38 +0000
+Message-ID: <393697.merged.1748171558@nixpkgs.nixlore.dev>
+In-Reply-To: <393697@nixpkgs.nixlore.dev>
+References: <393697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393728
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393697
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 96c3a525927c3e484e5105dcd37f71e0b8e14d68.

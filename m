@@ -1,48 +1,48 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
-Date: Sun, 25 May 2025 15:29:05 +0000
-Message-ID: <410827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nilathedragon
+Date: Sun, 25 May 2025 15:29:06 +0000
+Message-ID: <410827.patch.554ede7eefb1@nixpkgs.nixlore.dev>
+In-Reply-To: <410827@nixpkgs.nixlore.dev>
+References: <410827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827/commits/554ede7eefb10674057032e44fb3722e999f8427
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brings High-Tide in line with the latest commit (unfortunately upstream currently does not tag / track changes). Due to flatpak support libportal is now a required dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix       | 6 ++++++
+ pkgs/by-name/hi/high-tide/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410827
-base-commit: 59138c7667b7970d205d6a05a8bfa2d78caa3643
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d9731063b760..10f2cd48e71d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17667,6 +17667,12 @@
+     github = "nikstur";
+     githubId = 61635709;
+   };
++  nilathedragon = {
++    email = "nilathedragon@pm.me";
++    name = "Nila The Dragon";
++    github = "nilathedragon";
++    githubId = 43315617;
++  };
+   nilp0inter = {
+     email = "robertomartinezp@gmail.com";
+     github = "nilp0inter";
+diff --git a/pkgs/by-name/hi/high-tide/package.nix b/pkgs/by-name/hi/high-tide/package.nix
+index ff68daa49623..439e050cecf2 100644
+--- a/pkgs/by-name/hi/high-tide/package.nix
++++ b/pkgs/by-name/hi/high-tide/package.nix
+@@ -62,6 +62,7 @@ python3Packages.buildPythonApplication {
+     license = with lib.licenses; [ gpl3Plus ];
+     mainProgram = "HighTide";
+     maintainers = with lib.maintainers; [
++      nilathedragon
+       nyabinary
+       griffi-gh
+     ];

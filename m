@@ -1,20 +1,26 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-discord: init mautrix-discord module
-Date: Sun, 25 May 2025 10:53:33 +0000
-Message-ID: <404871.c2907753323@nixpkgs.nixlore.dev>
-In-Reply-To: <404871@nixpkgs.nixlore.dev>
-References: <404871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Sun, 25 May 2025 12:02:59 +0000
+Message-ID: <404864.rc2106179976@nixpkgs.nixlore.dev>
+In-Reply-To: <404864.rc2094087111@nixpkgs.nixlore.dev>
+References: <404864@nixpkgs.nixlore.dev> <404864.rc2094087111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404871#issuecomment-2907753323
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2106179976
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this. I've actually been running a previous commit of this PR in my infra flake for about a week.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -87,6 +88,10 @@
+>    bpftools,
+>    libbpf,
+>  
+> +  # vmlinux.h file containing the kernel's BTF information,
+> +  # used throughout systemd's BPF programs.
+> +  vmlinux-h ? "${callPackage ./vmlinux-btf.nix { }}/vmlinux.h",
 
-That said, the current module doesn't work for me. `nix-build . -A nixosTests.mautrix-discord` fails with `The option 'nodes.bridge.services.mautrix-discord' does not exist.`
-I also see `cfg.package` used in `systemd.services.mautrix-discord-registration.path` but no `mkPackageOption` for `options.services.mautrix-discord.package`.
-After fixing that, I also ran into `The option 'services.mautrix-discord.registrationFile' does not exist.`
-I think you might've mixed up some commits along the way.
+> Although... I guess it can't really hurt to have one central kitchen sink `vmlinux.h` in Nixpkgs. What do you think?
+
+I think this would make much more sense.

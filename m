@@ -1,26 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JackPala" <JackPala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15, gccgo15, gfortran15, gnat15: init at 15.1.0
-Date: Sun, 25 May 2025 19:14:02 +0000
-Message-ID: <401948.c2908024307@nixpkgs.nixlore.dev>
-In-Reply-To: <401948@nixpkgs.nixlore.dev>
-References: <401948@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Sun, 25 May 2025 21:16:44 +0000
+Message-ID: <401907.c2908086976@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401948#issuecomment-2908024307
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2908086976
+X-GitHub-Login: JackPala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, all *-darwin builds fail, each differently:
-```
-Configuration aarch64-apple-darwin not supported
-```
+Update, it was NOT fixed in #378184 after testing
 
-```
-applying patch /nix/store/q4jsgzk16kz67lll5mw0d2p7p6ggap8s-libgcc-darwin-detection.patch
-patching file libgcc/config.host
-Hunk #1 FAILED at 236.
-```
+This is because of Ozone afaik
 
-All builds on Hydra: https://hydra.nixos.org/eval/1815571?filter=15#tabs-new
+Disabling Ozone for Wayland will cause resizing issues that make the browser unusable without a restart - but you will get some hardware acceleration features
+
+Enabling ozone makes the browser stable again but you lose all hardware acceleration and are left with software encoding and no webGPU things for 3.js and the like.

@@ -1,52 +1,101 @@
-From: "ndrwstn" <ndrwstn@users.noreply.github.com>
+From: "Andrew Austin" <austin@impetuo.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcs: 5.28.1 -> 5.35.0
-Date: Sun, 25 May 2025 00:32:00 +0000
-Message-ID: <410675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcs: 5.28.1 -> 5.35.0
+Date: Sun, 25 May 2025 00:32:01 +0000
+Message-ID: <410675.patch.15f927506ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <410675@nixpkgs.nixlore.dev>
+References: <410675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675/commits/15f927506ce578c945392657dc8e4f89b5d920c5
 X-GitHub-Login: ndrwstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-nixpkgs' gcs (GURPS Character Sheet) is several minor versions out of date (5.28.1), so I updated it to the latest ([5.35.0](https://github.com/richardwilkes/gcs/releases/tag/v5.35.0)). As gcs removed its experimental web-server, I also stripped out the unnecessary versions of the package.nix which pertained to that server.
-
-cc @TomaSajt
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [X] `sandbox = false` <- I added this option
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes --
+- removed deprecated server functions and dependencies
+- added desktop GUI item for linux
 ---
+ pkgs/by-name/gc/gcs/package.nix | 47 +++++----------------------------
+ 1 file changed, 7 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410675
-base-commit: e0c25c8e447d7e459514393093011b2bec4f1a87
+diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+index 96bfbab97fc0..c48f738c0c68 100644
+--- a/pkgs/by-name/gc/gcs/package.nix
++++ b/pkgs/by-name/gc/gcs/package.nix
+@@ -2,10 +2,7 @@
+   lib,
+   stdenv,
+   buildGoModule,
+-  buildNpmPackage,
+   fetchFromGitHub,
+-  cacert,
+-  unzip,
+   pkg-config,
+   libGL,
+   libX11,
+@@ -21,28 +18,14 @@
+ 
+ buildGoModule rec {
+   pname = "gcs";
+-  version = "5.28.1";
++  version = "5.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "richardwilkes";
+     repo = "gcs";
+     tag = "v${version}";
+ 
+-    nativeBuildInputs = [
+-      cacert
+-      unzip
+-    ];
+-
+-    # also fetch pdf.js files
+-    # note: the version is locked in the file
+-    postFetch = ''
+-      cd $out/server/pdf
+-      substituteInPlace refresh-pdf.js.sh \
+-          --replace-fail '/bin/rm' 'rm'
+-      . refresh-pdf.js.sh
+-    '';
+-
+-    hash = "sha256-ArJ+GveG2Y1PYeCuIFJoQ3eVyqvAi4HEeAEd4X03yu4=";
++    hash = "sha256-qS0j838sjzdxRtvnah2nQ6tJzd7SVl5Fwfkcc6VP+/8=";
+   };
+ 
+   modPostBuild = ''
+@@ -50,28 +33,12 @@ buildGoModule rec {
+     sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
+   '';
+ 
+-  vendorHash = "sha256-EmAGkQ+GHzVbSq/nPu0awL79jRmZuMHheBWwanfEgGI=";
+-
+-  frontend = buildNpmPackage {
+-    name = "${pname}-${version}-frontend";
+-
+-    inherit src;
+-    sourceRoot = "${src.name}/server/frontend";
+-    npmDepsHash = "sha256-LqOH3jhp4Mx7JGYSjF29kVUny3xNn7oX0qCYi79SH4w=";
++  vendorHash = "sha256-EI2jbIYkjhINTY0FcFHsN1mQM6VlkvZeekDSzAXbG3c";
+ 
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out
+-      cp -r dist $out/dist
+-      runHook postInstall
+-    '';
+-  };
+-
+-  postPatch = ''
+-    cp -r ${frontend}/dist server/frontend/dist
+-  '';
+-
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    makeDesktopItem
++  ];
+ 
+   buildInputs =
+     [

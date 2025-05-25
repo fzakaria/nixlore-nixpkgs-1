@@ -1,30 +1,69 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.kinparse: unstable 2019-12-18 -> 1.2.3
-Date: Sun, 25 May 2025 21:20:02 +0000
-Message-ID: <410868.rc2106309889@nixpkgs.nixlore.dev>
-In-Reply-To: <410868.patch.88a78211ca14@nixpkgs.nixlore.dev>
-References: <410868@nixpkgs.nixlore.dev> <410868.patch.88a78211ca14@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 21:25:14 +0000
+Message-ID: <410868.c2908090408@nixpkgs.nixlore.dev>
+In-Reply-To: <410868@nixpkgs.nixlore.dev>
+References: <410868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#discussion_r2106309889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#issuecomment-2908090408
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kinparse/default.nix b/pkgs/development/python-modules/kinparse/default.nix
-> @@ -2,37 +2,46 @@
-> [...]
->    };
->  
-> -  pythonImportsCheck = [ "kinparse" ];
-> +  # Remove python2 build support as it breaks python >= 3.13
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg \
-> +      --replace-fail "universal = 1" "universal = 0"
-> +'';
+## `nixpkgs-review` result
 
-```suggestion
-  '';
-```
-(nixfmt not happy about this)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410868`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15242080614
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kinparse
+- python312Packages.kinparse.dist
+- python312Packages.skidl
+- python312Packages.skidl.dist
+- python313Packages.kinparse
+- python313Packages.kinparse.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kinparse
+- python312Packages.kinparse.dist
+- python312Packages.skidl
+- python312Packages.skidl.dist
+- python313Packages.kinparse
+- python313Packages.kinparse.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kinparse
+- python312Packages.kinparse.dist
+- python312Packages.skidl
+- python312Packages.skidl.dist
+- python313Packages.kinparse
+- python313Packages.kinparse.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kinparse
+- python312Packages.kinparse.dist
+- python312Packages.skidl
+- python312Packages.skidl.dist
+- python313Packages.kinparse
+- python313Packages.kinparse.dist

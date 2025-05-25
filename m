@@ -1,90 +1,52 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MathewHDYT" <MathewHDYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rename `specialArgs`
-Date: Sun, 25 May 2025 14:03:34 +0000
-Message-ID: <410812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gjay: drop
+Date: Sun, 25 May 2025 14:05:18 +0000
+Message-ID: <410813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410812
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410813
+X-GitHub-Login: MathewHDYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Problem
+- #410814
 
-`specialArgs` was [introduced](https://github.com/NixOS/nixpkgs/commit/b13cb5461433ccf7ae1a2e8d2691c3111441e984) into the module system as a possibly temporary fix, not as a proper feature. (Nowadays we manage it as a project in its own right, times have changed!)
+## Things done
 
-It has since grown to be an indispensable feature, despite it's uninspired name.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It is now a source of doubt and uncertainty.
+Broken compilation with potential fix in #410746, but has not been maintained for 10 years and is still using GTK2 (deprecated since 2020). Therefore this PR has been opened as well to give the maintainer the easy chance to drop the package if wanted.
 
-## What it does
-
-> An attribute set of module arguments that can be used in imports.
->
-> This is in contrast to config._module.args, which is only available after all imports have been resolved.
-
-&mdash; [the manual](https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-specialArgs)
-
-## Why it can't be simplified away
-
-Module evaluation is an elaborate `lib.fix (merge modules)`. It is fundamentally not possible to have the result of `merge modules` *change* `modules` without fixpoint iteration, which is a no-go for numerous reasons.
-
-## Why we use it in practice
-
-We have mechanical reasons, such as references and logic in `imports`, but also "engineering" reasons why it's useful.
-
-## Cost of a better name
-
-- `_module.args` is more flexible. Using `specialArgs` precludes merging and documentation (does that work? not sure, but it should)
-  - Switching between the two leads to really bad errors unless provider and consumer are updated simultaneously. (Infinite recursions or silently ignored definitions, depending on direction of the switch) This makes the wrong choice costly.
-- `specialArgs` is fairly widely used. It won't be anything complicated, and I suppose users will be happy to have a better name for this thing.
-
-## Deprecation
-
-This is manageable.
-
-I'd recommend a forward compatible deprecation cycle:
-- Add alternative silently, wait for it to be widely available (one release cycle)
-- Add warning, wait one release cycle
-- Add custom error, wait a few release cycles
-- If `specialArgs` wasn't immortalized too far on the web, remove all traces
-
-## What do we call it?
-
-Brainstorming...
-
-Using `specialArgs` is equivalent to using the lexical scope (with anonymous modules), but we only get one lexical scope (unlike `importApply` which is secretly an anonymous module on the inside).
-
-`specialArgs` do not support merging or overriding.
-They provide a context that is unaffected by the modules.
-
-Ideas
-- `importArgs`: too specific. It is somewhat more widely applicable.
-- `bootstrapArgs`: might be confused for a domain-specific thing
-- `fixedArgs`: non-overridable, non-mergeable. Not to be confused with `lib.fix`. (Also I've considered to pass the module arguments to `specialArgs`, which would make this a double-entente. That's fun, but also confusing as readers think they're done learning after inferring a meaning.
-- `hardcodedArgs`
-- `moduleContext`
-- `sealedContext`
-- `ambientModuleArgs`
-- `staticModuleContext`
-
-Choices
-- **`context` vs `args`**
-  - `context` highlights usage pattern and is sufficiently vague that it covers the use cases
-  - `args` highlights the effect of becoming module arguments
-  - `args` doesn't translate well to callers who may adopt this term (e.g. `nixosSystem`)
-  - `moduleArgs` doubles down on this but becomes verbose as it needs a qualifier (it's not _all_ module args!)
-  - `context` somewhat captures the immutable nature
-- **`const` / `fixed` / `static`**
-
-Reject
-- `preMerge`, `noOverride`: too specific
-- `anchor`, `root`: too vague
-- `scope`: too closed to _scoped_, which this is decidedly not
-
-
-(will revisit)
+#ZurichZHF
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/410812
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410813
+base-commit: bdac72d387dca7f836f6ef1fe547755fb0e9df61

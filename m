@@ -1,23 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: 24.11 -> 25.02.5
-Date: Sat, 24 May 2025 15:22:18 +0000
-Message-ID: <392737.r2866363790@nixpkgs.nixlore.dev>
-In-Reply-To: <392737@nixpkgs.nixlore.dev>
-References: <392737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-handler: init at 0.3.14
+Date: Sun, 25 May 2025 10:49:17 +0000
+Message-ID: <392888.c2907751538@nixpkgs.nixlore.dev>
+In-Reply-To: <392888@nixpkgs.nixlore.dev>
+References: <392888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392737#pullrequestreview-2866363790
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392888#issuecomment-2907751538
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested it and everything looks good
-
-> I'm kinda curious if other people get this too with this update, since if it's everyone we should probably dig deeper... and if it's just me, ah well, it's not like software rendering is too slow for me 😅
-
-I have an AMD APU and Vulkan rendering doesn't work for me (don't think it ever did), but OpenGL does. I also have an Nvidia GPU and everything works with it, so this could likely be an AMD-related issue (or Wayland, or both?). That said, I usually use software rendering too because it seems smoother to me.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5501

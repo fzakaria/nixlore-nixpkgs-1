@@ -1,69 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kinparse: unstable 2019-12-18 -> 1.2.3
-Date: Sun, 25 May 2025 21:25:14 +0000
-Message-ID: <410868.c2908090408@nixpkgs.nixlore.dev>
-In-Reply-To: <410868@nixpkgs.nixlore.dev>
-References: <410868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mutag: remove
+Date: Sun, 25 May 2025 21:29:21 +0000
+Message-ID: <410927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#issuecomment-2908090408
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410927
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not used by any other package, upstream unmaintained since 2018.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 410868`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15242080614
+Tracking: #410837
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/410927
+base-commit: 3f5d858766ef39567529e362f98972464e8d45ab

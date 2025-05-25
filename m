@@ -1,19 +1,26 @@
-From: "mobid" <mobid@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
-Date: Sun, 25 May 2025 17:31:02 +0000
-Message-ID: <410234.rc2106261780@nixpkgs.nixlore.dev>
-In-Reply-To: <410234.rc2105823961@nixpkgs.nixlore.dev>
-References: <410234@nixpkgs.nixlore.dev> <410234.rc2105823961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.31.2 -> 1.31.4
+Date: Sun, 25 May 2025 17:44:55 +0000
+Message-ID: <410111.c2907969858@nixpkgs.nixlore.dev>
+In-Reply-To: <410111@nixpkgs.nixlore.dev>
+References: <410111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2106261780
-X-GitHub-Login: mobid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410111#issuecomment-2907969858
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/g-/g-golf-gtk-4-examples/package.nix b/pkgs/by-name/g-/g-golf-gtk-4-examples/package.nix
+## `nixpkgs-review` result
 
-Yes please, I can't found any.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So where can I put this common nix file?
+Command: `nixpkgs-review pr 410111`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass

@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigma-cli: 1.0.5 -> 1.0.6
-Date: Sun, 25 May 2025 10:08:24 +0000
-Message-ID: <410755.patch.6d72cf3dcd70@nixpkgs.nixlore.dev>
-In-Reply-To: <410755@nixpkgs.nixlore.dev>
-References: <410755@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: fails to register boot loader on nixos-unstable
+Date: Sun, 25 May 2025 10:15:43 +0000
+Message-ID: <410673.c2907737946@nixpkgs.nixlore.dev>
+In-Reply-To: <410673@nixpkgs.nixlore.dev>
+References: <410673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410755/commits/6d72cf3dcd7075100aeb79a37b6801e5551ba185
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410673#issuecomment-2907737946
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigma-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I think I've figured out the root cause of the problem. I think the script which deploys the boot loader isn't running as if I try to disable systemd-boot and enable Limine in a build after using systemd-boot, the system still boots to systemd-boot. I'm unable to extract a log however, but the I believe the fault is localized somewhere in the limine-install.py file.
 
-diff --git a/pkgs/by-name/si/sigma-cli/package.nix b/pkgs/by-name/si/sigma-cli/package.nix
-index 0b23e7b71ff5..6318020d85c1 100644
---- a/pkgs/by-name/si/sigma-cli/package.nix
-+++ b/pkgs/by-name/si/sigma-cli/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sigma-cli";
--  version = "1.0.5";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "sigma-cli";
-     tag = "v${version}";
--    hash = "sha256-ywf7k2RsrAMUrDUv1nxTEixmP+NjtIyuBDhj4l9ZQCE=";
-+    hash = "sha256-BINKEptzdfEJPJAfPoYWiDXdmVnG7NYVaQar7dz4Ptk=";
-   };
- 
-   postPatch = ''
-@@ -68,7 +68,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Sigma command line interface";
-     homepage = "https://github.com/SigmaHQ/sigma-cli";
--    changelog = "https://github.com/SigmaHQ/sigma-cli/releases/tag/v${version}";
-+    changelog = "https://github.com/SigmaHQ/sigma-cli/releases/tag/${src.tag}";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "sigma";
+The limine entry is still in the efi variables so it doesn't change the boot order. Please manually change it.

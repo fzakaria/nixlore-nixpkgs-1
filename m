@@ -1,15 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] Linux kernel updates for 2025-05-23
-Date: Sun, 25 May 2025 01:17:30 +0000
-Message-ID: <410680.merged.1748135850@nixpkgs.nixlore.dev>
-In-Reply-To: <410680@nixpkgs.nixlore.dev>
-References: <410680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.granian: use jemalloc hook to fix aarch64-linux
+Date: Sun, 25 May 2025 01:18:38 +0000
+Message-ID: <410611.rc2106056697@nixpkgs.nixlore.dev>
+In-Reply-To: <410611.rc2105943991@nixpkgs.nixlore.dev>
+References: <410611@nixpkgs.nixlore.dev> <410611.rc2105943991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410680
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410611#discussion_r2106056697
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b700b46cc410b0949413db7d2946a10a12ee61f1.
+> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+> @@ -39,6 +40,16 @@ buildPythonPackage rec {
+>      maturinBuildHook
+>    ];
+>  
+> +  buildInputs = [
+> +    (rust-jemalloc-sys.overrideAttrs ({ configureFlags, ... }: {
+> +      configureFlags = configureFlags ++ [
+> +        # otherwise import check fails with:
+
+Then please document that rust-jemalloc-sys is added to buildInputs to address 16k pages

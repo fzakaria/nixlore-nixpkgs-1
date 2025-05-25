@@ -1,50 +1,55 @@
 From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.mini-keymap: init at 2025-05-20
-Date: Sun, 25 May 2025 19:45:59 +0000
-Message-ID: <410909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.mini-keymap: init at 2025-05-20
+Date: Sun, 25 May 2025 19:46:00 +0000
+Message-ID: <410909.patch.c8cfad400159@nixpkgs.nixlore.dev>
+In-Reply-To: <410909@nixpkgs.nixlore.dev>
+References: <410909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410909/commits/c8cfad40015954b0a0df3ba83d7beb06ccd42b49
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [mini.keymap](https://github.com/echasnovski/mini.keymap)
-
-Needed for nix-community/nixvim#3396
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410909
-base-commit: b5994fa642c818be64cac5f1ad161134fa08edd6
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 28a3bec2e046..fe343e2881de 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8162,6 +8162,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  mini-keymap = buildVimPlugin {
++    pname = "mini.keymap";
++    version = "2025-05-20";
++    src = fetchFromGitHub {
++      owner = "echasnovski";
++      repo = "mini.keymap";
++      rev = "2aa0a66d6cbf15c9cea331d976ac4d4b9f01621e";
++      sha256 = "18samb1yjvmw2yjl0l4csl484aqah71qr19zspx46z5dk3jib908";
++    };
++    meta.homepage = "https://github.com/echasnovski/mini.keymap/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   mini-map = buildVimPlugin {
+     pname = "mini.map";
+     version = "2025-04-01";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ea00dc8180fd..1b622615869f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -626,6 +626,7 @@ https://github.com/echasnovski/mini.icons/,HEAD,
+ https://github.com/echasnovski/mini.indentscope/,HEAD,
+ https://github.com/echasnovski/mini.jump/,HEAD,
+ https://github.com/echasnovski/mini.jump2d/,HEAD,
++https://github.com/echasnovski/mini.keymap/,HEAD,
+ https://github.com/echasnovski/mini.map/,HEAD,
+ https://github.com/echasnovski/mini.misc/,HEAD,
+ https://github.com/echasnovski/mini.move/,HEAD,

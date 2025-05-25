@@ -1,75 +1,46 @@
-From: "scraptux" <git@thomasjasny.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgmatic: do not create source directories for empty databases
-Date: Sun, 25 May 2025 09:59:11 +0000
-Message-ID: <410752.patch.bc569f51cd9e@nixpkgs.nixlore.dev>
-In-Reply-To: <410752@nixpkgs.nixlore.dev>
-References: <410752@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [backport release-25.05] jenkins: 2.492.3 -> 2.504.1
+Date: Sun, 25 May 2025 09:59:50 +0000
+Message-ID: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410752/commits/bc569f51cd9e17660bbd9313b7e3b25904d911a8
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgmatic.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
-index f2f35f97d0dd..75dbf5fe1c77 100644
---- a/nixos/modules/services/backup/borgmatic.nix
-+++ b/nixos/modules/services/backup/borgmatic.nix
-@@ -17,7 +17,7 @@ let
-   addRequiredBinaries =
-     s:
-     s
--    // {
-+    // (lib.optionalAttrs (s ? postgresql_databases && s.postgresql_databases != [ ]) {
-       postgresql_databases = map (
-         d:
-         let
-@@ -33,7 +33,9 @@ let
-           psql_command = "${as_user}${postgresql}/bin/psql";
-         }
-         // d
--      ) (s.postgresql_databases or [ ]);
-+      ) s.postgresql_databases;
-+    })
-+    // (lib.optionalAttrs (s ? mariadb_databases && s.mariadb_databases != [ ]) {
-       mariadb_databases = map (
-         d:
-         {
-@@ -41,7 +43,9 @@ let
-           mariadb_command = "${mysql}/bin/mariadb";
-         }
-         // d
--      ) (s.mariadb_databases or [ ]);
-+      ) s.mariadb_databases;
-+    })
-+    // (lib.optionalAttrs (s ? mysql_databases && s.mysql_databases != [ ]) {
-       mysql_databases = map (
-         d:
-         {
-@@ -49,8 +53,8 @@ let
-           mysql_command = "${mysql}/bin/mysql";
-         }
-         // d
--      ) (s.mysql_databases or [ ]);
--    };
-+      ) s.mysql_databases;
-+    });
- 
-   repository =
-     with lib.types;
-@@ -149,7 +153,9 @@ in
-   config =
-     let
-       configFiles =
--        (lib.optionalAttrs (cfg.settings != null) { "borgmatic/config.yaml".source = cfgfile; })
-+        (lib.optionalAttrs (cfg.settings != null) {
-+          "borgmatic/config.yaml".source = cfgfile;
-+        })
-         // lib.mapAttrs' (
-           name: value:
-           lib.nameValuePair "borgmatic.d/${name}.yaml" {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410753
+base-commit: 6267f7f857d8b29b33922fd50acf2230982f8806

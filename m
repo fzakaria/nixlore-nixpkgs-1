@@ -1,50 +1,98 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kivy-garden-modernmenu: remove
-Date: Sun, 25 May 2025 19:37:51 +0000
-Message-ID: <410904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kivy-garden-modernmenu: remove
+Date: Sun, 25 May 2025 19:37:52 +0000
+Message-ID: <410904.patch.d2ed42f2dc68@nixpkgs.nixlore.dev>
+In-Reply-To: <410904@nixpkgs.nixlore.dev>
+References: <410904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410904/commits/d2ed42f2dc684c3d2550b0157d4d2a42f732f486
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove [package](https://github.com/kivy-garden/garden.modernmenu) archived 2019-12-10
-
-Tracking: #410837
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/kivy-garden/garden.modernmenu archived 2019-12-10
 ---
+ .../kivy-garden-modernmenu/default.nix        | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/kivy-garden-modernmenu/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410904
-base-commit: d3526f3ddf13c27368ed7bf2e18710091c3ee637
+diff --git a/pkgs/development/python-modules/kivy-garden-modernmenu/default.nix b/pkgs/development/python-modules/kivy-garden-modernmenu/default.nix
+deleted file mode 100644
+index 7ebb517f7de6..000000000000
+--- a/pkgs/development/python-modules/kivy-garden-modernmenu/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  setuptools,
+-  kivy,
+-}:
+-
+-buildPythonPackage {
+-  pname = "kivy-garden-modernmenu";
+-  version = "0-unstable-2019-12-10";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "kivy-garden";
+-    repo = "modernmenu";
+-    rev = "681c3bf68b9ce2ebe653c2e6a9fcd2407bfe3e00";
+-    hash = "sha256-0d4UhmRtuYwnYoZajjExavlvqkhGamiEQ8GjHWYnO88=";
+-  };
+-
+-  strictDeps = true;
+-
+-  build-system = [
+-    setuptools
+-  ];
+-
+-  checkInputs = [
+-    kivy
+-  ];
+-
+-  pythonImportsCheck = [
+-    "kivy_garden.modernmenu"
+-  ];
+-
+-  preInstallCheck = ''
+-    export HOME=$PWD
+-  '';
+-
+-  meta = {
+-    description = "Stylized menu system for Kivy";
+-    homepage = "https://github.com/kivy-garden/modernmenu";
+-    license = lib.licenses.mit;
+-    teams = [ lib.teams.ngi ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index b94e26f4121e..3050fafc0420 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -367,6 +367,7 @@ mapAliases ({
+   keras-applications = throw "keras-applications has been removed because it's abandoned since 2022"; # added 2025-01-12
+   keras-preprocessing = throw "keras-preprocessing has been removed because it's abandoned since 2024"; # added 2025-01-12
+   keyring_24 = throw "keyring_24 has been removed, use keyring instead"; # added 2025-01-01
++  kivy-garden-modernmenu = throw "kivy-garden-modernmenu has been removed as it's abandoned since 2019"; # added 2505-05-25
+   ldap = python-ldap; # added 2022-09-16
+   lammps-cython = throw "lammps-cython no longer builds and is unmaintained"; # added 2021-07-04
+   langchain-standard-tests = langchain-tests; # added 2025-01-22
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7517bfd26122..c0a71f5df10c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7511,8 +7511,6 @@ self: super: with self; {
+ 
+   kivy-garden = callPackage ../development/python-modules/kivy-garden { };
+ 
+-  kivy-garden-modernmenu = callPackage ../development/python-modules/kivy-garden-modernmenu { };
+-
+   kiwiki-client = callPackage ../development/python-modules/kiwiki-client { };
+ 
+   kiwisolver = callPackage ../development/python-modules/kiwisolver { };

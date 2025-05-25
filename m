@@ -1,76 +1,52 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlivePackages.texaccents: fix broken script
-Date: Sun, 25 May 2025 20:15:07 +0000
-Message-ID: <410913.patch.3f92687819aa@nixpkgs.nixlore.dev>
-In-Reply-To: <410913@nixpkgs.nixlore.dev>
-References: <410913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.contexttimer: unstable-2019-03-30 -> 2024-09-05
+Date: Sun, 25 May 2025 20:17:31 +0000
+Message-ID: <410914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410913/commits/3f92687819aac6c43613c004a5b02aa113ef9512
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410914
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/texlive/default.nix                     |  3 ---
- .../typesetting/tex/texlive/fixed-hashes.nix      |  4 ++--
- .../typesetting/tex/texlive/tlpdb-overrides.nix   | 15 +++++++++++++++
- 3 files changed, 17 insertions(+), 5 deletions(-)
+While sweeping packages with unstable commits < 2020:
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 4154249ad1a6..e81600b977bd 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -441,9 +441,6 @@ rec {
-         # do not know how to test without a valid build.lua
-         "ppmcheckpdf"
- 
--        # *.inc files in source container rather than run
--        "texaccents"
--
-         # 'Error initialising QuantumRenderer: no suitable pipeline found'
-         "tlcockpit"
-       ] ++ lib.optional stdenv.hostPlatform.isDarwin "epspdftk"; # wish shebang is a script, not a binary!
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix b/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix
-index e0b21435a72b..68ca092ebbde 100644
---- a/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix
-@@ -17004,9 +17004,9 @@
-     source = "14c92zpfx0dr27w65gv17y9065bhvw0l1jkhffqqcf79a92d6nhy";
-   };
-   texaccents-64447 = {
--    run = "0xai85qn9isnrvijw9shhljlkcnvmygni18kw02gsmij0dp9c1jp";
-+    run = "0kq5432kl59pb0q1way09d527afjx5bh2y7jmv82f9y5cz7n3kyi";
-     doc = "02185jla4hffra1wf3mgiaq8lyxh4gxgcjrb5dv3mkrw709iidcz";
--    source = "1wqbdmfly54sb8q1y6ms2wg8n62w34xpbfvxvwmg5i4as4a1ycmy";
-+    source = "09z1nkh7x0xyzlh38yklxrdp9phg7i88fw69mphzy0cfc3ql8l0d";
-   };
-   texapi-54080 = {
-     run = "09cnhqn4gxf0alkx0276jkpcsd0myypbn94jzsavnjq8jknp6850";
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-index 535fd5d9637f..23387e9ec6d3 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-@@ -475,6 +475,21 @@ lib.recursiveUpdate orig rec {
-     substituteInPlace "$out"/bin/latexminted --replace-fail "__file__" "\"$scriptsFolder/latexminted.py\""
-   '';
- 
-+  # find files in source container, fix incompatibilities with snobol4
-+  texaccents.postFixup = ''
-+    sed -i '1s!$! -I${tl.texaccents.texsource}/source/support/texaccents!' "$out"/bin/*
-+  '';
-+  texaccents.postUnpack = ''
-+    if [[ -f "$out"/source/support/texaccents/grepl.inc ]] ; then
-+      sed -i 's!^-include "repl.inc"!-include "repl.sno"!' "$out"/source/support/texaccents/grepl.inc
-+    elif [[ -f "$out"/scripts/texaccents/texaccents.sno ]] ; then
-+      sed -i -e 's!^-include "host.inc"!-include "host.sno"!' \
-+        -e 's/host(2,2)/host(2,host(3))/g' \
-+        -e 's/host(2,3)/host(2,host(3) + 1)/g' \
-+        "$out"/scripts/texaccents/texaccents.sno
-+    fi
-+  '';
-+
-   # flag lua dependency
-   texblend.scriptExts = [ "lua" ];
- 
+Bumped contexttimer to a late 2024 update (latest).
+
+Tracking: #410837
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410914
+base-commit: d1b86d26370ceccdd044b93e7155e104811c8404

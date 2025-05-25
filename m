@@ -1,50 +1,38 @@
-From: "viluon" <viluon@users.noreply.github.com>
+From: =?utf-8?q?Ond=C5=99ej_Kvapil?= <git@viluon.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] craftos-pc: add missing dependency
-Date: Sun, 25 May 2025 20:35:36 +0000
-Message-ID: <410919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] craftos-pc: add missing dependency
+Date: Sun, 25 May 2025 20:35:37 +0000
+Message-ID: <410919.patch.9612a687810f@nixpkgs.nixlore.dev>
+In-Reply-To: <410919@nixpkgs.nixlore.dev>
+References: <410919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410919/commits/9612a687810f32ec3457f6106f773a150e2a30c9
 X-GitHub-Login: viluon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's fix the [failing build of `craftos-pc`](https://hydra.nixos.org/build/296877843) by adding a missing dependency.
-
-I'm still new to this kind of stuff. Please let me know what else needs to be done when fixing the build of a package without changing its version. I'd ideally like to backport this to 25.05, `craftos-pc` wasn't broken in 24.11.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/craftos-pc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410919
-base-commit: c5f66460cff0339b1b99ab562715a4e6f93df69d
+diff --git a/pkgs/by-name/cr/craftos-pc/package.nix b/pkgs/by-name/cr/craftos-pc/package.nix
+index 24ea3494efcf..dd30359091d1 100644
+--- a/pkgs/by-name/cr/craftos-pc/package.nix
++++ b/pkgs/by-name/cr/craftos-pc/package.nix
+@@ -13,6 +13,7 @@
+   libpng,
+   pngpp,
+   libwebp,
++  libX11,
+ }:
+ 
+ let
+@@ -55,6 +56,7 @@ stdenv.mkDerivation rec {
+     libpng
+     pngpp
+     libwebp
++    libX11
+   ];
+   strictDeps = true;
+ 

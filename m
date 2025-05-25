@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
-Date: Sun, 25 May 2025 13:04:58 +0000
-Message-ID: <410796.closed.1748178298@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 13:04:59 +0000
+Message-ID: <410796.reopened.1748178299@nixpkgs.nixlore.dev>
 In-Reply-To: <410796@nixpkgs.nixlore.dev>
 References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-esedb: refactor
-Date: Sun, 25 May 2025 02:19:23 +0000
-Message-ID: <410650.r2866705927@nixpkgs.nixlore.dev>
-In-Reply-To: <410650@nixpkgs.nixlore.dev>
-References: <410650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.granian: use jemalloc hook to fix aarch64-linux
+Date: Sun, 25 May 2025 02:22:21 +0000
+Message-ID: <410611.rc2106064965@nixpkgs.nixlore.dev>
+In-Reply-To: <410611.rc2105943991@nixpkgs.nixlore.dev>
+References: <410611@nixpkgs.nixlore.dev> <410611.rc2105943991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410650#pullrequestreview-2866705927
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410611#discussion_r2106064965
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-License should be `asl20`.
+> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+> @@ -39,6 +40,16 @@ buildPythonPackage rec {
+>      maturinBuildHook
+>    ];
+>  
+> +  buildInputs = [
+> +    (rust-jemalloc-sys.overrideAttrs ({ configureFlags, ... }: {
+> +      configureFlags = configureFlags ++ [
+> +        # otherwise import check fails with:
+
+The reason i ask for a comment is to document under what condition the input may be dropped from granian

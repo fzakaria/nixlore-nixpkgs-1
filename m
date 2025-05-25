@@ -1,69 +1,54 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kinparse: unstable 2019-12-18 -> 1.2.3
-Date: Sun, 25 May 2025 22:39:55 +0000
-Message-ID: <410868.c2908130818@nixpkgs.nixlore.dev>
-In-Reply-To: <410868@nixpkgs.nixlore.dev>
-References: <410868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.contexttimer: unstable-2019-03-30 -> 2024-09-05
+Date: Sun, 25 May 2025 22:39:56 +0000
+Message-ID: <410914.r2866960741@nixpkgs.nixlore.dev>
+In-Reply-To: <410914@nixpkgs.nixlore.dev>
+References: <410914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#issuecomment-2908130818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410914#pullrequestreview-2866960741
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+small patch to fix the tests:
 
-Command: `nixpkgs-review pr 410868`
+From https://docs.python.org/3/library/unittest.html:
+> Changed in version 3.2: The method assertRegexpMatches() has been renamed to [assertRegex()](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertRegex).
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15242505236
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.kinparse
-- python312Packages.kinparse.dist
-- python312Packages.skidl
-- python312Packages.skidl.dist
-- python313Packages.kinparse
-- python313Packages.kinparse.dist
+```diff
+diff --git a/pkgs/development/python-modules/contexttimer/default.nix b/pkgs/development/python-modules/contexttimer/default.nix
+index becf04a8a49e..b224093107e5 100644
+--- a/pkgs/development/python-modules/contexttimer/default.nix
++++ b/pkgs/development/python-modules/contexttimer/default.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   pythonOlder,
+   setuptools,
++  mock,
++  pytestCheckHook
+ }:
+ 
+ buildPythonPackage {
+@@ -22,7 +24,15 @@ buildPythonPackage {
+ 
+   build-system = [ setuptools ];
+ 
+-  doCheck = false; # AttributeError: 'ContextTimerTest' object has no attribute 'assertRegexpMatches'
++  preCheck = ''
++    substituteInPlace tests/test_timer.py \
++      --replace-fail "assertRegexpMatches" "assertRegex"
++  '';
++
++  nativeCheckInputs = [
++    mock
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "contexttimer" ];
+ 
+```

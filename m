@@ -1,15 +1,21 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.22.2 -> 3.22.3
-Date: Sun, 25 May 2025 16:11:40 +0000
-Message-ID: <409969.c2907919661@nixpkgs.nixlore.dev>
-In-Reply-To: <409969@nixpkgs.nixlore.dev>
-References: <409969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.132.3 -> 1.133.1
+Date: Sun, 25 May 2025 17:29:21 +0000
+Message-ID: <409815.c2907960417@nixpkgs.nixlore.dev>
+In-Reply-To: <409815@nixpkgs.nixlore.dev>
+References: <409815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409969#issuecomment-2907919661
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409815#issuecomment-2907960417
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+```
+error: hash mismatch in fixed-output derivation '/nix/store/yvdwsb2cmqnwhvxdkgf032w6z9nsyknd-immich-geodata.drv':
+        likely URL: (unknown)
+         specified: sha256-aaYuonswVn0KV+zKq4NCMAJTZA2XFQwTlUUtqp057FA=
+            got:    sha256-TiqUyYre3gGv3yJMoh6B+RZWu1AiMpgSZSW16NTI+Eg=
+```
+geodata seems to have changed out from under us again

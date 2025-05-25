@@ -1,26 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: fix numpy header detection
-Date: Sun, 25 May 2025 19:32:10 +0000
-Message-ID: <410747.c2908032353@nixpkgs.nixlore.dev>
-In-Reply-To: <410747@nixpkgs.nixlore.dev>
-References: <410747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/readeck: improve systemd start target
+Date: Sun, 25 May 2025 19:36:08 +0000
+Message-ID: <410871.r2866927615@nixpkgs.nixlore.dev>
+In-Reply-To: <410871@nixpkgs.nixlore.dev>
+References: <410871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410747#issuecomment-2908032353
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410871#pullrequestreview-2866927615
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410747`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- imager
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

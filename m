@@ -1,21 +1,24 @@
-From: "laineu" <laineu@users.noreply.github.com>
+From: "justinkb" <justinkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwig-studio: segfaults on launch
-Date: Sun, 25 May 2025 15:44:56 +0000
-Message-ID: <410805.c2907903805@nixpkgs.nixlore.dev>
-In-Reply-To: <410805@nixpkgs.nixlore.dev>
-References: <410805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix hip support
+Date: Sun, 25 May 2025 15:45:46 +0000
+Message-ID: <410748.rc2106237880@nixpkgs.nixlore.dev>
+In-Reply-To: <410748.rc2106191707@nixpkgs.nixlore.dev>
+References: <410748@nixpkgs.nixlore.dev> <410748.rc2106191707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410805#issuecomment-2907903805
-X-GitHub-Login: laineu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410748#discussion_r2106237880
+X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is technically already a known problem with bitwig, which is supposed to be fixed in 3.5.9 (currently unreleased):
-https://aur.archlinux.org/packages/bitwig-studio#comment-1025046
-https://www.reddit.com/r/Bitwig/comments/1kngbdh/bitwig_and_vulkan_on_archlinux_problem/
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -134,7 +134,7 @@ stdenv'.mkDerivation (finalAttrs: {
+>                    '${lib.getLib brotli}/lib/libbrotlidec.dylib'
+>      '')
+>      + (lib.optionalString hipSupport ''
+> -      substituteInPlace extern/hipew/src/hipew.c --replace '"/opt/rocm/hip/lib/libamdhip64.so"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
+> +      substituteInPlace extern/hipew/src/hipew.c --replace '"/opt/rocm/hip/lib/libamdhip64.so.6"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
+>        substituteInPlace extern/hipew/src/hipew.c --replace '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
 
-the current workarounds are to either use another backend:
-`echo skia-gl > ~/.BitwigStudio/graphics-backend`
-or downgrade all vulkan packages you have to 1.4.309.0 (vulkan-volk, vulkan-tools, vulkan-loader, vulkan-headers, vulkan-tools-lunarg, vulkan-extension-layer, vulkan-validation-layers, vulkan-utility-libraries), never used nixos so i don't know how to do this.
+Good catch, I might need to change my font settings, I didn't catch that "' thing at all. I'll revise the PR later and force push with your suggestions incorporated. I also have a new hiprt package and accompanying blender enablement patch that I might add in a separate PR

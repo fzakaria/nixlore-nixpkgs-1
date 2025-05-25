@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] nexusmods-app: 0.10.2 -> 0.11.3
-Date: Sun, 25 May 2025 13:00:45 +0000
-Message-ID: <410788.r2866837407@nixpkgs.nixlore.dev>
-In-Reply-To: <410788@nixpkgs.nixlore.dev>
-References: <410788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: 0.6.0 -> 0.7.0
+Date: Sun, 25 May 2025 13:00:56 +0000
+Message-ID: <410732.c2907813349@nixpkgs.nixlore.dev>
+In-Reply-To: <410732@nixpkgs.nixlore.dev>
+References: <410732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410788#pullrequestreview-2866837407
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410732#issuecomment-2907813349
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Please review @wolfgangwalther

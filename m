@@ -1,31 +1,40 @@
 From: "ymstnt" <21342713+ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pocket-id: rename APP_URL option according to update - v1.0.0 renamed PUBLIC_APP_URL option to APP_URL, adopt module to those changes
-Date: Sun, 25 May 2025 11:41:20 +0000
-Message-ID: <410768.patch.dbf49a1afb67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pocket-id: adopt test to breaking changes introduced in v1.0.0
+Date: Sun, 25 May 2025 11:41:21 +0000
+Message-ID: <410768.patch.2c396c8c5331@nixpkgs.nixlore.dev>
 In-Reply-To: <410768@nixpkgs.nixlore.dev>
 References: <410768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410768/commits/dbf49a1afb6785ede81640641bb9e9b5ab29374c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410768/commits/2c396c8c533172cacdba6add64ce1b91d6ece31c
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/pocket-id.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/pocket-id.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index 87c13b638dcb..0d7b6aa802e9 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -56,7 +56,7 @@ in
-         freeformType = format.type;
+diff --git a/nixos/tests/pocket-id.nix b/nixos/tests/pocket-id.nix
+index 753fa251473f..04911f4ae073 100644
+--- a/nixos/tests/pocket-id.nix
++++ b/nixos/tests/pocket-id.nix
+@@ -16,8 +16,6 @@ import ./make-test-python.nix (
+             enable = true;
+             settings = {
+               PORT = 10001;
+-              INTERNAL_BACKEND_URL = "http://localhost:10002";
+-              BACKEND_PORT = 10002;
+             };
+           };
+         };
+@@ -35,7 +33,7 @@ import ./make-test-python.nix (
+         machine.wait_for_unit("pocket-id-frontend.service")
+         machine.wait_for_open_port(${toString settings.PORT})
  
-         options = {
--          PUBLIC_APP_URL = mkOption {
-+          APP_URL = mkOption {
-             type = str;
-             description = ''
-               The URL where you will access the app.
+-        backend_status = machine.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settings.BACKEND_PORT}/api/users/me")
++        backend_status = machine.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settings.PORT}/api/users/me")
+         assert backend_status == "401"
+         machine.succeed("grep 'You are not signed in' /tmp/backend-output")
+ 

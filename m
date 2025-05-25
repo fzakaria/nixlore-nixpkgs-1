@@ -1,27 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter-grammars: refactor grammar sources
-Date: Sun, 25 May 2025 15:27:09 +0000
-Message-ID: <408414.rc2106233630@nixpkgs.nixlore.dev>
-In-Reply-To: <408414.rc2104989548@nixpkgs.nixlore.dev>
-References: <408414@nixpkgs.nixlore.dev> <408414.rc2104989548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
+Date: Sun, 25 May 2025 16:54:20 +0000
+Message-ID: <408333.rc2106253597@nixpkgs.nixlore.dev>
+In-Reply-To: <408333.rc2106147780@nixpkgs.nixlore.dev>
+References: <408333@nixpkgs.nixlore.dev> <408333.rc2106147780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414#discussion_r2106233630
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#discussion_r2106253597
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix b/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix
-> @@ -0,0 +1,122 @@
+> diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+> @@ -65,6 +77,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +        cd ${location}
-> +      ''
-> +      + lib.optionalString generate ''
-> +        tree-sitter generate
-> +      '';
+> +        }", RTLD_NOW)'
 > +
-> +    # When both scanner.{c,cc} exist, we should not link both since they may be the same but in
-> +    # different languages. Just randomly prefer C++ if that happens.
+> +    # The username will an uninitialized variable and fails the test when auto-allocate-uids.
+> +    substituteInPlace tests/m_rootgnutar/mkgnutar.pl \
+> +      --replace-fail \
+> +        'my $username = $ENV{LOGNAME} || $ENV{USER} || getpwuid($<);' \
+> +        'my $username = "root";'
+> +  '';
 
-Sounds like a plan to tackle this as a follow up then?
+Probably, these are minor changes. I will need to locate the `.so`/`.dylib` a different way without nix, though. I will try to submit these changes upstream, let's see.

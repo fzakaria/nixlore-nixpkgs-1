@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dclib: remove
-Date: Sun, 25 May 2025 15:24:27 +0000
-Message-ID: <410821.merged.1748186667@nixpkgs.nixlore.dev>
-In-Reply-To: <410821@nixpkgs.nixlore.dev>
-References: <410821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ida-free: switch to requireFile
+Date: Sun, 25 May 2025 15:25:49 +0000
+Message-ID: <410795.r2866877116@nixpkgs.nixlore.dev>
+In-Reply-To: <410795@nixpkgs.nixlore.dev>
+References: <410795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410821
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410795#pullrequestreview-2866877116
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdac72d387dca7f836f6ef1fe547755fb0e9df61.
+Approved.
+
+Naturally I can't test, but the diff seems alright! Thanks.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

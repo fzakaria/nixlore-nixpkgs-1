@@ -1,15 +1,29 @@
-From: "voidzero" <voidzero@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxd: Since dqlite was updated to 1.18.0 lxd fails with "Error: Failed to start dqlite server: raft_start(): io: LZ4 not available"
-Date: Fri, 23 May 2025 22:49:05 +0000
-Message-ID: <383962.c2905972552@nixpkgs.nixlore.dev>
-In-Reply-To: <383962@nixpkgs.nixlore.dev>
-References: <383962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: add support for custom extra packages
+Date: Sun, 25 May 2025 21:36:14 +0000
+Message-ID: <384039.c2908098448@nixpkgs.nixlore.dev>
+In-Reply-To: <384039@nixpkgs.nixlore.dev>
+References: <384039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383962#issuecomment-2905972552
-X-GitHub-Login: voidzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384039#issuecomment-2908098448
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran into this issue. What you need to do is navigate to that directory (`/var/lib/incus/database/global` or in my case `/var/lib/lxd/database/global`), and issue: `file * | grep LZ4`) For each file (i had two) rename the file to `filename.lz4` and then run `lz4 -d filename.lz4`. That fixed / worked around it for me.
+I'm finding that `jbang export native hello.java` is failing with:
+
+```
+[1/8] Initializing...                                                                                    (0.0s @ 0.15GB)
+Error: Default native-compiler executable 'cc' not found via environment variable PATH
+Error: To prevent native-toolchain checking provide command-line option -H:-CheckToolchain
+Internal exception: com.oracle.svm.core.util.UserError$UserException: Default native-compiler executable 'cc' not found via environment variable PATH
+To prevent native-toolchain checking provide command-line option -H:-CheckToolchain
+```
+
+Setting `-H:-CheckToolchain` does not make the error go away. The same command works with `jbang` installed via SDKMAN!.
+
+I am using the current `unstable` branch with JBang 0.126.1. The version of JBang installed by SDKMAN! is the same.
+
+I'm hoping this PR would make it easy/possible to add `cc` to JBang's path.

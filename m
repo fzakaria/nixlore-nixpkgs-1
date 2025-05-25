@@ -1,70 +1,46 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
+From: "justinkb" <justinkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imager: fix numpy header detection
-Date: Sun, 25 May 2025 09:37:35 +0000
-Message-ID: <410747.patch.02b517263f68@nixpkgs.nixlore.dev>
-In-Reply-To: <410747@nixpkgs.nixlore.dev>
-References: <410747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blender: fix hip support
+Date: Sun, 25 May 2025 09:40:37 +0000
+Message-ID: <410748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410747/commits/02b517263f683cbc0f606017559deccc5fdcba73
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410748
+X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With recent Numpy versions (> 2.0.0), the header files are located in
-_core/include instead of core/include, and the configure script does not
-detect them. Use the `numpy.get_include()` function for the detection
-in that script.
----
- pkgs/by-name/im/imager/numpy-header.patch | 26 +++++++++++++++++++++++
- pkgs/by-name/im/imager/package.nix        |  3 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/im/imager/numpy-header.patch
+## Things done
 
-diff --git a/pkgs/by-name/im/imager/numpy-header.patch b/pkgs/by-name/im/imager/numpy-header.patch
-new file mode 100644
-index 000000000000..6424c5a54f59
---- /dev/null
-+++ b/pkgs/by-name/im/imager/numpy-header.patch
-@@ -0,0 +1,26 @@
-+diff --git a/admin/gildas-env.sh b/admin/gildas-env.sh
-+index acb06f9..b25ecd5 100644
-+--- a/admin/gildas-env.sh
-++++ b/admin/gildas-env.sh
-+@@ -441,7 +441,7 @@ EOF
-+ 		    # Now search for Numpy
-+ 		    if python -c "import numpy" > /dev/null 2>&1; then
-+ 			NUMPY_PRESENT=yes
-+-			NUMPY_INC_DIR=`python -c "import numpy; print(numpy.__path__[0] + '/core/include')"`
-++			NUMPY_INC_DIR=`python -c "import numpy; print(numpy.get_include())"`
-+ 			if [ -e "$NUMPY_INC_DIR/numpy/arrayobject.h" ]; then
-+ 			    NUMPY_INC_PRESENT=yes
-+ 			else
-+diff --git a/utilities/etc/setup.py.src b/utilities/etc/setup.py.src
-+index 9a4da86..110a0d1 100644
-+--- a/utilities/etc/setup.py.src
-++++ b/utilities/etc/setup.py.src
-+@@ -75,7 +75,7 @@ mod_extras = mod_extras.split()
-+ 
-+ if (os.environ.get('NUMPY_PRESENT') == "yes"):
-+    import numpy
-+-   mod_inc_dirs.append(numpy.__path__[0] + '/core/include')
-++   mod_inc_dirs.append(numpy.get_include())
-+ else:
-+    raise Exception("Numpy python package should be present. Aborting.")
-+ 
-diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
-index b3f393b7571c..d21c94272127 100644
---- a/pkgs/by-name/im/imager/package.nix
-+++ b/pkgs/by-name/im/imager/package.nix
-@@ -59,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ./clang.patch
-     # Replace hardcoded cpp with GAG_CPP (see below).
-     ./cpp-darwin.patch
-+    # Fix the numpy header detection with numpy > 2.0.0
-+    # Patch submitted upstream, it will be included in the next release.
-+    ./numpy-header.patch
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410748
+base-commit: 3b6ac1937327e231397e84bf3f39494a408bb40d

@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.52.0 -> 7.55.0
-Date: Sat, 24 May 2025 23:45:35 +0000
-Message-ID: <403255.c2907452128@nixpkgs.nixlore.dev>
-In-Reply-To: <403255@nixpkgs.nixlore.dev>
-References: <403255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbooks: init at 4.5.0
+Date: Sun, 25 May 2025 00:09:33 +0000
+Message-ID: <403408.c2907516403@nixpkgs.nixlore.dev>
+In-Reply-To: <403408@nixpkgs.nixlore.dev>
+References: <403408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255#issuecomment-2907452128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403408#issuecomment-2907516403
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5499

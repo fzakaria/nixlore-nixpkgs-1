@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Sun, 25 May 2025 12:29:08 +0000
-Message-ID: <409265.c2907797737@nixpkgs.nixlore.dev>
-In-Reply-To: <409265@nixpkgs.nixlore.dev>
-References: <409265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snobol4: 2.3.2 -> 2.3.3
+Date: Sun, 25 May 2025 12:46:50 +0000
+Message-ID: <409523.r2866832859@nixpkgs.nixlore.dev>
+In-Reply-To: <409523@nixpkgs.nixlore.dev>
+References: <409523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409265#issuecomment-2907797737
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409523#pullrequestreview-2866832859
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already tried going upstream but the PR was closed https://github.com/llvm/llvm-project/pull/125922
+Approved.
+
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>

@@ -1,24 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lasuite-meet: init
-Date: Sun, 25 May 2025 14:39:28 +0000
-Message-ID: <407742.rc2106221143@nixpkgs.nixlore.dev>
-In-Reply-To: <407742.patch.7571691b5335@nixpkgs.nixlore.dev>
-References: <407742@nixpkgs.nixlore.dev> <407742.patch.7571691b5335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
+Date: Sun, 25 May 2025 14:42:00 +0000
+Message-ID: <407738.c2907865956@nixpkgs.nixlore.dev>
+In-Reply-To: <407738@nixpkgs.nixlore.dev>
+References: <407738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407742#discussion_r2106221143
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#issuecomment-2907865956
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -710,6 +710,7 @@ in
->    ladybird = handleTest ./ladybird.nix { };
->    languagetool = handleTest ./languagetool.nix { };
->    lanraragi = handleTest ./lanraragi.nix { };
-> +  lasuite-meet = runTest ./web-apps/lasuite-meet.nix;
->    latestKernel.login = handleTest ./login.nix { latestKernel = true; };
->    lasuite-docs = runTest ./web-apps/lasuite-docs.nix;
+> Usually the bump should go before the fixes for things it breaks
 
-sort
+> No, I see the LLVM update first, then all the fixes afterwards.
+
+The bump is first, which is the LLVM update, is before the fixes. Idk what's wrong then.

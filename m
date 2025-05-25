@@ -1,17 +1,27 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "universenox" <universenox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verapdf: 1.26.4 -> 1.26.5
-Date: Sat, 24 May 2025 12:33:10 +0000
-Message-ID: <390112.c2906809594@nixpkgs.nixlore.dev>
-In-Reply-To: <390112@nixpkgs.nixlore.dev>
-References: <390112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
+Date: Sun, 25 May 2025 09:22:08 +0000
+Message-ID: <390485.rc2106139025@nixpkgs.nixlore.dev>
+In-Reply-To: <390485.rc2096236761@nixpkgs.nixlore.dev>
+References: <390485@nixpkgs.nixlore.dev> <390485.rc2096236761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390112#issuecomment-2906809594
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#discussion_r2106139025
+X-GitHub-Login: universenox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently verapdf fails to build due to a hash mismatch for the maven dependencies. After conducting a quick bisection, I found that the last update of verapdf ([1.26.2 -> 1.26.4](https://github.com/NixOS/nixpkgs/pull/370610)) appears to be the source of the issue. This is peculiar, as the hash worked perfectly fine when it was initially updated.
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -53,17 +67,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-DWITH_ZIPKIN=ON"
+> -    "-DWITH_BENCHMARK=OFF"
+> -    "-DOTELCPP_PROTO_PATH=${opentelemetry-proto}"
+> -  ];
+> +  cmakeFlags =
+> +    [
+> +      (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+> +      (lib.cmakeBool "WITH_ABSEIL" true)
 
-I landed here upon investigating the broken build on hydra (#ZurichZHF); I so guess this technically also works towards #403336. By now, it'd need a backport to 25.05, though.
+Thanks, done.

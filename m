@@ -1,58 +1,35 @@
 From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] task-master-ai: init at 0.15.0
-Date: Sun, 25 May 2025 15:26:53 +0000
-Message-ID: <410826.patch.9a8b214c68b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add repparw
+Date: Sun, 25 May 2025 15:26:54 +0000
+Message-ID: <410826.patch.ed1b7f0e7075@nixpkgs.nixlore.dev>
 In-Reply-To: <410826@nixpkgs.nixlore.dev>
 References: <410826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410826/commits/9a8b214c68b1f658ebab39a8a52b0b2441323336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410826/commits/ed1b7f0e7075c8835b96e300a29cb2671bd51749
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/task-master-ai/package.nix | 33 ++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ta/task-master-ai/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ta/task-master-ai/package.nix b/pkgs/by-name/ta/task-master-ai/package.nix
-new file mode 100644
-index 000000000000..77726e813901
---- /dev/null
-+++ b/pkgs/by-name/ta/task-master-ai/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "task-master-ai";
-+  version = "0.15.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "eyaltoledano";
-+    repo = "claude-task-master";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cCfyQ9xU8axuZyTTVsrYVuic6DPHnAc4YX7aKj2MmSE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d9731063b760..2867ce402dc6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20858,6 +20858,12 @@
+     githubId = 3302;
+     name = "Renzo Carbonara";
+   };
++  repparw = {
++    email = "ubritos@gmail.com";
++    github = "repparw";
++    githubId = 45952970;
++    name = "repparw";
 +  };
-+
-+  npmDepsHash = "sha256-UNGJ64E12ppo37gJBDNpyRFYfNEJMH5mRnK3HyWcy8E=";
-+
-+  dontNpmBuild = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Node.js agentic AI workflow orchestrator";
-+    homepage = "https://task-master.dev";
-+    changelog = "https://github.com/eyaltoledano/claude-task-master/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = licenses.mit;
-+    mainProgram = "task-master-ai";
-+    maintainers = [ maintainers.repparw ];
-+    platforms = platforms.all;
-+  };
-+})
+   reputable2772 = {
+     name = "Reputable2772";
+     github = "Reputable2772";

@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
-Date: Sun, 25 May 2025 17:31:31 +0000
-Message-ID: <410837.c2907961543@nixpkgs.nixlore.dev>
-In-Reply-To: <410837@nixpkgs.nixlore.dev>
-References: <410837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unreferenced patch files
+Date: Sun, 25 May 2025 17:32:04 +0000
+Message-ID: <410651.r2866904949@nixpkgs.nixlore.dev>
+In-Reply-To: <410651@nixpkgs.nixlore.dev>
+References: <410651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2907961543
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410651#pullrequestreview-2866904949
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gps3: https://github.com/wadda/gps3/issues/30
+Approved.
+
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

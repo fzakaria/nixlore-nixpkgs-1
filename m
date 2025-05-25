@@ -1,43 +1,27 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_29: init
-Date: Sun, 25 May 2025 20:17:34 +0000
-Message-ID: <410915.patch.5b64244f3fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <410915@nixpkgs.nixlore.dev>
-References: <410915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: revert install script to fix regression for certain firmware
+Date: Sun, 25 May 2025 20:19:07 +0000
+Message-ID: <410687.c2908060233@nixpkgs.nixlore.dev>
+In-Reply-To: <410687@nixpkgs.nixlore.dev>
+References: <410687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410915/commits/5b64244f3fe95884b769ee9fa7ae6e74e7abff6c
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410687#issuecomment-2908060233
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> However I tried a different approach than you. which didn't work either.
+> 
+> https://github.com/JohnRTitor/nixpkgs/blob/1b490a0622aeb6efb6e5e21a738869833e159551/nixos/modules/system/boot/loader/limine/limine-install.py#L414-L435
+> 
+> Here's what I think is happening there: even if I manually specify the index of the previous limine bootnum like this:
+> 
+> ```
+> sudo /nix/store/inm3z10x8vihcqnpw57if83fbl4x3h0s-efibootmgr-18/bin/efibootmgr -c -d /dev/nvme0n1 -p 6 -l /boot/EFI/limine/BOOTX64.EFI -L Limine --index 0006
+> ```
+> 
+> it will not overwrite 0006 and instead create a new entry. which still ends up putting limine at the top of the boot order anyway.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 9818b0c9a254..35866d4331fc 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -186,6 +186,20 @@ lib.makeExtensible (
-         self_attribute_name = "nix_2_28";
-       };
- 
-+      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix rec {
-+        version = "2.29.0";
-+        inherit (self.nix_2_24.meta) maintainers teams;
-+        otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
-+        src = fetchFromGitHub {
-+          owner = "NixOS";
-+          repo = "nix";
-+          rev = version;
-+          hash = "sha256-fkbE3RCIUPFjS9A6SoEJbgMW3Rs98cs0ZZV/eTtJjaU=";
-+        };
-+      };
-+
-+      nix_2_29 = addTests "nix_2_29" self.nixComponents_2_29.nix-everything;
-+
-       nixComponents_git = nixDependencies.callPackage ./modular/packages.nix rec {
-         version = "2.30pre20250521_${lib.substring 0 8 src.rev}";
-         inherit (self.nix_2_24.meta) maintainers teams;
+Use -b / --bootnum instead of --index

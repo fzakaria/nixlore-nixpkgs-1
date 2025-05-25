@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.492.3 -> 2.504.1
-Date: Sun, 25 May 2025 10:02:43 +0000
-Message-ID: <410352.c2907732599@nixpkgs.nixlore.dev>
-In-Reply-To: <410352@nixpkgs.nixlore.dev>
-References: <410352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 45.0 -> 46.0
+Date: Sun, 25 May 2025 10:08:36 +0000
+Message-ID: <410496.merged.1748167716@nixpkgs.nixlore.dev>
+In-Reply-To: <410496@nixpkgs.nixlore.dev>
+References: <410496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410352#issuecomment-2907732599
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410496
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #410754
+Merged into master as aa852f2301984fb797532cc18aa050b6a3ee694b.

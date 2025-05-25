@@ -1,15 +1,17 @@
-From: "Kromtar" <Kromtar@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/virtualisation.oci-containers.containers: podman rootless not working
-Date: Sun, 25 May 2025 17:09:08 +0000
-Message-ID: <389088.c2907949907@nixpkgs.nixlore.dev>
-In-Reply-To: <389088@nixpkgs.nixlore.dev>
-References: <389088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_nano-wallet_25.1_=E2=86=92_27.1?=
+Date: Sun, 25 May 2025 17:28:50 +0000
+Message-ID: <389209.c2907960143@nixpkgs.nixlore.dev>
+In-Reply-To: <389209@nixpkgs.nixlore.dev>
+References: <389209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389088#issuecomment-2907949907
-X-GitHub-Login: Kromtar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389209#issuecomment-2907960143
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I created an issue (#410857 ) with the steps to reproduce the error :)
+> Hi [@jluttine](https://github.com/jluttine) are you still the maintainer for this?
+
+Hi @xescure , if you want, you could add yourself as a maintainer to this package and remove me. I'm not using this wallet anymore, and haven't had time for nixpkgs recently.. 😞

@@ -1,21 +1,27 @@
-From: "Kropatz" <Kropatz@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
-Date: Sun, 25 May 2025 09:43:43 +0000
-Message-ID: <410674.c2907722905@nixpkgs.nixlore.dev>
-In-Reply-To: <410674@nixpkgs.nixlore.dev>
-References: <410674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: fix numpy header detection
+Date: Sun, 25 May 2025 09:44:23 +0000
+Message-ID: <410747.c2907723169@nixpkgs.nixlore.dev>
+In-Reply-To: <410747@nixpkgs.nixlore.dev>
+References: <410747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#issuecomment-2907722905
-X-GitHub-Login: Kropatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410747#issuecomment-2907723169
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something about missing libclang, I think it needs `rustPlatform.bindgenHook` in `nativeBuildInputs`.
+## `nixpkgs-review` result
 
-Logs:
-[uutils-coreutils-x86_64-linux.log](https://github.com/user-attachments/files/20430238/uutils-coreutils-x86_64-linux.log)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 410747`
+Commit: `02b517263f683cbc0f606017559deccc5fdcba73`
 
-Update: That works, but then it fails because of missing selinux
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- imager

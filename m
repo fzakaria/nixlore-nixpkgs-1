@@ -1,48 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.azure-search-documents: 14.0.0 -> 11.5.2
-Date: Sun, 25 May 2025 23:11:23 +0000
-Message-ID: <410946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.azure-search-documents: 14.0.0 -> 11.5.2
+Date: Sun, 25 May 2025 23:11:24 +0000
+Message-ID: <410946.patch.e45d7a752c47@nixpkgs.nixlore.dev>
+In-Reply-To: <410946@nixpkgs.nixlore.dev>
+References: <410946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410946/commits/e45d7a752c47bfe31595edf3b01f7789b4607e06
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/pull/410568
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../azure-search-documents/default.nix             | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410946
-base-commit: d1b86d26370ceccdd044b93e7155e104811c8404
+diff --git a/pkgs/development/python-modules/azure-search-documents/default.nix b/pkgs/development/python-modules/azure-search-documents/default.nix
+index 243d8d82ff09..c5a1095287f4 100644
+--- a/pkgs/development/python-modules/azure-search-documents/default.nix
++++ b/pkgs/development/python-modules/azure-search-documents/default.nix
+@@ -6,18 +6,19 @@
+   azure-common,
+   azure-core,
+   isodate,
++  gitUpdater,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-search-documents";
+-  version = "14.0.0";
++  version = "11.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-sdk-for-python";
+-    tag = "azure-mgmt-containerregistry_${version}";
+-    hash = "sha256-FRdXdk3+G/xPraB2laTV6Xs/yNY65gebvMCKPOgby1g=";
++    tag = "azure_search_documents_${version}";
++    hash = "sha256-RcVdqI50lsYed9L6Kz7faNLec1Y9zq685SGnwaEw6Qc=";
+   };
+ 
+   sourceRoot = "${src.name}/sdk/search/azure-search-documents";
+@@ -35,8 +36,11 @@ buildPythonPackage rec {
+   # require devtools_testutils which is a internal package for azure-sdk
+   doCheck = false;
+ 
+-  # multiple packages in the repo and the updater picks the wrong tag
+-  passthru.skipBulkUpdate = true;
++  passthru = {
++    # multiple packages in the repo and the updater picks the wrong tag
++    skipBulkUpdate = true;
++    updateScript = gitUpdater { rev-prefix = "azure.search.documents_"; };
++  };
+ 
+   meta = {
+     description = "Microsoft Azure Cognitive Search Client Library for Python";

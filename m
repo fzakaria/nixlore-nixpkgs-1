@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] glib: 2.84.1 -> 2.84.2
-Date: Sun, 25 May 2025 17:28:06 +0000
-Message-ID: <410866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: 2.84.1 -> 2.84.2
+Date: Sun, 25 May 2025 17:28:07 +0000
+Message-ID: <410866.patch.ae89093138e8@nixpkgs.nixlore.dev>
+In-Reply-To: <410866@nixpkgs.nixlore.dev>
+References: <410866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410866/commits/ae89093138e8b338ed6eef2492ee832b3fd5407f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #410166.
+https://gitlab.gnome.org/GNOME/glib/-/releases/2.84.2
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
+(cherry picked from commit 7208740a433e245b8be5b0655a5a66d2b743d413)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/410866
-base-commit: f496bdfbd6838660c13689e03fca0472dc368bf1
+ pkgs/by-name/gl/glib/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index a6485367bad9..233aa038d297 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -74,7 +74,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glib";
+-  version = "2.84.1";
++  version = "2.84.2";
+ 
+   outputs = [
+     "bin"
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-K0vC7ElhGl/DX4asqFXy7QGW5p5TCSura7czlr8weJo=";
++    hash = "sha256-iOlg3ZNwV0B9YfyztFqGBwSyWSPDeuJHi4Xy7LWkAh8=";
+   };
+ 
+   patches =

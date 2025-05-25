@@ -1,50 +1,62 @@
-From: "MathewHDYT" <MathewHDYT@users.noreply.github.com>
+From: "MathewHDYT" <48954742+MathewHDYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gjay: fix build by applying custom fix
-Date: Sun, 25 May 2025 09:30:45 +0000
-Message-ID: <410746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gjay: fix build by applying custom fix
+Date: Sun, 25 May 2025 09:30:46 +0000
+Message-ID: <410746.patch.2ee26d5b7208@nixpkgs.nixlore.dev>
+In-Reply-To: <410746@nixpkgs.nixlore.dev>
+References: <410746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410746/commits/2ee26d5b7208f9181b3284ac686bcc9e13655bef
 X-GitHub-Login: MathewHDYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Applied a custom patch that adds a missing header include to two .c files, that used a method that is declared in that header file.
-
-#ZurichZHF
-
 ---
+ .../by-name/gj/gjay/add_missing_include.patch | 24 +++++++++++++++++++
+ pkgs/by-name/gj/gjay/package.nix              |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/gj/gjay/add_missing_include.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410746
-base-commit: dd082b8161531372f6746da0859f62a17dbe814f
+diff --git a/pkgs/by-name/gj/gjay/add_missing_include.patch b/pkgs/by-name/gj/gjay/add_missing_include.patch
+new file mode 100644
+index 000000000000..8215770e46f9
+--- /dev/null
++++ b/pkgs/by-name/gj/gjay/add_missing_include.patch
+@@ -0,0 +1,24 @@
++diff --git a/ui_playlist_view.c b/ui_playlist_view.c
++index 862f350..f941f10 100644
++--- a/ui_playlist_view.c
+++++ b/ui_playlist_view.c
++@@ -27,6 +27,7 @@
++ #include "gjay.h"
++ #include "ui.h"
++ #include "playlist.h"
+++#include "play_common.h"
++ 
++ enum {
++    ARTIST_COLUMN,
++diff --git a/ui_selection_view.c b/ui_selection_view.c
++index d7e7b12..9d04afc 100644
++--- a/ui_selection_view.c
+++++ b/ui_selection_view.c
++@@ -28,6 +28,7 @@
++ #include "gjay.h"
++ #include "ui.h"
++ #include "rgbhsv.h"
+++#include "play_common.h"
++ 
++ enum {
++    ARTIST_COLUMN,
+diff --git a/pkgs/by-name/gj/gjay/package.nix b/pkgs/by-name/gj/gjay/package.nix
+index b58e8ba492e8..bb7349367310 100644
+--- a/pkgs/by-name/gj/gjay/package.nix
++++ b/pkgs/by-name/gj/gjay/package.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   hardeningDisable = [ "format" ];
++  patches = [ ./add_missing_include.patch ];
+ 
+   meta = with lib; {
+     description = "Generates playlists such that each song sounds good following the previous song";

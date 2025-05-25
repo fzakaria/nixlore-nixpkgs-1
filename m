@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.67.0 -> 1.69.0
-Date: Sun, 25 May 2025 18:21:32 +0000
-Message-ID: <410885.merged.1748197292@nixpkgs.nixlore.dev>
-In-Reply-To: <410885@nixpkgs.nixlore.dev>
-References: <410885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glight: init at 0.9.2
+Date: Sun, 25 May 2025 18:23:15 +0000
+Message-ID: <410800.rc2106272904@nixpkgs.nixlore.dev>
+In-Reply-To: <410800.patch.0d20e7c3f8c1@nixpkgs.nixlore.dev>
+References: <410800@nixpkgs.nixlore.dev> <410800.patch.0d20e7c3f8c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410885
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410800#discussion_r2106272904
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbd811855e424fefe54a78175fd3d4859e206916.
+> diff --git a/pkgs/by-name/gl/glight/package.nix b/pkgs/by-name/gl/glight/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  boost,
+> +
+> +  gsettings-desktop-schemas,
+> +}:
+> +let
+> +  version = "0.9.2";
+> +in
+> +stdenv.mkDerivation {
+
+Consider using finalAttrs instead of the let

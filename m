@@ -1,22 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ptable: remove
-Date: Sun, 25 May 2025 22:25:25 +0000
-Message-ID: <410898.rc2106322510@nixpkgs.nixlore.dev>
-In-Reply-To: <410898.rc2106319729@nixpkgs.nixlore.dev>
-References: <410898@nixpkgs.nixlore.dev> <410898.rc2106319729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.82.5_=E2=86=92_1.84.0?=
+Date: Sun, 25 May 2025 22:25:33 +0000
+Message-ID: <410872.c2908125191@nixpkgs.nixlore.dev>
+In-Reply-To: <410872@nixpkgs.nixlore.dev>
+References: <410872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410898#discussion_r2106322510
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410872#issuecomment-2908125191
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
-> @@ -11,7 +11,6 @@
->    click,
->    prettytable,
->    prompt-toolkit,
-> -  ptable,
-
-Sounds good to me. Split the commit.
+PR is already open: #409723

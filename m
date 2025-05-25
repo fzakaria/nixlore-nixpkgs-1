@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.granian: use jemalloc hook to fix aarch64-linux
-Date: Sun, 25 May 2025 13:16:50 +0000
-Message-ID: <410611.rc2106199434@nixpkgs.nixlore.dev>
-In-Reply-To: <410611.rc2105943991@nixpkgs.nixlore.dev>
-References: <410611@nixpkgs.nixlore.dev> <410611.rc2105943991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: 0.6.0 -> 0.7.0
+Date: Sun, 25 May 2025 13:17:30 +0000
+Message-ID: <410732.c2907821695@nixpkgs.nixlore.dev>
+In-Reply-To: <410732@nixpkgs.nixlore.dev>
+References: <410732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410611#discussion_r2106199434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410732#issuecomment-2907821695
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-> @@ -39,6 +40,16 @@ buildPythonPackage rec {
->      maturinBuildHook
->    ];
->  
-> +  buildInputs = [
-> +    (rust-jemalloc-sys.overrideAttrs ({ configureFlags, ... }: {
-> +      configureFlags = configureFlags ++ [
-> +        # otherwise import check fails with:
+LGTM, thank you!
 
-I don't think under any. Ideally we never want to link against vendored libraries unless absolutely necessary. That it fixes aarch64-linux is only a good side effect.
+You might consider adding yourself as maintainer to the package, since you're clearly the one maintaining it most right now :)

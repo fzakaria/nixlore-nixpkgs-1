@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwig-studio: segfaults on launch
-Date: Sun, 25 May 2025 15:59:05 +0000
-Message-ID: <410805.c2907911644@nixpkgs.nixlore.dev>
-In-Reply-To: <410805@nixpkgs.nixlore.dev>
-References: <410805@nixpkgs.nixlore.dev>
+Subject: Re: How do we deal with AI-generated issues?
+Date: Sun, 25 May 2025 16:03:24 +0000
+Message-ID: <410741.c2907915201@nixpkgs.nixlore.dev>
+In-Reply-To: <410741@nixpkgs.nixlore.dev>
+References: <410741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410805#issuecomment-2907911644
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410741#issuecomment-2907915201
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> > * Copilot will never be able to actually run `nix-info` on the reporter's system or generate something that is even remotely correct.
+> 
+> Why not?
 
-https://discourse.nixos.org/t/bitwig-studio-segfaults-on-recent-nixos-or-home-manager-flakes-25-05-24-11/64738/4
+Because, unless you use some agent which is ran locally and allowed to run commands automatically (and assuming that they copy the output exactly in the first place without drawing "conclusions themselves"), it will just make up something.

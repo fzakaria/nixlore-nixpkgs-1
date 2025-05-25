@@ -1,32 +1,22 @@
-From: "uncenter" <uncenter@uncenter.dev>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] tree-sitter: update changelog url
-Date: Sun, 25 May 2025 10:01:13 +0000
-Message-ID: <410753.patch.c7f133a9cac2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [backport release-25.05] jenkins: 2.492.3 -> 2.504.1
+Date: Sun, 25 May 2025 10:01:14 +0000
+Message-ID: <410753.c2907731943@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/c7f133a9cac2fa8aa03f1cb2041d957e2cea9b58
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753#issuecomment-2907731943
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5c404044142a01ad34335d24d084f7fafeb85e7)
----
- pkgs/development/tools/parsing/tree-sitter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index c3bdca43f36a..956fb65880f2 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -255,7 +255,7 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/tree-sitter/tree-sitter";
-     description = "Parser generator tool and an incremental parsing library";
-     mainProgram = "tree-sitter";
--    changelog = "https://github.com/tree-sitter/tree-sitter/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/tree-sitter/tree-sitter/releases/tag/v${version}";
-     longDescription = ''
-       Tree-sitter is a parser generator tool and an incremental parsing library.
-       It can build a concrete syntax tree for a source file and efficiently update the syntax tree as the source file is edited.
+The PR's base branch is set to master, but 961 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 7c43f080a7f28b2774f3b3f43234ca11661bf334
+  git push --force-with-lease
+  ```

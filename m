@@ -1,22 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.cynthion: 0.1.8 -> 0.2.0
-Date: Sun, 25 May 2025 09:31:03 +0000
-Message-ID: <409309.r2866781464@nixpkgs.nixlore.dev>
-In-Reply-To: <409309@nixpkgs.nixlore.dev>
-References: <409309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 6.2.1 -> 7.0.7
+Date: Sun, 25 May 2025 10:25:02 +0000
+Message-ID: <409197.rc2106156077@nixpkgs.nixlore.dev>
+In-Reply-To: <409197.patch.beaafeedf62f@nixpkgs.nixlore.dev>
+References: <409197@nixpkgs.nixlore.dev> <409197.patch.beaafeedf62f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409309#pullrequestreview-2866781464
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409197#discussion_r2106156077
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zeek/package.nix b/pkgs/by-name/ze/zeek/package.nix
+> @@ -1,95 +1,43 @@
+> [...]
+> -  gperftools,
+> -  python3,
+> -  swig,
+> -  gettext,
+> -  coreutils,
+> -  ncurses,
+> -}:
+> +{ lib, stdenv, callPackage, fetchurl, cmake, flex, bison, openssl, libkqueue
 
-Right. The nix changes look fine.
-Upstream changes look a bit *weird* - of course you won't get errors if you are [guarding all the calls behind try/except](https://github.com/greatscottgadgets/luna-soc/compare/0.3.1...0.3.2#diff-b0c4560023b16faf4a974a04481806dd7d16cc9d8487e4e23c56d8070a23c576), but is it actually any *useful* then?
-
-I am not the maintainer of this package, you are. I don't do much SOC design beyond that one lecture in uni, and i certainly didn't do anything usb-related. So whether this makes sense is for you to decide. Just wanted to point out upstream might not actually know what they are doing here....
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Please revert the formatting changes

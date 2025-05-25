@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] libreoffice-fresh: 24.8.2.1 -> 24.8.5.2
-Date: Sat, 24 May 2025 15:41:09 +0000
-Message-ID: <392415.c2906897622@nixpkgs.nixlore.dev>
-In-Reply-To: <392415@nixpkgs.nixlore.dev>
-References: <392415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rzls: 9.0.0-preview.25156.2 -> 10.0.0-preview.25403.1
+Date: Sun, 25 May 2025 13:20:09 +0000
+Message-ID: <392200.c2907823093@nixpkgs.nixlore.dev>
+In-Reply-To: <392200@nixpkgs.nixlore.dev>
+References: <392200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392415#issuecomment-2906897622
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392200#issuecomment-2907823093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally yes but I did not got the time to properly work on it. It fails to build at some point and it's a large build so iterating on it takes a bit of time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5502

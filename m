@@ -1,48 +1,115 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensmtpd-table-*: fix meta.description
-Date: Sun, 25 May 2025 11:47:18 +0000
-Message-ID: <410772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensmtpd-table-*: fix meta.description
+Date: Sun, 25 May 2025 11:47:19 +0000
+Message-ID: <410772.patch.81d29aecb9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <410772@nixpkgs.nixlore.dev>
+References: <410772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410772/commits/81d29aecb9b1f56acdbd1eafc80347d5775f7c62
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package descriptions all mentioned ldap. I based them all on the wording in the man pages from the repos.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opensmtpd-table-ldap/package.nix      | 2 +-
+ pkgs/by-name/op/opensmtpd-table-mysql/package.nix     | 2 +-
+ pkgs/by-name/op/opensmtpd-table-passwd/package.nix    | 2 +-
+ pkgs/by-name/op/opensmtpd-table-postgres/package.nix  | 2 +-
+ pkgs/by-name/op/opensmtpd-table-redis/package.nix     | 2 +-
+ pkgs/by-name/op/opensmtpd-table-socketmap/package.nix | 2 +-
+ pkgs/by-name/op/opensmtpd-table-sqlite/package.nix    | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410772
-base-commit: 79687f42c354a6fd60e5fb4936f2f53e21886a2d
+diff --git a/pkgs/by-name/op/opensmtpd-table-ldap/package.nix b/pkgs/by-name/op/opensmtpd-table-ldap/package.nix
+index ac81d8d4a7d2..5315a507a27c 100644
+--- a/pkgs/by-name/op/opensmtpd-table-ldap/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-ldap/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "LDAP tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-ldap/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-mysql/package.nix b/pkgs/by-name/op/opensmtpd-table-mysql/package.nix
+index c1bd227783b0..f99056999579 100644
+--- a/pkgs/by-name/op/opensmtpd-table-mysql/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-mysql/package.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "MySQL or MariaDB tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-mysql/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-passwd/package.nix b/pkgs/by-name/op/opensmtpd-table-passwd/package.nix
+index 3a068ad41867..8a2cc3f1b691 100644
+--- a/pkgs/by-name/op/opensmtpd-table-passwd/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-passwd/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "passwd table for the OpenSMTPD mail server";
++    description = "passwd tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-passwd/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-postgres/package.nix b/pkgs/by-name/op/opensmtpd-table-postgres/package.nix
+index 3e62a3cb7eb7..a82b54151572 100644
+--- a/pkgs/by-name/op/opensmtpd-table-postgres/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-postgres/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "PostgreSQL tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-postgres/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-redis/package.nix b/pkgs/by-name/op/opensmtpd-table-redis/package.nix
+index e4f1cb775a9d..4847713ccda4 100644
+--- a/pkgs/by-name/op/opensmtpd-table-redis/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-redis/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "Redis tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-redis/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-socketmap/package.nix b/pkgs/by-name/op/opensmtpd-table-socketmap/package.nix
+index e3346765857c..cd873fa73ece 100644
+--- a/pkgs/by-name/op/opensmtpd-table-socketmap/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-socketmap/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "socketmap tables the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-socketmap/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/op/opensmtpd-table-sqlite/package.nix b/pkgs/by-name/op/opensmtpd-table-sqlite/package.nix
+index a85f91f48f17..d2b812e2b427 100644
+--- a/pkgs/by-name/op/opensmtpd-table-sqlite/package.nix
++++ b/pkgs/by-name/op/opensmtpd-table-sqlite/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.opensmtpd.org/";
+-    description = "ldap table for the OpenSMTPD mail server";
++    description = "SQLite tables for the OpenSMTPD mail server";
+     changelog = "https://github.com/OpenSMTPD/table-sqlite/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;

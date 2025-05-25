@@ -1,46 +1,244 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] rofi-{emoji,rbw}: move to pkgs/by-name, update and remove some antipatterns
-Date: Sun, 25 May 2025 08:24:05 +0000
-Message-ID: <410737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] rofi-rbw: move to pkgs/by-name
+Date: Sun, 25 May 2025 08:24:06 +0000
+Message-ID: <410737.patch.270d0275c2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <410737@nixpkgs.nixlore.dev>
+References: <410737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410737/commits/270d0275c2bb3aeb0f26df1c8b1be3c9e837cbe8
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rofi-rbw/default.nix  | 81 --------------------
+ pkgs/by-name/ro/rofi-rbw-wayland/package.nix |  4 +
+ pkgs/by-name/ro/rofi-rbw-x11/package.nix     |  4 +
+ pkgs/by-name/ro/rofi-rbw/package.nix         | 81 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              | 13 ----
+ 5 files changed, 89 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/misc/rofi-rbw/default.nix
+ create mode 100644 pkgs/by-name/ro/rofi-rbw-wayland/package.nix
+ create mode 100644 pkgs/by-name/ro/rofi-rbw-x11/package.nix
+ create mode 100644 pkgs/by-name/ro/rofi-rbw/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410737
-base-commit: 1d89f50649bfaf31249b9aa2cd73b9b4ec932148
+diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
+deleted file mode 100644
+index 13f9e91244e5..000000000000
+--- a/pkgs/applications/misc/rofi-rbw/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  configargparse,
+-  hatchling,
+-  rbw,
+-
+-  waylandSupport ? false,
+-  wl-clipboard,
+-  wtype,
+-
+-  x11Support ? false,
+-  xclip,
+-  xdotool,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "rofi-rbw";
+-  version = "1.5.1";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "fdw";
+-    repo = "rofi-rbw";
+-    tag = version;
+-    hash = "sha256-Qdbz3UjWMCuJUzR6UMt/apt+OjMAr2U7uMtv9wxEZKE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    hatchling
+-  ];
+-
+-  buildInputs = [
+-    rbw
+-  ]
+-  ++ lib.optionals waylandSupport [
+-    wl-clipboard
+-    wtype
+-  ]
+-  ++ lib.optionals x11Support [
+-    xclip
+-    xdotool
+-  ];
+-
+-  propagatedBuildInputs = [ configargparse ];
+-
+-  pythonImportsCheck = [ "rofi_rbw" ];
+-
+-  wrapper_paths = [
+-    rbw
+-  ]
+-  ++ lib.optionals waylandSupport [
+-    wl-clipboard
+-    wtype
+-  ]
+-  ++ lib.optionals x11Support [
+-    xclip
+-    xdotool
+-  ];
+-
+-  wrapper_flags =
+-    lib.optionalString waylandSupport "--typer wtype --clipboarder wl-copy"
+-    + lib.optionalString x11Support "--typer xdotool --clipboarder xclip";
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath wrapper_paths} --add-flags "${wrapper_flags}")
+-  '';
+-
+-  meta = with lib; {
+-    description = "Rofi frontend for Bitwarden";
+-    homepage = "https://github.com/fdw/rofi-rbw";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      equirosa
+-      dit7ya
+-    ];
+-    platforms = platforms.linux;
+-    mainProgram = "rofi-rbw";
+-  };
+-}
+diff --git a/pkgs/by-name/ro/rofi-rbw-wayland/package.nix b/pkgs/by-name/ro/rofi-rbw-wayland/package.nix
+new file mode 100644
+index 000000000000..df14e2c5f67c
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi-rbw-wayland/package.nix
+@@ -0,0 +1,4 @@
++{ rofi-rbw }:
++rofi-rbw.override {
++  waylandSupport = true;
++}
+diff --git a/pkgs/by-name/ro/rofi-rbw-x11/package.nix b/pkgs/by-name/ro/rofi-rbw-x11/package.nix
+new file mode 100644
+index 000000000000..80ef776daa51
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi-rbw-x11/package.nix
+@@ -0,0 +1,4 @@
++{ rofi-rbw }:
++rofi-rbw.override {
++  x11Support = true;
++}
+diff --git a/pkgs/by-name/ro/rofi-rbw/package.nix b/pkgs/by-name/ro/rofi-rbw/package.nix
+new file mode 100644
+index 000000000000..54b65be783fe
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi-rbw/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  rbw,
++
++  waylandSupport ? false,
++  wl-clipboard,
++  wtype,
++
++  x11Support ? false,
++  xclip,
++  xdotool,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "rofi-rbw";
++  version = "1.5.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "fdw";
++    repo = "rofi-rbw";
++    tag = version;
++    hash = "sha256-Qdbz3UjWMCuJUzR6UMt/apt+OjMAr2U7uMtv9wxEZKE=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.hatchling
++  ];
++
++  buildInputs = [
++    rbw
++  ]
++  ++ lib.optionals waylandSupport [
++    wl-clipboard
++    wtype
++  ]
++  ++ lib.optionals x11Support [
++    xclip
++    xdotool
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.configargparse
++  ];
++
++  pythonImportsCheck = [ "rofi_rbw" ];
++
++  wrapper_paths = [
++    rbw
++  ]
++  ++ lib.optionals waylandSupport [
++    wl-clipboard
++    wtype
++  ]
++  ++ lib.optionals x11Support [
++    xclip
++    xdotool
++  ];
++
++  wrapper_flags =
++    lib.optionalString waylandSupport "--typer wtype --clipboarder wl-copy"
++    + lib.optionalString x11Support "--typer xdotool --clipboarder xclip";
++
++  preFixup = ''
++    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath wrapper_paths} --add-flags "${wrapper_flags}")
++  '';
++
++  meta = with lib; {
++    description = "Rofi frontend for Bitwarden";
++    homepage = "https://github.com/fdw/rofi-rbw";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      equirosa
++      dit7ya
++    ];
++    platforms = platforms.linux;
++    mainProgram = "rofi-rbw";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b48eb8809a3..4e0df15c2457 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11839,19 +11839,6 @@ with pkgs;
+ 
+   rofi-emoji = (callPackage ../applications/misc/rofi-emoji { }).v3;
+ 
+-  rofi-rbw = python3Packages.callPackage ../applications/misc/rofi-rbw {
+-    waylandSupport = false;
+-    x11Support = false;
+-  };
+-
+-  rofi-rbw-wayland = python3Packages.callPackage ../applications/misc/rofi-rbw {
+-    waylandSupport = true;
+-  };
+-
+-  rofi-rbw-x11 = python3Packages.callPackage ../applications/misc/rofi-rbw {
+-    x11Support = true;
+-  };
+-
+   # a somewhat more maintained fork of ympd
+   memento = qt6Packages.callPackage ../applications/video/memento { };
+ 

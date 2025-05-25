@@ -1,94 +1,48 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
-Date: Sun, 25 May 2025 23:17:45 +0000
-Message-ID: <410827.c2908148299@nixpkgs.nixlore.dev>
-In-Reply-To: <410827@nixpkgs.nixlore.dev>
-References: <410827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.redhat.vscode-xml: fix
+Date: Sun, 25 May 2025 23:20:38 +0000
+Message-ID: <410947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827#issuecomment-2908148299
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410947
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{
-  lib,
-  python313Packages,
-  fetchFromGitHub,
-  wrapGAppsHook4,
-  meson,
-  ninja,
-  pkg-config,
-  blueprint-compiler,
-  desktop-file-utils,
-  libadwaita,
-  gst_all_1,
-  libsecret,
-  libportal,
-  nix-update-script,
-}:
+Resolves #410934
 
-python313Packages.buildPythonApplication {
-  pname = "high-tide";
-  version = "0-unstable-2025-05-25";
-  pyproject = false;
+## Things done
 
-  src = fetchFromGitHub {
-    owner = "Nokse22";
-    repo = "high-tide";
-    rev = "89d22a8a1c4b9356a371a94add0103f515d29a41";
-    hash = "sha256-Lz4yUsau35NmAC3U+jEPXsQ0tuX7KCZKEZ0mwr/pkrw=";
-  };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  nativeBuildInputs = [
-    wrapGAppsHook4
-    meson
-    ninja
-    pkg-config
-    blueprint-compiler
-    desktop-file-utils
-  ];
+---
 
-  buildInputs =
-    [
-      libadwaita
-      libportal
-    ]
-    ++ (with gst_all_1; [
-      gstreamer
-      gst-plugins-base
-      gst-plugins-good
-      gst-plugins-ugly
-      gst-plugins-bad
-      libsecret
-    ]);
+Add a :+1: [reaction] to [pull requests you find important].
 
-  dependencies = with python313Packages; [
-    pygobject3
-    tidalapi
-    requests
-    mpd2
-  ];
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  dontWrapGApps = true;
-
-  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
-
-  passthru.updateScript = nix-update-script { };
-
-  meta = {
-    description = "Libadwaita TIDAL client for Linux";
-    homepage = "https://github.com/Nokse22/high-tide";
-    license = with lib.licenses; [ gpl3Plus ];
-    mainProgram = "high-tide";
-    maintainers = with lib.maintainers; [
-      nyabinary
-      griffi-gh
-    ];
-    platforms = lib.platforms.linux;
-  };
-}
-```
-Oh I was working on my update myself, can you copy this n push it then I'll approve it :3 (switches to python313 and adds a update script also updayes mainProgram)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410947
+base-commit: 98d250d397f5f7af45b41fa4cc2e5bb25b3941be

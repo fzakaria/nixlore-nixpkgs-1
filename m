@@ -1,50 +1,82 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdcm: 3.0.24 -> 3.0.25
-Date: Sun, 25 May 2025 16:31:25 +0000
-Message-ID: <410841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdcm: 3.0.24 -> 3.0.25
+Date: Sun, 25 May 2025 16:31:26 +0000
+Message-ID: <410841.patch.e1b7bd330ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <410841@nixpkgs.nixlore.dev>
+References: <410841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410841/commits/e1b7bd330ec2f0340fdb8406a9ed8e7ae7273105
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of [pr 407910](https://github.com/NixOS/nixpkgs/pull/407910)
-
-required for updating vtk.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...slylosslessarray-in-TestTransferSyntax.patch | 14 ++++++++++++++
+ pkgs/development/libraries/gdcm/default.nix     | 17 +++++++++++++++--
+ 2 files changed, 29 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410841
-base-commit: ca3c68d4cf862bf9ac1f5b85a9cf5614db33764e
+diff --git a/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch b/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+new file mode 100644
+index 000000000000..a3701135c510
+--- /dev/null
++++ b/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+@@ -0,0 +1,14 @@
++diff --git a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
++index 7ad350d..6f962ce 100644
++--- a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
+++++ b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
++@@ -43,6 +43,9 @@ static const int losslylosslessarray[][3] = {
++     { 1, 0, 1 }, //    MPEG2MainProfileHighLevel
++     { 1, 0, 1 }, //    MPEG4AVCH264HighProfileLevel4_1
++     { 1, 0, 1 }, //    MPEG4AVCH264BDcompatibleHighProfileLevel4_1
+++    { 0, 1, 1 }, //    HTJ2KLossless
+++    { 0, 1, 1 }, //    HTJ2KRPCLLossless
+++    { 1, 0, 1 }, //    HTJ2K
++ };
++ 
++ static int TestTransferSyntaxAll()
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index 765e88adbfef..ea86f6155bc7 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   enableVTK ? true,
+   vtk,
+@@ -18,15 +19,27 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = if enablePython then "python-gdcm" else "gdcm";
+-  version = "3.0.24";
++  version = "3.0.25";
+ 
+   src = fetchFromGitHub {
+     owner = "malaterre";
+     repo = "GDCM";
+     tag = "v${version}";
+-    hash = "sha256-Zlb6UCP4aFZOJJNhFQBBrwzst+f37gs1zaCBMTOUgZE=";
++    hash = "sha256-PYVVlSqeAZCWvnWPqqWGQIWatMfPYqnrXc7cqi8UseU=";
+   };
+ 
++  patches =
++    [
++      ./add-missing-losslylosslessarray-in-TestTransferSyntax.patch
++    ]
++    ++ lib.optionals (lib.versionOlder vtk.version "9.3") [
++      (fetchpatch2 {
++        url = "https://github.com/malaterre/GDCM/commit/3be6c2fa0945c91889bcf06e8c20e88f69692dd5.patch?full_index=1";
++        hash = "sha256-Yt5f4mxhP5n+L0A/CRq3CxKCqUT7LZ8uKdbCf9P71Zc=";
++        revert = true;
++      })
++    ];
++
+   cmakeFlags =
+     [
+       "-DGDCM_BUILD_APPLICATIONS=ON"

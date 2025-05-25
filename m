@@ -1,35 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enroot: init at 3.5.0
-Date: Sun, 25 May 2025 06:14:47 +0000
-Message-ID: <410375.c2907636652@nixpkgs.nixlore.dev>
-In-Reply-To: <410375@nixpkgs.nixlore.dev>
-References: <410375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] grafana: 11.3.6 -> 11.3.7, fix CVE-2025-3454 and CVE-2025-2703
+Date: Sun, 25 May 2025 07:03:22 +0000
+Message-ID: <410525.merged.1748156602@nixpkgs.nixlore.dev>
+In-Reply-To: <410525@nixpkgs.nixlore.dev>
+References: <410525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410375#issuecomment-2907636652
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410525
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please double check executable dependencies.
-
-```
-=> ./results/enroot-x86_64-linux/bin/enroot
-./results/enroot-x86_64-linux/bin/enroot: line 64: compgen: command not found
-Usage: enroot COMMAND [ARG...]
-
-Command line utility for manipulating container sandboxes.
-
- Commands:
-   batch  [options] [--] CONFIG [COMMAND] [ARG...]
-   bundle [options] [--] IMAGE
-   create [options] [--] IMAGE
-   exec   [options] [--] PID COMMAND [ARG...]
-   export [options] [--] NAME
-   import [options] [--] URI
-   list   [options]
-   remove [options] [--] NAME...
-   start  [options] [--] NAME|IMAGE [COMMAND] [ARG...]
-   version
-```
+Merged into release-24.11 as 80fb562f11be908d2e286df23b7659d6898a153a.

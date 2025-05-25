@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Can't find any call audio devices (Regression!)
-Date: Sat, 24 May 2025 10:07:05 +0000
-Message-ID: <407967.closed.1748081225@nixpkgs.nixlore.dev>
-In-Reply-To: <407967@nixpkgs.nixlore.dev>
-References: <407967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 2.0.5 -> 2.1.0
+Date: Sun, 25 May 2025 09:13:13 +0000
+Message-ID: <408004.merged.1748164393@nixpkgs.nixlore.dev>
+In-Reply-To: <408004@nixpkgs.nixlore.dev>
+References: <408004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407967
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408004
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4c3cdc1bc7dc334ab44eeeb7f4a6f465ea981533.

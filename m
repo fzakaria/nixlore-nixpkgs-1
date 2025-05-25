@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] python313Packages.tracerite: add missing dep
-Date: Sun, 25 May 2025 08:38:51 +0000
-Message-ID: <410064.merged.1748162331@nixpkgs.nixlore.dev>
-In-Reply-To: <410064@nixpkgs.nixlore.dev>
-References: <410064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.492.3 -> 2.504.1
+Date: Sun, 25 May 2025 08:51:13 +0000
+Message-ID: <410352.c2907699692@nixpkgs.nixlore.dev>
+In-Reply-To: <410352@nixpkgs.nixlore.dev>
+References: <410352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410064
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410352#issuecomment-2907699692
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7c43f080a7f28b2774f3b3f43234ca11661bf334.
+@felixsinger: https://github.com/NixOS/nixpkgs/pull/410016 needs to be backported too, if we want this one to be backported. (The automated backport PR due to the "backport release-25.05" label will simply fail if we merge this to master before the other change.)

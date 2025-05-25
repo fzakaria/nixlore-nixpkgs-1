@@ -1,39 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enroot: init at 3.5.0
-Date: Sun, 25 May 2025 14:24:30 +0000
-Message-ID: <410375.c2907856169@nixpkgs.nixlore.dev>
-In-Reply-To: <410375@nixpkgs.nixlore.dev>
-References: <410375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prowlarr: use DynamicUser again, configure bind mount
+Date: Sun, 25 May 2025 14:30:57 +0000
+Message-ID: <410531.rc2106219116@nixpkgs.nixlore.dev>
+In-Reply-To: <410531@nixpkgs.nixlore.dev>
+References: <410531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410375#issuecomment-2907856169
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410531#discussion_r2106219116
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please double check executable dependencies.
-> 
-> ```
-> => ./results/enroot-x86_64-linux/bin/enroot
-> ./results/enroot-x86_64-linux/bin/enroot: line 64: compgen: command not found
-> Usage: enroot COMMAND [ARG...]
-> 
-> Command line utility for manipulating container sandboxes.
-> 
->  Commands:
->    batch  [options] [--] CONFIG [COMMAND] [ARG...]
->    bundle [options] [--] IMAGE
->    create [options] [--] IMAGE
->    exec   [options] [--] PID COMMAND [ARG...]
->    export [options] [--] NAME
->    import [options] [--] URI
->    list   [options]
->    remove [options] [--] NAME...
->    start  [options] [--] NAME|IMAGE [COMMAND] [ARG...]
->    version
-> ```
+> diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+> @@ -80,7 +80,12 @@ stdenv.mkDerivation rec {
+>  
+>    passthru = {
+>      updateScript = ./update.sh;
+> -    tests.smoke-test = nixosTests.prowlarr;
+> +    tests = {
+> +      inherit (nixosTests)
+> +        prowlarr
+> +        prowlarr-custom-datadir
 
-compgen is a builtin
+```suggestion
+```
 
-this is maybe complaining because the hashbang is not pointing to a bashInteractive
+obsolete

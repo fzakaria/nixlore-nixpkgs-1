@@ -1,30 +1,17 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
-Date: Sun, 25 May 2025 13:34:33 +0000
-Message-ID: <410796.rc2106204469@nixpkgs.nixlore.dev>
-In-Reply-To: <410796.patch.4d6b2347d030@nixpkgs.nixlore.dev>
-References: <410796@nixpkgs.nixlore.dev> <410796.patch.4d6b2347d030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> pg_yregress/v0.3.0-unstable-2025-06-03
+Date: Sun, 25 May 2025 13:34:35 +0000
+Message-ID: <410685.c2907831375@nixpkgs.nixlore.dev>
+In-Reply-To: <410685@nixpkgs.nixlore.dev>
+References: <410685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#discussion_r2106204469
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410685#issuecomment-2907831375
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
-> @@ -13,18 +13,28 @@
-> [...]
-> +  videoThumbnailSupport ? false, # you have to have rangerGit enabled
-> +  ffmpegthumbnailer,
->  }:
->  
->  python3Packages.buildPythonApplication rec {
->    pname = "ranger";
-> -  version = "1.9.4";
-> +  version = if rangerGit then "master" else "1.9.4"; # master as of 2025/05/25
+> We need some configuration for the update scripts for this, otherwise odd PRs like this will keep coming up. Or alternatively, disable r-ryantm auto-updates entirely for that package.
 
-```suggestion
-  version = if rangerGit then "1.9.4-unstable-2025-05-25" else "1.9.4"; # master as of 2025/05/25
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+Are the configs supposed to go on nixpkgs or in r-ryantm's repo? Auto PRs like these are ok from time to time, as long as they obey a certain standard.

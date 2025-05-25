@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpxsee: 13.42 -> 13.43
+Subject: Re: [PATCH 0/1] retroarch-assets: 1.20.0-unstable-2025-03-21 -> 1.20.0-unstable-2025-05-23
 Date: Sun, 25 May 2025 16:48:21 +0000
-Message-ID: <410823.merged.1748191701@nixpkgs.nixlore.dev>
-In-Reply-To: <410823@nixpkgs.nixlore.dev>
-References: <410823@nixpkgs.nixlore.dev>
+Message-ID: <410832.r2866895888@nixpkgs.nixlore.dev>
+In-Reply-To: <410832@nixpkgs.nixlore.dev>
+References: <410832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410823
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410832#pullrequestreview-2866895888
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffffba9e478a19058154c2be86a9e3698b01738d.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

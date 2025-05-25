@@ -1,15 +1,36 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "TheTaoOfSu" <TheTaoOfSu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_094/100]_[Backport_release-25.05]_vault:_1.19.3_->_1.19.?= =?utf-8?q?4,_vault-bin:_1.19.3_-=E2=80=A6?=
-Date: Sun, 25 May 2025 10:01:24 +0000
-Message-ID: <410753.patch.58ae1937444c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] maintainers: add thetaoofsu
+Date: Sun, 25 May 2025 10:01:25 +0000
+Message-ID: <410753.patch.b1af56092e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/58ae1937444c3d8c1659d2b7c8712e7a78b18c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/b1af56092e6faef9eb770eab0207f03028176a37
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 58ae1937444c3d8c1659d2b7c8712e7a78b18c2d is a merge and has no patch of its own.]
+(cherry picked from commit ed8e18ad6a22122e6b7640a3ee13d85be74c1bbf)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f4dd5a246ca..6edbaa4c441f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24581,6 +24581,12 @@
+     githubId = 6579555;
+     name = "Jeroen Jetten";
+   };
++  thetaoofsu = {
++    email = "TheTaoOfSu@protonmail.com";
++    github = "TheTaoOfSu";
++    githubId = 45526311;
++    name = "TheTaoOfSu";
++  };
+   theuni = {
+     email = "ct@flyingcircus.io";
+     github = "ctheune";

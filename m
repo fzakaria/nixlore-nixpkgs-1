@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-formatter: 15.6.1 -> 15.6.2
-Date: Sun, 25 May 2025 08:58:14 +0000
-Message-ID: <410740.patch.81ab30af5839@nixpkgs.nixlore.dev>
-In-Reply-To: <410740@nixpkgs.nixlore.dev>
-References: <410740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: enable postInstall of shell completions
+Date: Sun, 25 May 2025 09:03:49 +0000
+Message-ID: <410652.r2866774736@nixpkgs.nixlore.dev>
+In-Reply-To: <410652@nixpkgs.nixlore.dev>
+References: <410652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410740/commits/81ab30af5839263139fb10653490bca2b25c6458
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410652#pullrequestreview-2866774736
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-formatter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
-index eaa12222b0a4..f7d1681aa482 100644
---- a/pkgs/by-name/sq/sql-formatter/package.nix
-+++ b/pkgs/by-name/sq/sql-formatter/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "sql-formatter";
--  version = "15.6.1";
-+  version = "15.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "sql-formatter-org";
-     repo = "sql-formatter";
-     rev = "v${version}";
--    hash = "sha256-Olq7DAhiopFlLnn6r78nJU6LjS2EiU93kc/iY4mLCL8=";
-+    hash = "sha256-pqNxZ8bmnwQYPLIQ8vQrKct9fD8i0fiLn4h4f2779q4=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
+Tested on Linux with zsh. Works fine. 👍
+
+Reviewed-by: pedorich-n <pedorich-n@users.noreply.github.com>

@@ -1,24 +1,59 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we deal with AI-generated issues?
-Date: Sun, 25 May 2025 16:21:21 +0000
-Message-ID: <410741.c2907924317@nixpkgs.nixlore.dev>
-In-Reply-To: <410741@nixpkgs.nixlore.dev>
-References: <410741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyfantom: drop
+Date: Sun, 25 May 2025 16:21:52 +0000
+Message-ID: <410839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410741#issuecomment-2907924317
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410839
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ranomier that's exactly what is the case here, a user could say "I cannot run blender from nixos" and then copilot would go "i see there are 20 dependencies that could be the problem here, let's file 20 issues". This is of course hyperbole but still a lot of unwanted slop get filed. "Deal with them one by one" does not seem very productive to me.
+- #410837
 
-Also I think that instead of calling this shadowboxing, I think this should be called "being cautious and having a healthy discussion". Daniel Stenberg, head of curl, encounters this problem a lot already and he has explicitly stated that they no longer want any AI contributions. Some links from their [mastodon account](https://mastodon.social/@bagder@mastodon.social):
-- [CycloneDX drops bug bounty program](https://github.com/CycloneDX/cyclonedx-rust-cargo/pull/786), [toot](https://mastodon.social/@bagder/114556922692228300)
-- [Most recent curl Hackerone AI bounty](https://hackerone.com/reports/3158093), [toot](https://mastodon.social/@bagder/114550250495951201)
-- [Curl AI policy](https://curl.se/dev/contribute.html#on-ai-use-in-curl)
+Remove `python3Packages.pyfantom` due to the lack of maintenance. It does not work with python3.
+```
+>>> import pyfantom
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    import pyfantom
+  File "/nix/store/p5rh8cm5dqa8r5ybfb9glgdzh3kysc7y-python3-3.13.3-env/lib/python3.13/site-packages/pyfantom.py", line 46
+    print "Running on %s Platform" % platform_type
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+```
+## Things done
 
-This is a very real and very time costing problem.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-A very quick and easy thing to do is at least prohibit or strongly discourage filing these kinds of issues with Copilot in `CONTRIBUTING` as done in curl. Other projects are adopting these standards from curl too. Or in the issue template a new checkbox under "this issue is relevant to nixpkgs", "I have not used AI to submit this issue". Then we could hold reporters accountable.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410839
+base-commit: 62b852f6c6742134ade1abdd2a21685fd617a291

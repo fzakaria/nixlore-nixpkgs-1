@@ -1,19 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Sun, 25 May 2025 14:42:00 +0000
-Message-ID: <407738.c2907865956@nixpkgs.nixlore.dev>
-In-Reply-To: <407738@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lasuite-meet: init
+Date: Sun, 25 May 2025 14:53:57 +0000
+Message-ID: <407742.r2866372366@nixpkgs.nixlore.dev>
+In-Reply-To: <407742@nixpkgs.nixlore.dev>
+References: <407742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#issuecomment-2907865956
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407742#pullrequestreview-2866372366
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually the bump should go before the fixes for things it breaks
+Changes requested.
 
-> No, I see the LLVM update first, then all the fixes afterwards.
+First iteration.
 
-The bump is first, which is the LLVM update, is before the fixes. Idk what's wrong then.
+It looks like you applied a lot of things we previously discussed in the docs. This is a lot for me to take in, but I think @K900 already tested the deployment, which is a good indicator that this already very close.
+
+Therefore I currently only have these few comments after scrolling over the changeset. Will probably take another stab early in the next week.

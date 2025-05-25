@@ -1,17 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvscode-server: 1.88.1 -> 1.99.3
-Date: Sun, 25 May 2025 17:32:14 +0000
-Message-ID: <410777.c2907962041@nixpkgs.nixlore.dev>
-In-Reply-To: <410777@nixpkgs.nixlore.dev>
-References: <410777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bunch: drop
+Date: Sun, 25 May 2025 17:39:20 +0000
+Message-ID: <410862.c2907966430@nixpkgs.nixlore.dev>
+In-Reply-To: <410862@nixpkgs.nixlore.dev>
+References: <410862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410777#issuecomment-2907962041
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410862#issuecomment-2907966430
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> too opinionated, unfortunately, for our organization
+Last release on pypi.org in 2011. Maybe we should use `unstableGitUpdater` for this one.
 
-:clown_face: :mirror:
+Then again, this is a leaf package and we might just want to yank it. No official maintainer since its inception, that we could ping.

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] r2modman: handle ror2mm:// links
-Date: Sun, 25 May 2025 02:31:52 +0000
-Message-ID: <410692.closed.1748140312@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 02:31:53 +0000
+Message-ID: <410692.reopened.1748140313@nixpkgs.nixlore.dev>
 In-Reply-To: <410692@nixpkgs.nixlore.dev>
 References: <410692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

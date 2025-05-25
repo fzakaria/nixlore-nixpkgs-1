@@ -1,30 +1,35 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-community: disable flaky caching test
-Date: Sun, 25 May 2025 15:55:19 +0000
-Message-ID: <410833.patch.147794c3b73d@nixpkgs.nixlore.dev>
-In-Reply-To: <410833@nixpkgs.nixlore.dev>
-References: <410833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: Update gems to latest versions
+Date: Sun, 25 May 2025 15:56:00 +0000
+Message-ID: <410831.c2907910190@nixpkgs.nixlore.dev>
+In-Reply-To: <410831@nixpkgs.nixlore.dev>
+References: <410831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410833/commits/147794c3b73dd04e310f374cd4d8920a79a97207
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410831#issuecomment-2907910190
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-community/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index fa332452fbbd..80c5f0e8139e 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -112,6 +112,7 @@ buildPythonPackage rec {
-     # requires bs4, aka BeautifulSoup
-     "test_importable_all"
-     # flaky
-+    "test_llm_caching"
-     "test_llm_caching_async"
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410831`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15239521984
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- oxidized
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- oxidized

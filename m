@@ -1,47 +1,36 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelorama: Unpin godot version
-Date: Sun, 25 May 2025 16:48:31 +0000
-Message-ID: <410851.patch.ac90b4b43dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <410851@nixpkgs.nixlore.dev>
-References: <410851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] workflows/eval: drop process job
+Date: Sun, 25 May 2025 16:49:03 +0000
+Message-ID: <410852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410851/commits/ac90b4b43dfc135b564c1be636e1bfecf7288d8d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410852
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Godot was pinned to 4.3, I am not sure why.
-At the same time, Pixelorama clearly uses methods that were introduced
-in 4.4.
+With a bit of rewiring, we can run the diff of attrpaths separately for each system in the outpaths jobs. We then only pass the diff onwards - directly to the `tag` job. The `compare` step then only consists of figuring out the rebuild labels to add and which maintainers to ping. Thus, we can leave out the process job entirely. Some of this was described in https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2883157778.
 
-Unpin the godot version to use 4.*.
+This gives us:
+- One job less, that's always good. Saves 1 min of CI resources per run, just doing setup, nix install and dependency download.
+- Slightly faster maintainer pings and ofc faster time to completion for a CI run - that 1 min from above. `nixpkgs-review` doesn't really benefit, the comparison results still come in around the same time.
+- The ability to implement very light-weight release-checks on top as discussed in https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2889030491, because each outpaths job already knows about the diff for its system.
 
-(cherry picked from commit a19f555474d399e0f0fe951adbfba3237a339803)
+I tried to split the commits up to make it reviewable, hopefully that works well.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/pi/pixelorama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pixelorama/package.nix b/pkgs/by-name/pi/pixelorama/package.nix
-index 2d4553403e37..11c4fcee66e7 100644
---- a/pkgs/by-name/pi/pixelorama/package.nix
-+++ b/pkgs/by-name/pi/pixelorama/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  godot_4_3,
-+  godot_4,
-   nix-update-script,
- }:
- 
-@@ -16,7 +16,7 @@ let
-     presets.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
--  godot = godot_4_3;
-+  godot = godot_4;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pixelorama";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410852
+base-commit: 199f40f70e47199c03eb962c2b87b41bd22ce945

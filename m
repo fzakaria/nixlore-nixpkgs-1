@@ -1,26 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ptable: remove
-Date: Sun, 25 May 2025 22:11:37 +0000
-Message-ID: <410898.rc2106319729@nixpkgs.nixlore.dev>
-In-Reply-To: <410898.patch.a002df160c43@nixpkgs.nixlore.dev>
-References: <410898@nixpkgs.nixlore.dev> <410898.patch.a002df160c43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kinparse: unstable 2019-12-18 -> 1.2.3
+Date: Sun, 25 May 2025 22:12:30 +0000
+Message-ID: <410868.c2908118921@nixpkgs.nixlore.dev>
+In-Reply-To: <410868@nixpkgs.nixlore.dev>
+References: <410868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410898#discussion_r2106319729
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#issuecomment-2908118921
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
-> @@ -11,7 +11,6 @@
->    click,
->    prettytable,
->    prompt-toolkit,
-> -  ptable,
-
-nit: might make sense to split in 2 commits:
-- `python3Packages.softlayer: remove unused ptable dependency`
-- `python3Packages.ptable drop`
-
-Nix changes look fine, and my closure checker only found softlayer as dependent. But lets wait for eval to make sure!
+ahah, people have tell me so many time my pseudonym was arragant while that was not intentional at all :sob:

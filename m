@@ -1,15 +1,52 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-community: disable flaky test
-Date: Sun, 25 May 2025 12:04:26 +0000
-Message-ID: <408838.c2907785798@nixpkgs.nixlore.dev>
-In-Reply-To: <408838@nixpkgs.nixlore.dev>
-References: <408838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap: 7.96 -> 7.97
+Date: Sun, 25 May 2025 12:54:40 +0000
+Message-ID: <409000.c2907809936@nixpkgs.nixlore.dev>
+In-Reply-To: <409000@nixpkgs.nixlore.dev>
+References: <409000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408838#issuecomment-2907785798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409000#issuecomment-2907809936
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On two of my machines, `test_llm_caching` seems to be failing too. Let's disable that test as well, I guess?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409000`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- asn
+- crowbar
+- crowbar.dist
+- das
+- das.dist
+- gnome-nettool
+- home-assistant-component-tests.nmap_tracker
+- librenms
+- nagiosPlugins.check_ssl_cert
+- nmap
+- nmapsi4
+- ocsinventory-agent
+- ocsinventory-agent.devdoc
+- python312Packages.netmap
+- python312Packages.netmap.dist
+- python312Packages.python-nmap
+- python312Packages.python-nmap.dist
+- python313Packages.netmap
+- python313Packages.netmap.dist
+- python313Packages.python-nmap
+- python313Packages.python-nmap.dist
+- rmount
+- rustscan
+- unimap
+- wordlists
+- zenmap
+- zenmap.dist

@@ -1,61 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib/attrsets: make getFirstOutput support strings
-Date: Sun, 25 May 2025 12:27:25 +0000
-Message-ID: <410779.patch.0101a86ecdd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib/attrsets: fix typo
+Date: Sun, 25 May 2025 12:27:26 +0000
+Message-ID: <410779.patch.0e6d8315fe08@nixpkgs.nixlore.dev>
 In-Reply-To: <410779@nixpkgs.nixlore.dev>
 References: <410779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410779/commits/0101a86ecdd1b8c9847bd3d2062f20b51a088b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410779/commits/0e6d8315fe08ee53a5d95a5ec77eff98d3c5c42c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix   |  3 ++-
- lib/tests/misc.nix | 10 ++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ lib/attrsets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index fc6bf84415b8..3842ad2cd348 100644
+index 3842ad2cd348..348d1d89b3d8 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -28,6 +28,7 @@ let
-     groupBy
-     take
-     foldl
-+    optionals
-     ;
- in
+@@ -1748,7 +1748,7 @@ rec {
  
-@@ -1780,7 +1781,7 @@ rec {
-   getFirstOutput =
-     candidates: pkg:
-     let
--      outputs = builtins.filter (name: hasAttr name pkg) candidates;
-+      outputs = optionals (isAttrs pkg) (builtins.filter (name: hasAttr name pkg) candidates);
-       output = builtins.head outputs;
-     in
-     if pkg.outputSpecified or false || outputs == [ ] then pkg else pkg.${output};
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index c319512d0813..17aff1bc456c 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -2056,6 +2056,16 @@ runTests {
-     expected = basicTestDerivation.second;
-   };
+   /**
+     Get the first of the `outputs` provided by the package, or the default.
+-    This function is alligned with `_overrideFirst()` from the `multiple-outputs.sh` setup hook.
++    This function is aligned with `_overrideFirst()` from the `multiple-outputs.sh` setup hook.
+     Like `getOutput`, the function is idempotent.
  
-+  testGetFirstOutputWithPath = {
-+    expr = getFirstOutput [ "out" "first" ] ./misc.nix;
-+    expected = ./misc.nix;
-+  };
-+
-+  testGetFirstOutputWithString = {
-+    expr = getFirstOutput [ "out" "first" ] "./misc.nix";
-+    expected = "./misc.nix";
-+  };
-+
-   testMergeAttrsListExample1 = {
-     expr = attrsets.mergeAttrsList [
-       {
+     # Inputs

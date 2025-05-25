@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-shepherd: 1.0.4 -> 1.0.5
-Date: Sun, 25 May 2025 01:50:21 +0000
-Message-ID: <410684.patch.65f2bb9c1b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <410684@nixpkgs.nixlore.dev>
-References: <410684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.35.0
+Date: Sun, 25 May 2025 01:50:31 +0000
+Message-ID: <410675.rc2106060915@nixpkgs.nixlore.dev>
+In-Reply-To: <410675.patch.15f927506ce5@nixpkgs.nixlore.dev>
+References: <410675@nixpkgs.nixlore.dev> <410675.patch.15f927506ce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410684/commits/65f2bb9c1b0ca43c1f5d714e40194d21c731d114
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675#discussion_r2106060915
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnu-shepherd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+> @@ -21,55 +21,22 @@
 
-diff --git a/pkgs/by-name/gn/gnu-shepherd/package.nix b/pkgs/by-name/gn/gnu-shepherd/package.nix
-index 760095c071a3..24a3df668951 100644
---- a/pkgs/by-name/gn/gnu-shepherd/package.nix
-+++ b/pkgs/by-name/gn/gnu-shepherd/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-shepherd";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/shepherd/shepherd-${version}.tar.gz";
--    hash = "sha256-EzBqa1bf4lJGToSiPCOnI0M4zHUsVl4bhl98v4oD8M8=";
-+    hash = "sha256-PEdQaaArSQGEkeWlu6tbekJNdsega9v0ev0AXchoBfg=";
-   };
- 
-   configureFlags = [ "--localstatedir=/" ];
+Please remove the now-unused dependencies from the top as well.
+```patch
+diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+index 6ae38ffd580d..c1773ae709fd 100644
+--- a/pkgs/by-name/gc/gcs/package.nix
++++ b/pkgs/by-name/gc/gcs/package.nix
+@@ -2,10 +2,7 @@
+   lib,
+   stdenv,
+   buildGoModule,
+-  buildNpmPackage,
+   fetchFromGitHub,
+-  cacert,
+-  unzip,
+   pkg-config,
+   libGL,
+   libX11,
+```

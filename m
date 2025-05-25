@@ -1,20 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] task-master-ai: init at 0.15.0
-Date: Sun, 25 May 2025 17:14:21 +0000
-Message-ID: <410826.c2907952474@nixpkgs.nixlore.dev>
-In-Reply-To: <410826@nixpkgs.nixlore.dev>
-References: <410826@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postman
+Date: Sun, 25 May 2025 17:16:40 +0000
+Message-ID: <410765.c2907954090@nixpkgs.nixlore.dev>
+In-Reply-To: <410765@nixpkgs.nixlore.dev>
+References: <410765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410826#issuecomment-2907952474
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410765#issuecomment-2907954090
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a has mismatch
-```
-error: hash mismatch in fixed-output derivation '/nix/store/7ak1p2vk3jvj653j8adgbrs39sc1z69x-source.drv':
-         specified: sha256-ZPcCRxjkpDbN+WxS3AAf1QcmxzuWM4+YPxeLPQ7ukYA=
-            got:    sha256-cCfyQ9xU8axuZyTTVsrYVuic6DPHnAc4YX7aKj2MmSE=
-```
+> Temporary outage? Seems to be working for me.
+
+Maybe, only versions 11.41.5, 11.42.3 and 11.46.6 are available to me right now.

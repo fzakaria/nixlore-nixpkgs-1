@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjay: drop
-Date: Sun, 25 May 2025 15:36:50 +0000
-Message-ID: <410813.r2866879575@nixpkgs.nixlore.dev>
-In-Reply-To: <410813@nixpkgs.nixlore.dev>
-References: <410813@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: GTK 2 removal
+Date: Sun, 25 May 2025 15:40:19 +0000
+Message-ID: <410814.c2907901770@nixpkgs.nixlore.dev>
+In-Reply-To: <410814@nixpkgs.nixlore.dev>
+References: <410814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410813#pullrequestreview-2866879575
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410814#issuecomment-2907901770
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great!
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Once this goes through, the following should be closed:
+* https://github.com/NixOS/nixpkgs/issues/230277
+* #308050

@@ -1,46 +1,90 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] influxdb: 1.10.7 -> 1.12.0, influxdb2: 2.7.6 -> 2.7.12
-Date: Sun, 25 May 2025 22:33:52 +0000
-Message-ID: <410939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] influxdb: 1.10.7 -> 1.12.0
+Date: Sun, 25 May 2025 22:33:53 +0000
+Message-ID: <410939.patch.56e722a29878@nixpkgs.nixlore.dev>
+In-Reply-To: <410939@nixpkgs.nixlore.dev>
+References: <410939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410939/commits/56e722a29878c590a8505ff45d47114aa5f226a3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/influxdb/default.nix | 27 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410939
-base-commit: 058cd936a6d0abbe684e595739e9b31b4fa12cb3
+diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
+index a6f053467a5b..8b2c910dc191 100644
+--- a/pkgs/servers/nosql/influxdb/default.nix
++++ b/pkgs/servers/nosql/influxdb/default.nix
+@@ -6,12 +6,11 @@
+   pkg-config,
+   rustPlatform,
+   libiconv,
+-  fetchpatch,
+   nixosTests,
+ }:
+ 
+ let
+-  libflux_version = "0.194.5";
++  libflux_version = "0.196.1";
+ 
+   # This is copied from influxdb2 with the required flux version
+   flux = rustPlatform.buildRustPackage rec {
+@@ -21,21 +20,11 @@ let
+       owner = "influxdata";
+       repo = "flux";
+       tag = "v${libflux_version}";
+-      hash = "sha256-XHT/+JMu5q1cPjZT2x/OKEPgxFJcnjrQKqn8w9/Mb3s=";
++      hash = "sha256-935aN2SxfNZvpG90rXuqZ2OTpSGLgiBDbZsBoG0WUvU=";
+     };
+     patches = [
+-      # Fix build on Rust 1.78 (included after v0.195.0)
+-      (fetchpatch {
+-        name = "fix-build-on-rust-1.78.patch";
+-        url = "https://github.com/influxdata/flux/commit/68c831c40b396f0274f6a9f97d77707c39970b02.patch";
+-        stripLen = 2;
+-        extraPrefix = "";
+-        excludes = [ ];
+-        hash = "sha256-6LOTgbOCfETNTmshyXgtDZf9y4t/2iqRuVPkz9dYPHc=";
+-      })
++      # https://github.com/influxdata/flux/pull/5542
+       ../influxdb2/fix-unsigned-char.patch
+-      # https://github.com/influxdata/flux/pull/5516
+-      ../influxdb2/rust_lifetime.patch
+     ];
+     # Don't fail on missing code documentation
+     postPatch = ''
+@@ -44,7 +33,7 @@ let
+     '';
+     sourceRoot = "${src.name}/libflux";
+     useFetchCargoVendor = true;
+-    cargoHash = "sha256-wJVvpjaBUae3FK3lQaQov4t0UEsH86tB8B8bsSFGGBU=";
++    cargoHash = "sha256-A6j/lb47Ob+Po8r1yvqBXDVP0Hf7cNz8WFZqiVUJj+Y=";
+     nativeBuildInputs = [ rustPlatform.bindgenHook ];
+     buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+     pkgcfg = ''
+@@ -69,16 +58,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "influxdb";
+-  version = "1.10.7";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "influxdata";
+-    repo = pname;
++    repo = "influxdb";
+     rev = "v${version}";
+-    hash = "sha256-Aibu3yG/D1501Hr2F2qsGvjig14tbEAI+MBfqbxlpg8=";
++    hash = "sha256-jSv3zzU/jIqALF9mb4gV7zyQvm8pIwJU6Y4ADBlpVOE=";
+   };
+ 
+-  vendorHash = "sha256-AA6uj7PgXjC+IK2ZSwRnYpHS4MFScOROO1BpP+s33IU=";
++  vendorHash = "sha256-tPw/1vkUTwmRHrnENDG3NJTV6RplI4pCP6GueRT8dbc=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

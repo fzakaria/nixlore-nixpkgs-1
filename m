@@ -1,25 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.granian: use jemalloc hook to fix aarch64-linux
-Date: Sun, 25 May 2025 02:22:21 +0000
-Message-ID: <410611.rc2106064965@nixpkgs.nixlore.dev>
-In-Reply-To: <410611.rc2105943991@nixpkgs.nixlore.dev>
-References: <410611@nixpkgs.nixlore.dev> <410611.rc2105943991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meep: 1.30.0 -> 1.30.1
+Date: Sun, 25 May 2025 02:22:57 +0000
+Message-ID: <410577.rc2106065036@nixpkgs.nixlore.dev>
+In-Reply-To: <410577.patch.802c794335c5@nixpkgs.nixlore.dev>
+References: <410577@nixpkgs.nixlore.dev> <410577.patch.802c794335c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410611#discussion_r2106064965
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410577#discussion_r2106065036
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-> @@ -39,6 +40,16 @@ buildPythonPackage rec {
->      maturinBuildHook
->    ];
+> diff --git a/pkgs/development/python-modules/meep/default.nix b/pkgs/development/python-modules/meep/default.nix
+> @@ -35,13 +35,13 @@ assert !lapack.isILP64;
+> [...]
+>  buildPythonPackage rec {
+>    pname = "meep";
+> -  version = "1.30.0";
+> +  version = "1.30.1";
 >  
-> +  buildInputs = [
-> +    (rust-jemalloc-sys.overrideAttrs ({ configureFlags, ... }: {
-> +      configureFlags = configureFlags ++ [
-> +        # otherwise import check fails with:
+>    src = fetchFromGitHub {
+>      owner = "NanoComp";
+>      repo = pname;
 
-The reason i ask for a comment is to document under what condition the input may be dropped from granian
+```suggestion
+    repo = "meep";
+```
+https://github.com/NixOS/nixpkgs/issues/277994

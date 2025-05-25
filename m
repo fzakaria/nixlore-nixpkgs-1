@@ -1,20 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/readeck: improve systemd start target
-Date: Sun, 25 May 2025 19:29:11 +0000
-Message-ID: <410871.c2908030849@nixpkgs.nixlore.dev>
-In-Reply-To: <410871@nixpkgs.nixlore.dev>
-References: <410871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
+Date: Sun, 25 May 2025 19:29:14 +0000
+Message-ID: <410827.c2908030884@nixpkgs.nixlore.dev>
+In-Reply-To: <410827@nixpkgs.nixlore.dev>
+References: <410827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410871#issuecomment-2908030849
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827#issuecomment-2908030884
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only convenient and secure logic would be to mimic the readeck application itself: generate,
-if missing and store in secured private /var/lib/readeck directory. (Proposal within a separate follow-up PR).
-
-That looks like a good idea to me.
-
-Btw, you wanted to add yourself as maintainer as that's totally fine to me !
+Well they merged some updates today so I will adjust the ref / version to that.

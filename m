@@ -1,27 +1,27 @@
-From: "ndrwstn" <ndrwstn@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.35.0
-Date: Sun, 25 May 2025 23:08:10 +0000
-Message-ID: <410675.rc2106331322@nixpkgs.nixlore.dev>
-In-Reply-To: <410675.rc2106273238@nixpkgs.nixlore.dev>
-References: <410675@nixpkgs.nixlore.dev> <410675.rc2106273238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: optimize evaluation of appBuildDeps
+Date: Sun, 25 May 2025 23:09:49 +0000
+Message-ID: <410782.rc2106331655@nixpkgs.nixlore.dev>
+In-Reply-To: <410782.patch.a25412306539@nixpkgs.nixlore.dev>
+References: <410782@nixpkgs.nixlore.dev> <410782.patch.a25412306539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675#discussion_r2106331322
-X-GitHub-Login: ndrwstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410782#discussion_r2106331655
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-> @@ -100,6 +68,18 @@ buildGoModule rec {
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -105,9 +105,11 @@ let
 > [...]
-> +      makeDesktopItem \
-> +        --name "GURPS Character Sheet" \
-> +        --exec "gcs" \
-> +        --comment "${meta.description}" \
-> +        --desktop-file $out/share/applications/gcs.desktop \
-> +        --categories "Game;Roleplaying;"
-> +    ''}
-> +
+>          pkg:
+>          builtins.filter lib.isDerivation ((pkg.buildInputs or [ ]) ++ (pkg.propagatedBuildInputs or [ ]));
+> -      collect = pkg: lib.unique ([ pkg ] ++ deps pkg ++ builtins.concatMap collect (deps pkg));
+> +      collect = pkg: [ pkg ] ++ deps pkg ++ builtins.concatMap collect (deps pkg);
+>      in
+> -    builtins.concatMap collect appRuntimeDeps;
+> +    lib.uniqueBy (e: builtins.unsafeDiscardStringContext e.outPath) (
+> +      lib.concatMap collect appRuntimeDeps
 
-I'm searched for desktop items and nix, where I ultimately  found https://www.reddit.com/r/NixOS/s/RhoTaDMC6r and then I tried to figure out how to make a desktop item only for nixos and not Darwin. It did work successfully though I guess incorrectly?  Please let me know how this should be done properly. Thanks.
+Alternatively, this looks like a very good fit for `genericClosure`.

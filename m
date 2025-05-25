@@ -1,35 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kinparse: unstable 2019-12-18 -> 1.2.3
-Date: Sun, 25 May 2025 21:39:03 +0000
-Message-ID: <410868.c2908099407@nixpkgs.nixlore.dev>
-In-Reply-To: <410868@nixpkgs.nixlore.dev>
-References: <410868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.testing-postgresql: remove
+Date: Sun, 25 May 2025 21:45:11 +0000
+Message-ID: <410930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410868#issuecomment-2908099407
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410930
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec the tests are failling due to path resolution. The `parse_netlist` function can take multiple types including file, string, and path (as string). Since reading as file, and opening it fails, it consider we have given a raw string, and such tries to parse the path as the netlist itself.
+Not used by other packages and unmaintained since 2017.
 
-Patching the path to absolute make the complete suite pass!
+Tracking: #410837
 
-```nix
-  preCheck = ''
-    substituteInPlace tests/test_kinparse.py \
-      --replace-fail "data/" "$src/tests/data/"
-  '';
-```
-```console
-============================= test session starts ==============================
-platform linux -- Python 3.13.3, pytest-8.3.5, pluggy-1.5.0
-rootdir: /build/source
-configfile: tox.ini
-collected 8 items                                                              
+---
 
-tests/test_kinparse.py ........                                          [100%]
+Add a :+1: [reaction] to [pull requests you find important].
 
-============================== 8 passed in 10.04s ==============================
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410930
+base-commit: 9d24008035782b1fbc1ee8b7a3eb474a2aee0bbf

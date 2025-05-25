@@ -1,19 +1,60 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gex: fix Darwin build
-Date: Sun, 25 May 2025 21:33:42 +0000
-Message-ID: <410749.r2866948490@nixpkgs.nixlore.dev>
-In-Reply-To: <410749@nixpkgs.nixlore.dev>
-References: <410749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_29: init
+Date: Sun, 25 May 2025 21:34:46 +0000
+Message-ID: <410915.c2908097805@nixpkgs.nixlore.dev>
+In-Reply-To: <410915@nixpkgs.nixlore.dev>
+References: <410915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410749#pullrequestreview-2866948490
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410915#issuecomment-2908097805
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+## `nixpkgs-review` result
 
-zlib seems to only be needed on Darwin (current Linux builds for gex succeed). Ideally we should make it so zlib is only included for Darwin targets so that gex isn't rebuilt every time zlib is rebuilt, etc
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Unless.. @Piturnah do you know if zlib is in fact used on Linux targets? Rust sys crates often vendor C source code and compile on demand if the system dependency can't be found. In that case we'd want to provide zlib and also ensure zlib-sys uses it (the system dependency not it's included source)
+Command: `nixpkgs-review pr 410915`
+Commit: `5b64244f3fe95884b769ee9fa7ae6e74e7abff6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.nix_2_29
+- nixVersions.nix_2_29.dev
+- nixVersions.nix_2_29.doc
+- nixVersions.nix_2_29.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.nix_2_29
+- nixVersions.nix_2_29.dev
+- nixVersions.nix_2_29.doc
+- nixVersions.nix_2_29.man
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.nix_2_29
+- nixVersions.nix_2_29.dev
+- nixVersions.nix_2_29.doc
+- nixVersions.nix_2_29.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.nix_2_29
+- nixVersions.nix_2_29.dev
+- nixVersions.nix_2_29.doc
+- nixVersions.nix_2_29.man

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Sat, 24 May 2025 19:03:01 +0000
-Message-ID: <402399.c2906979305@nixpkgs.nixlore.dev>
-In-Reply-To: <402399@nixpkgs.nixlore.dev>
-References: <402399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.7.0 -> 0.9.0
+Date: Sun, 25 May 2025 21:44:46 +0000
+Message-ID: <402418.c2908101865@nixpkgs.nixlore.dev>
+In-Reply-To: <402418@nixpkgs.nixlore.dev>
+References: <402418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#issuecomment-2906979305
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402418#issuecomment-2908101865
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #410604
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5504

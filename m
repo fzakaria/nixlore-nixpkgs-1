@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tana: 1.0.30 -> 1.0.31
-Date: Sun, 25 May 2025 03:53:23 +0000
-Message-ID: <410707.patch.47bcf810dfd7@nixpkgs.nixlore.dev>
-In-Reply-To: <410707@nixpkgs.nixlore.dev>
-References: <410707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2tikz: 3.3.0 -> 3.3.1
+Date: Sun, 25 May 2025 04:38:45 +0000
+Message-ID: <410695.rc2106082483@nixpkgs.nixlore.dev>
+In-Reply-To: <410695.patch.0007b300992c@nixpkgs.nixlore.dev>
+References: <410695@nixpkgs.nixlore.dev> <410695.patch.0007b300992c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410707/commits/47bcf810dfd76adf2145c68cedb544e858674e33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410695#discussion_r2106082483
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tana/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
+> @@ -11,7 +11,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "svg2tikz";
+> -  version = "3.3.0";
+> +  version = "3.3.1";
+>  
+>    disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
-index 8fe1a292e727..49fc649df40e 100644
---- a/pkgs/by-name/ta/tana/package.nix
-+++ b/pkgs/by-name/ta/tana/package.nix
-@@ -62,7 +62,7 @@ let
-     stdenv.cc.cc
-     stdenv.cc.libc
-   ];
--  version = "1.0.30";
-+  version = "1.0.31";
- in
- stdenv.mkDerivation {
-   pname = "tana";
-@@ -70,7 +70,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/tanainc/tana-desktop-releases/releases/download/v${version}/tana_${version}_amd64.deb";
--    hash = "sha256-GKRfiVKUrMr6d4ZA/FAfHnyCzyYnIwhrAwKS7HvJU1U=";
-+    hash = "sha256-+KJ2peQWb378h6nWmoj5J4zAmSi4AHvR6fqrjRC/c8w=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  disabled = pythonOlder "3.8";
+```

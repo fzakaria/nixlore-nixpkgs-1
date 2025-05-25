@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: Unpin godot version
-Date: Sun, 25 May 2025 17:12:07 +0000
-Message-ID: <410497.c2907951565@nixpkgs.nixlore.dev>
-In-Reply-To: <410497@nixpkgs.nixlore.dev>
-References: <410497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rl2505: move variants to 25.05
+Date: Sun, 25 May 2025 17:17:37 +0000
+Message-ID: <410359.c2907954916@nixpkgs.nixlore.dev>
+In-Reply-To: <410359@nixpkgs.nixlore.dev>
+References: <410359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410497#issuecomment-2907951565
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410359#issuecomment-2907954916
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure we should leave this unpinned, because Godot does breaking changes in minor versions.  It was pinned originally because it broke in 4.4.  It can wait until 4.5.
+Huh backport failed and I didn't see an email about it.

@@ -1,48 +1,38 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendht: Remove pkg-config workaround
-Date: Sun, 25 May 2025 19:25:17 +0000
-Message-ID: <410900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendht: Remove pkg-config workaround
+Date: Sun, 25 May 2025 19:25:18 +0000
+Message-ID: <410900.patch.9e95956f7202@nixpkgs.nixlore.dev>
+In-Reply-To: <410900@nixpkgs.nixlore.dev>
+References: <410900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410900/commits/9e95956f7202db326c506177b8271db9823dcd83
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for <https://github.com/savoirfairelinux/opendht/issues/612>, <https://github.com/savoirfairelinux/opendht/commit/546a960951e135ff5cd26fd7249034534c982ace>, has shipped with version 2.5.5 in April 2023, so we can discard the workaround introduced in <https://github.com/NixOS/nixpkgs/pull/181875>.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The fix for <https://github.com/savoirfairelinux/opendht/issues/612>
+has shipped in version 2.5.5 in April 2023.
 ---
+ pkgs/by-name/op/opendht/package.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410900
-base-commit: 886356e9f87a19221db51e90adb55599a1eb28e2
+diff --git a/pkgs/by-name/op/opendht/package.nix b/pkgs/by-name/op/opendht/package.nix
+index cecc8ee47b0b..dbb9e8f72e12 100644
+--- a/pkgs/by-name/op/opendht/package.nix
++++ b/pkgs/by-name/op/opendht/package.nix
+@@ -61,13 +61,6 @@ stdenv.mkDerivation {
+       "-DOPENDHT_PUSH_NOTIFICATIONS=ON"
+     ];
+ 
+-  # https://github.com/savoirfairelinux/opendht/issues/612
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
+-      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
+-  '';
+-
+   outputs = [
+     "out"
+     "lib"

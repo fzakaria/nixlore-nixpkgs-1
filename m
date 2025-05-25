@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Sun, 25 May 2025 16:16:56 +0000
-Message-ID: <385143.c2907922421@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 16:19:46 +0000
+Message-ID: <385143.rc2106245486@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.463f7689c660@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.463f7689c660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2907922421
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2106245486
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to be honest here, I don't want this in nixpkgs. The implementation looks _okay_, but I really don't think this is something we should be shipping _no matter the implementation quality_. It's giving people a nudge in a very wrong direction, and it's going to massively complicate user support going forward. I see the value of this for people that can handle it with due care, but those people are in the extreme minority of our users.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1082,6 +1082,15 @@ let
+> [...]
+> +        name = "extensionFunction";
+> +        description = "extension function";
+> +        check = lib.isFunction;
+> +        # A more capable function is possible, see
+> +        # https://github.com/NixOS/nixpkgs/issues/215486
+> +        merge = lib.mergeOneOption;
+> +      };
+> +
+
+Factoring this out should be its own commit. This is one of the reasons the commit history needs to be cleaned up and not just squashed.

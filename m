@@ -1,50 +1,72 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "iamanaws" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] postman: 1.44.0 -> 1.46.6
-Date: Sun, 25 May 2025 18:26:51 +0000
-Message-ID: <410886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postman: 1.44.0 -> 1.46.6
+Date: Sun, 25 May 2025 18:26:52 +0000
+Message-ID: <410886.patch.dd81289d0c53@nixpkgs.nixlore.dev>
+In-Reply-To: <410886@nixpkgs.nixlore.dev>
+References: <410886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410886/commits/dd81289d0c537fdc685b51ef155d4d822137ef0c
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 589797166a04ab3fe8760881b0e1ccf0dbf6d2c5)
-
-Original PR: https://github.com/NixOS/nixpkgs/pull/410860
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/postman/darwin.nix  | 4 ++--
+ pkgs/by-name/po/postman/linux.nix   | 4 ++--
+ pkgs/by-name/po/postman/package.nix | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410886
-base-commit: b26c8c4da0fe0b4e496f2a432140795dabe2c8e2
+diff --git a/pkgs/by-name/po/postman/darwin.nix b/pkgs/by-name/po/postman/darwin.nix
+index bc7ce9fe2775..3deccfeeb464 100644
+--- a/pkgs/by-name/po/postman/darwin.nix
++++ b/pkgs/by-name/po/postman/darwin.nix
+@@ -13,12 +13,12 @@ let
+     {
+       aarch64-darwin = {
+         arch = "arm64";
+-        sha256 = "sha256-uhhrJk/WtM4tKsrBAn1IjHx0OeR/SpdOzy2XhoUP4sY=";
++        sha256 = "sha256-w1zu+sK8JqBMGBaKPYGJqddEWYWCv1aJRM+Q91l5dPw=";
+       };
+ 
+       x86_64-darwin = {
+         arch = "64";
+-        sha256 = "sha256-NYxcZoQYDyn85RkUz57b5yhzpeAK5xyyJF/7L2+3tt4=";
++        sha256 = "sha256-dlRK6NpDskuIW0nuf9mWx/xolOnGmH77ny+2ADaD7QU=";
+       };
+     }
+     .${stdenvNoCC.hostPlatform.system}
+diff --git a/pkgs/by-name/po/postman/linux.nix b/pkgs/by-name/po/postman/linux.nix
+index 763330f35e03..a98ea9f4310c 100644
+--- a/pkgs/by-name/po/postman/linux.nix
++++ b/pkgs/by-name/po/postman/linux.nix
+@@ -56,12 +56,12 @@ let
+     {
+       aarch64-linux = {
+         arch = "arm64";
+-        sha256 = "sha256-/Qfd/xn+FwYLPSWssP5JFfjMdICz6HDg30edl/Fme5A=";
++        sha256 = "sha256-XtY5SmYoU2OhX69jRb8uSGwx5vPiSfgmF2jY7mJIrTY=";
+       };
+ 
+       x86_64-linux = {
+         arch = "64";
+-        sha256 = "sha256-BbTYT0GHU+BmWFXG2TU8PL90eTpLcyLgnwSw9YyWT0g=";
++        sha256 = "sha256-eEgUk3VnahmFua8UrNMUi2lG0UujiuDTs64XqaAkYe8=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+diff --git a/pkgs/by-name/po/postman/package.nix b/pkgs/by-name/po/postman/package.nix
+index 3415c93e28e8..e174bf0c7d28 100644
+--- a/pkgs/by-name/po/postman/package.nix
++++ b/pkgs/by-name/po/postman/package.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   pname = "postman";
+-  version = "11.44.0";
++  version = "11.46.6";
+   meta = with lib; {
+     homepage = "https://www.getpostman.com";
+     description = "API Development Environment";

@@ -1,26 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] pixelorama: Unpin godot version
-Date: Sun, 25 May 2025 16:54:55 +0000
-Message-ID: <410851.c2907941985@nixpkgs.nixlore.dev>
-In-Reply-To: <410851@nixpkgs.nixlore.dev>
-References: <410851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: revert install script to fix regression for certain firmware
+Date: Sun, 25 May 2025 16:55:23 +0000
+Message-ID: <410687.c2907942235@nixpkgs.nixlore.dev>
+In-Reply-To: <410687@nixpkgs.nixlore.dev>
+References: <410687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410851#issuecomment-2907941985
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410687#issuecomment-2907942235
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410851`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelorama
+Found the cause, I am testing a solution and make a PR.

@@ -1,43 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nwg-dock-hyprland: 0.4.5 -> 0.4.6
-Date: Sun, 25 May 2025 10:00:05 +0000
-Message-ID: <410753.patch.1ebe1d9aa9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] sydbox: 3.32.7 -> 3.34.0
+Date: Sun, 25 May 2025 10:00:06 +0000
+Message-ID: <410753.patch.5e40475311c5@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/1ebe1d9aa9ad58cf4ef95e2c026c04d62a186e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/5e40475311c59b3e09488f027339ca262c78cd7c
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d536ee8e86a89c169ce8c62dc61f63e6b0c0e11)
+(cherry picked from commit 89d1d931a90a147891755a1eea3191b113903f65)
 ---
- pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 6 +++---
+ pkgs/by-name/sy/sydbox/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-index 90eaa3c6b0fc..c3eaf921a990 100644
---- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-+++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
+index faff6b29ed50..f61fdc2f85b5 100644
+--- a/pkgs/by-name/sy/sydbox/package.nix
++++ b/pkgs/by-name/sy/sydbox/package.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.4.5";
-+  version = "0.4.6";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sydbox";
+-  version = "3.32.7";
++  version = "3.34.0";
  
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-dock-hyprland";
-     tag = "v${version}";
--    hash = "sha256-zpQou/ABWIYg5QRynfrzPI3YOuNzpU5wHYZwutXwFc0=";
-+    hash = "sha256-qxJSSdRySCCHiILNzP7Idvts6sAOdaXl6uU7Kw6lngE=";
+   outputs = [
+     "out"
+@@ -24,11 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Sydbox";
+     repo = "sydbox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l1CWCSd1ORw0Pvt9tcvbie5hEcysw0MoFhKxheIevEA=";
++    hash = "sha256-m4iooJzc/TQguWF4qVOvuNabFmijsTtlzjz7IllNN74=";
    };
  
--  vendorHash = "sha256-ZR/vF7ogOEhyKQr35ew3OmYLVeudt51W8b734SZXvC0=";
-+  vendorHash = "sha256-TcDgsreaPLZSqaxwcVrRcLJ9frkG23uHVpEv7dizNz4=";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-3eFYf8+ESNLBgV7thEWseocPQG7mCrjCt42FfzEnB6Q=";
++  cargoHash = "sha256-B/JSJKCLYnNjHFEDdFdGTdXuirA2zRKL+mr36a0Fqh0=";
  
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [
+     mandoc

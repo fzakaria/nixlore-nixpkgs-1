@@ -1,19 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.132.3 -> 1.133.1
-Date: Sun, 25 May 2025 20:18:22 +0000
-Message-ID: <409815.c2908059962@nixpkgs.nixlore.dev>
-In-Reply-To: <409815@nixpkgs.nixlore.dev>
-References: <409815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.snappy: init at 3.2
+Date: Sun, 25 May 2025 20:26:31 +0000
+Message-ID: <409968.rc2106299087@nixpkgs.nixlore.dev>
+In-Reply-To: <409968.rc2106292735@nixpkgs.nixlore.dev>
+References: <409968@nixpkgs.nixlore.dev> <409968.rc2106292735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409815#issuecomment-2908059962
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409968#discussion_r2106299087
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed and update geodata hash.
+> diff --git a/pkgs/development/python-modules/fxrays/default.nix b/pkgs/development/python-modules/fxrays/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  version = "1.3.6";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "3-manifolds";
+> +    repo = "FXrays";
+> +    # release of version 1.3.6
+> +    rev = "f02aaab228972044ca4e39fa55fdd46b3768900e";
 
-@emmertex I wasn't able to reproduce this issue on my end, it seems.
-
-Is it possible that you have some kind of overlay that causes the failure here? The store path of `immich.web` is `/nix/store/3lgz2j2c6rc0yv2p3sp99p23i8zyzss0-immich-web-1.133.1` for me when I built off this branch
+There is no tag for version 1.3.6 on github.

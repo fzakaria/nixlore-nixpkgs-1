@@ -1,15 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] task-master-ai: init at 0.15.0
-Date: Sun, 25 May 2025 16:58:30 +0000
-Message-ID: <410826.c2907944599@nixpkgs.nixlore.dev>
-In-Reply-To: <410826@nixpkgs.nixlore.dev>
-References: <410826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/eval: drop process job
+Date: Sun, 25 May 2025 16:59:30 +0000
+Message-ID: <410852.c2907945228@nixpkgs.nixlore.dev>
+In-Reply-To: <410852@nixpkgs.nixlore.dev>
+References: <410852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410826#issuecomment-2907944599
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410852#issuecomment-2907945228
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know how I got those two commits in there. I think it was from upstream updating via the github UI lmao.
+All job failures expected, because of renaming things. Those will only work after merge.

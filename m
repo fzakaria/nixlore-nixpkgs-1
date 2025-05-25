@@ -1,55 +1,89 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/kubo: use diff instead of grep to properly check the contents of a file
-Date: Sun, 25 May 2025 17:02:52 +0000
-Message-ID: <410858.patch.cf0280942436@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kubo: 0.34.1 -> 0.35.0
+Date: Sun, 25 May 2025 17:02:53 +0000
+Message-ID: <410858.patch.6af6c7ea8ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <410858@nixpkgs.nixlore.dev>
 References: <410858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410858/commits/cf02809424363ed72f62caa6925ac22148386618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410858/commits/6af6c7ea8ca0f72bccf140c85726ae12a76ab92f
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be a little more robust.
----
- nixos/tests/kubo/kubo-fuse.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+https://github.com/ipfs/kubo/releases/tag/v0.35.0
 
-diff --git a/nixos/tests/kubo/kubo-fuse.nix b/nixos/tests/kubo/kubo-fuse.nix
-index b909697643e7..adc1ab1b9e41 100644
---- a/nixos/tests/kubo/kubo-fuse.nix
-+++ b/nixos/tests/kubo/kubo-fuse.nix
-@@ -27,8 +27,12 @@
-   testScript = ''
-     start_all()
+This version introduces a new FUSE mount point, requiring some changes.
+---
+ nixos/modules/services/network-filesystems/kubo.nix | 13 ++++++++++---
+ pkgs/by-name/ku/kubo/package.nix                    |  4 ++--
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+index e13bd0b9c105..b28e112f14dd 100644
+--- a/nixos/modules/services/network-filesystems/kubo.nix
++++ b/nixos/modules/services/network-filesystems/kubo.nix
+@@ -161,7 +161,7 @@ in
+       autoMount = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
+-        description = "Whether Kubo should try to mount /ipfs and /ipns at startup.";
++        description = "Whether Kubo should try to mount /ipfs, /ipns and /mfs at startup.";
+       };
  
--    with subtest("FUSE mountpoint"):
--        machine.fail("echo a | su bob -l -c 'ipfs add --quieter'")
-+    with subtest("Create a file for testing"):
-+        machine.succeed("echo 'fnord3' > /tmp/test.txt")
+       autoMigrate = lib.mkOption {
+@@ -236,6 +236,12 @@ in
+               default = "/ipns";
+               description = "Where to mount the IPNS namespace to";
+             };
 +
-+
-+    with subtest("/ipfs/ FUSE mountpoint"):
-+        machine.fail("su bob -l -c 'ipfs add --quieter' < /tmp/test.txt")
-         # The FUSE mount functionality is broken as of v0.13.0. This is still the case with v0.29.0.
-         # See https://github.com/ipfs/kubo/issues/9044.
-         # Workaround: using CID Version 1 avoids that.
-@@ -36,13 +40,14 @@
-             "echo fnord3 | su alice -l -c 'ipfs add --quieter --cid-version=1'"
-         ).strip()
++            Mounts.MFS = lib.mkOption {
++              type = lib.types.str;
++              default = "/mfs";
++              description = "Where to mount the MFS namespace to";
++            };
+           };
+         };
+         description = ''
+@@ -356,6 +362,7 @@ in
+         ${cfg.dataDir}.d = defaultConfig;
+         ${cfg.settings.Mounts.IPFS}.d = lib.mkIf (cfg.autoMount) defaultConfig;
+         ${cfg.settings.Mounts.IPNS}.d = lib.mkIf (cfg.autoMount) defaultConfig;
++        ${cfg.settings.Mounts.MFS}.d = lib.mkIf (cfg.autoMount) defaultConfig;
+       };
  
--        machine.succeed(f"cat /ipfs/{ipfs_hash} | grep fnord3")
-+        machine.succeed(f"diff /tmp/test.txt /ipfs/{ipfs_hash}")
-+
+     # The hardened systemd unit breaks the fuse-mount function according to documentation in the unit file itself
+@@ -401,8 +408,8 @@ in
+               ipfs --offline config replace -
+           '';
+         postStop = lib.mkIf cfg.autoMount ''
+-          # After an unclean shutdown the fuse mounts at cfg.settings.Mounts.IPFS and cfg.settings.Mounts.IPNS are locked
+-          umount --quiet '${cfg.settings.Mounts.IPFS}' '${cfg.settings.Mounts.IPNS}' || true
++          # After an unclean shutdown the fuse mounts at cfg.settings.Mounts.IPFS, cfg.settings.Mounts.IPNS and cfg.settings.Mounts.MFS are locked
++          umount --quiet '${cfg.settings.Mounts.IPFS}' '${cfg.settings.Mounts.IPNS}' '${cfg.settings.Mounts.MFS}' || true
+         '';
+         serviceConfig = {
+           ExecStart = [
+diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
+index efce344392da..78b542d6d841 100644
+--- a/pkgs/by-name/ku/kubo/package.nix
++++ b/pkgs/by-name/ku/kubo/package.nix
+@@ -8,7 +8,7 @@
  
-     with subtest("Unmounting of /ipns and /ipfs"):
-         # Force Kubo to crash and wait for it to restart
-         machine.systemctl("kill --signal=SIGKILL ipfs.service")
-         machine.wait_for_unit("ipfs.service", timeout = 30)
+ buildGoModule rec {
+   pname = "kubo";
+-  version = "0.34.1"; # When updating, also check if the repo version changed and adjust repoVersion below
++  version = "0.35.0"; # When updating, also check if the repo version changed and adjust repoVersion below
+   rev = "v${version}";
  
--        machine.succeed(f"cat /ipfs/{ipfs_hash} | grep fnord3")
-+        machine.succeed(f"diff /tmp/test.txt /ipfs/{ipfs_hash}")
-   '';
- }
+   passthru.repoVersion = "16"; # Also update kubo-migrator when changing the repo version
+@@ -16,7 +16,7 @@ buildGoModule rec {
+   # Kubo makes changes to its source tarball that don't match the git source.
+   src = fetchurl {
+     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
+-    hash = "sha256-wrAnmPfls7LFO3gQBISSmn4ucuUVmzvYEoz+eVc/A5M=";
++    hash = "sha256-OubXaa2JWbEaakDV6pExm5PkiZ5XPd9uG+S4KwWb0xQ=";
+   };
+ 
+   # tarball contains multiple files/directories

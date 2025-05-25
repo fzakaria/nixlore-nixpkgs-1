@@ -1,37 +1,26 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.cashaddress: remove problematic with lib usage
-Date: Sun, 25 May 2025 16:52:35 +0000
-Message-ID: <410853.patch.853d9a1ae475@nixpkgs.nixlore.dev>
-In-Reply-To: <410853@nixpkgs.nixlore.dev>
-References: <410853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pixelorama: Unpin godot version
+Date: Sun, 25 May 2025 16:54:55 +0000
+Message-ID: <410851.c2907941985@nixpkgs.nixlore.dev>
+In-Reply-To: <410851@nixpkgs.nixlore.dev>
+References: <410851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410853/commits/853d9a1ae47592dd224ac7bcf156ab89c7280a47
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410851#issuecomment-2907941985
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cashaddress/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cashaddress/default.nix b/pkgs/development/python-modules/cashaddress/default.nix
-index f6338329bcc7..433bacc750d1 100644
---- a/pkgs/development/python-modules/cashaddress/default.nix
-+++ b/pkgs/development/python-modules/cashaddress/default.nix
-@@ -27,11 +27,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "cashaddress" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python tool for convert bitcoin cash legacy addresses";
-     homepage = "https://github.com/oskyk/cashaddress";
-     changelog = "https://github.com/oskyk/cashaddress/releases/tag/${version}";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410851`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pixelorama

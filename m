@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "p0lyw0lf" <p0lyw0lf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cs50: init at 9.4.0
-Date: Sun, 25 May 2025 18:02:02 +0000
-Message-ID: <410240.rc2106268368@nixpkgs.nixlore.dev>
-In-Reply-To: <410240.rc2105893410@nixpkgs.nixlore.dev>
-References: <410240@nixpkgs.nixlore.dev> <410240.rc2105893410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gamdl: init at 2.4.2
+Date: Sun, 25 May 2025 18:07:31 +0000
+Message-ID: <410377.rc2106269445@nixpkgs.nixlore.dev>
+In-Reply-To: <410377.rc2106187714@nixpkgs.nixlore.dev>
+References: <410377@nixpkgs.nixlore.dev> <410377.rc2106187714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410240#discussion_r2106268368
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410377#discussion_r2106269445
+X-GitHub-Login: p0lyw0lf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cs50/default.nix b/pkgs/development/python-modules/cs50/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  pythonImportsCheck = [ "cs50" ];
+> +  pname = "pymp4";
+> +  version = "1.4.0";
+> +  pyproject = true;
 > +
-> +  meta = {
-> +    description = "CS50 Library for Python";
-> +    homepage = "https://github.com/cs50/python-cs50/";
-> +    changelog = "https://github.com/cs50/python-cs50/releases/tag/v${version}";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = [ lib.maintainers.amadejkastelic ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-vJ53cyqKFD00w4qoYqVBgHFiRpOOS/PgdYXRklK3e7U=";
+> +  };
 
-To be clear, I am not affiliated with the NixOS foundation in any way. I am a maintainer and enjoyer of the nix ecosystem.
+How did you discover this? A quick skim over the source code didn't reveal anything _too_ out-of-the ordinary or particularly version-dependent, and [pypi](https://pypi.org/project/pymp4/) claims support for up to 3.11. That is still a bit out of date yes, but not so old as 3.9?

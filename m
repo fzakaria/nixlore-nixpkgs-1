@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch-assets: 1.20.0-unstable-2025-03-21 -> 1.20.0-unstable-2025-05-23
-Date: Sun, 25 May 2025 16:48:25 +0000
-Message-ID: <410832.merged.1748191705@nixpkgs.nixlore.dev>
-In-Reply-To: <410832@nixpkgs.nixlore.dev>
-References: <410832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pixelorama: Unpin godot version
+Date: Sun, 25 May 2025 16:48:30 +0000
+Message-ID: <410851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410832
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410851
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7517a0b35f0a8321eb0ffbea89be447ea9640e0c.
+Bot-based backport to `release-25.05`, triggered by a label in #410497.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410851
+base-commit: e4f5a0feba5a40d8b32bd39b79846e1e87b153ec

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] watt-toolkit: init at 3.0.0-rc.16
-Date: Sun, 25 May 2025 21:17:31 +0000
-Message-ID: <398451.c2908087266@nixpkgs.nixlore.dev>
-In-Reply-To: <398451@nixpkgs.nixlore.dev>
-References: <398451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dxvk_2: 2.6 -> 2.6.1
+Date: Sun, 25 May 2025 21:49:33 +0000
+Message-ID: <398234.c2908106180@nixpkgs.nixlore.dev>
+In-Reply-To: <398234@nixpkgs.nixlore.dev>
+References: <398234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398451#issuecomment-2908087266
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398234#issuecomment-2908106180
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5503
+No. It requires a newer version of Vulkan than is available in 24.11, so it wouldn’t be appropriate to backport anyway.

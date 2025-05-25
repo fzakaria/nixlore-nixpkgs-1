@@ -1,96 +1,21 @@
-From: "MathewHDYT" <48954742+MathewHDYT@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glabels: fix build by applying custom fix
-Date: Sun, 25 May 2025 13:42:55 +0000
-Message-ID: <410804.patch.dab4a0444d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <410804@nixpkgs.nixlore.dev>
-References: <410804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjay: fix build by applying custom fix
+Date: Sun, 25 May 2025 13:47:17 +0000
+Message-ID: <410746.c2907837441@nixpkgs.nixlore.dev>
+In-Reply-To: <410746@nixpkgs.nixlore.dev>
+References: <410746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410804/commits/dab4a0444d3ba019f789c14f045b94dd164f7848
-X-GitHub-Login: MathewHDYT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410746#issuecomment-2907837441
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/gl/glabels/fix_return_param.patch | 58 +++++++++++++++++++
- pkgs/by-name/gl/glabels/package.nix           |  1 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/gl/glabels/fix_return_param.patch
+Hi, nothing to say on the diff, good work!
 
-diff --git a/pkgs/by-name/gl/glabels/fix_return_param.patch b/pkgs/by-name/gl/glabels/fix_return_param.patch
-new file mode 100644
-index 000000000000..03c325a08b6c
---- /dev/null
-+++ b/pkgs/by-name/gl/glabels/fix_return_param.patch
-@@ -0,0 +1,58 @@
-+diff --git a/src/merge-properties-dialog.c b/src/merge-properties-dialog.c
-+index 064223b..57d8b30 100644
-+--- a/src/merge-properties-dialog.c
-++++ b/src/merge-properties-dialog.c
-+@@ -222,18 +222,17 @@ gl_merge_properties_dialog_finalize (GObject *object)
-+ /*****************************************************************************/
-+ /* NEW merge properties dialog.                                              */
-+ /*****************************************************************************/
-+-GtkWidget*
-++glMergePropertiesDialog*
-+ gl_merge_properties_dialog_new (glLabel   *label,
-+ 	                        GtkWindow *window)
-+ {
-+-	GtkWidget *dialog;
-++	glMergePropertiesDialog *dialog;
-+ 
-+ 	gl_debug (DEBUG_MERGE, "START");
-+ 
-+-	dialog = GTK_WIDGET (g_object_new (GL_TYPE_MERGE_PROPERTIES_DIALOG, NULL));
-++	dialog = GL_MERGE_PROPERTIES_DIALOG (g_object_new (GL_TYPE_MERGE_PROPERTIES_DIALOG, NULL));
-+ 
-+-	gl_merge_properties_dialog_construct (GL_MERGE_PROPERTIES_DIALOG (dialog),
-+-					      label, window);
-++	gl_merge_properties_dialog_construct (dialog, label, window);
-+ 
-+ 	gl_debug (DEBUG_MERGE, "END");
-+ 
-+diff --git a/src/merge-properties-dialog.h b/src/merge-properties-dialog.h
-+index 33be5d1..c8c6281 100644
-+--- a/src/merge-properties-dialog.h
-++++ b/src/merge-properties-dialog.h
-+@@ -57,10 +57,10 @@ struct  _glMergePropertiesDialogClass
-+ 	GtkDialogClass                  parent_class;
-+ };
-+ 
-+-GType      gl_merge_properties_dialog_get_type    (void) G_GNUC_CONST;
-++GType      gl_merge_properties_dialog_get_type          (void) G_GNUC_CONST;
-+ 
-+-GtkWidget *gl_merge_properties_dialog_new         (glLabel   *label,
-+-	                                           GtkWindow *window);
-++glMergePropertiesDialog *gl_merge_properties_dialog_new (glLabel   *label,
-++	                                                 GtkWindow *window);
-+ 
-+ G_END_DECLS
-+ 
-+diff --git a/src/pixbuf-cache.c b/src/pixbuf-cache.c
-+index 77b2fc5..8b0f84f 100644
-+--- a/src/pixbuf-cache.c
-++++ b/src/pixbuf-cache.c
-+@@ -125,7 +125,7 @@ gl_pixbuf_cache_add_pixbuf (GHashTable *pixbuf_cache,
-+ 	record = g_new0 (CacheRecord, 1);
-+ 	record->key        = g_strdup (name);
-+ 	record->references = 0; /* Nobody has referenced it yet. */
-+-	record->pixbuf     = g_object_ref (G_OBJECT (pixbuf));
-++	record->pixbuf     = (GdkPixbuf *) (g_object_ref (G_OBJECT (pixbuf)));
-+ 
-+ 	g_hash_table_insert (pixbuf_cache, record->key, record);
-+ 
-diff --git a/pkgs/by-name/gl/glabels/package.nix b/pkgs/by-name/gl/glabels/package.nix
-index 04453acfb028..7c506962d548 100644
---- a/pkgs/by-name/gl/glabels/package.nix
-+++ b/pkgs/by-name/gl/glabels/package.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/jimevins/glabels/commit/f64e3f34e3631330fff2fb48ab271ff9c6160229.patch";
-       sha256 = "13q6g4bxzvzwjnvzkvijds2b6yvc4xqbdwgqnwmj65ln6ngxz8sa";
-     })
-+    ./fix_return_param.patch
-   ];
- 
-   nativeBuildInputs = [
+However, it seems that this package has not been very active upstream (10 years without clear maintenance) and is still using GTK2 which is deprecated since 2020.
+
+Maybe we should consider dropping it altogether?
+
+- #410814

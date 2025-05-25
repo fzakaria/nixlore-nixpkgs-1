@@ -1,46 +1,62 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] monophony: 2.15.0 -> 3.3.3
-Date: Sun, 25 May 2025 08:50:43 +0000
-Message-ID: <410739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] monophony: 2.15.0 -> 3.3.3
+Date: Sun, 25 May 2025 08:50:44 +0000
+Message-ID: <410739.patch.1e5d30a0baf3@nixpkgs.nixlore.dev>
+In-Reply-To: <410739@nixpkgs.nixlore.dev>
+References: <410739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410739/commits/1e5d30a0baf37299906cc86aef16b3131a98af70
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/monophony/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410739
-base-commit: e45cc57f147166d98f2f07c5b2a5d0d069dff7c8
+diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
+index 2b13dd852402..cd4c3903fa03 100644
+--- a/pkgs/by-name/mo/monophony/package.nix
++++ b/pkgs/by-name/mo/monophony/package.nix
+@@ -12,18 +12,19 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "monophony";
+-  version = "2.15.0";
+-  pyproject = false;
++  version = "3.3.3";
++  pyproject = true;
+ 
+-  sourceRoot = "${src.name}/source";
+   src = fetchFromGitLab {
+     owner = "zehkira";
+     repo = "monophony";
+     rev = "v${version}";
+-    hash = "sha256-fC+XXOGBpG5pIQW1tCNtQaptBCyLM+YGgsZLjWrMoDA=";
++    hash = "sha256-ET0cygX/r/YXGWpPU01FnBoLRtjo1ddXEiVIva71aE8=";
+   };
+ 
+-  pythonPath = with python3Packages; [
++  sourceRoot = "${src.name}/source";
++
++  dependencies = with python3Packages; [
+     mpris-server
+     pygobject3
+     ytmusicapi
+@@ -52,10 +53,11 @@ python3Packages.buildPythonApplication rec {
+       gstreamer
+     ]);
+ 
+-  # Makefile only contains `install`
+-  dontBuild = true;
++  pythonRelaxDeps = [ "mpris_server" ];
+ 
+-  installFlags = [ "prefix=$(out)" ];
++  postInstall = ''
++    make install prefix=$out
++  '';
+ 
+   dontWrapGApps = true;
+ 

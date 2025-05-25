@@ -1,39 +1,32 @@
-From: "Adam M. Szalkowski" <adam@szalkowski.de>
+From: "uncenter" <uncenter@uncenter.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] hyprlandPlugins.hy3: 0.48.0 -> 0.49.0
-Date: Sun, 25 May 2025 10:01:12 +0000
-Message-ID: <410753.patch.49189325fd9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] tree-sitter: update changelog url
+Date: Sun, 25 May 2025 10:01:13 +0000
+Message-ID: <410753.patch.c7f133a9cac2@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/49189325fd9bc0c756ed4276a9049a45ccbee80f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/c7f133a9cac2fa8aa03f1cb2041d957e2cea9b58
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41b894265a0bdf746a8d41f7382a07ea5a8cf02e)
+(cherry picked from commit e5c404044142a01ad34335d24d084f7fafeb85e7)
 ---
- .../window-managers/hyprwm/hyprland-plugins/hy3.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-index 21529b55fb15..5524e1c1d2dc 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-@@ -8,13 +8,13 @@
- }:
- mkHyprlandPlugin hyprland rec {
-   pluginName = "hy3";
--  version = "hl0.48.0";
-+  version = "hl0.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "outfoxxed";
-     repo = "hy3";
-     tag = version;
--    hash = "sha256-CUlxc2u1Y8gpeAl7NKrZxxpeZjyU2DBxOYb8b0haM2M=";
-+    hash = "sha256-dYxkdbg6yj8HhuBkCmklMQVR17N7P32R8ir7b7oNxm4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index c3bdca43f36a..956fb65880f2 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -255,7 +255,7 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/tree-sitter/tree-sitter";
+     description = "Parser generator tool and an incremental parsing library";
+     mainProgram = "tree-sitter";
+-    changelog = "https://github.com/tree-sitter/tree-sitter/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/tree-sitter/tree-sitter/releases/tag/v${version}";
+     longDescription = ''
+       Tree-sitter is a parser generator tool and an incremental parsing library.
+       It can build a concrete syntax tree for a source file and efficiently update the syntax tree as the source file is edited.

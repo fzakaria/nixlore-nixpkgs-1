@@ -1,101 +1,96 @@
-From: "Andrew Austin" <austin@impetuo.us>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcs: 5.28.1 -> 5.35.0
-Date: Sun, 25 May 2025 00:32:01 +0000
-Message-ID: <410675.patch.15f927506ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <410675@nixpkgs.nixlore.dev>
-References: <410675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821cu: unstable-2024-09-27 -> unstable-2025-05-08
+Date: Sun, 25 May 2025 00:32:27 +0000
+Message-ID: <410667.c2907525445@nixpkgs.nixlore.dev>
+In-Reply-To: <410667@nixpkgs.nixlore.dev>
+References: <410667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675/commits/15f927506ce578c945392657dc8e4f89b5d920c5
-X-GitHub-Login: ndrwstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410667#issuecomment-2907525445
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes --
-- removed deprecated server functions and dependencies
-- added desktop GUI item for linux
----
- pkgs/by-name/gc/gcs/package.nix | 47 +++++----------------------------
- 1 file changed, 7 insertions(+), 40 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-index 96bfbab97fc0..c48f738c0c68 100644
---- a/pkgs/by-name/gc/gcs/package.nix
-+++ b/pkgs/by-name/gc/gcs/package.nix
-@@ -2,10 +2,7 @@
-   lib,
-   stdenv,
-   buildGoModule,
--  buildNpmPackage,
-   fetchFromGitHub,
--  cacert,
--  unzip,
-   pkg-config,
-   libGL,
-   libX11,
-@@ -21,28 +18,14 @@
- 
- buildGoModule rec {
-   pname = "gcs";
--  version = "5.28.1";
-+  version = "5.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "richardwilkes";
-     repo = "gcs";
-     tag = "v${version}";
- 
--    nativeBuildInputs = [
--      cacert
--      unzip
--    ];
--
--    # also fetch pdf.js files
--    # note: the version is locked in the file
--    postFetch = ''
--      cd $out/server/pdf
--      substituteInPlace refresh-pdf.js.sh \
--          --replace-fail '/bin/rm' 'rm'
--      . refresh-pdf.js.sh
--    '';
--
--    hash = "sha256-ArJ+GveG2Y1PYeCuIFJoQ3eVyqvAi4HEeAEd4X03yu4=";
-+    hash = "sha256-qS0j838sjzdxRtvnah2nQ6tJzd7SVl5Fwfkcc6VP+/8=";
-   };
- 
-   modPostBuild = ''
-@@ -50,28 +33,12 @@ buildGoModule rec {
-     sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
-   '';
- 
--  vendorHash = "sha256-EmAGkQ+GHzVbSq/nPu0awL79jRmZuMHheBWwanfEgGI=";
--
--  frontend = buildNpmPackage {
--    name = "${pname}-${version}-frontend";
--
--    inherit src;
--    sourceRoot = "${src.name}/server/frontend";
--    npmDepsHash = "sha256-LqOH3jhp4Mx7JGYSjF29kVUny3xNn7oX0qCYi79SH4w=";
-+  vendorHash = "sha256-EI2jbIYkjhINTY0FcFHsN1mQM6VlkvZeekDSzAXbG3c";
- 
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out
--      cp -r dist $out/dist
--      runHook postInstall
--    '';
--  };
--
--  postPatch = ''
--    cp -r ${frontend}/dist server/frontend/dist
--  '';
--
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeDesktopItem
-+  ];
- 
-   buildInputs =
-     [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410667`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15232148699
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.rtl8821cu
+- linuxPackages_5_4_hardened.rtl8821cu
+
+  :white_check_mark: 22 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxPackages_5_10_hardened.rtl8821cu (linuxKernel.packages.linux_5_10_hardened.rtl8821cu)
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxPackages_5_15_hardened.rtl8821cu (linuxKernel.packages.linux_5_15_hardened.rtl8821cu)
+- linuxKernel.packages.linux_5_4.rtl8821cu
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxPackages.rtl8821cu (linuxKernel.packages.linux_6_12.rtl8821cu)
+- linuxPackages_hardened.rtl8821cu (linuxPackages_6_12_hardened.rtl8821cu)
+- linuxKernel.packages.linux_6_13.rtl8821cu
+- linuxPackages_6_13_hardened.rtl8821cu (linuxKernel.packages.linux_6_13_hardened.rtl8821cu)
+- linuxPackages_latest.rtl8821cu (linuxKernel.packages.linux_6_14.rtl8821cu)
+- linuxPackages_6_14_hardened.rtl8821cu (linuxKernel.packages.linux_6_14_hardened.rtl8821cu)
+- linuxPackages_6_1_hardened.rtl8821cu (linuxKernel.packages.linux_6_1_hardened.rtl8821cu)
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxPackages_6_6_hardened.rtl8821cu (linuxKernel.packages.linux_6_6_hardened.rtl8821cu)
+- linuxPackages_ham.rtl8821cu (linuxKernel.packages.linux_ham.rtl8821cu)
+- linuxPackages_latest-libre.rtl8821cu (linuxKernel.packages.linux_latest_libre.rtl8821cu)
+- linuxPackages-libre.rtl8821cu (linuxKernel.packages.linux_libre.rtl8821cu)
+- linuxPackages_lqx.rtl8821cu (linuxKernel.packages.linux_lqx.rtl8821cu)
+- linuxPackages_xanmod.rtl8821cu (linuxKernel.packages.linux_xanmod.rtl8821cu)
+- linuxPackages_xanmod_latest.rtl8821cu (linuxKernel.packages.linux_xanmod_latest.rtl8821cu, linuxPackages_xanmod_stable.rtl8821cu)
+- linuxPackages_zen.rtl8821cu (linuxKernel.packages.linux_zen.rtl8821cu)
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.rtl8821cu
+- linuxKernel.packages.linux_lqx.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod_latest.rtl8821cu
+- linuxKernel.packages.linux_xanmod_stable.rtl8821cu
+- linuxKernel.packages.linux_zen.rtl8821cu
+- linuxPackages_5_4_hardened.rtl8821cu
+- linuxPackages_lqx.rtl8821cu
+- linuxPackages_xanmod.rtl8821cu
+- linuxPackages_xanmod_latest.rtl8821cu
+- linuxPackages_xanmod_stable.rtl8821cu
+- linuxPackages_zen.rtl8821cu
+
+  :x: 1 package failed to build:
+
+- linuxKernel.packages.linux_5_4.rtl8821cu
+
+  :white_check_mark: 17 packages built:
+
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxPackages_5_10_hardened.rtl8821cu (linuxKernel.packages.linux_5_10_hardened.rtl8821cu)
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxPackages_5_15_hardened.rtl8821cu (linuxKernel.packages.linux_5_15_hardened.rtl8821cu)
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxPackages.rtl8821cu (linuxKernel.packages.linux_6_12.rtl8821cu)
+- linuxPackages_hardened.rtl8821cu (linuxPackages_6_12_hardened.rtl8821cu)
+- linuxKernel.packages.linux_6_13.rtl8821cu
+- linuxPackages_6_13_hardened.rtl8821cu (linuxKernel.packages.linux_6_13_hardened.rtl8821cu)
+- linuxPackages_latest.rtl8821cu (linuxKernel.packages.linux_6_14.rtl8821cu)
+- linuxPackages_6_14_hardened.rtl8821cu (linuxKernel.packages.linux_6_14_hardened.rtl8821cu)
+- linuxPackages_6_1_hardened.rtl8821cu (linuxKernel.packages.linux_6_1_hardened.rtl8821cu)
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxPackages_6_6_hardened.rtl8821cu (linuxKernel.packages.linux_6_6_hardened.rtl8821cu)
+- linuxPackages_ham.rtl8821cu (linuxKernel.packages.linux_ham.rtl8821cu)
+- linuxPackages_latest-libre.rtl8821cu (linuxKernel.packages.linux_latest_libre.rtl8821cu)
+- linuxPackages-libre.rtl8821cu (linuxKernel.packages.linux_libre.rtl8821cu)

@@ -1,26 +1,20 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Myzel394" <Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: Pin Godot version
-Date: Sun, 25 May 2025 19:11:13 +0000
-Message-ID: <410887.rc2106283183@nixpkgs.nixlore.dev>
-In-Reply-To: <410887.rc2106277190@nixpkgs.nixlore.dev>
-References: <410887@nixpkgs.nixlore.dev> <410887.rc2106277190@nixpkgs.nixlore.dev>
+Subject: `security/pam.nix` - Add option `extraText`
+Date: Sun, 25 May 2025 19:13:20 +0000
+Message-ID: <410897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410887#discussion_r2106283183
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410897
+X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixelorama/package.nix b/pkgs/by-name/pi/pixelorama/package.nix
-> @@ -35,6 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
->      godot
->    ];
->  
-> +  # Pixelorama is tightly coupled to the version of Godot that it is meant to be built with,
-> +  # and Godot does not follow semver, they break things in minor releases.
-> +  preConfigure = ''
-> +    godot_ver="${lib.versions.majorMinor godot.version}"
-> +    godot_expected=$(sed -n -E 's/.*Pixelorama uses Godot ([0-9]+\.[0-9]+).*/\1/p' README.md)
+https://github.com/NixOS/nixpkgs/blob/7c43f080a7f28b2774f3b3f43234ca11661bf334/nixos/modules/security/pam.nix#L632
+Currently, the `pam.nix` module only allows setting a `text` option. Setting this completely ignores all the other options you've set. In my opinion, you should also be able to simply append stuff to the bottom via a `extraText` config.
 
-I have no idea about Godot tbh, so, I saw this line, but wasn’t sure about it. If you think it’s ok to match on it, then sure.
+Real example:
+I wanted to add a sshd login notification. For that I only need to add a single line to the `/etc/pam.d/sshd` file. I don't want to fiddle around with nixos options, having a `extraText` option here would make this very easy. (I'm using https://docs.ntfy.sh/examples/#ssh-login-alerts for those interested; EDIT: There's also `/etc/ssh/sshrc` https://stackoverflow.com/a/12788806/9878135)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410897

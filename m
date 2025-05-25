@@ -1,24 +1,27 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Sun, 25 May 2025 07:45:15 +0000
-Message-ID: <385143.rc2106116275@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.rc2105998435@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.rc2105998435@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 08:03:10 +0000
+Message-ID: <385143.rc2106120562@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.rc2027503111@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.rc2027503111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2106116275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2106120562
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -6,6 +6,10 @@
->  
->  Alongside many enhancements to NixOS modules and general system improvements, this release features the following highlights:
->  
-> +- A `desync` option has been added to the `system.autoUpgrade` module, which allows upgrading the system's channels even when not all installed packages can be built. This works by continuing to track the problematic channel's previous revision, which is used for packages that are broken on the newer revision. Having multiple revisions of a channel can potentially lead to other issues, however many of these can be avoided by using declarative containers. See [`system.autoUpgrade.desync`](options.html#opt-system.autoUpgrade.desync) for more details.
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -174,6 +253,251 @@ in
+> [...]
+> +
+> +          If it is used, then the `nixos-upgrade-desyncs` command is added to the system
+> +          environment, that can be used to try to upgrade the desyncs to the current channel
+> +          version.
+> +          If they build fine then they will be upgraded, if not they will be left at their
+> +          current setting.
+> +
+> +          Using `maxDesyncAge`, you can limit the number of rebuilds that one nixpkgs
 
-Uhh when I merged, my editor couldn't find the 2511 file yet, was it created after my merge commit? I wanted to use it too, but couldn't when I merged yesterday.
-
-Anyway, with the delays this'll certainly still take, I'll adjust that on the next merge of main before landing, as 2511 will certainly exist by then.
+Oh yes now that you say it that does ring a bell, thank you! I'm surprised that there aren't more options making use of that, if there were enough examples to copy-paste from it'd make things much easier… well at least after this PR the auto-upgrade module will be such an example!

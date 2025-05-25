@@ -1,27 +1,20 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.2 -> 1.0.3
-Date: Sun, 25 May 2025 12:49:56 +0000
-Message-ID: <410784.c2907807838@nixpkgs.nixlore.dev>
-In-Reply-To: <410784@nixpkgs.nixlore.dev>
-References: <410784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] nexusmods-app: 0.10.2 -> 0.11.3
+Date: Sun, 25 May 2025 12:50:26 +0000
+Message-ID: <410788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410784#issuecomment-2907807838
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #409206.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410784`
-Commit: `c9a4d7bea86441a63c5f77fdf952ab5b83bb3f63`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/410788
+base-commit: 2b7d5973d7cf0d2f6438be1834d88ee41539061a

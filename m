@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.prl-tools: 20.3.0-55895 -> 20.3.1-55959
-Date: Sun, 25 May 2025 07:06:07 +0000
-Message-ID: <410583.merged.1748156767@nixpkgs.nixlore.dev>
-In-Reply-To: <410583@nixpkgs.nixlore.dev>
-References: <410583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 0.3.0 -> 0.4.0
+Date: Sun, 25 May 2025 07:12:09 +0000
+Message-ID: <410715.merged.1748157129@nixpkgs.nixlore.dev>
+In-Reply-To: <410715@nixpkgs.nixlore.dev>
+References: <410715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410583
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410715
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d07ec743a39c5d47c1558d849440a67ecd3503af.
+Merged into master as 8ae7cfbbf2da3f7e5e1185cb3c9ef0c189b63b5e.

@@ -1,21 +1,62 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
-Date: Sun, 25 May 2025 20:53:07 +0000
-Message-ID: <410837.c2908074456@nixpkgs.nixlore.dev>
-In-Reply-To: <410837@nixpkgs.nixlore.dev>
-References: <410837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Jenkins_2.492.3_=E2=86=92_2.504.1?=
+Date: Sun, 25 May 2025 20:59:35 +0000
+Message-ID: <410923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2908074456
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410923
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `pylddwrap` is basically a fine package in my opinion, it is a wrapper for `ldd` and it is used by `nix-alien` (and this is why I am the maintainer).
-> 
-> Right, dropping it is then out of the question - `nix-alien` does have users.
-> But you might want to reconsider your library usage. Either fixing the dependencies you require, or moving to something more maintained and less problematic.
-> 
+### Nixpkgs version
 
-What is exactly problematic about it though? Yes, it doesn't get updates but it also rarely breaks and it is not like the library needs new features or bug fixes.
+- Stable (25.05)
+
+### Package name
+
+jenkins
+
+### Upstream version
+
+2.504.1
+
+### Nixpkgs version
+
+2.492.3
+
+### Changelog
+
+https://www.jenkins.io/changelog-stable
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@coreyoconnor 
+@earldouglas 
+@NeQuissimus 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410923

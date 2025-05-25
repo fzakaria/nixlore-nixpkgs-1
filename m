@@ -1,18 +1,37 @@
-From: "gerrydoro" <gerrydoro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvscode-server: 1.88.1 -> 1.99.3
-Date: Sun, 25 May 2025 12:10:51 +0000
-Message-ID: <410777.c2907789490@nixpkgs.nixlore.dev>
-In-Reply-To: <410777@nixpkgs.nixlore.dev>
-References: <410777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.mcpadapt: 0.1.5 -> 0.1.9
+Date: Sun, 25 May 2025 12:13:42 +0000
+Message-ID: <410636.c2907790917@nixpkgs.nixlore.dev>
+In-Reply-To: <410636@nixpkgs.nixlore.dev>
+References: <410636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410777#issuecomment-2907789490
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410636#issuecomment-2907790917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @doronbehar, commits have been squashed [as per your request](https://github.com/NixOS/nixpkgs/pull/410655#pullrequestreview-2866749694).
+## `nixpkgs-review` result
 
-Please let me know if is there anything else I need to do in this PR.
-Thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410636`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.mcpadapt
+- python312Packages.mcpadapt.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist

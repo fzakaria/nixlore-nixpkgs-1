@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeCalicot" <LeCalicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ingredient-parser-nlp: 2.1.0 -> 2.1.1
-Date: Sun, 25 May 2025 21:55:48 +0000
-Message-ID: <410932.patch.c2a56cffc3f6@nixpkgs.nixlore.dev>
-In-Reply-To: <410932@nixpkgs.nixlore.dev>
-References: <410932@nixpkgs.nixlore.dev>
+Subject: Re: lxqt.pcmanfm-qt: Version mismatch or app is not called properly
+Date: Sun, 25 May 2025 21:55:59 +0000
+Message-ID: <410905.c2908109680@nixpkgs.nixlore.dev>
+In-Reply-To: <410905@nixpkgs.nixlore.dev>
+References: <410905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410932/commits/c2a56cffc3f6ff6d05206877c0e305f6aefdadd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410905#issuecomment-2908109680
+X-GitHub-Login: LeCalicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ingredient-parser-nlp/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The problem came from somewhere else.
 
-diff --git a/pkgs/development/python-modules/ingredient-parser-nlp/default.nix b/pkgs/development/python-modules/ingredient-parser-nlp/default.nix
-index ee07bd34acd3..cc871d9e9842 100644
---- a/pkgs/development/python-modules/ingredient-parser-nlp/default.nix
-+++ b/pkgs/development/python-modules/ingredient-parser-nlp/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "ingredient-parser-nlp";
--  version = "2.1.0";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "strangetom";
-     repo = "ingredient-parser";
-     tag = version;
--    hash = "sha256-VGHN1zgT6gaIrUN6JMgdCSHu652H0D6LCWI6deX12bs=";
-+    hash = "sha256-rmCM3KmsCGrKX5AvfIinkL689+miXII9meGAYQxSqEk=";
-   };
- 
-   build-system = [ setuptools ];
+If someone encounter the same problem one day: pcmanfm-qt launches all subsequent windows in the same process, so if a pcmanfm-qt process is open, it just open a new window **from the same process** but not from the binary which has been called!
+
+In Lubuntu, a pcmanfm-qt process is launched at startup, so when calling the Nix binary, it does not run the binary since the process already exists, and use the one from the system.

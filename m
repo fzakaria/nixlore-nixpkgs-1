@@ -1,15 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-pytz: 2025.2.0.20250326 -> 2025.2.0.20250516
-Date: Sun, 25 May 2025 07:53:06 +0000
-Message-ID: <408668.merged.1748159586@nixpkgs.nixlore.dev>
-In-Reply-To: <408668@nixpkgs.nixlore.dev>
-References: <408668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: 2024.11.261604 -> 2025.5.81206
+Date: Sun, 25 May 2025 10:18:50 +0000
+Message-ID: <408617.rc2106154336@nixpkgs.nixlore.dev>
+In-Reply-To: <408617.patch.1b7ba408da48@nixpkgs.nixlore.dev>
+References: <408617@nixpkgs.nixlore.dev> <408617.patch.1b7ba408da48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408668
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408617#discussion_r2106154336
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7382d075365a977c4a9c8aa4c5e4abed15f00ee1.
+> diff --git a/pkgs/by-name/le/lens/package.nix b/pkgs/by-name/le/lens/package.nix
+> @@ -8,20 +8,20 @@
+> [...]
+> -  version = "2024.11.261604";
+> +  version = "2025.5.81206";
+>  
+>    sources = {
+>      x86_64-linux = {
+>        url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
+> -      hash = "sha256-AbuEU5gOckVU+eDIFnomc7ryLq68ihuk3c0XosoJp74=";
+> +      hash = "sha256-JZtG3UWG2kZ8CDArElZE+dhVNBlW1WBSamwSjVpu9rw=";
+
+```suggestion
+      hash = "sha256-AykWbo8uZ/yBmsgX7e/Jn6iUo/Vser5r4kznoNA148s=";
+```
+How did you generate these hashes? This one didn't work for me

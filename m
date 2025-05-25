@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.panel: 1.6.3 -> 1.7.1
-Date: Sun, 25 May 2025 11:09:46 +0000
-Message-ID: <410763.patch.9ffaffa6f5f1@nixpkgs.nixlore.dev>
-In-Reply-To: <410763@nixpkgs.nixlore.dev>
-References: <410763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 25.05 -> 25.05.1
+Date: Sun, 25 May 2025 11:10:01 +0000
+Message-ID: <410736.c2907761018@nixpkgs.nixlore.dev>
+In-Reply-To: <410736@nixpkgs.nixlore.dev>
+References: <410736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410763/commits/9ffaffa6f5f1345e20c893e81723a17328d75395
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410736#issuecomment-2907761018
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index b432381aee8c..21e2018a5815 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "panel";
--  version = "1.6.3";
-+  version = "1.7.1";
- 
-   format = "wheel";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   # tries to fetch even more artifacts
-   src = fetchPypi {
-     inherit pname version format;
--    hash = "sha256-zNKgWHqzgr1VuOoJlwbzG2Sq2saXuKQZI9Oxi57WGNY=";
-+    hash = "sha256-gM67iOMxCIfThsiC+JSxN6N3A1VhoGCZCP4tH1QrWIw=";
-     dist = "py3";
-     python = "py3";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410736`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15237110617
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-410736-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vgj01ziv9z1ybxms085wk57qhcc2glj9-niri-25.05.1 \
+  /nix/store/8n32v013dkzsad652kq61gccjw8hkm54-stardust-xr-kiara-0-unstable-2024-07-13
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-410736-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/l4kxry3gvddbcmjnj18cxb8qzmaw3l9f-niri-25.05.1 \
+  /nix/store/pw9ggqdfhx4k3p7jsmmvc3x52c6qdgdf-stardust-xr-kiara-0-unstable-2024-07-13
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- niri
+- stardust-xr-kiara
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- niri
+- stardust-xr-kiara

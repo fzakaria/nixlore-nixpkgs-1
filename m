@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.beautifulsoup4: 4.12.3 -> 4.13.4
-Date: Sun, 25 May 2025 22:55:17 +0000
-Message-ID: <410371.merged.1748213717@nixpkgs.nixlore.dev>
-In-Reply-To: <410371@nixpkgs.nixlore.dev>
-References: <410371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasp-desktop: 0.19.1 -> 0.19.3
+Date: Sun, 25 May 2025 23:14:39 +0000
+Message-ID: <410351.c2908146671@nixpkgs.nixlore.dev>
+In-Reply-To: <410351@nixpkgs.nixlore.dev>
+References: <410351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410371
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410351#issuecomment-2908146671
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ebbcf9bdda805a76669eed07c8df273658b7ac55.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410351`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jasp-desktop

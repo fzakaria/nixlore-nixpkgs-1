@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erahhal" <erahhal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-handler: init at 0.3.14
-Date: Sun, 25 May 2025 10:49:17 +0000
-Message-ID: <392888.c2907751538@nixpkgs.nixlore.dev>
-In-Reply-To: <392888@nixpkgs.nixlore.dev>
-References: <392888@nixpkgs.nixlore.dev>
+Subject: Re: Package request: VectorChord
+Date: Sun, 25 May 2025 21:12:44 +0000
+Message-ID: <392680.c2908084809@nixpkgs.nixlore.dev>
+In-Reply-To: <392680@nixpkgs.nixlore.dev>
+References: <392680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392888#issuecomment-2907751538
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392680#issuecomment-2908084809
+X-GitHub-Login: erahhal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5501
+Immich 1.133.1 has been released which now uses VectorChord.

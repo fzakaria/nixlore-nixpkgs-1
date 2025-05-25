@@ -1,35 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] workflows: cleanup & refactor checkouts
-Date: Sun, 25 May 2025 12:56:57 +0000
-Message-ID: <410791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] workflows/eval: fix comparison with merge conflicts
+Date: Sun, 25 May 2025 12:56:58 +0000
+Message-ID: <410791.patch.cd9a22d7530b@nixpkgs.nixlore.dev>
+In-Reply-To: <410791@nixpkgs.nixlore.dev>
+References: <410791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410791/commits/cd9a22d7530baf33890971b01af8798069c3fea9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The core idea here is to make it harder to accidentally do bad things when checking out nixpkgs in CI. The most obvious thing is to avoid running code from the untrusted PR branch, of course. Just using the terms "merge commit" and "target commit" is not really telling that story, though. So, I renamed the checkout locations to `untrusted/` and `trusted/` instead. This means you'll have to explicitly write either "trusted" or "untrusted" when referring to any of them, which makes it mostly obvious when executing untrusted code. To encourage this pattern, I'm also moving the the checkouts into `actions/get-merge-commit`. You'll have to explicitly do something very different to break it now.
+In PRs with multiple commits and merge conflicts the logic "targetSha ==
+immediate parent of mergedSha" doesn't hold anymore. The head and base
+commits of the PR's branch have some commits inbetween them, instead.
 
-Found some inconsistencies, too:
-- A bug for PRs with merge conflicts and multiple commits. In this case, the parent of the merged commit is **not** equal to the target commit, because those are head and base commits of the PRs branch respectively.
-- Slight refactor of `actions/get-merge-commit` to use `core.setOutput`.
-- The `nixpkgs-vet` workflow... actually executes untrusted code, because it creates a download URL from the pinned version which is taken from the head branch... It doesn't have access to any secrets, so I don't think this is critical. By moving to the pinned nixpkgs instance, ~~provided by the trusted target commit~~which is run in the nix sandbox, this is avoided. Also a regular `nix-build ci` will now include nixpkgs-vet, too, albeit only running the basic checks, not the "ratchet" checks.
-- I would have liked to slightly optimize our checkouts with `git worktree`, but hit a [Nix bug](https://github.com/NixOS/nix/issues/6073). Slightly annoying to debug, because the `lix` I am using locally works just fine with worktrees, so that was confusing.
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Before this change, we'd get a "fatal: invalid reference" on the
+"worktree add". Now, not anymore, because we fetch the right commit
+directly.
 ---
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410791
-base-commit: ad713b13c210d7d72d24f71f968bddde5868a47f
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index bec9c23de6a0..3acfbdf25e37 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -101,7 +101,6 @@ jobs:
+         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+         with:
+           ref: ${{ needs.prepare.outputs.mergedSha }}
+-          fetch-depth: 2
+           path: nixpkgs
+ 
+       - name: Install Nix
+@@ -168,6 +167,7 @@ jobs:
+         env:
+           AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+         run: |
++          git -C nixpkgs fetch --depth 1 origin ${{ needs.prepare.outputs.targetSha }}
+           git -C nixpkgs worktree add ../target ${{ needs.prepare.outputs.targetSha }}
+           git -C nixpkgs diff --name-only ${{ needs.prepare.outputs.targetSha }} \
+             | jq --raw-input --slurp 'split("\n")[:-1]' > touched-files.json

@@ -1,51 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] liboil: passthru outputBin as `bin`
-Date: Sun, 25 May 2025 23:46:59 +0000
-Message-ID: <410952.patch.d246eec8f05a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] libpanel: passthru outputBin as `bin`
+Date: Sun, 25 May 2025 23:47:00 +0000
+Message-ID: <410952.patch.c6a9ce0ce55a@nixpkgs.nixlore.dev>
 In-Reply-To: <410952@nixpkgs.nixlore.dev>
 References: <410952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410952/commits/d246eec8f05ae8ad69b2c2215a8c3831ead0643c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410952/commits/c6a9ce0ce55a57b082987c0b115296b1551479b0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liboil/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libpanel/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/li/liboil/package.nix b/pkgs/by-name/li/liboil/package.nix
-index f9f9cdc5ea93..cbce87f4ed28 100644
---- a/pkgs/by-name/li/liboil/package.nix
-+++ b/pkgs/by-name/li/liboil/package.nix
-@@ -5,12 +5,12 @@
-   pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "liboil";
-   version = "0.3.17";
- 
-   src = fetchurl {
--    url = "${meta.homepage}/download/liboil-${version}.tar.gz";
-+    url = "${finalAttrs.meta.homepage}/download/liboil-${finalAttrs.version}.tar.gz";
-     sha256 = "0sgwic99hxlb1av8cm0albzh8myb7r3lpcwxfm606l0bkc3h4pqh";
-   };
- 
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-     "devdoc"
+diff --git a/pkgs/by-name/li/libpanel/package.nix b/pkgs/by-name/li/libpanel/package.nix
+index b577910323a3..14aa09a355f6 100644
+--- a/pkgs/by-name/li/libpanel/package.nix
++++ b/pkgs/by-name/li/libpanel/package.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
-   outputBin = "dev"; # oil-bugreport
+ 
+   outputBin = "dev";
 +  passthru.bin = finalAttrs.finalPackage.${finalAttrs.outputBin}; # fixes lib.getExe
  
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -42,4 +43,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ lovek323 ];
-     platforms = platforms.all;
-   };
--}
-+})
+   src = fetchurl {
+     url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor finalAttrs.version}/libpanel-${finalAttrs.version}.tar.xz";

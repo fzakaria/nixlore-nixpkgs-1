@@ -1,82 +1,83 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kwrite: init
-Date: Sun, 25 May 2025 04:55:38 +0000
-Message-ID: <410708.patch.980a03b2e884@nixpkgs.nixlore.dev>
-In-Reply-To: <410708@nixpkgs.nixlore.dev>
-References: <410708@nixpkgs.nixlore.dev>
+Subject: perl540Packages.AlienLibGumbo: build failure
+Date: Sun, 25 May 2025 04:58:21 +0000
+Message-ID: <410709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410708/commits/980a03b2e884996226a28eebacbd71b191104a02
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410709
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This splits the 'kdePackages.kate' derivation into one derivation that
-builds 'kate' while patching out 'kwrite', and another that does the
-opposite. This reduces the overall closure size of either derivation,
-and allows us to follow in Fedora's footsteps and ship our Plasma module
-with only one text editor.
+### Nixpkgs version
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+- Stable (25.05)
+
+### Describe the bug
+
+Build fails with
+```
+/nix/store/5xdxx9m9bxl3hb99mns651f8ilkailwa-binutils-2.43.1/bin/ld: cannot find ./.libs/libgumbo.so: No such file or directory
+````
+
+This in turns breaks RT.
+```
+9f2a89f948f19c473c23d8ec358087a9e51f67d8 is the first bad commit
+commit 9f2a89f948f19c473c23d8ec358087a9e51f67d8
+Author: K900 <me@0upti.me>
+Date:   Mon Feb 10 08:57:27 2025 +0300
+
+    buildPerlPackage: export some things harder
+    
+    Those may be used by the later stages of the build.
+    
+    Co-authored-by: Tristan Ross <tristan.ross@midstall.com>
+
+ pkgs/development/perl-modules/generic/builder.sh | 7 ++++++-
+```
+### Steps to reproduce
+
+nix-build -A perl540Packages.AlienLibGumbo
+
+### Expected behaviour
+
+Build completes
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+Irrelevant
+
+### Notify maintainers
+
 ---
- pkgs/kde/gear/default.nix      |  1 +
- pkgs/kde/gear/kate/default.nix | 36 +++++++++++++++++++++++++++++++++-
- 2 files changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/kde/gear/default.nix b/pkgs/kde/gear/default.nix
-index b15d0b0ec644..a0b5d188ea33 100644
---- a/pkgs/kde/gear/default.nix
-+++ b/pkgs/kde/gear/default.nix
-@@ -196,6 +196,7 @@
-   kweather = callPackage ./kweather { };
-   kweathercore = callPackage ./kweathercore { };
-   kwordquiz = callPackage ./kwordquiz { };
-+  kwrite = callPackage ./kate { project = "kwrite"; };
-   libgravatar = callPackage ./libgravatar { };
-   libkcddb = callPackage ./libkcddb { };
-   libkcompactdisc = callPackage ./libkcompactdisc { };
-diff --git a/pkgs/kde/gear/kate/default.nix b/pkgs/kde/gear/kate/default.nix
-index 622787ac3877..f7019fefc047 100644
---- a/pkgs/kde/gear/kate/default.nix
-+++ b/pkgs/kde/gear/kate/default.nix
-@@ -1,4 +1,38 @@
--{ mkKdeDerivation }:
-+{
-+  lib,
-+  mkKdeDerivation,
-+  project ? "kate",
-+}:
-+let
-+  inherit (lib) assertOneOf optionalString;
-+in
-+assert assertOneOf "project" project [
-+  "kate"
-+  "kwrite"
-+];
- mkKdeDerivation {
-   pname = "kate";
-+
-+  postPatch =
-+    optionalString (project == "kate") ''
-+      substituteInPlace doc/CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(kwrite)' '''
-+      substituteInPlace apps/CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(kwrite)' '''
-+      for i in $(find 'po' -path '*/docs/*' -type d -name kwrite); do
-+        rm -rfv $i
-+      done
-+    ''
-+    + optionalString (project == "kwrite") ''
-+      substituteInPlace doc/CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(kate)' '''
-+      substituteInPlace doc/CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(katepart)' '''
-+      substituteInPlace apps/CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(kate)' '''
-+      substituteInPlace CMakeLists.txt --replace-fail 'ecm_optional_add_subdirectory(addons)' '''
-+      for i in $(find 'po' -path '*/docs/*' -type d \( -name katepart -o -name kate \)); do
-+        rm -rfv $i
-+      done
-+    '';
-+
-+  meta = {
-+    mainProgram = project;
-+    maintainers = with lib.maintainers; [ sigmasquadron ];
-+  };
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/410709

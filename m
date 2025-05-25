@@ -1,71 +1,79 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kchmviewer: enable on unix
-Date: Sun, 25 May 2025 18:03:04 +0000
-Message-ID: <410878.patch.e189ab9ace70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kchmviewer: modernize
+Date: Sun, 25 May 2025 18:03:05 +0000
+Message-ID: <410878.patch.b05f6f1403ef@nixpkgs.nixlore.dev>
 In-Reply-To: <410878@nixpkgs.nixlore.dev>
 References: <410878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410878/commits/e189ab9ace70332fc8f89b2ed6b17cb6c685466a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410878/commits/b05f6f1403ef3eeaf6c64bea2d89b0e0b39af43b
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kchmviewer/default.nix | 29 +++++++++++++++----
- 1 file changed, 23 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/kchmviewer/default.nix | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/applications/misc/kchmviewer/default.nix b/pkgs/applications/misc/kchmviewer/default.nix
-index f3ecbdf87e37..41dac9e9f745 100644
+index 41dac9e9f745..29ac5deb04c3 100644
 --- a/pkgs/applications/misc/kchmviewer/default.nix
 +++ b/pkgs/applications/misc/kchmviewer/default.nix
-@@ -36,6 +36,15 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/gyunaev/kchmviewer/commit/99a6d94bdfce9c4578cce82707e71863a71d1453.patch";
-       sha256 = "sha256-o8JkaMmcJObmMt+o/6ooCAPCi+yRAWDAgxV+tR5eHfY=";
-     })
-+    # Fix build on macOS
-+    (fetchpatch {
-+      url = "https://github.com/gyunaev/kchmviewer/pull/35/commits/b68ed6fe72eaf9ee4e7e42925f5071fbd02dc6b3.patch";
-+      hash = "sha256-sJA0RE0Z83tYv0S42yQYWKKeLhW+YDsrxLkY5aMKKT4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/gyunaev/kchmviewer/pull/35/commits/d307e4e829c5a6f57ab0040f786c3da7fd2f0a99.patch";
-+      hash = "sha256-FWYfqG8heL6AnhevueCWHQc+c6Yj4+DuIdjIwXVZ+O4=";
-+    })
-   ];
+@@ -10,31 +10,31 @@
+   qtwebengine,
+ }:
  
-   buildInputs = [
-@@ -49,11 +58,19 @@ stdenv.mkDerivation rec {
-     wrapQtAppsHook
-   ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kchmviewer";
+   version = "8.0";
  
--  postInstall = ''
--    install -Dm755 bin/kchmviewer -t $out/bin
--    install -Dm644 packages/kchmviewer.png -t $out/share/pixmaps
--    install -Dm644 packages/kchmviewer.desktop -t $out/share/applications
--  '';
-+  postInstall =
-+    if stdenv.hostPlatform.isDarwin then
-+      ''
-+        mkdir -p $out/{Applications,bin}
-+        mv bin/kchmviewer.app $out/Applications
-+        ln -s $out/Applications/kchmviewer.app/Contents/MacOS/kchmviewer $out/bin/kchmviewer
-+      ''
-+    else
-+      ''
-+        install -Dm755 bin/kchmviewer -t $out/bin
-+        install -Dm644 packages/kchmviewer.png -t $out/share/pixmaps
-+        install -Dm644 packages/kchmviewer.desktop -t $out/share/applications
-+      '';
- 
-   meta = with lib; {
-     description = "CHM (Winhelp) files viewer";
-@@ -61,6 +78,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.ulduzsoft.com/linux/kchmviewer/";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+   src = fetchFromGitHub {
+     owner = "gyunaev";
+-    repo = pname;
+-    rev = "RELEASE_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "sha256-YNpiBf6AFBCRbAZRPODvqGbQQedJJJrZFQIQyzIeBlw=";
++    repo = "kchmviewer";
++    tag = "RELEASE_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
++    hash = "sha256-YNpiBf6AFBCRbAZRPODvqGbQQedJJJrZFQIQyzIeBlw=";
    };
- }
+ 
+   patches = [
+     # remove unused webkit
+     (fetchpatch {
+       url = "https://github.com/gyunaev/kchmviewer/commit/a4a3984465cb635822953350c571950ae726b539.patch";
+-      sha256 = "sha256-nHW18a4SrTG4fETJmKS4ojHXwnX1d1uN1m4H0GIuI28=";
++      hash = "sha256-nHW18a4SrTG4fETJmKS4ojHXwnX1d1uN1m4H0GIuI28=";
+     })
+     # QtWebengine fixes
+     (fetchpatch {
+       url = "https://github.com/gyunaev/kchmviewer/commit/9ac73e7ad15de08aab6b1198115be2eb44da7afe.patch";
+-      sha256 = "sha256-qg2ytqA2On7jg19WZmHIOU7vLQI2hoyqItySLEA64SY=";
++      hash = "sha256-qg2ytqA2On7jg19WZmHIOU7vLQI2hoyqItySLEA64SY=";
+     })
+     (fetchpatch {
+       url = "https://github.com/gyunaev/kchmviewer/commit/99a6d94bdfce9c4578cce82707e71863a71d1453.patch";
+-      sha256 = "sha256-o8JkaMmcJObmMt+o/6ooCAPCi+yRAWDAgxV+tR5eHfY=";
++      hash = "sha256-o8JkaMmcJObmMt+o/6ooCAPCi+yRAWDAgxV+tR5eHfY=";
+     })
+     # Fix build on macOS
+     (fetchpatch {
+@@ -72,12 +72,12 @@ stdenv.mkDerivation rec {
+         install -Dm644 packages/kchmviewer.desktop -t $out/share/applications
+       '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "CHM (Winhelp) files viewer";
+     mainProgram = "kchmviewer";
+     homepage = "http://www.ulduzsoft.com/linux/kchmviewer/";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sikmir ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ sikmir ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})

@@ -1,57 +1,89 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cfclient: init at 2025.2
-Date: Sun, 25 May 2025 16:42:56 +0000
-Message-ID: <410846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libusb-package: init at 1.0.26.3
+Date: Sun, 25 May 2025 16:42:57 +0000
+Message-ID: <410846.patch.14918d8f887b@nixpkgs.nixlore.dev>
+In-Reply-To: <410846@nixpkgs.nixlore.dev>
+References: <410846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846/commits/14918d8f887b0135a6af32ac3c09bc6e6f3f2ae8
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces the control interface and application to control the research quadcopter called the Crazyflie
+This is a helper library for usb access from python scripts. It is added
+here in support of the cflib (crazyflie library) used to controll the
+small crazyflie nano drones.
 
-https://www.bitcraze.io/products/crazyflie-2-1-plus/
-
-The main application and the control / flashing software are included in this PR from the following sources.
-
-https://github.com/bitcraze/crazyflie-clients-python
-https://github.com/bitcraze/crazyflie-lib-python
-
-unfortunately no drones included :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
+ .../python-modules/libusb-package/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libusb-package/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410846
-base-commit: bd10a42cad2a1c2b9e3570d8a10f3772f036007f
+diff --git a/pkgs/development/python-modules/libusb-package/default.nix b/pkgs/development/python-modules/libusb-package/default.nix
+new file mode 100644
+index 000000000000..7cc3d6602712
+--- /dev/null
++++ b/pkgs/development/python-modules/libusb-package/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  tomli,
++  importlib-resources,
++  libusb1,
++}:
++
++buildPythonPackage rec {
++  pname = "libusb-package";
++  version = "1.0.26.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pyocd";
++    repo = "libusb-package";
++    tag = "v${version}";
++    hash = "sha256-4zTyaidpSlledTcEztWzRgwj43oNV7xWrhMXCE9Qz3k=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++    tomli
++  ];
++
++  dependencies = [
++    importlib-resources
++    libusb1
++  ];
++
++  meta = {
++    description = "Python package for simplified libusb distribution and usage with pyOCD";
++    homepage = "https://github.com/pyocd/libusb-package";
++    changelog = "https://github.com/pyocd/libusb-package/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.brianmcgillion ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4c9004ae04d..a7a1e6b8d340 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8041,6 +8041,10 @@ self: super: with self; {
+   libtorrent-rasterbar =
+     (toPythonModule (pkgs.libtorrent-rasterbar.override { python3 = python; })).python;
+ 
++  libusb-package = callPackage ../development/python-modules/libusb-package {
++    inherit (pkgs) libusb1;
++  };
++
+   libusb1 = callPackage ../development/python-modules/libusb1 { inherit (pkgs) libusb1; };
+ 
+   libusbsio = callPackage ../development/python-modules/libusbsio { inherit (pkgs) libusbsio; };

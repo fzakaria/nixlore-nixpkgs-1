@@ -1,97 +1,82 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.labelbox: build missing lbox-clients dependency
-Date: Sun, 25 May 2025 10:00:45 +0000
-Message-ID: <410753.patch.bbdb4945bf0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.labelbox: 6.6.0 -> 6.10.0
+Date: Sun, 25 May 2025 10:00:46 +0000
+Message-ID: <410753.patch.bee3bb87f292@nixpkgs.nixlore.dev>
 In-Reply-To: <410753@nixpkgs.nixlore.dev>
 References: <410753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/bbdb4945bf0f31461cf3f19b4b60953872cf4eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410753/commits/bee3bb87f29210180dafa76f4e4817d32fbee8cf
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae45b31e06134f7f579c41910c430c454df07b56)
+Changelogs:
+* https://github.com/Labelbox/labelbox-python/releases/tag/v.6.10.0
+* https://github.com/Labelbox/labelbox-python/releases/tag/v.6.9.0
+* https://github.com/Labelbox/labelbox-python/releases/tag/v.6.8.0
+* https://github.com/Labelbox/labelbox-python/releases/tag/v.6.8.0
+
+diff: https://github.com/Labelbox/labelbox-python/compare/v.6.6.0...v.6.10.0
+(cherry picked from commit 7b2772c14dbb2296a081e2195fcf7a8d1ac89abd)
 ---
- .../python-modules/labelbox/default.nix       | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ .../python-modules/labelbox/default.nix       | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 212811a02151..25fe94199e94 100644
+index 25fe94199e94..0c0737abdead 100644
 --- a/pkgs/development/python-modules/labelbox/default.nix
 +++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -20,7 +20,6 @@
-   pytest-xdist,
-   pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
-   requests,
-   shapely,
-   strenum,
-@@ -29,13 +28,10 @@
-   typing-extensions,
+@@ -29,14 +29,14 @@
  }:
  
--buildPythonPackage rec {
--  pname = "labelbox";
-+let
-   version = "6.6.0";
+ let
+-  version = "6.6.0";
++  version = "6.10.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "Labelbox";
      repo = "labelbox-python";
-@@ -43,6 +39,27 @@ buildPythonPackage rec {
-     hash = "sha256-aMJJZ9ONnjFK/J4pyLTFQox/cC8ij85IYNlJTFrfV2I=";
+     tag = "v.${version}";
+-    hash = "sha256-aMJJZ9ONnjFK/J4pyLTFQox/cC8ij85IYNlJTFrfV2I=";
++    hash = "sha256-EstHsY9yFeUhQAx3pgvKk/o3EMkr3JeHDDg/p6meDIE=";
    };
  
-+  lbox-clients = buildPythonPackage {
-+    inherit src version pyproject;
+   lbox-clients = buildPythonPackage {
+@@ -48,11 +48,23 @@ let
+ 
+     build-system = [ hatchling ];
+ 
++    postPatch = ''
++      substituteInPlace pyproject.toml \
++        --replace "--durations=20 --cov=lbox.example" "--durations=20"
++    '';
 +
-+    pname = "lbox-clients";
-+
-+    sourceRoot = "${src.name}/libs/lbox-clients";
-+
-+    build-system = [ hatchling ];
-+
-+    dependencies = [
-+      google-api-core
-+      requests
+     dependencies = [
+       google-api-core
+       requests
+     ];
+ 
++    nativeCheckInputs = [
++      pytestCheckHook
 +    ];
 +
-+  };
-+in
-+buildPythonPackage rec {
-+  inherit src version pyproject;
++    doCheck = true;
 +
-+  pname = "labelbox";
++    __darwinAllowLocalNetworking = true;
+   };
+ in
+ buildPythonPackage rec {
+@@ -113,6 +125,10 @@ buildPythonPackage rec {
+     "tests/unit/test_label_data_type.py"
+   ];
+ 
++  doCheck = true;
 +
-   sourceRoot = "${src.name}/libs/labelbox";
- 
-   pythonRelaxDeps = [
-@@ -54,6 +71,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     google-api-core
-+    lbox-clients
-     pydantic
-     python-dateutil
-     requests
-@@ -97,11 +115,11 @@ buildPythonPackage rec {
- 
++  __darwinAllowLocalNetworking = true;
++
    pythonImportsCheck = [ "labelbox" ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Platform API for LabelBox";
-     homepage = "https://github.com/Labelbox/labelbox-python";
-     changelog = "https://github.com/Labelbox/labelbox-python/releases/tag/v.${src.tag}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ rakesh4g ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ rakesh4g ];
-   };
- }
+   meta = {

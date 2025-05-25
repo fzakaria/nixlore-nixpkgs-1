@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
-Date: Sun, 25 May 2025 22:51:54 +0000
-Message-ID: <410837.c2908135500@nixpkgs.nixlore.dev>
-In-Reply-To: <410837@nixpkgs.nixlore.dev>
-References: <410837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
+Date: Sun, 25 May 2025 22:52:36 +0000
+Message-ID: <410674.rc2106328075@nixpkgs.nixlore.dev>
+In-Reply-To: <410674.patch.c3e984041f4a@nixpkgs.nixlore.dev>
+References: <410674@nixpkgs.nixlore.dev> <410674.patch.c3e984041f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-2908135500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#discussion_r2106328075
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The [commit history](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/development/python-modules/percol/default.nix) suggests that the derivation's version got upgraded by several people other than me, so there might still be users of that derivation.
+> diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+> @@ -39,11 +47,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  env = {
+> +    SELINUX_INCLUDE_DIR = ''${libselinux.dev}/include'';
+> +    SELINUX_LIB_DIR = lib.makeLibraryPath [
+> +      libselinux
+> +    ];
+> +    SELINUX_STATIC = "0";
+> +  };
+> +
 
-No, sorry. We're just carrying it along. Its last bump was in 2021, and it has only seen treewides since. I don't think any cares about it in particular.
+Don't we want to make this conditional on `seLinuxSupport`?

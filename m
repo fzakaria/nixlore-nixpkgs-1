@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] root: 6.34.08 -> 6.36.00
-Date: Mon, 26 May 2025 14:51:00 +0000
-Message-ID: <390706.rc2107502301@nixpkgs.nixlore.dev>
-In-Reply-To: <390706.patch.c805302ee10d@nixpkgs.nixlore.dev>
-References: <390706@nixpkgs.nixlore.dev> <390706.patch.c805302ee10d@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 16:44:35 +0000
+Message-ID: <390706.rc2107645316@nixpkgs.nixlore.dev>
+In-Reply-To: <390706.rc2107502301@nixpkgs.nixlore.dev>
+References: <390706@nixpkgs.nixlore.dev> <390706.rc2107502301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390706#discussion_r2107502301
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390706#discussion_r2107645316
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # because it introduces usage of the xcrun executable from xcode:
 > +    ./Revert-cmake-macOS-Auto-detect-CMAKE_OSX_SYSROOT.patch
 
-fetchpatch supports `revert = true` option. This one would probably apply cleanly.
+Thanks! I used `fetchpatch` for both patches now

@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.bunch: drop
-Date: Mon, 26 May 2025 06:48:39 +0000
-Message-ID: <410862.rc2106670249@nixpkgs.nixlore.dev>
-In-Reply-To: <410862.patch.3153fa49db2f@nixpkgs.nixlore.dev>
-References: <410862@nixpkgs.nixlore.dev> <410862.patch.3153fa49db2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wordpressPackages.plugins.civicrm: bump civicrm to 6.2.0 and fix install
+Date: Mon, 26 May 2025 06:49:31 +0000
+Message-ID: <411029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410862#discussion_r2106670249
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411029
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bunch/default.nix b/pkgs/development/python-modules/bunch/default.nix
-> @@ -3,30 +3,29 @@
-> [...]
-> +  python,
->  }:
->  
->  buildPythonPackage {
->    pname = "bunch";
-> -  version = "unstable-2017-11-21";
-> -  format = "setuptools";
-> +  version = "unstable-2024-10-20";
+Bot-based backport to `release-25.05`, triggered by a label in #410483.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411029
+base-commit: 01c9e2dd7d032e03148fff6b25234ad8260ef5e4

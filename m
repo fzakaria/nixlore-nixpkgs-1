@@ -1,15 +1,31 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wordpressPackages.plugins.civicrm: bump civicrm to 6.2.0 and fix install
-Date: Mon, 26 May 2025 07:31:58 +0000
-Message-ID: <411029.merged.1748244718@nixpkgs.nixlore.dev>
-In-Reply-To: <411029@nixpkgs.nixlore.dev>
-References: <411029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adguardhome: Build from source
+Date: Mon, 26 May 2025 07:34:02 +0000
+Message-ID: <411034.c2908841798@nixpkgs.nixlore.dev>
+In-Reply-To: <411034@nixpkgs.nixlore.dev>
+References: <411034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411029
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034#issuecomment-2908841798
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7d184116a28e3babf868ea86d4fc7a097a1d90f8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411034`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- adguardhome

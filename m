@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sish: 2.18.0 -> 2.19.0
-Date: Mon, 26 May 2025 11:40:15 +0000
-Message-ID: <410693.r2868143925@nixpkgs.nixlore.dev>
-In-Reply-To: <410693@nixpkgs.nixlore.dev>
-References: <410693@nixpkgs.nixlore.dev>
+Subject: Re: ci: eval/tag action does not find maintainers when the main package file is not modified
+Date: Mon, 26 May 2025 11:41:05 +0000
+Message-ID: <410720.c2909431561@nixpkgs.nixlore.dev>
+In-Reply-To: <410720@nixpkgs.nixlore.dev>
+References: <410720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410693#pullrequestreview-2868143925
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410720#issuecomment-2909431561
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+In #402335 I tackled the same problem for teleport. This can be a solution, but as mentioned in https://github.com/NixOS/nixpkgs/pull/403721#discussion_r2072126377 a solution in `nix-owners` would be better.

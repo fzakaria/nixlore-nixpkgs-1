@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cucumber-tag-expressions: 6.1.2 -> 6.2.0
-Date: Mon, 26 May 2025 12:01:00 +0000
-Message-ID: <411091.patch.d317f8c9c9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <411091@nixpkgs.nixlore.dev>
-References: <411091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.itables: init at 2.4.0
+Date: Mon, 26 May 2025 12:02:08 +0000
+Message-ID: <411065.rc2107190635@nixpkgs.nixlore.dev>
+In-Reply-To: <411065.rc2107151402@nixpkgs.nixlore.dev>
+References: <411065@nixpkgs.nixlore.dev> <411065.rc2107151402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411091/commits/d317f8c9c9b9bbedb175f8506a7ea63cd16ae2a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411065#discussion_r2107190635
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cucumber-tag-expressions/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/itables/default.nix b/pkgs/development/python-modules/itables/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  env.HATCH_BUILD_NO_HOOKS = true;
+> +
+> +  # The pyproject.toml shipped with the sources doesn't install anything,
+> +  # as the paths in the pypi tarball are not the same as in the repo checkout.
+> +  # We exclude itables_for_dash here, as it's missing the .dist-info dir
+> +  # plumbing to be discoverable, and should be its own package anyways.
+> +  postInstall = ''
+> +    cp -R itables itables_for_dash $out/${python.sitePackages}/
 
-diff --git a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-index 9857fd8e0b70..300ec1eadf87 100644
---- a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-+++ b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "cucumber-tag-expressions";
--  version = "6.1.2";
-+  version = "6.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cucumber";
-     repo = "tag-expressions";
-     tag = "v${version}";
--    hash = "sha256-ptDsN6loFXrKT1xeR138kXzA5TbHPH1G7I/25ZD8Nj4=";
-+    hash = "sha256-m6CmRs/Fz2e9GTtHrE3FF8GPK2vs6i37xcI3BM64rlc=";
-   };
- 
-   sourceRoot = "${src.name}/python";
+Sure!

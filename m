@@ -1,45 +1,77 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "DashieTM" <fabio.lenherr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprdock: init at 0.4.3
-Date: Mon, 26 May 2025 18:31:21 +0000
-Message-ID: <411193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprdock: init at 0.4.0
+Date: Mon, 26 May 2025 18:31:22 +0000
+Message-ID: <411193.patch.e954d4611c53@nixpkgs.nixlore.dev>
+In-Reply-To: <411193@nixpkgs.nixlore.dev>
+References: <411193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411193/commits/e954d4611c5324a10969f24b71317a49b5e6c172
 X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for docking with Hyprland or other compositors/wms that allow configuration via terminal commands.
-https://github.com/Xetibo/hyprdock
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprdock/package.nix | 52 ++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprdock/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411193
-base-commit: 06ca2caa63920ed39e1180b6895024adf39a40c7
+diff --git a/pkgs/by-name/hy/hyprdock/package.nix b/pkgs/by-name/hy/hyprdock/package.nix
+new file mode 100644
+index 000000000000..79d8b14cc961
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprdock/package.nix
+@@ -0,0 +1,52 @@
++{
++  cargo,
++  fetchFromGitHub,
++  gtk-layer-shell,
++  gtk3,
++  hyprdock,
++  lib,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  rustc,
++  testers,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "hyprdock";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "Xetibo";
++    repo = "hyprdock";
++    tag = "${version}";
++    hash = "sha256-ZGCzz+2++YxGFaFBV2G2j6MglW/B6+rBrvVy9H/OUJw=";
++  };
++
++  cargoHash = "sha256-LEJXqt/Cb6Bp4Gym2v2yIUjqcbTgxVwR8PqaWJE1sx0=";
++
++  buildInputs = [
++    gtk3
++    gtk-layer-shell
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    cargo
++    rustc
++  ];
++
++  passthru = {
++    tests.version = testers.testVersion { package = hyprdock; };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Docking program for Hyprland with acpid socket";
++    homepage = "https://github.com/Xetibo/hyprdock";
++    changelog = "https://github.com/Xetibo/hyprdock/releases/tag/${version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ dashietm ];
++    mainProgram = "hyprdock";
++    platforms = lib.platforms.linux;
++  };
++}

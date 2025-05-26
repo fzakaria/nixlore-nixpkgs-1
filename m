@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kjs: remove pcre dependency
-Date: Mon, 26 May 2025 08:23:52 +0000
-Message-ID: <411052.c2908938381@nixpkgs.nixlore.dev>
-In-Reply-To: <411052@nixpkgs.nixlore.dev>
-References: <411052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: mark i686-linux cross builds as broken
+Date: Mon, 26 May 2025 08:23:56 +0000
+Message-ID: <410945.r2867661935@nixpkgs.nixlore.dev>
+In-Reply-To: <410945@nixpkgs.nixlore.dev>
+References: <410945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411052#issuecomment-2908938381
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410945#pullrequestreview-2867661935
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-github CI is timing out... Thats painful...
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

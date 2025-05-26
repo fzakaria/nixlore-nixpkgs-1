@@ -1,40 +1,77 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/amdgpu: add overdrive and ppfeaturemask option
-Date: Mon, 26 May 2025 16:11:15 +0000
-Message-ID: <411155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/amdgpu: add overdrive and ppfeaturemask option
+Date: Mon, 26 May 2025 16:11:16 +0000
+Message-ID: <411155.patch.3d56d1020a38@nixpkgs.nixlore.dev>
+In-Reply-To: <411155@nixpkgs.nixlore.dev>
+References: <411155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411155/commits/3d56d1020a3805c77726b0b914873b50e95b71f1
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR moves options from corectrl and tuxclocker module to amdgpu module.
+Taken from corectrl, this move allows other modules to utilise these options, ie. a future LACT module.
+Ideally, this should have been part of hardware.amdgpu module from the very beginning.
 
-This allows other modules to make use of these options, ie, a future LACT module. (https://github.com/NixOS/nixpkgs/pull/338059)
-
-- `programs.corectrl.gpuOverclock.enable` -> `hardware.amdgpu.overdrive.enable`
-- `programs.corectrl.gpuOverclock.ppfeaturemask` -> `hardware.amdgpu.overdrive.ppfeaturemask`
-- `programs.tuxclocker.enableAMD` -> `hardware.amdgpu.overdrive.enable`
-
-## Things done
-
-- Built on platform(s)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ nixos/modules/services/hardware/amdgpu.nix | 35 ++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411155
-base-commit: e2833acefc33729fa390610ed75dc0e9a85995c6
+diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
+index 78f47d858105..4aff9cdd077d 100644
+--- a/nixos/modules/services/hardware/amdgpu.nix
++++ b/nixos/modules/services/hardware/amdgpu.nix
+@@ -16,21 +16,44 @@ in
+       series cards. Note: this removes support for analog video outputs,
+       which is only available in the `radeon` driver
+     '';
++
+     initrd.enable = lib.mkEnableOption ''
+       loading `amdgpu` kernelModule in stage 1.
+       Can fix lower resolution in boot screen during initramfs phase
+     '';
++
++    overdrive = {
++      enable = lib.mkEnableOption ''`amdgpu` overdrive mode for overclocking'';
++
++      ppfeaturemask = lib.mkOption {
++        type = lib.types.str;
++        default = "0xfffd7fff";
++        example = "0xffffffff";
++        description = ''
++          Sets the `amdgpu.ppfeaturemask` kernel option. It can be used to enable the overdrive bit.
++          Default is `0xfffd7fff` as it is less likely to cause flicker issues. Setting it to
++          `0xffffffff` enables all features, but also can be unstable. See
++          [the kernel documentation](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/include/amd_shared.h#n169)
++          for more information.
++        '';
++      };
++    };
++
+     opencl.enable = lib.mkEnableOption ''OpenCL support using ROCM runtime library'';
+     # cfg.amdvlk option is defined in ./amdvlk.nix module
+   };
+ 
+   config = {
+-    boot.kernelParams = lib.optionals cfg.legacySupport.enable [
+-      "amdgpu.si_support=1"
+-      "amdgpu.cik_support=1"
+-      "radeon.si_support=0"
+-      "radeon.cik_support=0"
+-    ];
++    boot.kernelParams =
++      lib.optionals cfg.legacySupport.enable [
++        "amdgpu.si_support=1"
++        "amdgpu.cik_support=1"
++        "radeon.si_support=0"
++        "radeon.cik_support=0"
++      ]
++      ++ lib.optionals cfg.overdrive.enable [
++        "amdgpu.ppfeaturemask=${cfg.overdrive.ppfeaturemask}"
++      ];
+ 
+     boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
+ 

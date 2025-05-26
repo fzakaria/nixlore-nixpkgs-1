@@ -1,77 +1,89 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/amdgpu: add overdrive and ppfeaturemask option
-Date: Mon, 26 May 2025 16:11:16 +0000
-Message-ID: <411155.patch.3d56d1020a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/corectrl: migrate to hardware.amdgpu.overdrive options
+Date: Mon, 26 May 2025 16:11:17 +0000
+Message-ID: <411155.patch.32b6337cea2e@nixpkgs.nixlore.dev>
 In-Reply-To: <411155@nixpkgs.nixlore.dev>
 References: <411155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411155/commits/3d56d1020a3805c77726b0b914873b50e95b71f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411155/commits/32b6337cea2e5597b9b565b7795db6e5c8ed3049
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken from corectrl, this move allows other modules to utilise these options, ie. a future LACT module.
-Ideally, this should have been part of hardware.amdgpu module from the very beginning.
+- `programs.corectrl.gpuOverclock.enable` -> `hardware.amdgpu.overdrive.enable`
+
+- `programs.corectrl.gpuOverclock.ppfeaturemask` -> `hardware.amdgpu.overdrive.ppfeaturemask`
 
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- nixos/modules/services/hardware/amdgpu.nix | 35 ++++++++++++++++++----
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ nixos/modules/hardware/corectrl.nix | 35 +++++++++--------------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/amdgpu.nix b/nixos/modules/services/hardware/amdgpu.nix
-index 78f47d858105..4aff9cdd077d 100644
---- a/nixos/modules/services/hardware/amdgpu.nix
-+++ b/nixos/modules/services/hardware/amdgpu.nix
-@@ -16,21 +16,44 @@ in
-       series cards. Note: this removes support for analog video outputs,
-       which is only available in the `radeon` driver
-     '';
+diff --git a/nixos/modules/hardware/corectrl.nix b/nixos/modules/hardware/corectrl.nix
+index 6e680ddc846e..bbe59d1b5b9d 100644
+--- a/nixos/modules/hardware/corectrl.nix
++++ b/nixos/modules/hardware/corectrl.nix
+@@ -8,13 +8,23 @@ let
+   inherit (lib)
+     mkEnableOption
+     mkIf
+-    mkOption
+     mkPackageOption
+     ;
+ 
+   cfg = config.programs.corectrl;
+ in
+ {
++  imports = [
++    (lib.mkRenamedOptionModule
++      [ "programs" "corectrl" "gpuOverclock" "enable" ]
++      [ "hardware" "amdgpu" "overdrive" "enable" ]
++    )
++    (lib.mkRenamedOptionModule
++      [ "programs" "corectrl" "gpuOverclock" "ppfeaturemask" ]
++      [ "hardware" "amdgpu" "overdrive" "ppfeaturemask" ]
++    )
++  ];
 +
-     initrd.enable = lib.mkEnableOption ''
-       loading `amdgpu` kernelModule in stage 1.
-       Can fix lower resolution in boot screen during initramfs phase
-     '';
-+
-+    overdrive = {
-+      enable = lib.mkEnableOption ''`amdgpu` overdrive mode for overclocking'';
-+
-+      ppfeaturemask = lib.mkOption {
-+        type = lib.types.str;
-+        default = "0xfffd7fff";
-+        example = "0xffffffff";
-+        description = ''
-+          Sets the `amdgpu.ppfeaturemask` kernel option. It can be used to enable the overdrive bit.
-+          Default is `0xfffd7fff` as it is less likely to cause flicker issues. Setting it to
-+          `0xffffffff` enables all features, but also can be unstable. See
-+          [the kernel documentation](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/include/amd_shared.h#n169)
-+          for more information.
-+        '';
-+      };
-+    };
-+
-     opencl.enable = lib.mkEnableOption ''OpenCL support using ROCM runtime library'';
-     # cfg.amdvlk option is defined in ./amdvlk.nix module
+   options.programs.corectrl = {
+     enable = mkEnableOption ''
+       CoreCtrl, a tool to overclock amd graphics cards and processors.
+@@ -24,23 +34,6 @@ in
+     package = mkPackageOption pkgs "corectrl" {
+       extraDescription = "Useful for overriding the configuration options used for the package.";
+     };
+-
+-    gpuOverclock = {
+-      enable = mkEnableOption ''
+-        GPU overclocking
+-      '';
+-      ppfeaturemask = mkOption {
+-        type = lib.types.str;
+-        default = "0xfffd7fff";
+-        example = "0xffffffff";
+-        description = ''
+-          Sets the `amdgpu.ppfeaturemask` kernel option.
+-          In particular, it is used here to set the overdrive bit.
+-          Default is `0xfffd7fff` as it is less likely to cause flicker issues.
+-          Setting it to `0xffffffff` enables all features.
+-        '';
+-      };
+-    };
    };
  
-   config = {
--    boot.kernelParams = lib.optionals cfg.legacySupport.enable [
--      "amdgpu.si_support=1"
--      "amdgpu.cik_support=1"
--      "radeon.si_support=0"
--      "radeon.cik_support=0"
+   config = mkIf cfg.enable {
+@@ -61,12 +54,6 @@ in
+           }
+       });
+     '';
+-
+-    # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/include/amd_shared.h#n169
+-    # The overdrive bit
+-    boot.kernelParams = mkIf cfg.gpuOverclock.enable [
+-      "amdgpu.ppfeaturemask=${cfg.gpuOverclock.ppfeaturemask}"
 -    ];
-+    boot.kernelParams =
-+      lib.optionals cfg.legacySupport.enable [
-+        "amdgpu.si_support=1"
-+        "amdgpu.cik_support=1"
-+        "radeon.si_support=0"
-+        "radeon.cik_support=0"
-+      ]
-+      ++ lib.optionals cfg.overdrive.enable [
-+        "amdgpu.ppfeaturemask=${cfg.overdrive.ppfeaturemask}"
-+      ];
+   };
  
-     boot.initrd.kernelModules = lib.optionals cfg.initrd.enable [ "amdgpu" ];
- 
+   meta.maintainers = with lib.maintainers; [

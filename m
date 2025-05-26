@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bilibili-api-python: 17.1.4 -> 17.2.0
-Date: Mon, 26 May 2025 16:55:48 +0000
-Message-ID: <411171.patch.8b1e36bd4eaf@nixpkgs.nixlore.dev>
-In-Reply-To: <411171@nixpkgs.nixlore.dev>
-References: <411171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
+Date: Mon, 26 May 2025 16:56:34 +0000
+Message-ID: <411158.rc2107655702@nixpkgs.nixlore.dev>
+In-Reply-To: <411158.patch.523818e7ca24@nixpkgs.nixlore.dev>
+References: <411158@nixpkgs.nixlore.dev> <411158.patch.523818e7ca24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411171/commits/8b1e36bd4eaff10cc731c05ae9e13c6758381e0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158#discussion_r2107655702
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bilibili-api-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ya/yazi/plugins/gitui/default.nix b/pkgs/by-name/ya/yazi/plugins/gitui/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Plugin for Yazi to manage git repos with gitui";
+> +    homepage = "https://github.com/gclarkjr5/gitui.yazi";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.felipe-9 ];
 
-diff --git a/pkgs/development/python-modules/bilibili-api-python/default.nix b/pkgs/development/python-modules/bilibili-api-python/default.nix
-index 1f524dab9ce5..91db287eb3e9 100644
---- a/pkgs/development/python-modules/bilibili-api-python/default.nix
-+++ b/pkgs/development/python-modules/bilibili-api-python/default.nix
-@@ -24,13 +24,13 @@
- }:
- buildPythonPackage rec {
-   pname = "bilibili-api-python";
--  version = "17.1.4";
-+  version = "17.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "bilibili_api_python";
-     inherit version;
--    hash = "sha256-Wmfrf4rJzKk088ZoWNmoR9mI9NjLKJGjo5QYDWzwuVA=";
-+    hash = "sha256-WzNuoVpl2ZDkuGgfWm3surJJyRVdYDUf+MqF5jUil/s=";
-   };
- 
-   # The upstream uses requirements.txt, which overly strict version constraints.
+```suggestion
+    maintainers = with lib.maintainers;  [ felipe-9 ];
+```

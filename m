@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/security: add landlock, yama, and bpf defaults
-Date: Mon, 26 May 2025 06:13:34 +0000
-Message-ID: <410523.merged.1748240014@nixpkgs.nixlore.dev>
-In-Reply-To: <410523@nixpkgs.nixlore.dev>
-References: <410523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos-rebuild-ng: handle subflakes correctly
+Date: Mon, 26 May 2025 06:24:03 +0000
+Message-ID: <410528.r2867390271@nixpkgs.nixlore.dev>
+In-Reply-To: <410528@nixpkgs.nixlore.dev>
+References: <410528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410523
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410528#pullrequestreview-2867390271
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4d0c8dc19e123bdbb1d4fe086f0181763484e26f.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

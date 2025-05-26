@@ -1,20 +1,15 @@
-From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.9 -> 1.14.10
-Date: Mon, 26 May 2025 16:32:00 +0000
-Message-ID: <406795.c2910230469@nixpkgs.nixlore.dev>
-In-Reply-To: <406795@nixpkgs.nixlore.dev>
-References: <406795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_11_0.autoAddCudaCompatRunpath.libcudaPath: fix the eval
+Date: Mon, 26 May 2025 16:32:13 +0000
+Message-ID: <406668.c2910230830@nixpkgs.nixlore.dev>
+In-Reply-To: <406668@nixpkgs.nixlore.dev>
+References: <406668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406795#issuecomment-2910230469
-X-GitHub-Login: ProjectInitiative
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406668#issuecomment-2910230830
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/405908
-
-Still seeing the permission denied issues while building evdi-1.14.9. 
-Just tried evdi-1.14.10 on a kernel 6.14.8 build, same issues.
-
-Edit: fixed kernel typo
+You change fixes eval for me as well. Dropped my patch.

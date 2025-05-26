@@ -1,32 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Mon, 26 May 2025 05:11:05 +0000
-Message-ID: <406611.rc2106522142@nixpkgs.nixlore.dev>
-In-Reply-To: <406611.patch.0b9728c853a3@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev> <406611.patch.0b9728c853a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Mon, 26 May 2025 06:28:04 +0000
+Message-ID: <406825.c2908695215@nixpkgs.nixlore.dev>
+In-Reply-To: <406825@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2106522142
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2908695215
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    install -m644 -t $udev/lib/udev/rules.d $src/heimdall/60-heimdall.rules
-> +  '';
-> +
-> +  postFixup = lib.optional enableGUI ''
-> +    # heimdall cli looked up from PATH by gui
-> +    wrapProgram $out/bin/heimdall-frontend \
-> +      --prefix PATH : $out/bin
-> +  '';
+> Does that work if the problem is that the existence of attribute paths in some way depends on the value of `pkgs.path`? (If the actual release checks don’t catch this then I suppose it’s fine, though. But IIRC they do?)
 
-```suggestion
-  # heimdall cli looked up from PATH by gui
-  preFixup = lib.optional enableGUI ''
-    qtWrapperArgs+=(--prefix PATH : "$out/bin")
-  '';
-```
+Interesting. Correct - this would not be caught. Attrpath generation takes ~ 20-30s per system. Thus, doing this with both paths for all systems in sequence would take max 4 mins. I'd say we could run this as a separate job, independent of everything else. This would make it easy to only run this in the merge queue later, which should be enough for what is probably very much an edge case.

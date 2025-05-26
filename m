@@ -1,32 +1,27 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uudeview: 0.5.20 -> 0.5.20-unstable-2025-03-20, update repo, fixes build
-Date: Mon, 26 May 2025 11:42:46 +0000
-Message-ID: <411084.r2868150074@nixpkgs.nixlore.dev>
-In-Reply-To: <411084@nixpkgs.nixlore.dev>
-References: <411084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.itables: init at 2.4.0
+Date: Mon, 26 May 2025 11:48:14 +0000
+Message-ID: <411065.rc2107163703@nixpkgs.nixlore.dev>
+In-Reply-To: <411065.rc2107151402@nixpkgs.nixlore.dev>
+References: <411065@nixpkgs.nixlore.dev> <411065.rc2107151402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411084#pullrequestreview-2868150074
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411065#discussion_r2107163703
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/itables/default.nix b/pkgs/development/python-modules/itables/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  env.HATCH_BUILD_NO_HOOKS = true;
+> +
+> +  # The pyproject.toml shipped with the sources doesn't install anything,
+> +  # as the paths in the pypi tarball are not the same as in the repo checkout.
+> +  # We exclude itables_for_dash here, as it's missing the .dist-info dir
+> +  # plumbing to be discoverable, and should be its own package anyways.
+> +  postInstall = ''
+> +    cp -R itables itables_for_dash $out/${python.sitePackages}/
 
-LGTM, compiled and tested on NixOS. I've also confirmed that http://www.fpx.de/fp/Software/UUDeview/ points to the new upstream repository.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411084`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uudeview
-
-Reviewed-by: Erethon <Erethon@users.noreply.github.com>
+Then I'd need to explicitly list all files, no? Don't see how that'd be beneficial?

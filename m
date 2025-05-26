@@ -1,19 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_OWNERS:_add_more_standard_environment=E2=80=93r?= =?utf-8?q?elated_libraries?=
-Date: Mon, 26 May 2025 16:06:05 +0000
-Message-ID: <410455.r2868832430@nixpkgs.nixlore.dev>
-In-Reply-To: <410455@nixpkgs.nixlore.dev>
-References: <410455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-02-23 -> 0-unstable-2025-05-18
+Date: Mon, 26 May 2025 16:18:31 +0000
+Message-ID: <410310.r2868849790@nixpkgs.nixlore.dev>
+In-Reply-To: <410310@nixpkgs.nixlore.dev>
+References: <410310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410455#pullrequestreview-2868832430
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410310#pullrequestreview-2868849790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Seems fine for me. I would appreciate any help there ❤️
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

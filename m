@@ -1,24 +1,19 @@
-From: "GsakuL" <GsakuL@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: render/ui problems with Librewolf
-Date: Mon, 26 May 2025 08:48:41 +0000
-Message-ID: <408400.c2908992144@nixpkgs.nixlore.dev>
-In-Reply-To: <408400@nixpkgs.nixlore.dev>
-References: <408400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-annex-utils: drop
+Date: Mon, 26 May 2025 10:48:53 +0000
+Message-ID: <408375.c2909290027@nixpkgs.nixlore.dev>
+In-Reply-To: <408375@nixpkgs.nixlore.dev>
+References: <408375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408400#issuecomment-2908992144
-X-GitHub-Login: GsakuL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408375#issuecomment-2909290027
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using firefox instead of librewolf (in https://github.com/GsakuL/mynix/blob/main/modules/home/programs/firefox/default.nix ) (also clen/new default profile) works without problems
+This package has been effectively broken for months; it was a reasonable assumption that it is unmaintained.
 
-```txt
-> librewolf --full-version
-Mozilla LibreWolf 138.0.4-1 20250517143237 20250517143237 
+The other thing is that the upstream appears to be gone, so even if it was maintained it probably shouldn't be in nixpkgs.
 
-~ 
-> firefox --full-version  
-Mozilla Firefox 138.0.4 20250517143237 20250517143237 
-```
+If you can find an alive upstream and make it build again, you're very much welcome to revert this/add it back!

@@ -1,27 +1,27 @@
-From: "ndrwstn" <ndrwstn@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.35.0
-Date: Mon, 26 May 2025 02:45:55 +0000
-Message-ID: <410675.rc2106425870@nixpkgs.nixlore.dev>
-In-Reply-To: <410675.rc2106273238@nixpkgs.nixlore.dev>
-References: <410675@nixpkgs.nixlore.dev> <410675.rc2106273238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.156 -> 2.173
+Date: Mon, 26 May 2025 02:46:12 +0000
+Message-ID: <410633.c2908359498@nixpkgs.nixlore.dev>
+In-Reply-To: <410633@nixpkgs.nixlore.dev>
+References: <410633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675#discussion_r2106425870
-X-GitHub-Login: ndrwstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410633#issuecomment-2908359498
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-> @@ -100,6 +68,18 @@ buildGoModule rec {
-> [...]
-> +      makeDesktopItem \
-> +        --name "GURPS Character Sheet" \
-> +        --exec "gcs" \
-> +        --comment "${meta.description}" \
-> +        --desktop-file $out/share/applications/gcs.desktop \
-> +        --categories "Game;Roleplaying;"
-> +    ''}
-> +
+## `nixpkgs-review` result
 
-I believe I reverted the changes you didn't like. Let me know if I missed anything.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410633`
+Commit: `eec6f82321bf3b664bcb93b9a25448efefc0ceb9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper

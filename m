@@ -1,17 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: 0.11.8 -> 0.12.2
-Date: Mon, 26 May 2025 20:16:59 +0000
-Message-ID: <409178.r2869116995@nixpkgs.nixlore.dev>
-In-Reply-To: <409178@nixpkgs.nixlore.dev>
-References: <409178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jazz2: 3.2.0 -> 3.3.0
+Date: Mon, 26 May 2025 20:25:17 +0000
+Message-ID: <409133.c2910581726@nixpkgs.nixlore.dev>
+In-Reply-To: <409133@nixpkgs.nixlore.dev>
+References: <409133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409178#pullrequestreview-2869116995
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409133#issuecomment-2910581726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5508

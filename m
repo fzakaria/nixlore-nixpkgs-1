@@ -1,31 +1,41 @@
-From: "h4rl" <h4rldev@proton.me>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ja2-stracciatella: mark as broken
-Date: Mon, 26 May 2025 09:50:42 +0000
-Message-ID: <411069.patch.f29a5f158bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <411069@nixpkgs.nixlore.dev>
-References: <411069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: migrate to PCRE2
+Date: Mon, 26 May 2025 09:51:38 +0000
+Message-ID: <411070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069/commits/f29a5f158bbc56a2f84ed13a352c8a2316d3f7b8
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411070
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/ja2-stracciatella/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fixes #411056
 
-diff --git a/pkgs/by-name/ja/ja2-stracciatella/package.nix b/pkgs/by-name/ja/ja2-stracciatella/package.nix
-index 3fb6f4dea863..5ced41656169 100644
---- a/pkgs/by-name/ja/ja2-stracciatella/package.nix
-+++ b/pkgs/by-name/ja/ja2-stracciatella/package.nix
-@@ -101,6 +101,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
-+    # Fails to build on x86_64-linux as of 2025-03-16 and potentially earlier
-+    broken = true;
-     description = "Jagged Alliance 2, with community fixes";
-     license = "SFI Source Code license agreement";
-     homepage = "https://ja2-stracciatella.github.io/";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: but no manual testing done
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411070
+base-commit: 1623891d1cc825a54ffbbccf1cee379f4dc601e5

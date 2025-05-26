@@ -1,33 +1,20 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.117.1 -> 1.118.0
-Date: Mon, 26 May 2025 20:03:46 +0000
-Message-ID: <411225.patch.c74fb2058ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <411225@nixpkgs.nixlore.dev>
-References: <411225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] Revert "stalwart-mail: use system jemalloc"
+Date: Mon, 26 May 2025 20:04:03 +0000
+Message-ID: <411226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411225/commits/c74fb2058ffb365e61b053dc42534bab8aba679d
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.118.0
-Changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.117.1...v1.118.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #411201.
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 2cb333913c17..5de81b3498a0 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.117.1";
-+  version = "1.118.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411226
+base-commit: c76f4dca3690916d2675502ea5ae059c37a73a4e

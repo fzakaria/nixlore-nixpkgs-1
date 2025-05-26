@@ -1,16 +1,17 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gh-nvim: init at 2025-01-21
-Date: Mon, 26 May 2025 20:41:59 +0000
-Message-ID: <411200.c2910600457@nixpkgs.nixlore.dev>
-In-Reply-To: <411200@nixpkgs.nixlore.dev>
-References: <411200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] labelImg: add missing distutils runtime dependency
+Date: Mon, 26 May 2025 20:46:23 +0000
+Message-ID: <411128.r2869141892@nixpkgs.nixlore.dev>
+In-Reply-To: <411128@nixpkgs.nixlore.dev>
+References: <411128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411200#issuecomment-2910600457
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411128#pullrequestreview-2869141892
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for another review :D 
-applied the changes.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

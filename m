@@ -1,15 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-client: 0-unstable-2025-02-02 -> 0-unstable-2024-11-04
-Date: Mon, 26 May 2025 13:35:09 +0000
-Message-ID: <411017.c2909785974@nixpkgs.nixlore.dev>
-In-Reply-To: <411017@nixpkgs.nixlore.dev>
-References: <411017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.16.1 -> 2.16.2
+Date: Mon, 26 May 2025 13:38:03 +0000
+Message-ID: <410648.r2868493734@nixpkgs.nixlore.dev>
+In-Reply-To: <410648@nixpkgs.nixlore.dev>
+References: <410648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411017#issuecomment-2909785974
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410648#pullrequestreview-2868493734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the version numbers, this seems to be a downgrade.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

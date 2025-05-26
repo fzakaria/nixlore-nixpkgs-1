@@ -1,50 +1,59 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-jump: init at 0.3.1
-Date: Mon, 26 May 2025 20:21:25 +0000
-Message-ID: <411231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-jump: init at 0.3.1
+Date: Mon, 26 May 2025 20:21:26 +0000
+Message-ID: <411231.patch.f0bef342fb99@nixpkgs.nixlore.dev>
+In-Reply-To: <411231@nixpkgs.nixlore.dev>
+References: <411231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411231/commits/f0bef342fb99aa347f02241ddaff862da7d1ff6a
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #407733
-
-This is my first time packaging a node application. I appreciate pointers when I did something wrong.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/git-jump/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-jump/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411231
-base-commit: bd10a42cad2a1c2b9e3570d8a10f3772f036007f
+diff --git a/pkgs/by-name/gi/git-jump/package.nix b/pkgs/by-name/gi/git-jump/package.nix
+new file mode 100644
+index 000000000000..f62d865f8573
+--- /dev/null
++++ b/pkgs/by-name/gi/git-jump/package.nix
+@@ -0,0 +1,34 @@
++{
++  fetchFromGitHub,
++  lib,
++  buildNpmPackage,
++}:
++buildNpmPackage (finalAttrs: {
++  pname = "git-jump";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "mykolaharmash";
++    repo = "git-jump";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0jX7IiYWLgzjZDEc4lXylqkHqawgnOKI4I9ShzlC+8U=";
++  };
++
++  npmDepsHash = "sha256-9f3Ws2V6li+u6qVMD3J6IHSNvG5TGvj0XfAZArgIi1w=";
++
++  postInstall = ''
++    installManPage git-jump.1
++  '';
++
++  preFixup = ''
++    rm $out/lib/node_modules/git-jump/node_modules/.bin/{tsc,tsserver}
++  '';
++
++  meta = {
++    description = "Improved navigation between Git branches";
++    homepage = "https://github.com/mykolaharmash/git-jump";
++    license = lib.licenses.mit;
++    mainProgram = "git-jump";
++    maintainers = with lib.maintainers; [ juliusfreudenberger ];
++  };
++})

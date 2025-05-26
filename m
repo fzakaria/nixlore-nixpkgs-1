@@ -1,15 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 2025.122.141614 -> 2025.525.33445
-Date: Mon, 26 May 2025 15:27:38 +0000
-Message-ID: <410950.closed.1748273258@nixpkgs.nixlore.dev>
-In-Reply-To: <410950@nixpkgs.nixlore.dev>
-References: <410950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ucsmsdk: 0.9.21 -> 0.9.22
+Date: Mon, 26 May 2025 15:33:42 +0000
+Message-ID: <410566.r2868780880@nixpkgs.nixlore.dev>
+In-Reply-To: <410566@nixpkgs.nixlore.dev>
+References: <410566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410950
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410566#pullrequestreview-2868780880
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

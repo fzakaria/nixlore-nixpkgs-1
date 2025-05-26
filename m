@@ -1,15 +1,15 @@
-From: "gerrydoro" <gerrydoro@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvscode-server: 1.88.1 -> 1.99.3
-Date: Mon, 26 May 2025 10:04:38 +0000
-Message-ID: <410777.c2909157079@nixpkgs.nixlore.dev>
-In-Reply-To: <410777@nixpkgs.nixlore.dev>
-References: <410777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: 5.5.0 -> 5.5.1
+Date: Mon, 26 May 2025 10:32:30 +0000
+Message-ID: <410938.c2909240477@nixpkgs.nixlore.dev>
+In-Reply-To: <410938@nixpkgs.nixlore.dev>
+References: <410938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410777#issuecomment-2909157079
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410938#issuecomment-2909240477
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear @bendlas, I would like to apologize for the mistake I made. It won't happen again.
+ccextractor is also broken for me locally, but hydra seems to be able to built it? Anyway #411079 should fix it.

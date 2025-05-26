@@ -1,23 +1,15 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Mon, 26 May 2025 02:15:19 +0000
-Message-ID: <385143.rc2106407099@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.rc2106245761@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.rc2106245761@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 03:01:08 +0000
+Message-ID: <385143.c2908378305@nixpkgs.nixlore.dev>
+In-Reply-To: <385143@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2106407099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2908378305
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -45,7 +117,7 @@ in
->          example = "github:kloenk/nix";
->          description = ''
->            The Flake URI of the NixOS configuration to build.
-> -          Disables the option {option}`system.autoUpgrade.channel`.
-> +          Disables the option [{option}`system.autoUpgrade.channel`](#opt-system.autoUpgrade.channel).
-
-Thanks. I misunderstood this part.
+I'll remove my blocking review, as I think the code accomplishes the goal of this PR well enough. That said, I do hope that before it's merged we'll find a better way to come to a consensus than hoping the right people come by and vote with thumbs.

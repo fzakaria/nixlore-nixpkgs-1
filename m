@@ -1,81 +1,15 @@
-From: "valentinegb" <valentinegb@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: obs-studio: not available on darwin platform
-Date: Mon, 26 May 2025 18:19:12 +0000
-Message-ID: <411190@nixpkgs.nixlore.dev>
+Subject: Re: stalwart-mail: malloc errors
+Date: Mon, 26 May 2025 18:19:51 +0000
+Message-ID: <411146.c2910399385@nixpkgs.nixlore.dev>
+In-Reply-To: <411146@nixpkgs.nixlore.dev>
+References: <411146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411190
-X-GitHub-Login: valentinegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411146#issuecomment-2910399385
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Describe the bug
-
-Despite OBS Studio being available for macOS, the obs-studio package does not support the darwin platform.
-
-### Steps to reproduce
-
-1. Attempt to build obs-studio on darwin.
-2. Package is not available.
-
-### Expected behaviour
-
-The obs-studio package should be available on darwin.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.5.0, macOS 15.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/09q0r07mzn6w8ja19j0xc2bry7ikscwi-source`
-
-### Are you using nix-darwin?
-
-No, I am not using nix-darwin.
-
-### Notify maintainers
-
-@jb55
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/411190
+Thanks @TuxCoder for reporting the issue. Could you try what happens if you replace rust-jemalloc-sys with rust-jemalloc-sys-unprefixed?

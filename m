@@ -1,74 +1,52 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_pre-commit:_4.0.1_=E2=86=92_4.2.0?=
-Date: Mon, 26 May 2025 13:29:12 +0000
-Message-ID: <411111.patch.c1afaee9edfe@nixpkgs.nixlore.dev>
-In-Reply-To: <411111@nixpkgs.nixlore.dev>
-References: <411111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.meep: cleanup
+Date: Mon, 26 May 2025 13:35:17 +0000
+Message-ID: <411112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411111/commits/c1afaee9edfeada46e3e8c5a2b2aa586860d4cf2
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411112
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: <https://github.com/pre-commit/pre-commit/releases/tag/v4.2.0>
----
- pkgs/by-name/pr/pre-commit/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+See https://github.com/NixOS/nixpkgs/pull/410577#pullrequestreview-2866706340
 
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 5bee2ddd0c3e..1e0791e70f16 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -11,6 +11,7 @@
-   nodejs,
-   perl,
-   cabal-install,
-+  julia,
-   pre-commit,
- }:
- 
-@@ -20,7 +21,7 @@ let
- in
- buildPythonApplication rec {
-   pname = "pre-commit";
--  version = "4.0.1";
-+  version = "4.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +30,7 @@ buildPythonApplication rec {
-     owner = "pre-commit";
-     repo = "pre-commit";
-     tag = "v${version}";
--    hash = "sha256-qMNnzAxJOS7mabHmGYZ/VkDrpaZbqTJyETSCxq/OrGQ=";
-+    hash = "sha256-rUhI9NaxyRfLu/mfLwd5B0ybSnlAQV2Urx6+fef0sGM=";
-   };
- 
-   patches = [
-@@ -60,6 +61,7 @@ buildPythonApplication rec {
-       pytestCheckHook
-       re-assert
-       cabal-install
-+      julia
-     ]
-     ++ lib.optionals (!i686Linux) [
-       # coursier can be moved back to the main nativeCheckInputs list once we’re able to bootstrap a
-@@ -135,6 +137,7 @@ buildPythonApplication rec {
-       "test_additional_node_dependencies_installed"
-       "test_additional_rust_cli_dependencies_installed"
-       "test_additional_rust_lib_dependencies_installed"
-+      "test_automatic_toolchain_switching"
-       "test_coursier_hook"
-       "test_coursier_hook_additional_dependencies"
-       "test_dart"
-@@ -150,6 +153,8 @@ buildPythonApplication rec {
-       "test_language_version_with_rustup"
-       "test_installs_rust_missing_rustup"
-       "test_installs_without_links_outside_env"
-+      "test_julia_hook"
-+      "test_julia_repo_local"
-       "test_local_golang_additional_deps"
-       "test_lua"
-       "test_lua_additional_dependencies"
+- move python dependencies into `dependencies`
+- add `distutils` to dependencies instead of patching them in
+- use `python.interpreter` directly
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411112
+base-commit: f1007ed9a8e0afaea5a9e965593c8ae5c31d0396

@@ -1,15 +1,19 @@
-From: "penalty1083" <penalty1083@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
-Date: Mon, 26 May 2025 07:38:33 +0000
-Message-ID: <398813.c2908852984@nixpkgs.nixlore.dev>
-In-Reply-To: <398813@nixpkgs.nixlore.dev>
-References: <398813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlite: 3.48.0 -> 3.50.1
+Date: Mon, 26 May 2025 14:01:33 +0000
+Message-ID: <398702.c2909859993@nixpkgs.nixlore.dev>
+In-Reply-To: <398702@nixpkgs.nixlore.dev>
+References: <398702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#issuecomment-2908852984
-X-GitHub-Login: penalty1083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398702#issuecomment-2909859993
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh this time it takes so long to get this merged. @Aleksanaa Would you like to have a look and merge this? Thanks!
+https://nvd.nist.gov/vuln/detail/CVE-2025-29087
+and
+https://nvd.nist.gov/vuln/detail/CVE-2025-3277
+
+So this should be updated and backported

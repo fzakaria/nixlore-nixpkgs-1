@@ -1,15 +1,15 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: allow specifying multiple databases in ensureDBOwnership
-Date: Sat, 24 May 2025 12:43:37 +0000
-Message-ID: <287788.closed.1748090617@nixpkgs.nixlore.dev>
-In-Reply-To: <287788@nixpkgs.nixlore.dev>
-References: <287788@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.hypothesis` build failure on x86_64-linux as of `a971794a`
+Date: Mon, 26 May 2025 10:55:44 +0000
+Message-ID: <287911.c2909309373@nixpkgs.nixlore.dev>
+In-Reply-To: <287911@nixpkgs.nixlore.dev>
+References: <287911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788
-X-GitHub-Login: icewind1991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287911#issuecomment-2909309373
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed by https://github.com/NixOS/nixpkgs/pull/396831

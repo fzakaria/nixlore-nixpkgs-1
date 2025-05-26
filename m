@@ -1,52 +1,36 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: revert addition of `--enable-wayland-ime`
-Date: Mon, 26 May 2025 12:50:58 +0000
-Message-ID: <411104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: revert addition of `--enable-wayland-ime`
+Date: Mon, 26 May 2025 12:50:59 +0000
+Message-ID: <411104.patch.838dcf195928@nixpkgs.nixlore.dev>
+In-Reply-To: <411104@nixpkgs.nixlore.dev>
+References: <411104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411104/commits/838dcf19592843529278158f95801b87142573a7
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #358620 Joplin immediately crashes:
+Resolves crash:
 
-> ![An error occurred: Unknown flag: --enable-wayland-ime=true](https://github.com/user-attachments/assets/f5fb0576-fb48-43f6-b072-43cde3a5977d)
->
-> [`joplin_crash_dump_20250526T123057.json`](https://github.com/user-attachments/files/20441327/joplin_crash_dump_20250526T123057.json)
+    Unknown flag: --enable-wayland-ime=true
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Partially reverts #358620
 ---
+ pkgs/by-name/jo/joplin-desktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411104
-base-commit: 602ce090462de74607bec3e7e54aba641d20b7de
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index b7481d859cb0..65415a7751b4 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -60,7 +60,7 @@ let
+ 
+     extraInstallCommands = ''
+       wrapProgram $out/bin/joplin-desktop \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
+       install -Dm644 ${appimageContents}/joplin.desktop $out/share/applications/joplin.desktop
+       install -Dm644 ${appimageContents}/joplin.png $out/share/pixmaps/joplin.png
+       substituteInPlace $out/share/applications/joplin.desktop \

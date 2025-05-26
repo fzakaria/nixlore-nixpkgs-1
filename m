@@ -1,15 +1,26 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: init at 2.20.1
-Date: Mon, 26 May 2025 16:31:30 +0000
-Message-ID: <409814.merged.1748277090@nixpkgs.nixlore.dev>
-In-Reply-To: <409814@nixpkgs.nixlore.dev>
-References: <409814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.0 -> 1.20.3
+Date: Mon, 26 May 2025 16:41:47 +0000
+Message-ID: <409904.rc2107643025@nixpkgs.nixlore.dev>
+In-Reply-To: <409904.rc2107417446@nixpkgs.nixlore.dev>
+References: <409904@nixpkgs.nixlore.dev> <409904.rc2107417446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409814
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409904#discussion_r2107643025
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85d1fb67f9543212c791aee30b5b4470489d4542.
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+> @@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      owner = "flatpak";
+>      repo = "xdg-desktop-portal";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-FHMa8fTr8qNEM5WptuMjMs/XOsvmFxi8pDaCrwJ3/ww=";
+> +    hash = "sha256-ntTGEsk8GlXkp3i9RtF+T7jqnNdL2GVbu05d68WVTYc=";
+>    };
+>  
+>    patches = [
+
+That could probably be replaced with `environment.pathsToLink = [ "share/xdg-desktop-portal/portals" ]`.

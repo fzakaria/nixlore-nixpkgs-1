@@ -1,32 +1,20 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-appservice-discord: update meta.homepage
-Date: Mon, 26 May 2025 03:05:57 +0000
-Message-ID: <410989.patch.181feb4e1670@nixpkgs.nixlore.dev>
-In-Reply-To: <410989@nixpkgs.nixlore.dev>
-References: <410989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos.tests.pam-file-contents: fix build failure
+Date: Mon, 26 May 2025 03:06:26 +0000
+Message-ID: <410990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410989/commits/181feb4e16707e955648b805fb77019665d21300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410990
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41a2f2ad56fc94f33fa30eb1206620e67ad88ad3)
----
- pkgs/by-name/ma/matrix-appservice-discord/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408952.
 
-diff --git a/pkgs/by-name/ma/matrix-appservice-discord/package.nix b/pkgs/by-name/ma/matrix-appservice-discord/package.nix
-index d80e578bf0a1..bd8f6d9c5db4 100644
---- a/pkgs/by-name/ma/matrix-appservice-discord/package.nix
-+++ b/pkgs/by-name/ma/matrix-appservice-discord/package.nix
-@@ -103,7 +103,7 @@ mkYarnPackage rec {
- 
-   meta = {
-     description = "Bridge between Matrix and Discord";
--    homepage = "https://github.com/Half-Shot/matrix-appservice-discord";
-+    homepage = "https://github.com/matrix-org/matrix-appservice-discord";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ euxane ];
-     platforms = lib.platforms.linux;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410990
+base-commit: 7293bffe9fc2e59b3458180a576986c9fbdd5e30

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "am-on" <am-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: 1.2.44 -> 1.2.45
-Date: Mon, 26 May 2025 07:50:26 +0000
-Message-ID: <409236.c2908887590@nixpkgs.nixlore.dev>
-In-Reply-To: <409236@nixpkgs.nixlore.dev>
-References: <409236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
+Date: Mon, 26 May 2025 08:13:25 +0000
+Message-ID: <409458.rc2106800296@nixpkgs.nixlore.dev>
+In-Reply-To: <409458.rc2103110649@nixpkgs.nixlore.dev>
+References: <409458@nixpkgs.nixlore.dev> <409458.rc2103110649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409236#issuecomment-2908887590
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#discussion_r2106800296
+X-GitHub-Login: am-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/wo/wordfence-cli/package.nix b/pkgs/by-name/wo/wordfence-cli/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +          }
+> +          ''
+> +            wordfence --version | grep -F "Vectorscan Supported: Yes"
+> +            touch $out
+> +          '';
+> +    };
+> +
+> +    meta = with lib; {
+
+Removed

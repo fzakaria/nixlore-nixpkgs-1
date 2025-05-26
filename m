@@ -1,68 +1,45 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "DashieTM" <DashieTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iperf3: 3.18 -> 3.19
-Date: Mon, 26 May 2025 18:29:10 +0000
-Message-ID: <411192.patch.fd0d18101df1@nixpkgs.nixlore.dev>
-In-Reply-To: <411192@nixpkgs.nixlore.dev>
-References: <411192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprdock: init at 0.4.3
+Date: Mon, 26 May 2025 18:31:21 +0000
+Message-ID: <411193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411192/commits/fd0d18101df1032bdafb9d0afbcd72459e842b81
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411193
+X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0b02bea3d9a340c1df3a7c80ab79b6ab9f23c48)
----
- pkgs/tools/networking/iperf/3.nix | 28 +++++++++-------------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
+Tool for docking with Hyprland or other compositors/wms that allow configuration via terminal commands.
+https://github.com/Xetibo/hyprdock
 
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-index ba0b473a24cc..a40da0378205 100644
---- a/pkgs/tools/networking/iperf/3.nix
-+++ b/pkgs/tools/networking/iperf/3.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iperf";
--  version = "3.18";
-+  version = "3.19";
- 
-   src = fetchurl {
-     url = "https://downloads.es.net/pub/iperf/iperf-${version}.tar.gz";
--    hash = "sha256-wGGBdVFDMedmUiUA4gyUv7KTtEJOsn1yB/tCe4jSC6s=";
-+    hash = "sha256-BAFh2hVV7HQRqdgRkQSYMO83cX1CmpTubPCEJhjg4pw=";
-   };
- 
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isLinux [ lksctp-tools ];
-@@ -24,23 +24,13 @@ stdenv.mkDerivation rec {
-     "man"
-   ];
- 
--  patches =
--    [
--      # Patch to exit with 0 on SIGTERM, i.e. stop service cleanly under
--      # systemd. Will be part of the next release.
--      (fetchpatch {
--        url = "https://github.com/esnet/iperf/commit/4bab9bc39d08069976c519868fefa11c35f6c3f0.patch";
--        name = "exit-with-0-on-sigterm.patch";
--        hash = "sha256-klW5UzPckJuZ/1Lx0hXJkGK+NyaqSn5AndBT4P+uajw=";
--      })
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isMusl [
--      (fetchpatch {
--        url = "https://git.alpinelinux.org/aports/plain/main/iperf3/remove-pg-flags.patch?id=7f979fc51ae31d5c695d8481ba84a4afc5080efb";
--        name = "remove-pg-flags.patch";
--        sha256 = "0z3zsmf7ln08rg1mmzl8s8jm5gp8x62f5cxiqcmi8dcs2nsxwgbi";
--      })
--    ];
-+  patches = lib.optionals stdenv.hostPlatform.isMusl [
-+    (fetchpatch {
-+      url = "https://git.alpinelinux.org/aports/plain/main/iperf3/remove-pg-flags.patch?id=7f979fc51ae31d5c695d8481ba84a4afc5080efb";
-+      name = "remove-pg-flags.patch";
-+      sha256 = "0z3zsmf7ln08rg1mmzl8s8jm5gp8x62f5cxiqcmi8dcs2nsxwgbi";
-+    })
-+  ];
- 
-   postInstall = ''
-     ln -s $out/bin/iperf3 $out/bin/iperf
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411193
+base-commit: 06ca2caa63920ed39e1180b6895024adf39a40c7

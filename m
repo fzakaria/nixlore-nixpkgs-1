@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: init at 0.51.0-rc.0
-Date: Mon, 26 May 2025 21:35:06 +0000
-Message-ID: <409779.merged.1748295306@nixpkgs.nixlore.dev>
-In-Reply-To: <409779@nixpkgs.nixlore.dev>
-References: <409779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailscale: 1.82.5 -> 1.84.0
+Date: Mon, 26 May 2025 23:19:27 +0000
+Message-ID: <409723.r2869232870@nixpkgs.nixlore.dev>
+In-Reply-To: <409723@nixpkgs.nixlore.dev>
+References: <409723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409779
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409723#pullrequestreview-2869232870
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b0eafc951d779ed014ef3a17254a717d2dae5b5.
+Approved.
+
+Reviewed-by: R1kaB3rN <R1kaB3rN@users.noreply.github.com>

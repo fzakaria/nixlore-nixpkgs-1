@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sish: 2.18.0 -> 2.19.0
+Subject: Re: [PATCH 0/1] stellarsolver: 2.6 -> 2.7
 Date: Mon, 26 May 2025 12:30:26 +0000
-Message-ID: <410693.c2909581312@nixpkgs.nixlore.dev>
-In-Reply-To: <410693@nixpkgs.nixlore.dev>
-References: <410693@nixpkgs.nixlore.dev>
+Message-ID: <410696.c2909581310@nixpkgs.nixlore.dev>
+In-Reply-To: <410696@nixpkgs.nixlore.dev>
+References: <410696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410693#issuecomment-2909581312
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410696#issuecomment-2909581310
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@matthiasbeyer merge not permitted (#305350): 
+CommitterPR: pr author is not committer
+R-Ryantm Maintainer merge: matthiasbeyer is not a package maintainer, valid maintainers are: hjones2199, returntoreality

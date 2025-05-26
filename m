@@ -1,17 +1,19 @@
-From: "am-on" <am-on@users.noreply.github.com>
+From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
-Date: Mon, 26 May 2025 08:17:25 +0000
-Message-ID: <409458.c2908927290@nixpkgs.nixlore.dev>
-In-Reply-To: <409458@nixpkgs.nixlore.dev>
-References: <409458@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
+Date: Mon, 26 May 2025 09:47:24 +0000
+Message-ID: <409441.c2909104859@nixpkgs.nixlore.dev>
+In-Reply-To: <409441@nixpkgs.nixlore.dev>
+References: <409441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#issuecomment-2908927290
-X-GitHub-Login: am-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2909104859
+X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth I implemented your suggestions. 
+> Do you see `full` in the output of `echo $RUST_BACKTRACE`? If not, can you try adding it via `environment.variables.RUST_BACKTRACE = "full";`?
 
-The `Eval / Outpaths` tests are failing at the moment due to some GitHub issue (all PRs not just this one).
+This actually worked!
+
+[wgpu_core.log](https://github.com/user-attachments/files/20439146/wgpu_core.log)

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.192 -> 0.193
-Date: Mon, 26 May 2025 21:20:56 +0000
-Message-ID: <402441.c2910645976@nixpkgs.nixlore.dev>
-In-Reply-To: <402441@nixpkgs.nixlore.dev>
-References: <402441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: 6.0.1 -> 7.0.1
+Date: Mon, 26 May 2025 23:41:58 +0000
+Message-ID: <402444.c2910771915@nixpkgs.nixlore.dev>
+In-Reply-To: <402444@nixpkgs.nixlore.dev>
+References: <402444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402441#issuecomment-2910645976
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402444#issuecomment-2910771915
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5509
+@centromere, all the ones I skipped are those that were failing for reasons that *appeared* to be related to networking in unit tests rather than broken functionality. Would you like to try it yourself? In any case, the software is *running* without any issues on my x86_64 system as both an execution layer, beacon node, and validator on testnet.

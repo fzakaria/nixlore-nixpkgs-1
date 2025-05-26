@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] comictagger: init at 1.5.5
-Date: Mon, 26 May 2025 15:56:28 +0000
-Message-ID: <361155.rc2107599286@nixpkgs.nixlore.dev>
-In-Reply-To: <361155.rc2106624146@nixpkgs.nixlore.dev>
-References: <361155@nixpkgs.nixlore.dev> <361155.rc2106624146@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 16:43:56 +0000
+Message-ID: <361155.rc2107644779@nixpkgs.nixlore.dev>
+In-Reply-To: <361155.patch.ad4237d85329@nixpkgs.nixlore.dev>
+References: <361155@nixpkgs.nixlore.dev> <361155.patch.ad4237d85329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r2107599286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r2107644779
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postCheck
 > +  '';
 
-In some cases you need need to add something like `preCheck = "rm -r unrar";` (otherwise the source folder conflicts with installed module). I can check whether that would work in an hour or so.
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+
+  preCheck = ''
+    rm -r unrar
+  '';
+```
+Another case of #123561. This works.

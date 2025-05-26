@@ -1,26 +1,19 @@
-From: "Mattias Cockburn Chaparro" <mattias.cockburn_chaparro@stackit.cloud>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zarf: 0.54.0 -> 0.55.6
-Date: Mon, 26 May 2025 07:47:28 +0000
-Message-ID: <411043.patch.ecee8c3cd97e@nixpkgs.nixlore.dev>
-In-Reply-To: <411043@nixpkgs.nixlore.dev>
-References: <411043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows: cleanup & refactor checkouts
+Date: Mon, 26 May 2025 07:48:55 +0000
+Message-ID: <410791.c2908883222@nixpkgs.nixlore.dev>
+In-Reply-To: <410791@nixpkgs.nixlore.dev>
+References: <410791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411043/commits/ecee8c3cd97e6201c038ca83befba57a11ee2e4e
-X-GitHub-Login: mattiascockburn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410791#issuecomment-2908883222
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix  | 27830 -----------------------------
- pkgs/by-name/za/zarf/package.nix |    37 +-
- 2 files changed, 20 insertions(+), 27847 deletions(-)
- delete mode 100644 maintainers/maintainer-list.nix
+> `gitTracked`
 
-[nixlore: this patch is 695148 bytes, so its hunks are left out. The file headers below are complete.]
+This actually sets `shallow = true;` but I encountered another bug in nix, where the revCount is computed anyway. This is also fixed in: https://github.com/NixOS/nix/pull/13260
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ecee8c3cd97e6201c038ca83befba57a11ee2e4e.patch
+`nix flake check` can be worked around today by `nix flake check git+file:///path?shallow=1`. https://github.com/NixOS/nix/pull/13260 make this the new default.

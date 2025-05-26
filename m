@@ -1,36 +1,61 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.35.0
-Date: Mon, 26 May 2025 00:21:58 +0000
-Message-ID: <410675.rc2106352564@nixpkgs.nixlore.dev>
-In-Reply-To: <410675.rc2106273238@nixpkgs.nixlore.dev>
-References: <410675@nixpkgs.nixlore.dev> <410675.rc2106273238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.31.1 -> 2.31.2
+Date: Mon, 26 May 2025 00:25:57 +0000
+Message-ID: <410949.c2908198416@nixpkgs.nixlore.dev>
+In-Reply-To: <410949@nixpkgs.nixlore.dev>
+References: <410949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410675#discussion_r2106352564
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410949#issuecomment-2908198416
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-> @@ -100,6 +68,18 @@ buildGoModule rec {
-> [...]
-> +      makeDesktopItem \
-> +        --name "GURPS Character Sheet" \
-> +        --exec "gcs" \
-> +        --comment "${meta.description}" \
-> +        --desktop-file $out/share/applications/gcs.desktop \
-> +        --categories "Game;Roleplaying;"
-> +    ''}
-> +
+## `nixpkgs-review` result
 
-If you take a closer look at https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+makeDesktopItem&type=code you might see that it is `makeDesktopItem` is used very differently.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Have you tried rebuilding the app on darwin after pushing the latest changes? Because the package doesn't build currently, since `makeDesktopItem` does not belong in `nativeBuildInputs`.
+Command: `nixpkgs-review pr 410949`
 
 ---
+### `x86_64-linux`
 
-In any case, I have discovered that the application itself generates the `.desktop` file during runtime into `~/.local/share/applications`.
-IMO this is bad practice, and I have a patch that makes it generate the files during build time. However it is pretty complicated, so I'll open a different PR for that.
+  :white_check_mark: 8 packages built:
 
-So, I ask you that you revert the latest changes (adding the makeDesktopItem logic) and only keep the changes related to the version bump.
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

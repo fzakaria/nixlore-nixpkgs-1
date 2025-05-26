@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.24.0 -> 1.26.1
-Date: Mon, 26 May 2025 08:13:58 +0000
-Message-ID: <410657.c2908921377@nixpkgs.nixlore.dev>
-In-Reply-To: <410657@nixpkgs.nixlore.dev>
-References: <410657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librdf_redland: remove unused pcre dependency
+Date: Mon, 26 May 2025 08:14:19 +0000
+Message-ID: <410918.merged.1748247259@nixpkgs.nixlore.dev>
+In-Reply-To: <410918@nixpkgs.nixlore.dev>
+References: <410918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410657#issuecomment-2908921377
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410918
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as d8b925a334cb393bf8f0ce92a3158b727c9ff4b4.

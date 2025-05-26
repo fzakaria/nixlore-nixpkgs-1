@@ -1,69 +1,35 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/pocket-id: refactor
-Date: Mon, 26 May 2025 20:15:08 +0000
-Message-ID: <411229.patch.fd9611949fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pocket-id: match upstream go build config
+Date: Mon, 26 May 2025 20:15:09 +0000
+Message-ID: <411229.patch.af5e55c43dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <411229@nixpkgs.nixlore.dev>
 References: <411229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229/commits/fd9611949fa9ebf9ac3f44c1b92d1d4a5b601caa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229/commits/af5e55c43dcf58151a31c56b9324dbf283ea871b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/pocket-id.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/po/pocket-id/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index c98c7e47023b..939f0d5762e9 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -7,13 +7,16 @@
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index b951fdcee1be..7e869d7a2200 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -22,6 +22,12 @@ buildGoModule (finalAttrs: {
  
- let
-   inherit (lib)
-+    concatMap
-+    concatStringsSep
-+    getExe
-+    maintainers
-     mkEnableOption
-     mkIf
-     mkOption
--    optionalAttrs
--    optional
-     mkPackageOption
--    concatMap
-+    optional
-+    optionalAttrs
-     ;
-   inherit (lib.types)
-     bool
-@@ -28,7 +31,7 @@ let
-   settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
- in
- {
--  meta.maintainers = with lib.maintainers; [
-+  meta.maintainers = with maintainers; [
-     gepbird
-     ymstnt
-   ];
-@@ -149,7 +152,7 @@ in
-           User = cfg.user;
-           Group = cfg.group;
-           WorkingDirectory = cfg.dataDir;
--          ExecStart = "${cfg.package}/bin/pocket-id";
-+          ExecStart = getExe cfg.package;
-           Restart = "always";
-           EnvironmentFile = [
-             cfg.environmentFile
-@@ -188,7 +191,7 @@ in
-           RestrictRealtime = true;
-           RestrictSUIDSGID = true;
-           SystemCallArchitectures = "native";
--          SystemCallFilter = lib.concatStringsSep " " [
-+          SystemCallFilter = concatStringsSep " " [
-             "~"
-             "@clock"
-             "@cpu-emulation"
+   vendorHash = "sha256-82kdx9ihJgqMCiUjZTONGa1nCZoxKltw8mpF0KoOdT8=";
+ 
++  env.CGO_ENABLED = 0;
++  ldflags = [
++    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
++    "-buildid=${finalAttrs.version}"
++  ];
++
+   preBuild = ''
+     cp -r ${finalAttrs.frontend}/lib/pocket-id-frontend/dist frontend/dist
+   '';

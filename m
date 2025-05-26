@@ -1,59 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.dissect-sql: 3.10 -> 3.11
-Date: Mon, 26 May 2025 19:58:35 +0000
-Message-ID: <411224.patch.e7020c956f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.dissect-volume: 3.13 -> 3.15
+Date: Mon, 26 May 2025 19:58:36 +0000
+Message-ID: <411224.patch.63a699bb88aa@nixpkgs.nixlore.dev>
 In-Reply-To: <411224@nixpkgs.nixlore.dev>
 References: <411224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224/commits/e7020c956f46eadd6c81225709ece83110df62e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224/commits/63a699bb88aaadd2da6b49e61ddd4cd34b8d2e6f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect.sql/releases/tag/3.11
+Changelog: https://github.com/fox-it/dissect.volume/releases/tag/3.15
 ---
- .../python-modules/dissect-sql/default.nix           | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/dissect-volume/default.nix  | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
-index 7769a9035ff4..ec328ece8891 100644
---- a/pkgs/development/python-modules/dissect-sql/default.nix
-+++ b/pkgs/development/python-modules/dissect-sql/default.nix
+diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
+index 658006309fa6..0ec6bc843f4a 100644
+--- a/pkgs/development/python-modules/dissect-volume/default.nix
++++ b/pkgs/development/python-modules/dissect-volume/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-sql";
--  version = "3.10";
-+  version = "3.11";
+   pname = "dissect-volume";
+-  version = "3.13";
++  version = "3.15";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
+   disabled = pythonOlder "3.13";
 @@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.sql";
+     repo = "dissect.volume";
      tag = version;
--    hash = "sha256-mhZvvPmREBY29U31POH8OfktVdNqNpQVIICPBin5WyI=";
-+    hash = "sha256-1rIsG4TUv7JkNMiyGCbEEnnp2RccP8QksE91p3z1zjY=";
+-    hash = "sha256-uTbXvJ8lP4ir9rTToDGYXD837Z1fzi+Eh6cASg+jxdc=";
++    hash = "sha256-QxIZg0svKBHp7uVsK4S40oDBOxFudSHBzi6I2iloiok=";
    };
  
    build-system = [
-@@ -38,10 +38,16 @@ buildPythonPackage rec {
+@@ -40,13 +40,23 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "dissect.sql" ];
- 
-+  disabledTests = [
-+    # Invalid header magic
-+    "test_sqlite"
-+    "test_empty"
-+  ];
-+
+   disabledTests = [
+     # gzip.BadGzipFile: Not a gzipped file
++    "test_apm"
++    "test_bsd"
++    "test_bsd64"
+     "test_ddf_read"
+     "test_dm_thin"
+-    "test_lvm"
++    "test_gpt_4k"
++    "test_gpt_esxi_no_name_xff"
++    "test_gpt_esxi"
++    "test_gpt"
++    "test_hybrid_gpt"
+     "test_lvm_mirro"
+     "test_lvm_thin"
+     "test_lvm"
++    "test_lvm"
++    "test_mbr"
+     "test_md_raid0_zones"
++    "test_md_raid1_multiple_disks"
+     "test_md_read"
+     "test_vinum"
+   ];
+@@ -54,7 +64,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Dissect module implementing a parsers for the SQLite database file format";
-     homepage = "https://github.com/fox-it/dissect.sql";
--    changelog = "https://github.com/fox-it/dissect.sql/releases/tag/${version}";
-+    changelog = "https://github.com/fox-it/dissect.sql/releases/tag/${src.tag}";
+     description = "Dissect module implementing various utility functions for the other Dissect modules";
+     homepage = "https://github.com/fox-it/dissect.volume";
+-    changelog = "https://github.com/fox-it/dissect.volume/releases/tag/${version}";
++    changelog = "https://github.com/fox-it/dissect.volume/releases/tag/${src.tag}";
      license = licenses.agpl3Only;
      maintainers = with maintainers; [ fab ];
    };

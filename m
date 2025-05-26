@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/top-level/all-packages.nix: add cc & ccChooser
-Date: Mon, 26 May 2025 05:51:05 +0000
-Message-ID: <409851.c2908611104@nixpkgs.nixlore.dev>
-In-Reply-To: <409851@nixpkgs.nixlore.dev>
-References: <409851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] libdaq: 3.0.18 -> 3.0.19
+Date: Mon, 26 May 2025 06:02:26 +0000
+Message-ID: <409733.merged.1748239346@nixpkgs.nixlore.dev>
+In-Reply-To: <409733@nixpkgs.nixlore.dev>
+References: <409733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409851#issuecomment-2908611104
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409733
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what you mean or how to fix that.
+Merged into release-25.05 as 55648f484f5bc96e7b6e4c9a982ee0b9d9378f49.

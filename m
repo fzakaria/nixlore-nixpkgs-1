@@ -1,44 +1,71 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "DashieTM" <fabio.lenherr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gh-nvim: init at 2025-01-21
-Date: Mon, 26 May 2025 18:46:34 +0000
-Message-ID: <411200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gh-nvim: init at 2025-01-21
+Date: Mon, 26 May 2025 18:46:35 +0000
+Message-ID: <411200.patch.6bd17384f1f2@nixpkgs.nixlore.dev>
+In-Reply-To: <411200@nixpkgs.nixlore.dev>
+References: <411200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411200/commits/6bd17384f1f2b44831a709cc8bdb838248d05a93
 X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ldelossa/gh.nvim
-Plugin for interacting with gh through neovim.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411200
-base-commit: fdf56ea5220336cd4d96d45528c5b26effae266f
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index fe343e2881de..89e6fa048caa 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5282,6 +5282,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  gh-nvim = buildVimPlugin {
++    pname = "gh.nvim";
++    version = "0-unstable-2025-01-21";
++    src = fetchFromGitHub {
++      owner = "ldelossa";
++      repo = "gh.nvim";
++      rev = "6f367b2ab8f9d4a0a23df2b703a3f91137618387";
++      hash = "sha256-XI4FVjajin0NM+OaEN+O5vmalPpOB2RII+aOERSzjJA=";
++    };
++    meta.description = "Fully featured GitHub integration for performing code reviews in Neovim";
++    meta.homepage = "https://github.com/ldelossa/gh.nvim";
++  };
++
+   git-blame-nvim = buildVimPlugin {
+     pname = "git-blame.nvim";
+     version = "2025-04-12";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 486a6d1e56d7..2f69b8c65c30 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1278,6 +1278,10 @@ in
+     configurePhase = "cd plugins/nvim";
+   };
+ 
++  gh-nvim = super.gh-nvim.overrideAttrs {
++    dependencies = [ self.litee-nvim ];
++  };
++
+   gitlinker-nvim = super.gitlinker-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1b622615869f..ca43030ff988 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -403,6 +403,7 @@ https://github.com/David-Kunz/gen.nvim/,HEAD,
+ https://github.com/jsfaint/gen_tags.vim/,,
+ https://github.com/gentoo/gentoo-syntax/,,
+ https://github.com/ndmitchell/ghcid/,,
++https://github.com/ldelossa/gh.nvim/,,
+ https://github.com/eagletmt/ghcmod-vim/,,
+ https://github.com/f-person/git-blame.nvim/,,
+ https://github.com/akinsho/git-conflict.nvim/,HEAD,

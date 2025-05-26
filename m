@@ -1,50 +1,26 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Mattias Cockburn Chaparro" <mattias.cockburn_chaparro@stackit.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ci/pinned: update
-Date: Mon, 26 May 2025 07:47:27 +0000
-Message-ID: <411043.patch.e012a2f91b6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zarf: 0.54.0 -> 0.55.6
+Date: Mon, 26 May 2025 07:47:28 +0000
+Message-ID: <411043.patch.ecee8c3cd97e@nixpkgs.nixlore.dev>
 In-Reply-To: <411043@nixpkgs.nixlore.dev>
 References: <411043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411043/commits/e012a2f91b6b9facb685870966d453fcb3e7fc7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411043/commits/ecee8c3cd97e6201c038ca83befba57a11ee2e4e
 X-GitHub-Login: mattiascockburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the nixpkgs-unstable channel:
-https://hydra.nixos.org/eval/1815701#tabs-inputs
 ---
- ci/pinned.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix  | 27830 -----------------------------
+ pkgs/by-name/za/zarf/package.nix |    37 +-
+ 2 files changed, 20 insertions(+), 27847 deletions(-)
+ delete mode 100644 maintainers/maintainer-list.nix
 
-diff --git a/ci/pinned.json b/ci/pinned.json
-index 9748d218f5ea..f29d17f7aa6c 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "3d1f29646e4b57ed468d60f9d286cde23a8d1707",
--      "url": "https://github.com/NixOS/nixpkgs/archive/3d1f29646e4b57ed468d60f9d286cde23a8d1707.tar.gz",
--      "hash": "1wzvc9h9a6l9wyhzh892xb5x88kxmbzxb1k8s7fizyyw2q4nqw07"
-+      "revision": "8ca7ec685bbee55d6dcb326abe23945c0806c39e",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/8ca7ec685bbee55d6dcb326abe23945c0806c39e.tar.gz",
-+      "hash": "1hkxm871m66mjsc4acdki32qqnpgk3n6vi3zrzns2bwlwp6ivcjx"
-     },
-     "treefmt-nix": {
-       "type": "Git",
-@@ -22,9 +22,9 @@
-       },
-       "branch": "main",
-       "submodules": false,
--      "revision": "4f09b473c936d41582dd744e19f34ec27592c5fd",
--      "url": "https://github.com/numtide/treefmt-nix/archive/4f09b473c936d41582dd744e19f34ec27592c5fd.tar.gz",
--      "hash": "051vh6raskrxw5k6jncm8zbk9fhbzgm1gxpq9gm5xw1b6wgbgcna"
-+      "revision": "1f3f7b784643d488ba4bf315638b2b0a4c5fb007",
-+      "url": "https://github.com/numtide/treefmt-nix/archive/1f3f7b784643d488ba4bf315638b2b0a4c5fb007.tar.gz",
-+      "hash": "13qisjalw9qvd6lkd9g8225r46j5wdjrp3zw6jrs81q2vxwdz37m"
-     }
-   },
-   "version": 5
+[nixlore: this patch is 695148 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ecee8c3cd97e6201c038ca83befba57a11ee2e4e.patch

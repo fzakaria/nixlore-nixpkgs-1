@@ -1,19 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Mon, 26 May 2025 11:38:26 +0000
-Message-ID: <406531.r2868139366@nixpkgs.nixlore.dev>
-In-Reply-To: <406531@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudprober: init at 0.14.0
+Date: Mon, 26 May 2025 20:18:02 +0000
+Message-ID: <406437.c2910573650@nixpkgs.nixlore.dev>
+In-Reply-To: <406437@nixpkgs.nixlore.dev>
+References: <406437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#pullrequestreview-2868139366
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406437#issuecomment-2910573650
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@ConnorBaker I didn't want to overwrite your commits, leaving the autosquash to you. IMO this is ready to be merged to master, but let's have another look-over and maybe a nixpkgs-review before backporting
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+@Sigmanificient, could you re-review, please? :)

@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pik: 0.22.0 -> 0.23.1
-Date: Mon, 26 May 2025 03:04:37 +0000
-Message-ID: <410986.patch.ea386eec2c92@nixpkgs.nixlore.dev>
-In-Reply-To: <410986@nixpkgs.nixlore.dev>
-References: <410986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] commandergenius: fix broken build
+Date: Mon, 26 May 2025 03:04:42 +0000
+Message-ID: <410987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410986/commits/ea386eec2c92ebb4da4223bbb4517e2f788d45d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #410760.
 
-diff --git a/pkgs/by-name/pi/pik/package.nix b/pkgs/by-name/pi/pik/package.nix
-index d715f333c223..da9709b0b4b7 100644
---- a/pkgs/by-name/pi/pik/package.nix
-+++ b/pkgs/by-name/pi/pik/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pik";
--  version = "0.22.0";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "jacek-kurlit";
-     repo = "pik";
-     rev = version;
--    hash = "sha256-uehrEHTjzgJxzkBPJRZ75rOLcjjBnC80kcMsZdnksoo=";
-+    hash = "sha256-ol2jILlSmCVLieNzyo4UnzeIn+Xy2Sh03ZyfG2oABcM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-K+3VjGwD12ANZHvU/KCVCFJwODXyp27/e6E6AB0mxTo=";
-+  cargoHash = "sha256-t9iGHmwB533Jk5sJ6XmOg2OVaD+PgsKaQQ66QjQxdNY=";
- 
-   passthru.tests.version = testers.testVersion { package = pik; };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410987
+base-commit: 7293bffe9fc2e59b3458180a576986c9fbdd5e30

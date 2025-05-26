@@ -1,24 +1,46 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Arne-Zillhardt" <Arne-Zillhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stalwart-mail: malloc errors
-Date: Mon, 26 May 2025 18:40:47 +0000
-Message-ID: <411146.c2910429396@nixpkgs.nixlore.dev>
-In-Reply-To: <411146@nixpkgs.nixlore.dev>
-References: <411146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] CalCLI: init at 0.0.6
+Date: Mon, 26 May 2025 18:41:59 +0000
+Message-ID: <411196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411146#issuecomment-2910429396
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411196
+X-GitHub-Login: Arne-Zillhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does someone know what it means to replace the rust alloc with rust-jemalloc-sys instant of default glibc malloc?
+## Things done
 
-This is a misrepresentation of the change.
-Adding the rust-jemalloc-sys itself does not change the allocator at all.
-stalwart already used jemalloc in some capacity before the change:
-https://github.com/stalwartlabs/stalwart/blob/1df88433b2a406fb94af9be17025c9bd6f9198c5/crates/main/src/main.rs#L21
-But it compiles its own vendored version of jemalloc, which does not have the same fixes as our nixpkgs version of jemalloc. The purpose of rust-jemalloc-sys is to create the link between the jemallocator Rust crate and our jemalloc package.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-For the actual issue, I think it's exactly this one: https://github.com/facebook/rocksdb/issues/10798
-The real question is why it was _not_ happening before
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411196
+base-commit: 042b603d44ce6933c64d7fa0b13285a30b364bb1

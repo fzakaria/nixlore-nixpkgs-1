@@ -1,15 +1,19 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stalwart-mail: malloc errors
-Date: Mon, 26 May 2025 18:48:31 +0000
-Message-ID: <411146.c2910447353@nixpkgs.nixlore.dev>
-In-Reply-To: <411146@nixpkgs.nixlore.dev>
-References: <411146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "stalwart-mail: use system jemalloc"
+Date: Mon, 26 May 2025 18:48:50 +0000
+Message-ID: <411201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411146#issuecomment-2910447353
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411201
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also reported the same thing upstream yesterday: https://github.com/stalwartlabs/stalwart/discussions/1544
+Reverts NixOS/nixpkgs#409024
+
+The reason is that rocksdb runs into bugs with it (#411146)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411201
+base-commit: d605bf122339315412d0a086e8a0b5c4cbe5aa5b

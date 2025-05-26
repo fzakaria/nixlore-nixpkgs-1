@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: 0.11.8 -> 0.12.2
-Date: Mon, 26 May 2025 19:19:22 +0000
-Message-ID: <409178.c2910499950@nixpkgs.nixlore.dev>
-In-Reply-To: <409178@nixpkgs.nixlore.dev>
-References: <409178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apr: 1.7.5 -> 1.7.6
+Date: Mon, 26 May 2025 19:41:04 +0000
+Message-ID: <409496.merged.1748288464@nixpkgs.nixlore.dev>
+In-Reply-To: <409496@nixpkgs.nixlore.dev>
+References: <409496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409178#issuecomment-2910499950
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409496
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to wait for ofborg to build this, it's unfortunately taking ages on my machine.
+Merged into master as 209714182d081f24fa2c090061e43072d9e67bba.

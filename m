@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tokei: modernize, adopt
-Date: Mon, 26 May 2025 05:06:29 +0000
-Message-ID: <409910.merged.1748235989@nixpkgs.nixlore.dev>
-In-Reply-To: <409910@nixpkgs.nixlore.dev>
-References: <409910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs/top-level/all-packages.nix: add cc & ccChooser
+Date: Mon, 26 May 2025 05:07:27 +0000
+Message-ID: <409851.c2908540967@nixpkgs.nixlore.dev>
+In-Reply-To: <409851@nixpkgs.nixlore.dev>
+References: <409851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409910
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409851#issuecomment-2908540967
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61135bba39b82b84fd934a6f2bb9fa106e65bce1.
+What makes the host/target platforms wrong for it to be used? I see it just needing to be pulled in like `stdenv`. We could have a `cc` and `ccTarget`. `cc` itself is meant to go from build -> target while `ccTarget` runs on the target.

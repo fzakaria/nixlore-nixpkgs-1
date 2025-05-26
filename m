@@ -1,27 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
-Date: Mon, 26 May 2025 14:38:21 +0000
-Message-ID: <410674.rc2107480169@nixpkgs.nixlore.dev>
-In-Reply-To: <410674.rc2106328075@nixpkgs.nixlore.dev>
-References: <410674@nixpkgs.nixlore.dev> <410674.rc2106328075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtl8852au: fix build
+Date: Mon, 26 May 2025 14:40:11 +0000
+Message-ID: <410672.c2909971374@nixpkgs.nixlore.dev>
+In-Reply-To: <410672@nixpkgs.nixlore.dev>
+References: <410672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#discussion_r2107480169
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410672#issuecomment-2909971374
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-> @@ -39,11 +47,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  env = {
-> +    SELINUX_INCLUDE_DIR = ''${libselinux.dev}/include'';
-> +    SELINUX_LIB_DIR = lib.makeLibraryPath [
-> +      libselinux
-> +    ];
-> +    SELINUX_STATIC = "0";
-> +  };
-> +
-
-Thanks @r-vdp !
+## Changes
+- Add comment to patch's upstream PR
+- Only build for x86_64 as it appears that it doesn't work on aarch64. 
+- Mark as broken on hardened kernels which are older than 6.*

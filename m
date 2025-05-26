@@ -1,17 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
-Date: Mon, 26 May 2025 20:41:55 +0000
-Message-ID: <401274.r2869138381@nixpkgs.nixlore.dev>
-In-Reply-To: <401274@nixpkgs.nixlore.dev>
-References: <401274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 4.1 -> 4.2
+Date: Mon, 26 May 2025 21:20:55 +0000
+Message-ID: <401241.c2910645963@nixpkgs.nixlore.dev>
+In-Reply-To: <401241@nixpkgs.nixlore.dev>
+References: <401241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#pullrequestreview-2869138381
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401241#issuecomment-2910645963
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5509

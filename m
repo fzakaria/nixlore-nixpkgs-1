@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
-Date: Mon, 26 May 2025 05:33:20 +0000
-Message-ID: <391352.c2908582587@nixpkgs.nixlore.dev>
-In-Reply-To: <391352@nixpkgs.nixlore.dev>
-References: <391352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
+Date: Mon, 26 May 2025 07:59:50 +0000
+Message-ID: <391368.rc2106780533@nixpkgs.nixlore.dev>
+In-Reply-To: <391368.rc2104163983@nixpkgs.nixlore.dev>
+References: <391368@nixpkgs.nixlore.dev> <391368.rc2104163983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#issuecomment-2908582587
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#discussion_r2106780533
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, review addressed, seems to work.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -929,6 +952,16 @@ in
+> [...]
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        If enabled for legacy MBR VMs, the VM image will have a separate boot
+> +        partition mounted at /boot.
+> +        useBootPartition is ignored if useEFIBoot == true.
+> +      '';
+> +    };
+
+Changing name to `useBIOSBoot`, this should be more like `useEFIBoot` now

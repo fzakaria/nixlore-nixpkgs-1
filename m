@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
-Date: Mon, 26 May 2025 07:59:50 +0000
-Message-ID: <391368.rc2106780533@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 08:01:27 +0000
+Message-ID: <391368.rc2106782939@nixpkgs.nixlore.dev>
 In-Reply-To: <391368.rc2104163983@nixpkgs.nixlore.dev>
 References: <391368@nixpkgs.nixlore.dev> <391368.rc2104163983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#discussion_r2106780533
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#discussion_r2106782939
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-Changing name to `useBIOSBoot`, this should be more like `useEFIBoot` now
+Sorry, not familiar with it

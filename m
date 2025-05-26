@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
-Date: Mon, 26 May 2025 08:01:27 +0000
-Message-ID: <391368.rc2106782939@nixpkgs.nixlore.dev>
-In-Reply-To: <391368.rc2104163983@nixpkgs.nixlore.dev>
-References: <391368@nixpkgs.nixlore.dev> <391368.rc2104163983@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 08:11:18 +0000
+Message-ID: <391368.r2867632251@nixpkgs.nixlore.dev>
+In-Reply-To: <391368@nixpkgs.nixlore.dev>
+References: <391368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#discussion_r2106782939
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#pullrequestreview-2867632251
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -929,6 +952,16 @@ in
-> [...]
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        If enabled for legacy MBR VMs, the VM image will have a separate boot
-> +        partition mounted at /boot.
-> +        useBootPartition is ignored if useEFIBoot == true.
-> +      '';
-> +    };
+Approved.
 
-Sorry, not familiar with it
+LGTM, however GitHub CI is having a heart attack
+
+so many 429s and 503s
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

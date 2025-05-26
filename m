@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-file-transfer: 4.4 -> 4.5
-Date: Mon, 26 May 2025 14:34:24 +0000
-Message-ID: <407241.merged.1748270064@nixpkgs.nixlore.dev>
-In-Reply-To: <407241@nixpkgs.nixlore.dev>
-References: <407241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.3.6 -> 3.4.0
+Date: Mon, 26 May 2025 15:50:12 +0000
+Message-ID: <407074.r2868807176@nixpkgs.nixlore.dev>
+In-Reply-To: <407074@nixpkgs.nixlore.dev>
+References: <407074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407241
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407074#pullrequestreview-2868807176
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04caae6a2de0731e72ce29020684b28d8bc4c95.
+Approved.
+
+Reviewed-by: djds <djds@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "craigfurman" <craigfurman@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: error on rtw89 wifi hardware
-Date: Tue, 13 May 2025 16:14:23 +0000
-Message-ID: <400067.closed.1747152863@nixpkgs.nixlore.dev>
-In-Reply-To: <400067@nixpkgs.nixlore.dev>
-References: <400067@nixpkgs.nixlore.dev>
+Subject: Re: incus: Nvidia passthrough support
+Date: Mon, 26 May 2025 18:37:56 +0000
+Message-ID: <400096.c2910425076@nixpkgs.nixlore.dev>
+In-Reply-To: <400096@nixpkgs.nixlore.dev>
+References: <400096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400067
-X-GitHub-Login: craigfurman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400096#issuecomment-2910425076
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there any known workarounds for this?

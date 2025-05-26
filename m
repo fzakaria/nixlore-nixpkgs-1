@@ -1,17 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rustic: init module
-Date: Sun, 25 May 2025 17:51:57 +0000
-Message-ID: <373042.c2907973867@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 01:23:07 +0000
+Message-ID: <373042.c2908257204@nixpkgs.nixlore.dev>
 In-Reply-To: <373042@nixpkgs.nixlore.dev>
 References: <373042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#issuecomment-2907973867
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373042#issuecomment-2908257204
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll leave the PR open so that it's easy to find for anyone who'd want to make a `rustic` module. This is mostly done, but still needs a bit of work listed in my previous comment, and `rustic` should be updated to a version that has [this PR](https://github.com/rustic-rs/rustic/pull/1404) landed so that it publishes the metrics.
+Ive never had that much pushback on a PR (the one you linked on auto upgrade). I salute your courage for trying to fight for what you think is right!
 
-On my end I'm already using this module on my local machine as an extra module, and will keep doing so until I get some notification that it landed upstream.
+Thank you so much for this PR! I feel a little guilty for having merged so quickly, i didnt expect anyone to care as much as to revert it.
+
+Best of luck in contributing, your efforts are very much appreciated !

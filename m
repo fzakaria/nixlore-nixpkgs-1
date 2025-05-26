@@ -1,34 +1,35 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xfce updates 2025-05-26
-Date: Mon, 26 May 2025 17:24:13 +0000
-Message-ID: <411149.r2868925855@nixpkgs.nixlore.dev>
-In-Reply-To: <411149@nixpkgs.nixlore.dev>
-References: <411149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: 3.7.0 -> 3.9.0
+Date: Mon, 26 May 2025 17:25:53 +0000
+Message-ID: <411169.c2910319438@nixpkgs.nixlore.dev>
+In-Reply-To: <411169@nixpkgs.nixlore.dev>
+References: <411169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411149#pullrequestreview-2868925855
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411169#issuecomment-2910319438
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 411149`
+Command: `nixpkgs-review pr 411169`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15258790267
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- xfce.thunar-archive-plugin
-- xfce.thunar-media-tags-plugin
-- xfce.thunar-vcs-plugin
+- fusuma
 
-The VCS plugin has also been tested and confirmed to work.
+---
+### `aarch64-linux` (sandbox = true)
 
-Reviewed-by: LordMZTE <LordMZTE@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- fusuma

@@ -1,15 +1,28 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura-cli: 2.3.1 -> 2.48.1
-Date: Mon, 26 May 2025 10:38:14 +0000
-Message-ID: <406918.merged.1748255894@nixpkgs.nixlore.dev>
-In-Reply-To: <406918@nixpkgs.nixlore.dev>
-References: <406918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow: init at 3.0.0
+Date: Mon, 26 May 2025 13:00:43 +0000
+Message-ID: <406732.rc2107313581@nixpkgs.nixlore.dev>
+In-Reply-To: <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
+References: <406732@nixpkgs.nixlore.dev> <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406918
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406732#discussion_r2107313581
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6373afc2e820508ab46863d7067aa8c5b9ff1975.
+> diff --git a/pkgs/by-name/ar/arrow/package.nix b/pkgs/by-name/ar/arrow/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +    install -D -m 755 -t $out/libexec ./build/Arrow
+> +    install -D -m 644 -t $out/libexec ./build/Arrow.pck
+> +
+> +    install -d -m 755 $out/bin
+> +    ln -s $out/libexec/Arrow $out/bin/Arrow
+> +
+> +    install -d -m 755 $out/share/icons/hicolor/256x256/apps
+
+```suggestion
+```

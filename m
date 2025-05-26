@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.itables: init at 2.4.0
-Date: Mon, 26 May 2025 11:56:05 +0000
-Message-ID: <411065.rc2107181318@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 11:59:48 +0000
+Message-ID: <411065.rc2107187295@nixpkgs.nixlore.dev>
 In-Reply-To: <411065.rc2107151402@nixpkgs.nixlore.dev>
 References: <411065@nixpkgs.nixlore.dev> <411065.rc2107151402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411065#discussion_r2107181318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411065#discussion_r2107187295
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    cp -R itables itables_for_dash $out/${python.sitePackages}/
 
-I thought `install` could work with directories (or at least a regex). Isn't it the case?
+It said "omitting directory" when I tried, and couldn't immediately find an option to prevent it from doing that. I'm fine to leave it with `cp`.

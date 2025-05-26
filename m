@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.11] qrencode: fix build failure
-Date: Mon, 26 May 2025 17:43:21 +0000
-Message-ID: <410581.merged.1748281401@nixpkgs.nixlore.dev>
-In-Reply-To: <410581@nixpkgs.nixlore.dev>
-References: <410581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
+Date: Mon, 26 May 2025 17:48:44 +0000
+Message-ID: <410674.c2910350264@nixpkgs.nixlore.dev>
+In-Reply-To: <410674@nixpkgs.nixlore.dev>
+References: <410674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410581
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#issuecomment-2910350264
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 9da7410507dddc087a12547563003849f46d4519.
+Right, let's wait a little bit then, I'm expecting an upstream patch soon.

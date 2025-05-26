@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "khaled" <khaled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadps4: 0.7.0 -> 0.9.0
-Date: Sun, 25 May 2025 21:44:46 +0000
-Message-ID: <402418.c2908101865@nixpkgs.nixlore.dev>
-In-Reply-To: <402418@nixpkgs.nixlore.dev>
-References: <402418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcluster: 0.24.1 -> 0.25.0
+Date: Mon, 26 May 2025 01:51:57 +0000
+Message-ID: <402241.c2908291879@nixpkgs.nixlore.dev>
+In-Reply-To: <402241@nixpkgs.nixlore.dev>
+References: <402241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402418#issuecomment-2908101865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402241#issuecomment-2908291879
+X-GitHub-Login: khaled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5504
+Does this still need to be marked as a draft?

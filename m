@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] issurge: init at 1.2.0
-Date: Mon, 26 May 2025 20:28:27 +0000
-Message-ID: <410164.r2869126923@nixpkgs.nixlore.dev>
-In-Reply-To: <410164@nixpkgs.nixlore.dev>
-References: <410164@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cup
+Date: Mon, 26 May 2025 21:33:51 +0000
+Message-ID: <410427.c2910658428@nixpkgs.nixlore.dev>
+In-Reply-To: <410427@nixpkgs.nixlore.dev>
+References: <410427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410164#pullrequestreview-2869126923
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410427#issuecomment-2910658428
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@kuflierl It's really cool that you've taken on this as a challenge. Are there configuration variables to set the path to the configuration or where does it expect them?

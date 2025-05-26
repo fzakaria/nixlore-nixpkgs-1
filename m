@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-top-level-workspace: init at 0-unstable-2024-11-22
-Date: Mon, 26 May 2025 14:35:45 +0000
-Message-ID: <411127.c2909959941@nixpkgs.nixlore.dev>
-In-Reply-To: <411127@nixpkgs.nixlore.dev>
-References: <411127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] whois: 5.6.0 -> 5.6.1
+Date: Mon, 26 May 2025 14:36:38 +0000
+Message-ID: <411117.merged.1748270198@nixpkgs.nixlore.dev>
+In-Reply-To: <411117@nixpkgs.nixlore.dev>
+References: <411117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411127#issuecomment-2909959941
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411117
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please take a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?
+Merged into release-25.05 as c89f4e8ede5c5cb6ccacc1f3cd0e58d764de9b94.

@@ -1,17 +1,81 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "valentinegb" <valentinegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: Install additional files
-Date: Mon, 26 May 2025 18:15:14 +0000
-Message-ID: <411113.c2910387209@nixpkgs.nixlore.dev>
-In-Reply-To: <411113@nixpkgs.nixlore.dev>
-References: <411113@nixpkgs.nixlore.dev>
+Subject: gimp3: not available on darwin platform
+Date: Mon, 26 May 2025 18:16:07 +0000
+Message-ID: <411189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411113#issuecomment-2910387209
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411189
+X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we're here, the iamb version currently in nixpkgs doesn't support media since authenticated media (see https://github.com/ulyssa/iamb/issues/349).
+### Nixpkgs version
 
-Does anyone know how we could update it without a new upstream release/tag?
+- Unstable (25.11)
+
+### Describe the bug
+
+Despite GIMP 3 being available for macOS, the gimp3 package does not support the darwin platform.
+
+### Steps to reproduce
+
+1. Attempt to build gimp3 on darwin.
+2. Package is not available.
+
+### Expected behaviour
+
+The gimp3 package should be available on darwin.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.5.0, macOS 15.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/09q0r07mzn6w8ja19j0xc2bry7ikscwi-source`
+
+### Are you using nix-darwin?
+
+No, I am not using nix-darwin.
+
+### Notify maintainers
+
+@jtojnar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/411189

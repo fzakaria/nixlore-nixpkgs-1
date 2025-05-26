@@ -1,27 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
-Date: Mon, 26 May 2025 20:08:36 +0000
-Message-ID: <400408.rc2107815570@nixpkgs.nixlore.dev>
-In-Reply-To: <400408.rc2105865142@nixpkgs.nixlore.dev>
-References: <400408@nixpkgs.nixlore.dev> <400408.rc2105865142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 16.2 -> 16.3
+Date: Mon, 26 May 2025 21:20:55 +0000
+Message-ID: <400468.c2910645958@nixpkgs.nixlore.dev>
+In-Reply-To: <400468@nixpkgs.nixlore.dev>
+References: <400468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#discussion_r2107815570
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400468#issuecomment-2910645958
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
-> @@ -421,6 +552,99 @@ nameDrvAfterAttrName (
-> [...]
-> +          env = {
-> +            TEST_EXTRA_FLAGS = "-DBUFFER_DEF_SIZE=7";
-> +          };
-> +        }
-> +      )
-> +    );
-> +
->      pieExplicitDisabled = brokenIf (stdenv.hostPlatform.isMusl && stdenv.cc.isClang) (
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, I'll have to look into this...
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5509

@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kjs: remove pcre dependency
-Date: Mon, 26 May 2025 08:20:43 +0000
-Message-ID: <411052.c2908933396@nixpkgs.nixlore.dev>
-In-Reply-To: <411052@nixpkgs.nixlore.dev>
-References: <411052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocl: 6.0-unstable-2025-01-02 -> 7.0
+Date: Mon, 26 May 2025 08:21:17 +0000
+Message-ID: <410943.merged.1748247677@nixpkgs.nixlore.dev>
+In-Reply-To: <410943@nixpkgs.nixlore.dev>
+References: <410943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411052#issuecomment-2908933396
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410943
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removing kjs completely is still on my list, but likely takes a bit more work. So i only did pcre for now.
+Merged into master as 9176f62711f0dcb998c9e16eb4e8b16827a016e6.

@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h4rldev" <h4rldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.gitlab.gitlab-workflow: 6.13.1 -> 6.17.0
-Date: Mon, 26 May 2025 10:22:59 +0000
-Message-ID: <411077.patch.518b77e7c419@nixpkgs.nixlore.dev>
-In-Reply-To: <411077@nixpkgs.nixlore.dev>
-References: <411077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
+Date: Mon, 26 May 2025 10:23:53 +0000
+Message-ID: <411069.c2909215537@nixpkgs.nixlore.dev>
+In-Reply-To: <411069@nixpkgs.nixlore.dev>
+References: <411069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411077/commits/518b77e7c4197bc7b6f63d213cc35592f8edb6ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#issuecomment-2909215537
+X-GitHub-Login: h4rldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2c6a4d755db3..19569491dd57 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2129,8 +2129,8 @@ let
-         mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "6.13.1";
--          hash = "sha256-v+gnZPemEMtyBNxwQf0OOp1QSy1+uWDNH9tBu4HwGDg=";
-+          version = "6.17.0";
-+          hash = "sha256-4/wGrHFB7yn7WTJq9igOU6XTOQZ1PGZ6kdMBP/IlZqw=";
-         };
-         meta = {
-           description = "GitLab extension for Visual Studio Code";
+Excuse the weird mishaps, I messed up the squash and accidentally closed the issue by doing so, and accidentally put the title as the original commit message, apologies

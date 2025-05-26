@@ -1,34 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
-Date: Mon, 26 May 2025 07:50:57 +0000
-Message-ID: <411030.rc2106766282@nixpkgs.nixlore.dev>
-In-Reply-To: <411030.rc2106687777@nixpkgs.nixlore.dev>
-References: <411030@nixpkgs.nixlore.dev> <411030.rc2106687777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows: cleanup & refactor checkouts
+Date: Mon, 26 May 2025 07:51:19 +0000
+Message-ID: <410791.c2908889664@nixpkgs.nixlore.dev>
+In-Reply-To: <410791@nixpkgs.nixlore.dev>
+References: <410791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#discussion_r2106766282
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410791#issuecomment-2908889664
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    qt6.qttools
-> +    qt6.wrapQtAppsHook
+> > `gitTracked`
+> 
+> This actually sets `shallow = true;` but I encountered another bug in nix, where the revCount is computed anyway. This is also fixed in: [NixOS/nix#13260](https://github.com/NixOS/nix/pull/13260)
 
-setting aside kde for now, I'm just trying to understand why we need `qtbase` and `qtwayland`
-
-this package works fine on
-
-- nixos x11 (xfce) with `qt.enable = false` and not needing `qtbase`
-- nixos wayland (niri wm) with `qt.enable = false` and not needing `qtwayland`
-
-I have no problem with adding them but just want to be sure they are really required. does it not work on non-nixos linux? Edit: confirmed it works on alpine linux live environment with awesomewm
+Ah, OK. I was about to test that again, because I thought I actually tried adding `shallow=1`, too. But that should explain my observation.

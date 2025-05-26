@@ -1,50 +1,46 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burp: backport fix for resuming backups
-Date: Mon, 26 May 2025 13:54:34 +0000
-Message-ID: <411120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burp: backport fix for resuming backups
+Date: Mon, 26 May 2025 13:54:35 +0000
+Message-ID: <411120.patch.c41d67c5a938@nixpkgs.nixlore.dev>
+In-Reply-To: <411120@nixpkgs.nixlore.dev>
+References: <411120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411120/commits/c41d67c5a938ff808b1fb63a11aefc27ef57c839
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport [the fix](https://github.com/grke/burp/commit/b5ed667f73805b5af9842bb0351f5af95d4d50b3) for https://github.com/grke/burp/issues/914. We're currently packaging 2.4.0, which is the last stable upstream release, which doesn't yet contain this fix. This fix is necessary when enabling the resuming of aborted backups.
-
-Additionally, this replaces the older `sha256` hashes with `hash` entries.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/burp/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411120
-base-commit: e238475cdeff0b1bed370f92d01fe4829fe47fbe
+diff --git a/pkgs/by-name/bu/burp/package.nix b/pkgs/by-name/bu/burp/package.nix
+index 6479c15eeb76..a37ca2faac41 100644
+--- a/pkgs/by-name/bu/burp/package.nix
++++ b/pkgs/by-name/bu/burp/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "grke";
+     repo = "burp";
+     rev = version;
+-    sha256 = "sha256-y6kRd1jD6t+Q6d5t7W9MDuk+m2Iq1THQkP50PJwI7Nc=";
++    hash = "sha256-y6kRd1jD6t+Q6d5t7W9MDuk+m2Iq1THQkP50PJwI7Nc=";
+   };
+ 
+   patches = [
+@@ -29,7 +29,13 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       name = "ncurses-6.3.patch";
+       url = "https://github.com/grke/burp/commit/1d6c931af7c11f164cf7ad3479781e8f03413496.patch";
+-      sha256 = "14sfbfahlankz3xg6v10i8fnmpnmqpp73q9xm0l0hnjh25igv6bl";
++      hash = "sha256-dJn9YhFQWggoqD3hce7F1d5qHYogbPP6+NMqCpVbTpM=";
++    })
++    # Pull upstream fix for backup resuming
++    (fetchpatch {
++      name = "fix-resume.patch";
++      url = "https://github.com/grke/burp/commit/b5ed667f73805b5af9842bb0351f5af95d4d50b3.patch";
++      hash = "sha256-MT9D2thLgV4nT3LsIDHZp8sWQF2GlOENj0nkOQXZKuk=";
+     })
+   ];
+ 

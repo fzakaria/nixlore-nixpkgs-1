@@ -1,26 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.0 -> 1.20.3
-Date: Mon, 26 May 2025 16:41:47 +0000
-Message-ID: <409904.rc2107643025@nixpkgs.nixlore.dev>
-In-Reply-To: <409904.rc2107417446@nixpkgs.nixlore.dev>
-References: <409904@nixpkgs.nixlore.dev> <409904.rc2107417446@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
+Date: Mon, 26 May 2025 17:10:46 +0000
+Message-ID: <409858.c2910292333@nixpkgs.nixlore.dev>
+In-Reply-To: <409858@nixpkgs.nixlore.dev>
+References: <409858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409904#discussion_r2107643025
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2910292333
+X-GitHub-Login: nicolasdumitru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-> @@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
->      owner = "flatpak";
->      repo = "xdg-desktop-portal";
->      tag = finalAttrs.version;
-> -    hash = "sha256-FHMa8fTr8qNEM5WptuMjMs/XOsvmFxi8pDaCrwJ3/ww=";
-> +    hash = "sha256-ntTGEsk8GlXkp3i9RtF+T7jqnNdL2GVbu05d68WVTYc=";
->    };
->  
->    patches = [
+I have tested my hardware using Windows and the diagnostic tool in the BIOS. I can confirm that this is not a hardware defect but a driver bug, as I was unable to reproduce the issue on Windows. After reinstalling NixOS, I also tested the hotspot connection and was able to reproduce the bug on version 6.14.8.
 
-That could probably be replaced with `environment.pathsToLink = [ "share/xdg-desktop-portal/portals" ]`.
+If relevant, I’d also like to note that my laptop cannot detect my phone’s 6GHz Wi-Fi hotspot. However, after changing the hotspot setting to 5GHz, the network was detected instantly.

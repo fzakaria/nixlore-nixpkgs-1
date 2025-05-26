@@ -1,48 +1,77 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itamae: update all gems to latest versions
-Date: Mon, 26 May 2025 16:37:55 +0000
-Message-ID: <411165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itamae: update all gems to latest versions
+Date: Mon, 26 May 2025 16:37:56 +0000
+Message-ID: <411165.patch.fc7dcbfe5b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <411165@nixpkgs.nixlore.dev>
+References: <411165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411165/commits/fc7dcbfe5b6be4abace94daac204b9da56d27909
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update all gems to latest versions and use pname.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/it/itamae/Gemfile.lock | 6 +++---
+ pkgs/by-name/it/itamae/gemset.nix   | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411165
-base-commit: 184cf80254382ba91cc0a86af2cb62b8d9d94637
+diff --git a/pkgs/by-name/it/itamae/Gemfile.lock b/pkgs/by-name/it/itamae/Gemfile.lock
+index 0dad58c0fb5a..78e05c9d9c38 100644
+--- a/pkgs/by-name/it/itamae/Gemfile.lock
++++ b/pkgs/by-name/it/itamae/Gemfile.lock
+@@ -7,7 +7,7 @@ GEM
+     docker-api (2.4.0)
+       excon (>= 0.64.0)
+       multi_json
+-    ed25519 (1.3.0)
++    ed25519 (1.4.0)
+     excon (1.2.5)
+       logger
+     hashie (5.0.0)
+@@ -25,7 +25,7 @@ GEM
+     net-telnet (0.2.0)
+     schash (0.1.2)
+     sfl (2.3)
+-    specinfra (2.92.0)
++    specinfra (2.94.0)
+       base64
+       net-scp
+       net-ssh (>= 2.7)
+@@ -43,4 +43,4 @@ DEPENDENCIES
+   itamae
+ 
+ BUNDLED WITH
+-   2.6.2
++   2.6.6
+diff --git a/pkgs/by-name/it/itamae/gemset.nix b/pkgs/by-name/it/itamae/gemset.nix
+index a9abf91ee919..64125ddd770e 100644
+--- a/pkgs/by-name/it/itamae/gemset.nix
++++ b/pkgs/by-name/it/itamae/gemset.nix
+@@ -48,10 +48,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0zb2dr2ihb1qiknn5iaj1ha1w9p7lj9yq5waasndlfadz225ajji";
++      sha256 = "01n5rbyws1ijwc5dw7s88xx3zzacxx9k97qn8x11b6k8k18pzs8n";
+       type = "gem";
+     };
+-    version = "1.3.0";
++    version = "1.4.0";
+   };
+   excon = {
+     dependencies = [ "logger" ];
+@@ -174,10 +174,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0aswlmhh152c974i8bn8d90kjbwadp0bjgs9kgpxxb3vffsfxc1w";
++      sha256 = "1m7vplx6w0w0mmij6n7zgc68kd1xbkhyb4qg25vmk8p21nbjbw6j";
+       type = "gem";
+     };
+-    version = "2.92.0";
++    version = "2.94.0";
+   };
+   thor = {
+     groups = [ "default" ];

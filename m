@@ -1,27 +1,17 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
-Date: Mon, 26 May 2025 13:21:51 +0000
-Message-ID: <410533.rc2107349649@nixpkgs.nixlore.dev>
-In-Reply-To: <410533.rc2107034126@nixpkgs.nixlore.dev>
-References: <410533@nixpkgs.nixlore.dev> <410533.rc2107034126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neothesia: install default soundfont
+Date: Mon, 26 May 2025 13:39:25 +0000
+Message-ID: <410466.r2868497965@nixpkgs.nixlore.dev>
+In-Reply-To: <410466@nixpkgs.nixlore.dev>
+References: <410466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#discussion_r2107349649
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410466#pullrequestreview-2868497965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/librenms.md b/nixos/modules/services/monitoring/librenms.md
-> @@ -0,0 +1,93 @@
-> [...]
-> +It can happen that the database doesn't get initialized for some reason.
-> +To fix this you manually have to run the following commands once.
-> +
-> +Seed the database:
-> +
-> +```bash
-> +librenms-artisan db:seed --force --no-interaction
-> +```
+Approved.
 
-Done.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

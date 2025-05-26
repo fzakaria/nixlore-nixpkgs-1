@@ -1,17 +1,27 @@
-From: "gignsky" <gignsky@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat: `Source locally installed gems is ignoring because it is missing extensions`
-Date: Mon, 26 May 2025 18:44:31 +0000
-Message-ID: <400243.c2910438295@nixpkgs.nixlore.dev>
-In-Reply-To: <400243@nixpkgs.nixlore.dev>
-References: <400243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cc-wrapper: add support for `strictflexarrays1` & `strictflexarrays3` hardening flags
+Date: Mon, 26 May 2025 20:08:36 +0000
+Message-ID: <400408.rc2107815570@nixpkgs.nixlore.dev>
+In-Reply-To: <400408.rc2105865142@nixpkgs.nixlore.dev>
+References: <400408@nixpkgs.nixlore.dev> <400408.rc2105865142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400243#issuecomment-2910438295
-X-GitHub-Login: gignsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408#discussion_r2107815570
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tipp: If you use lolcat in some simple shell script, you can redirect its error to dev null (`echo Rainbow | lolcat 2> /dev/null`) making the error not clutter your terminal.
+> diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
+> @@ -421,6 +552,99 @@ nameDrvAfterAttrName (
+> [...]
+> +          env = {
+> +            TEST_EXTRA_FLAGS = "-DBUFFER_DEF_SIZE=7";
+> +          };
+> +        }
+> +      )
+> +    );
+> +
+>      pieExplicitDisabled = brokenIf (stdenv.hostPlatform.isMusl && stdenv.cc.isClang) (
 
-Already making use of this workaround but I'm still interested to see if we can get this to not be a problem in the first place
+Thanks, I'll have to look into this...

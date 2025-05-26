@@ -1,48 +1,73 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] completely: 0.6.3 -> 0.7.1
-Date: Mon, 26 May 2025 15:00:51 +0000
-Message-ID: <411134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] completely: 0.6.3 -> 0.7.1
+Date: Mon, 26 May 2025 15:00:52 +0000
+Message-ID: <411134.patch.fe4eca815c46@nixpkgs.nixlore.dev>
+In-Reply-To: <411134@nixpkgs.nixlore.dev>
+References: <411134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411134/commits/fe4eca815c46536ae9d8b2cc65c953cb122a3cea
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade all gems to their latest versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+remove rec
 ---
+ pkgs/by-name/co/completely/Gemfile.lock | 6 +++---
+ pkgs/by-name/co/completely/gemset.nix   | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411134
-base-commit: ed0af3bf25cc138e6a2942c8483e87b5e5fd0762
+diff --git a/pkgs/by-name/co/completely/Gemfile.lock b/pkgs/by-name/co/completely/Gemfile.lock
+index d6985978275b..53b2f0a2d03f 100644
+--- a/pkgs/by-name/co/completely/Gemfile.lock
++++ b/pkgs/by-name/co/completely/Gemfile.lock
+@@ -2,11 +2,11 @@ GEM
+   remote: https://rubygems.org/
+   specs:
+     colsole (1.0.0)
+-    completely (0.6.3)
++    completely (0.7.1)
+       colsole (>= 0.8.1, < 2)
+       mister_bin (~> 0.7)
+     docopt_ng (0.7.1)
+-    mister_bin (0.7.6)
++    mister_bin (0.8.1)
+       colsole (>= 0.8.1, < 2)
+       docopt_ng (~> 0.7, >= 0.7.1)
+ 
+@@ -17,4 +17,4 @@ DEPENDENCIES
+   completely
+ 
+ BUNDLED WITH
+-   2.5.16
++   2.6.6
+diff --git a/pkgs/by-name/co/completely/gemset.nix b/pkgs/by-name/co/completely/gemset.nix
+index f823d1203a07..ec0d8c65df42 100644
+--- a/pkgs/by-name/co/completely/gemset.nix
++++ b/pkgs/by-name/co/completely/gemset.nix
+@@ -18,10 +18,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0ci8iza647hvc4f1cmf9mpsm3i78ysf6g6213wkyrr5jk296hjjb";
++      sha256 = "0129alz54h2vy7vd19i5664sasdbvrl4zgj70hl5j4rpvckr5lf8";
+       type = "gem";
+     };
+-    version = "0.6.3";
++    version = "0.7.1";
+   };
+   docopt_ng = {
+     groups = [ "default" ];
+@@ -42,9 +42,9 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0xx8cxvzcn47zsnshcllf477x4rbssrchvp76929qnsg5k9q7fas";
++      sha256 = "1zz3vpy6xrgzln2dpxgcnrq1bpzz0syl60whqc9zf8j29mayw1fy";
+       type = "gem";
+     };
+-    version = "0.7.6";
++    version = "0.8.1";
+   };
+ }

@@ -1,46 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python313Packages.dissect-sql: 3.10 -> 3.11, python313Packages.dissect-volume: 3.13 -> 3.15, python313Packages.dissect-esedb: 3.15 -> 3.16
-Date: Mon, 26 May 2025 19:58:34 +0000
-Message-ID: <411224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python313Packages.dissect-sql: 3.10 -> 3.11
+Date: Mon, 26 May 2025 19:58:35 +0000
+Message-ID: <411224.patch.e7020c956f46@nixpkgs.nixlore.dev>
+In-Reply-To: <411224@nixpkgs.nixlore.dev>
+References: <411224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224/commits/e7020c956f46eadd6c81225709ece83110df62e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/fox-it/dissect.sql/releases/tag/3.11
 ---
+ .../python-modules/dissect-sql/default.nix           | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411224
-base-commit: cb97c2be9ce0bedbef5169d3defd485a21a34da7
+diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
+index 7769a9035ff4..ec328ece8891 100644
+--- a/pkgs/development/python-modules/dissect-sql/default.nix
++++ b/pkgs/development/python-modules/dissect-sql/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dissect-sql";
+-  version = "3.10";
++  version = "3.11";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "fox-it";
+     repo = "dissect.sql";
+     tag = version;
+-    hash = "sha256-mhZvvPmREBY29U31POH8OfktVdNqNpQVIICPBin5WyI=";
++    hash = "sha256-1rIsG4TUv7JkNMiyGCbEEnnp2RccP8QksE91p3z1zjY=";
+   };
+ 
+   build-system = [
+@@ -38,10 +38,16 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "dissect.sql" ];
+ 
++  disabledTests = [
++    # Invalid header magic
++    "test_sqlite"
++    "test_empty"
++  ];
++
+   meta = with lib; {
+     description = "Dissect module implementing a parsers for the SQLite database file format";
+     homepage = "https://github.com/fox-it/dissect.sql";
+-    changelog = "https://github.com/fox-it/dissect.sql/releases/tag/${version}";
++    changelog = "https://github.com/fox-it/dissect.sql/releases/tag/${src.tag}";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };

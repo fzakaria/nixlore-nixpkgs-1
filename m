@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.ElmExtraction:_0.1.0_=E2=86=92_0.1.?= =?utf-8?q?1?=
-Date: Mon, 26 May 2025 15:00:08 +0000
-Message-ID: <410093.c2910026293@nixpkgs.nixlore.dev>
-In-Reply-To: <410093@nixpkgs.nixlore.dev>
-References: <410093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: don't break code signing on macOS
+Date: Mon, 26 May 2025 15:12:00 +0000
+Message-ID: <410404.merged.1748272320@nixpkgs.nixlore.dev>
+In-Reply-To: <410404@nixpkgs.nixlore.dev>
+References: <410404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410093#issuecomment-2910026293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410404
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411133
+Merged into master as 29c3529222a0daa226503807acfeb38750555338.

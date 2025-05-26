@@ -1,27 +1,21 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ed-odyssey-materials-helper: 2.156 -> 2.173
-Date: Mon, 26 May 2025 02:43:56 +0000
-Message-ID: <410632.c2908357149@nixpkgs.nixlore.dev>
-In-Reply-To: <410632@nixpkgs.nixlore.dev>
-References: <410632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craftos-pc: add missing dependency
+Date: Mon, 26 May 2025 02:44:02 +0000
+Message-ID: <410919.r2867098453@nixpkgs.nixlore.dev>
+In-Reply-To: <410919@nixpkgs.nixlore.dev>
+References: <410919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410632#issuecomment-2908357149
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410919#pullrequestreview-2867098453
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Lgtm. Appears to be in the same vain as https://github.com/NixOS/nixpkgs/pull/395499. I don't *think* this should adversely affect Wayland users, but I could be mistaken?
 
-Command: `nixpkgs-review pr 410632`
-Commit: `cbf672b6c88d5f1e4657786088e2466f3da2ed98`
+Nitpick: Could you separate the build fix and adding yourself to maintainers into two separate commits, to make rollbacks easier in case something goes wrong or this dependency becomes unnecessary in the future?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ed-odyssey-materials-helper
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

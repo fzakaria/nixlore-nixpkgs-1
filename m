@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20.libc: fix by removing scudo
-Date: Mon, 26 May 2025 03:06:39 +0000
-Message-ID: <409966.r2867117412@nixpkgs.nixlore.dev>
-In-Reply-To: <409966@nixpkgs.nixlore.dev>
-References: <409966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.igloohome-api: 0.1.0 -> 0.1.1
+Date: Mon, 26 May 2025 03:08:41 +0000
+Message-ID: <409900.merged.1748228921@nixpkgs.nixlore.dev>
+In-Reply-To: <409900@nixpkgs.nixlore.dev>
+References: <409900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409966#pullrequestreview-2867117412
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409900
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as 4546a3bf4bc7f0e7bdb307cc249ee0696f094bf8.

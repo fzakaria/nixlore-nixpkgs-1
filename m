@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.27.1 -> 1.28.1
-Date: Sun, 25 May 2025 21:23:06 +0000
-Message-ID: <394753.merged.1748208186@nixpkgs.nixlore.dev>
-In-Reply-To: <394753@nixpkgs.nixlore.dev>
-References: <394753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
+Date: Mon, 26 May 2025 11:35:24 +0000
+Message-ID: <394873.c2909415975@nixpkgs.nixlore.dev>
+In-Reply-To: <394873@nixpkgs.nixlore.dev>
+References: <394873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394753
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-2909415975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5d858766ef39567529e362f98972464e8d45ab.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5505

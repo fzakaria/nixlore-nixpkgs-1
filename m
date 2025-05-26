@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: ensure consistency between module option links
-Date: Mon, 26 May 2025 17:43:11 +0000
-Message-ID: <410452.merged.1748281391@nixpkgs.nixlore.dev>
-In-Reply-To: <410452@nixpkgs.nixlore.dev>
-References: <410452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
+Date: Mon, 26 May 2025 18:32:54 +0000
+Message-ID: <410204.c2910418434@nixpkgs.nixlore.dev>
+In-Reply-To: <410204@nixpkgs.nixlore.dev>
+References: <410204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410452
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#issuecomment-2910418434
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdc995d3e97cec29eacc8fbe87e66edfea26b861.
+I don't think I want to bump these, I tried by bumping the version and updating the content hash of `ligo` but the build fails. And `comby` had it's last release in 2022.

@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama: Ollama always rebuilds
-Date: Mon, 26 May 2025 08:36:56 +0000
-Message-ID: <411055.closed.1748248616@nixpkgs.nixlore.dev>
-In-Reply-To: <411055@nixpkgs.nixlore.dev>
-References: <411055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/limine: substituteAll -> replaceVarsWith
+Date: Mon, 26 May 2025 08:37:34 +0000
+Message-ID: <411047.merged.1748248654@nixpkgs.nixlore.dev>
+In-Reply-To: <411047@nixpkgs.nixlore.dev>
+References: <411047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411055
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411047
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into release-25.05 as 8c8ba680ec4ce40840e98bc03a11e816c9035c8b.

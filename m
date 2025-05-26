@@ -1,75 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.dissect-volume: 3.13 -> 3.15
-Date: Mon, 26 May 2025 19:58:36 +0000
-Message-ID: <411224.patch.63a699bb88aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.dissect-esedb: 3.15 -> 3.16
+Date: Mon, 26 May 2025 19:58:37 +0000
+Message-ID: <411224.patch.3afc9d7bb2c7@nixpkgs.nixlore.dev>
 In-Reply-To: <411224@nixpkgs.nixlore.dev>
 References: <411224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224/commits/63a699bb88aaadd2da6b49e61ddd4cd34b8d2e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224/commits/3afc9d7bb2c78472c90b87ac9964335de3f64c5f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect.volume/releases/tag/3.15
----
- .../python-modules/dissect-volume/default.nix  | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Diff: https://github.com/fox-it/dissect.esedb/compare/refs/tags/3.15...refs/tags/3.16
 
-diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
-index 658006309fa6..0ec6bc843f4a 100644
---- a/pkgs/development/python-modules/dissect-volume/default.nix
-+++ b/pkgs/development/python-modules/dissect-volume/default.nix
+Changelog: https://github.com/fox-it/dissect.esedb/releases/tag/3.16
+---
+ pkgs/development/python-modules/dissect-esedb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
+index 2695c6ed9a2e..6f1de7253e33 100644
+--- a/pkgs/development/python-modules/dissect-esedb/default.nix
++++ b/pkgs/development/python-modules/dissect-esedb/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-volume";
--  version = "3.13";
-+  version = "3.15";
+   pname = "dissect-esedb";
+-  version = "3.15";
++  version = "3.16";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
+   disabled = pythonOlder "3.9";
 @@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.volume";
+     repo = "dissect.esedb";
      tag = version;
--    hash = "sha256-uTbXvJ8lP4ir9rTToDGYXD837Z1fzi+Eh6cASg+jxdc=";
-+    hash = "sha256-QxIZg0svKBHp7uVsK4S40oDBOxFudSHBzi6I2iloiok=";
+-    hash = "sha256-FuJZambygHBBDxmHk2bZ3oJiuB4ca9aduSXqxiBQWIA=";
++    hash = "sha256-jLv62/3U89sbmcHAA2YYwVPLlLj85nMn4PRE565ppw4=";
    };
  
-   build-system = [
-@@ -40,13 +40,23 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # gzip.BadGzipFile: Not a gzipped file
-+    "test_apm"
-+    "test_bsd"
-+    "test_bsd64"
-     "test_ddf_read"
-     "test_dm_thin"
--    "test_lvm"
-+    "test_gpt_4k"
-+    "test_gpt_esxi_no_name_xff"
-+    "test_gpt_esxi"
-+    "test_gpt"
-+    "test_hybrid_gpt"
-     "test_lvm_mirro"
-     "test_lvm_thin"
-     "test_lvm"
-+    "test_lvm"
-+    "test_mbr"
-     "test_md_raid0_zones"
-+    "test_md_raid1_multiple_disks"
-     "test_md_read"
-     "test_vinum"
-   ];
-@@ -54,7 +64,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Dissect module implementing various utility functions for the other Dissect modules";
-     homepage = "https://github.com/fox-it/dissect.volume";
--    changelog = "https://github.com/fox-it/dissect.volume/releases/tag/${version}";
-+    changelog = "https://github.com/fox-it/dissect.volume/releases/tag/${src.tag}";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ fab ];
-   };
+   nativeBuildInputs = [

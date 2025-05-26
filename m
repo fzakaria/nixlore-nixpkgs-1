@@ -1,38 +1,38 @@
-From: "Cryolitia PukNgae" <cryolitia@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wfview: 2.10 -> 2.11
-Date: Mon, 26 May 2025 10:00:12 +0000
-Message-ID: <411074.patch.cc4689dfdc28@nixpkgs.nixlore.dev>
-In-Reply-To: <411074@nixpkgs.nixlore.dev>
-References: <411074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neko: 2.3.0 -> 2.4.1, modernize
+Date: Mon, 26 May 2025 10:02:05 +0000
+Message-ID: <411071.c2909147983@nixpkgs.nixlore.dev>
+In-Reply-To: <411071@nixpkgs.nixlore.dev>
+References: <411071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411074/commits/cc4689dfdc280217a08009f2648e17b1f3c61963
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411071#issuecomment-2909147983
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wf/wfview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wf/wfview/package.nix b/pkgs/by-name/wf/wfview/package.nix
-index c9c284c261c5..d5e18535a27a 100644
---- a/pkgs/by-name/wf/wfview/package.nix
-+++ b/pkgs/by-name/wf/wfview/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wfview";
--  version = "2.10";
-+  version = "2.11";
- 
-   src = fetchFromGitLab {
-     owner = "eliggett";
-     repo = "wfview";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bFTblsDtFAakbSJfSfKgvoxd1DTSv++rxU6R3/uWo+4=";
-+    hash = "sha256-oPgQnldJA3IEZ0FuigdBpArhVcWE0GR8oa/kyYWDvEo=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411071`
+Commit: `67e185dde6a94cf532c97962b47790c6403c6322`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- haxe (haxe_4_3)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- neko

@@ -1,36 +1,26 @@
-From: "Sveske_Juice" <carl.benjamin.dreyer@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: fix cert/key permission error
-Date: Mon, 26 May 2025 04:50:37 +0000
-Message-ID: <411009.patch.b6dfcedefb0f@nixpkgs.nixlore.dev>
-In-Reply-To: <411009@nixpkgs.nixlore.dev>
-References: <411009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/rl2505: move variants to 25.05
+Date: Mon, 26 May 2025 04:54:10 +0000
+Message-ID: <411008.rc2106507336@nixpkgs.nixlore.dev>
+In-Reply-To: <411008.patch.26781790be6b@nixpkgs.nixlore.dev>
+References: <411008@nixpkgs.nixlore.dev> <411008.patch.26781790be6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411009/commits/b6dfcedefb0f17e33e41e5ee3daf840784b68ec5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411008#discussion_r2106507336
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3303249ed2aa2131480737497abcee373e373216)
----
- nixos/modules/services/networking/syncthing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -3,7 +3,11 @@
+>  ## Highlights {#sec-nixpkgs-release-25.11-highlights}
+> 
+> -- Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc. This option will be removed in a future release.
+> +- The initial work to support native compilation on LoongArch64 has completed, with further changes currently
+> +  in preparation. In accordance with the [Software Development and Build Convention for LoongArch Architectures](https://github.com/loongson/la-softdev-convention),
+> +  this release sets the default march level to `la64v1.0`, covering the desktop and server processors of 3X5000
+> +  and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
+> +  supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 0a901148dc9c..70a96e4740d6 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -886,10 +886,10 @@ in
-               "+${pkgs.writers.writeBash "syncthing-copy-keys" ''
-                 install -dm700 -o ${cfg.user} -g ${cfg.group} ${cfg.configDir}
-                 ${optionalString (cfg.cert != null) ''
--                  install -Dm400 -o ${cfg.user} -g ${cfg.group} ${toString cfg.cert} ${cfg.configDir}/cert.pem
-+                  install -Dm644 -o ${cfg.user} -g ${cfg.group} ${toString cfg.cert} ${cfg.configDir}/cert.pem
-                 ''}
-                 ${optionalString (cfg.key != null) ''
--                  install -Dm400 -o ${cfg.user} -g ${cfg.group} ${toString cfg.key} ${cfg.configDir}/key.pem
-+                  install -Dm600 -o ${cfg.user} -g ${cfg.group} ${toString cfg.key} ${cfg.configDir}/key.pem
-                 ''}
-               ''}";
-           ExecStart = ''
+Looks like a conflict resolution error. In master, this entry is coming from 89113bbe9fefbc1dd4c5735e96d7343b0f0d25ab.

@@ -1,33 +1,17 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nut: add override for apc_modbus+libmodbus, nixos/ups: add package option
-Date: Mon, 26 May 2025 14:56:30 +0000
-Message-ID: <408471.c2910015886@nixpkgs.nixlore.dev>
-In-Reply-To: <408471@nixpkgs.nixlore.dev>
-References: <408471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependabot-cli: 1.63.0 -> 1.64.0
+Date: Mon, 26 May 2025 14:59:45 +0000
+Message-ID: <408542.c2910025370@nixpkgs.nixlore.dev>
+In-Reply-To: <408542@nixpkgs.nixlore.dev>
+References: <408542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408471#issuecomment-2910015886
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408542#issuecomment-2910025370
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/pull/405991 needed again
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408471`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- indi-3rdparty.indi-nut
-- indi-full-nonfree
-- nut
+I gotta figure out how to write an update script.

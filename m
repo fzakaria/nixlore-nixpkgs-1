@@ -1,48 +1,75 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] smtp4dev: use finalAttrs pattern, fix updateScript, adopt
-Date: Mon, 26 May 2025 21:07:07 +0000
-Message-ID: <411238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] smtp4dev: use finalAttrs pattern
+Date: Mon, 26 May 2025 21:07:08 +0000
+Message-ID: <411238.patch.7149b4252d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <411238@nixpkgs.nixlore.dev>
+References: <411238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411238/commits/7149b4252d9cab18118b6c6dde10785562985384
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-update --version-regex` doesn't seem to work if there are too many versions that don't match the regex, which is the case here since upstream seems to create a new pre-release for every commit on master. Instead we just fetch the latest version directly from the GitHub API and use that with `nix-update --version`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sm/smtp4dev/package.nix | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411238
-base-commit: 283ebe6dd2b857df59309bb5ecc2d140402b7df3
+diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+index 6b646d67af72..8d397f268941 100644
+--- a/pkgs/by-name/sm/smtp4dev/package.nix
++++ b/pkgs/by-name/sm/smtp4dev/package.nix
+@@ -9,25 +9,19 @@
+   dotnetCorePackages,
+   nix-update-script,
+ }:
+-let
++
++buildDotnetModule (finalAttrs: {
++  pname = "smtp4dev";
+   version = "3.8.6";
++
+   src = fetchFromGitHub {
+     owner = "rnwood";
+     repo = "smtp4dev";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-k4nerh4cVVcFQF7a4Wvcfhefa3SstEOASk+0soN0n9k=";
+   };
+-  npmRoot = "Rnwood.Smtp4dev/ClientApp";
++
+   patches = [ ./smtp4dev-npm-packages.patch ];
+-in
+-buildDotnetModule {
+-  inherit
+-    version
+-    src
+-    npmRoot
+-    patches
+-    ;
+-  pname = "smtp4dev";
+ 
+   nativeBuildInputs = [
+     nodejs
+@@ -36,10 +30,12 @@ buildDotnetModule {
+     stdenv.cc # c compiler is needed for compiling npm-deps
+   ];
+ 
++  npmRoot = "Rnwood.Smtp4dev/ClientApp";
++
+   npmDeps = fetchNpmDeps {
+-    inherit src patches;
++    inherit (finalAttrs) src patches;
+     hash = "sha256-Uj0EnnsA+QHq5KHF2B93OG8rwxYrV6sEgMTbd43ttCA=";
+-    postPatch = "cd ${npmRoot}";
++    postPatch = "cd ${finalAttrs.npmRoot}";
+   };
+ 
+   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+@@ -67,4 +63,4 @@ buildDotnetModule {
+     ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})

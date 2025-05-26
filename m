@@ -1,17 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: Install fish and zsh completions
-Date: Mon, 26 May 2025 11:34:19 +0000
-Message-ID: <410750.r2868128965@nixpkgs.nixlore.dev>
-In-Reply-To: <410750@nixpkgs.nixlore.dev>
-References: <410750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zarf: 0.54.0 -> 0.55.6
+Date: Mon, 26 May 2025 11:38:08 +0000
+Message-ID: <411043.r2868138732@nixpkgs.nixlore.dev>
+In-Reply-To: <411043@nixpkgs.nixlore.dev>
+References: <411043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410750#pullrequestreview-2868128965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411043#pullrequestreview-2868138732
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Sure that the hash did not need an update? :eyes: :wink:

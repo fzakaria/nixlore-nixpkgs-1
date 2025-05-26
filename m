@@ -1,17 +1,27 @@
-From: "gwennlbh" <gwennlbh@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] issurge: init at 1.2.0
-Date: Mon, 26 May 2025 12:57:44 +0000
-Message-ID: <410164.c2909670389@nixpkgs.nixlore.dev>
-In-Reply-To: <410164@nixpkgs.nixlore.dev>
-References: <410164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
+Date: Mon, 26 May 2025 13:21:51 +0000
+Message-ID: <410533.rc2107349649@nixpkgs.nixlore.dev>
+In-Reply-To: <410533.rc2107034126@nixpkgs.nixlore.dev>
+References: <410533@nixpkgs.nixlore.dev> <410533.rc2107034126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410164#issuecomment-2909670389
-X-GitHub-Login: gwennlbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#discussion_r2107349649
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wooops yeah, the tests didn't catch that since they mock subprocess.run haha
+> diff --git a/nixos/modules/services/monitoring/librenms.md b/nixos/modules/services/monitoring/librenms.md
+> @@ -0,0 +1,93 @@
+> [...]
+> +It can happen that the database doesn't get initialized for some reason.
+> +To fix this you manually have to run the following commands once.
+> +
+> +Seed the database:
+> +
+> +```bash
+> +librenms-artisan db:seed --force --no-interaction
+> +```
 
-per https://discourse.nixos.org/t/how-to-package-python-program-that-calls-subprocess-run/22582/6?u=gwennlbh, i'm thinking of adding `makeBinPath [ gh glab ]` to the PATH, is it the right thing to do here?
+Done.

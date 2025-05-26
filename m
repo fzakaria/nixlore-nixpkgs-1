@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fancontrol-gui: init at 0.8
-Date: Mon, 26 May 2025 07:42:27 +0000
-Message-ID: <405597.merged.1748245347@nixpkgs.nixlore.dev>
-In-Reply-To: <405597@nixpkgs.nixlore.dev>
-References: <405597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 3.7.3 -> 3.8
+Date: Mon, 26 May 2025 10:49:12 +0000
+Message-ID: <405861.merged.1748256552@nixpkgs.nixlore.dev>
+In-Reply-To: <405861@nixpkgs.nixlore.dev>
+References: <405861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405597
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405861
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec074ab81aa4ab8d56f1690c464f88fb0e39b066.
+Merged into master as e70e6bc789e4d6482272bc688fb56d20346be4d1.

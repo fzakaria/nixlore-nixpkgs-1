@@ -1,12 +1,12 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Mon, 26 May 2025 16:59:18 +0000
-Message-ID: <394871.rc2107658104@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 17:01:37 +0000
+Message-ID: <394871.rc2107659756@nixpkgs.nixlore.dev>
 In-Reply-To: <394871.rc2104339326@nixpkgs.nixlore.dev>
 References: <394871@nixpkgs.nixlore.dev> <394871.rc2104339326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2107658104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2107659756
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-uwdRrw79be2N1bBILeVa6q/hzx8MXUG8dcR4DU/cskw=";
 > +  };
 
-You can add a commit in kaminpar to support system gtest and then in your nix recipe fetch the patch in the form
-```
-  patches = [
-    (fetchpatch2 {
-      url = "https://github.com/Kahip/Kaminpar/commit/****.patch?index=full";
-      hash = "";
-    })
-  ];
-```
+It's just-in-time to bump your version to support system kassert/kagen when kassert/kagen is available in nixpkgs.
+For now, a patch is enough.

@@ -1,13 +1,13 @@
-From: "dsalwasser" <dsalwasser@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Mon, 26 May 2025 16:44:27 +0000
-Message-ID: <394871.rc2107645220@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 16:49:41 +0000
+Message-ID: <394871.rc2107649389@nixpkgs.nixlore.dev>
 In-Reply-To: <394871.rc2104339326@nixpkgs.nixlore.dev>
 References: <394871@nixpkgs.nixlore.dev> <394871.rc2104339326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2107645220
-X-GitHub-Login: dsalwasser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2107649389
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-uwdRrw79be2N1bBILeVa6q/hzx8MXUG8dcR4DU/cskw=";
 > +  };
 
-I added gtest from nixpkgs instead of fetching it!
+Looks like both kagen and kaminpar prefer FetchContent_MakeAvailable(googletest) rather than use system gtest via find_package(gtest), i think you could provide an option to use system gtest just as what kassert do
+https://github.com/kamping-site/kassert/blob/27e05a665d0bd39d97c693e56428884e45935061/tests/cmake/KassertTestHelper.cmake#L9-16

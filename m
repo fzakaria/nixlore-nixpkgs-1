@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Mon, 26 May 2025 05:54:34 +0000
-Message-ID: <404864.rc2106565859@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 07:11:02 +0000
+Message-ID: <404864.rc2106702284@nixpkgs.nixlore.dev>
 In-Reply-To: <404864.rc2094087111@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev> <404864.rc2094087111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2106565859
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2106702284
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,7 @@ Content-Transfer-Encoding: 8bit
 > +  # used throughout systemd's BPF programs.
 > +  vmlinux-h ? "${callPackage ./vmlinux-btf.nix { }}/vmlinux.h",
 
-Yes, it's for a personal project and far from ready for now, but I think an easy way to get the vmlinux.h would be useful in general. By the way, eventually I solved this problem with:
-```
-  vmlinux = pkgs.runCommandLocal "vmlinux.h" {} ''
-    ${pkgs.linux-scripts}/bin/extract-vmlinux ${kernel}/bzImage > $out
-  '';
-```
-I'm not sure if there are disadvantages compared to the method used in this PR, but it seems to work for me.
+@rnhmjoj Hmm, your example raises more questions than it answers:
+
+- Do you need `vmlinux`? or `vmlinux.h`? the two have different usages and it won't make sense to use the same approach for both. If your project depends on the kernel it does not make sense to use a generic `vmlinux.h`.
+- `extract-vmlinux` seems to be a horrible hack for something that we can just use `${kernel.dev}/vmlinux` for. Even if it works you need to un-hardcode `bzImage` for other platform's sake

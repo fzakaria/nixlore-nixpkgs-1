@@ -1,48 +1,119 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overcommit: 0.64.0 -> 0.67.1
-Date: Mon, 26 May 2025 17:12:49 +0000
-Message-ID: <411177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overcommit: 0.64.0 -> 0.67.1
+Date: Mon, 26 May 2025 17:12:50 +0000
+Message-ID: <411177.patch.4fe3a79d725a@nixpkgs.nixlore.dev>
+In-Reply-To: <411177@nixpkgs.nixlore.dev>
+References: <411177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411177/commits/4fe3a79d725ab72b8389efaa8c1fd80b27777ad6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update overcommit and switch to pname.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ov/overcommit/Gemfile.lock | 10 +++++-----
+ pkgs/by-name/ov/overcommit/gemset.nix   | 12 ++++++------
+ pkgs/by-name/ov/overcommit/package.nix  |  6 +++---
+ 3 files changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411177
-base-commit: bd604e35600d1912e81d6b145e4c62a8507c5aea
+diff --git a/pkgs/by-name/ov/overcommit/Gemfile.lock b/pkgs/by-name/ov/overcommit/Gemfile.lock
+index fbdb66f8a49d..050edecf783c 100644
+--- a/pkgs/by-name/ov/overcommit/Gemfile.lock
++++ b/pkgs/by-name/ov/overcommit/Gemfile.lock
+@@ -4,12 +4,12 @@ GEM
+     childprocess (5.1.0)
+       logger (~> 1.5)
+     iniparse (1.5.0)
+-    logger (1.6.1)
+-    overcommit (0.64.0)
++    logger (1.7.0)
++    overcommit (0.67.1)
+       childprocess (>= 0.6.3, < 6)
+       iniparse (~> 1.4)
+-      rexml (~> 3.2)
+-    rexml (3.3.7)
++      rexml (>= 3.3.9)
++    rexml (3.4.1)
+ 
+ PLATFORMS
+   ruby
+@@ -18,4 +18,4 @@ DEPENDENCIES
+   overcommit
+ 
+ BUNDLED WITH
+-   2.5.16
++   2.6.6
+diff --git a/pkgs/by-name/ov/overcommit/gemset.nix b/pkgs/by-name/ov/overcommit/gemset.nix
+index 2b03bf49ae8f..670aeff0c827 100644
+--- a/pkgs/by-name/ov/overcommit/gemset.nix
++++ b/pkgs/by-name/ov/overcommit/gemset.nix
+@@ -25,10 +25,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0lwncq2rf8gm79g2rcnnyzs26ma1f4wnfjm6gs4zf2wlsdz5in9s";
++      sha256 = "00q2zznygpbls8asz5knjvvj2brr3ghmqxgr83xnrdj4rk3xwvhr";
+       type = "gem";
+     };
+-    version = "1.6.1";
++    version = "1.7.0";
+   };
+   overcommit = {
+     dependencies = [
+@@ -40,19 +40,19 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0lpl1ppjrqwsmywsb4srfjfm31dna30jrjyx2lkmws7s2jchy94v";
++      sha256 = "1i81n0h8h2mb81kjfvqj493flx7rb809z5w8sbjfd7szsqnq86n7";
+       type = "gem";
+     };
+-    version = "0.64.0";
++    version = "0.67.1";
+   };
+   rexml = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "09shc1dvg88c4yx83d4c9wf26z838nlapa3cmlq8iqdci39a98v2";
++      sha256 = "1jmbf6lf7pcyacpb939xjjpn1f84c3nw83dy3p1lwjx0l2ljfif7";
+       type = "gem";
+     };
+-    version = "3.3.7";
++    version = "3.4.1";
+   };
+ }
+diff --git a/pkgs/by-name/ov/overcommit/package.nix b/pkgs/by-name/ov/overcommit/package.nix
+index 8100ba20db42..c930a64f2531 100644
+--- a/pkgs/by-name/ov/overcommit/package.nix
++++ b/pkgs/by-name/ov/overcommit/package.nix
+@@ -8,7 +8,7 @@
+   testers,
+ }:
+ 
+-bundlerApp {
++bundlerApp rec {
+   pname = "overcommit";
+   gemdir = ./.;
+   exes = [ "overcommit" ];
+@@ -24,7 +24,7 @@ bundlerApp {
+       package = overcommit;
+       version = (import ./gemset.nix).overcommit.version;
+     };
+-    updateScript = bundlerUpdateScript "overcommit";
++    updateScript = bundlerUpdateScript pname;
+   };
+ 
+   meta = with lib; {
+@@ -32,7 +32,7 @@ bundlerApp {
+     homepage = "https://github.com/sds/overcommit";
+     changelog = "https://github.com/sds/overcommit/blob/main/CHANGELOG.md";
+     license = licenses.mit;
+-    mainProgram = "overcommit";
++    mainProgram = pname;
+     maintainers = with maintainers; [
+       Br1ght0ne
+       anthonyroussel

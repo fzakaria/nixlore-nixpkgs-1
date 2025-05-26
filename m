@@ -1,37 +1,49 @@
-From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus/exporters/nut: export all variables by default instead of an arbitrary selection
-Date: Mon, 26 May 2025 15:38:02 +0000
-Message-ID: <411147.patch.986178540172@nixpkgs.nixlore.dev>
-In-Reply-To: <411147@nixpkgs.nixlore.dev>
-References: <411147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maid: update maid gems
+Date: Mon, 26 May 2025 15:38:09 +0000
+Message-ID: <411140.c2910127034@nixpkgs.nixlore.dev>
+In-Reply-To: <411140@nixpkgs.nixlore.dev>
+References: <411140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411147/commits/986178540172e94c13c36db747b2667582426e5d
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411140#issuecomment-2910127034
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/nut.nix      | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nut.nix b/nixos/modules/services/monitoring/prometheus/exporters/nut.nix
-index 47b45d46f99e..229a0c15ef4f 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nut.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nut.nix
-@@ -67,11 +67,9 @@ in
-         --nut.server=${cfg.nutServer} \
-         --web.listen-address="${cfg.listenAddress}:${toString cfg.port}" \
-         ${optionalString (cfg.nutUser != "") "--nut.username=${cfg.nutUser}"} \
--        ${
--          optionalString (
--            cfg.nutVariables != [ ]
--          ) "--nut.vars_enable=${concatStringsSep "," cfg.nutVariables}"
--        } \
-+        "--nut.vars_enable=${
-+          optionalString (cfg.nutVariables != [ ]) (concatStringsSep "," cfg.nutVariables)
-+        }" \
-         ${concatStringsSep " " cfg.extraFlags}
-     '';
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 411140`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15257219879
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- maid
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- maid
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- maid
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- maid

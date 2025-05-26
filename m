@@ -1,21 +1,59 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvscode-server: 1.88.1 -> 1.99.3
-Date: Mon, 26 May 2025 11:30:40 +0000
-Message-ID: <410777.c2909403919@nixpkgs.nixlore.dev>
-In-Reply-To: <410777@nixpkgs.nixlore.dev>
-References: <410777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.portion: 2.6.0 -> 2.6.1
+Date: Mon, 26 May 2025 11:31:24 +0000
+Message-ID: <411049.c2909405779@nixpkgs.nixlore.dev>
+In-Reply-To: <411049@nixpkgs.nixlore.dev>
+References: <411049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410777#issuecomment-2909403919
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411049#issuecomment-2909405779
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Dear @bendlas, I would like to apologize for the mistake I made. It won't happen again.
+## `nixpkgs-review` result
 
-Dear @gerrydoro, thank you very much for your apology. I accept.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Actually, I didn't want to make you feel like you've done anything wrong. As a regular contributor, you're not expected to know all of the community standards. This should just have been caught in review.
+Command: `nixpkgs-review pr 411049`
 
-I would also like to apologize to you for reacting this strongly and for making your contribution less enjoyable than it could have been. I hope you're not dissuaded from contributing in the future, by this experience.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.portion
+- python312Packages.portion.dist
+- python313Packages.portion
+- python313Packages.portion.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.portion
+- python312Packages.portion.dist
+- python313Packages.portion
+- python313Packages.portion.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.portion
+- python312Packages.portion.dist
+- python313Packages.portion
+- python313Packages.portion.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.portion
+- python312Packages.portion.dist
+- python313Packages.portion
+- python313Packages.portion.dist

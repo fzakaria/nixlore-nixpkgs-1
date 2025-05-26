@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/rl2505: move variants to 25.05
-Date: Mon, 26 May 2025 04:56:29 +0000
-Message-ID: <411008.rc2106509191@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 04:58:05 +0000
+Message-ID: <411008.rc2106511129@nixpkgs.nixlore.dev>
 In-Reply-To: <411008.rc2106507336@nixpkgs.nixlore.dev>
 References: <411008@nixpkgs.nixlore.dev> <411008.rc2106507336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411008#discussion_r2106509191
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411008#discussion_r2106511129
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
 > +  supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
 
-TBH, not sure the rl2511 changes need backporting; only rl2505 is relevant on this branch, right?
+Yeah, I thought that PR was backported so I kept the line lol. Will remove the change. The conflict didn't look like it was going to add these lines when I viewed things.

@@ -1,45 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
-Date: Mon, 26 May 2025 14:48:47 +0000
-Message-ID: <411030.c2909994386@nixpkgs.nixlore.dev>
-In-Reply-To: <411030@nixpkgs.nixlore.dev>
-References: <411030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.polkit-kde-agent-1: add kirigami runtime dependency
+Date: Mon, 26 May 2025 14:50:48 +0000
+Message-ID: <411042.merged.1748271048@nixpkgs.nixlore.dev>
+In-Reply-To: <411042@nixpkgs.nixlore.dev>
+References: <411042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#issuecomment-2909994386
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411042
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/15256537062
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411030`
-Commit: `97afdd4ce6073340c317a4c19a21db788319e318`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- efibooteditor
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411030`
-Commit: `97afdd4ce6073340c317a4c19a21db788319e318`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- efibooteditor
+Merged into master as bde72b81fef23c25aecb5772efa8e3db74931fc1.

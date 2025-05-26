@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] comictagger: init at 1.5.5
-Date: Mon, 26 May 2025 16:43:56 +0000
-Message-ID: <361155.rc2107644779@nixpkgs.nixlore.dev>
-In-Reply-To: <361155.patch.ad4237d85329@nixpkgs.nixlore.dev>
-References: <361155@nixpkgs.nixlore.dev> <361155.patch.ad4237d85329@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 17:12:24 +0000
+Message-ID: <361155.rc2107668256@nixpkgs.nixlore.dev>
+In-Reply-To: <361155.rc2107644779@nixpkgs.nixlore.dev>
+References: <361155@nixpkgs.nixlore.dev> <361155.rc2107644779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r2107644779
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r2107668256
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postCheck
 > +  '';
 
-```suggestion
-  nativeCheckInputs = [
-    pytestCheckHook
-  ];
-
-  preCheck = ''
-    rm -r unrar
-  '';
-```
-Another case of #123561. This works.
+Fantastic, thank you!

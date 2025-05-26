@@ -1,15 +1,15 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
-Date: Mon, 26 May 2025 10:42:11 +0000
-Message-ID: <409441.closed.1748256131@nixpkgs.nixlore.dev>
-In-Reply-To: <409441@nixpkgs.nixlore.dev>
-References: <409441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit-tempdir.sh: optimize - execute checks in parallel
+Date: Mon, 26 May 2025 12:27:45 +0000
+Message-ID: <409327.c2909574063@nixpkgs.nixlore.dev>
+In-Reply-To: <409327@nixpkgs.nixlore.dev>
+References: <409327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409327#issuecomment-2909574063
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested on aarch64-darwin as well now

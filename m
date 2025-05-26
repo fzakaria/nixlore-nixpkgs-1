@@ -1,15 +1,17 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Passwordless user sudo broken
-Date: Sat, 24 May 2025 07:14:08 +0000
-Message-ID: <380625.c2906534756@nixpkgs.nixlore.dev>
-In-Reply-To: <380625@nixpkgs.nixlore.dev>
-References: <380625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 2.0.0 -> 2.2.1
+Date: Mon, 26 May 2025 20:31:20 +0000
+Message-ID: <380755.c2910588652@nixpkgs.nixlore.dev>
+In-Reply-To: <380755@nixpkgs.nixlore.dev>
+References: <380755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380625#issuecomment-2906534756
-X-GitHub-Login: dibenzepin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380755#issuecomment-2910588652
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also ran into this...I changed `password` to `""` (also a bit confused why my `hashedPasswordFile` doesn't override it...) and now i'm locked out of sudo and need to `chroot` in from boot media to be able to add the other options (because no `sudo` means no switching configurations afaik)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/can-someone-review-merge-sparrow-wallet/64808/1

@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelflasher: 8.0.1.0 -> 8.0.2.1
-Date: Mon, 26 May 2025 15:17:04 +0000
-Message-ID: <411141.patch.8b7fd1fc8f27@nixpkgs.nixlore.dev>
-In-Reply-To: <411141@nixpkgs.nixlore.dev>
-References: <411141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_coqPackages.ElmExtract?= =?utf-8?q?ion:_0.1.0_=E2=86=92_0.1.1?=
+Date: Mon, 26 May 2025 15:18:37 +0000
+Message-ID: <411133.merged.1748272717@nixpkgs.nixlore.dev>
+In-Reply-To: <411133@nixpkgs.nixlore.dev>
+References: <411133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411141/commits/8b7fd1fc8f27bacaa3a82b22877ceae5998d6edb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411133
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixelflasher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
-index 71d9e9c4dc6b..32a9a427b3f6 100644
---- a/pkgs/by-name/pi/pixelflasher/package.nix
-+++ b/pkgs/by-name/pi/pixelflasher/package.nix
-@@ -10,14 +10,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "pixelflasher";
--  version = "8.0.1.0";
-+  version = "8.0.2.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "badabing2005";
-     repo = "PixelFlasher";
-     tag = "v${version}";
--    hash = "sha256-3cIrQ5MbYfWpxFZBJTg0h/Q8PHsWP4KYZvGUnhMEjK4=";
-+    hash = "sha256-PL3QCCUczU+yCjSqmx34pR0TqDE2Ypv8/+uRPiR/mhY=";
-   };
- 
-   desktopItems = [
+Merged into release-25.05 as 8739614fd6f496b893e806f8acae1aa0a1795446.

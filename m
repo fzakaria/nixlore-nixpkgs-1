@@ -1,60 +1,26 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidginPackages.pidgin-sipe: fix compilation error with libxml2
-Date: Mon, 26 May 2025 04:54:56 +0000
-Message-ID: <411011.patch.5cbc0dab6102@nixpkgs.nixlore.dev>
-In-Reply-To: <411011@nixpkgs.nixlore.dev>
-References: <411011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/rl2505: move variants to 25.05
+Date: Mon, 26 May 2025 04:56:29 +0000
+Message-ID: <411008.rc2106509191@nixpkgs.nixlore.dev>
+In-Reply-To: <411008.rc2106507336@nixpkgs.nixlore.dev>
+References: <411008@nixpkgs.nixlore.dev> <411008.rc2106507336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411011/commits/5cbc0dab6102603e6a0cf83b391e6ff491f69d37
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411008#discussion_r2106509191
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7970325edbd3ec479b86907bce31f3af885858ba)
----
- .../0001-fix-libxml-error-signature.patch     | 21 +++++++++++++++++++
- .../pidgin/pidgin-plugins/sipe/default.nix    |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -3,7 +3,11 @@
+>  ## Highlights {#sec-nixpkgs-release-25.11-highlights}
+> 
+> -- Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc. This option will be removed in a future release.
+> +- The initial work to support native compilation on LoongArch64 has completed, with further changes currently
+> +  in preparation. In accordance with the [Software Development and Build Convention for LoongArch Architectures](https://github.com/loongson/la-softdev-convention),
+> +  this release sets the default march level to `la64v1.0`, covering the desktop and server processors of 3X5000
+> +  and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
+> +  supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
-new file mode 100644
-index 000000000000..2ff8821e6119
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
-@@ -0,0 +1,21 @@
-+diff --git a/src/core/sipe-xml.c b/src/core/sipe-xml.c
-+index cfc5311..c38f6e8 100644
-+--- a/src/core/sipe-xml.c
-++++ b/src/core/sipe-xml.c
-+@@ -29,6 +29,7 @@
-+ #include <time.h>
-+ 
-+ #include "libxml/parser.h"
-++#include "libxml/xmlerror.h"
-+ #include "libxml/c14n.h"
-+ #include "libxml/xmlversion.h"
-+ 
-+@@ -154,7 +155,7 @@ static void callback_error(void *user_data, const char *msg, ...)
-+ 	g_free(errmsg);
-+ }
-+ 
-+-static void callback_serror(void *user_data, xmlErrorPtr error)
-++static void callback_serror(void *user_data, const xmlError *error)
-+ {
-+ 	struct _parser_data *pd = user_data;
-+ 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-index 37e69759286f..15706024b23c 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
-       url = "https://repo.or.cz/siplcs.git/patch/583a734e63833f03d11798b7b0d59a17d08ae60f";
-       sha256 = "Ai6Czpy/FYvBi4GZR7yzch6OcouJgfreI9HcojhGVV4=";
-     })
-+    ./0001-fix-libxml-error-signature.patch
-   ];
- 
-   nativeBuildInputs = [ intltool ];
+TBH, not sure the rl2511 changes need backporting; only rl2505 is relevant on this branch, right?

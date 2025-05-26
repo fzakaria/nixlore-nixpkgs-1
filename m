@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail: use PyPI version with assets
-Date: Mon, 26 May 2025 15:19:21 +0000
-Message-ID: <411142.c2910083971@nixpkgs.nixlore.dev>
-In-Reply-To: <411142@nixpkgs.nixlore.dev>
-References: <411142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.173 -> 2.178
+Date: Mon, 26 May 2025 15:19:57 +0000
+Message-ID: <411082.r2868756520@nixpkgs.nixlore.dev>
+In-Reply-To: <411082@nixpkgs.nixlore.dev>
+References: <411082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411142#issuecomment-2910083971
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411082#pullrequestreview-2868756520
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5506
+Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>

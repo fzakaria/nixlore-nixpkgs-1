@@ -1,24 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Sun, 25 May 2025 12:09:21 +0000
-Message-ID: <404864.rc2106181502@nixpkgs.nixlore.dev>
-In-Reply-To: <404864.rc2094087111@nixpkgs.nixlore.dev>
-References: <404864@nixpkgs.nixlore.dev> <404864.rc2094087111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: init mautrix-discord module
+Date: Mon, 26 May 2025 02:52:46 +0000
+Message-ID: <404871.c2908367071@nixpkgs.nixlore.dev>
+In-Reply-To: <404871@nixpkgs.nixlore.dev>
+References: <404871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2106181502
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404871#issuecomment-2908367071
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -87,6 +88,10 @@
->    bpftools,
->    libbpf,
->  
-> +  # vmlinux.h file containing the kernel's BTF information,
-> +  # used throughout systemd's BPF programs.
-> +  vmlinux-h ? "${callPackage ./vmlinux-btf.nix { }}/vmlinux.h",
+@nekowinston thanks for letting me know, I think if I remember correctly (I was rather sleep deprived at the time) the test I brought over from a stale PR for the same service but forgot to actually make any changes to it, so I'll make sure I go over that asap and get it fixed. I've been working on this off and on, and I'm nearing the end of my degree so some of my commits have gotten a touch sloppy and I apologise for that.
 
-Somebody (I think @rnhmjoj?) was already talking on Matrix about having another package that will need something very similar.
+Gonna make sure I clean everything up and make absolutely sure it's all working again.

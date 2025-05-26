@@ -1,16 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CalCLI: init at 0.0.6
-Date: Mon, 26 May 2025 19:29:00 +0000
-Message-ID: <411196.r2869070286@nixpkgs.nixlore.dev>
-In-Reply-To: <411196@nixpkgs.nixlore.dev>
-References: <411196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dissect-cstruct: 4.3 -> 4.5
+Date: Mon, 26 May 2025 19:30:40 +0000
+Message-ID: <411213.merged.1748287840@nixpkgs.nixlore.dev>
+In-Reply-To: <411213@nixpkgs.nixlore.dev>
+References: <411213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411196#pullrequestreview-2869070286
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
-I have two smaller points but other than that from my perspective, this looks fine!
+Merged into master as fca5f77bd80c6783578bd4f06d77c6d034186f4d.

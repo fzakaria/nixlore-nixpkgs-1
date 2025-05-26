@@ -1,19 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlivePackages: generate fixed-hashes.nix with standard formatting
-Date: Mon, 26 May 2025 03:02:37 +0000
-Message-ID: <410920.r2867114296@nixpkgs.nixlore.dev>
-In-Reply-To: <410920@nixpkgs.nixlore.dev>
-References: <410920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nextcloud31Packages.apps.recognize: fix compilation
+Date: Mon, 26 May 2025 03:03:56 +0000
+Message-ID: <410985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410920#pullrequestreview-2867114296
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #400158.
 
-Looks good
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/410985
+base-commit: 7293bffe9fc2e59b3458180a576986c9fbdd5e30

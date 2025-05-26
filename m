@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Mon, 26 May 2025 20:22:00 +0000
-Message-ID: <402198.rc2107824624@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.192 -> 0.193
+Date: Mon, 26 May 2025 21:20:56 +0000
+Message-ID: <402441.c2910645976@nixpkgs.nixlore.dev>
+In-Reply-To: <402441@nixpkgs.nixlore.dev>
+References: <402441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2107824624
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402441#issuecomment-2910645976
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -242,6 +242,28 @@ let
->  
->          installPhase = "mv $buildRoot/.config $out";
->  
-> +        doCheck = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What would be a better way? Also, I thought it had to be explicitly opted out for cross.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5509

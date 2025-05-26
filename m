@@ -1,31 +1,38 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github/PULL_REQUEST_TEMPLATE: mention other contributing doc as well
-Date: Mon, 26 May 2025 14:42:59 +0000
-Message-ID: <411130.patch.82611974ceb7@nixpkgs.nixlore.dev>
-In-Reply-To: <411130@nixpkgs.nixlore.dev>
-References: <411130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-top-level-workspace: init at 0-unstable-2024-11-22
+Date: Mon, 26 May 2025 14:46:19 +0000
+Message-ID: <411127.c2909988051@nixpkgs.nixlore.dev>
+In-Reply-To: <411127@nixpkgs.nixlore.dev>
+References: <411127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411130/commits/82611974ceb73bb80158f36f548d75f47e10d943
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411127#issuecomment-2909988051
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/PULL_REQUEST_TEMPLATE.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Could you please take a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?
+that's from the [Readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md):
+"
+Commit conventions
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 27635498f54d..1ed8ae285d89 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -30,7 +30,7 @@ For new packages please briefly describe the package or provide a link to its ho
- - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-   - [ ] (Module updates) Added a release notes entry if the change is significant
-   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
--- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
- 
- <!--
- To help with the large amounts of pull requests, we would appreciate your
+Make sure you read about the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) common to Nixpkgs as a whole.
+
+Format the commit messages in the following way:
+
+(pkg-name): (from -> to | init at version | refactor | etc)
+
+(Motivation for change. Link to release notes. Additional information.)
+
+    Examples:
+
+        nginx: init at 2.0.1
+
+        firefox: 54.0.1 -> 55.0
+
+        https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
+
+(using "→" instead of "->" is also accepted)
+"
+Exactly this point is not clear to me. This package has no tag and therefore by definition no version. Nevertheless, it is buildable. How should I deal with this?

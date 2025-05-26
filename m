@@ -1,75 +1,17 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uudeview: update to new repo, fixes build
-Date: Mon, 26 May 2025 10:47:53 +0000
-Message-ID: <411084.patch.b8c610d7beff@nixpkgs.nixlore.dev>
-In-Reply-To: <411084@nixpkgs.nixlore.dev>
-References: <411084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.28.1 -> 0.28.2
+Date: Mon, 26 May 2025 10:52:58 +0000
+Message-ID: <411083.r2868029986@nixpkgs.nixlore.dev>
+In-Reply-To: <411083@nixpkgs.nixlore.dev>
+References: <411083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411084/commits/b8c610d7beff0a15afcdcebd135311b6e8501a38
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411083#pullrequestreview-2868029986
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uudeview/package.nix | 27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uu/uudeview/package.nix b/pkgs/by-name/uu/uudeview/package.nix
-index 511ccd0efd1b..211a70b7ff11 100644
---- a/pkgs/by-name/uu/uudeview/package.nix
-+++ b/pkgs/by-name/uu/uudeview/package.nix
-@@ -1,19 +1,21 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
--  fetchpatch,
-+  fetchFromGitHub,
-   tcl,
-   tk,
-+  autoreconfHook,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "uudeview";
--  version = "0.5.20";
-+  version = "0.5.20-unstable-2025-03-20";
- 
--  src = fetchurl {
--    url = "http://www.fpx.de/fp/Software/UUDeview/download/uudeview-${version}.tar.gz";
--    sha256 = "0dg4v888fxhmf51vxq1z1gd57fslsidn15jf42pj4817vw6m36p4";
-+  src = fetchFromGitHub {
-+    owner = "hannob";
-+    repo = "uudeview";
-+    rev = "7640bc56aa5016cdc9c139eb1ab3ec874e47c744";
-+    hash = "sha256-IdHxkrXe+2I+aJpZ0bhimXq4xEXE9HDXrL5DtCs7MKk=";
-   };
- 
-   buildInputs = [
-@@ -21,22 +23,13 @@ stdenv.mkDerivation rec {
-     tk
-   ];
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   configureFlags = [
-     "--enable-tk=${tk.dev}"
-     "--enable-tcl=${tcl}"
-   ];
- 
--  patches = [
--    # https://wiki.tcl.tk/3577
--    ./matherr.patch
--    # format hardening
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/OpenMandrivaAssociation/uudeview/master/uudeview-0.5.20-fix-str-fmt.patch";
--      sha256 = "1biipck60mhpd0j6jwizaisvqa8alisw1dpfqm6zf7ic5b93hmfw";
--      extraPrefix = "";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace tcl/xdeview --replace "exec uuwish" "exec $out/bin/uuwish"
-   '';
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

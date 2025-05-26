@@ -1,20 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Mon, 26 May 2025 13:32:34 +0000
-Message-ID: <394871.r2868413760@nixpkgs.nixlore.dev>
-In-Reply-To: <394871@nixpkgs.nixlore.dev>
-References: <394871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
+Date: Mon, 26 May 2025 14:56:33 +0000
+Message-ID: <394873.c2910016030@nixpkgs.nixlore.dev>
+In-Reply-To: <394873@nixpkgs.nixlore.dev>
+References: <394873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#pullrequestreview-2868413760
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-2910016030
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Despite a nit in the order of inputs arguments, otherwise LGTM.
-@NickCao wdyt.
-
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+@ofborg build cddlc

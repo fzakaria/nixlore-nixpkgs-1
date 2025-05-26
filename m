@@ -1,50 +1,33 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Mon, 26 May 2025 19:44:31 +0000
-Message-ID: <410912.rc2107799641@nixpkgs.nixlore.dev>
-In-Reply-To: <410912.rc2107669499@nixpkgs.nixlore.dev>
-References: <410912@nixpkgs.nixlore.dev> <410912.rc2107669499@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 19:54:53 +0000
+Message-ID: <410912.rc2107806459@nixpkgs.nixlore.dev>
+In-Reply-To: <410912.patch.6cc069c68101@nixpkgs.nixlore.dev>
+References: <410912@nixpkgs.nixlore.dev> <410912.patch.6cc069c68101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2107799641
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2107806459
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -106,121 +93,64 @@ let
+> @@ -272,22 +206,215 @@ let
 > [...]
-> +    else if isDerivation v then
-> +      # when encountering a derivation, just use the output path instead of looping over it like a regular attrs
-> +      toOption indent n v
-> +    else if isAttrs v then
-> +      let
-> +        # Use the first component of the attr name as the section type, and the
-> +        # rest if present as the section name
-> +        splits = lib.elemAt (lib.elemAt (lib.split "^([^ ]+)( +(.+))?$" n) 1);
+> +            in
+> +            orig // { inherit merge; };
+> +
+> +          section = submodule' (
+> +            { name, ... }:
+> +            let
+> +              # splits name on the first space
+> +              splits = builtins.match "([^ ]+) (.+)" name;
 
-first of all: i'm going to remove this logic at line 120 & do the regex splitting at line 330, currently it's duped cuz I forgot to remove the upper lines.
-
-> Yes it's equivalent. I just prefer an implementation that doesn't split then concat the name part.
-
-oh wait you mean this line?
-
-```
-${if sectionName == null then "" else "${removePrefix " " sectionName} "}
+```suggestion
+              splits = builtins.match "([^ ]+) +(.+)" name;
 ```
 
-@2xsaiko suggested the following somewhere:
+see https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2107669499. On second thought, not sure if we *should* do this since it makes keys `a b` and `a  b` map to the same section in the config.
 
-```nix
-        sectionType = v.section.type;
-        sectionName = v.section.name;
-        sectionTitle = concatStringsSep " " (
-          filter (s: s != null) [
-            sectionType
-            sectionName
-          ]
-        );
-```
-
-which is way cleaner indeed
+For the current code to not do the same though in the end, it would have to implement escaping in the config printer though ([function settings_section_escape in settings-parser.c](https://github.com/dovecot/core/blob/42864e4182c7bfe2931fdf888f3cb4ba77953dee/src/lib-settings/settings-parser.c#L1153)). Maybe a good idea to implement this because sometimes the section name is interpreted so you might want some of those special chars in the name.

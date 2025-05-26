@@ -1,10 +1,10 @@
 From: "valentinegb" <valentinegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gimp3: not available on darwin platform
-Date: Mon, 26 May 2025 18:16:07 +0000
-Message-ID: <411189@nixpkgs.nixlore.dev>
+Subject: obs-studio: not available on darwin platform
+Date: Mon, 26 May 2025 18:19:12 +0000
+Message-ID: <411190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411190
 X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-Despite GIMP 3 being available for macOS, the gimp3 package does not support the darwin platform.
+Despite OBS Studio being available for macOS, the obs-studio package does not support the darwin platform.
 
 ### Steps to reproduce
 
-1. Attempt to build gimp3 on darwin.
+1. Attempt to build obs-studio on darwin.
 2. Package is not available.
 
 ### Expected behaviour
 
-The gimp3 package should be available on darwin.
+The obs-studio package should be available on darwin.
 
 ### Screenshots
 
@@ -57,7 +57,7 @@ No, I am not using nix-darwin.
 
 ### Notify maintainers
 
-@jtojnar
+@jb55
 
 ---
 
@@ -78,4 +78,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/411189
+GitHub: https://github.com/NixOS/nixpkgs/issues/411190

@@ -1,46 +1,101 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc15: update patches for 15 version
-Date: Mon, 26 May 2025 06:23:29 +0000
-Message-ID: <411025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc15: update patches for 15 version
+Date: Mon, 26 May 2025 06:23:30 +0000
+Message-ID: <411025.patch.67cc3aa69a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <411025@nixpkgs.nixlore.dev>
+References: <411025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411025/commits/67cc3aa69a3b411a4501eb46c67ad38a1e6d35b4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../patches/15/libgcc-darwin-detection.patch  | 11 +++++++++++
+ .../compilers/gcc/patches/default.nix         | 19 ++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411025
-base-commit: 79277868d5741fc028adab59000ceb640d5aa639
+diff --git a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+new file mode 100644
+index 000000000000..810d8e6f69a1
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+@@ -0,0 +1,11 @@
++--- a/libgcc/config.host
+++++ b/libgcc/config.host
++@@ -239,7 +239,7 @@ case ${host} in
++     x86_64-*-darwin2[0-2]*)
++       tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
++       ;;
++-    *-*-darwin2*)
+++    *-*-darwin2* | *-*-darwin)
++       tmake_file="t-darwin-min-11 $tmake_file"
++       ;;
++     *-*-darwin1[89]*)
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 598c42a48d3e..709d35caff38 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -27,11 +27,13 @@
+ }:
+ 
+ let
++  atLeast15 = lib.versionAtLeast version "15";
+   atLeast14 = lib.versionAtLeast version "14";
+   atLeast13 = lib.versionAtLeast version "13";
+   atLeast12 = lib.versionAtLeast version "12";
+   atLeast11 = lib.versionAtLeast version "11";
+   atLeast10 = lib.versionAtLeast version "10";
++  is15 = majorVersion == "15";
+   is14 = majorVersion == "14";
+   is13 = majorVersion == "13";
+   is12 = majorVersion == "12";
+@@ -67,6 +69,10 @@ in
+   [ (if atLeast12 then ./gcc-12-no-sys-dirs.patch else ./no-sys-dirs.patch) ]
+   ++ (
+     {
++      "15" = [
++        ./13/no-sys-dirs-riscv.patch
++        ./13/mangle-NIX_STORE-in-__FILE__.patch
++      ];
+       "14" = [
+         ./13/no-sys-dirs-riscv.patch
+         ./13/mangle-NIX_STORE-in-__FILE__.patch
+@@ -146,8 +152,11 @@ in
+ 
+ # Fixes detection of Darwin on x86_64-darwin. Otherwise, GCC uses a deployment target of 10.5, which crashes ld64.
+ ++ optional (
+-  atLeast14 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
++  is14 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
+ ) ../patches/14/libgcc-darwin-detection.patch
++++ optional (
++  atLeast15 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
++) ../patches/15/libgcc-darwin-detection.patch
+ 
+ # Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
+ ++ optional (
+@@ -162,6 +171,7 @@ in
+ # Use absolute path in GNAT dylib install names on Darwin
+ ++ optionals (stdenv.hostPlatform.isDarwin && langAda) (
+   {
++    "15" = [ ../patches/14/gnat-darwin-dylib-install-name-14.patch ];
+     "14" = [ ../patches/14/gnat-darwin-dylib-install-name-14.patch ];
+     "13" = [ ./gnat-darwin-dylib-install-name-13.patch ];
+     "12" = [ ./gnat-darwin-dylib-install-name.patch ];
+@@ -171,6 +181,13 @@ in
+ 
+ ++ optionals canApplyIainsDarwinPatches (
+   {
++    "15" = [
++      (fetchpatch {
++        name = "gcc-15-darwin-aarch64-support.patch";
++        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a25079204c1cb3d78ba9dd7dd22b8aecce7ce264/gcc/gcc-15.1.0.diff";
++        sha256 = "sha256-MJxSGv6LEP1sIM8cDqbmfUV7byV0bYgADeIBY/Teyu8=";
++      })
++    ];
+     "14" = [
+       (fetchpatch {
+         name = "gcc-14-darwin-aarch64-support.patch";

@@ -1,66 +1,27 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitmproxy: 12.0.1 -> 12.1.1
-Date: Mon, 26 May 2025 16:25:54 +0000
-Message-ID: <411159.patch.3fc5420e5f82@nixpkgs.nixlore.dev>
-In-Reply-To: <411159@nixpkgs.nixlore.dev>
-References: <411159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: revert addition of `--enable-wayland-ime`
+Date: Mon, 26 May 2025 16:27:03 +0000
+Message-ID: <411104.c2910222575@nixpkgs.nixlore.dev>
+In-Reply-To: <411104@nixpkgs.nixlore.dev>
+References: <411104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411159/commits/3fc5420e5f82b4a29c62f959a238e30863d33ddc
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411104#issuecomment-2910222575
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mitmproxy/mitmproxy/blob/v12.1.1/CHANGELOG.md
+## `nixpkgs-review` result
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411104`
+Commit: `838dcf19592843529278158f95801b87142573a7`
+
 ---
- pkgs/development/python-modules/mitmproxy/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 68faebc6033b..8db9550256a3 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -15,7 +15,6 @@
-   hypothesis,
-   kaitaistruct,
-   ldap3,
--  mitmproxy-linux,
-   mitmproxy-rs,
-   msgpack,
-   passlib,
-@@ -31,7 +30,6 @@
-   ruamel-yaml,
-   setuptools,
-   sortedcontainers,
--  stdenv,
-   tornado,
-   urwid,
-   wsproto,
-@@ -40,14 +38,14 @@
- 
- buildPythonPackage rec {
-   pname = "mitmproxy";
--  version = "12.0.1";
-+  version = "12.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
-     tag = "v${version}";
--    hash = "sha256-BKT/qBWlfShAveL1KY5XXgQjhxR3Vr4zoJwiRxtBJkE=";
-+    hash = "sha256-RTHL5+lbR+AbkiE4+z4ZbxZSV2E4NGTmShbMIMRKJPA=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -55,6 +53,7 @@ buildPythonPackage rec {
-     "h2"
-     "passlib"
-     "typing-extensions" # https://github.com/NixOS/nixpkgs/pull/397082
-+    "tornado"
-   ];
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- joplin-desktop

@@ -1,20 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] libadwaita: 1.7.2 -> 1.7.3
-Date: Mon, 26 May 2025 16:58:24 +0000
-Message-ID: <411172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libadwaita: 1.7.2 -> 1.7.3
+Date: Mon, 26 May 2025 16:58:25 +0000
+Message-ID: <411172.patch.d1da8db85ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <411172@nixpkgs.nixlore.dev>
+References: <411172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411172/commits/d1da8db85ccf3cd117a4af2b6c6cca4d6d6c611a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #410978.
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/refs/tags/1.7.2...1.7.3
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.7.3/NEWS
+(cherry picked from commit a839a9dc552cc7ab72851adc4598278efabc8e39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411172
-base-commit: def85600573740d9c70e53545ece4ea047cfe162
+ pkgs/by-name/li/libadwaita/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index 3a224ecaa0e1..af8f38b0aabd 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libadwaita";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   outputs = [
+     "out"
+@@ -36,8 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "libadwaita";
+-    rev = finalAttrs.version;
+-    hash = "sha256-3QrFoUaQe2uIUTV/D4Da31o9Ee2d39/9mz1Is1/x3As=";
++    tag = finalAttrs.version;
++    hash = "sha256-zVmVh1iljidcXU+c7DAGBPkYyJkA11SvXtuCosB/Foc=";
+   };
+ 
+   depsBuildBuild = [
+@@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.src.rev}/NEWS";
++    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.src.tag}/NEWS";
+     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
+     mainProgram = "adwaita-1-demo";
+     homepage = "https://gitlab.gnome.org/GNOME/libadwaita";

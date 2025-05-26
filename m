@@ -1,35 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusuma: 3.7.0 -> 3.9.0
-Date: Mon, 26 May 2025 17:25:53 +0000
-Message-ID: <411169.c2910319438@nixpkgs.nixlore.dev>
-In-Reply-To: <411169@nixpkgs.nixlore.dev>
-References: <411169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: migrate to PCRE2
+Date: Mon, 26 May 2025 17:36:40 +0000
+Message-ID: <411070.merged.1748281000@nixpkgs.nixlore.dev>
+In-Reply-To: <411070@nixpkgs.nixlore.dev>
+References: <411070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411169#issuecomment-2910319438
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411070
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 411169`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15258790267
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fusuma
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fusuma
+Merged into master as c5f66460cff0339b1b99ab562715a4e6f93df69d.

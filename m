@@ -1,15 +1,60 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc865Binary: remove dontChecks
-Date: Mon, 26 May 2025 08:29:00 +0000
-Message-ID: <410817.merged.1748248140@nixpkgs.nixlore.dev>
-In-Reply-To: <410817@nixpkgs.nixlore.dev>
-References: <410817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc15: update patches for 15 version
+Date: Mon, 26 May 2025 08:32:31 +0000
+Message-ID: <411025.c2908959108@nixpkgs.nixlore.dev>
+In-Reply-To: <411025@nixpkgs.nixlore.dev>
+References: <411025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410817
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411025#issuecomment-2908959108
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c80b78e0a167002c924fb40c9b5571a8c373a52.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411025`
+Commit: `67cc3aa69a3b411a4501eb46c67ad38a1e6d35b4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 34 packages built:
+
+- fastStdenv
+- gcc15
+- gcc15.info
+- gcc15.man
+- gcc15Stdenv
+- gccgo15
+- gccgo15.info
+- gccgo15.man
+- gfortran15
+- gfortran15.info
+- gfortran15.man
+- gnat15
+- gnat15.info
+- gnat15.man
+- gnat15Packages.gnatcoll-core
+- gnat15Packages.gnatcoll-cpp
+- gnat15Packages.gnatcoll-db2ada
+- gnat15Packages.gnatcoll-gmp
+- gnat15Packages.gnatcoll-iconv
+- gnat15Packages.gnatcoll-lzma
+- gnat15Packages.gnatcoll-omp
+- gnat15Packages.gnatcoll-postgres
+- gnat15Packages.gnatcoll-python3
+- gnat15Packages.gnatcoll-readline
+- gnat15Packages.gnatcoll-sql
+- gnat15Packages.gnatcoll-sqlite
+- gnat15Packages.gnatcoll-syslog
+- gnat15Packages.gnatcoll-xref
+- gnat15Packages.gnatcoll-zlib
+- gnat15Packages.gnatinspect
+- gnat15Packages.gpr2
+- gnat15Packages.gprbuild
+- gnat15Packages.gprbuild-boot
+- gnat15Packages.xmlada

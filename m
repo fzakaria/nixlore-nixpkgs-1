@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.citra: 0-unstable-2025-05-07 -> 0-unstable-2025-05-17
-Date: Mon, 26 May 2025 07:54:41 +0000
-Message-ID: <410997.merged.1748246081@nixpkgs.nixlore.dev>
-In-Reply-To: <410997@nixpkgs.nixlore.dev>
-References: <410997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/limine: fix boot entry not being created properly
+Date: Mon, 26 May 2025 07:55:03 +0000
+Message-ID: <411045.r2867596918@nixpkgs.nixlore.dev>
+In-Reply-To: <411045@nixpkgs.nixlore.dev>
+References: <411045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410997
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411045#pullrequestreview-2867596918
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc94c04eab26096d1b66ebe666402dfe5211c16f.
+Approved.
+
+Darwin eval is broken, but this PR doesn't even touch a darwin part.
+
+Merging
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

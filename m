@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.svg2tikz: 3.3.0 -> 3.3.1
-Date: Mon, 26 May 2025 01:56:16 +0000
-Message-ID: <410972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.svg2tikz: 3.3.0 -> 3.3.1
+Date: Mon, 26 May 2025 01:56:17 +0000
+Message-ID: <410972.patch.2bfd312d36e7@nixpkgs.nixlore.dev>
+In-Reply-To: <410972@nixpkgs.nixlore.dev>
+References: <410972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410972/commits/2bfd312d36e7f17df817aeef7e73d289230d9fc9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/xyz2tex/svg2tikz/compare/refs/tags/v3.3.0...refs/tags/v3.3.1
 
 Changelog: https://github.com/xyz2tex/svg2tikz/blob/v3.3.1/CHANGELOG.md
-
-closes https://github.com/NixOS/nixpkgs/pull/410695
-closes https://github.com/NixOS/nixpkgs/pull/410756
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/svg2tikz/default.nix          | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/410972
-base-commit: 9f3875761628112140c969c0e7c59295158e09bd
+diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
+index 730100827611..baeb6b6ccda1 100644
+--- a/pkgs/development/python-modules/svg2tikz/default.nix
++++ b/pkgs/development/python-modules/svg2tikz/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   poetry-core,
+   inkex,
+@@ -11,9 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "svg2tikz";
+-  version = "3.3.0";
+-
+-  disabled = pythonOlder "3.7";
++  version = "3.3.1";
+ 
+   pyproject = true;
+ 
+@@ -21,7 +18,7 @@ buildPythonPackage rec {
+     owner = "xyz2tex";
+     repo = "svg2tikz";
+     tag = "v${version}";
+-    hash = "sha256-IIsgyDZkNoKjXt1jyCdBkaT5EWTdS6AmJ4evwbw0fdg=";
++    hash = "sha256-LG8u23pEovF05ApjyxA6AebEjmVtxPxpTp9f2DwkwpM=";
+   };
+ 
+   build-system = [
+@@ -34,6 +31,7 @@ buildPythonPackage rec {
+   ];
+ 
+   pythonRelaxDeps = [
++    "inkex"
+     "lxml"
+   ];
+ 
+@@ -41,12 +39,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "svg2tikz" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/xyz2tex/svg2tikz/blob/${src.rev}/CHANGELOG.md";
++  meta = {
++    changelog = "https://github.com/xyz2tex/svg2tikz/blob/${src.tag}/CHANGELOG.md";
+     homepage = "https://github.com/xyz2tex/svg2tikz";
+     description = "Set of tools for converting SVG graphics to TikZ/PGF code";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
+       dotlambda
+       gal_bolle
+     ];

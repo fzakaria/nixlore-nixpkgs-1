@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.2
-Date: Mon, 26 May 2025 19:02:40 +0000
-Message-ID: <409743.c2910470445@nixpkgs.nixlore.dev>
-In-Reply-To: <409743@nixpkgs.nixlore.dev>
-References: <409743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fish-lsp: 1.0.8-4 -> 1.0.9-1
+Date: Mon, 26 May 2025 20:07:15 +0000
+Message-ID: <409806.c2910561621@nixpkgs.nixlore.dev>
+In-Reply-To: <409806@nixpkgs.nixlore.dev>
+References: <409806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409743#issuecomment-2910470445
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409806#issuecomment-2910561621
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've simplified the source comments to just contain a single link to the CMakeList. I don't want to be updating a multitude of links every time I bump the package
+Good for review now!

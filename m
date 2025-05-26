@@ -1,91 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python313Packages.dissect-qnxfs: init at 1.0
-Date: Mon, 26 May 2025 20:41:25 +0000
-Message-ID: <411234.patch.30a9441ffaa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python313Packages.dissect: 3.18 -> 3.19
+Date: Mon, 26 May 2025 20:41:26 +0000
+Message-ID: <411234.patch.4574b7412829@nixpkgs.nixlore.dev>
 In-Reply-To: <411234@nixpkgs.nixlore.dev>
 References: <411234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411234/commits/30a9441ffaa8a3ea781a9b4e32bad3e96225db2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411234/commits/4574b7412829bf08e0e33a415dfc326259d1c1ca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dissect module implementing a parser for the QNX4 and QNX6 file systems
-
-https://github.com/fox-it/dissect.qnxfs
+Changelog: https://github.com/fox-it/dissect/releases/tag/3.19
 ---
- .../python-modules/dissect-qnxfs/default.nix  | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-qnxfs/default.nix
+ pkgs/development/python-modules/dissect/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-qnxfs/default.nix b/pkgs/development/python-modules/dissect-qnxfs/default.nix
-new file mode 100644
-index 000000000000..fede97c6eef9
---- /dev/null
-+++ b/pkgs/development/python-modules/dissect-qnxfs/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  dissect-cstruct,
-+  dissect-util,
-+  fetchFromGitHub,
-+  setuptools-scm,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dissect-qnxfs";
-+  version = "1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fox-it";
-+    repo = "dissect.qnxfs";
-+    tag = version;
-+    hash = "sha256-UnEwBcaBP64qIWVYWcsxxjWuiAM9yOCGWevnNonQn+8=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    dissect-cstruct
-+    dissect-util
-+  ];
-+
-+  optional-dependencies = {
-+    dev = [
-+      dissect-cstruct
-+      dissect-util
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "dissect.qnxfs" ];
-+
-+  meta = {
-+    description = "Dissect module implementing a parser for the QNX4 and QNX6 file systems";
-+    homepage = "https://github.com/fox-it/dissect.qnxfs";
-+    changelog = "https://github.com/fox-it/dissect.qnxfs/releases/tag/${src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e31c98e68a3e..3acdbeaaeaeb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3645,6 +3645,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
+index 9bc99f3c1615..3f02b6906971 100644
+--- a/pkgs/development/python-modules/dissect/default.nix
++++ b/pkgs/development/python-modules/dissect/default.nix
+@@ -19,6 +19,7 @@
+   dissect-jffs,
+   dissect-ntfs,
+   dissect-ole,
++  dissect-qnxfs,
+   dissect-regf,
+   dissect-shellitem,
+   dissect-sql,
+@@ -36,16 +37,16 @@
  
-   dissect-ole = callPackage ../development/python-modules/dissect-ole { };
+ buildPythonPackage rec {
+   pname = "dissect";
+-  version = "3.18";
++  version = "3.19";
+   pyproject = true;
  
-+  dissect-qnxfs = callPackage ../development/python-modules/dissect-qnxfs { };
-+
-   dissect-regf = callPackage ../development/python-modules/dissect-regf { };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-   dissect-shellitem = callPackage ../development/python-modules/dissect-shellitem { };
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "dissect";
+     tag = version;
+-    hash = "sha256-3yy7BA6FJgAdn2lMSJgyFeVDxJg0f0RWsekkqiqxd7M=";
++    hash = "sha256-eEiWKblhJPkZuxJvwJnHtxwvJ9uhXIkS56CeRtmEfkU=";
+   };
+ 
+   pythonRelaxDeps = true;
+@@ -74,6 +75,7 @@ buildPythonPackage rec {
+     dissect-jffs
+     dissect-ntfs
+     dissect-ole
++    dissect-qnxfs
+     dissect-regf
+     dissect-shellitem
+     dissect-sql

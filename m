@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.1.2 -> 10.3.0
-Date: Mon, 26 May 2025 19:34:20 +0000
-Message-ID: <410490.c2910521090@nixpkgs.nixlore.dev>
-In-Reply-To: <410490@nixpkgs.nixlore.dev>
-References: <410490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfn-changeset-viewer: init at 0.1.0
+Date: Mon, 26 May 2025 20:25:17 +0000
+Message-ID: <410231.c2910581718@nixpkgs.nixlore.dev>
+In-Reply-To: <410231@nixpkgs.nixlore.dev>
+References: <410231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410490#issuecomment-2910521090
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410231#issuecomment-2910581718
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411217
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5508

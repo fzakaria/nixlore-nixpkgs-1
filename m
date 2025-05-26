@@ -1,17 +1,25 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] qgis-ltr: 3.40.6 -> 3.40.7
-Date: Mon, 26 May 2025 20:59:02 +0000
-Message-ID: <411206.r2869151974@nixpkgs.nixlore.dev>
-In-Reply-To: <411206@nixpkgs.nixlore.dev>
-References: <411206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
+Date: Mon, 26 May 2025 21:01:00 +0000
+Message-ID: <411158.rc2107849097@nixpkgs.nixlore.dev>
+In-Reply-To: <411158.rc2107658329@nixpkgs.nixlore.dev>
+References: <411158@nixpkgs.nixlore.dev> <411158.rc2107658329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411206#pullrequestreview-2869151974
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158#discussion_r2107849097
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/gitui/default.nix b/pkgs/by-name/ya/yazi/plugins/gitui/default.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  mkYaziPlugin,
+> +}:
+> +let
+> +  pname = "gitui.yazi";
 
-Reviewed-by: willcohen <willcohen@users.noreply.github.com>
+I guess this is resolved since we dont have decisive opinion agains it.

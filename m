@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/limine: substituteAll -> replaceVarsWith
-Date: Mon, 26 May 2025 07:54:35 +0000
-Message-ID: <411047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: substituteAll -> replaceVarsWith
+Date: Mon, 26 May 2025 07:54:36 +0000
+Message-ID: <411047.patch.7e08f03a7b59@nixpkgs.nixlore.dev>
+In-Reply-To: <411047@nixpkgs.nixlore.dev>
+References: <411047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411047/commits/7e08f03a7b5955ed30d9962532b097cbb96c117f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #406872.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e51e0da386fa40ba26d72c92f61e387c45ef964d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411047
-base-commit: 90f3e9034697f2498a213a52db19cda3d5e4f9e9
+ nixos/modules/system/boot/loader/limine/limine.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+index 182868bd6973..14aa49ae579d 100644
+--- a/nixos/modules/system/boot/loader/limine/limine.nix
++++ b/nixos/modules/system/boot/loader/limine/limine.nix
+@@ -358,12 +358,13 @@ in
+ 
+       system = {
+         boot.loader.id = "limine";
+-        build.installBootLoader = pkgs.substituteAll {
++        build.installBootLoader = pkgs.replaceVarsWith {
+           src = ./limine-install.py;
+           isExecutable = true;
+-
+-          python3 = pkgs.python3.withPackages (python-packages: [ python-packages.psutil ]);
+-          configPath = limineInstallConfig;
++          replacements = {
++            python3 = pkgs.python3.withPackages (python-packages: [ python-packages.psutil ]);
++            configPath = limineInstallConfig;
++          };
+         };
+       };
+     })

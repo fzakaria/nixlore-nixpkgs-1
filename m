@@ -1,19 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ranger: 1.9.3-unstable-2023-08-23 -> 1.9.4, update script, tag in src, rm with lib
-Date: Mon, 26 May 2025 08:03:29 +0000
-Message-ID: <368588.c2908908129@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 08:50:04 +0000
+Message-ID: <368588.c2908995510@nixpkgs.nixlore.dev>
 In-Reply-To: <368588@nixpkgs.nixlore.dev>
 References: <368588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368588#issuecomment-2908908129
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368588#issuecomment-2908995510
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Considering @toonn (in their capacity as upstream) had [previously approved](https://github.com/NixOS/nixpkgs/pull/280143#pullrequestreview-1919587858) of packaging a snapshot of master here, I believe we should revert this downgrade (and preferably backport that to 25.05, as this is a regression from 24.11), then update unstable to the latest commit.
+Honestly my bad for expecting consistency and the basic decency not to randomly downgrade packages with no warning. Should have known better. My interest for contributing to nixpkgs is already dwindling as it is so I'm just gonna fix this for myself and whatever happens here is not my problem anymore.
 
-IMO no, breaking changes between releases is fine, and while maybe this should be in release notes I think the original PR (moving to the unstable branch), from what you described, was misguided.
-
-If we want to keep a separate version of ranger following the master branch, something like `ranger-git` or `ranger-unstable`, that is fine, but the default version should be the stable releases.
+For the record I believe what happened here was an honest mistake. It looks like an accidental regression due to various factors that made it difficult to understand why a random commit was pinned rather than a 6 year old tag, not an intentional breaking change. But whatever, like I said, not my problem.

@@ -1,17 +1,24 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-subs-popout: 0.5.2 -> 0.5.3
-Date: Mon, 26 May 2025 15:48:33 +0000
-Message-ID: <411143.r2868804520@nixpkgs.nixlore.dev>
-In-Reply-To: <411143@nixpkgs.nixlore.dev>
-References: <411143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
+Date: Mon, 26 May 2025 15:53:19 +0000
+Message-ID: <411069.rc2107595640@nixpkgs.nixlore.dev>
+In-Reply-To: <411069.patch.640036c10ee7@nixpkgs.nixlore.dev>
+References: <411069@nixpkgs.nixlore.dev> <411069.patch.640036c10ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411143#pullrequestreview-2868804520
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#discussion_r2107595640
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
+> @@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+>  
+>    installPhase = ''
+>      mkdir -p $out
+> +    mkdir -p $out/include
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+```suggestion
+    mkdir -p $out/include
+```

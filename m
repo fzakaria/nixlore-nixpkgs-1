@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Mon, 26 May 2025 19:41:44 +0000
-Message-ID: <410912.rc2107797874@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 19:44:31 +0000
+Message-ID: <410912.rc2107799641@nixpkgs.nixlore.dev>
 In-Reply-To: <410912.rc2107669499@nixpkgs.nixlore.dev>
 References: <410912@nixpkgs.nixlore.dev> <410912.rc2107669499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2107797874
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2107799641
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +        # rest if present as the section name
 > +        splits = lib.elemAt (lib.elemAt (lib.split "^([^ ]+)( +(.+))?$" n) 1);
 
-Where are you seeing that? It was doing that in the first version, I already complained about that :P
+first of all: i'm going to remove this logic at line 120 & do the regex splitting at line 330, currently it's duped cuz I forgot to remove the upper lines.
 
-I just saw that this takes the second group and then uses removePrefix below instead of just taking the third group, is that what you mean?
+> Yes it's equivalent. I just prefer an implementation that doesn't split then concat the name part.
 
-(Either way, your version using match is a lot better because it doesn't return as complicated of a structure and also the regex is simpler, but this should go away anyway since it's doing the same as the code in the option declaration below. The regex there should probably get the 1-or-more space matches though!)
+oh wait you mean this line?
+
+```
+${if sectionName == null then "" else "${removePrefix " " sectionName} "}
+```
+
+@2xsaiko suggested the following somewhere:
+
+```nix
+        sectionType = v.section.type;
+        sectionName = v.section.name;
+        sectionTitle = concatStringsSep " " (
+          filter (s: s != null) [
+            sectionType
+            sectionName
+          ]
+        );
+```
+
+which is way cleaner indeed

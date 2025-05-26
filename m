@@ -1,19 +1,17 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-screenshot: Window capture crashes immediatelly
-Date: Mon, 26 May 2025 09:47:24 +0000
-Message-ID: <409441.c2909104859@nixpkgs.nixlore.dev>
-In-Reply-To: <409441@nixpkgs.nixlore.dev>
-References: <409441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.7.0 -> 4.8.0
+Date: Mon, 26 May 2025 10:37:45 +0000
+Message-ID: <409531.r2867996151@nixpkgs.nixlore.dev>
+In-Reply-To: <409531@nixpkgs.nixlore.dev>
+References: <409531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409441#issuecomment-2909104859
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409531#pullrequestreview-2867996151
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you see `full` in the output of `echo $RUST_BACKTRACE`? If not, can you try adding it via `environment.variables.RUST_BACKTRACE = "full";`?
+Approved.
 
-This actually worked!
-
-[wgpu_core.log](https://github.com/user-attachments/files/20439146/wgpu_core.log)
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>

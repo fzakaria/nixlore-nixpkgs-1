@@ -1,17 +1,15 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd-table-*: fix meta.description
-Date: Mon, 26 May 2025 06:53:45 +0000
-Message-ID: <410772.c2908756589@nixpkgs.nixlore.dev>
-In-Reply-To: <410772@nixpkgs.nixlore.dev>
-References: <410772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] lomiri.lomiri-mediaplayer-app: 1.1.0 -> 1.1.1
+Date: Mon, 26 May 2025 06:53:59 +0000
+Message-ID: <410773.merged.1748242439@nixpkgs.nixlore.dev>
+In-Reply-To: <410773@nixpkgs.nixlore.dev>
+References: <410773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410772#issuecomment-2908756589
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410773
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, these are obvious copy-paste errors indeed, thanks for fixing them! A couple small nits, but other than that this looks good to me.
-
-Fixed, thanks!
+Merged into release-25.05 as 42b4fbdb33565def57f9d62c283e4b4cda2c7c5b.

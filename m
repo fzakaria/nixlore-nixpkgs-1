@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: Use system jemalloc
-Date: Mon, 26 May 2025 09:43:56 +0000
-Message-ID: <409964.c2909092359@nixpkgs.nixlore.dev>
-In-Reply-To: <409964@nixpkgs.nixlore.dev>
-References: <409964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.18.1 -> 7.19.1
+Date: Mon, 26 May 2025 11:36:54 +0000
+Message-ID: <409648.merged.1748259414@nixpkgs.nixlore.dev>
+In-Reply-To: <409648@nixpkgs.nixlore.dev>
+References: <409648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409964#issuecomment-2909092359
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409648
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411068
+Merged into master as a513e75c0a3b72a047c4fea01d0ea6a89ab9b24c.

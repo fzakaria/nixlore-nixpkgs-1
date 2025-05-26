@@ -1,8 +1,8 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/limine: substituteAll -> replaceVarsWith
-Date: Mon, 26 May 2025 08:27:27 +0000
-Message-ID: <411047.closed.1748248047@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 08:27:31 +0000
+Message-ID: <411047.reopened.1748248051@nixpkgs.nixlore.dev>
 In-Reply-To: <411047@nixpkgs.nixlore.dev>
 References: <411047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

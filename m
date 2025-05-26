@@ -1,17 +1,20 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
-Date: Mon, 26 May 2025 19:01:53 +0000
-Message-ID: <411158.r2869032046@nixpkgs.nixlore.dev>
-In-Reply-To: <411158@nixpkgs.nixlore.dev>
-References: <411158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qgis-ltr: 3.40.6 -> 3.40.7
+Date: Mon, 26 May 2025 19:02:14 +0000
+Message-ID: <411206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158#pullrequestreview-2869032046
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411206
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #408977.
 
-Reviewed-by: DashieTM <DashieTM@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411206
+base-commit: 05f6c66b2f1f86f1e822988b69c89c766a4dea3b

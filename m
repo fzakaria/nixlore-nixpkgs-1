@@ -1,28 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow: init at 3.0.0
-Date: Mon, 26 May 2025 13:00:43 +0000
-Message-ID: <406732.rc2107313581@nixpkgs.nixlore.dev>
-In-Reply-To: <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
-References: <406732@nixpkgs.nixlore.dev> <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch: 2.7.6 -> 2.8
+Date: Mon, 26 May 2025 15:24:17 +0000
+Message-ID: <406766.closed.1748273057@nixpkgs.nixlore.dev>
+In-Reply-To: <406766@nixpkgs.nixlore.dev>
+References: <406766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406732#discussion_r2107313581
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arrow/package.nix b/pkgs/by-name/ar/arrow/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +    install -D -m 755 -t $out/libexec ./build/Arrow
-> +    install -D -m 644 -t $out/libexec ./build/Arrow.pck
-> +
-> +    install -d -m 755 $out/bin
-> +    ln -s $out/libexec/Arrow $out/bin/Arrow
-> +
-> +    install -d -m 755 $out/share/icons/hicolor/256x256/apps
-
-```suggestion
-```
+Closed without merging.

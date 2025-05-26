@@ -1,27 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] comictagger: init at 1.5.5
-Date: Mon, 26 May 2025 17:12:24 +0000
-Message-ID: <361155.rc2107668256@nixpkgs.nixlore.dev>
-In-Reply-To: <361155.rc2107644779@nixpkgs.nixlore.dev>
-References: <361155@nixpkgs.nixlore.dev> <361155.rc2107644779@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 17:38:25 +0000
+Message-ID: <361155.r2868940740@nixpkgs.nixlore.dev>
+In-Reply-To: <361155@nixpkgs.nixlore.dev>
+References: <361155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#discussion_r2107668256
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361155#pullrequestreview-2868940740
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unrar2-cffi/default.nix b/pkgs/development/python-modules/unrar2-cffi/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    pytest
-> +
-> +    runHook postCheck
-> +  '';
+Approved.
 
-Fantastic, thank you!
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,37 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.dissect-sql: 3.10 -> 3.11, python313Packages.dissect-volume: 3.13 -> 3.15, python313Packages.dissect-esedb: 3.15 -> 3.16
-Date: Mon, 26 May 2025 20:05:23 +0000
-Message-ID: <411224.c2910559237@nixpkgs.nixlore.dev>
-In-Reply-To: <411224@nixpkgs.nixlore.dev>
-References: <411224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.fileset.difference: fix type docs
+Date: Mon, 26 May 2025 20:06:44 +0000
+Message-ID: <411227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411224#issuecomment-2910559237
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411227
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Copy&Pasto.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 411224`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.dissect-sql
-- python312Packages.dissect-sql.dist
-- python313Packages.acquire
-- python313Packages.acquire.dist
-- python313Packages.dissect
-- python313Packages.dissect-sql
-- python313Packages.dissect-sql.dist
-- python313Packages.dissect-target
-- python313Packages.dissect-target.dist
-- python313Packages.dissect-volume
-- python313Packages.dissect-volume.dist
-- python313Packages.dissect.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411227
+base-commit: e2833acefc33729fa390610ed75dc0e9a85995c6

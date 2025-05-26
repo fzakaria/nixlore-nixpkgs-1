@@ -1,27 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
-Date: Mon, 26 May 2025 07:30:27 +0000
-Message-ID: <411030.rc2106731289@nixpkgs.nixlore.dev>
-In-Reply-To: <411030.rc2106687777@nixpkgs.nixlore.dev>
-References: <411030@nixpkgs.nixlore.dev> <411030.rc2106687777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wordpressPackages.plugins.civicrm: bump civicrm to 6.2.0 and fix install
+Date: Mon, 26 May 2025 07:31:55 +0000
+Message-ID: <411029.c2908836378@nixpkgs.nixlore.dev>
+In-Reply-To: <411029@nixpkgs.nixlore.dev>
+References: <411029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#discussion_r2106731289
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411029#issuecomment-2908836378
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    qt6.qttools
-> +    qt6.wrapQtAppsHook
+## `nixpkgs-review` result
 
-just tested on kde x11 and plasma and no issues when using it. (no qt6.qtbase or qt6.qtwayland in buildinputs)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411029`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wordpressPackages.plugins.civicrm

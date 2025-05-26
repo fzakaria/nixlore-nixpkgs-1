@@ -1,33 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.IOTty: Fix RiscV cross-compilation
-Date: Mon, 26 May 2025 18:38:12 +0000
-Message-ID: <411195.patch.a6c6250c61b9@nixpkgs.nixlore.dev>
-In-Reply-To: <411195@nixpkgs.nixlore.dev>
-References: <411195@nixpkgs.nixlore.dev>
+Subject: Re: stalwart-mail: malloc errors
+Date: Mon, 26 May 2025 18:40:47 +0000
+Message-ID: <411146.c2910429396@nixpkgs.nixlore.dev>
+In-Reply-To: <411146@nixpkgs.nixlore.dev>
+References: <411146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411195/commits/a6c6250c61b984bcdade56ed2a63c60d8ca232e5
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411146#issuecomment-2910429396
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> Does someone know what it means to replace the rust alloc with rust-jemalloc-sys instant of default glibc malloc?
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 67be5a8cfe4d..da3aea3fd807 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17730,6 +17730,10 @@ with self;
-       url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-${version}.tar.gz";
-       hash = "sha256-sVMJ/IViOJMonLmyuI36ntHmkVa3XymThVOkW+bXMK8=";
-     };
-+    # Fix dynamic loading not available when cross compiling
-+    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+      sed -i '/use IO::File/d' Makefile.PL
-+    '';
-     doCheck = !stdenv.hostPlatform.isDarwin; # openpty fails in the sandbox
-     meta = {
-       homepage = "https://github.com/toddr/IO-Tty";
+This is a misrepresentation of the change.
+Adding the rust-jemalloc-sys itself does not change the allocator at all.
+stalwart already used jemalloc in some capacity before the change:
+https://github.com/stalwartlabs/stalwart/blob/1df88433b2a406fb94af9be17025c9bd6f9198c5/crates/main/src/main.rs#L21
+But it compiles its own vendored version of jemalloc, which does not have the same fixes as our nixpkgs version of jemalloc. The purpose of rust-jemalloc-sys is to create the link between the jemallocator Rust crate and our jemalloc package.
+
+For the actual issue, I think it's exactly this one: https://github.com/facebook/rocksdb/issues/10798
+The real question is why it was _not_ happening before

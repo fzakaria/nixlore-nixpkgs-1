@@ -1,52 +1,82 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "h4rl" <h4rldev@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Mon, 26 May 2025 09:50:40 +0000
-Message-ID: <411069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniaudio: export miniaudio header
+Date: Mon, 26 May 2025 09:50:41 +0000
+Message-ID: <411069.patch.640036c10ee7@nixpkgs.nixlore.dev>
+In-Reply-To: <411069@nixpkgs.nixlore.dev>
+References: <411069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069/commits/640036c10ee78ad7cff305c462cb6342a961b58f
 X-GitHub-Login: h4rldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Copying miniaudio.h to $out/include (to expose the header)
-- Copying only extras to $out (to make dependencies build)
-- Exported a pkg-config file for easy compiler include.
-
-Fixes: #410998
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/miniaudio/package.nix | 34 +++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411069
-base-commit: 703f47030fc84150b771d2555c0fbe545db49ba9
+diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
+index 5f591c1cecba..adece2e438ce 100644
+--- a/pkgs/by-name/mi/miniaudio/package.nix
++++ b/pkgs/by-name/mi/miniaudio/package.nix
+@@ -2,32 +2,52 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  testers,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "miniaudio";
+   version = "0.11.22";
+ 
+   src = fetchFromGitHub {
+     owner = "mackron";
+     repo = "miniaudio";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-o/7sfBcrhyXEakccOAogQqm8dO4Szj1QSpaIHg6OSt4=";
+   };
+ 
+-  installPhase = ''
+-    mkdir -p $out
+-    cp -r $src/* $out/
++  postInstall = ''
++    mkdir -p $out/include
++    mkdir -p $out/lib/pkgconfig
++
++    cp $src/miniaudio.h $out/include
++    ln -s $out/include/miniaudio.h $out
++
++    cp -r $src/extras $out/
++
++    cat <<EOF >$out/lib/pkgconfig/miniaudio.pc
++    prefix=$out
++    includedir=$out/include
++
++    Name: miniaudio
++    Description: An audio playback and capture library in a single source file.
++    Version: $version
++    Cflags: -I$out/include
++    Libs: -lm -lpthread -latomic
++    EOF
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = with lib; {
+     description = "Single header audio playback and capture library written in C";
+     homepage = "https://github.com/mackron/miniaudio";
+-    changelog = "https://github.com/mackron/miniaudio/blob/${src.rev}/CHANGES.md";
++    changelog = "https://github.com/mackron/miniaudio/blob/${finalAttrs.version}/CHANGES.md";
+     license = with licenses; [
+       unlicense # or
+       mit0
+     ];
+     maintainers = [ maintainers.jansol ];
++    pkgConfigModules = [ "miniaudio" ];
+     platforms = platforms.all;
+   };
+-}
++})

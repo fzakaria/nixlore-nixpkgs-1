@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lomiri.lomiri-system-settings-unwrapped: 1.3.0 -> 1.3.2
-Date: Mon, 26 May 2025 06:56:14 +0000
-Message-ID: <410877.merged.1748242574@nixpkgs.nixlore.dev>
-In-Reply-To: <410877@nixpkgs.nixlore.dev>
-References: <410877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
+Date: Mon, 26 May 2025 06:57:48 +0000
+Message-ID: <411030.rc2106684453@nixpkgs.nixlore.dev>
+In-Reply-To: <411030.patch.28127a96f06c@nixpkgs.nixlore.dev>
+References: <411030@nixpkgs.nixlore.dev> <411030.patch.28127a96f06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#discussion_r2106684453
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 612862156b5e7655b93cc1c0025a9eec02473646.
+> diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    install -Dm644 $src/LICENSE.txt $out/share/licenses/${finalAttrs.pname}/LICENSE
+> +  '';
+> +
+> +  meta = {
+> +    description = "Boot Editor for (U)EFI based systems.";
+
+```suggestion
+    description = "Boot Editor for (U)EFI based systems";
+```

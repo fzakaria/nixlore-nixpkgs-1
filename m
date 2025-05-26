@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.26.2 -> 0.26.3
-Date: Mon, 26 May 2025 02:47:23 +0000
-Message-ID: <410984.patch.0271935b80f3@nixpkgs.nixlore.dev>
-In-Reply-To: <410984@nixpkgs.nixlore.dev>
-References: <410984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsync: 0.6.2-unstable-2017-04-25 -> 0.6.3-unstable-2025-05-29
+Date: Mon, 26 May 2025 02:55:45 +0000
+Message-ID: <410983.c2908370555@nixpkgs.nixlore.dev>
+In-Reply-To: <410983@nixpkgs.nixlore.dev>
+References: <410983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410984/commits/0271935b80f3b94588e40dee1b7abc3c6cb6e18d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410983#issuecomment-2908370555
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index 9e58949dde7f..38f8ef761218 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.26.2";
-+  version = "0.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     tag = "v${version}";
--    hash = "sha256-mC7C5B2e57xWrqbyaLM2n79BgdmlgiF2TxTmxT/McSA=";
-+    hash = "sha256-M7hvT7y11X6BN6WJqTIlb5b5x7kaa7MAdhbztZAvJ48=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-z9gS8i9GatDq4flomPcBUpf7b/6BJZ42lGOmpfpdmao=";
-+  vendorHash = "sha256-7zOW1nRhxh+jpGNxAxgepC67NCBA3IIfcOKmniGjkwM=";
- 
-   # options used by upstream:
-   # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410983`
+Commit: `55b2f322ef5d68cc384a1779658d672ae13af06f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- zsync

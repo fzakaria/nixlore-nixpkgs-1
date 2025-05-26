@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
-Date: Mon, 26 May 2025 08:26:31 +0000
-Message-ID: <410204.c2908943953@nixpkgs.nixlore.dev>
-In-Reply-To: <410204@nixpkgs.nixlore.dev>
-References: <410204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.230.0 -> 1.231.0
+Date: Mon, 26 May 2025 08:41:57 +0000
+Message-ID: <410385.c2908979135@nixpkgs.nixlore.dev>
+In-Reply-To: <410385@nixpkgs.nixlore.dev>
+References: <410385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#issuecomment-2908943953
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410385#issuecomment-2908979135
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who knows… Updating `ligo` would also be a very nice thing to do.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410385`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools

@@ -1,17 +1,41 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] edmarketconnector: init at 5.13.1
-Date: Mon, 26 May 2025 20:26:08 +0000
-Message-ID: <411230.r2869124991@nixpkgs.nixlore.dev>
-In-Reply-To: <411230@nixpkgs.nixlore.dev>
-References: <411230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.dissect-ole: 3.10 -> 3.11, python313Packages.dissect-jffs: 1.4 -> 1.5, python313Packages.dissect-volume: 3.13 -> 3.15
+Date: Mon, 26 May 2025 20:31:08 +0000
+Message-ID: <411232.c2910588320@nixpkgs.nixlore.dev>
+In-Reply-To: <411232@nixpkgs.nixlore.dev>
+References: <411232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411230#pullrequestreview-2869124991
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411232#issuecomment-2910588320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411232`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.dissect-jffs
+- python312Packages.dissect-jffs.dist
+- python312Packages.dissect-ole
+- python312Packages.dissect-ole.dist
+- python313Packages.acquire
+- python313Packages.acquire.dist
+- python313Packages.dissect
+- python313Packages.dissect-jffs
+- python313Packages.dissect-jffs.dist
+- python313Packages.dissect-ole
+- python313Packages.dissect-ole.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect-volume
+- python313Packages.dissect-volume.dist
+- python313Packages.dissect.dist

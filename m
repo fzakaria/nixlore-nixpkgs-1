@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.globus-sdk: 3.56.0 -> 3.56.1
-Date: Mon, 26 May 2025 12:48:35 +0000
-Message-ID: <411020.r2868338360@nixpkgs.nixlore.dev>
-In-Reply-To: <411020@nixpkgs.nixlore.dev>
-References: <411020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helio-workstation: 3.15 -> 3.16
+Date: Mon, 26 May 2025 12:50:28 +0000
+Message-ID: <410694.merged.1748263828@nixpkgs.nixlore.dev>
+In-Reply-To: <410694@nixpkgs.nixlore.dev>
+References: <410694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411020#pullrequestreview-2868338360
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410694
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Merged into master as 900a28cc5f22d03fd32e0de2aecb8e9befd7da3d.

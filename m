@@ -1,8 +1,8 @@
 From: "h4rldev" <h4rldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Mon, 26 May 2025 10:19:36 +0000
-Message-ID: <411069.closed.1748254776@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 10:21:59 +0000
+Message-ID: <411069.reopened.1748254919@nixpkgs.nixlore.dev>
 In-Reply-To: <411069@nixpkgs.nixlore.dev>
 References: <411069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

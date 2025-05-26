@@ -1,30 +1,20 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Mon, 26 May 2025 15:58:43 +0000
-Message-ID: <411069.rc2107601884@nixpkgs.nixlore.dev>
-In-Reply-To: <411069.patch.640036c10ee7@nixpkgs.nixlore.dev>
-References: <411069@nixpkgs.nixlore.dev> <411069.patch.640036c10ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] veilid: 0.4.4 -> 0.4.6
+Date: Mon, 26 May 2025 15:59:42 +0000
+Message-ID: <411152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#discussion_r2107601884
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
-> @@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
->  
->    installPhase = ''
->      mkdir -p $out
-> +    mkdir -p $out/include
->      cp -r $src/* $out/
-> +    cp -r $src/miniaudio.h $out/include/
+Bot-based backport to `release-25.05`, triggered by a label in #407787.
 
-It's not a directory, so `-r` is not needed.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I'm curious, though - do we need `miniaudio.h` both in `$src` and in `$src/include`?
-
-```suggestion
-    cp $src/miniaudio.h $out/include/
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411152
+base-commit: 56da1922bc2fcc6ec305cd09121678ac0de66154

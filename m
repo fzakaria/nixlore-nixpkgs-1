@@ -1,31 +1,27 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adguardhome: Build from source
-Date: Mon, 26 May 2025 07:34:02 +0000
-Message-ID: <411034.c2908841798@nixpkgs.nixlore.dev>
-In-Reply-To: <411034@nixpkgs.nixlore.dev>
-References: <411034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
+Date: Mon, 26 May 2025 07:35:16 +0000
+Message-ID: <411030.rc2106739182@nixpkgs.nixlore.dev>
+In-Reply-To: <411030.patch.28127a96f06c@nixpkgs.nixlore.dev>
+References: <411030@nixpkgs.nixlore.dev> <411030.patch.28127a96f06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034#issuecomment-2908841798
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#discussion_r2106739182
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Boot Editor for (U)EFI based systems";
+> +    homepage = "https://github.com/Neverous/efibooteditor";
+> +    changelog = "https://github.com/Neverous/efibooteditor/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.lgpl3Plus;
+> +    broken = stdenv.hostPlatform.isDarwin; # TODO broken on darwin
+> +    platforms = lib.platforms.linux;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411034`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- adguardhome
+should I remove this broken line and let it be `platforms = lib.platforms.linux;`? I don't have a mac to fix the darwin build.

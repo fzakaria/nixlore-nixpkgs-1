@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] open62541: 1.4.10 -> 1.4.12
-Date: Mon, 26 May 2025 05:56:52 +0000
-Message-ID: <408809.merged.1748239012@nixpkgs.nixlore.dev>
-In-Reply-To: <408809@nixpkgs.nixlore.dev>
-References: <408809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] glibc: use secure_getenv for loading locale archive
+Date: Mon, 26 May 2025 05:58:24 +0000
+Message-ID: <408924.merged.1748239104@nixpkgs.nixlore.dev>
+In-Reply-To: <408924@nixpkgs.nixlore.dev>
+References: <408924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408924
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ef06bf42bc40523d938f6e6ef90df690bdd55ad7.
+Merged into staging-25.05 as 1d3097504f54fa4e91ee681415c355eb935bd23b.

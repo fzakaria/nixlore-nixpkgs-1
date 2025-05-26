@@ -1,26 +1,32 @@
-From: "Felipe-9" <Felipe-9@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
-Date: Mon, 26 May 2025 16:50:47 +0000
-Message-ID: <411158.c2910261065@nixpkgs.nixlore.dev>
-In-Reply-To: <411158@nixpkgs.nixlore.dev>
-References: <411158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neko: 2.3.0 -> 2.4.1, modernize
+Date: Mon, 26 May 2025 16:52:10 +0000
+Message-ID: <411071.rc2107651812@nixpkgs.nixlore.dev>
+In-Reply-To: <411071.patch.50f9eb473b5c@nixpkgs.nixlore.dev>
+References: <411071@nixpkgs.nixlore.dev> <411071.patch.50f9eb473b5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158#issuecomment-2910261065
-X-GitHub-Login: Felipe-9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411071#discussion_r2107651812
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/neko/package.nix b/pkgs/by-name/ne/neko/package.nix
+> @@ -73,23 +65,25 @@ stdenv.mkDerivation rec {
+> [...]
+> -      maintainers.marcweber
+> -      maintainers.locallycompact
+> +    maintainers = with lib.maintainers; [
+> +      marcweber
+> +      locallycompact
+>      ];
+> -    platforms = platforms.linux ++ platforms.darwin;
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Could add `meta.broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;`
 
-Command: `nixpkgs-review pr 411158`
+https://github.com/HaxeFoundation/neko/blob/v2-4-1/CMakeLists.txt#L463 (and other uses of neko_exec)
+[Failing log](https://paste.fliegendewurst.eu/QEPW6d.log)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.gitui
+LGTM otherwise

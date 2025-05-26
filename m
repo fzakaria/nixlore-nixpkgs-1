@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ProjectInitiative" <ProjectInitiative@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phonopy: 2.37.0 -> 2.38.2
-Date: Mon, 26 May 2025 15:39:44 +0000
-Message-ID: <406043.c2910130257@nixpkgs.nixlore.dev>
-In-Reply-To: <406043@nixpkgs.nixlore.dev>
-References: <406043@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `linuxKernel.packages.linux_6_14.evdi`
+Date: Mon, 26 May 2025 17:15:10 +0000
+Message-ID: <405908.c2910301109@nixpkgs.nixlore.dev>
+In-Reply-To: <405908@nixpkgs.nixlore.dev>
+References: <405908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406043#issuecomment-2910130257
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405908#issuecomment-2910301109
+X-GitHub-Login: ProjectInitiative
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411148
+Could not reproduce against `unstable` running `nix build .#pkgs.linuxPackages_latest.evdi --rebuild`. I believe the issue was attempting to use a nixpkgs stable kernel and unstable module without knowing it.

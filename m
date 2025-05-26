@@ -1,32 +1,27 @@
-From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/adguardhome: Update binary path
-Date: Mon, 26 May 2025 07:08:54 +0000
-Message-ID: <411034.patch.6e99825c1830@nixpkgs.nixlore.dev>
-In-Reply-To: <411034@nixpkgs.nixlore.dev>
-References: <411034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
+Date: Mon, 26 May 2025 07:09:06 +0000
+Message-ID: <411030.rc2106699734@nixpkgs.nixlore.dev>
+In-Reply-To: <411030.rc2106687777@nixpkgs.nixlore.dev>
+References: <411030@nixpkgs.nixlore.dev> <411030.rc2106687777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034/commits/6e99825c1830d6a816b26ac7d303d6e0832f4f74
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030#discussion_r2106699734
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The compiled binary filename has upper cases
----
- nixos/modules/services/networking/adguardhome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    qt6.qttools
+> +    qt6.wrapQtAppsHook
 
-diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-index fc23d2af0b22..3d700d4584c4 100644
---- a/nixos/modules/services/networking/adguardhome.nix
-+++ b/nixos/modules/services/networking/adguardhome.nix
-@@ -36,7 +36,7 @@ let
-       null;
- 
-   configFile = (settingsFormat.generate "AdGuardHome.yaml" settings).overrideAttrs (_: {
--    checkPhase = "${cfg.package}/bin/adguardhome -c $out --check-config";
-+    checkPhase = "${cfg.package}/bin/AdGuardHome -c $out --check-config";
-   });
- in
- {
+Are you using KDE or manually turned on [qt.enable](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=qt.enable)?

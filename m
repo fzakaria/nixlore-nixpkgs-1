@@ -1,15 +1,15 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] perlPackages.IOPty: upgrade to 1.20
-Date: Sun, 25 May 2025 10:18:38 +0000
-Message-ID: <369330.c2907739094@nixpkgs.nixlore.dev>
+Date: Mon, 26 May 2025 08:43:33 +0000
+Message-ID: <369330.merged.1748249013@nixpkgs.nixlore.dev>
 In-Reply-To: <369330@nixpkgs.nixlore.dev>
 References: <369330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330#issuecomment-2907739094
-X-GitHub-Login: pks-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of latest `staging` branch. Can this be merged given that the changes got multipe approvals?
+Merged into staging as 81f53193292aec18aa7385936606b1d7cc0a3ca1.

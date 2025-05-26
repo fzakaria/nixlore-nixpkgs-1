@@ -1,15 +1,48 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: remove coconnor as maintainer
-Date: Mon, 26 May 2025 05:21:51 +0000
-Message-ID: <411012.merged.1748236911@nixpkgs.nixlore.dev>
-In-Reply-To: <411012@nixpkgs.nixlore.dev>
-References: <411012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.24.5 -> 1.24.6
+Date: Mon, 26 May 2025 05:25:35 +0000
+Message-ID: <410890.c2908571797@nixpkgs.nixlore.dev>
+In-Reply-To: <410890@nixpkgs.nixlore.dev>
+References: <410890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411012
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410890#issuecomment-2908571797
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e475d0562248235a1aaf37cfc37afde7b2e1ce65.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410890`
+Commit: `125c99afd43a53ed48736776898b2fc15f9812e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddev

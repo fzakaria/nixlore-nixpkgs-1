@@ -1,18 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `zsh` depends on deprecated `pcre`
-Date: Mon, 26 May 2025 09:29:20 +0000
-Message-ID: <411056.c2909054175@nixpkgs.nixlore.dev>
-In-Reply-To: <411056@nixpkgs.nixlore.dev>
-References: <411056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] imager: fix numpy header detection
+Date: Mon, 26 May 2025 09:33:15 +0000
+Message-ID: <411066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411056#issuecomment-2909054175
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zsh-users/zsh claims that "PCRE support is now PCRE2", but I don't know if that applies to a released version as well.
+Bot-based backport to `release-25.05`, triggered by a label in #410747.
 
-https://github.com/zsh-users/zsh/commit/b62e911341c8ec7446378b477c47da4256053dc0
-https://github.com/zsh-users/zsh/commit/10bdbd8b5b0b43445aff23dcd412f25cf6aa328a
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411066
+base-commit: 94d5f1a75d661e7bdae8ecaddb34616647f2235c

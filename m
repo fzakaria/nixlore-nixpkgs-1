@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: fix numpy header detection
-Date: Mon, 26 May 2025 09:33:16 +0000
-Message-ID: <410747.c2909060828@nixpkgs.nixlore.dev>
-In-Reply-To: <410747@nixpkgs.nixlore.dev>
-References: <410747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gradle: 8.14 -> 8.14.1
+Date: Mon, 26 May 2025 09:34:02 +0000
+Message-ID: <410828.merged.1748252042@nixpkgs.nixlore.dev>
+In-Reply-To: <410828@nixpkgs.nixlore.dev>
+References: <410828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410747#issuecomment-2909060828
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410828
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411066
+Merged into release-25.05 as 3aac40a126b0caaf33ddb741a3c5ccd64eac7360.

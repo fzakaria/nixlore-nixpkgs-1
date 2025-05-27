@@ -1,79 +1,50 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] render50: init at 9.2.7
-Date: Tue, 27 May 2025 04:23:22 +0000
-Message-ID: <411292.patch.f81f12278b46@nixpkgs.nixlore.dev>
-In-Reply-To: <411292@nixpkgs.nixlore.dev>
-References: <411292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: remove propagated-build-inputs when static
+Date: Tue, 27 May 2025 04:53:32 +0000
+Message-ID: <411293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292/commits/f81f12278b467f4b19c9e2bb91589ad2939e6a06
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411293
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/re/render50/package.nix | 53 ++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/re/render50/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/re/render50/package.nix b/pkgs/by-name/re/render50/package.nix
-new file mode 100644
-index 000000000000..132d1a76af3e
---- /dev/null
-+++ b/pkgs/by-name/re/render50/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  versionCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "render50";
-+  version = "9.2.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cs50";
-+    repo = "render50";
-+    tag = "v${version}";
-+    hash = "sha256-ZCSd1Y7PPVkMQWkEgcaqh3Ypy8OrWxI9iM2HMVT/VeA=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    backports-shutil-which
-+    braceexpand
-+    beautifulsoup4
-+    natsort
-+    pygments
-+    pypdf
-+    requests
-+    six
-+    termcolor
-+    weasyprint
-+  ];
-+
-+  nativeCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  # no pytest checks
-+
-+  meta = {
-+    description = "Generate syntax-highlighted PDFs of source code";
-+    homepage = "https://cs50.readthedocs.io/render50/";
-+    downloadPage = "https://github.com/cs50/render50";
-+    changelog = "https://github.com/cs50/render50/releases/tag/v${version}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+    mainProgram = "render50";
-+  };
-+}
+Build `pkgsStatic.nixVersions.nix_2_29` and check `result` via `nix path-info -r`.
+
+Ties into https://github.com/NixOS/nix/pull/13275
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411293
+base-commit: 5bd1c9f85ad8ea7aee256d785f9455ee106a0348

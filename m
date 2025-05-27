@@ -1,26 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.173 -> 2.178
-Date: Tue, 27 May 2025 22:49:08 +0000
-Message-ID: <411082.c2914362111@nixpkgs.nixlore.dev>
-In-Reply-To: <411082@nixpkgs.nixlore.dev>
-References: <411082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djangosaml2: update changelog url
+Date: Tue, 27 May 2025 22:50:49 +0000
+Message-ID: <411176.r2872929394@nixpkgs.nixlore.dev>
+In-Reply-To: <411176@nixpkgs.nixlore.dev>
+References: <411176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411082#issuecomment-2914362111
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411176#pullrequestreview-2872929394
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can merge this pr made by r-ryantm
+Approved.
 
-- if you are a maintainer and
-- if your package is in `pkgs/by-name`
-
-just comment
-
-```
-@NixOS/nixpkgs-merge-bot merge
-```
-
-See https://github.com/NixOS/nixpkgs-merge-bot#features
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

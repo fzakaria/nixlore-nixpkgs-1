@@ -1,30 +1,31 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] k3s_1_33: 1.33.0 -> 1.33.1
-Date: Tue, 27 May 2025 20:27:06 +0000
-Message-ID: <411520.r2872529978@nixpkgs.nixlore.dev>
-In-Reply-To: <411520@nixpkgs.nixlore.dev>
-References: <411520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.16.9 -> 3.16.10
+Date: Tue, 27 May 2025 20:28:57 +0000
+Message-ID: <411521.c2913951935@nixpkgs.nixlore.dev>
+In-Reply-To: <411521@nixpkgs.nixlore.dev>
+References: <411521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411520#pullrequestreview-2872529978
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411521#issuecomment-2913951935
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-# `nixpkgs-review` result
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411520`
+Command: `nixpkgs-review pr 411521`
+Commit: `6ee1ed9b82bf4a86a63fb4a213dbafb7f9049a38`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- k3s_1_33
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+- bottles
+- bottles-unwrapped
+- gamescope
+- gamescope-wsi
+- opengamepadui

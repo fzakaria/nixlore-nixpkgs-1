@@ -1,78 +1,33 @@
 From: "Daniel Sampliner" <samplinerD@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] skawarePackages: add passthru.updateScript
-Date: Tue, 27 May 2025 22:47:15 +0000
-Message-ID: <411560.patch.e8b90ebc4895@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] skawarePackages.mdevd: 0.1.6.4 -> 0.1.7.0
+Date: Tue, 27 May 2025 22:47:16 +0000
+Message-ID: <411560.patch.ac5ce3939f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <411560@nixpkgs.nixlore.dev>
 References: <411560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411560/commits/e8b90ebc48951bb1c508a156e336cd3549d54495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411560/commits/ac5ce3939f6eed049592b129e7ae4c76ab36686a
 X-GitHub-Login: daniel-sampliner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skaware-packages/build-skaware-man-pages.nix  |  8 ++++++++
- .../skaware-packages/build-skaware-package.nix    | 15 ++++++++++++++-
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ pkgs/development/skaware-packages/mdevd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/build-skaware-man-pages.nix b/pkgs/development/skaware-packages/build-skaware-man-pages.nix
-index 5f5471d8caaa..5506d70de502 100644
---- a/pkgs/development/skaware-packages/build-skaware-man-pages.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-man-pages.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromSourcehut,
-+  nix-update-script,
- }:
+diff --git a/pkgs/development/skaware-packages/mdevd/default.nix b/pkgs/development/skaware-packages/mdevd/default.nix
+index 0fd5107e179d..6dca12f32222 100644
+--- a/pkgs/development/skaware-packages/mdevd/default.nix
++++ b/pkgs/development/skaware-packages/mdevd/default.nix
+@@ -6,8 +6,8 @@
  
- {
-@@ -41,6 +42,13 @@ stdenv.mkDerivation {
+ skawarePackages.buildPackage {
+   pname = "mdevd";
+-  version = "0.1.6.4";
+-  sha256 = "c1jOUwtrm++3FeSBkJgem2mhLMqFhRnm0uS0bqt+JHA=";
++  version = "0.1.7.0";
++  sha256 = "sha256-7JZu7DmHnzPHhTQzcwIcRPiHyDagj8rx1jQS472/yjI=";
  
-   dontBuild = true;
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--override-filename"
-+      "pkgs/development/skaware-packages/${lib.removeSuffix "-man-pages" pname}/default.nix"
-+    ];
-+  };
-+
-   meta = with lib; {
-     inherit description license maintainers;
-     inherit (src.meta) homepage;
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index 75a9716cb109..c9e61fa8afcd 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   cleanPackaging,
-   fetchurl,
-+  nix-update-script,
- }:
- {
-   # : string
-@@ -148,7 +149,19 @@ stdenv.mkDerivation {
-     ${cleanPackaging.checkForRemainingFiles}
-   '';
- 
--  passthru = passthru // (if manpages == null then { } else { inherit manpages; });
-+  passthru =
-+    {
-+      updateScript = nix-update-script {
-+        extraArgs = [
-+          "--url"
-+          "https://github.com/skarnet/${pname}"
-+          "--override-filename"
-+          "pkgs/development/skaware-packages/${pname}/default.nix"
-+        ];
-+      };
-+    }
-+    // passthru
-+    // (if manpages == null then { } else { inherit manpages; });
- 
-   meta = {
-     homepage = "https://skarnet.org/software/${pname}/";
+   description = "mdev-compatible Linux hotplug manager daemon";
+   platforms = lib.platforms.linux;

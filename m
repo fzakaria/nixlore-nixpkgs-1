@@ -1,15 +1,19 @@
-From: "brumik" <brumik@users.noreply.github.com>
+From: "pks-t" <pks-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama: Ollama always rebuilds
-Date: Tue, 27 May 2025 06:47:43 +0000
-Message-ID: <411055.c2911322721@nixpkgs.nixlore.dev>
-In-Reply-To: <411055@nixpkgs.nixlore.dev>
-References: <411055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-table-*: fix meta.description
+Date: Tue, 27 May 2025 06:49:06 +0000
+Message-ID: <410772.r2869810718@nixpkgs.nixlore.dev>
+In-Reply-To: <410772@nixpkgs.nixlore.dev>
+References: <410772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411055#issuecomment-2911322721
-X-GitHub-Login: brumik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410772#pullrequestreview-2869810718
+X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that explains, thank you very much!
+Approved.
+
+Thanks, this LGTM now.
+
+Reviewed-by: pks-t <pks-t@users.noreply.github.com>

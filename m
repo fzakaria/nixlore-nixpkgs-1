@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.58 -> 3.2.0
-Date: Tue, 27 May 2025 08:53:26 +0000
-Message-ID: <410118.c2911719773@nixpkgs.nixlore.dev>
-In-Reply-To: <410118@nixpkgs.nixlore.dev>
-References: <410118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 0.49.1 -> 0.50.0
+Date: Tue, 27 May 2025 08:53:47 +0000
+Message-ID: <410273.c2911720852@nixpkgs.nixlore.dev>
+In-Reply-To: <410273@nixpkgs.nixlore.dev>
+References: <410273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410118#issuecomment-2911719773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410273#issuecomment-2911720852
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

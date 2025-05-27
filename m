@@ -1,50 +1,33 @@
-From: "eboskma" <eboskma@users.noreply.github.com>
+From: "Erwin Boskma" <erwin@datarift.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] libgourou: 0.8.2 -> 0.8.7
-Date: Tue, 27 May 2025 14:37:41 +0000
-Message-ID: <411429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] updfparser: Update src URL
+Date: Tue, 27 May 2025 14:37:42 +0000
+Message-ID: <411429.patch.e33586bdacc0@nixpkgs.nixlore.dev>
+In-Reply-To: <411429@nixpkgs.nixlore.dev>
+References: <411429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411429/commits/e33586bdacc060dbb5f53853a95025060250c159
 X-GitHub-Login: eboskma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates libgourou to 0.8.7 and updfparser to unstable-2024-03-24
-
-The source URLs were also updated to reflect the author switching to another Git forge (Gitea).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/up/updfparser/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411429
-base-commit: 042b603d44ce6933c64d7fa0b13285a30b364bb1
+diff --git a/pkgs/by-name/up/updfparser/package.nix b/pkgs/by-name/up/updfparser/package.nix
+index 93f6143964b0..7e0ed9efd053 100644
+--- a/pkgs/by-name/up/updfparser/package.nix
++++ b/pkgs/by-name/up/updfparser/package.nix
+@@ -10,9 +10,8 @@ stdenv.mkDerivation rec {
+   rev = "c5ce75b9eea8ebb2746b13eeb0f335813c615115";
+ 
+   src = fetchzip {
+-    url = "https://indefero.soutade.fr/p/updfparser/source/download/${rev}/";
+     hash = "sha256-RT7mvu43Izp0rHhKq4wR4kt0TDfzHvB2NGMR+fxO5UM=";
+-    extension = "zip";
++    url = "https://forge.soutade.fr/soutade/updfparser/archive/${rev}.tar.gz";
+   };
+ 
+   makeFlags = [

@@ -1,15 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Tue, 27 May 2025 13:25:00 +0000
-Message-ID: <388463.c2912507282@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
+Date: Tue, 27 May 2025 14:15:54 +0000
+Message-ID: <388514.c2912682056@nixpkgs.nixlore.dev>
+In-Reply-To: <388514@nixpkgs.nixlore.dev>
+References: <388514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2912507282
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#issuecomment-2912682056
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #410912! :)
+@Defelo @SuperSandro2000 can you have a look on this again please?

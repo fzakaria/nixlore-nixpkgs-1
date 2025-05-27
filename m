@@ -1,103 +1,57 @@
 From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] ocamlPackages.ocsigen_server: 6.0.0 -> 6.0.0-unstable-2025-08-11
-Date: Tue, 27 May 2025 20:10:18 +0000
-Message-ID: <411517.patch.7bbc4475d8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] ocamlPackages.cohttp-lwt: add 5_3 compatibility
+Date: Tue, 27 May 2025 20:10:19 +0000
+Message-ID: <411517.patch.fa2728963dab@nixpkgs.nixlore.dev>
 In-Reply-To: <411517@nixpkgs.nixlore.dev>
 References: <411517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517/commits/7bbc4475d8eeff816aa2dfd7a446581068cf827c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517/commits/fa2728963dab5b8046dbb01407a0371b209a5f5a
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocsigen-server/conduit.patch              | 14 ------------
- .../ocaml-modules/ocsigen-server/default.nix  | 22 +++++--------------
- 2 files changed, 6 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/ocsigen-server/conduit.patch
+ pkgs/development/ocaml-modules/cohttp/lwt.nix | 5 ++++-
+ pkgs/top-level/ocaml-packages.nix             | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/conduit.patch b/pkgs/development/ocaml-modules/ocsigen-server/conduit.patch
-deleted file mode 100644
-index 5aaac2407e32..000000000000
---- a/pkgs/development/ocaml-modules/ocsigen-server/conduit.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/src/server/ocsigen_cohttp.ml b/src/server/ocsigen_cohttp.ml
--index 66895339..edbfcbf2 100644
----- a/src/server/ocsigen_cohttp.ml
--+++ b/src/server/ocsigen_cohttp.ml
--@@ -105,7 +105,8 @@ let handler ~ssl ~address ~port ~connector (flow, conn) request body =
--   let rec getsockname = function
--     | `TCP (ip, port) -> Unix.ADDR_INET (Ipaddr_unix.to_inet_addr ip, port)
--     | `Unix_domain_socket path -> Unix.ADDR_UNIX path
---    | `TLS (_, edn) -> getsockname edn
--+    | `TLS (_, edn) -> getsockname (edn :> Conduit_lwt_unix.endp)
--+    | `TLS_tunnel _ -> raise (Failure "TLS tunnel not supported")
--     | `Unknown err -> raise (Failure ("resolution failed: " ^ err))
--     | `Vchan_direct _ -> raise (Failure "VChan not supported")
--     | `Vchan_domain_socket _ -> raise (Failure "VChan not supported")
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index 2e758c0545bf..b0dcac2f2f42 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -22,6 +22,7 @@
-   cohttp-lwt-unix,
-   lwt_log,
-   re,
-+  logs-syslog,
-   cryptokit,
-   xml-light,
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+index 65bd50e4b61e..482c00263d6d 100644
+--- a/pkgs/development/ocaml-modules/cohttp/lwt.nix
++++ b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   buildDunePackage,
+   cohttp,
    ipaddr,
-@@ -51,8 +52,8 @@ let
-   ];
- in
+@@ -20,11 +21,13 @@ buildDunePackage {
  
--buildDunePackage rec {
--  version = "6.0.0";
-+buildDunePackage {
-+  version = "6.0.0-unstable-2025-08-11";
-   pname = "ocsigenserver";
- 
-   minimalOCamlVersion = "4.08";
-@@ -60,12 +61,10 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "ocsigen";
-     repo = "ocsigenserver";
--    tag = version;
--    hash = "sha256-T3bgPZpDO6plgebLJDBtBuR2eR/bN3o24UAUv1VwgtI=";
-+    rev = "0d3c74d71fbdf738d1e45a98814b7ebdd1efe6c1";
-+    hash = "sha256-KEHTw4cCPRJSE4SAnUFWzeoiEz8y9nUQFpaFiNxAsiU=";
-   };
- 
--  patches = [ ./conduit.patch ];
--
-   nativeBuildInputs = [
-     makeWrapper
-     which
-@@ -84,23 +83,14 @@ buildDunePackage rec {
-     lwt_log
-     lwt_ssl
-     re
-+    logs-syslog
-     xml-light
+   propagatedBuildInputs = [
+     cohttp
+-    ipaddr
+     lwt
+     logs
+     sexplib0
+     uri
++  ]
++  ++ lib.optionals (lib.versionAtLeast cohttp.version "6.0.0") [
++    ipaddr
    ];
  
--  configureFlags = [
--    "--root $(out)"
--    "--prefix /"
--    "--temproot ''"
--  ];
--
-   dontAddPrefix = true;
-   dontAddStaticConfigureFlags = true;
-   configurePlatforms = [ ];
+   meta = cohttp.meta // {
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ea041adb55c1..250a2f481fcf 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -267,6 +267,8 @@ let
  
--  postConfigure = ''
--    make -C src confs
--  '';
--
-   postInstall = ''
-     make install.files
-   '';
+         cohttp-lwt = callPackage ../development/ocaml-modules/cohttp/lwt.nix { };
+ 
++        cohttp-lwt_5_3 = cohttp-lwt.override { cohttp = cohttp_5_3; };
++
+         cohttp-lwt-jsoo = callPackage ../development/ocaml-modules/cohttp/lwt-jsoo.nix { };
+ 
+         cohttp-lwt-unix = callPackage ../development/ocaml-modules/cohttp/lwt-unix.nix { };

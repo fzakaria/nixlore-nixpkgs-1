@@ -1,56 +1,28 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stockfish: 17 -> 17.1 by adding updateScript
-Date: Tue, 27 May 2025 11:09:42 +0000
-Message-ID: <409849.c2912119388@nixpkgs.nixlore.dev>
-In-Reply-To: <409849@nixpkgs.nixlore.dev>
-References: <409849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.0 -> 1.20.3
+Date: Tue, 27 May 2025 11:30:02 +0000
+Message-ID: <409904.rc2108939104@nixpkgs.nixlore.dev>
+In-Reply-To: <409904.rc2107417446@nixpkgs.nixlore.dev>
+References: <409904@nixpkgs.nixlore.dev> <409904.rc2107417446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409849#issuecomment-2912119388
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409904#discussion_r2108939104
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the feedback and sharing the overlay! I'm genuinely surprised by the performance uplift using SIMD on Ryzen. :open_mouth: 
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+> @@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      owner = "flatpak";
+>      repo = "xdg-desktop-portal";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-FHMa8fTr8qNEM5WptuMjMs/XOsvmFxi8pDaCrwJ3/ww=";
+> +    hash = "sha256-ntTGEsk8GlXkp3i9RtF+T7jqnNdL2GVbu05d68WVTYc=";
+>    };
+>  
+>    patches = [
 
-Regarding this PR, I've primarily focused on the updater logic. For your convenience, here are the steps I used for testing:
+(See also https://github.com/nix-community/home-manager/issues/7124: I think 1.20.3 with nix-pkgdatadir-env.patch dropped will allow home-manager and NixOS `xdg.portal.extraPortals` to naturally coexist.
 
-```bash
-cd nixpkgs
-gh pr checkout 409849 --repo 'NixOS/nixpkgs'
-git checkout 32b302b7cc43c23c8d414a59552061a018aba7e8
-git switch -c updater-test-stockfish
-nix-shell --pure maintainers/scripts/update.nix --argstr package stockfish
-git diff
-```
-
-The outputs should be same as https://github.com/NixOS/nixpkgs/pull/409849/commits/41e85ee7c1a81da0d68cf11df2710e1a1f9310af
-
-```console
-> nix-shell --pure maintainers/scripts/update.nix --argstr package stockfish
-these 2 derivations will be built:
-  /nix/store/305nkcmqbfgdf4r9mkxqpkxfqa6w28f0-stockfish-nnue-updater.drv
-  /nix/store/5zwjdimazcapnc6y9y59kdsqrhw9rg25-packages.json.drv
-these 3 paths will be fetched (0.33 MiB download, 1.70 MiB unpacked):
-  /nix/store/dxar61b2ig87cfdvsylfcnyz6ajls91v-nix-2.28.3-dev
-  /nix/store/cmdzvw78h67mhc3zj234v7rvpr4cw81l-nix-update-1.11.0
-  /nix/store/k1klg3v5sa4v5jdhz80d71pbpljwkd9s-nixpkgs-review-3.3.0
-copying path '/nix/store/dxar61b2ig87cfdvsylfcnyz6ajls91v-nix-2.28.3-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/k1klg3v5sa4v5jdhz80d71pbpljwkd9s-nixpkgs-review-3.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/cmdzvw78h67mhc3zj234v7rvpr4cw81l-nix-update-1.11.0' from 'https://cache.nixos.org'...
-building '/nix/store/305nkcmqbfgdf4r9mkxqpkxfqa6w28f0-stockfish-nnue-updater.drv'...
-building '/nix/store/5zwjdimazcapnc6y9y59kdsqrhw9rg25-packages.json.drv'...
-
-Going to be running update for following packages:
- - stockfish-17
-
-Press Enter key to continue...
-
-Running update for:
-Enqueuing group of 1 packages
- - stockfish-17: UPDATING ...
- - stockfish-17: DONE.
-
-Packages updated!
-```
+I was planning to test/look into that after 1.20.3 landed with the patch still included, as I hadn't tracked down if further changes like that `pathsToLink` one would be required: on my own system `/run/current-system/sw/share` is on `XDG_DATA_DIRS`, which I think means that with that upstream change it'll search the location previously specified with `NIX_XDG_DESKTOP_PORTAL_DIR` with no further changes, but I haven't tested/confirmed all that yet.)

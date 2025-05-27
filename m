@@ -1,42 +1,42 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/55] python3Packages.llm-gemini: 0.20 -> 0.21
-Date: Tue, 27 May 2025 16:27:33 +0000
-Message-ID: <411459.patch.c80dc765ca26@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/55] python3Packages.llm-mistral: 0.13 -> 0.14
+Date: Tue, 27 May 2025 16:27:34 +0000
+Message-ID: <411459.patch.414b770ca537@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/c80dc765ca26c26510d679ed5968e590166f0f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/414b770ca537b8e1d66c1f3b10300c694e1379c5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simonw/llm-gemini/compare/refs/tags/0.20...refs/tags/0.21
+Diff: https://github.com/simonw/llm-mistral/compare/refs/tags/0.13...refs/tags/0.14
 
-Changelog: https://github.com/simonw/llm-gemini/releases/tag/0.21
+Changelog: https://github.com/simonw/llm-mistral/releases/tag/0.14/CHANGELOG.md
 ---
- pkgs/development/python-modules/llm-gemini/default.nix | 4 ++--
+ pkgs/development/python-modules/llm-mistral/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
-index e14f77bc63fe..4b746366fbdb 100644
---- a/pkgs/development/python-modules/llm-gemini/default.nix
-+++ b/pkgs/development/python-modules/llm-gemini/default.nix
+diff --git a/pkgs/development/python-modules/llm-mistral/default.nix b/pkgs/development/python-modules/llm-mistral/default.nix
+index f65ed893d367..1aa42abacc6e 100644
+--- a/pkgs/development/python-modules/llm-mistral/default.nix
++++ b/pkgs/development/python-modules/llm-mistral/default.nix
 @@ -15,14 +15,14 @@
- }:
+ 
  buildPythonPackage rec {
-   pname = "llm-gemini";
--  version = "0.20";
-+  version = "0.21";
+   pname = "llm-mistral";
+-  version = "0.13";
++  version = "0.14";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "simonw";
-     repo = "llm-gemini";
+     repo = "llm-mistral";
      tag = version;
--    hash = "sha256-haaJtJ9RqV5/n/j8PNXPS7zc332W+gU20x0wGPRdzOQ=";
-+    hash = "sha256-aCP0YjcghzpgceuZRKGTN15wm7OIPCwcJAJJBxh78f4=";
+-    hash = "sha256-u7Q+WJEtetapNo8WtdbnPKLZK3Q8YBjQcpZgGrK29Ic=";
++    hash = "sha256-NuiqRA/SCjGq0hJsnHJ/vgdncIKu3oE9WqWGht7QRMc=";
    };
  
    build-system = [

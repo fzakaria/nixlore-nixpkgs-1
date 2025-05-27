@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: Use nixfmt-rfc-style from buildPackages set
-Date: Tue, 27 May 2025 19:35:04 +0000
-Message-ID: <411477.r2872367374@nixpkgs.nixlore.dev>
-In-Reply-To: <411477@nixpkgs.nixlore.dev>
-References: <411477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.CNEr: fix build
+Date: Tue, 27 May 2025 19:39:31 +0000
+Message-ID: <411384.closed.1748374771@nixpkgs.nixlore.dev>
+In-Reply-To: <411384@nixpkgs.nixlore.dev>
+References: <411384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411477#pullrequestreview-2872367374
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411384
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Closed without merging.

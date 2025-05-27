@@ -1,307 +1,166 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/55] llm: reintroduce withPlugins
-Date: Tue, 27 May 2025 16:27:22 +0000
-Message-ID: <411459.patch.0d50348b5199@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/55] llm: customize the message on `llm install` and `llm uninstall` with the list of plugins possible
+Date: Tue, 27 May 2025 16:27:23 +0000
+Message-ID: <411459.patch.b06e408d0dd5@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/0d50348b5199eacca771098fe221b16a35e5893e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/b06e408d0dd51270606513d48b936774799f1c0f
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed in #340510, as the previous implementation didn't work well.
-
-However, it's still the method that's recommended in the patch for the
-`llm install` command (`001-disable-install-uninstall-commands.patch`)
-and with the additions to `enable` overrides on the top-level `llm`
-derivation, there's a need for a place where the LLM plugin "directory"
-is specified.
-
-So, I've reintroduced the method with a completely new implementation.
-I've also given it some protections against the list of names getting
-out of date.
-
-This might be a little too clever, but I think the user-facing interface
-for this function is now quite nice.
+This way, users know what they can specify as far as plugins go. It serves as a plugin directory.
 ---
- pkgs/by-name/ll/llm/package.nix               | 119 +++++++-----------
- .../python-modules/llm/default.nix            | 109 ++++++++++++++--
- 2 files changed, 143 insertions(+), 85 deletions(-)
+ ...1-disable-install-uninstall-commands.patch | 38 +++++++++++++++----
+ .../python-modules/llm/default.nix            | 37 ++++++++++++++----
+ 2 files changed, 59 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llm/package.nix b/pkgs/by-name/ll/llm/package.nix
-index d98edfd4c9cb..f2bb127d32aa 100644
---- a/pkgs/by-name/ll/llm/package.nix
-+++ b/pkgs/by-name/ll/llm/package.nix
-@@ -1,81 +1,46 @@
--{
--  lib,
--  python3Packages,
--  enable-llm-anthropic ? false,
--  enable-llm-cmd ? false,
--  enable-llm-command-r ? false,
--  enable-llm-deepseek ? false,
--  enable-llm-fragments-github ? false,
--  enable-llm-fragments-pypi ? false,
--  enable-llm-gemini ? false,
--  enable-llm-grok ? false,
--  enable-llm-groq ? false,
--  enable-llm-gguf ? false,
--  enable-llm-hacker-news ? false,
--  enable-llm-jq ? false,
--  enable-llm-mistral ? false,
--  enable-llm-ollama ? false,
--  enable-llm-openai-plugin ? false,
--  enable-llm-openrouter ? false,
--  enable-llm-sentence-transformers ? false,
--  enable-llm-templates-fabric ? false,
--  enable-llm-templates-github ? false,
--  enable-llm-venice ? false,
--  enable-llm-video-frames ? false,
--}:
-+# The `...` allows this derivation to be overridden with `enable-<llm-plugin>`.
-+#
-+# Example:
-+#
-+# ```nix
-+# llm.override {
-+#    enable-llm-anthropic = true;
-+#    enable-llm-gemini = true;
-+#    enable-llm-cmd = true;
-+#    enable-llm-templates-github = true;
-+# }
-+# ```
-+#
-+# Whatever names are accepted by `llm.withPlugins` are accepted with an added `enable-` prefix as
-+# an override of this derivation. The user can also do `llm.withPlugins { llm-anthropic = true; }`.
-+{ lib, python3Packages, ... }@args:
- 
- let
--  inherit (python3Packages)
--    toPythonApplication
--    llm
--    llm-anthropic
--    llm-cmd
--    llm-command-r
--    llm-deepseek
--    llm-fragments-github
--    llm-fragments-pypi
--    llm-gemini
--    llm-gguf
--    llm-grok
--    llm-groq
--    llm-hacker-news
--    llm-jq
--    llm-mistral
--    llm-ollama
--    llm-openai-plugin
--    llm-openrouter
--    llm-sentence-transformers
--    llm-templates-fabric
--    llm-templates-github
--    llm-venice
--    llm-video-frames
--    ;
-+  inherit (python3Packages) llm;
-+
-+  hasEnablePrefix = lib.hasPrefix "enable-";
-+  addEnablePrefix = name: "enable-${name}";
-+  removeEnablePrefix = lib.removePrefix "enable-";
-+
-+  # Filter to just the attributes which are named "enable-<plugin-name>"
-+  enableArgs = lib.filterAttrs (name: value: hasEnablePrefix name) args;
-+  pluginArgs = lib.mapAttrs' (
-+    name: value: lib.nameValuePair (removeEnablePrefix name) value
-+  ) enableArgs;
-+
-+  # Provide some diagnostics for the plugin names
-+  pluginNames = lib.attrNames (lib.functionArgs llm.withPlugins);
-+  enableNames = lib.map addEnablePrefix pluginNames;
-+  unknownPluginNames = lib.removeAttrs pluginArgs pluginNames;
-+  unknownNames = lib.map addEnablePrefix (lib.attrNames unknownPluginNames);
-+  unknownNamesDiagnostic = ''
-+    Unknown plugins specified in override: ${lib.concatStringsSep ", " unknownNames}
-+
-+    Valid overrides:
-+      - ${lib.concatStringsSep "\n  - " enableNames}
-+  '';
- in
- 
--toPythonApplication (
--  llm.overrideAttrs (finalAttrs: {
--    propagatedBuildInputs =
--      (finalAttrs.propagatedBuildInputs or [ ])
--      ++ lib.optionals enable-llm-anthropic [ llm-anthropic ]
--      ++ lib.optionals enable-llm-cmd [ llm-cmd ]
--      ++ lib.optionals enable-llm-cmd [ llm-command-r ]
--      ++ lib.optionals enable-llm-deepseek [ llm-deepseek ]
--      ++ lib.optionals enable-llm-fragments-github [ llm-fragments-github ]
--      ++ lib.optionals enable-llm-fragments-pypi [ llm-fragments-pypi ]
--      ++ lib.optionals enable-llm-gemini [ llm-gemini ]
--      ++ lib.optionals enable-llm-gguf [ llm-gguf ]
--      ++ lib.optionals enable-llm-grok [ llm-grok ]
--      ++ lib.optionals enable-llm-groq [ llm-groq ]
--      ++ lib.optionals enable-llm-hacker-news [ llm-hacker-news ]
--      ++ lib.optionals enable-llm-jq [ llm-jq ]
--      ++ lib.optionals enable-llm-mistral [ llm-mistral ]
--      ++ lib.optionals enable-llm-ollama [ llm-ollama ]
--      ++ lib.optionals enable-llm-openai-plugin [ llm-openai-plugin ]
--      ++ lib.optionals enable-llm-openrouter [ llm-openrouter ]
--      ++ lib.optionals enable-llm-sentence-transformers [ llm-sentence-transformers ]
--      ++ lib.optionals enable-llm-templates-fabric [ llm-templates-fabric ]
--      ++ lib.optionals enable-llm-templates-github [ llm-templates-github ]
--      ++ lib.optionals enable-llm-venice [ llm-venice ]
--      ++ lib.optionals enable-llm-video-frames [ llm-video-frames ];
--  })
--)
-+assert lib.assertMsg (lib.length unknownNames == 0) unknownNamesDiagnostic;
-+
-+llm.withPlugins pluginArgs
+diff --git a/pkgs/development/python-modules/llm/001-disable-install-uninstall-commands.patch b/pkgs/development/python-modules/llm/001-disable-install-uninstall-commands.patch
+index cef7fba13343..4d6280349358 100644
+--- a/pkgs/development/python-modules/llm/001-disable-install-uninstall-commands.patch
++++ b/pkgs/development/python-modules/llm/001-disable-install-uninstall-commands.patch
+@@ -1,8 +1,8 @@
+-diff --git a/llm/cli.py b/llm/cli.py
+-index af37feb..18b078a 100644
+---- a/llm/cli.py
+-+++ b/llm/cli.py
+-@@ -1014,18 +1014,7 @@ def templates_path():
++diff --git i/llm/cli.py w/llm/cli.py
++index 09e4e2d..8424a5e 100644
++--- i/llm/cli.py
+++++ w/llm/cli.py
++@@ -2383,18 +2383,18 @@ def display_truncated(text):
+  )
+  def install(packages, upgrade, editable, force_reinstall, no_cache_dir):
+      """Install packages from PyPI into the same environment as LLM"""
+@@ -18,17 +18,39 @@ index af37feb..18b078a 100644
+ -    args += list(packages)
+ -    sys.argv = args
+ -    run_module("pip", run_name="__main__")
+-+    click.echo("Install command has been disabled for Nix. If you want to install extra llm plugins, use llm.withPlugins([]) expression.")
+++    click.echo(
+++"""Install command has been disabled for Nix. To install extra `llm` plugins, use the `llm.withPlugins` function.
+++
+++Example:
+++
+++```nix
+++llm.withPlugins {
+++  @listOfPackagedPlugins@
+++}
+++```
+++"""
+++    )
+  
+  
+  @cli.command()
+-@@ -1033,8 +1022,7 @@ def install(packages, upgrade, editable, force_reinstall, no_cache_dir):
++@@ -2402,8 +2402,18 @@ def install(packages, upgrade, editable, force_reinstall, no_cache_dir):
+  @click.option("-y", "--yes", is_flag=True, help="Don't ask for confirmation")
+  def uninstall(packages, yes):
+      """Uninstall Python packages from the LLM environment"""
+ -    sys.argv = ["pip", "uninstall"] + list(packages) + (["-y"] if yes else [])
+ -    run_module("pip", run_name="__main__")
+-+    click.echo("Uninstall command has been disabled for Nix. If you want to uninstall extra llm plugins, just remove them from llm.withPlugins([]) list expression.")
+++    click.echo(
+++"""Uninstall command has been disabled for Nix. To remove `llm` plugins, use the `llm.withPlugins` function with the desired set of plugins specified.
+++
+++Example:
+++
+++```nix
+++llm.withPlugins {
+++  @listOfPackagedPlugins@
+++}
+++```
+++"""
+++    )
+  
+  
+  @cli.command()
 diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 477dd2dc48c4..8f13f25783b8 100644
+index 8f13f25783b8..743e7c902801 100644
 --- a/pkgs/development/python-modules/llm/default.nix
 +++ b/pkgs/development/python-modules/llm/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  runCommand,
-   callPackage,
-   buildPythonPackage,
+@@ -6,6 +6,7 @@
    fetchFromGitHub,
-@@ -14,6 +15,7 @@
-   pluggy,
-   puremagic,
-   pydantic,
-+  python,
-   python-ulid,
-   pyyaml,
-   sqlite-migrate,
-@@ -23,6 +25,103 @@
+   pytestCheckHook,
+   pythonOlder,
++  replaceVars,
+   setuptools,
+   click-default-group,
+   condense-json,
+@@ -25,12 +26,10 @@
    sqlite-utils,
  }:
  let
+-  # The function signature of `withPlugins` is the list of all the plugins `llm` knows about.
+-  # The plugin directory is at <https://llm.datasette.io/en/stable/plugins/directory.html>
+-  withPluginsArgNames = lib.functionArgs withPlugins;
+-
+   /**
+     Make a derivation for `llm` that contains `llm` plus the relevant plugins.
++    The function signature of `withPlugins` is the list of all the plugins `llm` knows about.
++    Adding a parameter here requires that it be in `python3Packages` attrset.
+ 
+     # Type
+ 
+@@ -81,6 +80,7 @@ let
+       llm-templates-github ? false,
+       llm-venice ? false,
+       llm-video-frames ? false,
++      ...
+     }@args:
+     let
+       # Filter to just the attributes which are set to a true value.
+@@ -97,9 +97,9 @@ let
+         ps:
+         let
+           # Throw a diagnostic if this list gets out of sync with the names in python3Packages
+-          allPluginsPresent = pluginNames == (lib.attrNames withPluginsArgNames);
+-          pluginNames = lib.attrNames (lib.intersectAttrs ps withPluginsArgNames);
+-          missingNamesList = lib.attrNames (lib.removeAttrs withPluginsArgNames pluginNames);
++          allPluginsPresent = pluginNames == withPluginsArgNames;
++          pluginNames = lib.attrNames (lib.intersectAttrs ps withPluginsArgs);
++          missingNamesList = lib.attrNames (lib.removeAttrs withPluginsArgs pluginNames);
+           missingNames = lib.concatStringsSep ", " missingNamesList;
+ 
+           # The relevant plugins are the ones the user asked for.
+@@ -120,7 +120,24 @@ let
+     '';
+ 
+   # Uses the `withPlugins` names to make a Python environment with everything.
+-  withAllPlugins = withPlugins (lib.genAttrs (lib.attrNames withPluginsArgNames) (name: true));
++  withAllPlugins = withPlugins (lib.genAttrs withPluginsArgNames (name: true));
++
 +  # The function signature of `withPlugins` is the list of all the plugins `llm` knows about.
 +  # The plugin directory is at <https://llm.datasette.io/en/stable/plugins/directory.html>
-+  withPluginsArgNames = lib.functionArgs withPlugins;
++  withPluginsArgs = lib.functionArgs withPlugins;
++  withPluginsArgNames = lib.attrNames withPluginsArgs;
 +
-+  /**
-+    Make a derivation for `llm` that contains `llm` plus the relevant plugins.
-+
-+    # Type
-+
-+    ```
-+    withPlugins ::
-+      {
-+        llm-anthropic :: bool,
-+        llm-gemini :: bool,
-+        ...
-+      }
-+      -> derivation
-+    ```
-+
-+    See `lib.attrNames (lib.functionArgs llm.withPlugins)` for the total list of plugins supported.
-+
-+    # Examples
-+    :::{.example}
-+    ## `llm.withPlugins` usage example
-+
-+    ```nix
-+    llm.withPlugins { llm-gemini = true; llm-groq = true; }
-+    => «derivation /nix/store/<hash>-python3-3.12.10-llm-with-llm-gemini-llm-groq.drv»
-+    ```
-+
-+    :::
-+  */
-+  withPlugins =
-+    # Keep this list up to date with the plugins in python3Packages!
-+    {
-+      llm-anthropic ? false,
-+      llm-cmd ? false,
-+      llm-command-r ? false,
-+      llm-deepseek ? false,
-+      llm-fragments-github ? false,
-+      llm-fragments-pypi ? false,
-+      llm-gemini ? false,
-+      llm-gguf ? false,
-+      llm-grok ? false,
-+      llm-groq ? false,
-+      llm-hacker-news ? false,
-+      llm-jq ? false,
-+      llm-mistral ? false,
-+      llm-ollama ? false,
-+      llm-openai-plugin ? false,
-+      llm-openrouter ? false,
-+      llm-sentence-transformers ? false,
-+      llm-templates-fabric ? false,
-+      llm-templates-github ? false,
-+      llm-venice ? false,
-+      llm-video-frames ? false,
-+    }@args:
-+    let
-+      # Filter to just the attributes which are set to a true value.
-+      setArgs = lib.filterAttrs (name: lib.id) args;
-+
-+      # Make a string with those names separated with a dash.
-+      setArgsStr = lib.concatStringsSep "-" (lib.attrNames setArgs);
-+
-+      # Make the derivation name reflect what's inside it.
-+      drvName = if lib.stringLength setArgsStr == 0 then "llm" else "llm-with-${setArgsStr}";
-+
-+      # Make a python environment with just those plugins.
-+      python-environment = python.withPackages (
-+        ps:
-+        let
-+          # Throw a diagnostic if this list gets out of sync with the names in python3Packages
-+          allPluginsPresent = pluginNames == (lib.attrNames withPluginsArgNames);
-+          pluginNames = lib.attrNames (lib.intersectAttrs ps withPluginsArgNames);
-+          missingNamesList = lib.attrNames (lib.removeAttrs withPluginsArgNames pluginNames);
-+          missingNames = lib.concatStringsSep ", " missingNamesList;
-+
-+          # The relevant plugins are the ones the user asked for.
-+          plugins = lib.intersectAttrs setArgs ps;
-+        in
-+        assert lib.assertMsg allPluginsPresent "Missing these plugins: ${missingNames}";
-+        ([ ps.llm ] ++ lib.attrValues plugins)
-+      );
-+
-+    in
-+    # That Python environment produced above contains too many irrelevant binaries, due to how
-+    # Python needs to use propagatedBuildInputs. Let's make one with just what's needed: `llm`.
-+    # Since we include the `passthru` and `meta` information, it's as good as the original
-+    # derivation.
-+    runCommand "${python.name}-${drvName}" { inherit (llm) passthru meta; } ''
-+      mkdir -p $out/bin
-+      ln -s ${python-environment}/bin/llm $out/bin/llm
-+    '';
-+
-+  # Uses the `withPlugins` names to make a Python environment with everything.
-+  withAllPlugins = withPlugins (lib.genAttrs (lib.attrNames withPluginsArgNames) (name: true));
-+
++  # In order to help with usability, we patch `llm install` and `llm uninstall` to tell users how to
++  # customize `llm` with plugins in Nix, including the name of the plugin, its description, and
++  # where it's coming from.
++  listOfPackagedPlugins = builtins.toFile "plugins.txt" (
++    lib.concatStringsSep "\n  " (
++      map (name: ''
++        # ${python.pkgs.${name}.meta.description} <${python.pkgs.${name}.meta.homepage}>
++          ${name} = true;
++      '') withPluginsArgNames
++    )
++  );
+ 
    llm = buildPythonPackage rec {
      pname = "llm";
-     version = "0.25";
-@@ -75,7 +174,8 @@ let
-     pythonImportsCheck = [ "llm" ];
+@@ -140,6 +157,10 @@ let
  
-     passthru = {
--      inherit withPlugins;
-+      inherit withPlugins withAllPlugins;
+     patches = [ ./001-disable-install-uninstall-commands.patch ];
+ 
++    postPatch = ''
++      substituteInPlace llm/cli.py --replace-fail "@listOfPackagedPlugins@" "$(< ${listOfPackagedPlugins})"
++    '';
 +
-       mkPluginTest = plugin: {
-         ${plugin.pname} = callPackage ./mk-plugin-test.nix { inherit llm plugin; };
-       };
-@@ -93,12 +193,5 @@ let
-       ];
-     };
-   };
--
--  withPlugins = throw ''
--    llm.withPlugins was confusing to use and has been removed.
--    Please migrate to using python3.withPackages(ps: [ ps.llm ]) instead.
--
--    See https://nixos.org/manual/nixpkgs/stable/#python.withpackages-function for more usage examples.
--  '';
- in
- llm
+     dependencies = [
+       click-default-group
+       condense-json

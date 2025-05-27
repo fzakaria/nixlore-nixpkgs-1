@@ -1,100 +1,136 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/55] python3Packages.llm-fragments-symbex: init at 0.1
-Date: Tue, 27 May 2025 16:27:47 +0000
-Message-ID: <411459.patch.2db9fe2fd0a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/55] python3Packages.files-to-prompt: init at 0.6
+Date: Tue, 27 May 2025 16:27:48 +0000
+Message-ID: <411459.patch.cedea09b469f@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/2db9fe2fd0a179a69cf50136000e8dae94f6d623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/cedea09b469f909744058e12ad260630e54cc980
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was previously packaged in `pkgs/by-name`, but is also a Python package in addition to an application.
 ---
- .../llm-fragments-symbex/default.nix          | 48 +++++++++++++++++++
- .../python-modules/llm/default.nix            |  1 +
+ pkgs/by-name/fi/files-to-prompt/package.nix   | 44 +-----------------
+ .../files-to-prompt/default.nix               | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-fragments-symbex/default.nix
+ 3 files changed, 49 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/files-to-prompt/default.nix
 
-diff --git a/pkgs/development/python-modules/llm-fragments-symbex/default.nix b/pkgs/development/python-modules/llm-fragments-symbex/default.nix
+diff --git a/pkgs/by-name/fi/files-to-prompt/package.nix b/pkgs/by-name/fi/files-to-prompt/package.nix
+index b671e52e9504..bba3859edb6b 100644
+--- a/pkgs/by-name/fi/files-to-prompt/package.nix
++++ b/pkgs/by-name/fi/files-to-prompt/package.nix
+@@ -1,43 +1,3 @@
+-{
+-  lib,
+-  python3Packages,
+-  fetchFromGitHub,
+-  versionCheckHook,
+-}:
++{ python3Packages }:
+ 
+-python3Packages.buildPythonApplication rec {
+-  pname = "files-to-prompt";
+-  version = "0.6";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "simonw";
+-    repo = "files-to-prompt";
+-    tag = version;
+-    hash = "sha256-LWp/DNP3bsh7/goQGkpi4x2N11tRuhLVh2J8H6AUH0w=";
+-  };
+-
+-  build-system = with python3Packages; [
+-    setuptools
+-  ];
+-
+-  dependencies = with python3Packages; [
+-    click
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-    versionCheckHook
+-  ];
+-
+-  versionCheckProgramArg = "--version";
+-
+-  meta = {
+-    description = "Concatenate a directory full of files into a single prompt for use with LLMs";
+-    homepage = "https://github.com/simonw/files-to-prompt/";
+-    changelog = "https://github.com/simonw/files-to-prompt/releases/tag/${src.tag}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ erethon ];
+-    mainProgram = "files-to-prompt";
+-  };
+-}
++python3Packages.toPythonApplication python3Packages.files-to-prompt
+diff --git a/pkgs/development/python-modules/files-to-prompt/default.nix b/pkgs/development/python-modules/files-to-prompt/default.nix
 new file mode 100644
-index 000000000000..2c1611ab2e27
+index 000000000000..f4392672429a
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-fragments-symbex/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/files-to-prompt/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
++  click,
 +  setuptools,
-+  symbex,
-+  llm,
-+  llm-fragments-symbex,
++  fetchFromGitHub,
++  buildPythonPackage,
 +  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
++  versionCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llm-fragments-symbex";
-+  version = "0.1";
++  pname = "files-to-prompt";
++  version = "0.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "simonw";
-+    repo = "llm-fragments-symbex";
++    repo = "files-to-prompt";
 +    tag = version;
-+    hash = "sha256-LECMHv4tGMCY60JU68y2Sfxp97Px7T/RJVhYVDSFCy4=";
++    hash = "sha256-LWp/DNP3bsh7/goQGkpi4x2N11tRuhLVh2J8H6AUH0w=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    llm
-+  ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [ symbex ];
++  dependencies = [ click ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
++    versionCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "llm_fragments_symbex" ];
-+
-+  passthru.tests = llm.mkPluginTest llm-fragments-symbex;
++  versionCheckProgramArg = "--version";
 +
 +  meta = {
-+    description = "LLM fragment loader for Python symbols";
-+    homepage = "https://github.com/simonw/llm-fragments-symbex";
-+    changelog = "https://github.com/simonw/llm-fragments-symbex/releases/tag/${version}/CHANGELOG.md";
++    mainProgram = "files-to-prompt";
++    description = "Concatenate a directory full of files into a single prompt for use with LLMs";
++    homepage = "https://github.com/simonw/files-to-prompt";
++    changelog = "https://github.com/simonw/files-to-prompt/releases/tag/${src.tag}";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ philiptaron ];
++    maintainers = with lib.maintainers; [
++      erethon
++      philiptaron
++    ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 3724793c45d2..7a87bd3c121f 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -71,6 +71,7 @@ let
-       llm-fragments-github ? false,
-       llm-fragments-pypi ? false,
-       llm-fragments-reader ? false,
-+      llm-fragments-symbex ? false,
-       llm-gemini ? false,
-       llm-gguf ? false,
-       llm-grok ? false,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 954728996dbe..df094c7711b4 100644
+index df094c7711b4..9043f37f599f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8314,6 +8314,8 @@ self: super: with self; {
+@@ -4967,6 +4967,8 @@ self: super: with self; {
  
-   llm-fragments-reader = callPackage ../development/python-modules/llm-fragments-reader { };
+   filelock = callPackage ../development/python-modules/filelock { };
  
-+  llm-fragments-symbex = callPackage ../development/python-modules/llm-fragments-symbex { };
++  files-to-prompt = callPackage ../development/python-modules/files-to-prompt { };
 +
-   llm-gemini = callPackage ../development/python-modules/llm-gemini { };
+   filetype = callPackage ../development/python-modules/filetype { };
  
-   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
+   filterpy = callPackage ../development/python-modules/filterpy { };

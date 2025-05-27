@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: 2025.05.12.00 -> 2025.05.26.00
-Date: Tue, 27 May 2025 23:00:58 +0000
-Message-ID: <411254.merged.1748386858@nixpkgs.nixlore.dev>
-In-Reply-To: <411254@nixpkgs.nixlore.dev>
-References: <411254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: unpin pydantic
+Date: Tue, 27 May 2025 23:31:27 +0000
+Message-ID: <411182.merged.1748388687@nixpkgs.nixlore.dev>
+In-Reply-To: <411182@nixpkgs.nixlore.dev>
+References: <411182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411254
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b019d55324c383dad714bae7bdd4a075c5df3e.
+Merged into master as ac2a44cb4efad944471047660fe3cd8a40d80231.

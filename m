@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.44.1 -> 0.46.0
-Date: Tue, 27 May 2025 14:53:27 +0000
-Message-ID: <411431.c2912829329@nixpkgs.nixlore.dev>
-In-Reply-To: <411431@nixpkgs.nixlore.dev>
-References: <411431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.influxdb-client: 1.48.0 -> 1.49.0
+Date: Tue, 27 May 2025 14:55:13 +0000
+Message-ID: <411432.c2912835369@nixpkgs.nixlore.dev>
+In-Reply-To: <411432@nixpkgs.nixlore.dev>
+References: <411432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411431#issuecomment-2912829329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411432#issuecomment-2912835369
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411431`
+Command: `nixpkgs-review pr 411432`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 10 packages built:
 
-- python312Packages.fnllm
-- python312Packages.fnllm.dist
-- python312Packages.json-repair
-- python312Packages.json-repair.dist
-- python313Packages.fnllm
-- python313Packages.fnllm.dist
-- python313Packages.json-repair
-- python313Packages.json-repair.dist
+- home-assistant-component-tests.influxdb
+- influxdb2-provision
+- python312Packages.influxdb-client
+- python312Packages.influxdb-client.dist
+- python312Packages.powerapi
+- python312Packages.powerapi.dist
+- python313Packages.influxdb-client
+- python313Packages.influxdb-client.dist
+- python313Packages.powerapi
+- python313Packages.powerapi.dist

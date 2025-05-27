@@ -1,33 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc15: apply forgotten no-sys-dirs and mangle-NIX_STORE patches
-Date: Tue, 27 May 2025 21:24:12 +0000
-Message-ID: <411542.patch.37ce8aa45973@nixpkgs.nixlore.dev>
-In-Reply-To: <411542@nixpkgs.nixlore.dev>
-References: <411542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/postfix: add slow domain
+Date: Tue, 27 May 2025 21:25:11 +0000
+Message-ID: <411543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411542/commits/37ce8aa45973884653284335d79b9b20b7e5d142
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/patches/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #381789.
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 598c42a48d3e..ee1adfd43e0c 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -67,6 +67,10 @@ in
-   [ (if atLeast12 then ./gcc-12-no-sys-dirs.patch else ./no-sys-dirs.patch) ]
-   ++ (
-     {
-+      "15" = [
-+        ./13/no-sys-dirs-riscv.patch
-+        ./13/mangle-NIX_STORE-in-__FILE__.patch
-+      ];
-       "14" = [
-         ./13/no-sys-dirs-riscv.patch
-         ./13/mangle-NIX_STORE-in-__FILE__.patch
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411543
+base-commit: aac74a014164418072bff7b09e9dab7df1748d53

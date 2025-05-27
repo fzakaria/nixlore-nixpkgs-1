@@ -1,33 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpi-agent: 1.11 -> 1.14
-Date: Tue, 27 May 2025 13:11:34 +0000
-Message-ID: <411381.c2912465177@nixpkgs.nixlore.dev>
-In-Reply-To: <411381@nixpkgs.nixlore.dev>
-References: <411381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gnatprove: fix building with gcc 14
+Date: Tue, 27 May 2025 13:12:15 +0000
+Message-ID: <411385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411381#issuecomment-2912465177
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #407720.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411381`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/411385
+base-commit: b562e9861ff58a93470e306a9a52f5a4e5e46b3c

@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-25.05] hwdata: 0.393 -> 0.395
-Date: Tue, 27 May 2025 05:30:25 +0000
-Message-ID: <411297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hwdata: 0.393 -> 0.395
+Date: Tue, 27 May 2025 05:30:26 +0000
+Message-ID: <411297.patch.9e72e1575702@nixpkgs.nixlore.dev>
+In-Reply-To: <411297@nixpkgs.nixlore.dev>
+References: <411297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297/commits/9e72e157570238c482e57794bf6bac23bec3a756
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #395495.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e5080cff972d9d0681b976405e3dd1c498fa4907)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411297
-base-commit: 73bb19506fd9c521a9678a07c9dcd6e02087144c
+ pkgs/by-name/hw/hwdata/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
+index 6edf714d2919..087414ee6531 100644
+--- a/pkgs/by-name/hw/hwdata/package.nix
++++ b/pkgs/by-name/hw/hwdata/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hwdata";
+-  version = "0.393";
++  version = "0.395";
+ 
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${version}";
+-    hash = "sha256-RDp5NY9VYD0gylvzYpg9BytfRdQ6dim1jJtv32yeF3k=";
++    hash = "sha256-wLdJGaJVqClso75iRSpSVlobdx7Rv01YreiPsDzwjok=";
+   };
+ 
+   configureFlags = [ "--datadir=${placeholder "out"}/share" ];

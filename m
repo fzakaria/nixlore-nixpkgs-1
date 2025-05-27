@@ -1,13 +1,13 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Tue, 27 May 2025 08:42:11 +0000
-Message-ID: <411069.rc2108601001@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 08:50:45 +0000
+Message-ID: <411069.rc2108619630@nixpkgs.nixlore.dev>
 In-Reply-To: <411069.rc2108586310@nixpkgs.nixlore.dev>
 References: <411069@nixpkgs.nixlore.dev> <411069.rc2108586310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#discussion_r2108601001
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#discussion_r2108619630
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      cp -r $src/* $out/
 > +    mv $out/miniaudio.h $out/include/
 
-Ehh, screw it, it may teach some people how to properly use single header libraries
+Well, make sure to check that all existing users still build either way.

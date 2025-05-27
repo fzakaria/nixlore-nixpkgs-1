@@ -1,15 +1,33 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] hwdata: 0.393 -> 0.395
-Date: Tue, 27 May 2025 15:16:02 +0000
-Message-ID: <411297.merged.1748358962@nixpkgs.nixlore.dev>
-In-Reply-To: <411297@nixpkgs.nixlore.dev>
-References: <411297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.44.1 -> 0.46.0
+Date: Tue, 27 May 2025 15:18:36 +0000
+Message-ID: <411431.c2912984987@nixpkgs.nixlore.dev>
+In-Reply-To: <411431@nixpkgs.nixlore.dev>
+References: <411431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411431#issuecomment-2912984987
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 155a155357dcb89eea53c4ba50601cf7684ed95d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411431`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.json-repair
+- python312Packages.json-repair.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.json-repair
+- python313Packages.json-repair.dist

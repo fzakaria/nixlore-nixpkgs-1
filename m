@@ -1,24 +1,24 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Tue, 27 May 2025 06:25:09 +0000
-Message-ID: <411069.rc2108285501@nixpkgs.nixlore.dev>
-In-Reply-To: <411069.rc2107601884@nixpkgs.nixlore.dev>
-References: <411069@nixpkgs.nixlore.dev> <411069.rc2107601884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gh-nvim: init at 2025-01-21
+Date: Tue, 27 May 2025 06:51:28 +0000
+Message-ID: <411200.rc2108332643@nixpkgs.nixlore.dev>
+In-Reply-To: <411200.patch.6bd17384f1f2@nixpkgs.nixlore.dev>
+References: <411200@nixpkgs.nixlore.dev> <411200.patch.6bd17384f1f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#discussion_r2108285501
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411200#discussion_r2108332643
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
-> @@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -5282,6 +5282,19 @@ final: prev: {
+>      meta.hydraPlatforms = [ ];
+>    };
 >  
->    installPhase = ''
->      mkdir -p $out
-> +    mkdir -p $out/include
->      cp -r $src/* $out/
-> +    cp -r $src/miniaudio.h $out/include/
+> +  gh-nvim = buildVimPlugin {
+> +    pname = "gh-nvim";
 
-Though I don't think moving it is the way to go, despite my commit, as It may perhaps break a few depending packages, though I'm not certain
+Did you use `vimPluginsUpdater` to add it to the generated plugins?
+I think that `pname` should have been `gh.nvim`.

@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerd: 2.1.0 -> 2.1.1
-Date: Tue, 27 May 2025 15:49:02 +0000
-Message-ID: <411446.patch.485e4e08cd9f@nixpkgs.nixlore.dev>
-In-Reply-To: <411446@nixpkgs.nixlore.dev>
-References: <411446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs/redirects: implement mass move of identifiers
+Date: Tue, 27 May 2025 15:53:18 +0000
+Message-ID: <411426.c2913098649@nixpkgs.nixlore.dev>
+In-Reply-To: <411426@nixpkgs.nixlore.dev>
+References: <411426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411446/commits/485e4e08cd9f7959430d7544b4cfcda46f982a87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411426#issuecomment-2913098649
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I like the general idea because it sure will be useful in the future if we were to split out big chunks to be rendered on one page, for example the library.
 
-diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 3d2016a256cd..555f0bc2fe80 100644
---- a/pkgs/by-name/co/containerd/package.nix
-+++ b/pkgs/by-name/co/containerd/package.nix
-@@ -16,7 +16,7 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ buildGoModule rec {
-     owner = "containerd";
-     repo = "containerd";
-     tag = "v${version}";
--    hash = "sha256-5Fd9LrpJUf5MEtfQaRM6zo5C8RUsOasR2NHCDj8vMBk=";
-+    hash = "sha256-ZqQX+bogzAsMvqYNKyWvHF2jdPOIhNQDizKEDbcbmOg=";
-   };
- 
-   postPatch = "patchShebangs .";
+Implementation wise this primarily needs usage instructions, and we really shouldn't parse error messages, which is both ugly and brittle. 
+
+I understand this is just to show the principle for now, and I currently don't see exactly how we could elegantly split the "give me machine readable migration instructions" mode from human-readable mode elegantly. @Alejandrosame any ideas?

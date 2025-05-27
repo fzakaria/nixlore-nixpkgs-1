@@ -1,12 +1,12 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/55] python3Packages.llm-templates-fabric: init at 0.2
-Date: Tue, 27 May 2025 16:27:16 +0000
-Message-ID: <411459.patch.56df419440c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/55] python3Packages.llm-hacker-news: init at 0.1.1
+Date: Tue, 27 May 2025 16:27:17 +0000
+Message-ID: <411459.patch.b0f2c846c9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/56df419440c70d8af8ec2a1349d8bf509b0690ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/b0f2c846c9a7790b722901459abd8acb537b6185
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/by-name/ll/llm/package.nix               |  3 ++
- .../llm-templates-fabric/default.nix          | 41 +++++++++++++++++++
- .../llm-templates-fabric/tests/llm-plugin.nix | 22 ++++++++++
+ .../llm-hacker-news/default.nix               | 41 +++++++++++++++++++
+ .../llm-hacker-news/tests/llm-plugin.nix      | 22 ++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  4 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-templates-fabric/default.nix
- create mode 100644 pkgs/development/python-modules/llm-templates-fabric/tests/llm-plugin.nix
+ create mode 100644 pkgs/development/python-modules/llm-hacker-news/default.nix
+ create mode 100644 pkgs/development/python-modules/llm-hacker-news/tests/llm-plugin.nix
 
 diff --git a/pkgs/by-name/ll/llm/package.nix b/pkgs/by-name/ll/llm/package.nix
-index 1038d798f2b3..dadb591f64c5 100644
+index dadb591f64c5..82af6c90a114 100644
 --- a/pkgs/by-name/ll/llm/package.nix
 +++ b/pkgs/by-name/ll/llm/package.nix
-@@ -14,6 +14,7 @@
+@@ -9,6 +9,7 @@
+   enable-llm-grok ? false,
+   enable-llm-groq ? false,
+   enable-llm-gguf ? false,
++  enable-llm-hacker-news ? false,
+   enable-llm-jq ? false,
+   enable-llm-mistral ? false,
    enable-llm-ollama ? false,
-   enable-llm-openai-plugin ? false,
-   enable-llm-openrouter ? false,
-+  enable-llm-templates-fabric ? false,
-   enable-llm-templates-github ? false,
-   enable-llm-venice ? false,
-   enable-llm-video-frames ? false,
-@@ -36,6 +37,7 @@ let
+@@ -32,6 +33,7 @@ let
+     llm-gguf
+     llm-grok
+     llm-groq
++    llm-hacker-news
+     llm-jq
+     llm-mistral
      llm-ollama
-     llm-openai-plugin
-     llm-openrouter
-+    llm-templates-fabric
-     llm-templates-github
-     llm-venice
-     llm-video-frames
-@@ -59,6 +61,7 @@ toPythonApplication (
+@@ -56,6 +58,7 @@ toPythonApplication (
+       ++ lib.optionals enable-llm-gguf [ llm-gguf ]
+       ++ lib.optionals enable-llm-grok [ llm-grok ]
+       ++ lib.optionals enable-llm-groq [ llm-groq ]
++      ++ lib.optionals enable-llm-hacker-news [ llm-hacker-news ]
+       ++ lib.optionals enable-llm-jq [ llm-jq ]
+       ++ lib.optionals enable-llm-mistral [ llm-mistral ]
        ++ lib.optionals enable-llm-ollama [ llm-ollama ]
-       ++ lib.optionals enable-llm-openai-plugin [ llm-openai-plugin ]
-       ++ lib.optionals enable-llm-openrouter [ llm-openrouter ]
-+      ++ lib.optionals enable-llm-templates-fabric [ llm-templates-fabric ]
-       ++ lib.optionals enable-llm-templates-github [ llm-templates-github ]
-       ++ lib.optionals enable-llm-venice [ llm-venice ]
-       ++ lib.optionals enable-llm-video-frames [ llm-video-frames ];
-diff --git a/pkgs/development/python-modules/llm-templates-fabric/default.nix b/pkgs/development/python-modules/llm-templates-fabric/default.nix
+diff --git a/pkgs/development/python-modules/llm-hacker-news/default.nix b/pkgs/development/python-modules/llm-hacker-news/default.nix
 new file mode 100644
-index 000000000000..0bbc11af790a
+index 000000000000..86e390b73303
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-templates-fabric/default.nix
++++ b/pkgs/development/python-modules/llm-hacker-news/default.nix
 @@ -0,0 +1,41 @@
 +{
 +  lib,
@@ -65,15 +65,15 @@ index 000000000000..0bbc11af790a
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llm-templates-fabric";
-+  version = "0.2";
++  pname = "llm-hacker-news";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "simonw";
-+    repo = "llm-templates-fabric";
++    repo = "llm-hacker-news";
 +    tag = version;
-+    hash = "sha256-tfkSjeT9WstUsNCtVr3fMzqELFCtfYphqf3xFGvHaV0=";
++    hash = "sha256-pywx9TAN/mnGR6Vv6YsPhLO4R5Geagw/bcydQjvTH5s=";
 +  };
 +
 +  build-system = [
@@ -82,25 +82,25 @@ index 000000000000..0bbc11af790a
 +  ];
 +  dependencies = [ ];
 +
-+  pythonImportsCheck = [ "llm_templates_fabric" ];
++  pythonImportsCheck = [ "llm_hacker_news" ];
 +
 +  passthru.tests = {
 +    llm-plugin = callPackage ./tests/llm-plugin.nix { };
 +  };
 +
 +  meta = {
-+    description = "Load LLM templates from Fabric";
-+    homepage = "https://github.com/simonw/llm-templates-fabric";
-+    changelog = "https://github.com/simonw/llm-templates-fabric/releases/tag/${version}/CHANGELOG.md";
++    description = "LLM plugin for pulling content from Hacker News";
++    homepage = "https://github.com/simonw/llm-hacker-news";
++    changelog = "https://github.com/simonw/llm-hacker-news/releases/tag/${version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/llm-templates-fabric/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-templates-fabric/tests/llm-plugin.nix
+diff --git a/pkgs/development/python-modules/llm-hacker-news/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-hacker-news/tests/llm-plugin.nix
 new file mode 100644
-index 000000000000..b00bdfbcaa9e
+index 000000000000..85311225866a
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-templates-fabric/tests/llm-plugin.nix
++++ b/pkgs/development/python-modules/llm-hacker-news/tests/llm-plugin.nix
 @@ -0,0 +1,22 @@
 +{
 +  runCommand,
@@ -110,10 +110,10 @@ index 000000000000..b00bdfbcaa9e
 +let
 +  venv = python.withPackages (ps: [
 +    ps.llm
-+    ps.llm-templates-fabric
++    ps.llm-hacker-news
 +  ]);
 +in
-+runCommand "llm-templates-fabric-test-llm-plugin"
++runCommand "llm-hacker-news-test-llm-plugin"
 +  {
 +    nativeBuildInputs = [
 +      venv
@@ -121,19 +121,19 @@ index 000000000000..b00bdfbcaa9e
 +    ];
 +  }
 +  ''
-+    llm plugins | yq --exit-status 'any(.name == "llm-templates-fabric")'
++    llm plugins | yq --exit-status 'any(.name == "llm-hacker-news")'
 +    touch "$out"
 +  ''
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4b89e9cb297..defa383199f3 100644
+index defa383199f3..cef6c0f043c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8320,6 +8320,8 @@ self: super: with self; {
+@@ -8310,6 +8310,8 @@ self: super: with self; {
  
-   llm-openrouter = callPackage ../development/python-modules/llm-openrouter { };
+   llm-groq = callPackage ../development/python-modules/llm-groq { };
  
-+  llm-templates-fabric = callPackage ../development/python-modules/llm-templates-fabric { };
++  llm-hacker-news = callPackage ../development/python-modules/llm-hacker-news { };
 +
-   llm-templates-github = callPackage ../development/python-modules/llm-templates-github { };
+   llm-jq = callPackage ../development/python-modules/llm-jq { };
  
-   llm-venice = callPackage ../development/python-modules/llm-venice { };
+   llm-mistral = callPackage ../development/python-modules/llm-mistral { };

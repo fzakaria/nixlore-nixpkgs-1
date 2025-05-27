@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ccalhoun1999" <ccalhoun1999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 0.49.6 -> 0.50.5
-Date: Tue, 27 May 2025 22:47:43 +0000
-Message-ID: <408257.c2914359598@nixpkgs.nixlore.dev>
-In-Reply-To: <408257@nixpkgs.nixlore.dev>
-References: <408257@nixpkgs.nixlore.dev>
+Subject: Re: gnome-software: Missing icon during update refresh
+Date: Tue, 27 May 2025 23:13:43 +0000
+Message-ID: <408341.c2914406562@nixpkgs.nixlore.dev>
+In-Reply-To: <408341@nixpkgs.nixlore.dev>
+References: <408341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408257#issuecomment-2914359598
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408341#issuecomment-2914406562
+X-GitHub-Login: ccalhoun1999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, there's a progress tracker for PRs: https://nixpk.gs/pr-tracker.html?pr=408257
+I don't know if its related, but at the same time this bug appeared, bluetooth stopped working for me. Does anyone know the commit that caused this?

@@ -1,36 +1,33 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatzone-desktop: 5.3.0 -> 5.3.2
-Date: Tue, 27 May 2025 14:52:54 +0000
-Message-ID: <411438.patch.d2e750deebe6@nixpkgs.nixlore.dev>
-In-Reply-To: <411438@nixpkgs.nixlore.dev>
-References: <411438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.44.1 -> 0.46.0
+Date: Tue, 27 May 2025 14:53:27 +0000
+Message-ID: <411431.c2912829329@nixpkgs.nixlore.dev>
+In-Reply-To: <411431@nixpkgs.nixlore.dev>
+References: <411431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411438/commits/d2e750deebe66a7f718d2ea3595e0b1677536e7c
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411431#issuecomment-2912829329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatzone-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
-index ccceab6659f0..40d3e792eb5d 100644
---- a/pkgs/by-name/ch/chatzone-desktop/package.nix
-+++ b/pkgs/by-name/ch/chatzone-desktop/package.nix
-@@ -10,10 +10,10 @@
- 
- let
-   pname = "chatzone-desktop";
--  version = "5.3.0";
-+  version = "5.3.2";
-   src = fetchurl {
--    url = "https://cdn1.ozone.ru/s3/chatzone-clients/ci/5.3.0/736/chatzone-desktop-linux-5.3.0.AppImage";
--    hash = "sha256-aCu3ZqCBLU4oqf/MnAjwzF/y2CHX0NS9C+eXg46VaY4=";
-+    url = "https://cdn1.ozone.ru/s3/chatzone-clients/ci/5.3.2/787/chatzone-desktop-linux-5.3.2.AppImage";
-+    hash = "sha256-+GzrLNFhdzB+mOmSOiZP+W9sCSF2Mfdxu6Xkgmz1Fuo=";
-   };
-   appimageContents = appimageTools.extract { inherit pname version src; };
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411431`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.json-repair
+- python312Packages.json-repair.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.json-repair
+- python313Packages.json-repair.dist

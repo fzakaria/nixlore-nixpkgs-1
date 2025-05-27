@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-05-22 -> 2025-05-26
-Date: Tue, 27 May 2025 14:08:14 +0000
-Message-ID: <411402.c2912655981@nixpkgs.nixlore.dev>
-In-Reply-To: <411402@nixpkgs.nixlore.dev>
-References: <411402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiolifx: 1.1.4 -> 1.1.5, python313Packages.aiolifx-themes: 0.6.10 -> 0.6.11
+Date: Tue, 27 May 2025 14:13:09 +0000
+Message-ID: <411406.merged.1748355189@nixpkgs.nixlore.dev>
+In-Reply-To: <411406@nixpkgs.nixlore.dev>
+References: <411406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411402#issuecomment-2912655981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411406
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411402`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Merged into master as 84937b29d6aaca50cdb9cadfb0cad79ce709ef04.

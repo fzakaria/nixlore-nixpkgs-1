@@ -1,15 +1,17 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.58 -> 3.2.0
-Date: Tue, 27 May 2025 18:28:41 +0000
-Message-ID: <410118.c2913535775@nixpkgs.nixlore.dev>
-In-Reply-To: <410118@nixpkgs.nixlore.dev>
-References: <410118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: Enable ACPI_DEBUG
+Date: Tue, 27 May 2025 19:00:51 +0000
+Message-ID: <410324.c2913620126@nixpkgs.nixlore.dev>
+In-Reply-To: <410324@nixpkgs.nixlore.dev>
+References: <410324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410118#issuecomment-2913535775
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410324#issuecomment-2913620126
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I always forget which packages I have are in all-packages...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/system-wont-boot-path-efi-stub/29212/28

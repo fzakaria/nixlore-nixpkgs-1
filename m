@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: 6.8.3 -> 6.8.4
-Date: Tue, 27 May 2025 13:28:56 +0000
-Message-ID: <409695.merged.1748352536@nixpkgs.nixlore.dev>
-In-Reply-To: <409695@nixpkgs.nixlore.dev>
-References: <409695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg-tool-unwrapped: 2025-04-16 -> 2025-05-19
+Date: Tue, 27 May 2025 13:43:39 +0000
+Message-ID: <409787.c2912572055@nixpkgs.nixlore.dev>
+In-Reply-To: <409787@nixpkgs.nixlore.dev>
+References: <409787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409695
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409787#issuecomment-2912572055
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e0954d7bd4ab30f9ffe6ed910684a54432f4d56.
+Work well on my machine!
+
+@NixOS/nixpkgs-merge-bot merge

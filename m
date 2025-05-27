@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts: 0.26.0 -> 0.26.2
-Date: Tue, 27 May 2025 10:00:26 +0000
-Message-ID: <410670.c2911928476@nixpkgs.nixlore.dev>
-In-Reply-To: <410670@nixpkgs.nixlore.dev>
-References: <410670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jai: 0.2.012 -> 0.2.017
+Date: Tue, 27 May 2025 10:00:31 +0000
+Message-ID: <410742.c2911928730@nixpkgs.nixlore.dev>
+In-Reply-To: <410742@nixpkgs.nixlore.dev>
+References: <410742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410670#issuecomment-2911928476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410742#issuecomment-2911928730
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 410670`
-Commit: `c61f98deb5232c39114cd130df4fdba190abc283`
+Command: `nixpkgs-review pr 410742`
+Commit: `de22535ab293a7cfaea947b9956824ed2d233ad5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- tts
-- tts.dist
+- jai

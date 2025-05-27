@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.meep: 1.30.0 -> 1.30.1
-Date: Tue, 27 May 2025 12:14:28 +0000
-Message-ID: <411287.merged.1748348068@nixpkgs.nixlore.dev>
-In-Reply-To: <411287@nixpkgs.nixlore.dev>
-References: <411287@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mlt-7.32.0
+Date: Tue, 27 May 2025 12:14:33 +0000
+Message-ID: <411302.c2912287461@nixpkgs.nixlore.dev>
+In-Reply-To: <411302@nixpkgs.nixlore.dev>
+References: <411302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411287
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411302#issuecomment-2912287461
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b562e9861ff58a93470e306a9a52f5a4e5e46b3c.
+I tried building opencv with `DENABLE_CUDA_FIRST_CLASS_LANGUAGE=ON` as recommended on the opencv issue and it still failed with the same error

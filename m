@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
-Date: Tue, 27 May 2025 17:08:30 +0000
-Message-ID: <381432.rc2109735098@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 20:59:29 +0000
+Message-ID: <381432.rc2110237605@nixpkgs.nixlore.dev>
 In-Reply-To: <381432.rc2109474318@nixpkgs.nixlore.dev>
 References: <381432@nixpkgs.nixlore.dev> <381432.rc2109474318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r2109735098
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r2110237605
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "-p"
 > +        cfg.socket
 
-PS : In any case, you made a very good point, thank you for that.
+How to deal with the potential duplicate args -x ?

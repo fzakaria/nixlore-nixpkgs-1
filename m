@@ -1,71 +1,85 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pmix: 5.0.8 -> 6.0.0
-Date: Tue, 27 May 2025 12:11:56 +0000
-Message-ID: <411370.patch.55ea652670dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] prrte: 3.0.11 -> 4.0.0
+Date: Tue, 27 May 2025 12:11:57 +0000
+Message-ID: <411370.patch.935bdeab58ff@nixpkgs.nixlore.dev>
 In-Reply-To: <411370@nixpkgs.nixlore.dev>
 References: <411370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411370/commits/55ea652670dd7fff654762d9f1e54c465a874f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411370/commits/935bdeab58ff8e21985f8807693117e8cd6bb0c6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pm/pmix/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/prrte/package.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/pm/pmix/package.nix b/pkgs/by-name/pm/pmix/package.nix
-index c5647b834b25..62647635135c 100644
---- a/pkgs/by-name/pm/pmix/package.nix
-+++ b/pkgs/by-name/pm/pmix/package.nix
-@@ -6,6 +6,7 @@
-   autoconf,
+diff --git a/pkgs/by-name/pr/prrte/package.nix b/pkgs/by-name/pr/prrte/package.nix
+index 2001bd52dab0..f47af7ef4309 100644
+--- a/pkgs/by-name/pr/prrte/package.nix
++++ b/pkgs/by-name/pr/prrte/package.nix
+@@ -7,6 +7,7 @@
    automake,
-   removeReferencesTo,
-+  testers,
    libtool,
+   gitMinimal,
++  pkg-config,
+   perl,
    python3,
    flex,
-@@ -20,13 +21,13 @@
+@@ -18,13 +19,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pmix";
--  version = "5.0.8";
-+  version = "6.0.0";
+ stdenv.mkDerivation rec {
+   pname = "prrte";
+-  version = "3.0.11";
++  version = "4.0.0";
  
    src = fetchFromGitHub {
-     repo = "openpmix";
      owner = "openpmix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oYqDFXycNCYv0YK4VbkW5SQWLq+FTJEyY9rvH50nbYI=";
-+    hash = "sha256-vnYHReG9LY2VCXUP1XS4P/yiogVKT+1QWwxMR/sSlU0=";
+     repo = "prrte";
+     tag = "v${version}";
+-    hash = "sha256-4JEh4N/38k0Xgp0CqnFipaEZlJBQr8nyxoncyz0/7yo=";
++    hash = "sha256-gLCRTymwNsQw8GzWe8rPzwjYs604pc3/vRC465luNnc=";
      fetchSubmodules = true;
    };
  
-@@ -35,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
    postPatch = ''
-     patchShebangs ./autogen.pl
-     patchShebangs ./config
-+    patchShebangs ./contrib
-+    patchShebangs ./src/util/convert-help.py
-   '';
+-    patchShebangs ./autogen.pl ./config
++    patchShebangs ./autogen.pl ./config ./src/util/prte-convert-help.py
  
-   nativeBuildInputs = [
-@@ -101,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # This is needed for multi-node jobs.
+     # mpirun/srun/prterun does not have "prted" in its path unless
+@@ -50,6 +51,8 @@ stdenv.mkDerivation rec {
  
+   postInstall = ''
+     moveToOutput "bin/prte_info" "''${!outputDev}"
++    moveToOutput "bin/prte-info" "''${!outputDev}"
++
+     # Fix a broken symlink, created due to FHS assumptions
+     rm "$out/bin/pcc"
+     ln -s ${lib.getDev pmix}/bin/pmixcc "''${!outputDev}"/bin/pcc
+@@ -66,6 +69,7 @@ stdenv.mkDerivation rec {
+     libtool
+     flex
+     gitMinimal
++    pkg-config
+   ];
+ 
+   buildInputs = [
+@@ -75,12 +79,6 @@ stdenv.mkDerivation rec {
+     pmix
+   ];
+ 
+-  # Setting this manually, required for RiscV cross-compile
+-  configureFlags = [
+-    "--with-pmix=${lib.getDev pmix}"
+-    "--with-pmix-libdir=${lib.getLib pmix}/lib"
+-  ];
+-
    enableParallelBuilding = true;
  
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
    meta = {
-     description = "Process Management Interface for HPC environments";
-     homepage = "https://openpmix.github.io/";
-@@ -109,5 +114,6 @@ stdenv.mkDerivation (finalAttrs: {
-       markuskowa
-       doronbehar
-     ];
-+    pkgConfigModules = [ "pmix" ];
-   };
- })

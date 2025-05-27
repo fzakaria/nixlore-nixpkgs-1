@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] workflows: cleanup & refactor checkouts
-Date: Tue, 27 May 2025 17:42:41 +0000
-Message-ID: <410825.c2913413601@nixpkgs.nixlore.dev>
-In-Reply-To: <410825@nixpkgs.nixlore.dev>
-References: <410825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nekoray: fix TUN functionality
+Date: Tue, 27 May 2025 17:48:48 +0000
+Message-ID: <410840.r2872008534@nixpkgs.nixlore.dev>
+In-Reply-To: <410840@nixpkgs.nixlore.dev>
+References: <410840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410825#issuecomment-2913413601
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410840#pullrequestreview-2872008534
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, ok. Will look into that asap.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

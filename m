@@ -1,51 +1,53 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/55] python3Packages.llm-llama-server: init at 0.2
-Date: Tue, 27 May 2025 16:27:40 +0000
-Message-ID: <411459.patch.4397592022cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/55] python3Packages.llm-tools-simpleeval: init at 0.1.1
+Date: Tue, 27 May 2025 16:27:41 +0000
+Message-ID: <411459.patch.2ee7c8ea88ed@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/4397592022cbabe3b7a09f22db08de56164e2b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/2ee7c8ea88ed8e327b6af64ae90a4178a1612dc4
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llm-llama-server/default.nix              | 47 +++++++++++++++++++
+ .../llm-tools-simpleeval/default.nix          | 50 +++++++++++++++++++
  .../python-modules/llm/default.nix            |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-llama-server/default.nix
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-tools-simpleeval/default.nix
 
-diff --git a/pkgs/development/python-modules/llm-llama-server/default.nix b/pkgs/development/python-modules/llm-llama-server/default.nix
+diff --git a/pkgs/development/python-modules/llm-tools-simpleeval/default.nix b/pkgs/development/python-modules/llm-tools-simpleeval/default.nix
 new file mode 100644
-index 000000000000..e6fcb5b3498c
+index 000000000000..50a9a3f9ba24
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-llama-server/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/llm-tools-simpleeval/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  llm,
-+  llm-llama-server,
++  llm-tools-simpleeval,
++  llm-echo,
 +  pytestCheckHook,
++  simpleeval,
 +  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llm-llama-server";
-+  version = "0.2";
++  pname = "llm-tools-simpleeval";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "simonw";
-+    repo = "llm-llama-server";
++    repo = "llm-tools-simpleeval";
 +    tag = version;
-+    hash = "sha256-jtFSfGu3JhNUfTsspY+OFLTMt9jQrh6R05sK9KBOKTE=";
++    hash = "sha256-IOmYu7zoim7Co/xIm5VLaGkCPI0o+2Nb2Pu3U2fH0BU=";
 +  };
 +
 +  build-system = [
@@ -53,47 +55,48 @@ index 000000000000..e6fcb5b3498c
 +    llm
 +  ];
 +
-+  dependencies = [ ];
++  dependencies = [ simpleeval ];
 +
 +  nativeCheckInputs = [
++    llm-echo
 +    pytestCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "llm_llama_server" ];
++  pythonImportsCheck = [ "llm_tools_simpleeval" ];
 +
-+  passthru.tests = llm.mkPluginTest llm-llama-server;
++  passthru.tests = llm.mkPluginTest llm-tools-simpleeval;
 +
 +  meta = {
-+    description = "LLM plugin providing access to Mistral models using the Mistral API";
-+    homepage = "Interact with llama-server models";
-+    changelog = "https://github.com/simonw/llm-llama-server/releases/tag/${version}/CHANGELOG.md";
++    description = "Make simple_eval available as an LLM tool";
++    homepage = "https://github.com/simonw/llm-tools-simpleeval";
++    changelog = "https://github.com/simonw/llm-tools-simpleeval/releases/tag/${version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +}
 diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index d17063c115fa..b05e1de0eeda 100644
+index b05e1de0eeda..4cfc7e21ef7a 100644
 --- a/pkgs/development/python-modules/llm/default.nix
 +++ b/pkgs/development/python-modules/llm/default.nix
-@@ -75,6 +75,7 @@ let
-       llm-groq ? false,
-       llm-hacker-news ? false,
-       llm-jq ? false,
-+      llm-llama-server ? false,
-       llm-mistral ? false,
-       llm-ollama ? false,
-       llm-openai-plugin ? false,
+@@ -85,6 +85,7 @@ let
+       llm-templates-github ? false,
+       llm-tools-datasette ? false,
+       llm-tools-quickjs ? false,
++      llm-tools-simpleeval ? false,
+       llm-tools-sqlite ? false,
+       llm-venice ? false,
+       llm-video-frames ? false,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24cbe8744992..31744332843a 100644
+index 31744332843a..91a2b06a722e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8320,6 +8320,8 @@ self: super: with self; {
+@@ -8340,6 +8340,8 @@ self: super: with self; {
  
-   llm-jq = callPackage ../development/python-modules/llm-jq { };
+   llm-tools-quickjs = callPackage ../development/python-modules/llm-tools-quickjs { };
  
-+  llm-llama-server = callPackage ../development/python-modules/llm-llama-server { };
++  llm-tools-simpleeval = callPackage ../development/python-modules/llm-tools-simpleeval { };
 +
-   llm-mistral = callPackage ../development/python-modules/llm-mistral { };
+   llm-tools-sqlite = callPackage ../development/python-modules/llm-tools-sqlite { };
  
-   llm-ollama = callPackage ../development/python-modules/llm-ollama { };
+   llm-venice = callPackage ../development/python-modules/llm-venice { };

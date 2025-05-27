@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15: update patches for 15 version
-Date: Tue, 27 May 2025 08:13:06 +0000
-Message-ID: <411025.c2911595763@nixpkgs.nixlore.dev>
-In-Reply-To: <411025@nixpkgs.nixlore.dev>
-References: <411025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellytui: init at 0.1.5
+Date: Tue, 27 May 2025 08:26:32 +0000
+Message-ID: <410908.rc2108567364@nixpkgs.nixlore.dev>
+In-Reply-To: <410908.patch.19ab30919ff0@nixpkgs.nixlore.dev>
+References: <410908@nixpkgs.nixlore.dev> <410908.patch.19ab30919ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411025#issuecomment-2911595763
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410908#discussion_r2108567364
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc15 on aarch64-darwin still fails to build (on both ofBorg and my local test).  No idea about x86_64-darwin.
+> diff --git a/pkgs/by-name/je/jellytui/package.nix b/pkgs/by-name/je/jellytui/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    owner = "tyrantlink";
+> +    repo = "jellytui";
+> +    rev = "7b10490261672d750af2e3483b88f7daf017afb6";
+> +    hash = "sha256-cMSZDSN2qnTeKL3ZcNVRtS45Xa1kEcps9WpWuWruX/0=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-So maybe we could merge just [those four lines](https://github.com/NixOS/nixpkgs/pull/411025/files#diff-1a58d394017c92ae876230edd47cc3e8e90b9d876aee470718b5539c389a4fdbR72) for now and leave darwin as a draft PR until it works?
+Ask upstream to provide a Cargo.lock

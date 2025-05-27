@@ -1,15 +1,17 @@
-From: "smorimoto" <smorimoto@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.18.2 -> 3.19.0
-Date: Tue, 27 May 2025 03:03:15 +0000
-Message-ID: <409581.c2910967607@nixpkgs.nixlore.dev>
-In-Reply-To: <409581@nixpkgs.nixlore.dev>
-References: <409581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stockfish: 17 -> 17.1 by adding updateScript
+Date: Tue, 27 May 2025 03:22:41 +0000
+Message-ID: <409849.c2910986619@nixpkgs.nixlore.dev>
+In-Reply-To: <409849@nixpkgs.nixlore.dev>
+References: <409849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409581#issuecomment-2910967607
-X-GitHub-Login: smorimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409849#issuecomment-2910986619
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping
+@ornicar Could you take a look at this PR?
+
+Since you are [listed as a package maintinaer](https://github.com/NixOS/nixpkgs/blob/008cead9d3629bd89fc6fb191b0fa125ba7c0d1c/pkgs/by-name/st/stockfish/package.nix#L75-L79) and have [updated it to the current version](https://github.com/NixOS/nixpkgs/pull/340473), I was hoping the nix-owners bot would assign you as a reviewer. However, it seems there's an issue with the assignment, possibly related to this line. https://github.com/NixOS/nixpkgs/blob/008cead9d3629bd89fc6fb191b0fa125ba7c0d1c/ci/request-reviews/request-reviewers.sh#L66

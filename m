@@ -1,50 +1,100 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connman-ncurses: drop
-Date: Tue, 27 May 2025 18:30:04 +0000
-Message-ID: <411492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] connman-ncurses: drop
+Date: Tue, 27 May 2025 18:30:05 +0000
+Message-ID: <411492.patch.870cdb5c1984@nixpkgs.nixlore.dev>
+In-Reply-To: <411492@nixpkgs.nixlore.dev>
+References: <411492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411492/commits/870cdb5c1984871435a1fb8cfa785c78eb686f7e
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained upstream and broken
-
-cc @romildo
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/connman-ncurses/package.nix | 61 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ 2 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/co/connman-ncurses/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411492
-base-commit: 4faa5f5321320e49a78ae7848582f684d64783e9
+diff --git a/pkgs/by-name/co/connman-ncurses/package.nix b/pkgs/by-name/co/connman-ncurses/package.nix
+deleted file mode 100644
+index 7add30d1d9eb..000000000000
+--- a/pkgs/by-name/co/connman-ncurses/package.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchpatch,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  dbus,
+-  json_c,
+-  ncurses,
+-  connman,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "connman-ncurses";
+-  version = "2015-07-21";
+-
+-  src = fetchFromGitHub {
+-    owner = "eurogiciel-oss";
+-    repo = "connman-json-client";
+-    rev = "3c34b2ee62d2e188090d20e7ed2fd94bab9c47f2";
+-    hash = "sha256-4aZoajVTYKp1CLyVgQ7Z/4Jy6GzBv4leQGQ7cw7IYaA=";
+-  };
+-
+-  patches = [
+-    # Fix build with json-c 0.14
+-    (fetchpatch {
+-      url = "https://github.com/void-linux/void-packages/raw/5830ce60e922b7dced8157ededda8c995adb3bb9/srcpkgs/connman-ncurses/patches/lowercase-boolean.patch";
+-      extraPrefix = "";
+-      hash = "sha256-uK83DeRyXS2Y0ZZpTYvYNh/1ZM2QQ7QpajiBztaEuSM=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    dbus
+-    ncurses
+-    json_c
+-    connman
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    cp -va connman_ncurses "$out/bin/"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Simple ncurses UI for connman";
+-    mainProgram = "connman_ncurses";
+-    homepage = "https://github.com/eurogiciel-oss/connman-json-client";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.romildo ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 01437fbd1043..b04dfc65d567 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -446,6 +446,7 @@ mapAliases {
+   CoinMP = coinmp; # Added 2024-06-12
+   collada-dom = opencollada; # added 2024-02-21
+   colorpicker = throw "'colorpicker' has been removed due to lack of maintenance upstream. Consider using 'xcolor', 'gcolor3', 'eyedropper' or 'gpick' instead"; # Added 2024-10-19
++  connman-ncurses = throw "'connman-ncurses' has been removed due to lack of maintenance upstream."; # Added 2025-05-27
+   coriander = throw "'coriander' has been removed because it depends on GNOME 2 libraries"; # Added 2024-06-27
+   corretto19 = throw "Corretto 19 was removed as it has reached its end of life"; # Added 2024-08-01
+   cosmic-tasks = tasks; # Added 2024-07-04

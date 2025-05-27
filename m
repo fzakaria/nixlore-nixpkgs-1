@@ -1,15 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectm-sdl-cpp: 0-unstable-2025-03-17 -> 0-unstable-2025-05-20
-Date: Tue, 27 May 2025 17:53:32 +0000
-Message-ID: <411322.merged.1748368412@nixpkgs.nixlore.dev>
-In-Reply-To: <411322@nixpkgs.nixlore.dev>
-References: <411322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] opera: drop
+Date: Tue, 27 May 2025 17:56:37 +0000
+Message-ID: <411473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411322
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411473
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 279f4ffcc06ea833dcd834c8a6cf03c80746a2be.
+Bot-based backport to `release-25.05`, triggered by a label in #408759.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411473
+base-commit: 055926517014ff4e2bbc886c299a36c7a820aec3

@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.maintainers.nicoo: update GH account name
-Date: Tue, 27 May 2025 17:53:04 +0000
-Message-ID: <411470.merged.1748368384@nixpkgs.nixlore.dev>
-In-Reply-To: <411470@nixpkgs.nixlore.dev>
-References: <411470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projectm-sdl-cpp: 0-unstable-2025-03-17 -> 0-unstable-2025-05-20
+Date: Tue, 27 May 2025 17:53:25 +0000
+Message-ID: <411322.r2872022033@nixpkgs.nixlore.dev>
+In-Reply-To: <411322@nixpkgs.nixlore.dev>
+References: <411322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411470
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411322#pullrequestreview-2872022033
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c72bd33a69850e731f8421964acdaae770ce976c.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

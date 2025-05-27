@@ -1,56 +1,70 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "Louis Opter" <louis@opter.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgs.writers: update `writeNginxConfig` and add `writeProcessComposeConfig`
-Date: Tue, 27 May 2025 01:25:25 +0000
-Message-ID: <411275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs.writers.writeNginxConfig: revert back to nginx-config-formatter
+Date: Tue, 27 May 2025 01:25:26 +0000
+Message-ID: <411275.patch.3b8c0e9563cb@nixpkgs.nixlore.dev>
+In-Reply-To: <411275@nixpkgs.nixlore.dev>
+References: <411275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411275/commits/3b8c0e9563cbaaee71e696e09540c492db51b1de
 X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Basically a revert of #59181, enabled by
+[slomkowski/nginx-config-formatter#16] being fixed.
 
-- [x] Revert #59181;
-- [x] add `writeProcessComposeConfig` in the same way as `writeNginxConfig`;
-- [x] Test script: [see gist](https://gist.github.com/lopter/9525a738dece89820a919f65785e7024).
+This also moves from `runCommandLocal` to `runCommand`, since `gixy` and
+`nginx-config-formatter` both depend on Python which is not a trival
+dependency.
 
-Details are in the individual commit messages.
-
-CC: @9999years for eyes on `writeProcessComposeConfig`.
-
+[slomkowski/nginx-config-formatter#16]: https://github.com/slomkowski/nginx-config-formatter/issues/16
 ---
+ pkgs/build-support/writers/scripts.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411275
-base-commit: 9758a18ec95cf2c52fd402a16cb2e6d26aaeab6d
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index a1befd9aae6e..062a9dcf5d1a 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -1,6 +1,5 @@
+ {
+   buildPackages,
+-  gixy,
+   lib,
+   libiconv,
+   makeBinaryWrapper,
+@@ -1088,25 +1087,20 @@ rec {
+   */
+   writeJSBin = name: writeJS "/bin/${name}";
+ 
+-  awkFormatNginx = builtins.toFile "awkFormat-nginx.awk" ''
+-    awk -f
+-    {sub(/^[ \t]+/,"");idx=0}
+-    /\{/{ctx++;idx=1}
+-    /\}/{ctx--}
+-    {id="";for(i=idx;i<ctx;i++)id=sprintf("%s%s", id, "\t");printf "%s%s\n", id, $0}
+-  '';
+-
+   writeNginxConfig =
+     name: text:
+-    pkgs.runCommandLocal name
++    pkgs.runCommand name
+       {
+         inherit text;
+         passAsFile = [ "text" ];
+-        nativeBuildInputs = [ gixy ];
++        nativeBuildInputs = with pkgs; [
++          gixy
++          gnused
++          nginx-config-formatter
++        ];
+       } # sh
+       ''
+-        # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
+-        awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
++        nginxfmt - < "$textPath" | sed '/^$/d' > $out
+         gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
+       '';
+ 

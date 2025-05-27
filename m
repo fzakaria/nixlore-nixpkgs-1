@@ -1,15 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hawkeye: 6.0.3 -> 6.0.4
-Date: Tue, 27 May 2025 08:55:07 +0000
-Message-ID: <411223.merged.1748336107@nixpkgs.nixlore.dev>
-In-Reply-To: <411223@nixpkgs.nixlore.dev>
-References: <411223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: Install additional files
+Date: Tue, 27 May 2025 09:18:50 +0000
+Message-ID: <411113.c2911801614@nixpkgs.nixlore.dev>
+In-Reply-To: <411113@nixpkgs.nixlore.dev>
+References: <411113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411223
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411113#issuecomment-2911801614
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4e4162c06065eeddc36f405aeb8ba7fa5272cce.
+> You can fetch `https://github.com/ulyssa/iamb/pull/386.patch`, add it to `cargoPatches` (and `patches`? can't remember), and update cargoHash.
+
+Thank you! I know how to do it now.
+In this instance, the patch seems to not be applicable as easy though, so I won't open a PR for now.

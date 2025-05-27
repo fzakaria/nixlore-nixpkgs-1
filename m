@@ -1,26 +1,17 @@
-From: "Arne-Zillhardt" <Arne-Zillhardt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CalCLI: init at 0.0.6
-Date: Tue, 27 May 2025 03:10:04 +0000
-Message-ID: <411196.rc2108071386@nixpkgs.nixlore.dev>
-In-Reply-To: <411196.rc2107786545@nixpkgs.nixlore.dev>
-References: <411196@nixpkgs.nixlore.dev> <411196.rc2107786545@nixpkgs.nixlore.dev>
+Subject: Re: Package request: XFCE WinXP TC
+Date: Tue, 27 May 2025 03:24:53 +0000
+Message-ID: <411188.c2910988729@nixpkgs.nixlore.dev>
+In-Reply-To: <411188@nixpkgs.nixlore.dev>
+References: <411188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411196#discussion_r2108071386
-X-GitHub-Login: Arne-Zillhardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411188#issuecomment-2910988729
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calcli/package.nix b/pkgs/by-name/ca/calcli/package.nix
-> @@ -0,0 +1,29 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +buildGoModule {
-> +  pname = "CalCLI";
-> +  version = "0.0.6";
+I think it's best to wait until this project matures and upstream is comfortable with distros packaging their theme. Please open a PR packaging this yourself when their theme is no longer under construction.
 
-Thanks for the feedback, did change it
+> Everything is massively under construction, and I am one person, so please don't whinge to me about how x/y/z doesn't look 100% like Windows XP, or that I haven't made program a/b/c

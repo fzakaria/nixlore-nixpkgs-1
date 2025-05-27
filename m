@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adguardhome: Build from source
-Date: Tue, 27 May 2025 09:50:52 +0000
-Message-ID: <411034.c2911898935@nixpkgs.nixlore.dev>
-In-Reply-To: <411034@nixpkgs.nixlore.dev>
-References: <411034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nekoray: fix TUN functionality
+Date: Tue, 27 May 2025 09:55:48 +0000
+Message-ID: <410840.rc2108760727@nixpkgs.nixlore.dev>
+In-Reply-To: <410840.rc2108675269@nixpkgs.nixlore.dev>
+References: <410840@nixpkgs.nixlore.dev> <410840.rc2108675269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034#issuecomment-2911898935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410840#discussion_r2108760727
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411348
+> diff --git a/nixos/modules/programs/nekoray.nix b/nixos/modules/programs/nekoray.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +            if (allowedActionIds.indexOf(action.id) !== -1) {
+> +              try {
+> +                var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
+> +                var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
+> +                if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
+> +                  return polkit.Result.YES;
+> +                } else {
+
+Thanks for the explanation

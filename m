@@ -1,19 +1,17 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd-table-*: fix meta.description
-Date: Tue, 27 May 2025 06:49:06 +0000
-Message-ID: <410772.r2869810718@nixpkgs.nixlore.dev>
-In-Reply-To: <410772@nixpkgs.nixlore.dev>
-References: <410772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: handle ror2mm:// links
+Date: Tue, 27 May 2025 06:55:49 +0000
+Message-ID: <410692.r2869830112@nixpkgs.nixlore.dev>
+In-Reply-To: <410692@nixpkgs.nixlore.dev>
+References: <410692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410772#pullrequestreview-2869810718
-X-GitHub-Login: pks-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410692#pullrequestreview-2869830112
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks, this LGTM now.
-
-Reviewed-by: pks-t <pks-t@users.noreply.github.com>
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

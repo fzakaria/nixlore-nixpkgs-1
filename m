@@ -1,47 +1,58 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xkeysnail: remove with lib
-Date: Tue, 27 May 2025 13:21:15 +0000
-Message-ID: <411387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xkeysnail: remove with lib
+Date: Tue, 27 May 2025 13:21:16 +0000
+Message-ID: <411387.patch.7dce3b358f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <411387@nixpkgs.nixlore.dev>
+References: <411387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411387/commits/7dce3b358f6decf8cd0e83eb01361f4cb1d59b6a
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-#371862
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xk/xkeysnail/emacs.py    | 4 ----
+ pkgs/by-name/xk/xkeysnail/package.nix | 8 ++++----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411387
-base-commit: 0b8b7e91ea48bf310da2a2b91f7d1e9a3b10079b
+diff --git a/pkgs/by-name/xk/xkeysnail/emacs.py b/pkgs/by-name/xk/xkeysnail/emacs.py
+index 0df5042e277a..b9f963989156 100644
+--- a/pkgs/by-name/xk/xkeysnail/emacs.py
++++ b/pkgs/by-name/xk/xkeysnail/emacs.py
+@@ -39,14 +39,10 @@ define_keymap(re.compile("Google-chrome|Chromium-browser|firefox"), {
+     K("C-slash"): [K("C-z"), set_mark(False)],
+ 
+     K("C-space"): aaflip(),
+-    # K("C-space"): set_mark(True),
+     K("C-M-space"): with_or_set_mark(K("C-right")),
+ 
+     K("enter"): aaif(),
+     K("C-s"): [K("F3"), aaset(True)],
+     K("C-r"): [K("Shift-F3"), aaset(True)],
+     K("C-g"): [K("esc"), aaset(False)]
+-    # K("C-s"): K("F3"),
+-    # K("C-r"): K("Shift-F3"),
+-    # K("C-g"): [K("esc"), set_mark(False)]
+ })
+diff --git a/pkgs/by-name/xk/xkeysnail/package.nix b/pkgs/by-name/xk/xkeysnail/package.nix
+index 4ebbfe05edd7..15b918fb1e31 100644
+--- a/pkgs/by-name/xk/xkeysnail/package.nix
++++ b/pkgs/by-name/xk/xkeysnail/package.nix
+@@ -37,11 +37,11 @@ python3Packages.buildPythonApplication rec {
+       --add-flags "-q" --add-flags "$out/share/browser.py"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Yet another keyboard remapping tool for X environment";
+     homepage = "https://github.com/mooz/xkeysnail";
+-    platforms = platforms.linux;
+-    license = licenses.gpl1Only;
+-    maintainers = with maintainers; [ bb2020 ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl1Only;
++    maintainers = with lib.maintainers; [ bb2020 ];
+   };
+ }

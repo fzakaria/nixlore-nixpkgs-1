@@ -1,60 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: fix on darwin
-Date: Tue, 27 May 2025 13:54:16 +0000
-Message-ID: <411408.patch.57b20131f7cd@nixpkgs.nixlore.dev>
-In-Reply-To: <411408@nixpkgs.nixlore.dev>
-References: <411408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.openai: 1.78.1 -> 1.82.0, python312Packages.llama-index-llms-openai: 0.3.42 -> 0.3.44
+Date: Tue, 27 May 2025 13:55:20 +0000
+Message-ID: <411394.r2871199249@nixpkgs.nixlore.dev>
+In-Reply-To: <411394@nixpkgs.nixlore.dev>
+References: <411394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411408/commits/57b20131f7cd52d1d01aa4dbf4f0e7f7fb49a421
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411394#pullrequestreview-2871199249
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qutebrowser/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 21b7878cb75b..c16483060a98 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -8,6 +8,7 @@
-   asciidoc,
-   docbook_xml_dtd_45,
-   docbook_xsl,
-+  desktopToDarwinBundle,
-   libxml2,
-   libxslt,
-   withPdfReader ? true,
-@@ -69,7 +70,7 @@ python3.pkgs.buildPythonApplication {
-     docbook_xsl
-     libxml2
-     libxslt
--  ];
-+  ] ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
- 
-   dependencies = with python3.pkgs; [
-     colorama
-@@ -131,6 +132,11 @@ python3.pkgs.buildPythonApplication {
-   preFixup =
-     let
-       libPath = lib.makeLibraryPath [ pipewire ];
-+      resourcesPath =
-+        if (isQt6 && stdenv.hostPlatform.isDarwin) then
-+          "${qt6Packages.qtwebengine}/lib/QtWebEngineCore.framework/Resources"
-+        else
-+          "${qt6Packages.qtwebengine}/resources";
-     in
-     ''
-       makeWrapperArgs+=(
-@@ -145,7 +151,7 @@ python3.pkgs.buildPythonApplication {
-           --set-default QSG_RHI_BACKEND vulkan
-         ''}
-         ${lib.optionalString enableWideVine ''--add-flags "--qt-flag widevine-path=${widevine-cdm}/share/google/chrome/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so"''}
--        --set QTWEBENGINE_RESOURCES_PATH "${qt6Packages.qtwebengine}/resources"
-+        --set QTWEBENGINE_RESOURCES_PATH "${resourcesPath}"
-       )
-     '';
- 
+LGTM, though I do already have a PR open for `openai`, #408823.
+
+Reviewed-by: malob <malob@users.noreply.github.com>

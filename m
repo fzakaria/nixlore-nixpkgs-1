@@ -1,31 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.16.9 -> 3.16.10
-Date: Tue, 27 May 2025 20:28:57 +0000
-Message-ID: <411521.c2913951935@nixpkgs.nixlore.dev>
-In-Reply-To: <411521@nixpkgs.nixlore.dev>
-References: <411521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.pure: update project homepage
+Date: Tue, 27 May 2025 20:35:16 +0000
+Message-ID: <411513.r2872555539@nixpkgs.nixlore.dev>
+In-Reply-To: <411513@nixpkgs.nixlore.dev>
+References: <411513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411521#issuecomment-2913951935
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411513#pullrequestreview-2872555539
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411521`
-Commit: `6ee1ed9b82bf4a86a63fb4a213dbafb7f9049a38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- bottles
-- bottles-unwrapped
-- gamescope
-- gamescope-wsi
-- opengamepadui
+Could you please keep the old PR title, as it was conforming to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). Also adapt the commit message accordingly.

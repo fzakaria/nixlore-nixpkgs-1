@@ -1,27 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: unpin pydantic
-Date: Tue, 27 May 2025 11:21:36 +0000
-Message-ID: <411182.c2912149306@nixpkgs.nixlore.dev>
-In-Reply-To: <411182@nixpkgs.nixlore.dev>
-References: <411182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: guard pcre behind collada support
+Date: Tue, 27 May 2025 11:45:42 +0000
+Message-ID: <411085.merged.1748346342@nixpkgs.nixlore.dev>
+In-Reply-To: <411085@nixpkgs.nixlore.dev>
+References: <411085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411182#issuecomment-2912149306
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411085
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411182`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- octoprint
-- octoprint.dist
+Merged into master as d4f1602b4b90b96810b896245c94b1c7e3c7f5a7.

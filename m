@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] runitor: 1.3.0 -> 1.4.0
-Date: Tue, 27 May 2025 23:14:50 +0000
-Message-ID: <411563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runitor: 1.3.0 -> 1.4.0
+Date: Tue, 27 May 2025 23:14:51 +0000
+Message-ID: <411563.patch.e86c36ecdfbc@nixpkgs.nixlore.dev>
+In-Reply-To: <411563@nixpkgs.nixlore.dev>
+References: <411563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411563/commits/e86c36ecdfbc5b6379b061e345eb3e534af6d865
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410605.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1865bce126f9c921fa2e33243d43a66839d5660a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411563
-base-commit: 366c0e1279903047685d323c65634061142c215f
+ pkgs/by-name/ru/runitor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/runitor/package.nix b/pkgs/by-name/ru/runitor/package.nix
+index b5e157aca970..afcc7c661565 100644
+--- a/pkgs/by-name/ru/runitor/package.nix
++++ b/pkgs/by-name/ru/runitor/package.nix
+@@ -8,14 +8,14 @@
+ 
+ buildGoModule rec {
+   pname = "runitor";
+-  version = "1.3.0";
+-  vendorHash = null;
++  version = "1.4.0";
++  vendorHash = "sha256-SYYAAtuWt/mTmZPBilYxf2uZ6OcgeTnobYiye47i8mI=";
+ 
+   src = fetchFromGitHub {
+     owner = "bdd";
+     repo = "runitor";
+     rev = "v${version}";
+-    sha256 = "sha256-9sg+ku3Qh/X/EZ2VCrvIc0pq5iyn4O8RZrO4KpkciAI=";
++    sha256 = "sha256-eD8bJ34ZfTPToQrZ8kZGcSBdMmmCwRtuXgwZmz15O3s=";
+   };
+ 
+   ldflags = [

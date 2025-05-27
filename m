@@ -1,61 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/55] python3Packages.llm-openrouter: init at 0.4.1
-Date: Tue, 27 May 2025 16:27:11 +0000
-Message-ID: <411459.patch.31d4b6f6cd1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/55] python3Packages.llm-deepseek: init at 0.1.6
+Date: Tue, 27 May 2025 16:27:12 +0000
+Message-ID: <411459.patch.d8b57ca3c280@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/31d4b6f6cd1f5d8434b7b70fc6054ac146e04687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/d8b57ca3c280de1098e2165ea6beb48213675a5d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llm/package.nix               |  5 +-
- .../python-modules/llm-openrouter/default.nix | 58 +++++++++++++++++++
- .../llm-openrouter/tests/llm-plugin.nix       | 22 +++++++
+ pkgs/by-name/ll/llm/package.nix               |  3 ++
+ .../python-modules/llm-deepseek/default.nix   | 43 +++++++++++++++++++
+ .../llm-deepseek/tests/llm-plugin.nix         | 22 ++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 86 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/llm-openrouter/default.nix
- create mode 100644 pkgs/development/python-modules/llm-openrouter/tests/llm-plugin.nix
+ 4 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-deepseek/default.nix
+ create mode 100644 pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
 
 diff --git a/pkgs/by-name/ll/llm/package.nix b/pkgs/by-name/ll/llm/package.nix
-index 6eb16f997dfc..19fb8dbf934c 100644
+index 19fb8dbf934c..5010ccf21837 100644
 --- a/pkgs/by-name/ll/llm/package.nix
 +++ b/pkgs/by-name/ll/llm/package.nix
-@@ -12,6 +12,7 @@
-   enable-llm-mistral ? false,
-   enable-llm-ollama ? false,
-   enable-llm-openai-plugin ? false,
-+  enable-llm-openrouter ? false,
- }:
- 
- let
-@@ -29,6 +30,7 @@ let
-     llm-mistral
-     llm-ollama
-     llm-openai-plugin
-+    llm-openrouter
-     ;
- in
- 
-@@ -46,6 +48,7 @@ toPythonApplication (
-       ++ lib.optionals enable-llm-jq [ llm-jq ]
-       ++ lib.optionals enable-llm-mistral [ llm-mistral ]
-       ++ lib.optionals enable-llm-ollama [ llm-ollama ]
--      ++ lib.optionals enable-llm-openai-plugin [ llm-openai-plugin ];
-+      ++ lib.optionals enable-llm-openai-plugin [ llm-openai-plugin ]
-+      ++ lib.optionals enable-llm-openrouter [ llm-openrouter ];
-   })
- )
-diff --git a/pkgs/development/python-modules/llm-openrouter/default.nix b/pkgs/development/python-modules/llm-openrouter/default.nix
+@@ -4,6 +4,7 @@
+   enable-llm-anthropic ? false,
+   enable-llm-cmd ? false,
+   enable-llm-command-r ? false,
++  enable-llm-deepseek ? false,
+   enable-llm-gemini ? false,
+   enable-llm-grok ? false,
+   enable-llm-groq ? false,
+@@ -22,6 +23,7 @@ let
+     llm-anthropic
+     llm-cmd
+     llm-command-r
++    llm-deepseek
+     llm-gemini
+     llm-gguf
+     llm-grok
+@@ -41,6 +43,7 @@ toPythonApplication (
+       ++ lib.optionals enable-llm-anthropic [ llm-anthropic ]
+       ++ lib.optionals enable-llm-cmd [ llm-cmd ]
+       ++ lib.optionals enable-llm-cmd [ llm-command-r ]
++      ++ lib.optionals enable-llm-deepseek [ llm-deepseek ]
+       ++ lib.optionals enable-llm-gemini [ llm-gemini ]
+       ++ lib.optionals enable-llm-gguf [ llm-gguf ]
+       ++ lib.optionals enable-llm-grok [ llm-grok ]
+diff --git a/pkgs/development/python-modules/llm-deepseek/default.nix b/pkgs/development/python-modules/llm-deepseek/default.nix
 new file mode 100644
-index 000000000000..bb6913547872
+index 000000000000..a7a5333c682a
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-openrouter/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/llm-deepseek/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  callPackage,
@@ -63,24 +62,19 @@ index 000000000000..bb6913547872
 +  fetchFromGitHub,
 +  setuptools,
 +  llm,
-+  httpx,
-+  openai,
-+  pytestCheckHook,
-+  inline-snapshot,
-+  pytest-recording,
-+  writableTmpDirAsHomeHook,
++  groq,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "openrouter";
-+  version = "0.4.1";
++  pname = "llm-deepseek";
++  version = "0.1.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = "llm-openrouter";
++    owner = "abrasumente233";
++    repo = "llm-deepseek";
 +    tag = version;
-+    hash = "sha256-ojBkyXqEaqTcOv7mzTWL5Ihhb50zeVzeQZNA6DySuVg=";
++    hash = "sha256-yrNvIGnU9Q/0H786DsM0wGEwfxZYIk8IXhqC4mWaQAA=";
 +  };
 +
 +  build-system = [
@@ -88,37 +82,27 @@ index 000000000000..bb6913547872
 +    llm
 +  ];
 +
-+  dependencies = [
-+    httpx
-+    openai
-+  ];
++  dependencies = [ ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    inline-snapshot
-+    pytest-recording
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [ "llm_openrouter" ];
++  pythonImportsCheck = [ "llm_deepseek" ];
 +
 +  passthru.tests = {
 +    llm-plugin = callPackage ./tests/llm-plugin.nix { };
 +  };
 +
 +  meta = {
-+    description = "LLM plugin for models hosted by OpenRouter";
-+    homepage = "https://github.com/simonw/llm-openrouter";
-+    changelog = "https://github.com/simonw/llm-openrouter/releases/tag/${version}/CHANGELOG.md";
++    description = "LLM plugin providing access to Deepseek models.";
++    homepage = "https://github.com/abrasumente233/llm-deepseek";
++    changelog = "https://github.com/abrasumente233/llm-deepseek/releases/tag/${version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/llm-openrouter/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-openrouter/tests/llm-plugin.nix
+diff --git a/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
 new file mode 100644
-index 000000000000..30e9fc6d5511
+index 000000000000..f7a9ac60837c
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-openrouter/tests/llm-plugin.nix
++++ b/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
 @@ -0,0 +1,22 @@
 +{
 +  runCommand,
@@ -128,10 +112,10 @@ index 000000000000..30e9fc6d5511
 +let
 +  venv = python.withPackages (ps: [
 +    ps.llm
-+    ps.llm-openrouter
++    ps.llm-deepseek
 +  ]);
 +in
-+runCommand "llm-openrouter-test-llm-plugin"
++runCommand "llm-deepseek-test-llm-plugin"
 +  {
 +    nativeBuildInputs = [
 +      venv
@@ -139,19 +123,19 @@ index 000000000000..30e9fc6d5511
 +    ];
 +  }
 +  ''
-+    llm plugins | yq --exit-status 'any(.name == "llm-openrouter")'
++    llm plugins | yq --exit-status 'any(.name == "llm-deepseek")'
 +    touch "$out"
 +  ''
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d55248fa3536..de9cd0b6d90e 100644
+index de9cd0b6d90e..19405f0d393f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8316,6 +8316,8 @@ self: super: with self; {
+@@ -8300,6 +8300,8 @@ self: super: with self; {
  
-   llm-openai-plugin = callPackage ../development/python-modules/llm-openai-plugin { };
+   llm-command-r = callPackage ../development/python-modules/llm-command-r { };
  
-+  llm-openrouter = callPackage ../development/python-modules/llm-openrouter { };
++  llm-deepseek = callPackage ../development/python-modules/llm-deepseek { };
 +
-   llmx = callPackage ../development/python-modules/llmx { };
+   llm-gemini = callPackage ../development/python-modules/llm-gemini { };
  
-   llvmlite = callPackage ../development/python-modules/llvmlite {
+   llm-gguf = callPackage ../development/python-modules/llm-gguf { };

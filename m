@@ -1,27 +1,19 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
-Date: Mon, 26 May 2025 23:15:24 +0000
-Message-ID: <406611.rc2107912382@nixpkgs.nixlore.dev>
-In-Reply-To: <406611.patch.0b9728c853a3@nixpkgs.nixlore.dev>
-References: <406611@nixpkgs.nixlore.dev> <406611.patch.0b9728c853a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chawan: 0-unstable-2025-04-18 -> 0-unstable-2025-05-25
+Date: Tue, 27 May 2025 00:36:07 +0000
+Message-ID: <406717.r2869279207@nixpkgs.nixlore.dev>
+In-Reply-To: <406717@nixpkgs.nixlore.dev>
+References: <406717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2107912382
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406717#pullrequestreview-2869279207
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "DISABLE_FRONTEND" (!enableGUI))
-> +  ];
-> +
-> +  meta = {
-> +    broken = enableGUI && !stdenv.hostPlatform.isLinux;
-> +    description = "Cross-platform open-source tool suite used to flash firmware onto Samsung mobile devices";
+Approved.
 
-Nittiest of nitpicks, but the mention of "Galaxy" was load bearing here. Mobile devices before the Galaxy line do not use the Odin/Loke protocol for flashing.
+Yeah looks good thanks could you possibly squash the two commits?
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

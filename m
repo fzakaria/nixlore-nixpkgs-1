@@ -1,17 +1,15 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "onnyyonn" <onnyyonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How do I add a new tree sitter grammar
-Date: Sun, 18 May 2025 14:36:10 +0000
-Message-ID: <343758.c2889026390@nixpkgs.nixlore.dev>
-In-Reply-To: <343758@nixpkgs.nixlore.dev>
-References: <343758@nixpkgs.nixlore.dev>
+Subject: Re: `vscode-fhs` starts with wmclass set as `code-url-handler`
+Date: Tue, 27 May 2025 16:13:13 +0000
+Message-ID: <344035.c2913168759@nixpkgs.nixlore.dev>
+In-Reply-To: <344035@nixpkgs.nixlore.dev>
+References: <344035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343758#issuecomment-2889026390
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344035#issuecomment-2913168759
+X-GitHub-Login: onnyyonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After looking more closely at the current approaches, it irked me enough to go straight to number 3.
-
-PR for review / discussion: #408414. If there is feedback this may be a good way to go, I will write these docs as part of that work.
+I am on vscode 1.100.2 and this is still a problem.

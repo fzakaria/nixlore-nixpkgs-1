@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.6.1 -> 15.6.2
-Date: Tue, 27 May 2025 10:27:05 +0000
-Message-ID: <410740.merged.1748341625@nixpkgs.nixlore.dev>
-In-Reply-To: <410740@nixpkgs.nixlore.dev>
-References: <410740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: 0.19.0 -> 0.20.0
+Date: Tue, 27 May 2025 10:28:45 +0000
+Message-ID: <410899.merged.1748341725@nixpkgs.nixlore.dev>
+In-Reply-To: <410899@nixpkgs.nixlore.dev>
+References: <410899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410740
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410899
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a87a8de7a4a7bd2a02bea26c92e8cdbc5014d0.
+Merged into master as 2c5c0ad74a8c53b2ba0258b8c02b77c23b5de710.

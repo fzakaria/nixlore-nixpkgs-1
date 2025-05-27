@@ -1,12 +1,12 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mealie: add extraOptions to allow setting trusted proxies
-Date: Tue, 27 May 2025 18:11:25 +0000
-Message-ID: <408843.rc2109848476@nixpkgs.nixlore.dev>
-In-Reply-To: <408843.rc2108311015@nixpkgs.nixlore.dev>
-References: <408843@nixpkgs.nixlore.dev> <408843.rc2108311015@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 18:12:08 +0000
+Message-ID: <408843.rc2109849626@nixpkgs.nixlore.dev>
+In-Reply-To: <408843.rc2108314886@nixpkgs.nixlore.dev>
+References: <408843@nixpkgs.nixlore.dev> <408843.rc2108314886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2109848476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2109849626
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 >      };
 >  
 > +    extraOptions = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      default = [ ];
+> +      example = [ "--forwarded-allow-ips=10.44.0.11" ];
 
-`extraOptions` is the de-facto standard way it's called in NixOS, so I'd stick with the convention (See https://search.nixos.org/options?channel=25.05&size=50&sort=relevance&type=packages&query=extraoptions)
+Any suggestions of other useful options?

@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.maintainers.nicoo: update GH account name
-Date: Tue, 27 May 2025 17:47:34 +0000
-Message-ID: <411470.c2913426581@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 17:47:36 +0000
+Message-ID: <411470.c2913426781@nixpkgs.nixlore.dev>
 In-Reply-To: <411470@nixpkgs.nixlore.dev>
 References: <411470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411470#issuecomment-2913426581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411470#issuecomment-2913426781
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

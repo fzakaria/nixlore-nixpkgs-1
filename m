@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xow_dongle-firmware: install and use extra firmware blob, linuxPackages.xone: 0.3-unstable-2024-12-23 -> 0.3.1
-Date: Tue, 27 May 2025 19:21:26 +0000
-Message-ID: <400938.rc2110011275@nixpkgs.nixlore.dev>
-In-Reply-To: <400938.patch.2d255fd8316a@nixpkgs.nixlore.dev>
-References: <400938@nixpkgs.nixlore.dev> <400938.patch.2d255fd8316a@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 19:31:07 +0000
+Message-ID: <400938.rc2110035765@nixpkgs.nixlore.dev>
+In-Reply-To: <400938.rc2110011275@nixpkgs.nixlore.dev>
+References: <400938@nixpkgs.nixlore.dev> <400938.rc2110011275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400938#discussion_r2110011275
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400938#discussion_r2110035765
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2015/12/20810869_8ce2975a7fbaa06bcfb0d8762a6275a1cf7c1dd3.cab";
 > +    sha256 = "sha256-5jiKJ6dXVpIN5zryRo461V16/vWavDoLUICU4JHRnwg=";
 
-```suggestion
-    hash = "sha256-5jiKJ6dXVpIN5zryRo461V16/vWavDoLUICU4JHRnwg=";
-```
+resolved

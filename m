@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.plink: init at 2.4.6
-Date: Tue, 27 May 2025 11:49:27 +0000
-Message-ID: <411057.rc2108978928@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 11:51:10 +0000
+Message-ID: <411057.rc2108982138@nixpkgs.nixlore.dev>
 In-Reply-To: <411057.patch.ed7a66fb170b@nixpkgs.nixlore.dev>
 References: <411057@nixpkgs.nixlore.dev> <411057.patch.ed7a66fb170b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#discussion_r2108978928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#discussion_r2108982138
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/plink/default.nix b/pkgs/development/python-modules/plink/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +    repo = "plink";
-> +    tag = "${version}_as_released";
-> +    hash = "sha256-+WUyQvQY9Fx47GikzJ4gcCpSIjvk5756FP0bDdF6Ack=";
-> +  };
+> +  dependencies = [ tkinter ];
 > +
-> +  build-system = [
-> +    setuptools
-> +    sphinx
+> +  pythonImportsCheck = [ "plink" ];
+> +
+> +  meta = {
+> +    description = "Full featured Tk-based knot and link editor";
+> +    homepage = "https://3-manifolds.github.io/PLink";
+> +    license = lib.licenses.gpl2Plus;
 
-I am unsure if `sphinx` is correct here. @emaryn do you have an opinion on this?
+The readme links to https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt; how did you come to gpl2Plus?

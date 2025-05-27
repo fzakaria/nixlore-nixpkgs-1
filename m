@@ -1,23 +1,20 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: build against system jemalloc [second try]
-Date: Tue, 27 May 2025 09:35:02 +0000
-Message-ID: <411265.rc2108716573@nixpkgs.nixlore.dev>
-In-Reply-To: <411265.patch.0e8dd7e17552@nixpkgs.nixlore.dev>
-References: <411265@nixpkgs.nixlore.dev> <411265.patch.0e8dd7e17552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] virtualisation/docker: fix nvidia container wrapper
+Date: Tue, 27 May 2025 09:35:27 +0000
+Message-ID: <411345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265#discussion_r2108716573
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-> @@ -18,6 +19,9 @@
->    stalwartEnterprise ? false,
->  }:
->  
-> +let
-> +  rocksdbJemalloc = rocksdb.override { enableJemalloc = true; };
+Bot-based backport to `release-25.05`, triggered by a label in #407290.
 
-I believe you should update the `rocksdb` in `passthru` with `rocksdbJemalloc`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411345
+base-commit: 8fe3be02e82428c1fcfdfb5e17597d9901baebee

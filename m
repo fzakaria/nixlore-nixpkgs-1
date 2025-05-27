@@ -1,17 +1,20 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_=5F2ship2harkinian_1.0.2_=E2=86=92_1.1.2?=
-Date: Tue, 27 May 2025 21:03:53 +0000
-Message-ID: <411307.c2914042052@nixpkgs.nixlore.dev>
-In-Reply-To: <411307@nixpkgs.nixlore.dev>
-References: <411307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] olivetin: 2025.4.22 -> 2025.5.26
+Date: Tue, 27 May 2025 21:03:56 +0000
+Message-ID: <411532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411307#issuecomment-2914042052
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/342171
+Bot-based backport to `release-25.05`, triggered by a label in #411186.
 
-Waiting on reviews and a merge
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411532
+base-commit: aac74a014164418072bff7b09e9dab7df1748d53

@@ -1,38 +1,22 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] korrect: init at 0.1.3
-Date: Tue, 27 May 2025 06:52:10 +0000
-Message-ID: <403417.c2911337876@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 08:17:01 +0000
+Message-ID: <403417.c2911606937@nixpkgs.nixlore.dev>
 In-Reply-To: <403417@nixpkgs.nixlore.dev>
 References: <403417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#issuecomment-2911337876
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#issuecomment-2911606937
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa 
+The documentation has explicitly said that `mainProgram` has to be set whenever there is a main executable:
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
 
-> lgtm except `mainProgram`
+`lib.getExe` will raise a warning when `mainProgram` isn't specified explicitly:
+https://github.com/NixOS/nixpkgs/blob/master/lib/meta.nix#L404-L444
 
-Why do you value that entry? The app is named the same as the package, so the default works fine to allow
-
-```fish
-❯ nix run .#korrect -- --help
-A kubectl version managing shim that invokes the correct kubectl version ☸
-
-Usage: korrect [COMMAND]
-
-Commands:
-  completions  Generates shell completions
-  setup        Installs the korrect-shim and creates the cache
-  list         Lists the installed components
-  help         Print this message or the help of the given subcommand(s)
-
-Options:
-  -h, --help     Print help
-  -V, --version  Print version
-```
-
-What is the value to you to additionally hardcode the name of the main program again?
+This best describes why we don't want to rely on `pname`, although it is correct from time to time:
+https://discourse.nixos.org/t/lib-getexe-best-practices-discussion-thread/31290/5

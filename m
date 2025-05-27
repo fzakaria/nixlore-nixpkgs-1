@@ -1,27 +1,27 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
-Date: Tue, 27 May 2025 16:47:17 +0000
-Message-ID: <411459.rc2109688884@nixpkgs.nixlore.dev>
-In-Reply-To: <411459.patch.837cff79ca79@nixpkgs.nixlore.dev>
-References: <411459@nixpkgs.nixlore.dev> <411459.patch.837cff79ca79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.33.2 -> 1.34.1
+Date: Tue, 27 May 2025 16:52:13 +0000
+Message-ID: <411444.rc2109700296@nixpkgs.nixlore.dev>
+In-Reply-To: <411444.patch.88fdea3a79e4@nixpkgs.nixlore.dev>
+References: <411444@nixpkgs.nixlore.dev> <411444.patch.88fdea3a79e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#discussion_r2109688884
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411444#discussion_r2109700296
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-> @@ -74,27 +195,25 @@ let
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -2,22 +2,28 @@
 > [...]
->          mccartykim
-> +        philiptaron
->        ];
->      };
->    };
-> -
-> -  withPlugins = throw ''
-> -    llm.withPlugins was confusing to use and has been removed.
+> -  version = "2025.1.1";
+> +  version = "2025.5.0";
+>  
+>    suffix = lib.head (lib.match "[0-9.]*([a-z]*)" version);
+>  
+>    bw_web_builds = fetchFromGitHub {
+>      owner = "dani-garcia";
+>      repo = "bw_web_builds";
 
-👍🏻 I'm in favor of seeing this come back.
+Why don't we build from https://github.com/vaultwarden/vw_web_builds/tree/v2025.5.0 instead and skip the need to apply patches?

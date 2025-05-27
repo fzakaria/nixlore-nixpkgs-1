@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Pyxels" <Pyxels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bilibili-api-python: 17.1.4 -> 17.2.0
-Date: Tue, 27 May 2025 13:25:50 +0000
-Message-ID: <411171.merged.1748352350@nixpkgs.nixlore.dev>
-In-Reply-To: <411171@nixpkgs.nixlore.dev>
-References: <411171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {,nixos/}pocket-id: 0.53.0 -> 1.1.0
+Date: Tue, 27 May 2025 13:27:51 +0000
+Message-ID: <411229.r2871085730@nixpkgs.nixlore.dev>
+In-Reply-To: <411229@nixpkgs.nixlore.dev>
+References: <411229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411171
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229#pullrequestreview-2871085730
+X-GitHub-Login: Pyxels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d0286481bed333b2389b25c46112e7e6c222084.
+Approved.
+
+basic usage with my typical workflows work!
+
+Reviewed-by: Pyxels <Pyxels@users.noreply.github.com>

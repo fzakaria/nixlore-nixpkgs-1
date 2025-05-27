@@ -1,8 +1,8 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: copilot-language-server-fhs: Can't build on darwin
-Date: Tue, 27 May 2025 16:08:17 +0000
-Message-ID: <408666.closed.1748362097@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 16:08:20 +0000
+Message-ID: <408666.reopened.1748362100@nixpkgs.nixlore.dev>
 In-Reply-To: <408666@nixpkgs.nixlore.dev>
 References: <408666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

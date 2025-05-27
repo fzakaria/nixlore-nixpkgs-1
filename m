@@ -1,27 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nekoray: fix TUN functionality
-Date: Tue, 27 May 2025 09:55:48 +0000
-Message-ID: <410840.rc2108760727@nixpkgs.nixlore.dev>
-In-Reply-To: <410840.rc2108675269@nixpkgs.nixlore.dev>
-References: <410840@nixpkgs.nixlore.dev> <410840.rc2108675269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.147.3 -> 0.147.5
+Date: Tue, 27 May 2025 10:00:20 +0000
+Message-ID: <410729.c2911928195@nixpkgs.nixlore.dev>
+In-Reply-To: <410729@nixpkgs.nixlore.dev>
+References: <410729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410840#discussion_r2108760727
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410729#issuecomment-2911928195
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nekoray.nix b/nixos/modules/programs/nekoray.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +            if (allowedActionIds.indexOf(action.id) !== -1) {
-> +              try {
-> +                var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
-> +                var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
-> +                if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
-> +                  return polkit.Result.YES;
-> +                } else {
+## `nixpkgs-review` result
 
-Thanks for the explanation
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410729`
+Commit: `b2d685de4ab8bba24c892713f836c3cf5a925b07`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hugo

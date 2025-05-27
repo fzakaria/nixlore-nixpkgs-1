@@ -1,46 +1,69 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.easycrop: init at 0-unstable-2018-01-24
-Date: Tue, 27 May 2025 04:08:17 +0000
-Message-ID: <411289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.easycrop: init at 0-unstable-2018-01-24
+Date: Tue, 27 May 2025 04:08:18 +0000
+Message-ID: <411289.patch.168a5e08bae4@nixpkgs.nixlore.dev>
+In-Reply-To: <411289@nixpkgs.nixlore.dev>
+References: <411289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411289/commits/168a5e08bae4045943603d694e924d4e82378bc7
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/easycrop.nix            | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/easycrop.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411289
-base-commit: a71042be11e42590d6b3ed09f79c7f486571d723
+diff --git a/pkgs/applications/video/mpv/scripts/easycrop.nix b/pkgs/applications/video/mpv/scripts/easycrop.nix
+new file mode 100644
+index 000000000000..1ed3d648cb2d
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/easycrop.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildLua,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++
++buildLua {
++  pname = "easycrop";
++  version = "0-unstable-2018-01-24";
++
++  src = fetchFromGitHub {
++    owner = "aidanholm";
++    repo = "mpv-easycrop";
++    rev = "b8a67bb9039e19dec54d92ea57076c0c98e981aa";
++    hash = "sha256-VRQP8j/Z/OvVqrEpvWcLmJFotxbTRynHoqvfIQIQmqY=";
++  };
++
++  scriptPath = "easycrop.lua";
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Manually crop videos during playback in mpv";
++    longDescription = ''
++      A simple mpv script for manually cropping videos with ease.
++
++      - Works during video playback
++      - No need to re-encode or modify video files
++
++      Press "c" to begin cropping. Click at one corner of the desired
++      cropping rectangle, and click a second time at the opposite
++      corner; the video will be cropped immediately. Pressing "c" again
++      will undo the current crop.
++
++      If you wish to use a key other than "c" to crop, the keybind
++      `easy_crop` can be changed.
++    '';
++    homepage = "https://github.com/aidanholm/mpv-easycrop";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ RossSmyth ];
++  };
++}

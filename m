@@ -1,17 +1,28 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python311Packages.weasyprint: Fatal Python error: Segmentation fault on aarch64-darwin
-Date: Tue, 27 May 2025 07:51:38 +0000
-Message-ID: <406614.c2911530207@nixpkgs.nixlore.dev>
-In-Reply-To: <406614@nixpkgs.nixlore.dev>
-References: <406614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall{,-gui}: modernize and update
+Date: Tue, 27 May 2025 08:06:09 +0000
+Message-ID: <406611.rc2108516953@nixpkgs.nixlore.dev>
+In-Reply-To: <406611.rc2107908067@nixpkgs.nixlore.dev>
+References: <406611@nixpkgs.nixlore.dev> <406611.rc2107908067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406614#issuecomment-2911530207
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611#discussion_r2108516953
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same here. This is blocking on packaging render50 for me on Darwin https://github.com/cs50/render50
+> diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "DISABLE_FRONTEND" (!enableGUI))
+> +  ];
+> +
+> +  meta = {
+> +    broken = enableGUI && !stdenv.hostPlatform.isLinux;
 
-This should be fixed on staging (#406734). You need to build harfbuzz with withCoreText=true.
+I tested Windows build without GUI with real hardware, qtbase is marked as broken on Windows
+idk about macos

@@ -1,52 +1,17 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] positron-bin:2025.05.0-75 -> 2025.06.0-146
-Date: Tue, 27 May 2025 20:02:31 +0000
-Message-ID: <411516.patch.cb0b6d57a584@nixpkgs.nixlore.dev>
-In-Reply-To: <411516@nixpkgs.nixlore.dev>
-References: <411516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] readest: 0.9.43 -> 0.9.51; disable telemetry
+Date: Tue, 27 May 2025 20:07:07 +0000
+Message-ID: <411465.c2913883762@nixpkgs.nixlore.dev>
+In-Reply-To: <411465@nixpkgs.nixlore.dev>
+References: <411465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411516/commits/cb0b6d57a584b0f6cafed12d6e7cb199ae9a7a22
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411465#issuecomment-2913883762
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/positron-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Is there a way in which we can make use of the [new telemetry opt-out](https://github.com/readest/readest/commit/68c3c45da37d3d31e05bfe37613235d6b86977cd)? I think it would be great if we could package with opt-out by default -> turn it into opt-in.
 
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index ac8ca6889b2d..b165b93dac47 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -22,7 +22,7 @@
- }:
- let
-   pname = "positron-bin";
--  version = "2025.05.0-75";
-+  version = "2025.06.0-146";
- in
- stdenv.mkDerivation {
-   inherit version pname;
-@@ -31,17 +31,17 @@ stdenv.mkDerivation {
-     if stdenv.hostPlatform.isDarwin then
-       fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/mac/universal/Positron-${version}.dmg";
--        hash = "sha256-dmRYKysQJYrNWyGvH9DsNIC0tIHYNix7QWagVtuGx1g=";
-+        hash = "sha256-V9ADtOskxEbGZryXD/6aiUDeTvqPzoY372f/Vo5195s=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
--        hash = "sha256-RPSQONl6Oj9UgFD2EIqGcbiCtuNJug1I+xaKiWeOyls=";
-+        hash = "sha256-FiCTF5Bmfp4id9HXuB4luSGT9A7OoquaRW/QIh0A3ZY=";
-       }
-     else
-       fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${version}-x64.deb";
--        hash = "sha256-dmJrDE3g44aoCsVBvSDDFLt38uIqxzaXPBhcmu/U5Oo=";
-+        hash = "sha256-FnNoLV9uqgUeumYpHtRJuHrFA6mL65KI4jru7Ebq0/o=";
-       };
- 
-   buildInputs =
+I agree, and I think we'd only have to [patch this line](https://github.com/readest/readest/commit/68c3c45da37d3d31e05bfe37613235d6b86977cd#diff-1eddf341eaa6329a617ca3cba384ffacb59619a153c02a95bab0c19fd070b6c2R44) to `false`.

@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: build against system jemalloc [second try]
-Date: Tue, 27 May 2025 07:03:38 +0000
-Message-ID: <411265.c2911382608@nixpkgs.nixlore.dev>
-In-Reply-To: <411265@nixpkgs.nixlore.dev>
-References: <411265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: use lm_sensors only on Linux in postFixup step
+Date: Tue, 27 May 2025 07:03:55 +0000
+Message-ID: <411313.c2911383285@nixpkgs.nixlore.dev>
+In-Reply-To: <411313@nixpkgs.nixlore.dev>
+References: <411313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265#issuecomment-2911382608
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411313#issuecomment-2911383285
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly they don't want to accept my changes unless I sign a contract with them. If anyone wants to try their luck submitting the same changes under a CLA, I released them into the public domain.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5511

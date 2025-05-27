@@ -1,49 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kserve: 0.15.1 -> 0.15.2
-Date: Tue, 27 May 2025 08:39:19 +0000
-Message-ID: <411329.c2911673242@nixpkgs.nixlore.dev>
-In-Reply-To: <411329@nixpkgs.nixlore.dev>
-References: <411329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] marisa: 0.2.7 -> 0.3.0
+Date: Tue, 27 May 2025 08:39:31 +0000
+Message-ID: <411283.r2870201548@nixpkgs.nixlore.dev>
+In-Reply-To: <411283@nixpkgs.nixlore.dev>
+References: <411283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411329#issuecomment-2911673242
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411283#pullrequestreview-2870201548
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you! It looks good to me
 
-Command: `nixpkgs-review pr 411329`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>

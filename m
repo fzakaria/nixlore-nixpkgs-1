@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks.extra-cmake-modules: update METAINFODIR
-Date: Tue, 27 May 2025 12:18:32 +0000
-Message-ID: <411205.r2870837437@nixpkgs.nixlore.dev>
-In-Reply-To: <411205@nixpkgs.nixlore.dev>
-References: <411205@nixpkgs.nixlore.dev>
+Subject: Re: nixos/homemanager: substituteAll error when using barebones homemanager
+Date: Tue, 27 May 2025 12:25:56 +0000
+Message-ID: <411203.c2912320669@nixpkgs.nixlore.dev>
+In-Reply-To: <411203@nixpkgs.nixlore.dev>
+References: <411203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411205#pullrequestreview-2870837437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411203#issuecomment-2912320669
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@DockterTeagle true, ill close it now

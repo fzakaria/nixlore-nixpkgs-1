@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.globus-sdk: 3.56.0 -> 3.56.1
-Date: Tue, 27 May 2025 13:24:52 +0000
-Message-ID: <411020.merged.1748352292@nixpkgs.nixlore.dev>
-In-Reply-To: <411020@nixpkgs.nixlore.dev>
-References: <411020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: handleTest -> runTest, batch 1
+Date: Tue, 27 May 2025 13:33:04 +0000
+Message-ID: <410569.r2871110043@nixpkgs.nixlore.dev>
+In-Reply-To: <410569@nixpkgs.nixlore.dev>
+References: <410569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411020
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410569#pullrequestreview-2871110043
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fe66dc9baafd49c041a69b4b04c207d39e5e7b9.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

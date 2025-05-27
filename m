@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nekoray: fix TUN functionality
-Date: Tue, 27 May 2025 17:48:48 +0000
-Message-ID: <410840.r2872008534@nixpkgs.nixlore.dev>
-In-Reply-To: <410840@nixpkgs.nixlore.dev>
-References: <410840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kjs: remove pcre dependency
+Date: Tue, 27 May 2025 17:52:09 +0000
+Message-ID: <411052.merged.1748368329@nixpkgs.nixlore.dev>
+In-Reply-To: <411052@nixpkgs.nixlore.dev>
+References: <411052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410840#pullrequestreview-2872008534
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411052
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 017dddc53a5a533711fdf59f0abfa2258d70a0c3.

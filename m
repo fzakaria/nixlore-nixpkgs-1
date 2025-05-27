@@ -1,15 +1,23 @@
-From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.pure: 4.11.0 -> 4.11.2
-Date: Tue, 27 May 2025 05:26:03 +0000
-Message-ID: <408917.c2911143559@nixpkgs.nixlore.dev>
-In-Reply-To: <408917@nixpkgs.nixlore.dev>
-References: <408917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mealie: add extraOptions to allow setting trusted proxies
+Date: Tue, 27 May 2025 06:39:38 +0000
+Message-ID: <408843.rc2108311015@nixpkgs.nixlore.dev>
+In-Reply-To: <408843.patch.a7f40a2648fe@nixpkgs.nixlore.dev>
+References: <408843@nixpkgs.nixlore.dev> <408843.patch.a7f40a2648fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408917#issuecomment-2911143559
-X-GitHub-Login: edouard-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2108311015
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try to build this version https://github.com/pure-fish/pure/issues/369 ?
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -39,6 +39,15 @@ in
+>        };
+>      };
+>  
+> +    extraOptions = lib.mkOption {
+
+I don't like that it's called `extraOptions` where it doesn't set an option but really an argument to the commandline of `gunicorn` specifically.
+Idk the standard way of calling these options, but something like `gunicornArguments` can still sound better to my ear

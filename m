@@ -1,78 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Freax13" <Freax13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice: 0.15.2 -> 0.16.0
-Date: Tue, 27 May 2025 07:08:35 +0000
-Message-ID: <408888.c2911399285@nixpkgs.nixlore.dev>
-In-Reply-To: <408888@nixpkgs.nixlore.dev>
-References: <408888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-05-12 -> 2025-05-26
+Date: Tue, 27 May 2025 07:11:31 +0000
+Message-ID: <408835.c2911410132@nixpkgs.nixlore.dev>
+In-Reply-To: <408835@nixpkgs.nixlore.dev>
+References: <408835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408888#issuecomment-2911399285
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408835#issuecomment-2911410132
+X-GitHub-Login: Freax13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > I updated the PR.
+> 
+> Seems the `version` is still "2025-05-19". Maybe forget to `git add` the change?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 408888`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 53 packages built:
-
-- OVMFFull
-- OVMFFull.fd
-- colima
-- cot (python312Packages.cot)
-- cot.dist (python312Packages.cot.dist)
-- debos
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- goldboot
-- guestfs-tools
-- kata-runtime
-- libguestfs
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd
-- lima
-- lxd-lts
-- multipass
-- nemu
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- out-of-tree
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python313Packages.cot
-- python313Packages.cot.dist
-- qemu
-- qemu.debug
-- qemu.doc
-- qemu.ga
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.doc
-- qemu_kvm.ga
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- qtemu
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- spice
-- vagrant
-- virt-v2v
-- vmctl
-- x11spice
+Yup :see_no_evil:

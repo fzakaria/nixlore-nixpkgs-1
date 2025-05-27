@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.IOPty: upgrade to 1.20
-Date: Mon, 26 May 2025 08:43:33 +0000
-Message-ID: <369330.merged.1748249013@nixpkgs.nixlore.dev>
-In-Reply-To: <369330@nixpkgs.nixlore.dev>
-References: <369330@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: frozen-bubble / perl540Packages.SDL
+Date: Tue, 27 May 2025 23:05:15 +0000
+Message-ID: <369250.c2914393043@nixpkgs.nixlore.dev>
+In-Reply-To: <369250@nixpkgs.nixlore.dev>
+References: <369250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369250#issuecomment-2914393043
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 81f53193292aec18aa7385936606b1d7cc0a3ca1.
+fixed in https://github.com/NixOS/nixpkgs/pull/407869

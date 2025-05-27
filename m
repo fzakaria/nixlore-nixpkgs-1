@@ -1,48 +1,90 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.CNEr: fix build
-Date: Tue, 27 May 2025 13:10:58 +0000
-Message-ID: <411384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.CNEr: fix build
+Date: Tue, 27 May 2025 13:10:59 +0000
+Message-ID: <411384.patch.f8f795a89dca@nixpkgs.nixlore.dev>
+In-Reply-To: <411384@nixpkgs.nixlore.dev>
+References: <411384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411384/commits/f8f795a89dcabcd63719a457d5667efcfa9ff2ea
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Correct type signatures
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix        |  4 ++
+ pkgs/development/r-modules/patches/CNEr.patch | 48 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/r-modules/patches/CNEr.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411384
-base-commit: cb29e962c109a58a98dfb6f8d9068ce42711b107
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index d55ee0e4fe47..927c3ddb0d25 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -2157,6 +2157,10 @@ let
+       ];
+     });
+ 
++    CNEr = old.CNEr.overrideAttrs (attrs: {
++      patches = [ ./patches/CNEr.patch ];
++    });
++
+     covidsymptom = old.covidsymptom.overrideAttrs (attrs: {
+       preConfigure = "rm R/covidsymptomdata.R";
+     });
+diff --git a/pkgs/development/r-modules/patches/CNEr.patch b/pkgs/development/r-modules/patches/CNEr.patch
+new file mode 100644
+index 000000000000..1534ac91fd9a
+--- /dev/null
++++ b/pkgs/development/r-modules/patches/CNEr.patch
+@@ -0,0 +1,48 @@
++diff --git a/src/ucsc/common.c b/src/ucsc/common.c
++index a3fc893..e4198d3 100644
++--- a/src/ucsc/common.c
+++++ b/src/ucsc/common.c
++@@ -341,7 +341,7 @@ if (count > 1)
++     }
++ }
++ 
++-void slUniqify(void *pList, int (*compare )(const void *elem1,  const void *elem2), void (*free)())
+++void slUniqify(void *pList, int (*compare )(const void *elem1,  const void *elem2), void (*freeFunc)())
++ /* Return sorted list with duplicates removed.
++  * Compare should be same type of function as slSort's compare (taking
++  * pointers to pointers to elements.  Free should take a simple
++@@ -356,7 +356,7 @@ while ((el = slPopHead(&oldList)) != NULL)
++     {
++     if ((newList == NULL) || (compare(&newList, &el) != 0))
++         slAddHead(&newList, el);
++-    else if (free != NULL)
+++    else if (freeFunc != NULL)
++         free(el);
++     }
++ slReverse(&newList);
++diff --git a/src/ucsc/hash.c b/src/ucsc/hash.c
++index 320b360..6ed9c70 100644
++--- a/src/ucsc/hash.c
+++++ b/src/ucsc/hash.c
++@@ -611,7 +611,7 @@ if ((hash = *pHash) != NULL)
++     }
++ }
++ 
++-void hashFreeWithVals(struct hash **pHash, void (freeFunc)())
+++void hashFreeWithVals(struct hash **pHash, void (*freeFunc)(void **))
++ /* Free up hash table and all values associated with it. freeFunc is a
++  * function to free an entry, should take a pointer to a pointer to an
++  * entry. */
++diff --git a/src/ucsc/hash.h b/src/ucsc/hash.h
++index a7fc017..0d06bb9 100644
++--- a/src/ucsc/hash.h
+++++ b/src/ucsc/hash.h
++@@ -244,7 +244,7 @@ void freeHashAndVals(struct hash **pHash);
++ /* Free up hash table and all values associated with it.
++  * (Just calls freeMem on each hel->val) */
++ 
++-void hashFreeWithVals(struct hash **pHash, void (freeFunc)());
+++void hashFreeWithVals(struct hash **pHash, void (*freeFunc)(void **));
++ /* Free up hash table and all values associated with it. freeFunc is a
++  * function to free an entry, should take a pointer to a pointer to an
++  * entry. */

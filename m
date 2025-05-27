@@ -1,35 +1,77 @@
 From: "Abhinav Kuruvila Joseph" <62714538+IsotoxalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add isotoxal
-Date: Tue, 27 May 2025 20:19:52 +0000
-Message-ID: <411523.patch.6d7a5d963282@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trelby: init at 2.4.15
+Date: Tue, 27 May 2025 20:19:53 +0000
+Message-ID: <411523.patch.cea7fa48963c@nixpkgs.nixlore.dev>
 In-Reply-To: <411523@nixpkgs.nixlore.dev>
 References: <411523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523/commits/6d7a5d963282abac0e3917fe9b37e177b5fdf61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523/commits/cea7fa48963cc22b20ce7e4b70bebec73c603235
 X-GitHub-Login: IsotoxalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tr/trelby/package.nix | 52 ++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trelby/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4e700fe1e9e3..64551d14b5a4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10812,6 +10812,12 @@
-     githubId = 13622947;
-     keys = [ { fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293"; } ];
-   };
-+  isotoxal = {
-+    name = "Abhinav Kuruvila Joseph";
-+    email = "abhinavkuruvila@proton.me";
-+    github = "IsotoxalDev";
-+    githubId = 62714538;
+diff --git a/pkgs/by-name/tr/trelby/package.nix b/pkgs/by-name/tr/trelby/package.nix
+new file mode 100644
+index 000000000000..a8838200acab
+--- /dev/null
++++ b/pkgs/by-name/tr/trelby/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  wrapGAppsHook3,
++  gtk3,
++  glib,
++  gsettings-desktop-schemas,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "trelby";
++  version = "2.4.15";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "trelby";
++    repo = "trelby";
++    tag = version;
++    hash = "sha256-CTasd+YlRHjYUVepZf2RDOuw1p0OdQfJENZamSmXXFw=";
 +  };
-   istoph = {
-     email = "chr@istoph.de";
-     name = "Christoph Hüffelmann";
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  nativeBuildInputs = [
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    glib
++    gsettings-desktop-schemas
++    gtk3
++  ];
++
++  dependencies = with python3Packages; [
++    lxml
++    reportlab
++    wxpython
++  ];
++
++  meta = {
++    description = "Free, multiplatform, feature-rich screenwriting program";
++    homepage = "www.trelby.org";
++    downloadPage = "https://github.com/trelby/trelby";
++    mainProgram = "trelby";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ isotoxal ];
++  };
++}

@@ -1,59 +1,61 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Adam Bisinella" <adam.bisinella@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer/scripts/check-cherry-picks: propagate git errors instead of passing silently
-Date: Tue, 27 May 2025 18:13:49 +0000
-Message-ID: <411486.patch.634656e7a661@nixpkgs.nixlore.dev>
-In-Reply-To: <411486@nixpkgs.nixlore.dev>
-References: <411486@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waybar-module-pomodoro: init at 0.2.1
+Date: Tue, 27 May 2025 18:13:50 +0000
+Message-ID: <411485.patch.ab017c4d85dd@nixpkgs.nixlore.dev>
+In-Reply-To: <411485@nixpkgs.nixlore.dev>
+References: <411485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411486/commits/634656e7a6610900cf0a4a9a41bc6648678012a1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411485/commits/ab017c4d85ddf189bd17889a2c00c84d92c314f3
+X-GitHub-Login: zencraftr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bash will not propagate the exit code from a subshell within a
-herestring, so the script silently passes when git throws an error
-there. Re-arranging things a bit and an error will now be thrown.
-
-(cherry picked from commit d283c3b36ff4ed09cc1b275b604bddc82693f075)
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 ---
- maintainers/scripts/check-cherry-picks.sh | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../wa/waybar-module-pomodoro/package.nix     | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waybar-module-pomodoro/package.nix
 
-diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
-index e7ffe2bf4c73..c846fa108df2 100755
---- a/maintainers/scripts/check-cherry-picks.sh
-+++ b/maintainers/scripts/check-cherry-picks.sh
-@@ -1,7 +1,7 @@
- #!/usr/bin/env bash
- # Find alleged cherry-picks
- 
--set -e
-+set -eo pipefail
- 
- if [ $# != "2" ] ; then
-   echo "usage: check-cherry-picks.sh base_rev head_rev"
-@@ -11,6 +11,10 @@ fi
- PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
- problem=0
- 
-+commits="$(git rev-list \
-+  -E -i --grep="cherry.*[0-9a-f]{40}" --reverse \
-+  "$1..$2")"
+diff --git a/pkgs/by-name/wa/waybar-module-pomodoro/package.nix b/pkgs/by-name/wa/waybar-module-pomodoro/package.nix
+new file mode 100644
+index 000000000000..2af3e21682da
+--- /dev/null
++++ b/pkgs/by-name/wa/waybar-module-pomodoro/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  writableTmpDirAsHomeHook,
++}:
 +
- while read new_commit_sha ; do
-   if [ -z "$new_commit_sha" ] ; then
-     continue  # skip empty lines
-@@ -88,10 +92,6 @@ while read new_commit_sha ; do
-   echo "$original_commit_sha not found in any pickable branch"
- 
-   problem=1
--done <<< "$(
--  git rev-list \
--    -E -i --grep="cherry.*[0-9a-f]{40}" --reverse \
--    "$1..$2"
--)"
-+done <<< "$commits"
- 
- exit $problem
++rustPlatform.buildRustPackage {
++  pname = "waybar-module-pomodoro";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "Andeskjerf";
++    repo = "waybar-module-pomodoro";
++    rev = "3d42cbd69edce0b82ff79d64e1981328f2e86842";
++    hash = "sha256-BF7JqDIVDLX66VE/yKmb758rXnfb1rv/4hwzf3i0v5g=";
++  };
++
++  cargoHash = "sha256-N1xuKml9cRDix0SOVBKJydTN35EKk+ohnXhInsMG3HY=";
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
++  meta = {
++    description = "Pomodoro timer intended for Waybar";
++    homepage = "https://github.com/Andeskjerf/waybar-module-pomodoro";
++    license = lib.licenses.unlicense;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      zencrab
++    ];
++    mainProgram = "waybar-module-pomodoro";
++  };
++}

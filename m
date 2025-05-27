@@ -1,37 +1,26 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: make update script work with all versions
-Date: Tue, 27 May 2025 19:50:35 +0000
-Message-ID: <411512.patch.cac9b3f6b84f@nixpkgs.nixlore.dev>
-In-Reply-To: <411512@nixpkgs.nixlore.dev>
-References: <411512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.pure: update project homepage
+Date: Tue, 27 May 2025 19:56:09 +0000
+Message-ID: <411513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411512/commits/cac9b3f6b84f488884027f0e4ed10761cb410da0
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411513
+X-GitHub-Login: edouard-lopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently only the newest k3s version has a `git_version` script. Since
-the update script wants to source the `git_version` script, it fails for
-all other ver/sions. This commit lets k3s' `version` script source the
-`git_version` script, if it is present. This fixes the update script so
-that it works with all versions again.
----
- pkgs/applications/networking/cluster/k3s/update-script.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+**related:** 
+* Simple link update (see decision to migrate the project to an organization: https://github.com/pure-fish/pure/issues/249#issuecomment-751510259)
+* replace #408822 (wrong base)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-index 7339b2ec4e97..a2693b542e99 100755
---- a/pkgs/applications/networking/cluster/k3s/update-script.sh
-+++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
-@@ -35,8 +35,7 @@ cd "$K3S_STORE_PATH"
- # Set the DRONE variables as they are expected to be set in version.sh
- DRONE_TAG="$LATEST_TAG_NAME"
- DRONE_COMMIT="$K3S_COMMIT"
--NO_DAPPER=1 # Skips git_version.sh execution in scripts/version.sh#L8
--source "${K3S_STORE_PATH}/scripts/git_version.sh"
-+NO_DAPPER="" # Source git_version.sh in scripts/version.sh#L8
- source "${K3S_STORE_PATH}/scripts/version.sh"
- 
- K3S_ROOT_SHA256=$(nix-prefetch-url --quiet --unpack \
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411513
+base-commit: 7fdb86a63551dd17df717872a27b6d2f933e7029

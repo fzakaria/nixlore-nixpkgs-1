@@ -1,15 +1,15 @@
-From: "powwu" <powwu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc64fast-nvme: init at 1.2.0
-Date: Tue, 27 May 2025 17:33:02 +0000
-Message-ID: <411239.c2913390480@nixpkgs.nixlore.dev>
-In-Reply-To: <411239@nixpkgs.nixlore.dev>
-References: <411239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks.extra-cmake-modules: update METAINFODIR
+Date: Tue, 27 May 2025 17:53:44 +0000
+Message-ID: <411205.merged.1748368424@nixpkgs.nixlore.dev>
+In-Reply-To: <411205@nixpkgs.nixlore.dev>
+References: <411205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#issuecomment-2913390480
-X-GitHub-Login: powwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411205
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building fixed on aarch64-darwin. I've updated the original PR message to reflect the new build testing. It works perfectly.
+Merged into staging as 01e096822b407ad87ac28e7071e78936fc39c971.

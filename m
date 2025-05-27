@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: Install additional files
-Date: Tue, 27 May 2025 01:51:52 +0000
-Message-ID: <411113.merged.1748310712@nixpkgs.nixlore.dev>
-In-Reply-To: <411113@nixpkgs.nixlore.dev>
-References: <411113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.23.1 -> 2.23.7
+Date: Tue, 27 May 2025 02:35:39 +0000
+Message-ID: <411235.c2910937969@nixpkgs.nixlore.dev>
+In-Reply-To: <411235@nixpkgs.nixlore.dev>
+References: <411235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411113
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411235#issuecomment-2910937969
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7be0a3834780b1e1db4f79d27b011757aef842a.
+@NixOS/nixpkgs-merge-bot merge

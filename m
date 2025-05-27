@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responder: 3.1.5.0 -> 3.1.6.0
-Date: Tue, 27 May 2025 23:25:18 +0000
-Message-ID: <411399.r2873018823@nixpkgs.nixlore.dev>
-In-Reply-To: <411399@nixpkgs.nixlore.dev>
-References: <411399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.minikerberos: 0.4.4 -> 0.4.6
+Date: Tue, 27 May 2025 23:25:43 +0000
+Message-ID: <411398.r2873020960@nixpkgs.nixlore.dev>
+In-Reply-To: <411398@nixpkgs.nixlore.dev>
+References: <411398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411399#pullrequestreview-2873018823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411398#pullrequestreview-2873020960
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe: new dependency on `aioquic`?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

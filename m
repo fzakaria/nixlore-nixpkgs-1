@@ -1,48 +1,92 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-webui: 0.6.10 -> 0.6.11
-Date: Tue, 27 May 2025 18:55:56 +0000
-Message-ID: <411499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.starlette-compress: init at 0.16.0
+Date: Tue, 27 May 2025 18:55:57 +0000
+Message-ID: <411499.patch.0e64b8d5672d@nixpkgs.nixlore.dev>
+In-Reply-To: <411499@nixpkgs.nixlore.dev>
+References: <411499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411499/commits/0e64b8d5672da476fed52995e35c46156ce18d18
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update open-webui from 0.6.10 to 0.6.11.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../starlette-compress/default.nix            | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlette-compress/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411499
-base-commit: a71042be11e42590d6b3ed09f79c7f486571d723
+diff --git a/pkgs/development/python-modules/starlette-compress/default.nix b/pkgs/development/python-modules/starlette-compress/default.nix
+new file mode 100644
+index 000000000000..970d665ae9a4
+--- /dev/null
++++ b/pkgs/development/python-modules/starlette-compress/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  brotli,
++  brotlicffi,
++  starlette,
++  zstandard,
++  pytestCheckHook,
++  httpx,
++  trio,
++}:
++
++buildPythonPackage rec {
++  pname = "starlette-compress";
++  version = "1.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Zaczero";
++    repo = "starlette-compress";
++    tag = version;
++    hash = "sha256-VEVPbCGE4BQo/0t/P785TyMHZGSKCicV6H0LbBsv8uo=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    brotli
++    brotlicffi
++    starlette
++    zstandard
++  ];
++
++  checkInputs = [
++    httpx
++    trio
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "starlette_compress" ];
++
++  meta = {
++    description = "Compression middleware for Starlette - supporting ZStd, Brotli, and GZip";
++    homepage = "https://pypi.org/p/starlette-compress";
++    license = lib.licenses.bsd0;
++    maintainers = with lib.maintainers; [ wrvsrx ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 16ed1fa0480e..322f955fc066 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16726,6 +16726,8 @@ self: super: with self; {
+ 
+   starlette-admin = callPackage ../development/python-modules/starlette-admin { };
+ 
++  starlette-compress = callPackage ../development/python-modules/starlette-compress { };
++
+   starlette-context = callPackage ../development/python-modules/starlette-context { };
+ 
+   starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };

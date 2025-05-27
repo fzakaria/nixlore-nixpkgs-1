@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.15 -> 1.6.16
-Date: Tue, 27 May 2025 16:28:26 +0000
-Message-ID: <410373.c2913226402@nixpkgs.nixlore.dev>
-In-Reply-To: <410373@nixpkgs.nixlore.dev>
-References: <410373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
+Date: Tue, 27 May 2025 16:32:59 +0000
+Message-ID: <410204.rc2109664821@nixpkgs.nixlore.dev>
+In-Reply-To: <410204.rc2105369666@nixpkgs.nixlore.dev>
+References: <410204@nixpkgs.nixlore.dev> <410204.rc2105369666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410373#issuecomment-2913226402
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#discussion_r2109664821
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so dprint plugins are under by-name, don't know how feasible it is to do the same with gauge plugins but it is doable.
+> diff --git a/pkgs/development/ocaml-modules/tar/eio.nix b/pkgs/development/ocaml-modules/tar/eio.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  git,
+> +}:
+> +
+> +buildDunePackage {
+> +  pname = "tar-eio";
+> +  inherit (tar) version src doCheck;
+> +
+> +  minimalOCamlVersion = "5.0";
 
-r-ryanbot/nixpkgs-update can be uitilised as well if that is done. see for eg. https://github.com/NixOS/nixpkgs/pull/406584
+changed to 5.1

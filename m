@@ -1,26 +1,20 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 11.1.0 -> 11.1.1
-Date: Tue, 27 May 2025 09:47:55 +0000
-Message-ID: <411344.c2911889804@nixpkgs.nixlore.dev>
-In-Reply-To: <411344@nixpkgs.nixlore.dev>
-References: <411344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] adguardhome: Build from source
+Date: Tue, 27 May 2025 09:50:51 +0000
+Message-ID: <411348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411344#issuecomment-2911889804
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #411034.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitkraken
+GitHub: https://github.com/NixOS/nixpkgs/pull/411348
+base-commit: 8fe3be02e82428c1fcfdfb5e17597d9901baebee

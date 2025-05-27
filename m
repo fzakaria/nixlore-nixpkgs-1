@@ -1,58 +1,87 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart-mail: build against system jemalloc [second try]
-Date: Tue, 27 May 2025 00:16:57 +0000
-Message-ID: <411265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stalwart-mail: build against system jemalloc
+Date: Tue, 27 May 2025 00:16:58 +0000
+Message-ID: <411265.patch.0e8dd7e17552@nixpkgs.nixlore.dev>
+In-Reply-To: <411265@nixpkgs.nixlore.dev>
+References: <411265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265/commits/0e8dd7e17552a0ea65934fda4483dba96fdfc9fb
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason we want to build against our own prebuilt jemalloc is that we can centrally manage all the required parameters to build a working jemalloc for many different platforms (e.g. set a fixed max-supported pagesize instead of auto-detecting it) and also it's good practise to unvendor dependencies in distro packaging.
-This has previously caused problems: #411146
-
-Stalwart sets the Rust allocator to jemalloc via the jemallocator crate.
-But rocksdb does not properly distinguish between pointers it has allocated itself, and pointers which were passed in and might be registered with a different allocator.
-
-Thus, rocksdb with jemalloc can only work properly when the malloc library is globally overridden (as can be obtained by setting the `unprefixed_malloc_on_supported_platforms` feature of jemalloc-sys, [as rust-rocksdb does](https://github.com/rust-rocksdb/rust-rocksdb/blob/master/librocksdb-sys/Cargo.toml#L37)), but because stalwart never enables the jemalloc feature of the rocksdb crate, this never happens.
-
-I attached a patch to fix this by enabling the jemalloc feature of the rocksdb crate, which also required changing stalwart to the more maintained tikv-jemallocator to match what rust-rocksdb uses, since we can't have two crates attempting to link jemalloc at the same time.
-
-I suggest doing this only on NixOS master/unstable, and implementing a less invasive workaround for the aarch64 pagesize issue on 25.05 stable.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411265
-base-commit: 61e1e19416354795baaeee49c7e95f5cdf64b0bb
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index a6aea418ca01..1567814a12a4 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -9,6 +9,7 @@
+   sqlite,
+   foundationdb,
+   zstd,
++  rust-jemalloc-sys-unprefixed,
+   stdenv,
+   nix-update-script,
+   nixosTests,
+@@ -18,6 +19,9 @@
+   stalwartEnterprise ? false,
+ }:
+ 
++let
++  rocksdbJemalloc = rocksdb.override { enableJemalloc = true; };
++in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
+   version = "0.11.8";
+@@ -29,6 +33,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-VqGosbSQxNeOS+kGtvXAmz6vyz5mJlXvKZM57B1Xue4=";
+   };
+ 
++  # rocksdb does not properly distinguish between pointers it has allocated itself
++  # and pointers which were passed in and might be registered with a different
++  # allocator, so we enable the unprefixed_malloc_on_supported_platforms to use
++  # jemalloc implicitly in the entire process.
++  postPatch = ''
++    for file in crates/main/Cargo.toml tests/Cargo.toml; do
++      substituteInPlace $file --replace-fail \
++        'jemallocator = "0.5.0"' 'jemallocator = { version = "0.5.0", features = ["unprefixed_malloc_on_supported_platforms"] }'
++    done
++  '';
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-iheURWxO0cOvO+FV01l2Vmo0B+S2mXzue6mx3gapftQ=";
+ 
+@@ -43,6 +58,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openssl
+     sqlite
+     zstd
++    rust-jemalloc-sys-unprefixed
++    rocksdbJemalloc
+   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
+ 
+   # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
+@@ -63,8 +80,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env = {
+     OPENSSL_NO_VENDOR = true;
+     ZSTD_SYS_USE_PKG_CONFIG = true;
+-    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+-    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
++    ROCKSDB_INCLUDE_DIR = "${rocksdbJemalloc}/include";
++    ROCKSDB_LIB_DIR = "${rocksdbJemalloc}/lib";
+   };
+ 
+   postInstall = ''
+@@ -151,7 +168,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
+ 
+   passthru = {
+-    inherit rocksdb; # make used rocksdb version available (e.g., for backup scripts)
++    rocksdb = rocksdbJemalloc; # make used rocksdb version available (e.g., for backup scripts)
+     webadmin = callPackage ./webadmin.nix { };
+     updateScript = nix-update-script { };
+     tests.stalwart-mail = nixosTests.stalwart-mail;

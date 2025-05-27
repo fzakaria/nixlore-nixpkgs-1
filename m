@@ -1,50 +1,180 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcv-rack: 2.6.0 -> 2.6.4
-Date: Tue, 27 May 2025 16:06:32 +0000
-Message-ID: <411452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcv-rack: 2.6.0 -> 2.6.4
+Date: Tue, 27 May 2025 16:06:33 +0000
+Message-ID: <411452.patch.53a8e6133978@nixpkgs.nixlore.dev>
+In-Reply-To: <411452@nixpkgs.nixlore.dev>
+References: <411452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411452/commits/53a8e613397856bf92bb1a09d47c92516be8cc5a
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog : https://github.com/VCVRack/Rack/blob/v2/CHANGELOG.md
-Diff : https://github.com/VCVRack/Rack/compare/v2.6.0...v2.6.4
-Fix : https://github.com/NixOS/nixpkgs/issues/407443
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vc/vcv-rack/package.nix | 82 ++++++++++++++--------------
+ 1 file changed, 42 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411452
-base-commit: 14736ae590e8835272d6ef367210543161ad2ac8
+diff --git a/pkgs/by-name/vc/vcv-rack/package.nix b/pkgs/by-name/vc/vcv-rack/package.nix
+index da20022db086..d9ef5134e62b 100644
+--- a/pkgs/by-name/vc/vcv-rack/package.nix
++++ b/pkgs/by-name/vc/vcv-rack/package.nix
+@@ -37,8 +37,8 @@ let
+   pffft-source = fetchFromBitbucket {
+     owner = "jpommier";
+     repo = "pffft";
+-    rev = "fbc4058602803f40dc554b8a5d2bcc694c005f2f";
+-    sha256 = "16biji3115232cr1j975hpxw68lfybajlspnhfjcwg8jz2d8ybrf";
++    rev = "d7a4c0206a29423478776d6b23a37bbb308f21d5";
++    sha256 = "sha256-Ohh0H8O6yhPs6VkuRjbolEVYsGskCrDsnbZm5IuUSPI=";
+   };
+   fuzzysearchdatabase-source = fetchFromBitbucket {
+     owner = "j_norberg";
+@@ -55,14 +55,14 @@ let
+   nanosvg-source = fetchFromGitHub {
+     owner = "memononen";
+     repo = "nanosvg";
+-    rev = "9da543e8329fdd81b64eb48742d8ccb09377aed1";
+-    sha256 = "1pkzv75kavkhrbdd2kvq755jyr0vamgrfr7lc33dq3ipkzmqvs2l";
++    rev = "ea6a6aca009422bba0dbad4c80df6e6ba0c82183";
++    sha256 = "sha256-QCjfaSm1/hstVGzkJc0gFnYhnU5I3oHSCTkAVG5gTt8=";
+   };
+   osdialog-source = fetchFromGitHub {
+     owner = "AndrewBelt";
+     repo = "osdialog";
+-    rev = "d0f64f0798c2e47f61d90a5505910ff2d63ca049";
+-    sha256 = "1d3058x6wgzw7b0wai792flk7s6ffw0z4n9sl016v91yjwv7ds3a";
++    rev = "0250d6696277c8c586ba68770b1aac614addc71a";
++    sha256 = "sha256-SXBtgnxy89xh0ylpOwFbAbKQntmUwpdnD7m2pSPmh2o=";
+   };
+   oui-blendish-source = fetchFromGitHub {
+     owner = "VCVRack";
+@@ -73,8 +73,8 @@ let
+   simde-source = fetchFromGitHub {
+     owner = "simd-everywhere";
+     repo = "simde";
+-    rev = "416091ebdb9e901b29d026633e73167d6353a0b0";
+-    sha256 = "064ygc6c737yjx04rydwwhkr4n4s4rbvj27swxwyzvp1h8nka6xf";
++    rev = "51743e7920b6e867678cb50e9c62effe28f70b33";
++    sha256 = "sha256-AR/TiSYQgW2bUJl5v1JfCzau7WjTSbNHWJMZd4m/AN8=";
+   };
+   tinyexpr-source = fetchFromGitHub {
+     owner = "codeplea";
+@@ -85,18 +85,18 @@ let
+   fundamental-source = fetchFromGitHub {
+     owner = "VCVRack";
+     repo = "Fundamental";
+-    rev = "5ed79544161e0fa9a55faa7c0a5f299e828e12ab"; # tip of branch v2
+-    sha256 = "0c6qpigyr0ppvra20hcy1fdcmqa212jckb9wkx4f6fgdby7565wv";
++    rev = "d12b22a170f2b4e7940572ac13ad24869f8ea806"; # tip of branch v2
++    sha256 = "sha256-GK7FqdsFnUkNOfYp2RRWeCyiWv95bqm+LOMeXyueBgo=";
+   };
+   vcv-rtaudio = stdenv.mkDerivation {
+     pname = "vcv-rtaudio";
+-    version = "unstable-2020-01-30";
++    version = "unstable-2024-12-22";
+ 
+     src = fetchFromGitHub {
+       owner = "VCVRack";
+       repo = "rtaudio";
+-      rev = "ece277bd839603648c80c8a5f145678e13bc23f3"; # tip of master branch
+-      sha256 = "11gpl0ak757ilrq4fi0brj0chmlcr1hihc32yd7qza4fxjw2yx2v";
++      rev = "22d64cdcb151e388791caceee8aa0011a6aa46e0"; # tip of master branch
++      sha256 = "sha256-BW5XwbsuwbbFDHXnQrUMM+1p7Zy7zjwdHHQFGo2XMv0=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -118,33 +118,15 @@ let
+     ];
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vcv-rack";
+-  version = "2.6.0";
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      type = "Application";
+-      name = pname;
+-      desktopName = "VCV Rack";
+-      genericName = "Eurorack simulator";
+-      comment = "Create music by patching together virtual synthesizer modules";
+-      exec = "Rack";
+-      icon = "Rack";
+-      categories = [
+-        "AudioVideo"
+-        "AudioVideoEditing"
+-        "Audio"
+-      ];
+-      keywords = [ "music" ];
+-    })
+-  ];
++  version = "2.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "VCVRack";
+     repo = "Rack";
+-    tag = "v${version}";
+-    hash = "sha256-leI0wwhYiA8qktJFe6DuZjs6q5tMFQ4WFLD4Ivom5+E=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WRDOL/nnAv7kR9L6NImZDZqdN3jhz5+bVWjq5ZZzQCc=";
+   };
+ 
+   patches = [
+@@ -197,6 +179,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     wrapGAppsHook3
+   ];
++
+   buildInputs = [
+     alsa-lib
+     curl
+@@ -257,22 +240,41 @@ stdenv.mkDerivation rec {
+         --add-flags "-s $out/share/vcv-rack"
+   '';
+ 
+-  meta = with lib; {
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = finalAttrs.pname;
++      desktopName = "VCV Rack";
++      genericName = "Eurorack simulator";
++      comment = "Create music by patching together virtual synthesizer modules";
++      exec = "Rack";
++      icon = "Rack";
++      categories = [
++        "AudioVideo"
++        "AudioVideoEditing"
++        "Audio"
++      ];
++      keywords = [ "music" ];
++    })
++  ];
++
++  meta = {
+     description = "Open-source virtual modular synthesizer";
+     homepage = "https://vcvrack.com/";
++    changelog = "https://github.com/VCVRack/Rack/blob/v${finalAttrs.version}/CHANGELOG.md";
+     # The source is GPL3+ licensed, some of the art is CC-BY-NC 4.0 or under a
+     # no-derivatives clause
+-    license = with licenses; [
++    license = with lib.licenses; [
+       gpl3Plus
+       cc-by-nc-40
+       unfreeRedistributable
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       nathyong
+       jpotier
+       ddelabru
+     ];
+     mainProgram = "Rack";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

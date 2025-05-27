@@ -1,45 +1,20 @@
-From: "Hoang Nguyen" <folliekazetani@protonmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] contour: remove shell integration scripts
-Date: Tue, 27 May 2025 17:47:01 +0000
-Message-ID: <411471.patch.068806f7ab60@nixpkgs.nixlore.dev>
-In-Reply-To: <411471@nixpkgs.nixlore.dev>
-References: <411471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.maintainers.nicoo: update GH account name
+Date: Tue, 27 May 2025 17:47:34 +0000
+Message-ID: <411470.c2913426581@nixpkgs.nixlore.dev>
+In-Reply-To: <411470@nixpkgs.nixlore.dev>
+References: <411470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411471/commits/068806f7ab60c57a837dd8a479d8420ce890da52
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411470#issuecomment-2913426581
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These scripts can be generated using `contour generate integration`
-command, and they are not shell completion.
----
- pkgs/by-name/co/contour/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/contour/package.nix b/pkgs/by-name/co/contour/package.nix
-index d26ce03f12da..5346ab80d3ff 100644
---- a/pkgs/by-name/co/contour/package.nix
-+++ b/pkgs/by-name/co/contour/package.nix
-@@ -85,19 +85,16 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir $out/Applications
--      installShellCompletion --zsh $out/contour.app/Contents/Resources/shell-integration/shell-integration.zsh
--      installShellCompletion --fish $out/contour.app/Contents/Resources/shell-integration/shell-integration.fish
-       cp -r $out/contour.app/Contents/Resources/terminfo $terminfo/share
-       mv $out/contour.app $out/Applications
-       ln -s $out/bin $out/Applications/contour.app/Contents/MacOS
-     ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
-       mv $out/share/terminfo $terminfo/share/
--      installShellCompletion --zsh $out/share/contour/shell-integration/shell-integration.zsh
--      installShellCompletion --fish $out/share/contour/shell-integration/shell-integration.fish
-     ''
-     + ''
-       echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
-+      rm -r $out/share/contour
-     '';
- 
-   passthru.tests.test = nixosTests.terminal-emulators.contour;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411470`
+Commit: `0a39769102627e8742c3e423a4e414fdb4bbea11`

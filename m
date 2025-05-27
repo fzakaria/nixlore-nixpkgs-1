@@ -1,42 +1,42 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/55] python3Packages.llm-ollama: 0.10.0 -> 0.11a0
-Date: Tue, 27 May 2025 16:27:28 +0000
-Message-ID: <411459.patch.9e07fc75645d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/55] python3Packages.llm-venice: 0.6.0 -> 0.7.0
+Date: Tue, 27 May 2025 16:27:29 +0000
+Message-ID: <411459.patch.cc134a91d32c@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/9e07fc75645d6af362a71c746325a5976e14dbfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/cc134a91d32c5464f0340eddd5639e788cc5a450
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/taketwo/llm-ollama/compare/refs/tags/0.10.0...refs/tags/0.11a0
+Diff: https://github.com/ar-jan/llm-venice/compare/refs/tags/0.6.0...refs/tags/0.7.0
 
-Changelog: https://github.com/taketwo/llm-ollama/releases/tag/0.11a0
+Changelog: https://github.com/ar-jan/llm-venice/releases/tag/0.7.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/llm-ollama/default.nix | 4 ++--
+ pkgs/development/python-modules/llm-venice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
-index f0938ccf36b3..1a2b9de133b3 100644
---- a/pkgs/development/python-modules/llm-ollama/default.nix
-+++ b/pkgs/development/python-modules/llm-ollama/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/llm-venice/default.nix b/pkgs/development/python-modules/llm-venice/default.nix
+index 460d814f1514..8885b55595ee 100644
+--- a/pkgs/development/python-modules/llm-venice/default.nix
++++ b/pkgs/development/python-modules/llm-venice/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "llm-ollama";
--  version = "0.10.0";
-+  version = "0.11a0";
+   pname = "llm-venice";
+-  version = "0.6.0";
++  version = "0.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "taketwo";
-     repo = "llm-ollama";
+     owner = "ar-jan";
+     repo = "llm-venice";
      tag = version;
--    hash = "sha256-IA9Tb82XB+Gr6YwMVqzsw1dPtT3GWK2W/ZtuDVznF1A";
-+    hash = "sha256-Bmv7+mkX5kMnIv3jenXw/OFB63xEPZD19ZRPlyJEbkY=";
+-    hash = "sha256-fHCAERIFhuovo1f+jTG6L4C/Rql8tdHZG/7p5fBLkH0=";
++    hash = "sha256-vsb3oXGr+2FDJnTwYomICfald1ptben28hAJ8ypKiBI=";
    };
  
    build-system = [

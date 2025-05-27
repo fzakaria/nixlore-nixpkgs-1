@@ -1,29 +1,26 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: NixOS
-Date: Mon, 26 May 2025 22:25:52 +0000
-Message-ID: <405651.c2910707779@nixpkgs.nixlore.dev>
-In-Reply-To: <405651@nixpkgs.nixlore.dev>
-References: <405651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deja-Dup: Update and add restic Support
+Date: Tue, 27 May 2025 09:30:48 +0000
+Message-ID: <405957.c2911841038@nixpkgs.nixlore.dev>
+In-Reply-To: <405957@nixpkgs.nixlore.dev>
+References: <405957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405651#issuecomment-2910707779
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405957#issuecomment-2911841038
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This shouldn't be closed I think..
->
-> I have a rule with `ACTION=="add|change", SUBSYSTEMS="*", ATTRS{type}=="MMC", SUBSYSTEM=="block", ATTR{queue/scheduler}="kyber", ATTR{removable}="0"`, which Nix gets angry about because of `SUBSYSTEMS="*"`, however that is perfectly valid `udev` syntax afaik
+## `nixpkgs-review` result
 
-No, working as intended.
-You only have one `=`, you need two `==`. That is what operator says. `"*"` would be an operand.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, can people please start actually reading the spec instead of posting in an old thread? Either `systemd` doesn't implement the spec as written, then this would be a systemd bug. But, way more likely, is user error. As it has happened for the second time now. Please just debug your own stuff....
-```sh
-$ udevadm verify <(echo 'ACTION=="add|change", SUBSYSTEMS=="*", ATTRS{type}=="MMC", SUBSYSTEM=="block", ATTR{queue/scheduler}="kyber",  ATTR{removable}="0"')
+Command: `nixpkgs-review pr 405957`
 
-1 udev rules files have been checked.
-  Success: 1
-  Fail:    0
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deja-dup

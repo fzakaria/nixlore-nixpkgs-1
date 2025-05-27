@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
-Date: Tue, 27 May 2025 09:21:23 +0000
-Message-ID: <401274.c2911809096@nixpkgs.nixlore.dev>
-In-Reply-To: <401274@nixpkgs.nixlore.dev>
-References: <401274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deja-dup: 47.0 -> 48.1
+Date: Tue, 27 May 2025 09:33:00 +0000
+Message-ID: <401308.closed.1748338380@nixpkgs.nixlore.dev>
+In-Reply-To: <401308@nixpkgs.nixlore.dev>
+References: <401308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#issuecomment-2911809096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401308
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411339
+Closed without merging.

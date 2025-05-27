@@ -1,60 +1,61 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/55] python3Packages.llm-deepseek: init at 0.1.6
-Date: Tue, 27 May 2025 16:27:12 +0000
-Message-ID: <411459.patch.d8b57ca3c280@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/55] python3Packages.llm-venice: init at 0.6.0
+Date: Tue, 27 May 2025 16:27:13 +0000
+Message-ID: <411459.patch.b271e2cad232@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/d8b57ca3c280de1098e2165ea6beb48213675a5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/b271e2cad2323d7b777a17eb8efdf77401f5122f
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llm/package.nix               |  3 ++
- .../python-modules/llm-deepseek/default.nix   | 43 +++++++++++++++++++
- .../llm-deepseek/tests/llm-plugin.nix         | 22 ++++++++++
+ pkgs/by-name/ll/llm/package.nix               |  5 ++-
+ .../python-modules/llm-venice/default.nix     | 45 +++++++++++++++++++
+ .../llm-venice/tests/llm-plugin.nix           | 22 +++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-deepseek/default.nix
- create mode 100644 pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
+ 4 files changed, 73 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/llm-venice/default.nix
+ create mode 100644 pkgs/development/python-modules/llm-venice/tests/llm-plugin.nix
 
 diff --git a/pkgs/by-name/ll/llm/package.nix b/pkgs/by-name/ll/llm/package.nix
-index 19fb8dbf934c..5010ccf21837 100644
+index 5010ccf21837..1e918f81356d 100644
 --- a/pkgs/by-name/ll/llm/package.nix
 +++ b/pkgs/by-name/ll/llm/package.nix
-@@ -4,6 +4,7 @@
-   enable-llm-anthropic ? false,
-   enable-llm-cmd ? false,
-   enable-llm-command-r ? false,
-+  enable-llm-deepseek ? false,
-   enable-llm-gemini ? false,
-   enable-llm-grok ? false,
-   enable-llm-groq ? false,
-@@ -22,6 +23,7 @@ let
-     llm-anthropic
-     llm-cmd
-     llm-command-r
-+    llm-deepseek
-     llm-gemini
-     llm-gguf
-     llm-grok
-@@ -41,6 +43,7 @@ toPythonApplication (
-       ++ lib.optionals enable-llm-anthropic [ llm-anthropic ]
-       ++ lib.optionals enable-llm-cmd [ llm-cmd ]
-       ++ lib.optionals enable-llm-cmd [ llm-command-r ]
-+      ++ lib.optionals enable-llm-deepseek [ llm-deepseek ]
-       ++ lib.optionals enable-llm-gemini [ llm-gemini ]
-       ++ lib.optionals enable-llm-gguf [ llm-gguf ]
-       ++ lib.optionals enable-llm-grok [ llm-grok ]
-diff --git a/pkgs/development/python-modules/llm-deepseek/default.nix b/pkgs/development/python-modules/llm-deepseek/default.nix
+@@ -14,6 +14,7 @@
+   enable-llm-ollama ? false,
+   enable-llm-openai-plugin ? false,
+   enable-llm-openrouter ? false,
++  enable-llm-venice ? false,
+ }:
+ 
+ let
+@@ -33,6 +34,7 @@ let
+     llm-ollama
+     llm-openai-plugin
+     llm-openrouter
++    llm-venice
+     ;
+ in
+ 
+@@ -52,6 +54,7 @@ toPythonApplication (
+       ++ lib.optionals enable-llm-mistral [ llm-mistral ]
+       ++ lib.optionals enable-llm-ollama [ llm-ollama ]
+       ++ lib.optionals enable-llm-openai-plugin [ llm-openai-plugin ]
+-      ++ lib.optionals enable-llm-openrouter [ llm-openrouter ];
++      ++ lib.optionals enable-llm-openrouter [ llm-openrouter ]
++      ++ lib.optionals enable-llm-venice [ llm-venice ];
+   })
+ )
+diff --git a/pkgs/development/python-modules/llm-venice/default.nix b/pkgs/development/python-modules/llm-venice/default.nix
 new file mode 100644
-index 000000000000..a7a5333c682a
+index 000000000000..a7e4ad7264ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-deepseek/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/llm-venice/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  callPackage,
@@ -62,19 +63,18 @@ index 000000000000..a7a5333c682a
 +  fetchFromGitHub,
 +  setuptools,
 +  llm,
-+  groq,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llm-deepseek";
-+  version = "0.1.6";
++  pname = "llm-venice";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "abrasumente233";
-+    repo = "llm-deepseek";
++    owner = "ar-jan";
++    repo = "llm-venice";
 +    tag = version;
-+    hash = "sha256-yrNvIGnU9Q/0H786DsM0wGEwfxZYIk8IXhqC4mWaQAA=";
++    hash = "sha256-fHCAERIFhuovo1f+jTG6L4C/Rql8tdHZG/7p5fBLkH0=";
 +  };
 +
 +  build-system = [
@@ -84,25 +84,28 @@ index 000000000000..a7a5333c682a
 +
 +  dependencies = [ ];
 +
-+  pythonImportsCheck = [ "llm_deepseek" ];
++  # Reaches out to the real API
++  doCheck = false;
++
++  pythonImportsCheck = [ "llm_venice" ];
 +
 +  passthru.tests = {
 +    llm-plugin = callPackage ./tests/llm-plugin.nix { };
 +  };
 +
 +  meta = {
-+    description = "LLM plugin providing access to Deepseek models.";
-+    homepage = "https://github.com/abrasumente233/llm-deepseek";
-+    changelog = "https://github.com/abrasumente233/llm-deepseek/releases/tag/${version}/CHANGELOG.md";
++    description = "LLM plugin to access models available via the Venice API";
++    homepage = "https://github.com/ar-jan/llm-venice";
++    changelog = "https://github.com/ar-jan/llm-venice/releases/tag/${version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
+diff --git a/pkgs/development/python-modules/llm-venice/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-venice/tests/llm-plugin.nix
 new file mode 100644
-index 000000000000..f7a9ac60837c
+index 000000000000..5648d9a45703
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-deepseek/tests/llm-plugin.nix
++++ b/pkgs/development/python-modules/llm-venice/tests/llm-plugin.nix
 @@ -0,0 +1,22 @@
 +{
 +  runCommand,
@@ -112,10 +115,10 @@ index 000000000000..f7a9ac60837c
 +let
 +  venv = python.withPackages (ps: [
 +    ps.llm
-+    ps.llm-deepseek
++    ps.llm-venice
 +  ]);
 +in
-+runCommand "llm-deepseek-test-llm-plugin"
++runCommand "llm-venice-test-llm-plugin"
 +  {
 +    nativeBuildInputs = [
 +      venv
@@ -123,19 +126,19 @@ index 000000000000..f7a9ac60837c
 +    ];
 +  }
 +  ''
-+    llm plugins | yq --exit-status 'any(.name == "llm-deepseek")'
++    llm plugins | yq --exit-status 'any(.name == "llm-venice")'
 +    touch "$out"
 +  ''
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de9cd0b6d90e..19405f0d393f 100644
+index 19405f0d393f..06d1b4c68179 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8300,6 +8300,8 @@ self: super: with self; {
+@@ -8320,6 +8320,8 @@ self: super: with self; {
  
-   llm-command-r = callPackage ../development/python-modules/llm-command-r { };
+   llm-openrouter = callPackage ../development/python-modules/llm-openrouter { };
  
-+  llm-deepseek = callPackage ../development/python-modules/llm-deepseek { };
++  llm-venice = callPackage ../development/python-modules/llm-venice { };
 +
-   llm-gemini = callPackage ../development/python-modules/llm-gemini { };
+   llmx = callPackage ../development/python-modules/llmx { };
  
-   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
+   llvmlite = callPackage ../development/python-modules/llvmlite {

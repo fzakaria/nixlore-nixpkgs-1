@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] solarus-quest-editor: s/rev/tag/
-Date: Tue, 27 May 2025 16:22:56 +0000
-Message-ID: <411457.patch.16ec2ed250c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] solarus-quest-editor: adopt
+Date: Tue, 27 May 2025 16:22:57 +0000
+Message-ID: <411457.patch.50318d177598@nixpkgs.nixlore.dev>
 In-Reply-To: <411457@nixpkgs.nixlore.dev>
 References: <411457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/16ec2ed250c63d4ba73356596df076e7b82fa03d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/50318d1775982f9b3aed35f447310e36b25c1f5f
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Signed-off-by: Marcin Serwin <marcin@serwin.dev>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/so/solarus-quest-editor/package.nix b/pkgs/by-name/so/solarus-quest-editor/package.nix
-index 3e7d8203a53e..459f0a910270 100644
+index 459f0a910270..124e26d348f2 100644
 --- a/pkgs/by-name/so/solarus-quest-editor/package.nix
 +++ b/pkgs/by-name/so/solarus-quest-editor/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitLab {
-     owner = "solarus-games";
-     repo = "solarus-quest-editor";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-GTslxValldReWGb3x67zRPrvQUuCO/HQSXOEQlJfAmw=";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://www.solarus-games.org";
+     license = lib.licenses.gpl3;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ marcin-serwin ];
+     platforms = lib.platforms.linux;
    };
- 
+ })

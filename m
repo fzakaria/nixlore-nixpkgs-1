@@ -1,17 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: allow using switch-to-configuration-ng
-Date: Tue, 27 May 2025 15:42:51 +0000
-Message-ID: <411422.c2913065913@nixpkgs.nixlore.dev>
-In-Reply-To: <411422@nixpkgs.nixlore.dev>
-References: <411422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gssp-recoll: init at 1.1.3
+Date: Tue, 27 May 2025 15:42:57 +0000
+Message-ID: <411382.rc2109547872@nixpkgs.nixlore.dev>
+In-Reply-To: <411382.patch.d7b7a0d16ecf@nixpkgs.nixlore.dev>
+References: <411382@nixpkgs.nixlore.dev> <411382.patch.d7b7a0d16ecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411422#issuecomment-2913065913
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411382#discussion_r2109547872
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build -f . nixosTests.qemu-vm-external-disk-image -L --no-link` fails
+> diff --git a/pkgs/by-name/gs/gssp-recoll/package.nix b/pkgs/by-name/gs/gssp-recoll/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  fetchurl,
+> +  stdenv,
+> +  pkgs,
 
-Edit: it is failing on master as well.
+```suggestion
+  lib,
+```
+
+You can just import lib directly.

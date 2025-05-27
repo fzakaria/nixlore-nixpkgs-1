@@ -1,31 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.fileset: support fileFilter for file sets
-Date: Tue, 27 May 2025 14:02:13 +0000
-Message-ID: <411409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.fileset: fix typos
+Date: Tue, 27 May 2025 14:02:14 +0000
+Message-ID: <411409.patch.13300714824b@nixpkgs.nixlore.dev>
+In-Reply-To: <411409@nixpkgs.nixlore.dev>
+References: <411409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411409/commits/13300714824b2582d0106ecf6b6a5857f5c1381e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not supporting file sets for fileFilter was a conscious decision when the function was introduced. The only argument in favor of that decision was future extensibility for predicate properties like `subpath` or `components`. Since those operate on the full path, not only on the filename, we could introduce a new function `pathFilter` in the future, which supports only paths, but also path-based filtering. Thus, the door is not closed for that extension.
-
-## Things done
-
-- [ ] Tested, as applicable:
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-- [x] Tested basic functionality
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/fileset/internal.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411409
-base-commit: 76dd45a7facb6802392df9c800950b4765e7dd09
+diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+index 342b284e1f71..3fe9fe8f4665 100644
+--- a/lib/fileset/internal.nix
++++ b/lib/fileset/internal.nix
+@@ -112,7 +112,7 @@ rec {
+       filesetV2:
+       filesetV2
+       // {
+-        # All v1 file sets are not the new empty file set
++        # All v2 file sets are not the new empty file set
+         _internalIsEmptyWithoutBase = false;
+         _internalVersion = 3;
+       }
+@@ -291,7 +291,7 @@ rec {
+       mapAttrs (name: value: null) (readDir path) // value;
+ 
+   /**
+-    A normalisation of a filesetTree suitable filtering with `builtins.path`:
++    A normalisation of a filesetTree suitable for filtering with `builtins.path`:
+     - Replace all directories that have no files with `null`.
+       This removes directories that would be empty
+     - Replace all directories with all files with `"directory"`.

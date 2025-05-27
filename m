@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libphonenumber: 9.0.5 -> 9.0.8
-Date: Tue, 27 May 2025 01:19:27 +0000
-Message-ID: <411272.patch.4c6a35df8a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libphonenumber: add wegank as maintainer
+Date: Tue, 27 May 2025 01:19:28 +0000
+Message-ID: <411272.patch.a785bf33ca43@nixpkgs.nixlore.dev>
 In-Reply-To: <411272@nixpkgs.nixlore.dev>
 References: <411272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411272/commits/4c6a35df8a78db294cd67f59ffe925d835447121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411272/commits/a785bf33ca43c2628c86589dd07fc540f3661c56
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libphonenumber/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index 5e329d4faa02..4dbc906e999b 100644
+index 4dbc906e999b..f21c0bf91782 100644
 --- a/pkgs/by-name/li/libphonenumber/package.nix
 +++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.5";
-+  version = "9.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CVT0HBT4WnlTrT8mhapJjyIbd+pp7uxrZxa9ZlXVm3c=";
-+    hash = "sha256-PLQgZdf2As5dwoM/L8SCBCysXUrw56/cn2NDf4jM1ac=";
+@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Google's i18n library for parsing and using phone numbers";
+     homepage = "https://github.com/google/libphonenumber";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ illegalprime ];
++    maintainers = with maintainers; [
++      illegalprime
++      wegank
++    ];
    };
- 
-   patches = [
+ })

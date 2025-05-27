@@ -1,27 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rm empty inherit
-Date: Tue, 27 May 2025 03:50:16 +0000
-Message-ID: <408584.rc2108102696@nixpkgs.nixlore.dev>
-In-Reply-To: <408584.rc2103725065@nixpkgs.nixlore.dev>
-References: <408584@nixpkgs.nixlore.dev> <408584.rc2103725065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_podman:_5.4.1_=E2=86=92_5.5.1?=
+Date: Tue, 27 May 2025 08:35:30 +0000
+Message-ID: <408599.r2870189502@nixpkgs.nixlore.dev>
+In-Reply-To: <408599@nixpkgs.nixlore.dev>
+References: <408599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408584#discussion_r2108102696
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408599#pullrequestreview-2870189502
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/geany/with-vte.nix b/pkgs/applications/editors/geany/with-vte.nix
-> @@ -24,5 +24,15 @@ symlinkJoin {
-> [...]
-> +      longDescription
-> +      homepage
-> +      license
-> +      maintainers
-> +      platforms
-> +      mainProgram
-> +      ;
-> +  };
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/411285
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

@@ -1,15 +1,16 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.82.5_=E2=86=92_1.84.0?=
-Date: Tue, 27 May 2025 07:35:02 +0000
-Message-ID: <410872.closed.1748331302@nixpkgs.nixlore.dev>
-In-Reply-To: <410872@nixpkgs.nixlore.dev>
-References: <410872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nekoray: install icon
+Date: Tue, 27 May 2025 07:43:40 +0000
+Message-ID: <410967.c2911505516@nixpkgs.nixlore.dev>
+In-Reply-To: <410967@nixpkgs.nixlore.dev>
+References: <410967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410872
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410967#issuecomment-2911505516
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #411323

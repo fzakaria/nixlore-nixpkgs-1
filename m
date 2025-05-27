@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "dsalwasser" <dsalwasser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Mon, 26 May 2025 17:01:37 +0000
-Message-ID: <394871.rc2107659756@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 12:16:43 +0000
+Message-ID: <394871.rc2109029628@nixpkgs.nixlore.dev>
 In-Reply-To: <394871.rc2104339326@nixpkgs.nixlore.dev>
 References: <394871@nixpkgs.nixlore.dev> <394871.rc2104339326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2107659756
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2109029628
+X-GitHub-Login: dsalwasser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-uwdRrw79be2N1bBILeVa6q/hzx8MXUG8dcR4DU/cskw=";
 > +  };
 
-It's just-in-time to bump your version to support system kassert/kagen when kassert/kagen is available in nixpkgs.
-For now, a patch is enough.
+I've committed the GTest fix, but applying it requires kaminpar v3.5.1, which is the latest version available. Would it be okay if I update the kaminpar version to v3.5.1 in this PR and adjust the commit message and PR title to reflect that change?

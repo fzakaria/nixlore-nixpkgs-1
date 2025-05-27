@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.leonardssh.vscord: 5.2.13 -> 5.3.2
-Date: Tue, 27 May 2025 18:15:11 +0000
-Message-ID: <411480.r2872081923@nixpkgs.nixlore.dev>
-In-Reply-To: <411480@nixpkgs.nixlore.dev>
-References: <411480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] connman: apply patches for CVE-2025-32366 and CVE-2025-32743
+Date: Tue, 27 May 2025 18:15:15 +0000
+Message-ID: <411490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411480#pullrequestreview-2872081923
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411490
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #407478.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411490
+base-commit: 17bf949d5ad24b866803e17f95d03523b5058636

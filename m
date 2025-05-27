@@ -1,35 +1,19 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] uutils-coreutils: Add myself as maintainer
-Date: Tue, 27 May 2025 11:53:50 +0000
-Message-ID: <411367.patch.f26bd9d63066@nixpkgs.nixlore.dev>
-In-Reply-To: <411367@nixpkgs.nixlore.dev>
-References: <411367@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_swww_0.9.5_=E2=86=92_0.10.0?=
+Date: Tue, 27 May 2025 12:02:37 +0000
+Message-ID: <411335.c2912255221@nixpkgs.nixlore.dev>
+In-Reply-To: <411335@nixpkgs.nixlore.dev>
+References: <411335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411367/commits/f26bd9d630661a511ad75d35752db80947263ee7
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411335#issuecomment-2912255221
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/uu/uutils-coreutils/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+It doesn't build at the moment as it looks for `wayland.xml` in the `pkgs.wayland`, which was moved to `pkgs.wayland-scanner` in https://github.com/NixOS/nixpkgs/commit/921bd99f8de553bd45be0ed298619589f2b7fee4
 
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 1a43ed4ae530..6c4929e771c4 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -70,7 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/uutils/coreutils";
-     changelog = "https://github.com/uutils/coreutils/releases/tag/${finalAttrs.version}";
--    maintainers = with lib.maintainers; [ siraben ];
-+    maintainers = with lib.maintainers; [
-+      siraben
-+      matthiasbeyer
-+    ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-   };
+A workaround has been proposed in https://github.com/LGFae/swww/pull/428 (not sure if that should be applied in nixpkgs as well)
+
+I've reported the issue upstream in [waybackend](https://codeberg.org/LGFae/waybackend/issues/2) as well.

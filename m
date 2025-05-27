@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] workflows/check-cherry-picks: fix silent failure
-Date: Tue, 27 May 2025 18:14:22 +0000
-Message-ID: <411488.merged.1748369662@nixpkgs.nixlore.dev>
-In-Reply-To: <411488@nixpkgs.nixlore.dev>
-References: <411488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] connman: apply patches for CVE-2025-32366 and CVE-2025-32743
+Date: Tue, 27 May 2025 18:14:59 +0000
+Message-ID: <411489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411488
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 17bf949d5ad24b866803e17f95d03523b5058636.
+Bot-based backport to `release-24.11`, triggered by a label in #407478.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411489
+base-commit: 69c5fc5578969059f46b30330f1bcbd47782df06

@@ -1,87 +1,56 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stalwart-mail: build against system jemalloc
-Date: Tue, 27 May 2025 00:16:58 +0000
-Message-ID: <411265.patch.0e8dd7e17552@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.stalwart-mail: test with rocksdb
+Date: Tue, 27 May 2025 00:16:59 +0000
+Message-ID: <411265.patch.176801036c51@nixpkgs.nixlore.dev>
 In-Reply-To: <411265@nixpkgs.nixlore.dev>
 References: <411265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265/commits/0e8dd7e17552a0ea65934fda4483dba96fdfc9fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265/commits/176801036c5150900792c9803fb2ab842e98f673
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stalwart-mail/package.nix | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ nixos/tests/stalwart-mail.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index a6aea418ca01..1567814a12a4 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -9,6 +9,7 @@
-   sqlite,
-   foundationdb,
-   zstd,
-+  rust-jemalloc-sys-unprefixed,
-   stdenv,
-   nix-update-script,
-   nixosTests,
-@@ -18,6 +19,9 @@
-   stalwartEnterprise ? false,
- }:
+diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
+index cfc0d3bb1c5b..f5503c0cec19 100644
+--- a/nixos/tests/stalwart-mail.nix
++++ b/nixos/tests/stalwart-mail.nix
+@@ -48,9 +48,20 @@ in
+           session.auth.directory = "'in-memory'";
+           storage.directory = "in-memory";
  
-+let
-+  rocksdbJemalloc = rocksdb.override { enableJemalloc = true; };
-+in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
-   version = "0.11.8";
-@@ -29,6 +33,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-VqGosbSQxNeOS+kGtvXAmz6vyz5mJlXvKZM57B1Xue4=";
-   };
- 
-+  # rocksdb does not properly distinguish between pointers it has allocated itself
-+  # and pointers which were passed in and might be registered with a different
-+  # allocator, so we enable the unprefixed_malloc_on_supported_platforms to use
-+  # jemalloc implicitly in the entire process.
-+  postPatch = ''
-+    for file in crates/main/Cargo.toml tests/Cargo.toml; do
-+      substituteInPlace $file --replace-fail \
-+        'jemallocator = "0.5.0"' 'jemallocator = { version = "0.5.0", features = ["unprefixed_malloc_on_supported_platforms"] }'
-+    done
-+  '';
++          storage.data = "rocksdb";
++          storage.fts = "rocksdb";
++          storage.blob = "rocksdb";
++          storage.lookup = "rocksdb";
 +
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-iheURWxO0cOvO+FV01l2Vmo0B+S2mXzue6mx3gapftQ=";
+           session.rcpt.directory = "'in-memory'";
+           queue.outbound.next-hop = "'local'";
  
-@@ -43,6 +58,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-     sqlite
-     zstd
-+    rust-jemalloc-sys-unprefixed
-+    rocksdbJemalloc
-   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
++          store."rocksdb" = {
++            type = "rocksdb";
++            path = "/var/lib/stalwart-mail/data";
++            compression = "lz4";
++          };
++
+           directory."in-memory" = {
+             type = "memory";
+             principals = [
+@@ -116,6 +127,12 @@ in
+       main.wait_for_open_port(143)
  
-   # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
-@@ -63,8 +80,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env = {
-     OPENSSL_NO_VENDOR = true;
-     ZSTD_SYS_USE_PKG_CONFIG = true;
--    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
--    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-+    ROCKSDB_INCLUDE_DIR = "${rocksdbJemalloc}/include";
-+    ROCKSDB_LIB_DIR = "${rocksdbJemalloc}/lib";
-   };
+       main.succeed("test-smtp-submission")
++
++      # restart stalwart to test rocksdb compaction of existing database
++      main.succeed("systemctl restart stalwart-mail.service")
++      main.wait_for_open_port(587)
++      main.wait_for_open_port(143)
++
+       main.succeed("test-imap-read")
+     '';
  
-   postInstall = ''
-@@ -151,7 +168,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    inherit rocksdb; # make used rocksdb version available (e.g., for backup scripts)
-+    rocksdb = rocksdbJemalloc; # make used rocksdb version available (e.g., for backup scripts)
-     webadmin = callPackage ./webadmin.nix { };
-     updateScript = nix-update-script { };
-     tests.stalwart-mail = nixosTests.stalwart-mail;

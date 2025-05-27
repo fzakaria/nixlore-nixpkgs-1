@@ -1,77 +1,50 @@
-From: "Abhinav Kuruvila Joseph" <62714538+IsotoxalDev@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trelby: init at 2.4.15
-Date: Tue, 27 May 2025 20:19:53 +0000
-Message-ID: <411523.patch.cea7fa48963c@nixpkgs.nixlore.dev>
-In-Reply-To: <411523@nixpkgs.nixlore.dev>
-References: <411523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logseq: 0.10.9 -> 0.10.12
+Date: Tue, 27 May 2025 20:22:00 +0000
+Message-ID: <411524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411523/commits/cea7fa48963cc22b20ce7e4b70bebec73c603235
-X-GitHub-Login: IsotoxalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411524
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trelby/package.nix | 52 ++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/tr/trelby/package.nix
+https://github.com/logseq/logseq/releases/tag/0.10.12
+Upstream woke up one day and decided to do releases again
+@TomaSajt
 
-diff --git a/pkgs/by-name/tr/trelby/package.nix b/pkgs/by-name/tr/trelby/package.nix
-new file mode 100644
-index 000000000000..a8838200acab
---- /dev/null
-+++ b/pkgs/by-name/tr/trelby/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  wrapGAppsHook3,
-+  gtk3,
-+  glib,
-+  gsettings-desktop-schemas,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "trelby";
-+  version = "2.4.15";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trelby";
-+    repo = "trelby";
-+    tag = version;
-+    hash = "sha256-CTasd+YlRHjYUVepZf2RDOuw1p0OdQfJENZamSmXXFw=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gsettings-desktop-schemas
-+    gtk3
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    lxml
-+    reportlab
-+    wxpython
-+  ];
-+
-+  meta = {
-+    description = "Free, multiplatform, feature-rich screenwriting program";
-+    homepage = "www.trelby.org";
-+    downloadPage = "https://github.com/trelby/trelby";
-+    mainProgram = "trelby";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ isotoxal ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411524
+base-commit: 8753210c683c6d1f349148bcaafe79960ee68524

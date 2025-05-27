@@ -1,15 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] adguardhome: Build from source
-Date: Tue, 27 May 2025 09:50:16 +0000
-Message-ID: <411034.merged.1748339416@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 09:50:52 +0000
+Message-ID: <411034.c2911898935@nixpkgs.nixlore.dev>
 In-Reply-To: <411034@nixpkgs.nixlore.dev>
 References: <411034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411034#issuecomment-2911898935
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c84ce50209746a3414d39208326fdfe0b872f003.
+Successfully created backport PR for `release-25.05`:
+- #411348

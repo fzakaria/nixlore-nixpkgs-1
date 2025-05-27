@@ -1,17 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-05-22
-Date: Tue, 27 May 2025 14:00:52 +0000
-Message-ID: <409889.r2871220876@nixpkgs.nixlore.dev>
-In-Reply-To: <409889@nixpkgs.nixlore.dev>
-References: <409889@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
+Date: Tue, 27 May 2025 14:41:24 +0000
+Message-ID: <409858.c2912780933@nixpkgs.nixlore.dev>
+In-Reply-To: <409858@nixpkgs.nixlore.dev>
+References: <409858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409889#pullrequestreview-2871220876
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2912780933
+X-GitHub-Login: nicolasdumitru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+I have just managed to reproduce the issue on a regular Wi-Fi network using kernel 6.14.8. Regular connections fail significantly less often than hotspot connections.

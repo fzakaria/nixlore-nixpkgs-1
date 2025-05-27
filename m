@@ -1,42 +1,42 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/55] python3Packages.llm-fragments-github: 0.3 -> 0.4
-Date: Tue, 27 May 2025 16:27:26 +0000
-Message-ID: <411459.patch.1927529a05ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/55] python3Packages.llm-mistral: 0.12 -> 0.13
+Date: Tue, 27 May 2025 16:27:27 +0000
+Message-ID: <411459.patch.264bef7edb35@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/1927529a05eefe6e62db1b99e81e8ccebfd6954b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/264bef7edb35e4c70f510a99e6a8b50c2a20ed3a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simonw/llm-fragments-github/compare/refs/tags/0.3...refs/tags/0.4
+Diff: https://github.com/simonw/llm-mistral/compare/refs/tags/0.12...refs/tags/0.13
 
-Changelog: https://github.com/simonw/llm-fragments-github/releases/tag/0.4/CHANGELOG.md
+Changelog: https://github.com/simonw/llm-mistral/releases/tag/0.13/CHANGELOG.md
 ---
- .../python-modules/llm-fragments-github/default.nix           | 4 ++--
+ pkgs/development/python-modules/llm-mistral/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-fragments-github/default.nix b/pkgs/development/python-modules/llm-fragments-github/default.nix
-index dbadab8094de..9b8c3d3c5a72 100644
---- a/pkgs/development/python-modules/llm-fragments-github/default.nix
-+++ b/pkgs/development/python-modules/llm-fragments-github/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/llm-mistral/default.nix b/pkgs/development/python-modules/llm-mistral/default.nix
+index 016ca52b1c19..f65ed893d367 100644
+--- a/pkgs/development/python-modules/llm-mistral/default.nix
++++ b/pkgs/development/python-modules/llm-mistral/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "llm-fragments-github";
--  version = "0.3";
-+  version = "0.4";
+   pname = "llm-mistral";
+-  version = "0.12";
++  version = "0.13";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "simonw";
-     repo = "llm-fragments-github";
+     repo = "llm-mistral";
      tag = version;
--    hash = "sha256-+MNFj7auB/dUSIBDXOBaKjIYIW18GLDB55l66S37U1A=";
-+    hash = "sha256-7i1WRix5AAEG5EXJqtaU+QY56aL0SePdqz84z+C+iYM=";
+-    hash = "sha256-oNA5NFI4BZMG/V+eSHfuF/JKBX2Xr/L8EK+mf7KjPD0=";
++    hash = "sha256-u7Q+WJEtetapNo8WtdbnPKLZK3Q8YBjQcpZgGrK29Ic=";
    };
  
    build-system = [

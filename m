@@ -1,27 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.tar: 2.6.0 -> 3.3.0 and tar-eio: init at 3.3.0
-Date: Tue, 27 May 2025 16:32:59 +0000
-Message-ID: <410204.rc2109664821@nixpkgs.nixlore.dev>
-In-Reply-To: <410204.rc2105369666@nixpkgs.nixlore.dev>
-References: <410204@nixpkgs.nixlore.dev> <410204.rc2105369666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmstream: 1980 -> 2023
+Date: Tue, 27 May 2025 16:47:00 +0000
+Message-ID: <410202.r2871829149@nixpkgs.nixlore.dev>
+In-Reply-To: <410202@nixpkgs.nixlore.dev>
+References: <410202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410204#discussion_r2109664821
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410202#pullrequestreview-2871829149
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/tar/eio.nix b/pkgs/development/ocaml-modules/tar/eio.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  git,
-> +}:
-> +
-> +buildDunePackage {
-> +  pname = "tar-eio";
-> +  inherit (tar) version src doCheck;
-> +
-> +  minimalOCamlVersion = "5.0";
+Approved.
 
-changed to 5.1
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

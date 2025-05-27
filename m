@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] solarus: 1.6.4 -> 2.0.0
-Date: Tue, 27 May 2025 16:22:40 +0000
-Message-ID: <411457.patch.73dd253079c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] solarus-quest-editor: 1.6.4 -> 2.0.0
+Date: Tue, 27 May 2025 16:22:41 +0000
+Message-ID: <411457.patch.d18d7c6bf8ae@nixpkgs.nixlore.dev>
 In-Reply-To: <411457@nixpkgs.nixlore.dev>
 References: <411457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/73dd253079c63b08fbea81295584a047499bbeff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/d18d7c6bf8aea63ab66b0d5c67be168fe847b84a
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/games/solarus/default.nix  | 29 ++++++++++++++++-------------
- pkgs/top-level/all-packages.nix |  2 +-
- 2 files changed, 17 insertions(+), 14 deletions(-)
+ .../tools/solarus-quest-editor/default.nix    | 44 +++++++++++++------
+ .../solarus-quest-editor/qlementine-src.patch | 13 ++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 44 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/tools/solarus-quest-editor/qlementine-src.patch
 
-diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
-index 90b988de4796..a2b7bb295a39 100644
---- a/pkgs/games/solarus/default.nix
-+++ b/pkgs/games/solarus/default.nix
-@@ -1,8 +1,10 @@
+diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
+index 873314138265..315aedd47954 100644
+--- a/pkgs/development/tools/solarus-quest-editor/default.nix
++++ b/pkgs/development/tools/solarus-quest-editor/default.nix
+@@ -1,42 +1,59 @@
  {
    lib,
 -  mkDerivation,
 +  stdenv,
    fetchFromGitLab,
-+  fetchpatch,
++  fetchFromGitHub,
++  replaceVars,
    cmake,
 +  ninja,
    luajit,
    SDL2,
    SDL2_image,
-@@ -12,21 +14,27 @@
+   SDL2_ttf,
+   physfs,
+-  fetchpatch,
    openal,
    libmodplug,
    libvorbis,
+   solarus,
 -  qtbase,
 -  qttools,
+   glm,
++  qt6Packages,
  }:
  
 -mkDerivation rec {
++let
++  qlementine-src = fetchFromGitHub {
++    owner = "oclero";
++    repo = "qlementine";
++    tag = "v1.2.0";
++    hash = "sha256-25PKOpQl3IkBXX14gt8KKYXXJKeutQ75O7BftEqCAxk=";
++  };
++
++  inherit (qt6Packages)
++    qtbase
++    qttools
++    wrapQtAppsHook
++    ;
++in
 +stdenv.mkDerivation rec {
-   pname = "solarus";
+   pname = "solarus-quest-editor";
 -  version = "1.6.4";
 +  version = "2.0.0";
  
@@ -52,61 +74,72 @@ index 90b988de4796..a2b7bb295a39 100644
      owner = "solarus-games";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sbdlf+R9OskDQ5U5rqUX2gF8l/fj0sDJv6BL7H1I1Ng=";
-+    sha256 = "sha256-Kfg4pFZrEhsIU4RQlOox3hMpk2PXbOzrkwDElPGnDjA=";
+-    sha256 = "1qbc2j9kalk7xqk9j27s7wnm5zawiyjs47xqkqphw683idmzmjzn";
++    hash = "sha256-GTslxValldReWGb3x67zRPrvQUuCO/HQSXOEQlJfAmw=";
    };
  
-+  patches = [
-+    # https://gitlab.com/solarus-games/solarus/-/merge_requests/1570
-+    (fetchpatch {
-+      url = "https://gitlab.com/solarus-games/solarus/-/commit/8e1eee51cbfa5acf2511b059739153065b0ba21d.patch";
-+      hash = "sha256-KevGavtUhpHRt85WLh9ApmZ8a+NeWB1zDDHKGT08yhQ=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "lib"
-@@ -35,7 +43,7 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
--    qttools
-+    ninja
+   patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.com/solarus-games/solarus-quest-editor/-/commit/81d5c7f1602cf355684d70a5e3449fefccfc44b8.patch";
+-      sha256 = "tVUxkkDp2PcOHGy4dGvUcYj9gF7k4LN21VuxohCw9NE=";
+-    })
++    (replaceVars ./qlementine-src.patch { inherit qlementine-src; })
    ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++    qttools
++    wrapQtAppsHook
++  ];
+ 
    buildInputs = [
      luajit
-@@ -46,19 +54,14 @@ mkDerivation rec {
-     openal
-     libmodplug
+@@ -49,13 +66,12 @@ mkDerivation rec {
      libvorbis
--    qtbase
+     solarus
+     qtbase
+-    qttools
      glm
    ];
  
-   cmakeFlags = [
-     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
-+    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "${placeholder "lib"}/share")
-   ];
- 
--  preFixup = ''
--    mkdir $lib/
--    mv $out/lib $lib
--  '';
--
    meta = with lib; {
-     description = "Zelda-like ARPG game engine";
+     description = "Editor for the Zelda-like ARPG game engine, Solarus";
+-    mainProgram = "solarus-quest-editor";
++    mainProgram = "solarus-editor";
      longDescription = ''
+       Solarus is a game engine for Zelda-like ARPG games written in lua.
+       Many full-fledged games have been writen for the engine.
+diff --git a/pkgs/development/tools/solarus-quest-editor/qlementine-src.patch b/pkgs/development/tools/solarus-quest-editor/qlementine-src.patch
+new file mode 100644
+index 000000000000..a19cc2538f9d
+--- /dev/null
++++ b/pkgs/development/tools/solarus-quest-editor/qlementine-src.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmake/AddDependencies.cmake b/cmake/AddDependencies.cmake
++index 8272d14..054c079 100644
++--- a/cmake/AddDependencies.cmake
+++++ b/cmake/AddDependencies.cmake
++@@ -51,7 +51,6 @@ endif()
++ include(FetchContent)
++ FetchContent_Declare(
++   qlementine
++-  GIT_REPOSITORY https://github.com/oclero/qlementine.git
++-  GIT_TAG        v1.2.0
+++  SOURCE_DIR "@qlementine-src@"
++ )
++ FetchContent_MakeAvailable(qlementine)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a47316c3b36d..5e3e59e68269 100644
+index 5e3e59e68269..b945cd5a5a19 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15290,7 +15290,7 @@ with pkgs;
-   };
+@@ -15291,7 +15291,7 @@ with pkgs;
  
    # solarus and solarus-quest-editor must use the same version of Qt.
--  solarus = libsForQt5.callPackage ../games/solarus { };
-+  solarus = callPackage ../games/solarus { };
-   solarus-quest-editor = libsForQt5.callPackage ../development/tools/solarus-quest-editor { };
+   solarus = callPackage ../games/solarus { };
+-  solarus-quest-editor = libsForQt5.callPackage ../development/tools/solarus-quest-editor { };
++  solarus-quest-editor = callPackage ../development/tools/solarus-quest-editor { };
  
    # You still can override by passing more arguments.
+   spring = callPackage ../games/spring { asciidoc = asciidoc-full; };

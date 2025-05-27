@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmstream: 1980 -> 2023
-Date: Tue, 27 May 2025 16:47:25 +0000
-Message-ID: <410202.c2913273161@nixpkgs.nixlore.dev>
-In-Reply-To: <410202@nixpkgs.nixlore.dev>
-References: <410202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.58 -> 3.2.0
+Date: Tue, 27 May 2025 18:28:20 +0000
+Message-ID: <410118.c2913534800@nixpkgs.nixlore.dev>
+In-Reply-To: <410118@nixpkgs.nixlore.dev>
+References: <410118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410202#issuecomment-2913273161
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410118#issuecomment-2913534800
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

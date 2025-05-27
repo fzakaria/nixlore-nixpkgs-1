@@ -1,52 +1,39 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "Varun Narravula" <varun@snare.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legcord: 1.1.4 -> 1.1.5
-Date: Tue, 27 May 2025 04:03:53 +0000
-Message-ID: <411288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legcord: 1.1.4 -> 1.1.5
+Date: Tue, 27 May 2025 04:03:54 +0000
+Message-ID: <411288.patch.5e4cbd38f55a@nixpkgs.nixlore.dev>
+In-Reply-To: <411288@nixpkgs.nixlore.dev>
+References: <411288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411288/commits/5e4cbd38f55ab7f58bae146cbbdb0e81dfc33b68
 X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes the arRPC bug from 1.1.4.
-
-Changelog: https://github.com/Legcord/Legcord/releases/tag/v1.1.5
-
-Closes #411284.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/Legcord/Legcord/releases/tag/v1.1.5
 ---
+ pkgs/by-name/le/legcord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411288
-base-commit: cea9d2ce38e46f8ec2125f792be781089acd325c
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+index 70641f0a7add..c7ee06fcca50 100644
+--- a/pkgs/by-name/le/legcord/package.nix
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "legcord";
+-  version = "1.1.4";
++  version = "1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Legcord";
+     repo = "Legcord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-e2ylcK4hjQNUGFn6AefwG+yJOiWiDOKEGeMSwOXBY6I=";
++    hash = "sha256-6egqI1JhnRc8YwzAvyy4Xg9Z9dEfG7wIbMfUgQ+4IBA=";
+   };
+ 
+   nativeBuildInputs = [

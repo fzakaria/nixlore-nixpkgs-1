@@ -1,30 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "phozzy" <phozzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-handler: init at 0.3.14
-Date: Mon, 26 May 2025 09:17:11 +0000
-Message-ID: <392888.rc2106910916@nixpkgs.nixlore.dev>
-In-Reply-To: <392888.patch.2299924ea873@nixpkgs.nixlore.dev>
-References: <392888@nixpkgs.nixlore.dev> <392888.patch.2299924ea873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opentelemetry-collector: validate config
+Date: Tue, 27 May 2025 09:39:05 +0000
+Message-ID: <392701.r2870390974@nixpkgs.nixlore.dev>
+In-Reply-To: <392701@nixpkgs.nixlore.dev>
+References: <392701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392888#discussion_r2106910916
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392701#pullrequestreview-2870390974
+X-GitHub-Login: phozzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv-handler/package.nix b/pkgs/by-name/mp/mpv-handler/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Protocol handler for mpv";
-> +    homepage = "https://github.com/akiirui/mpv-handler";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
+Approved.
 
-```suggestion
-```
-
-Upstream builds for macOS, just let `rustPlatform.buildRustPackage` fill platforms.
+Reviewed-by: phozzy <phozzy@users.noreply.github.com>

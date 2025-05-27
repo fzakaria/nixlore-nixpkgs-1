@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] solarus-quest-editor: remove `with lib;` from meta
-Date: Tue, 27 May 2025 16:22:53 +0000
-Message-ID: <411457.patch.941def2d07ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] solarus-quest-editor: use finalAttrs
+Date: Tue, 27 May 2025 16:22:54 +0000
+Message-ID: <411457.patch.22917c167018@nixpkgs.nixlore.dev>
 In-Reply-To: <411457@nixpkgs.nixlore.dev>
 References: <411457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/941def2d07ca7dd96022dfa66ddfe25778b2a4c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457/commits/22917c1670184a483798e38880b40bcfc59e4c7c
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/so/solarus-quest-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/so/solarus-quest-editor/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/so/solarus-quest-editor/package.nix b/pkgs/by-name/so/solarus-quest-editor/package.nix
-index 315aedd47954..2a7a9a614df4 100644
+index 2a7a9a614df4..5606c953450c 100644
 --- a/pkgs/by-name/so/solarus-quest-editor/package.nix
 +++ b/pkgs/by-name/so/solarus-quest-editor/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     glm
-   ];
+@@ -33,14 +33,14 @@ let
+     wrapQtAppsHook
+     ;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "solarus-quest-editor";
+   version = "2.0.0";
  
--  meta = with lib; {
-+  meta = {
-     description = "Editor for the Zelda-like ARPG game engine, Solarus";
-     mainProgram = "solarus-editor";
-     longDescription = ''
-@@ -78,9 +78,9 @@ stdenv.mkDerivation rec {
-       Games can be created easily using the editor.
-     '';
-     homepage = "https://www.solarus-games.org";
--    license = licenses.gpl3;
-+    license = lib.licenses.gpl3;
-     maintainers = [ ];
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
+   src = fetchFromGitLab {
+     owner = "solarus-games";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "solarus-quest-editor";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-GTslxValldReWGb3x67zRPrvQUuCO/HQSXOEQlJfAmw=";
    };
  
- }
+@@ -82,5 +82,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.linux;
+   };
+-
+-}
++})

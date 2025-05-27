@@ -1,31 +1,34 @@
 From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] adguardhome: Add baksa to maintainers
-Date: Tue, 27 May 2025 09:50:53 +0000
-Message-ID: <411348.patch.0fc3633c6698@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/adguardhome: Update binary path
+Date: Tue, 27 May 2025 09:50:54 +0000
+Message-ID: <411348.patch.b59accc8e92c@nixpkgs.nixlore.dev>
 In-Reply-To: <411348@nixpkgs.nixlore.dev>
 References: <411348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411348/commits/0fc3633c66981d660f85ad7774594195d5f4942f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411348/commits/b59accc8e92c3245771877ecd5c5a1d5b2be8bcc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2686ae9702f6677bca09f81d793c68e5c5b3317)
----
- pkgs/servers/adguardhome/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The compiled binary filename has upper cases
 
-diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
-index a3bb07fe244e..cdcddb01caba 100644
---- a/pkgs/servers/adguardhome/default.nix
-+++ b/pkgs/servers/adguardhome/default.nix
-@@ -49,6 +49,7 @@ buildGoModule rec {
-       numkem
-       iagoq
-       rhoriguchi
-+      baksa
-     ];
-     license = licenses.gpl3Only;
-     mainProgram = "AdGuardHome";
+(cherry picked from commit 6e99825c1830d6a816b26ac7d303d6e0832f4f74)
+---
+ nixos/modules/services/networking/adguardhome.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index fc23d2af0b22..3d700d4584c4 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -36,7 +36,7 @@ let
+       null;
+ 
+   configFile = (settingsFormat.generate "AdGuardHome.yaml" settings).overrideAttrs (_: {
+-    checkPhase = "${cfg.package}/bin/adguardhome -c $out --check-config";
++    checkPhase = "${cfg.package}/bin/AdGuardHome -c $out --check-config";
+   });
+ in
+ {

@@ -1,38 +1,27 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
-Date: Tue, 27 May 2025 14:54:49 +0000
-Message-ID: <402112.c2912833945@nixpkgs.nixlore.dev>
-In-Reply-To: <402112@nixpkgs.nixlore.dev>
-References: <402112@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 15:21:20 +0000
+Message-ID: <402112.rc2109498376@nixpkgs.nixlore.dev>
+In-Reply-To: <402112.patch.6a0b8a54a725@nixpkgs.nixlore.dev>
+References: <402112@nixpkgs.nixlore.dev> <402112.patch.6a0b8a54a725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2912833945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#discussion_r2109498376
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +        path = pkg;
+> +      }) customNodes
+> +    )
+> +  );
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "comfyui";
+> +  version = "0-unstable-2025-04-26";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402112 --extra-nixpkgs-config '{ cudaSupport = true; }'`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- comfyui
-- python312Packages.comfyui-frontend-package
-- python312Packages.comfyui-frontend-package.dist
-- python312Packages.comfyui-workflow-templates
-- python312Packages.comfyui-workflow-templates.dist
-- python312Packages.spandrel
-- python312Packages.spandrel.dist
-- python313Packages.comfyui-frontend-package
-- python313Packages.comfyui-frontend-package.dist
-- python313Packages.comfyui-workflow-templates
-- python313Packages.comfyui-workflow-templates.dist
-- python313Packages.spandrel
-- python313Packages.spandrel.dist
+Out of curiosity, is there a reason to use this commit in particular instead of one of the tagged releases?

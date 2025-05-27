@@ -1,30 +1,20 @@
-From: "Tim Black" <timblaktu@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs/build-support/fetchgit: remove unrelated .gitignore changes
-Date: Tue, 27 May 2025 23:12:59 +0000
-Message-ID: <411561.patch.95a780ab52c0@nixpkgs.nixlore.dev>
-In-Reply-To: <411561@nixpkgs.nixlore.dev>
-References: <411561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] runitor: 1.3.0 -> 1.4.0
+Date: Tue, 27 May 2025 23:14:35 +0000
+Message-ID: <411562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411561/commits/95a780ab52c0123f91889699f3779ff1e02a5d58
-X-GitHub-Login: timblaktu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .gitignore | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #410605.
 
-diff --git a/.gitignore b/.gitignore
-index 5177a02b15b3..4327aeb119e5 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -8,7 +8,6 @@
- .nixos-test-history
- .vscode/
- .helix/
--*.vim
- outputs/
- result-*
- result
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411562
+base-commit: 8b93ae07db3ba91d3729f76258b70a517f1b717d

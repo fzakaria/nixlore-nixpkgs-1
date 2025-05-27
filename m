@@ -1,46 +1,152 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimx: fix build
-Date: Tue, 27 May 2025 10:14:17 +0000
-Message-ID: <411354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimx: fix build
+Date: Tue, 27 May 2025 10:14:18 +0000
+Message-ID: <411354.patch.7a875d8aa53f@nixpkgs.nixlore.dev>
+In-Reply-To: <411354@nixpkgs.nixlore.dev>
+References: <411354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411354/commits/7a875d8aa53f8dbe7907a2b8a040822617e2a0ff
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gimx/conf.patch  | 37 ++++++++++++++++++++++++++------
+ pkgs/by-name/gi/gimx/gcc14.patch | 26 ----------------------
+ pkgs/by-name/gi/gimx/package.nix | 13 +++++------
+ 3 files changed, 36 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/gi/gimx/gcc14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411354
-base-commit: ca3c68d4cf862bf9ac1f5b85a9cf5614db33764e
+diff --git a/pkgs/by-name/gi/gimx/conf.patch b/pkgs/by-name/gi/gimx/conf.patch
+index 1040a6192f38..c690a33805e3 100644
+--- a/pkgs/by-name/gi/gimx/conf.patch
++++ b/pkgs/by-name/gi/gimx/conf.patch
+@@ -1,8 +1,15 @@
+-diff --git a/core/config_reader.c b/core/config_reader.c
+-index 451fc48..ed45f4d 100644
+ --- a/core/config_reader.c
+ +++ b/core/config_reader.c
+-@@ -1355,7 +1355,7 @@ int read_config_file(const char* file)
++@@ -17,7 +17,7 @@
++ #include "../directories.h"
++ #include "macros.h"
++ #include <errno.h>
++-
+++#include <stdlib.h>
++ /*
++  * These variables are used to read the configuration.
++  */
++@@ -1355,7 +1355,7 @@
+    char file_path[PATH_MAX];
+  
+    snprintf(file_path, sizeof(file_path), "%s%s%s%s", gimx_params.homedir, GIMX_DIR, CONFIG_DIR, file);
+@@ -11,11 +18,18 @@ index 451fc48..ed45f4d 100644
+    if(read_file(file_path) == -1)
+    {
+      gerror("read_file failed\n");
+-diff --git a/core/gimx.c b/core/gimx.c
+-index 700cae9..9143d8b 100755
+ --- a/core/gimx.c
+ +++ b/core/gimx.c
+-@@ -192,7 +192,7 @@ void show_config()
++@@ -8,7 +8,7 @@
++ #include <errno.h> //to print errors
++ #include <string.h> //to print errors
++ #include <limits.h> //PATH_MAX
++-
+++#include <stdlib.h>
++ #ifndef WIN32
++ #include <termios.h> //to disable/enable echo
++ #include <unistd.h>
++@@ -192,7 +192,7 @@
+    char file_path[PATH_MAX];
+  
+    snprintf(file_path, sizeof(file_path), "%s%s%s%s", gimx_params.homedir, GIMX_DIR, CONFIG_DIR, gimx_params.config_file);
+@@ -24,3 +38,14 @@ index 700cae9..9143d8b 100755
+    FILE * fp = gfile_fopen(file_path, "r");
+    if (fp == NULL)
+    {
++--- a/core/connectors/bluetooth/linux/bt_mgmt.c
+++++ b/core/connectors/bluetooth/linux/bt_mgmt.c
++@@ -322,7 +322,7 @@ static int read_link_keys(uint16_t index, uint16_t nb_keys, bdaddr_t bdaddrs[nb_
++   bdaddr_t ba;
++   char dongle_bdaddr[18];
++ 
++-  if(bt_device_abs_get(bt_abs_value)->get_bdaddr(index, &ba) < 0)
+++  if(bt_device_abs_get()->get_bdaddr(index, &ba) < 0)
++   {
++     fprintf(stderr, "can't read device bdaddr\n");
++     return -1;
+diff --git a/pkgs/by-name/gi/gimx/gcc14.patch b/pkgs/by-name/gi/gimx/gcc14.patch
+deleted file mode 100644
+index b736891f07ea..000000000000
+--- a/pkgs/by-name/gi/gimx/gcc14.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/core/config_reader.c b/core/config_reader.c
+-index 451fc48..737d27c 100644
+---- a/core/config_reader.c
+-+++ b/core/config_reader.c
+-@@ -17,7 +17,7 @@
+- #include "../directories.h"
+- #include "macros.h"
+- #include <errno.h>
+--
+-+#include <stdlib.h>
+- /*
+-  * These variables are used to read the configuration.
+-  */
+-diff --git a/core/gimx.c b/core/gimx.c
+-index 700cae9..693f72f 100755
+---- a/core/gimx.c
+-+++ b/core/gimx.c
+-@@ -8,7 +8,7 @@
+- #include <errno.h> //to print errors
+- #include <string.h> //to print errors
+- #include <limits.h> //PATH_MAX
+--
+-+#include <stdlib.h>
+- #ifndef WIN32
+- #include <termios.h> //to disable/enable echo
+- #include <unistd.h>
+diff --git a/pkgs/by-name/gi/gimx/package.nix b/pkgs/by-name/gi/gimx/package.nix
+index b2e1372fc35f..ed6a382e0298 100644
+--- a/pkgs/by-name/gi/gimx/package.nix
++++ b/pkgs/by-name/gi/gimx/package.nix
+@@ -34,10 +34,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-  patches = [
+-    ./conf.patch
+-    ./gcc14.patch
+-  ];
++  patches = [ ./conf.patch ];
++  makeFlags = [ "build-core" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [
+@@ -50,7 +48,6 @@ stdenv.mkDerivation rec {
+     xorg.libX11
+     xorg.libXi
+   ];
+-  makeFlags = [ "build-core" ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -70,10 +67,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/matlo/GIMX";
+     description = "Game Input Multiplexer";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
+   };
+ }

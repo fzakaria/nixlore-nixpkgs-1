@@ -1,30 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] niimprint: init at 0.1.0
-Date: Tue, 27 May 2025 17:39:14 +0000
-Message-ID: <409562.rc2109795214@nixpkgs.nixlore.dev>
-In-Reply-To: <409562.patch.cb71a6a1cbaa@nixpkgs.nixlore.dev>
-References: <409562@nixpkgs.nixlore.dev> <409562.patch.cb71a6a1cbaa@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
+Date: Tue, 27 May 2025 17:55:29 +0000
+Message-ID: <409858.c2913446057@nixpkgs.nixlore.dev>
+In-Reply-To: <409858@nixpkgs.nixlore.dev>
+References: <409858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409562#discussion_r2109795214
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-2913446057
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niimprint/package.nix b/pkgs/by-name/ni/niimprint/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      --add-flags "-m niimprint"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Command line tool to print to Niimbot label printers";
-> +    homepage = "https://github.com/AndBondStyle/niimprint";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
-
-You probably meant
-```suggestion
-    maintainers = with maintainers; [ nicodemus26 ];
-```
+OK so it's not the one MT7925 bug that was fixed in 6.14.8. Weirdly I have no issues like that on my MT7925. Are you using wpa_supplicant or iwd?

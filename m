@@ -1,15 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: fix nvidia runtime hook
-Date: Tue, 27 May 2025 18:33:35 +0000
-Message-ID: <411282.merged.1748370815@nixpkgs.nixlore.dev>
-In-Reply-To: <411282@nixpkgs.nixlore.dev>
-References: <411282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeekstd: 0.2.3 -> 0.3.0
+Date: Tue, 27 May 2025 18:33:38 +0000
+Message-ID: <411481.c2913547970@nixpkgs.nixlore.dev>
+In-Reply-To: <411481@nixpkgs.nixlore.dev>
+References: <411481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411282
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411481#issuecomment-2913547970
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3a260bcb70b7faf60f8496b129b248f63b01d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411481`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zeekstd

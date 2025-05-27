@@ -1,36 +1,27 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/graphical-desktop: add sessions to pathsToLink
-Date: Tue, 27 May 2025 20:12:06 +0000
-Message-ID: <411518.patch.f6f7e1d26a81@nixpkgs.nixlore.dev>
-In-Reply-To: <411518@nixpkgs.nixlore.dev>
-References: <411518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_33: 1.33.0 -> 1.33.1
+Date: Tue, 27 May 2025 20:12:42 +0000
+Message-ID: <411508.c2913896511@nixpkgs.nixlore.dev>
+In-Reply-To: <411508@nixpkgs.nixlore.dev>
+References: <411508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411518/commits/f6f7e1d26a813508997ec9a9ff614f95f9e916d2
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411508#issuecomment-2913896511
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds /share/xsessions and /share/wayland-sessions to pathsToLink,
-otherwise some desktopManagers are not found by the displayManager
----
- nixos/modules/services/misc/graphical-desktop.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/graphical-desktop.nix b/nixos/modules/services/misc/graphical-desktop.nix
-index 7f1e9b39210c..42aa44dde0da 100644
---- a/nixos/modules/services/misc/graphical-desktop.nix
-+++ b/nixos/modules/services/misc/graphical-desktop.nix
-@@ -45,6 +45,11 @@ in
-         nixos-icons # needed for gnome and pantheon about dialog, nixos-manual and maybe more
-         xdg-utils
-       ];
-+      # needed for some display managers to locate desktop manager sessions
-+      pathsToLink = [
-+        "/share/xsessions"
-+        "/share/wayland-sessions"
-+      ];
-     };
- 
-     fonts.enableDefaultPackages = lib.mkDefault true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411508`
+Commit: `6924c67f2e7d07d7663b86634c5932ea0f847a3b`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k3s_1_33

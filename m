@@ -1,37 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainer/scripts/check-cherry-picks: fix calling from outside nixpkgs
-Date: Tue, 27 May 2025 18:13:50 +0000
-Message-ID: <411486.patch.f37ac8b613b8@nixpkgs.nixlore.dev>
-In-Reply-To: <411486@nixpkgs.nixlore.dev>
-References: <411486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] open-vm-tools: 12.5.0 -> 12.5.2
+Date: Tue, 27 May 2025 18:13:52 +0000
+Message-ID: <411487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411486/commits/f37ac8b613b8a13f6f2a5d2ccca0ebe421df7875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411487
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI job calls this as trusted/maintainers/..., i.e. with a working
-directory outside the checkout. The git commands inside the script
-assume to be inside the checkout, though, so let's force that.
+Bot-based backport to `release-25.05`, triggered by a label in #407323.
 
-(cherry picked from commit 642de212a6ec1d4e76f7cca957163bbeaef85e88)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- maintainers/scripts/check-cherry-picks.sh | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
-index c846fa108df2..0e02c709d8f5 100755
---- a/maintainers/scripts/check-cherry-picks.sh
-+++ b/maintainers/scripts/check-cherry-picks.sh
-@@ -8,6 +8,9 @@ if [ $# != "2" ] ; then
-   exit 2
- fi
- 
-+# Make sure we are inside the nixpkgs repo, even when called from outside
-+cd "$(dirname "${BASH_SOURCE[0]}")"
-+
- PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
- problem=0
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/411487
+base-commit: 055926517014ff4e2bbc886c299a36c7a820aec3

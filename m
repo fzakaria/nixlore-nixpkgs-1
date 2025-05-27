@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rkunschke" <rkunschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-builder: 0.126.0 -> 0.128.0
-Date: Tue, 27 May 2025 06:28:45 +0000
-Message-ID: <411306.patch.25e58d5a03bf@nixpkgs.nixlore.dev>
-In-Reply-To: <411306@nixpkgs.nixlore.dev>
-References: <411306@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_=5F2ship2harkinian_1.0.2_=E2=86=92_1.1.2?=
+Date: Tue, 27 May 2025 06:29:08 +0000
+Message-ID: <411307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411306/commits/25e58d5a03bf281901b4e3c58b655cc4f41343cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411307
+X-GitHub-Login: rkunschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/builder.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/builder.nix b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-index 79aff8206e66..178e8bd4c606 100644
---- a/pkgs/tools/misc/opentelemetry-collector/builder.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-@@ -7,13 +7,13 @@ buildGoModule rec {
-   pname = "ocb";
-   # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
-   # whenever that version changes.
--  version = "0.126.0";
-+  version = "0.128.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "cmd/builder/v${version}";
--    hash = "sha256-YxNo5xY+Fnw690eKzLgnJHeR0qxzk+ZtOlqKIpnaFjM=";
-+    hash = "sha256-gEwhx33L6XiEqFvMpFmBvte/Y1tZ39Xmo9T8vmmYBtw=";
-   };
- 
-   sourceRoot = "${src.name}/cmd/builder";
+- Unstable (25.11)
+
+### Package name
+
+_2ship2harkinian
+
+### Upstream version
+
+1.1.2
+
+### Nixpkgs version
+
+1.0.2
+
+### Changelog
+
+https://github.com/HarbourMasters/2ship2harkinian/releases/tag/1.1.2
+
+
+### Notify maintainers
+
+Hello @qubitnano , thank you for maintaining that package. 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/411307

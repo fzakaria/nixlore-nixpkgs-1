@@ -1,21 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter-markdown: 0.4.1 -> 0.5.0
-Date: Tue, 27 May 2025 07:35:07 +0000
-Message-ID: <411181.c2911479589@nixpkgs.nixlore.dev>
-In-Reply-To: <411181@nixpkgs.nixlore.dev>
-References: <411181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CalCLI: init at 0.0.6
+Date: Tue, 27 May 2025 08:05:15 +0000
+Message-ID: <411196.rc2108512520@nixpkgs.nixlore.dev>
+In-Reply-To: <411196.patch.e304c22a2b19@nixpkgs.nixlore.dev>
+References: <411196@nixpkgs.nixlore.dev> <411196.patch.e304c22a2b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411181#issuecomment-2911479589
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411196#discussion_r2108512520
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `textual`:
+> diff --git a/pkgs/by-name/ca/calcli/package.nix b/pkgs/by-name/ca/calcli/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev = "62dd0320602691672de5c0dd3074502882a8e316";
+> +    hash = "sha256-m970M/BlL1Z7D7/DhOtZVNO+qkKhlU+DAlpzrYMMOVw=";
+> +  };
+> +
+> +  vendorHash = "sha256-knNmeM/i9ltdaxmLSsfQA/gK6Uwb4Of9r9cxXKkXP5Y=";
+> +
+> +  meta = {
+> +    description = "An overengineered (because it's fun) cross-platform CLI calculator app with a rich set of features";
+
+Nit
+
+```suggestion
+    description = "Cross-platform CLI calculator app with a rich set of features";
 ```
-=========================== short test summary info ============================
-FAILED tests/text_area/test_languages.py::test_setting_builtin_language_via_attribute - ValueError: Incompatible Language version 15. Must be between 13 and 14
-FAILED tests/text_area/test_languages.py::test_setting_builtin_language_via_constructor - ValueError: Incompatible Language version 15. Must be between 13 and 14
-======= 2 failed, 2824 passed, 1 skipped, 4 xfailed, 1 warning in 22.47s =======
-```
+
+It is recommended to not start the description with an article and avoid subjective (we could argue if this is subjective) language.

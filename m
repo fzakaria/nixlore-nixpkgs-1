@@ -1,17 +1,31 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_swww_0.9.5_=E2=86=92_0.10.0?=
-Date: Tue, 27 May 2025 13:41:26 +0000
-Message-ID: <411335.c2912564241@nixpkgs.nixlore.dev>
-In-Reply-To: <411335@nixpkgs.nixlore.dev>
-References: <411335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-llms-ollama: 0.5.4 -> 0.5.6
+Date: Tue, 27 May 2025 13:41:31 +0000
+Message-ID: <411388.c2912564561@nixpkgs.nixlore.dev>
+In-Reply-To: <411388@nixpkgs.nixlore.dev>
+References: <411388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411335#issuecomment-2912564241
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411388#issuecomment-2912564561
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A workaround has been proposed in https://github.com/LGFae/swww/pull/428 (not sure if that should be applied in nixpkgs as well)
+## `nixpkgs-review` result
 
-I don't think my workaround would be good to use, I just did that as a quick fix to get the package building. For nixpkgs I was hoping we could figure out what the actual problem is here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411388`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist

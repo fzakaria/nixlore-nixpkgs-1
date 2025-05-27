@@ -1,33 +1,32 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {,nixos/}pocket-id: 0.53.0 -> 1.1.0
-Date: Tue, 27 May 2025 11:51:48 +0000
-Message-ID: <411229.c2912226728@nixpkgs.nixlore.dev>
-In-Reply-To: <411229@nixpkgs.nixlore.dev>
-References: <411229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plink: init at 2.4.6
+Date: Tue, 27 May 2025 12:00:37 +0000
+Message-ID: <411057.rc2108999458@nixpkgs.nixlore.dev>
+In-Reply-To: <411057.rc2108982138@nixpkgs.nixlore.dev>
+References: <411057@nixpkgs.nixlore.dev> <411057.rc2108982138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229#issuecomment-2912226728
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#discussion_r2108999458
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've tested basic functionality, no issues whatsoever. The [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/) mentions everything that's needed to be changed in the config, including reverse proxy configuration for those who might be running it that way.
+> diff --git a/pkgs/development/python-modules/plink/default.nix b/pkgs/development/python-modules/plink/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  dependencies = [ tkinter ];
+> +
+> +  pythonImportsCheck = [ "plink" ];
+> +
+> +  meta = {
+> +    description = "Full featured Tk-based knot and link editor";
+> +    homepage = "https://3-manifolds.github.io/PLink";
+> +    license = lib.licenses.gpl2Plus;
 
-## `nixpkgs-review` result
+The readme on github says:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> All parts of this package are released under the [GNU General Public License, version 2](http://www.gnu.org/licenses/gpl-2.0.txt) **or (at your discretion) any later version** as published by the Free Software Foundation.
 
-Command: `nixpkgs-review pr 411229`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
+And [pypi](https://pypi.org/project/plink/) lists the license as:
+> [OSI Approved :: GNU General Public License v2 or later (GPLv2+)](https://pypi.org/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+GNU+General+Public+License+v2+or+later+%28GPLv2%2B%29)

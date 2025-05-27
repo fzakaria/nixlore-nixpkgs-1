@@ -1,48 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "caffineehacker" <caffineehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applyPatches: simplify src attribute inheritance
-Date: Tue, 27 May 2025 16:00:11 +0000
-Message-ID: <409614.c2913129309@nixpkgs.nixlore.dev>
-In-Reply-To: <409614@nixpkgs.nixlore.dev>
-References: <409614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.48.1-unstable-2025-05-03 -> 0.49.0
+Date: Tue, 27 May 2025 17:12:34 +0000
+Message-ID: <409902.c2913339225@nixpkgs.nixlore.dev>
+In-Reply-To: <409902@nixpkgs.nixlore.dev>
+References: <409902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409614#issuecomment-2913129309
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409902#issuecomment-2913339225
+X-GitHub-Login: caffineehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The alternative to this PR would be to try and merge `meta` and `passthru` with `src`, and the possibilities and edge cases are endless and would obscure "buisness-logic" part of the function.
-Here are a couple of ways to deal with it at the calling site:
-
-```nix
-# if someDrv is overrideable:
-applyPatches {
-  src = someDrv.overrideAttrs (old: {
-    meta = (old.meta or {}) // {
-      homepage = "foobar";
-    };
-  });
-  postPatch = "true";
-}
-
-# if someDrv is not overrideable but still an attrset:
-applyPatches {
-  src = someDrv // {
-    meta = (someDrv.meta or {}) // {
-        homepage = "foobar";
-    };
-  };
-  postPatch = "true";
-}
-
-# if someDrv is not an attrset, i.e. a path:
-(applyPatches {
-  src = /foo/bar;
-  postPatch = "true";
-}).overrideAttrs (old: {
-  meta = (old.meta or { }) //{
-    homepage = "foobar";
-  };
-})
-```
+I have confirmed that this PR works with the current Hyprland version in nixpkgs-unstable. The previous version does not load with the current version of Hyprland so this PR fixes that problem.

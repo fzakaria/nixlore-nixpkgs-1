@@ -1,62 +1,27 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hwdata: switch to finalAttrs, remove configureFlags, add johnrtitor as maintainer
-Date: Tue, 27 May 2025 05:30:27 +0000
-Message-ID: <411297.patch.85385582b4ef@nixpkgs.nixlore.dev>
-In-Reply-To: <411297@nixpkgs.nixlore.dev>
-References: <411297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-05-22 -> 2025-05-26
+Date: Tue, 27 May 2025 05:32:48 +0000
+Message-ID: <411291.c2911154817@nixpkgs.nixlore.dev>
+In-Reply-To: <411291@nixpkgs.nixlore.dev>
+References: <411291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297/commits/85385582b4ef20dafb01f98ff9241624c90817a4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411291#issuecomment-2911154817
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/395495#pullrequestreview-2736394121
+## `nixpkgs-review` result
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit bd281eaba1e82ca8c28eee05d4ff9c9655366d92)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411291`
+Commit: `56df0bf4ce3b96e6565c79adef1b8a8914b84f83`
+
 ---
- pkgs/by-name/hw/hwdata/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
-index 087414ee6531..0f3c75650d40 100644
---- a/pkgs/by-name/hw/hwdata/package.nix
-+++ b/pkgs/by-name/hw/hwdata/package.nix
-@@ -4,26 +4,27 @@
-   fetchFromGitHub,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hwdata";
--  version = "0.395";
-+  version = "0.393";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
--    rev = "v${version}";
--    hash = "sha256-wLdJGaJVqClso75iRSpSVlobdx7Rv01YreiPsDzwjok=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-RDp5NY9VYD0gylvzYpg9BytfRdQ6dim1jJtv32yeF3k=";
-   };
- 
--  configureFlags = [ "--datadir=${placeholder "out"}/share" ];
--
-   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
- 
-   meta = {
-     homepage = "https://github.com/vcrhonek/hwdata";
-     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ pedrohlc ];
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+      pedrohlc
-+    ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+  :white_check_mark: 1 package built:
+
+- exploitdb

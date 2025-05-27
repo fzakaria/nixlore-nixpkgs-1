@@ -1,55 +1,49 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/55] python3Packages.llm-fragments-reader: init at 0.1
-Date: Tue, 27 May 2025 16:27:42 +0000
-Message-ID: <411459.patch.3d646501ff9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/55] python3Packages.llm-docs: init at 0.2.1
+Date: Tue, 27 May 2025 16:27:43 +0000
+Message-ID: <411459.patch.8d872ce25063@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/3d646501ff9c68746a85dac2413d72bbbf1c15ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459/commits/8d872ce25063db13f18278b8885c501f8f5f469b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llm-fragments-reader/default.nix          | 50 +++++++++++++++++++
+ .../python-modules/llm-docs/default.nix       | 38 +++++++++++++++++++
  .../python-modules/llm/default.nix            |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-fragments-reader/default.nix
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-docs/default.nix
 
-diff --git a/pkgs/development/python-modules/llm-fragments-reader/default.nix b/pkgs/development/python-modules/llm-fragments-reader/default.nix
+diff --git a/pkgs/development/python-modules/llm-docs/default.nix b/pkgs/development/python-modules/llm-docs/default.nix
 new file mode 100644
-index 000000000000..72aa5aaea539
+index 000000000000..8ed974571607
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-fragments-reader/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/llm-docs/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  httpx,
-+  httpx-sse,
 +  llm,
-+  llm-fragments-reader,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-httpx,
-+  writableTmpDirAsHomeHook,
++  llm-docs,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llm-fragments-reader";
-+  version = "0.1";
++  pname = "llm-docs";
++  version = "0.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "simonw";
-+    repo = "llm-fragments-reader";
++    repo = "llm-docs";
 +    tag = version;
-+    hash = "sha256-2xdvOpMGsTtnerrlGiVSHoJrM+GQ7Zgv+zn2SAwYAL4=";
++    hash = "sha256-+Ha6L2h8p/yA073MfO2Uvd6E4bKA2xAvaBWtvjqglOw=";
 +  };
 +
 +  build-system = [
@@ -57,46 +51,40 @@ index 000000000000..72aa5aaea539
 +    llm
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-httpx
-+    writableTmpDirAsHomeHook
-+  ];
++  pythonImportsCheck = [ "llm_docs" ];
 +
-+  pythonImportsCheck = [ "llm_fragments_reader" ];
-+
-+  passthru.tests = llm.mkPluginTest llm-fragments-reader;
++  passthru.tests = llm.mkPluginTest llm-docs;
 +
 +  meta = {
-+    description = "Run URLs through the Jina Reader API";
-+    homepage = "https://github.com/simonw/llm-fragments-reader";
-+    changelog = "https://github.com/simonw/llm-fragments-reader/releases/tag/${version}/CHANGELOG.md";
++    description = "Ask questions of LLM documentation using LLM";
++    homepage = "https://github.com/simonw/llm-docs";
++    changelog = "https://github.com/simonw/llm-docs/releases/tag/${version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +}
 diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 4cfc7e21ef7a..3089cdb53746 100644
+index 3089cdb53746..3724793c45d2 100644
 --- a/pkgs/development/python-modules/llm/default.nix
 +++ b/pkgs/development/python-modules/llm/default.nix
-@@ -69,6 +69,7 @@ let
+@@ -66,6 +66,7 @@ let
+       llm-cmd ? false,
+       llm-command-r ? false,
+       llm-deepseek ? false,
++      llm-docs ? false,
        llm-echo ? false,
        llm-fragments-github ? false,
        llm-fragments-pypi ? false,
-+      llm-fragments-reader ? false,
-       llm-gemini ? false,
-       llm-gguf ? false,
-       llm-grok ? false,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91a2b06a722e..eb077daabfdc 100644
+index eb077daabfdc..dfdcd352fe26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8308,6 +8308,8 @@ self: super: with self; {
+@@ -8302,6 +8302,8 @@ self: super: with self; {
  
-   llm-fragments-pypi = callPackage ../development/python-modules/llm-fragments-pypi { };
+   llm-deepseek = callPackage ../development/python-modules/llm-deepseek { };
  
-+  llm-fragments-reader = callPackage ../development/python-modules/llm-fragments-reader { };
++  llm-docs = callPackage ../development/python-modules/llm-docs { };
 +
-   llm-gemini = callPackage ../development/python-modules/llm-gemini { };
+   llm-echo = callPackage ../development/python-modules/llm-echo { };
  
-   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
+   llm-fragments-github = callPackage ../development/python-modules/llm-fragments-github { };

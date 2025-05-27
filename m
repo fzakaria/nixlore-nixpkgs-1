@@ -1,164 +1,48 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixfmt-tree: remove `tree-root-file` default
-Date: Tue, 27 May 2025 18:08:20 +0000
-Message-ID: <411478.patch.3adf18d197be@nixpkgs.nixlore.dev>
-In-Reply-To: <411478@nixpkgs.nixlore.dev>
-References: <411478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xnviewmp: 1.8.8 -> 1.9.0
+Date: Tue, 27 May 2025 18:08:41 +0000
+Message-ID: <411479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411478/commits/3adf18d197be9dcef5725f6e5b4b94c3f64134a4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411479
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't needed since treefmt 2.3.1, as it can now determine the tree
-root by asking `git`.
+Closes #411266
 
-(cherry picked from commit a371ed99e11d8afe5c144a5182af04120ed65a61)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ni/nixfmt-tree/package.nix | 112 +++++++++++++-----------
- 1 file changed, 61 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
-index 08a17f465649..8b3e262e5c33 100644
---- a/pkgs/by-name/ni/nixfmt-tree/package.nix
-+++ b/pkgs/by-name/ni/nixfmt-tree/package.nix
-@@ -4,6 +4,8 @@
-   treefmt,
-   nixfmt-rfc-style,
-   nixfmt-tree,
-+  git,
-+  writableTmpDirAsHomeHook,
- 
-   settings ? { },
-   runtimeInputs ? [ ],
-@@ -30,9 +32,6 @@ let
-         # The default is warn, which would be too annoying for people who just care about Nix
-         on-unmatched = lib.mkOptionDefault "info";
- 
--        # Assume the tree is a Git repository, will fail if it's not
--        tree-root-file = lib.mkOptionDefault ".git/index";
--
-         # NOTE: The `mkIf` condition should not be needed once `runtimePackages` is removed.
-         formatter.nixfmt = lib.mkIf (lib.any isNixfmt allRuntimeInputs) {
-           command = "nixfmt";
-@@ -102,9 +101,6 @@ treefmtWithConfig.overrideAttrs {
-           # Log level for files treefmt won't format
-           on-unmatched = "info";
- 
--          # Assume the tree is a Git repository, will fail if it's not
--          tree-root-file = ".git/index";
--
-           # Configure nixfmt for .nix files
-           formatter.nixfmt = {
-             command = "nixfmt";
-@@ -122,49 +118,63 @@ treefmtWithConfig.overrideAttrs {
-     platforms = lib.platforms.all;
-   };
- 
--  passthru.tests.simple = runCommand "nixfmt-tree-test-simple" { } ''
--    export XDG_CACHE_HOME=$(mktemp -d)
--    cat > unformatted.nix <<EOF
--    let to = "be formatted"; in to
--    EOF
--
--    cat > formatted.nix <<EOF
--    let
--      to = "be formatted";
--    in
--    to
--    EOF
--
--    mkdir -p repo
--    (
--      cd repo
--      mkdir .git dir
--      touch .git/index
--      cp ../unformatted.nix a.nix
--      cp ../unformatted.nix dir/b.nix
--
--      ${lib.getExe nixfmt-tree} dir
--      if [[ "$(<dir/b.nix)" != "$(<../formatted.nix)" ]]; then
--        echo "File dir/b.nix was not formatted properly after dir was requested to be formatted"
--        exit 1
--      elif [[ "$(<a.nix)" != "$(<../unformatted.nix)" ]]; then
--        echo "File a.nix was formatted when only dir was requested to be formatted"
--        exit 1
--      fi
--
--      (
--        cd dir
--        ${lib.getExe nixfmt-tree}
--      )
--
--      if [[ "$(<a.nix)" != "$(<../formatted.nix)" ]]; then
--        echo "File a.nix was not formatted properly after running treefmt without arguments in dir"
--        exit 1
--      fi
--    )
--
--    echo "Success!"
--
--    touch $out
--  '';
-+  passthru.tests.simple =
-+    runCommand "nixfmt-tree-test-simple"
-+      {
-+        nativeBuildInputs = [
-+          git
-+          nixfmt-tree
-+          writableTmpDirAsHomeHook
-+        ];
-+      }
-+      ''
-+        git config --global user.email "nix-builder@nixos.org"
-+        git config --global user.name "Nix Builder"
-+
-+        cat > unformatted.nix <<EOF
-+        let to = "be formatted"; in to
-+        EOF
-+
-+        cat > formatted.nix <<EOF
-+        let
-+          to = "be formatted";
-+        in
-+        to
-+        EOF
-+
-+        mkdir -p repo
-+        (
-+          cd repo
-+          mkdir dir
-+          cp ../unformatted.nix a.nix
-+          cp ../unformatted.nix dir/b.nix
-+
-+          git init
-+          git add .
-+          git commit -m "Initial commit"
-+
-+          treefmt dir
-+          if [[ "$(<dir/b.nix)" != "$(<../formatted.nix)" ]]; then
-+            echo "File dir/b.nix was not formatted properly after dir was requested to be formatted"
-+            exit 1
-+          elif [[ "$(<a.nix)" != "$(<../unformatted.nix)" ]]; then
-+            echo "File a.nix was formatted when only dir was requested to be formatted"
-+            exit 1
-+          fi
-+
-+          (
-+            cd dir
-+            treefmt
-+          )
-+
-+          if [[ "$(<a.nix)" != "$(<../formatted.nix)" ]]; then
-+            echo "File a.nix was not formatted properly after running treefmt without arguments in dir"
-+            exit 1
-+          fi
-+        )
-+
-+        echo "Success!"
-+
-+        touch $out
-+      '';
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411479
+base-commit: 5c5dade264bcd386b33c8f706329a68d94fb6f6b

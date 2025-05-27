@@ -1,15 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp3: add to release-cuda
-Date: Tue, 27 May 2025 09:08:41 +0000
-Message-ID: <411311.merged.1748336921@nixpkgs.nixlore.dev>
-In-Reply-To: <411311@nixpkgs.nixlore.dev>
-References: <411311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] raycast: 1.99.0 -> 1.99.2
+Date: Tue, 27 May 2025 09:09:23 +0000
+Message-ID: <411333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411311
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8569d931b6385db2848a178b555786e208fe144e.
+Bot-based backport to `release-25.05`, triggered by a label in #410537.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411333
+base-commit: be5ead43c4e73888c67e3e453ae4902d7ed914ca

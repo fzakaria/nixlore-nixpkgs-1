@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wcarlsen" <wcarlsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.granian: 2.2.5 -> 2.2.6
-Date: Tue, 27 May 2025 01:18:40 +0000
-Message-ID: <405123.closed.1748308720@nixpkgs.nixlore.dev>
-In-Reply-To: <405123@nixpkgs.nixlore.dev>
-References: <405123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ec2-instance-selector: init at 3.1.1
+Date: Tue, 27 May 2025 07:18:57 +0000
+Message-ID: <405319.c2911432885@nixpkgs.nixlore.dev>
+In-Reply-To: <405319@nixpkgs.nixlore.dev>
+References: <405319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405123
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405319#issuecomment-2911432885
+X-GitHub-Login: wcarlsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please let me know if I missed something here :pray:

@@ -1,40 +1,48 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell.compiler.ghc928: bootstrap from 9.0.2 bindist
-Date: Tue, 27 May 2025 13:31:44 +0000
-Message-ID: <411397.patch.8493ccf32253@nixpkgs.nixlore.dev>
-In-Reply-To: <411397@nixpkgs.nixlore.dev>
-References: <411397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.minikerberos: 0.4.4 -> 0.4.6
+Date: Tue, 27 May 2025 13:33:06 +0000
+Message-ID: <411398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411397/commits/8493ccf32253660c3ada9a39365967b9567ff4ff
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Changelog: https://github.com/skelsec/minikerberos/releases/tag/0.4.6
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 3e9aec8c5b4a..9cb088d00ad6 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -142,10 +142,14 @@ in
-       ghc90 = compiler.ghc902;
-       ghc928 = callPackage ../development/compilers/ghc/9.2.8.nix {
-         bootPkgs =
--          if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
--            bb.packages.ghc810
-+          # GHC >= 9.0 removed the armv7l bindist
-+          if stdenv.buildPlatform.isAarch32 then
-+            bb.packages.ghc8107Binary
-+          # No suitable bindists for powerpc64le
-+          else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-+            bb.packages.ghc902
-           else
--            bb.packages.ghc8107Binary;
-+            bb.packages.ghc902Binary;
-         inherit (buildPackages.python311Packages) sphinx; # a distutils issue with 3.12
-         python3 = buildPackages.python311; # so that we don't have two of them
-         # Need to use apple's patched xattr until
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411398
+base-commit: af0cc330d8bf2e9d2b1a9774715f602fb13d9b73

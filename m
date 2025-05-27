@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] storj-uplink: 1.128.4 -> 1.130.6
-Date: Tue, 27 May 2025 07:54:40 +0000
-Message-ID: <411324.patch.d494acad37d0@nixpkgs.nixlore.dev>
-In-Reply-To: <411324@nixpkgs.nixlore.dev>
-References: <411324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.23.2 -> 0.23.3
+Date: Tue, 27 May 2025 08:01:51 +0000
+Message-ID: <411316.c2911558392@nixpkgs.nixlore.dev>
+In-Reply-To: <411316@nixpkgs.nixlore.dev>
+References: <411316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411324/commits/d494acad37d085063620360962402982ad26d500
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411316#issuecomment-2911558392
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/storj-uplink/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/storj-uplink/package.nix b/pkgs/by-name/st/storj-uplink/package.nix
-index 30c770ea82a9..b1bcb44831eb 100644
---- a/pkgs/by-name/st/storj-uplink/package.nix
-+++ b/pkgs/by-name/st/storj-uplink/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "storj-uplink";
--  version = "1.128.4";
-+  version = "1.130.6";
- 
-   src = fetchFromGitHub {
-     owner = "storj";
-     repo = "storj";
-     rev = "v${version}";
--    hash = "sha256-7CH//aZ7DOXIP6A1gAZpiFO55LrLtBhvtZl/tVhYl8g=";
-+    hash = "sha256-5IFMIiDP+HmR/yc7OQjs23lO5Cw12lZBsD8oIo2CaLE=";
-   };
- 
-   subPackages = [ "cmd/uplink" ];
- 
--  vendorHash = "sha256-CTcFTEKj5s43OlrIC7lOh3Lh/6k8/Igckv0zwrdGKbE=";
-+  vendorHash = "sha256-PnRnnl3uFs889eYQbD+oNvDtJgNepNIJ90KTjnGthI8=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411316`
+Commit: `a4a69667db06da9aaddbe95136cf9b4b13a76771`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun

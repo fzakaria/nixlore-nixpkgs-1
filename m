@@ -1,32 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-apimanagement: 4.0.1 -> 5.0.0
-Date: Tue, 27 May 2025 14:35:35 +0000
-Message-ID: <411415.c2912760850@nixpkgs.nixlore.dev>
-In-Reply-To: <411415@nixpkgs.nixlore.dev>
-References: <411415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-render-docs/redirects: implement mass move of identifiers
+Date: Tue, 27 May 2025 14:35:44 +0000
+Message-ID: <411426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411415#issuecomment-2912760850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411426
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a crude first attempt at piping erronous identifiers from nrd to the redirects utility. Ideally, nrd could be more modular to simplify reusing its parsing for these purposes, but this does the trick for the time being.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411415`
+Example:
+nix-build ./nixos/release.nix -A manual.x86_64-linux 2>&1 | redirects mass-move-content "new-path.html"
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-mgmt-apimanagement
-- python312Packages.azure-mgmt-apimanagement.dist
-- python313Packages.azure-mgmt-apimanagement
-- python313Packages.azure-mgmt-apimanagement.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+GitHub: https://github.com/NixOS/nixpkgs/pull/411426
+base-commit: 6c76fd5f512e3225ecff578ded7cbe74347253cc

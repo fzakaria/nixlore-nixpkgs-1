@@ -1,33 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 2.6.0 -> 2.6.4
-Date: Tue, 27 May 2025 22:58:02 +0000
-Message-ID: <411452.c2914380901@nixpkgs.nixlore.dev>
-In-Reply-To: <411452@nixpkgs.nixlore.dev>
-References: <411452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiolifx: 1.1.4 -> 1.1.5
+Date: Tue, 27 May 2025 23:01:13 +0000
+Message-ID: <411355.r2872953246@nixpkgs.nixlore.dev>
+In-Reply-To: <411355@nixpkgs.nixlore.dev>
+References: <411355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411452#issuecomment-2914380901
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411355#pullrequestreview-2872953246
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411452`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vcv-rack
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vcv-rack
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

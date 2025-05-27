@@ -1,33 +1,17 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.44.1 -> 0.46.0
-Date: Tue, 27 May 2025 15:18:36 +0000
-Message-ID: <411431.c2912984987@nixpkgs.nixlore.dev>
-In-Reply-To: <411431@nixpkgs.nixlore.dev>
-References: <411431@nixpkgs.nixlore.dev>
+Subject: Re: nixos/console: useXkbConfig is broken
+Date: Tue, 27 May 2025 15:18:48 +0000
+Message-ID: <411374.c2912985710@nixpkgs.nixlore.dev>
+In-Reply-To: <411374@nixpkgs.nixlore.dev>
+References: <411374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411431#issuecomment-2912984987
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411374#issuecomment-2912985710
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> From your pasted code snippets, you are not using kmscon.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411431`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.fnllm
-- python312Packages.fnllm.dist
-- python312Packages.json-repair
-- python312Packages.json-repair.dist
-- python313Packages.fnllm
-- python313Packages.fnllm.dist
-- python313Packages.json-repair
-- python313Packages.json-repair.dist
+You are correct, sorry for the confusion.

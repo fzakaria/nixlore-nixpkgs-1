@@ -1,15 +1,63 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stunnel: 5.74 -> 5.75
-Date: Tue, 27 May 2025 08:55:19 +0000
-Message-ID: <411269.merged.1748336119@nixpkgs.nixlore.dev>
-In-Reply-To: <411269@nixpkgs.nixlore.dev>
-References: <411269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.23.2 -> 0.23.3
+Date: Tue, 27 May 2025 09:00:28 +0000
+Message-ID: <411316.c2911741032@nixpkgs.nixlore.dev>
+In-Reply-To: <411316@nixpkgs.nixlore.dev>
+References: <411316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411269
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411316#issuecomment-2911741032
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91992c5feeae38ba57fd91d9572c8a21f14da5a2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411316`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun

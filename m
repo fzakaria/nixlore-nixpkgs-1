@@ -1,13 +1,13 @@
-From: "dsalwasser" <dsalwasser@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
-Date: Tue, 27 May 2025 12:16:43 +0000
-Message-ID: <394871.rc2109029628@nixpkgs.nixlore.dev>
+Date: Tue, 27 May 2025 15:26:28 +0000
+Message-ID: <394871.rc2109509499@nixpkgs.nixlore.dev>
 In-Reply-To: <394871.rc2104339326@nixpkgs.nixlore.dev>
 References: <394871@nixpkgs.nixlore.dev> <394871.rc2104339326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2109029628
-X-GitHub-Login: dsalwasser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#discussion_r2109509499
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-uwdRrw79be2N1bBILeVa6q/hzx8MXUG8dcR4DU/cskw=";
 > +  };
 
-I've committed the GTest fix, but applying it requires kaminpar v3.5.1, which is the latest version available. Would it be okay if I update the kaminpar version to v3.5.1 in this PR and adjust the commit message and PR title to reflect that change?
+Most defnitely. 
+BTW, i have opened two pr in nixpkgs to add [kassert](https://github.com/NixOS/nixpkgs/pull/411250) and [kagen](https://github.com/NixOS/nixpkgs/pull/411249). Use of system kassert is as easy as gtest via find_package(kassert). If you dont mind to refine your build workflow further, you can cherry pick the commit in  [kassert](https://github.com/NixOS/nixpkgs/pull/411250) and make use of system kassert in kaminpar v3.5.2.
+I will ask @NickCao (who has the authority to merge this pr) to review this pr.

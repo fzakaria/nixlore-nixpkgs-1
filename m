@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fritzing: 1.0.4 -> 1.0.5
-Date: Mon, 26 May 2025 20:20:53 +0000
-Message-ID: <404723.c2910576853@nixpkgs.nixlore.dev>
-In-Reply-To: <404723@nixpkgs.nixlore.dev>
-References: <404723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: init mautrix-discord module
+Date: Tue, 27 May 2025 03:48:23 +0000
+Message-ID: <404871.c2911013650@nixpkgs.nixlore.dev>
+In-Reply-To: <404871@nixpkgs.nixlore.dev>
+References: <404871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404723#issuecomment-2910576853
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404871#issuecomment-2911013650
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+ah damn, I keep catching things, I haven't added a release notes for the new module. That's my bad

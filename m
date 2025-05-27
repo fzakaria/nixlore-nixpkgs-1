@@ -1,257 +1,34 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ncdu: move to by-name
-Date: Tue, 27 May 2025 12:20:31 +0000
-Message-ID: <411372.patch.005517576188@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ncdu: specify versionCheckProgramArg explicitly
+Date: Tue, 27 May 2025 12:20:32 +0000
+Message-ID: <411372.patch.ab6e46604d66@nixpkgs.nixlore.dev>
 In-Reply-To: <411372@nixpkgs.nixlore.dev>
 References: <411372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411372/commits/0055175761885d116b7805c3e4845ab52038484b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411372/commits/ab6e46604d6627c3f54791ce32a136c792719390
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/ncdu/1.nix       | 34 ++++++++++++++++++
- pkgs/by-name/nc/ncdu/package.nix | 62 ++++++++++++++++++++++++++++++++
- pkgs/tools/misc/ncdu/1.nix       | 34 ------------------
- pkgs/tools/misc/ncdu/default.nix | 62 --------------------------------
- pkgs/top-level/all-packages.nix  |  4 +--
- 5 files changed, 97 insertions(+), 99 deletions(-)
- create mode 100644 pkgs/by-name/nc/ncdu/1.nix
- create mode 100644 pkgs/by-name/nc/ncdu/package.nix
- delete mode 100644 pkgs/tools/misc/ncdu/1.nix
- delete mode 100644 pkgs/tools/misc/ncdu/default.nix
+ pkgs/by-name/nc/ncdu/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nc/ncdu/1.nix b/pkgs/by-name/nc/ncdu/1.nix
-new file mode 100644
-index 000000000000..b4f3de7afabf
---- /dev/null
-+++ b/pkgs/by-name/nc/ncdu/1.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  ncurses,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ncdu";
-+  version = "1.22";
-+
-+  src = fetchurl {
-+    url = "https://dev.yorhel.nl/download/ncdu-${finalAttrs.version}.tar.gz";
-+    sha256 = "sha256-CtbAltwE1RIFgRBHYMAbj06X1BkdbJ73llT6PGkaF2s=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ ncurses ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Disk usage analyzer with an ncurses interface";
-+    homepage = "https://dev.yorhel.nl/ncdu";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ pSub ];
-+    mainProgram = "ncdu";
-+  };
-+})
 diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-new file mode 100644
-index 000000000000..1bcecae210ba
---- /dev/null
+index 1bcecae210ba..533536a468bc 100644
+--- a/pkgs/by-name/nc/ncdu/package.nix
 +++ b/pkgs/by-name/nc/ncdu/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  ncurses,
-+  pkg-config,
-+  zig_0_14,
-+  zstd,
-+  installShellFiles,
-+  versionCheckHook,
-+  testers,
-+  pie ? stdenv.hostPlatform.isDarwin,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ncdu";
-+  version = "2.8.2";
-+
-+  src = fetchurl {
-+    url = "https://dev.yorhel.nl/download/ncdu-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Ai+nZdNaeXl6zcgMgxcH30PJo7pg0a4+bqTMG3osAT0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    zig_0_14.hook
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    ncurses
-+    zstd
-+  ];
-+
-+  zigBuildFlags = lib.optional pie "-Dpie=true";
-+
-+  postInstall = ''
-+    installManPage ncdu.1
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-+  meta = {
-+    homepage = "https://dev.yorhel.nl/ncdu";
-+    description = "Disk usage analyzer with an ncurses interface";
-+    changelog = "https://dev.yorhel.nl/ncdu/changes2";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      pSub
-+      rodrgz
-+    ];
-+    inherit (zig_0_14.meta) platforms;
-+    mainProgram = "ncdu";
-+  };
-+})
-diff --git a/pkgs/tools/misc/ncdu/1.nix b/pkgs/tools/misc/ncdu/1.nix
-deleted file mode 100644
-index b4f3de7afabf..000000000000
---- a/pkgs/tools/misc/ncdu/1.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  pkg-config,
--  ncurses,
--  versionCheckHook,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ncdu";
--  version = "1.22";
--
--  src = fetchurl {
--    url = "https://dev.yorhel.nl/download/ncdu-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-CtbAltwE1RIFgRBHYMAbj06X1BkdbJ73llT6PGkaF2s=";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ ncurses ];
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
--
--  meta = {
--    description = "Disk usage analyzer with an ncurses interface";
--    homepage = "https://dev.yorhel.nl/ncdu";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ pSub ];
--    mainProgram = "ncdu";
--  };
--})
-diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
-deleted file mode 100644
-index 1bcecae210ba..000000000000
---- a/pkgs/tools/misc/ncdu/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  ncurses,
--  pkg-config,
--  zig_0_14,
--  zstd,
--  installShellFiles,
--  versionCheckHook,
--  testers,
--  pie ? stdenv.hostPlatform.isDarwin,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ncdu";
--  version = "2.8.2";
--
--  src = fetchurl {
--    url = "https://dev.yorhel.nl/download/ncdu-${finalAttrs.version}.tar.gz";
--    hash = "sha256-Ai+nZdNaeXl6zcgMgxcH30PJo7pg0a4+bqTMG3osAT0=";
--  };
--
--  nativeBuildInputs = [
--    zig_0_14.hook
--    installShellFiles
--    pkg-config
--  ];
--
--  buildInputs = [
--    ncurses
--    zstd
--  ];
--
--  zigBuildFlags = lib.optional pie "-Dpie=true";
--
--  postInstall = ''
--    installManPage ncdu.1
--  '';
--
+@@ -38,9 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+     installManPage ncdu.1
+   '';
+ 
 -  nativeInstallCheckInputs = [
 -    versionCheckHook
 -  ];
--  doInstallCheck = true;
--
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--  };
--
--  meta = {
--    homepage = "https://dev.yorhel.nl/ncdu";
--    description = "Disk usage analyzer with an ncurses interface";
--    changelog = "https://dev.yorhel.nl/ncdu/changes2";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      pSub
--      rodrgz
--    ];
--    inherit (zig_0_14.meta) platforms;
--    mainProgram = "ncdu";
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68f275e9a295..16175bdfa430 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13539,9 +13539,7 @@ with pkgs;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
-   mythtv = libsForQt5.callPackage ../applications/video/mythtv { };
- 
--  ncdu = callPackage ../tools/misc/ncdu { };
--
--  ncdu_1 = callPackage ../tools/misc/ncdu/1.nix { };
-+  ncdu_1 = callPackage ../by-name/nc/ncdu/1.nix { };
- 
-   notepadqq = libsForQt5.callPackage ../applications/editors/notepadqq { };
- 
+   passthru.tests.version = testers.testVersion {

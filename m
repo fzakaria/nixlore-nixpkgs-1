@@ -1,39 +1,33 @@
 From: "Daniel Sampliner" <samplinerD@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] skawarePackages.execline: 2.9.6.1 -> 2.9.7.0
-Date: Tue, 27 May 2025 22:47:18 +0000
-Message-ID: <411560.patch.baf7ede76a32@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] skawarePackages.s6: 2.13.0.0 -> 2.13.2.0
+Date: Tue, 27 May 2025 22:47:19 +0000
+Message-ID: <411560.patch.6699719e9be2@nixpkgs.nixlore.dev>
 In-Reply-To: <411560@nixpkgs.nixlore.dev>
 References: <411560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411560/commits/baf7ede76a32a3e30508ca1861a82991a804eb1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411560/commits/6699719e9be25c50b130965b6f987066f7e6981c
 X-GitHub-Login: daniel-sampliner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/execline/default.nix | 4 ++--
+ pkgs/development/skaware-packages/s6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-index 6adf4a2895fe..0f7ae2d61e09 100644
---- a/pkgs/development/skaware-packages/execline/default.nix
-+++ b/pkgs/development/skaware-packages/execline/default.nix
-@@ -7,14 +7,14 @@
- }:
+diff --git a/pkgs/development/skaware-packages/s6/default.nix b/pkgs/development/skaware-packages/s6/default.nix
+index 69d6e48d88ee..0aad3ee9efec 100644
+--- a/pkgs/development/skaware-packages/s6/default.nix
++++ b/pkgs/development/skaware-packages/s6/default.nix
+@@ -7,8 +7,8 @@
  
- let
--  version = "2.9.6.1";
-+  version = "2.9.7.0";
- in
  skawarePackages.buildPackage {
-   inherit version;
+   pname = "s6";
+-  version = "2.13.0.0";
+-  sha256 = "fkb49V2Auw4gJaZNXWSa9KSsIeNIAgyqrd4wul5bSDA=";
++  version = "2.13.2.0";
++  sha256 = "sha256-xRFLgEJxa7cGkUBpMayw4nltg7Qcv7XIBo3OegL5mkU=";
  
-   pname = "execline";
-   # ATTN: also check whether there is a new manpages version
--  sha256 = "sha256-dpGdYvLeTbGsSzpZ7rPg4JtivN2a3ROuPy2tJvjw5co=";
-+  sha256 = "sha256-c8kWDvyZQHjY6lSA+RYb/Rs88LYff6q3BKsYmFF9Agc=";
- 
-   # Maintainer of manpages uses following versioning scheme: for every
-   # upstream $version he tags manpages release as ${version}.1, and,
+   manpages = skawarePackages.buildManPages {
+     pname = "s6-man-pages";

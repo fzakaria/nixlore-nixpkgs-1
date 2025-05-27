@@ -1,32 +1,34 @@
 From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] ocamlPackages.curly: patch test due to cohttp update
-Date: Tue, 27 May 2025 20:10:16 +0000
-Message-ID: <411517.patch.5f9b61da7285@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] ocamlPackages.graphql-cohttp: patch Cohttp.Response.make call
+Date: Tue, 27 May 2025 20:10:17 +0000
+Message-ID: <411517.patch.2cdac195acef@nixpkgs.nixlore.dev>
 In-Reply-To: <411517@nixpkgs.nixlore.dev>
 References: <411517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517/commits/5f9b61da7285921f05cbb0b9a014544e818bc92e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517/commits/2cdac195acef474353b26f466b173a617d2f0c1b
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/curly/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/ocaml-modules/graphql/cohttp.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
-index 3eed06357239..cffaf7514b13 100644
---- a/pkgs/development/ocaml-modules/curly/default.nix
-+++ b/pkgs/development/ocaml-modules/curly/default.nix
-@@ -41,6 +41,9 @@ buildDunePackage rec {
-   postPatch = ''
-     substituteInPlace src/curly.ml \
-       --replace "exe=\"curl\"" "exe=\"${curl}/bin/curl\""
-+    substituteInPlace test/test_curly.ml \
-+      --replace-fail "let body_header b = [\"content-length\", string_of_int (String.length b)]" \
-+                     "let body_header b = [\"connection\", \"keep-alive\"; \"content-length\", string_of_int (String.length b)]"
-   '';
+diff --git a/pkgs/development/ocaml-modules/graphql/cohttp.nix b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+index 52d2aa6d5e5f..c60745b23cd3 100644
+--- a/pkgs/development/ocaml-modules/graphql/cohttp.nix
++++ b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+@@ -36,6 +36,11 @@ buildDunePackage rec {
  
-   meta = {
+   doCheck = true;
+ 
++  postPatch = ''
++    substituteInPlace graphql-cohttp/src/graphql_websocket.ml \
++      --replace-fail "~flush:true ()" "~version:\`HTTP_1_1 ()"
++  '';
++
+   meta = graphql.meta // {
+     description = "Run GraphQL servers with “cohttp”";
+   };

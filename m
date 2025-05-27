@@ -1,40 +1,19 @@
-From: "NHAS" <NHAS@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: reverse_ssh
-Date: Sun, 25 May 2025 02:14:40 +0000
-Message-ID: <384404.c2907558996@nixpkgs.nixlore.dev>
-In-Reply-To: <384404@nixpkgs.nixlore.dev>
-References: <384404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add PAM support to SLURM
+Date: Tue, 27 May 2025 22:02:29 +0000
+Message-ID: <384285.r2872843237@nixpkgs.nixlore.dev>
+In-Reply-To: <384285@nixpkgs.nixlore.dev>
+References: <384285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384404#issuecomment-2907558996
-X-GitHub-Login: NHAS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384285#pullrequestreview-2872843237
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so its clear:
+It looks like `pam_slurm`/`pam_slurm_adopt` are primarily meant to gate SSH logins. For PAM rules that are only applicable to some PAM services, we should allow configuring the rules for each service independently.
 
-```sh
-usage:  server [options] listen_address
+To do that, you can move the new options to `pamOpts`. That will put the options under (for example) `security.pam.services.<name>.slurm`, where `<name>` is a PAM service like `login`, `sshd`, `sudo`, `passwd`, etc.
 
-Options:
-  Data
-	--datadir		Directory to search for keys, config files, and to store compile cache (defaults to working directory)
-  Authorisation
-	--insecure		Ignore authorized_controllee_keys file and allow any RSSH client to connect
-	--openproxy		Allow any ssh client to do a dynamic remote forward (-R) and effectively allowing anyone to open a port on localhost on the server
-  Network
-	--tls			Enable TLS on socket (ssh/http over TLS)
-	--tlscert		TLS certificate path
-	--tlskey		TLS key path
-	--webserver		(Depreciated) Enable webserver on the listen_address port
-	--enable-client-downloads		Enable webserver and raw TCP to download clients
-	--external_address	If the external IP and port of the RSSH server is different from the listening address, set that here
-	--timeout		Set rssh client timeout (when a client is considered disconnected) defaults, in seconds, defaults to 5, if set to 0 timeout is disabled
-  Utility
-	--fingerprint		Print fingerprint and exit. (Will generate server key if none exists)
-	--log-level		Change logging output levels (will set default log level for generated clients), [INFO,WARNING,ERROR,FATAL,DISABLED]
-	--console-label		Change console label.  (Default: catcher)
-```
-
-The `--datadir` flag for the server allows the user to point to a folder where the server expects a private key of `id_ed25519`, if it doesnt find one it'll generate one there, along with some folders for caching builds.
+If there is a use case for it, the config defaults for PAM services can be set based on a `security.pam`-level option. For example, `security.pam.services.<name>.p11Auth` defaults to `security.pam.p11.enable`.

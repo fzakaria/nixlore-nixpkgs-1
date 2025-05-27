@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] particle-cli: 3.35.10 -> 3.35.11
-Date: Tue, 27 May 2025 01:26:07 +0000
-Message-ID: <411276.patch.62b34d8ae109@nixpkgs.nixlore.dev>
-In-Reply-To: <411276@nixpkgs.nixlore.dev>
-References: <411276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-tools: 0.28.0 -> 0.29.0
+Date: Tue, 27 May 2025 01:36:03 +0000
+Message-ID: <411273.r2869333829@nixpkgs.nixlore.dev>
+In-Reply-To: <411273@nixpkgs.nixlore.dev>
+References: <411273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411276/commits/62b34d8ae10963109ed1f1d3154fd71a323a2d00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411273#pullrequestreview-2869333829
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/particle-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pa/particle-cli/package.nix b/pkgs/by-name/pa/particle-cli/package.nix
-index 451c9ee5f419..a9c92a460687 100644
---- a/pkgs/by-name/pa/particle-cli/package.nix
-+++ b/pkgs/by-name/pa/particle-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "particle-cli";
--  version = "3.35.10";
-+  version = "3.35.11";
- 
-   src = fetchFromGitHub {
-     owner = "particle-iot";
-     repo = "particle-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u1QiV8KNG5tRrSqKkoSljCvaGw5rExSVC71IQaC5hPI=";
-+    hash = "sha256-LqQAdyaNSyWDPZEZWnUT1NLbmRkuBVn4yUXgBlU5EUI=";
-   };
- 
--  npmDepsHash = "sha256-QIyq/hmZFjt2mpH61ZaCTPve8QvDTSm2Ijwa5thrKkM=";
-+  npmDepsHash = "sha256-CpDZrnOZFD42jIoyGCWiYoQgA2Bn2iwaOrSx0SdihTk=";
- 
-   buildInputs = [
-     udev
+Reviewed-by: newAM <newAM@users.noreply.github.com>

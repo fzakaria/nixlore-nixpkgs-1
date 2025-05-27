@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: unpin pydantic
-Date: Tue, 27 May 2025 23:32:03 +0000
-Message-ID: <411182.c2914434086@nixpkgs.nixlore.dev>
-In-Reply-To: <411182@nixpkgs.nixlore.dev>
-References: <411182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: add rocksdb to passthru; add direct_tls build feature
+Date: Tue, 27 May 2025 23:56:08 +0000
+Message-ID: <411161.c2914464300@nixpkgs.nixlore.dev>
+In-Reply-To: <411161@nixpkgs.nixlore.dev>
+References: <411161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411182#issuecomment-2914434086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411161#issuecomment-2914464300
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411568
+Sure, done!
+I've built and ran the tests, everything passed. Edited PR title/description accordingly.

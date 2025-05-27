@@ -1,24 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tropf" <tropf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 12.0.1 -> 12.1.1
-Date: Tue, 27 May 2025 12:37:06 +0000
-Message-ID: <411159.c2912357309@nixpkgs.nixlore.dev>
-In-Reply-To: <411159@nixpkgs.nixlore.dev>
-References: <411159@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: drawio
+Date: Tue, 27 May 2025 12:39:39 +0000
+Message-ID: <411137.c2912369342@nixpkgs.nixlore.dev>
+In-Reply-To: <411137@nixpkgs.nixlore.dev>
+References: <411137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411159#issuecomment-2912357309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411137#issuecomment-2912369342
+X-GitHub-Login: tropf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build:
-```
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mitmproxy-12.1.1-py3-none-any.whl
-  - tornado<=6.5.0,>=6.5.0 not satisfied by version 6.4.2
-error: builder for '/nix/store/682w0cz91dmdgzzy6s91cxywk95vna9b-python3.12-mitmproxy-12.1.1.drv' failed with exit code 1;
-```
-We can probably just relax the dependency as there was no actual code change in the bump https://github.com/mitmproxy/mitmproxy/commit/c718ce02be71be1c38223cbb9b7475df14e49aa1
+Hi,
+
+thanks for looking in to this.
+
+> Sadly I can't reproduce the issue on my computer, so it will be harder for me to be of any help.
+That makes me somewhat worried that my nix install/nix store might be broken in some way, although it looks fine to me.
+
+I can confirm that your branch `github:darkonion0/nixpkgs/drawio-fix` works on my machine.
+So I guess that fixed it, thanks again

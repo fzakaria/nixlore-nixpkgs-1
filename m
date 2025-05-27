@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hwdata: 0.393 -> 0.395
-Date: Tue, 27 May 2025 05:30:26 +0000
-Message-ID: <411297.patch.9e72e1575702@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hwdata: switch to finalAttrs, remove configureFlags, add johnrtitor as maintainer
+Date: Tue, 27 May 2025 05:30:27 +0000
+Message-ID: <411297.patch.85385582b4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <411297@nixpkgs.nixlore.dev>
 References: <411297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297/commits/9e72e157570238c482e57794bf6bac23bec3a756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411297/commits/85385582b4ef20dafb01f98ff9241624c90817a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5080cff972d9d0681b976405e3dd1c498fa4907)
+https://github.com/NixOS/nixpkgs/pull/395495#pullrequestreview-2736394121
+
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit bd281eaba1e82ca8c28eee05d4ff9c9655366d92)
 ---
- pkgs/by-name/hw/hwdata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hw/hwdata/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
-index 6edf714d2919..087414ee6531 100644
+index 087414ee6531..0f3c75650d40 100644
 --- a/pkgs/by-name/hw/hwdata/package.nix
 +++ b/pkgs/by-name/hw/hwdata/package.nix
-@@ -6,13 +6,13 @@
+@@ -4,26 +4,27 @@
+   fetchFromGitHub,
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "hwdata";
--  version = "0.393";
-+  version = "0.395";
+-  version = "0.395";
++  version = "0.393";
  
    src = fetchFromGitHub {
      owner = "vcrhonek";
      repo = "hwdata";
-     rev = "v${version}";
--    hash = "sha256-RDp5NY9VYD0gylvzYpg9BytfRdQ6dim1jJtv32yeF3k=";
-+    hash = "sha256-wLdJGaJVqClso75iRSpSVlobdx7Rv01YreiPsDzwjok=";
+-    rev = "v${version}";
+-    hash = "sha256-wLdJGaJVqClso75iRSpSVlobdx7Rv01YreiPsDzwjok=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-RDp5NY9VYD0gylvzYpg9BytfRdQ6dim1jJtv32yeF3k=";
    };
  
-   configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+-  configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+-
+   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+ 
+   meta = {
+     homepage = "https://github.com/vcrhonek/hwdata";
+     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ pedrohlc ];
++    maintainers = with lib.maintainers; [
++      johnrtitor
++      pedrohlc
++    ];
+     platforms = lib.platforms.all;
+   };
+-}
++})

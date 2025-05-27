@@ -1,42 +1,20 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f2: 2.1.1 -> 2.1.2
-Date: Tue, 27 May 2025 09:00:36 +0000
-Message-ID: <411330.patch.6b014c17a8fd@nixpkgs.nixlore.dev>
-In-Reply-To: <411330@nixpkgs.nixlore.dev>
-References: <411330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] shadps4: 0.7.0 -> 0.9.0
+Date: Tue, 27 May 2025 09:00:59 +0000
+Message-ID: <411331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411330/commits/6b014c17a8fd01c306e7ecc08b5f5f47ea24b8eb
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f2/f2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #402418.
 
-diff --git a/pkgs/by-name/f2/f2/package.nix b/pkgs/by-name/f2/f2/package.nix
-index 52942fe78fd3..b152d9ad0e46 100644
---- a/pkgs/by-name/f2/f2/package.nix
-+++ b/pkgs/by-name/f2/f2/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "f2";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "ayoisaiah";
-     repo = "f2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hl4giLTQtqJiPseiTzWPtksEYlyQpE1UOC7JMUF9v4Y=";
-+    hash = "sha256-Roectcq8jMtw9bFnojJBq4+8dG7V4AGxclfqVSTdl4A=";
-   };
- 
--  vendorHash = "sha256-xeylGT32bGMJjGdpQQH8DBpqxtvMxpqSEsLPbeoUzl4=";
-+  vendorHash = "sha256-i6hgLj1zu8D0mrO0f+SZ4wAkmMKIPtzOKpu9zMAEML0=";
- 
-   ldflags = [
-     "-s"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411331
+base-commit: be5ead43c4e73888c67e3e453ae4902d7ed914ca

@@ -1,106 +1,48 @@
-From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: use lm_sensors only on Linux in postFixup step
-Date: Tue, 27 May 2025 06:59:15 +0000
-Message-ID: <411313.patch.cb731c653dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <411313@nixpkgs.nixlore.dev>
-References: <411313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-k8s-crd: init at 2025-05-26
+Date: Tue, 27 May 2025 07:01:33 +0000
+Message-ID: <411314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411313/commits/cb731c653dc6792742a92923a52d6cf2f8591b40
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411314
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Adds the neovim plugin nvim-k8s-crd by anasinnyk
 
-       … while evaluating derivation 'darwin-system-25.05.2456ff5'
-         whose name attribute is located at /nix/store/ci0w02z7bzdvy889jac8g45xkv3lx9i0-source/pkgs/stdenv/generic/make-derivation.nix:480:13
+## Things done
 
-       … while evaluating attribute 'activationScript' of derivation 'darwin-system-25.05.2456ff5'
-         at /nix/store/xjlh0pvwqz7qbhkv7y40a508ps8r0ffv-source/modules/system/default.nix:97:7:
-           96|
-           97|       activationScript = cfg.activationScripts.script.text;
-             |       ^
-           98|
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating the option `system.activationScripts.script.text':
-
-       … while evaluating definitions from `/nix/store/xjlh0pvwqz7qbhkv7y40a508ps8r0ffv-source/modules/system/activation-scripts.nix':
-
-       … while evaluating the option `system.activationScripts.applications.text':
-
-       … while evaluating definitions from `/nix/store/xjlh0pvwqz7qbhkv7y40a508ps8r0ffv-source/modules/system/applications.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Package ‘lm-sensors-3.6.0’ in /nix/store/ci0w02z7bzdvy889jac8g45xkv3lx9i0-source/pkgs/by-name/lm/lm_sensors/package.nix:97 is not available on the requested hostPlatform:
-         hostPlatform.config = "arm64-apple-darwin"
-         package.meta.platforms = [
-           "aarch64-linux"
-           "armv5tel-linux"
-           "armv6l-linux"
-           "armv7a-linux"
-           "armv7l-linux"
-           "i686-linux"
-           "loongarch64-linux"
-           "m68k-linux"
-           "microblaze-linux"
-           "microblazeel-linux"
-           "mips-linux"
-           "mips64-linux"
-           "mips64el-linux"
-           "mipsel-linux"
-           "powerpc64-linux"
-           "powerpc64le-linux"
-           "riscv32-linux"
-           "riscv64-linux"
-           "s390-linux"
-           "s390x-linux"
-           "x86_64-linux"
-         ]
-         package.meta.badPlatforms = [ ]
-       , refusing to evaluate.
-
-       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnsupportedSystem = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnsupportedSystem = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
 ---
- pkgs/tools/system/netdata/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 1c298715b44a..9eaa89fb2307 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -239,7 +239,9 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${lib.makeBinPath [ openssl ]}
-     wrapProgram $out/libexec/netdata/plugins.d/cgroup-network-helper.sh --prefix PATH : ${lib.makeBinPath [ bash ]}
-     wrapProgram $out/bin/netdatacli --set NETDATA_PIPENAME /run/netdata/ipc
--    substituteInPlace $out/lib/netdata/conf.d/go.d/sensors.conf --replace-fail '/usr/bin/sensors' '${lm_sensors}/bin/sensors'
-+    ${lib.optionalString (stdenv.hostPlatform.isLinux) ''
-+      substituteInPlace $out/lib/netdata/conf.d/go.d/sensors.conf --replace-fail '/usr/bin/sensors' '${lm_sensors}/bin/sensors'
-+    ''}
- 
-     # Time to cleanup the output directory.
-     unlink $out/sbin
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411314
+base-commit: 17e624b55d3cf542278b59b4ea18f2f71112d94e

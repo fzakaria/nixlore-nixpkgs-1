@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-file-transfer: 4.4 -> 4.5
-Date: Tue, 27 May 2025 17:12:26 +0000
-Message-ID: <407241.c2913338966@nixpkgs.nixlore.dev>
-In-Reply-To: <407241@nixpkgs.nixlore.dev>
-References: <407241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickjs: 2024-01-13 -> 2025-04-26
+Date: Tue, 27 May 2025 18:10:37 +0000
+Message-ID: <407469.r2872070474@nixpkgs.nixlore.dev>
+In-Reply-To: <407469@nixpkgs.nixlore.dev>
+References: <407469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407241#issuecomment-2913338966
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407469#pullrequestreview-2872070474
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you!
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

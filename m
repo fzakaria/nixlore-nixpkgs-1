@@ -1,15 +1,15 @@
-From: "kapsikkum" <kapsikkum@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stash: fix applying passwordFile, plugins, and scrapers options and settings.stash example
-Date: Tue, 27 May 2025 08:32:29 +0000
-Message-ID: <380462.c2911653672@nixpkgs.nixlore.dev>
-In-Reply-To: <380462@nixpkgs.nixlore.dev>
-References: <380462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
+Date: Wed, 28 May 2025 19:00:01 +0000
+Message-ID: <380249.c2917326347@nixpkgs.nixlore.dev>
+In-Reply-To: <380249@nixpkgs.nixlore.dev>
+References: <380249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380462#issuecomment-2911653672
-X-GitHub-Login: kapsikkum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2917326347
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see this merged soon as this module is unusable without these fixes.
+Could you squash the fixup commits into the commits they affect? You can do this with interactive rebase and the "fix" command.

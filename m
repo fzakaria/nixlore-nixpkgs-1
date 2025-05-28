@@ -1,70 +1,52 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pahole: 1.29 -> 1.30
-Date: Wed, 28 May 2025 15:28:53 +0000
-Message-ID: <411772.patch.105a92c4ef1a@nixpkgs.nixlore.dev>
-In-Reply-To: <411772@nixpkgs.nixlore.dev>
-References: <411772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytibber: 0.31.4 -> 0.31.5
+Date: Wed, 28 May 2025 15:31:10 +0000
+Message-ID: <411773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411772/commits/105a92c4ef1a30f013cd1672488bc0e6c965d04b
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411773
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pahole 1.30 has become reproducible by default (and the reproducible option is
-now noop), so remove our patch
----
- pkgs/by-name/pa/pahole/package.nix                  |  9 ++-------
- .../pa/pahole/threading-reproducibility.patch       | 13 -------------
- 2 files changed, 2 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/by-name/pa/pahole/threading-reproducibility.patch
+Diff: https://github.com/Danielhiversen/pyTibber/compare/refs/tags/0.31.4...refs/tags/0.31.5
 
-diff --git a/pkgs/by-name/pa/pahole/package.nix b/pkgs/by-name/pa/pahole/package.nix
-index b75d39b34f57..f1c97c12cdad 100644
---- a/pkgs/by-name/pa/pahole/package.nix
-+++ b/pkgs/by-name/pa/pahole/package.nix
-@@ -14,10 +14,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pahole";
--  version = "1.29";
-+  version = "1.30";
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-${version}.tar.gz";
--    hash = "sha256-ke7WIIz0ZURw3Pgmt7WNL9WPbcv5B998Rflw/8/JQ8U=";
-+    hash = "sha256-JF4KnI05uOlPuunJuetX/fX3ZRT6TDXdjCNG9/ufkgI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,11 +35,6 @@ stdenv.mkDerivation rec {
-       musl-obstack
-     ];
- 
--  patches = [
--    # https://github.com/acmel/dwarves/pull/51 / https://lkml.kernel.org/r/20240626032253.3406460-1-asmadeus@codewreck.org
--    ./threading-reproducibility.patch
--  ];
--
-   # Put libraries in "lib" subdirectory, not top level of $out
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-diff --git a/pkgs/by-name/pa/pahole/threading-reproducibility.patch b/pkgs/by-name/pa/pahole/threading-reproducibility.patch
-deleted file mode 100644
-index 0cc9a6154407..000000000000
---- a/pkgs/by-name/pa/pahole/threading-reproducibility.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
----- a/pahole.c
--+++ b/pahole.c
--@@ -3705,6 +3705,10 @@ int main(int argc, char *argv[])
-- 		goto out;
-- 	}
-- 
--+	/* This being set means whoever called us tries to do a reproducible build */
--+	if (getenv("SOURCE_DATE_EPOCH"))
--+		conf_load.reproducible_build = true;
--+
-- 	if (show_running_kernel_vmlinux) {
-- 		const char *vmlinux = vmlinux_path__find_running_kernel();
-- 
+Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.31.5
+
+closes https://github.com/NixOS/nixpkgs/pull/411417
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411773
+base-commit: 03fe3a833814991d41027c2757f5280ebd7deb7c

@@ -1,48 +1,130 @@
-From: "jennifgcrl" <jennifgcrl@users.noreply.github.com>
+From: "Jennifer Zhou" <jennifer@jezh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nebius: init at 0.12.64
-Date: Wed, 28 May 2025 03:50:12 +0000
-Message-ID: <411625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nebius: init at 0.12.64
+Date: Wed, 28 May 2025 03:50:13 +0000
+Message-ID: <411625.patch.6cefe36cee3f@nixpkgs.nixlore.dev>
+In-Reply-To: <411625@nixpkgs.nixlore.dev>
+References: <411625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411625/commits/6cefe36cee3f6eb9aa84cb060fee83706c94db2d
 X-GitHub-Login: jennifgcrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Command line interface for Nebius cloud platform.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/nebius/package.nix | 89 ++++++++++++++++++++++++++++++
+ pkgs/by-name/ne/nebius/update.sh   |  7 +++
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nebius/package.nix
+ create mode 100755 pkgs/by-name/ne/nebius/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411625
-base-commit: 71a005771bb60cf8b3266f8f9dfa98e16c0d6150
+diff --git a/pkgs/by-name/ne/nebius/package.nix b/pkgs/by-name/ne/nebius/package.nix
+new file mode 100644
+index 000000000000..8c96a1007bf5
+--- /dev/null
++++ b/pkgs/by-name/ne/nebius/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  makeBinaryWrapper,
++  installShellFiles,
++  buildPackages,
++  withShellCompletions ? stdenv.hostPlatform.emulatorAvailable buildPackages,
++  # tests
++  testers,
++}:
++let
++  version = "0.12.64";
++
++  sources = {
++    x86_64-linux = {
++      url = "https://storage.eu-north1.nebius.cloud/cli/release/${version}/linux/x86_64/nebius";
++      hash = "sha256-vqubl8lmRgSecLYUJyGyJuu3i61N5OJyIVUSt2G0STk=";
++    };
++    aarch64-linux = {
++      url = "https://storage.eu-north1.nebius.cloud/cli/release/${version}/linux/arm64/nebius";
++      hash = "sha256-A3w+mt5nwkIENv0ScwwVq+n0YJoMxhuQWWdcIvAfcQ8=";
++    };
++    aarch64-darwin = {
++      url = "https://storage.eu-north1.nebius.cloud/cli/release/${version}/darwin/arm64/nebius";
++      hash = "sha256-Wtc964BjFk2rQ5CNDIGbQpvHouZzXQ7KzlbdG2ovX1k=";
++    };
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit version;
++
++  pname = "nebius";
++
++  src = fetchurl sources.${stdenv.hostPlatform.system};
++
++  dontUnpack = true;
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++  ];
++
++  emulator = lib.optionalString (
++    withShellCompletions && !stdenv.buildPlatform.canExecute stdenv.hostPlatform
++  ) (stdenv.hostPlatform.emulator buildPackages);
++
++  installPhase =
++    ''
++      runHook preInstall
++      mkdir -p -- "$out/bin"
++      cp -- "$src" "$out/bin/nebius"
++      chmod +x -- "$out/bin/nebius"
++    ''
++    + lib.optionalString withShellCompletions ''
++      for shell in bash zsh; do
++        ''${emulator:+"$emulator"} "$out/bin/nebius" completion $shell >nebius.$shell
++        installShellCompletion nebius.$shell
++      done
++    ''
++    + ''
++      runHook postInstall
++    '';
++
++  passthru = {
++    updateScript = ./update.sh;
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "nebius version";
++    };
++  };
++
++  meta = {
++    description = "Command line interface for Nebius cloud platform";
++    homepage = "https://nebius.com/";
++    changelog = "https://docs.nebius.com/cli/release-notes";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ jennifgcrl ];
++    platforms = [
++      "aarch64-darwin"
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    mainProgram = "nebius";
++  };
++})
+diff --git a/pkgs/by-name/ne/nebius/update.sh b/pkgs/by-name/ne/nebius/update.sh
+new file mode 100755
+index 000000000000..43d86a4431c0
+--- /dev/null
++++ b/pkgs/by-name/ne/nebius/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell --pure -i bash -p bash curl jq nix-update cacert git
++set -euo pipefail
++
++new_version="$(curl -s "https://storage.eu-north1.nebius.cloud/cli/release/stable")"
++nix-update nebius --version "$new_version"
++

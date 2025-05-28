@@ -1,31 +1,16 @@
-From: "ActuallyRuben" <ruben@actuallyruben.nl>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mongodb: fix initialScript when no initialRootPasswordFile is set
-Date: Wed, 28 May 2025 21:30:59 +0000
-Message-ID: <411901.patch.3400dbdfcd23@nixpkgs.nixlore.dev>
-In-Reply-To: <411901@nixpkgs.nixlore.dev>
-References: <411901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librewolf-unwrapped: 138.0.4-1 -> 139.0-1, adopt
+Date: Wed, 28 May 2025 21:31:49 +0000
+Message-ID: <411847.c2917665696@nixpkgs.nixlore.dev>
+In-Reply-To: <411847@nixpkgs.nixlore.dev>
+References: <411847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411901/commits/3400dbdfcd2320dfc33b149f764bf079e8d229e7
-X-GitHub-Login: ActuallyRuben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411847#issuecomment-2917665696
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mongodb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
-index 129b679d73f8..1eba6fdc60af 100644
---- a/nixos/modules/services/databases/mongodb.nix
-+++ b/nixos/modules/services/databases/mongodb.nix
-@@ -199,7 +199,7 @@ in
-       postStart = ''
-         if test -e "${cfg.dbpath}/.first_startup"; then
-           ${lib.optionalString (cfg.initialScript != null) ''
--            initialRootPassword=$(<${cfg.initialRootPasswordFile})
-+            ${lib.optionalString (cfg.enableAuth) "initialRootPassword=$(<${cfg.initialRootPasswordFile})"}
-             ${mongoshExe} ${lib.optionalString (cfg.enableAuth) "-u root -p $initialRootPassword"} admin "${cfg.initialScript}"
-           ''}
-           rm -f "${cfg.dbpath}/.first_startup"
+![image](https://github.com/user-attachments/assets/26d8311a-5334-40c0-8976-688f5f0ed01d)
+working as expected

@@ -1,15 +1,17 @@
-From: "Cronos6096" <Cronos6096@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `linuxKernel.packages.linux_6_15.nvidia_x11_latest_open`
-Date: Wed, 28 May 2025 18:21:53 +0000
-Message-ID: <411829.c2917224015@nixpkgs.nixlore.dev>
-In-Reply-To: <411829@nixpkgs.nixlore.dev>
-References: <411829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: patch CVE-2025-4947 and CVE-2025-5025 for WolfSSL backend
+Date: Wed, 28 May 2025 18:22:53 +0000
+Message-ID: <411667.r2876033230@nixpkgs.nixlore.dev>
+In-Reply-To: <411667@nixpkgs.nixlore.dev>
+References: <411667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411829#issuecomment-2917224015
-X-GitHub-Login: Cronos6096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411667#pullrequestreview-2876033230
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build also fails for production and beta drivers
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

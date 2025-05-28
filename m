@@ -1,67 +1,115 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.openafs: Patch for Linux kernel 6.15
-Date: Wed, 28 May 2025 03:15:40 +0000
-Message-ID: <411616.patch.7baf712d9862@nixpkgs.nixlore.dev>
-In-Reply-To: <411616@nixpkgs.nixlore.dev>
-References: <411616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.commitizen: 4.7.1 -> 4.8.2
+Date: Wed, 28 May 2025 03:22:05 +0000
+Message-ID: <411603.c2914772707@nixpkgs.nixlore.dev>
+In-Reply-To: <411603@nixpkgs.nixlore.dev>
+References: <411603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411616/commits/7baf712d9862e46454abba2ba391d592cac1928e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411603#issuecomment-2914772707
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 9ecb156898854647eda171d499401f1f6e27167f)
----
- pkgs/servers/openafs/1.8/module.nix | 36 +++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 2ca0e2b9ca51..5e3c9010ed55 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -40,6 +40,42 @@ stdenv.mkDerivation {
-       decode = "base64 -d";
-       hash = "sha256-08jedwZ1KX1RSs8y9sh7BUvv5xK9tlzZ6uBOR4kS0Jo=";
-     })
-+    # Linux: Add required MODULE_DESCRIPTION
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16372/revisions/39189eba45542376e668636bd79a93ae6a8a7cd2/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-j5ckKQvybEvmlnFs5jX8g8Dfw37LYWGnfsl4hnZ3+A4=";
-+    })
-+    # linux: inode_ops mkdir returns struct dentry *
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16373/revisions/769847e205d5908a0c430f7bcfbd2f48e19f8bf8/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-znv5gunyPnJgi4SRFERJudtYFqiS+AVYDWfvr52Ku3s=";
-+    })
-+    # Linux: Use __filemap_get_folio()
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16374/revisions/f187add554da9e9c52752edbfa98f486f683cf25/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-+ay87ThSn6QyPZcN0+oE01Wqbxmz0Z1KXYwocQCvYLg=";
-+    })
-+    # Linux: Use folio_wait_locked()
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16375/revisions/87a93f6488585553d833e1397e7f0dae0545cb7e/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-MOVX2LFe8OBnvsQ2UdLvwKrwztOmnu1rdIou4CF+EBs=";
-+    })
-+    # cf: Introduce AC_CHECK_LINUX_SYMBOL
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16376/revisions/bab5968d7f4639d4a0cbe81aaa3e9716dda00632/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-d6DZqDTW1uEKSB5PsomS4ix9fYYQzdQVmDATKl6n7x4=";
-+    })
-+    # cf: check for dentry flag macros/enums
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16377/revisions/f791d8ca4804486c656bc7c221076480df39b465/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-7B0VJE3FeSQU1ElvXI5zXCPq1JRLAycyhqIQuDdR7xE=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 411603`
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/15290534549
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-411603-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/d2jz1x2nklnm6230nk333j2nfznnjvr6-python3.12-commitizen-4.8.2 \
+  /nix/store/xhp9bcwbap641i7ah1cw8q6w0grkj51m-python3.12-commitizen-4.8.2-dist \
+  /nix/store/s6mais17lqv8vpg5faji092x6573l14k-python3.13-commitizen-4.8.2 \
+  /nix/store/ji2lzr8wcaigq06av001aljbvnw77r1k-python3.13-commitizen-4.8.2-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-411603-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/81jzmik6gdix48zdjzh0030r5fgxdmvd-python3.12-commitizen-4.8.2 \
+  /nix/store/15rmgbzn6hnzr6yqlssdrijwaar7id7k-python3.12-commitizen-4.8.2-dist \
+  /nix/store/jwr9z69mcipqfar0vbyh36d8g7vnajnp-python3.13-commitizen-4.8.2 \
+  /nix/store/kawsmkwlylh3znjph8j2qr6mqwj1f1m1-python3.13-commitizen-4.8.2-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-411603-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/56crqh663xjp8jdmvb3fiffam87w2zwm-python3.12-commitizen-4.8.2 \
+  /nix/store/gpm9h6yaip0w4icchi4d8f390fcd035g-python3.12-commitizen-4.8.2-dist \
+  /nix/store/vvcybml396zwmi38w724ihx9nj20ll3j-python3.13-commitizen-4.8.2 \
+  /nix/store/wgkhkm41y35z9571lpzmlqzyy2d46g83-python3.13-commitizen-4.8.2-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-411603-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/nkfpy2ayhbh8bznyqhw37g3czaw6n28a-python3.12-commitizen-4.8.2 \
+  /nix/store/dff88027m5rrkafycd5diw2x6pny2cay-python3.12-commitizen-4.8.2-dist \
+  /nix/store/rabraqzspb0ahbw5zf74y9blqn68mydb-python3.13-commitizen-4.8.2 \
+  /nix/store/wdn0wk9d9fkkb1lxdwn10lxm18139vc4-python3.13-commitizen-4.8.2-dist
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- commitizen (python312Packages.commitizen)
+- commitizen.dist (python312Packages.commitizen.dist)
+- python313Packages.commitizen
+- python313Packages.commitizen.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- commitizen (python312Packages.commitizen)
+- commitizen.dist (python312Packages.commitizen.dist)
+- python313Packages.commitizen
+- python313Packages.commitizen.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- commitizen (python312Packages.commitizen)
+- commitizen.dist (python312Packages.commitizen.dist)
+- python313Packages.commitizen
+- python313Packages.commitizen.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- commitizen (python312Packages.commitizen)
+- commitizen.dist (python312Packages.commitizen.dist)
+- python313Packages.commitizen
+- python313Packages.commitizen.dist

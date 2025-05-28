@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.buildPackages.clippy
-Date: Wed, 28 May 2025 00:24:18 +0000
-Message-ID: <374230.c2914504868@nixpkgs.nixlore.dev>
-In-Reply-To: <374230@nixpkgs.nixlore.dev>
-References: <374230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
+Date: Wed, 28 May 2025 18:25:41 +0000
+Message-ID: <374302.c2917233232@nixpkgs.nixlore.dev>
+In-Reply-To: <374302@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374230#issuecomment-2914504868
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2917233232
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I guess I will look at building it on a linux machine to see if I can diagnose and reproduce the issue.
+CC @PerchunPak

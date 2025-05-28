@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.debugpy: Enable riscv64 platform
-Date: Wed, 28 May 2025 06:06:22 +0000
-Message-ID: <406762.reopened.1748412382@nixpkgs.nixlore.dev>
-In-Reply-To: <406762@nixpkgs.nixlore.dev>
-References: <406762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezstream: fix on darwin + clean
+Date: Wed, 28 May 2025 06:40:02 +0000
+Message-ID: <406610.c2915148656@nixpkgs.nixlore.dev>
+In-Reply-To: <406610@nixpkgs.nixlore.dev>
+References: <406610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406762
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406610#issuecomment-2915148656
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Hum, I thought I had deactivated this one :/

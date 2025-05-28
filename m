@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-cli: 2.31.0 -> 2.31.1
-Date: Wed, 28 May 2025 21:15:28 +0000
-Message-ID: <411898.patch.c19c7dc08764@nixpkgs.nixlore.dev>
-In-Reply-To: <411898@nixpkgs.nixlore.dev>
-References: <411898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
+Date: Wed, 28 May 2025 21:19:52 +0000
+Message-ID: <411870.c2917641761@nixpkgs.nixlore.dev>
+In-Reply-To: <411870@nixpkgs.nixlore.dev>
+References: <411870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411898/commits/c19c7dc08764d11d0e9cd661d6167e0a09bb6766
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870#issuecomment-2917641761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/_1/_1password-cli/package.nix b/pkgs/by-name/_1/_1password-cli/package.nix
-index fbd1e8db8cc9..c3bfcf383d1f 100644
---- a/pkgs/by-name/_1/_1password-cli/package.nix
-+++ b/pkgs/by-name/_1/_1password-cli/package.nix
-@@ -23,13 +23,13 @@ let
-     if extension == "zip" then fetchzip args else fetchurl args;
- 
-   pname = "1password-cli";
--  version = "2.31.0";
-+  version = "2.31.1";
-   sources = rec {
--    aarch64-linux = fetch "linux_arm64" "sha256-l42h6mGqcb7Wy1ryXM0gxnt2fUUDr8+4nc9qIG0nDgc=" "zip";
--    i686-linux = fetch "linux_386" "sha256-3oxBu0SAbWNgHZxirmKXm0Mk/uRZRPX/qCfYvkANTfM=" "zip";
--    x86_64-linux = fetch "linux_amd64" "sha256-hlktdQCGMtTIbd2j9x0aHKCIoIAydDj/caKaIWJfJTI=" "zip";
-+    aarch64-linux = fetch "linux_arm64" "sha256-cFGIzB1452XVSkajHbD45Pxp8Hfu10q68nMnbE9dtzg=" "zip";
-+    i686-linux = fetch "linux_386" "sha256-EckUFVr5MQ75XW4eHCxWt9vtcqzAFHLUDlmr//pcmf8=" "zip";
-+    x86_64-linux = fetch "linux_amd64" "sha256-jPZxqaLrtBC42bGVOByKuORyl2YFicILlQDHkNuuJuc=" "zip";
-     aarch64-darwin =
--      fetch "apple_universal" "sha256-PahPWQ4HpaOvEC1zda8X1Bft+8l/0qGWSJUEcfuWlxg="
-+      fetch "apple_universal" "sha256-B71apQ2JPyyVHhavMziKNtLNs+WfCDdUEtvfwGFkE+Y="
-         "pkg";
-     x86_64-darwin = aarch64-darwin;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411870`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pulsar-client
+- python312Packages.pulsar-client.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.pulsar-client
+- python313Packages.pulsar-client.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist

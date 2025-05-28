@@ -1,51 +1,48 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] `mkDerivation`: support `__functor` functions and clean up
-Date: Wed, 28 May 2025 15:09:26 +0000
-Message-ID: <411760@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] mkDerivation: Call functor when __functor is passed
+Date: Wed, 28 May 2025 15:09:27 +0000
+Message-ID: <411760.patch.510d273b37ac@nixpkgs.nixlore.dev>
+In-Reply-To: <411760@nixpkgs.nixlore.dev>
+References: <411760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760/commits/510d273b37ac28813b752585262dd4bae6552ded
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Support `__functor` functions as argument (see commit message for details)
-  - Found in https://github.com/NixOS/nixpkgs/pull/299542
-- Clean up
-- Enable `src`/`version` override warning more broadly (see commit message no. 2 for details)
+Considering that no attribute value passed to mkDerivation was
+allowed to be a function anyway, this does not cause any changes
+for code that used the previous interpretation of __functor,
+because that could wouldn't have worked anyway.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In practice, this fixes a problem when an option value from
+`lib.types.functionTo` is passed as an argument here.
+(`functionTo` returns a `lib.setFunctionArgs` result, which is a
+__functor)
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411760
-base-commit: 077773ea4276988c2410cc99939edc00b9b484de
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 499602a94448..0b775da748f9 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -24,6 +24,7 @@ let
+     isAttrs
+     isBool
+     isDerivation
++    isFunction
+     isInt
+     isList
+     isString
+@@ -63,7 +64,7 @@ let
+   */
+   mkDerivation =
+     fnOrAttrs:
+-    if builtins.isFunction fnOrAttrs then
++    if isFunction fnOrAttrs then
+       makeDerivationExtensible fnOrAttrs
+     else
+       makeDerivationExtensibleConst fnOrAttrs;

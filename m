@@ -1,37 +1,19 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: 5.11 -> 5.12
-Date: Wed, 28 May 2025 06:44:40 +0000
-Message-ID: <411646.c2915159102@nixpkgs.nixlore.dev>
-In-Reply-To: <411646@nixpkgs.nixlore.dev>
-References: <411646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 24.0.3.1 -> 25.0.2.1
+Date: Wed, 28 May 2025 06:45:06 +0000
+Message-ID: <411585.r2873790386@nixpkgs.nixlore.dev>
+In-Reply-To: <411585@nixpkgs.nixlore.dev>
+References: <411585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411646#issuecomment-2915159102
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411585#pullrequestreview-2873790386
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/user-attachments/assets/dde3b7d2-3a6e-44c5-ab6d-49141aa95a90
 
-Command: `nixpkgs-review pr 411646`
-
-Logs: https://github.com/PhiliPdB/nixpkgs-review-gha/actions/runs/15292519862
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- photoprism
-- rawtherapee
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- photoprism
-- rawtherapee
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

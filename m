@@ -1,16 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptpad: fix broken symlink that renders cryptpad unusable
-Date: Wed, 28 May 2025 02:12:55 +0000
-Message-ID: <410514.c2914671963@nixpkgs.nixlore.dev>
-In-Reply-To: <410514@nixpkgs.nixlore.dev>
-References: <410514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
+Date: Wed, 28 May 2025 02:21:35 +0000
+Message-ID: <410533.c2914689013@nixpkgs.nixlore.dev>
+In-Reply-To: <410533@nixpkgs.nixlore.dev>
+References: <410533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410514#issuecomment-2914671963
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#issuecomment-2914689013
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grml, thanks for the heads up, this might need more than 10s depending on the machine..
-I'll try on a slower machine and bump the PR with a longer timeout for the sheets page rendering, the title changes once onlyoffice loaded but if this times out there is no way to know if it was just slow or if something prevented rendering :/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/zurich-25-05-zhf-hackathon-report/64882/1

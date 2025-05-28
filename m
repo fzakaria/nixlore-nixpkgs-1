@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LaPingvino" <LaPingvino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cucumber: 9.2.0 -> 9.2.1
-Date: Wed, 28 May 2025 00:57:03 +0000
-Message-ID: <410161.rc2110633454@nixpkgs.nixlore.dev>
-In-Reply-To: <410161.patch.779f8185acdc@nixpkgs.nixlore.dev>
-References: <410161@nixpkgs.nixlore.dev> <410161.patch.779f8185acdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt-workbench: init at 0.3.20
+Date: Wed, 28 May 2025 01:24:04 +0000
+Message-ID: <410265.c2914601851@nixpkgs.nixlore.dev>
+In-Reply-To: <410265@nixpkgs.nixlore.dev>
+References: <410265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410161#discussion_r2110633454
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410265#issuecomment-2914601851
+X-GitHub-Login: LaPingvino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cucumber/package.nix b/pkgs/by-name/cu/cucumber/package.nix
-> @@ -4,12 +4,12 @@
-> [...]
-> -bundlerApp {
-> +bundlerApp rec {
->    pname = "cucumber";
->    gemdir = ./.;
->    exes = [ "cucumber" ];
->  
-> -  passthru.updateScript = bundlerUpdateScript "cucumber";
-> +  passthru.updateScript = bundlerUpdateScript pname;
-
-please revert this change
+@ryand56 how long is that OrBorg test that we know will skip when run supposed to take? And do we otherwise wait for @Sigmanificient's review?

@@ -1,22 +1,24 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: allow to provide CSV files
-Date: Wed, 28 May 2025 13:58:09 +0000
-Message-ID: <401840.rc2111996370@nixpkgs.nixlore.dev>
-In-Reply-To: <401840.rc2111980868@nixpkgs.nixlore.dev>
-References: <401840@nixpkgs.nixlore.dev> <401840.rc2111980868@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Wed, 28 May 2025 15:06:47 +0000
+Message-ID: <401907.c2916695195@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401840#discussion_r2111996370
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2916695195
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-> @@ -98,6 +110,15 @@
->            '';
->          };
->  
-> +        suppress-nvidia-driver-assertion = lib.mkOption {
+> Update, it was NOT fixed in [#378184](https://github.com/NixOS/nixpkgs/pull/378184) after testing
+> 
+> This is because of Ozone afaik
+> 
+> Disabling Ozone for Wayland will cause resizing issues that make the browser unusable without a restart - but you will get some hardware acceleration features
+> 
+> Enabling ozone makes the browser stable again but you lose all hardware acceleration and are left with software encoding and no webGPU things for 3.js and the like.
 
-Oof! Sorry for that and thanks for catching it!
+I couldn't reproduce your issue with resizing on KDE + Brave + ozone=wayland with hardware acceleration. 
+Can you write step by step how to trigger this bug?

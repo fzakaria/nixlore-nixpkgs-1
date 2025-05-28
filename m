@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yaramod: 4.3.1 -> 4.3.2
-Date: Wed, 28 May 2025 07:12:33 +0000
-Message-ID: <411659.c2915227995@nixpkgs.nixlore.dev>
-In-Reply-To: <411659@nixpkgs.nixlore.dev>
-References: <411659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: disable memlocking when building with PAM support
+Date: Wed, 28 May 2025 07:12:47 +0000
+Message-ID: <411653.c2915228527@nixpkgs.nixlore.dev>
+In-Reply-To: <411653@nixpkgs.nixlore.dev>
+References: <411653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411659#issuecomment-2915227995
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411653#issuecomment-2915228527
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Yep I saw the patch but I preferred to wait until it lands in OpenSSH tree to be conservative.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Should we target staging? I count 714 rebuilds not including the NixOS tests that will need to rerun.
 
-Command: `nixpkgs-review pr 411659`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yaramod
-- python312Packages.yaramod.dist
-- python313Packages.yaramod
-- python313Packages.yaramod.dist
+Some OpenSSH upgrades landed directly in master so it should be fine, that's said I'm fine with rebasing against staging.

@@ -1,11 +1,11 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_cmake_3.31.6_=E2=86=92_4.0.2?=
-Date: Wed, 28 May 2025 11:53:59 +0000
-Message-ID: <411720@nixpkgs.nixlore.dev>
+Subject: keepassxc: unnecessary kio build input
+Date: Wed, 28 May 2025 11:56:33 +0000
+Message-ID: <411721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411720
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411721
+X-GitHub-Login: chopper2000uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,29 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (25.11)
 
-### Package name
+### Describe the bug
 
-cmake
+Currently the keepassxc package has a dependency on libsForQt5.kio which appears to have been added in the pull request [keepassxc: fix file picker #329419](https://github.com/NixOS/nixpkgs/pull/329419). Which also pulls in all its dependencies like kwallet, which can be a bit redundant if your using keepassxc. I assume this was to resolve a previous issue, which may now be resolved as it appears to use the configured xdg desktop portals filechooser correctly, which should be configured by your DE. Alternatively have a keepassxc-unwrapped that doesn't force these dependencies on everyone?
 
-### Upstream version
+### Steps to reproduce
 
-4.0.2
+`nix-shell -p keepassxc`
 
-### Nixpkgs version
+### Expected behaviour
 
-3.31.6
+To not install libsForQt5.kio and all its dependencies.
 
-### Changelog
+### Screenshots
 
-https://cmake.org/cmake/help/v4.0/release/4.0.html
+_No response_
+
+### Relevant log output
+
+```console
+
+```
 
 ### Additional context
 
 _No response_
 
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.29, NixOS, 25.11 (Xantusia), 25.11.20250520.2795c50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/p893dkrzm5rxvhnqh092prgi1a7dzmcy-source`
+
 ### Notify maintainers
 
-@ttuegel & @LnL7 
+@BlankParticle @sigmasquadron
 
 ---
 
@@ -45,8 +60,8 @@ _No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -57,4 +72,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/411720
+GitHub: https://github.com/NixOS/nixpkgs/issues/411721

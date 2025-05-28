@@ -1,51 +1,56 @@
-From: "bemyak" <git@bemyak.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gramps:_5.2.4_=E2=86=92_6.0.1?=
-Date: Wed, 28 May 2025 09:13:09 +0000
-Message-ID: <411683.patch.503b48575359@nixpkgs.nixlore.dev>
-In-Reply-To: <411683@nixpkgs.nixlore.dev>
-References: <411683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coeurl: support curl 8.13
+Date: Wed, 28 May 2025 09:13:20 +0000
+Message-ID: <411684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411683/commits/503b4857535936f1075d370cc2319ddf848ec7d3
-X-GitHub-Login: bemyak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411684
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gramps/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+A change in curl 8.13 made coeurl not work anymore. It would lead to errors with the message “A requested feature, protocol or option was not found built-in in this libcurl due to a build-time decision.”
 
-diff --git a/pkgs/by-name/gr/gramps/package.nix b/pkgs/by-name/gr/gramps/package.nix
-index 7972d9ec2ae3..68c1ed5a7183 100644
---- a/pkgs/by-name/gr/gramps/package.nix
-+++ b/pkgs/by-name/gr/gramps/package.nix
-@@ -26,17 +26,17 @@ let
-   inherit (python3Packages) buildPythonApplication pythonOlder;
- in
- buildPythonApplication rec {
--  version = "5.2.4";
-+  version = "6.0.1";
-   pname = "gramps";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "gramps-project";
-     repo = "gramps";
-     tag = "v${version}";
--    hash = "sha256-Jue5V4pzfd1MaZwEhkGam+MhNjaisio7byMBPgGmiFg=";
-+    hash = "sha256-EKiC7zFIAXwKXun8jixanVmBI5XyQlxBcN5rxbqdq9k=";
-   };
- 
-   patches = [
-@@ -85,6 +85,7 @@ buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3Packages; [
-     berkeleydb
-+    orjson
-     pyicu
-     pygobject3
-     pycairo
+This disables the offending lines which works around the issue.
+
+This needs to be backported to 25.05.
+
+Upstream issue: https://github.com/Nheko-Reborn/nheko/issues/1905
+
+Workaround from: https://github.com/curl/curl/discussions/17342
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411684
+base-commit: 85e361438f21f62b562d4033bfc0ac083ff7d888

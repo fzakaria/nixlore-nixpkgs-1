@@ -1,31 +1,38 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librewolf: add grimmauld to maintainers
-Date: Wed, 28 May 2025 23:42:50 +0000
-Message-ID: <411921.patch.994f07ce7b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] librewolf-unwrapped: remove patch filtering
+Date: Wed, 28 May 2025 23:42:51 +0000
+Message-ID: <411921.patch.08fe59a61266@nixpkgs.nixlore.dev>
 In-Reply-To: <411921@nixpkgs.nixlore.dev>
 References: <411921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411921/commits/994f07ce7b85732fdf2342f3a3e04d2156fba6c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411921/commits/08fe59a612664953908b014c14d879e73288bb94
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bdc6727c45cb5505ad9a714190e8105b1938d96)
+(cherry picked from commit 8f2d0aead118c0dba08616cac535fb0bcd8bd35c)
 ---
- pkgs/applications/networking/browsers/librewolf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/browsers/librewolf/librewolf.nix           | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
-index e8ca16d5a5c1..047af6d1bb6a 100644
---- a/pkgs/applications/networking/browsers/librewolf/default.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/default.nix
-@@ -32,6 +32,7 @@ in
-       squalus
-       dwrege
-       fpletz
-+      grimmauld
-     ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.buildPlatform.is32bit;
+diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+index 85dc784ae873..a87745795204 100644
+--- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
++++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+@@ -15,12 +15,8 @@ rec {
+ 
+   extraPostPatch = ''
+     while read patch_name; do
+-      if [ "$patch_name" != "patches/macos-import-vector.patch" ]; then
+-        echo "applying LibreWolf patch: $patch_name"
+-        patch -p1 < ${source}/$patch_name
+-      else
+-        echo "skipping LibreWolf patch: $patch"
+-      fi
++      echo "applying LibreWolf patch: $patch_name"
++      patch -p1 < ${source}/$patch_name
+     done <${source}/assets/patches.txt
+ 
+     cp -r ${source}/themes/browser .

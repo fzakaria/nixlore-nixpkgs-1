@@ -1,49 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyfugue: fix build
-Date: Wed, 28 May 2025 17:51:23 +0000
-Message-ID: <411819.c2917149192@nixpkgs.nixlore.dev>
-In-Reply-To: <411819@nixpkgs.nixlore.dev>
-References: <411819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: fix version in about page
+Date: Wed, 28 May 2025 17:51:37 +0000
+Message-ID: <411803.c2917149750@nixpkgs.nixlore.dev>
+In-Reply-To: <411803@nixpkgs.nixlore.dev>
+References: <411803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411819#issuecomment-2917149192
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2917149750
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> the problem with the version number is actually an upstream bug
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 411819`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15306856709
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tinyfugue
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tinyfugue
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tinyfugue
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tinyfugue
+I am not sure that it is. I ran the v2.3.0 deb that upstream publishes and the version showed correctly. I assume they inject the correct version when building, like I attempted here, but I did not find how they do that.

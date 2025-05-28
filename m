@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupyterlab-git: refactor
-Date: Wed, 28 May 2025 13:41:03 +0000
-Message-ID: <405805.merged.1748439663@nixpkgs.nixlore.dev>
-In-Reply-To: <405805@nixpkgs.nixlore.dev>
-References: <405805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbctl: 0.16 -> 0.17, adoption
+Date: Wed, 28 May 2025 15:18:50 +0000
+Message-ID: <406002.r2875520524@nixpkgs.nixlore.dev>
+In-Reply-To: <406002@nixpkgs.nixlore.dev>
+References: <406002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405805
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406002#pullrequestreview-2875520524
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6711085bb01130b5244bb91ebb8268ccec036e63.
+Changes requested.
+
+Please squash your 4 commits into 2 separate commits:
+- "Add myself (Pokeylooted) to maintainer list"
+- "sbctl: 0.16 -> 0.17, adoption" (feel free to add any other changes you made here)
+I personally recommend using interactive rebases (`git rebase -i master`) for this

@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaver: 0.15.0 -> 0.15.1
-Date: Wed, 28 May 2025 11:39:04 +0000
-Message-ID: <411565.c2915986457@nixpkgs.nixlore.dev>
-In-Reply-To: <411565@nixpkgs.nixlore.dev>
-References: <411565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.133.1 -> 1.134.0
+Date: Wed, 28 May 2025 11:39:05 +0000
+Message-ID: <411592.c2915986511@nixpkgs.nixlore.dev>
+In-Reply-To: <411592@nixpkgs.nixlore.dev>
+References: <411592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411565#issuecomment-2915986457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411592#issuecomment-2915986511
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411565`
-Commit: `b067ba0e0ae4cdbc499fede2204b07586361f364`
+Command: `nixpkgs-review pr 411592`
+Commit: `56632eb784483ae5e747a54ff5298f0f4c219d1b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- weaver
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist

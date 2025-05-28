@@ -1,27 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clang-wrapper: add special case for FreeBSD headers
-Date: Wed, 28 May 2025 23:22:29 +0000
-Message-ID: <384615.rc2112915031@nixpkgs.nixlore.dev>
-In-Reply-To: <384615.rc2112888937@nixpkgs.nixlore.dev>
-References: <384615@nixpkgs.nixlore.dev> <384615.rc2112888937@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 23:52:17 +0000
+Message-ID: <384615.merged.1748476337@nixpkgs.nixlore.dev>
+In-Reply-To: <384615@nixpkgs.nixlore.dev>
+References: <384615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384615#discussion_r2112915031
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384615
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -336,12 +336,25 @@ let
-> [...]
-> +            ''
-> +              echo "-idirafter ${lib.getLib cc}/lib/clang/${clangVersion}/include" >> $out/nix-support/cc-cflags
-> +            ''
-> +          else
-> +            ''
-> +              ln -s "${lib.getLib cc}/lib/clang/${clangVersion}/include" "$rsrc"
-> +            ''
-> +        );
-
-I suppose, though I have no stake in it going straight to master and instead opted for it to be maximally clean code.
+Merged into staging as ddf7c357d42039a03f0ba6047ad625e46c44f2a1.

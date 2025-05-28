@@ -1,48 +1,91 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Fiona Behrens" <me@kloenk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boot/kernel: allow kernel without MODULES support
-Date: Wed, 28 May 2025 16:37:03 +0000
-Message-ID: <411792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot/kernel: allow kernel without MODULES support
+Date: Wed, 28 May 2025 16:37:04 +0000
+Message-ID: <411792.patch.c8e3d7927196@nixpkgs.nixlore.dev>
+In-Reply-To: <411792@nixpkgs.nixlore.dev>
+References: <411792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411792/commits/c8e3d79271967e392116685400906d3386260f2c
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow building a systemd initrd with a kernel that does not have `CONFIG_MODULES=y` by removing the assertion and only including the modulesClosure lib if the kernel is build with modules support.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allow building a systemd initrd with a kernel that does not have
+modules support enabled (`CONFIG_MODULES=n`), by removing the
+assertion and only include the modulesClosure, kmod and support files
+if MODULES is enabled or unset in the kernel.
 ---
+ nixos/modules/system/boot/kernel.nix         |  1 -
+ nixos/modules/system/boot/systemd/initrd.nix | 23 ++++++++++----------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411792
-base-commit: 7c854b91a6aa9e9dd20232769de83f1fb533b6bd
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index b19e3ac5c787..f9a4d521e080 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -496,7 +496,6 @@ in
+         with config.lib.kernelConfig;
+         [
+           # !!! Should this really be needed?
+-          (isYes "MODULES")
+           (isYes "BINFMT_ELF")
+         ]
+         ++ (optional (randstructSeed != "") (isYes "GCC_PLUGIN_RANDSTRUCT"));
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index c2b1b1ab005c..be0b8aaefd51 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -464,9 +464,9 @@ in
+       initrdBin = [
+         pkgs.bashInteractive
+         pkgs.coreutils
+-        cfg.package.kmod
+         cfg.package
+-      ];
++      ]
++      ++ lib.optional (config.system.build.kernel.config.isYes "MODULES") cfg.package.kmod;
+       extraBin = {
+         less = "${pkgs.less}/bin/less";
+         mount = "${cfg.package.util-linux}/bin/mount";
+@@ -490,10 +490,6 @@ in
+           ${attrsToSection cfg.settings.Manager}
+         '';
+ 
+-        "/lib".source = "${config.system.build.modulesClosure}/lib";
+-
+-        "/etc/modules-load.d/nixos.conf".text = concatStringsSep "\n" config.boot.initrd.kernelModules;
+-
+         # We can use either ! or * to lock the root account in the
+         # console, but some software like OpenSSH won't even allow you
+         # to log in with an SSH key if you use ! so we use * instead
+@@ -508,11 +504,6 @@ in
+         "/bin".source = "${initrdBinEnv}/bin";
+         "/sbin".source = "${initrdBinEnv}/sbin";
+ 
+-        "/etc/sysctl.d/nixos.conf".text = "kernel.modprobe = /sbin/modprobe";
+-        "/etc/modprobe.d/systemd.conf".source = "${cfg.package}/lib/modprobe.d/systemd.conf";
+-        "/etc/modprobe.d/ubuntu.conf".source = "${pkgs.kmod-blacklist-ubuntu}/modprobe.conf";
+-        "/etc/modprobe.d/debian.conf".source = pkgs.kmod-debian-aliases;
+-
+         "/etc/os-release".source = config.boot.initrd.osRelease;
+         "/etc/initrd-release".source = config.boot.initrd.osRelease;
+ 
+@@ -522,6 +513,16 @@ in
+       }
+       // optionalAttrs (config.environment.etc ? "modprobe.d/nixos.conf") {
+         "/etc/modprobe.d/nixos.conf".source = config.environment.etc."modprobe.d/nixos.conf".source;
++      }
++      // optionalAttrs (with config.system.build.kernel.config; isSet "MODULES" -> isYes "MODULES") {
++        "/lib".source = "${config.system.build.modulesClosure}/lib";
++
++        "/etc/modules-load.d/nixos.conf".text = concatStringsSep "\n" config.boot.initrd.kernelModules;
++
++        "/etc/sysctl.d/nixos.conf".text = "kernel.modprobe = /sbin/modprobe";
++        "/etc/modprobe.d/systemd.conf".source = "${cfg.package}/lib/modprobe.d/systemd.conf";
++        "/etc/modprobe.d/ubuntu.conf".source = "${pkgs.kmod-blacklist-ubuntu}/modprobe.conf";
++        "/etc/modprobe.d/debian.conf".source = pkgs.kmod-debian-aliases;
+       };
+ 
+       storePaths = [

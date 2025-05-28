@@ -1,17 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.10.4 -> 0.10.5
-Date: Wed, 28 May 2025 14:18:31 +0000
-Message-ID: <411605.r2875304827@nixpkgs.nixlore.dev>
-In-Reply-To: <411605@nixpkgs.nixlore.dev>
-References: <411605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 138.0.1 -> 139.0
+Date: Wed, 28 May 2025 14:20:12 +0000
+Message-ID: <411686.merged.1748442012@nixpkgs.nixlore.dev>
+In-Reply-To: <411686@nixpkgs.nixlore.dev>
+References: <411686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411605#pullrequestreview-2875304827
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411686
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+Merged into master as a29970690b7205504bd151d4659c483fab173b04.

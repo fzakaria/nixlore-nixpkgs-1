@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixVersions.nix_2_29: fix loongarch64-linux build
-Date: Wed, 28 May 2025 14:27:33 +0000
-Message-ID: <411752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_29: fix loongarch64-linux build
+Date: Wed, 28 May 2025 14:27:34 +0000
+Message-ID: <411717.c2916561272@nixpkgs.nixlore.dev>
+In-Reply-To: <411717@nixpkgs.nixlore.dev>
+References: <411717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411717#issuecomment-2916561272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #411717.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411752
-base-commit: 72ded1f1c6f078b0398cec473c708d5b07b87078
+Successfully created backport PR for `release-24.11`:
+- #411752

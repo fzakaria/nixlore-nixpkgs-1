@@ -1,58 +1,47 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
-Date: Wed, 28 May 2025 21:43:25 +0000
-Message-ID: <411809.r2876513685@nixpkgs.nixlore.dev>
-In-Reply-To: <411809@nixpkgs.nixlore.dev>
-References: <411809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyghidra: init at 2.1.0
+Date: Wed, 28 May 2025 21:44:08 +0000
+Message-ID: <411904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411809#pullrequestreview-2876513685
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411904
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
+`pyhidra` has been integrated into Ghidra and is being actively developed as `pyghidra`.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411809`
-Commit: `fc0f3f0fb6355473198e4735de6e5899a3d5c125`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 23 packages built:
-
-- linuxKernel.packages.linux_5_10.new-lg4ff
-- linuxPackages_5_10_hardened.new-lg4ff (linuxKernel.packages.linux_5_10_hardened.new-lg4ff)
-- linuxKernel.packages.linux_5_15.new-lg4ff
-- linuxPackages_5_15_hardened.new-lg4ff (linuxKernel.packages.linux_5_15_hardened.new-lg4ff)
-- linuxKernel.packages.linux_5_4.new-lg4ff
-- linuxKernel.packages.linux_6_1.new-lg4ff
-- linuxPackages.new-lg4ff (linuxKernel.packages.linux_6_12.new-lg4ff)
-- linuxPackages_hardened.new-lg4ff (linuxPackages_6_12_hardened.new-lg4ff)
-- linuxKernel.packages.linux_6_13.new-lg4ff
-- linuxPackages_6_13_hardened.new-lg4ff (linuxKernel.packages.linux_6_13_hardened.new-lg4ff)
-- linuxKernel.packages.linux_6_14.new-lg4ff
-- linuxPackages_6_14_hardened.new-lg4ff (linuxKernel.packages.linux_6_14_hardened.new-lg4ff)
-- linuxPackages_latest.new-lg4ff (linuxKernel.packages.linux_6_15.new-lg4ff)
-- linuxPackages_6_1_hardened.new-lg4ff (linuxKernel.packages.linux_6_1_hardened.new-lg4ff)
-- linuxKernel.packages.linux_6_6.new-lg4ff
-- linuxPackages_6_6_hardened.new-lg4ff (linuxKernel.packages.linux_6_6_hardened.new-lg4ff)
-- linuxPackages_ham.new-lg4ff (linuxKernel.packages.linux_ham.new-lg4ff)
-- linuxPackages_latest-libre.new-lg4ff (linuxKernel.packages.linux_latest_libre.new-lg4ff)
-- linuxPackages-libre.new-lg4ff (linuxKernel.packages.linux_libre.new-lg4ff)
-- linuxPackages_lqx.new-lg4ff (linuxKernel.packages.linux_lqx.new-lg4ff)
-- linuxPackages_xanmod.new-lg4ff (linuxKernel.packages.linux_xanmod.new-lg4ff)
-- linuxPackages_xanmod_latest.new-lg4ff (linuxKernel.packages.linux_xanmod_latest.new-lg4ff, linuxPackages_xanmod_stable.new-lg4ff)
-- linuxPackages_zen.new-lg4ff (linuxKernel.packages.linux_zen.new-lg4ff)
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411904
+base-commit: 5abb39e7268cc4b24180987d1e7f1b8bf7d6fba1

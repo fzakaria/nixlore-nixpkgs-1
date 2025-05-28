@@ -1,64 +1,52 @@
-From: "Winter" <winter@winter.cafe>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/eval: don't evaluate packages marked as broken
-Date: Wed, 28 May 2025 13:53:56 +0000
-Message-ID: <411735.patch.e95e90e6eca7@nixpkgs.nixlore.dev>
-In-Reply-To: <411735@nixpkgs.nixlore.dev>
-References: <411735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.hiprt: init at 2.5.a21e075.3
+Date: Wed, 28 May 2025 13:54:04 +0000
+Message-ID: <411736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411735/commits/e95e90e6eca747e9787176ab3db234da05b5843c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411736
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We really can't expect packages that are marked as broken to evaluate,
-and *especially* not on unsupported platforms.
+## Things done
 
-For context, we were attempting to eval them *past* the broken throw
-previously, which caused fun side effects like [0].
+There's a package request (https://github.com/NixOS/nixpkgs/issues/407646) for adding hip-rt which is needed in blender-hip.
+So far I got it to compile but I don't know how to test it.
+Building with unittests fail btw, but I didn't examine it further.
 
-When we set `includeBroken = true` before, this also included unfree
-packages. Those would now be excluded, which is not what we want. Thus,
-we explicitly enable them separately.
+I don't really know much about rocm. So if anyone from @NixOS/rocm-maintainers wants to take over let me know.
 
-Commit by winterqt, message slightly reworded by wolfgangwalther.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[0]:
-https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878873137
-
-(cherry picked from commit 5240bdf3c63d7516f2bb74cd5e099f993a88ab89)
-(cherry picked from commit 02acf3f7af40ac812f55d0b85b40bec78394a970)
 ---
- ci/eval/default.nix                 | 4 +++-
- pkgs/top-level/release-outpaths.nix | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index 82f69e1c9a44..cbb77bc89bd3 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -73,7 +73,9 @@ let
-       # The number of attributes per chunk, see ./README.md for more info.
-       chunkSize,
-       checkMeta ? true,
--      includeBroken ? true,
-+
-+      # Don't try to eval packages marked as broken.
-+      includeBroken ? false,
-       # Whether to just evaluate a single chunk for quick testing
-       quickTest ? false,
-     }:
-diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index 8ca14fc95007..731c65da73e3 100644
---- a/pkgs/top-level/release-outpaths.nix
-+++ b/pkgs/top-level/release-outpaths.nix
-@@ -27,7 +27,7 @@ let
-           config = {
-             allowAliases = false;
-             allowBroken = includeBroken;
--            allowUnfree = false;
-+            allowUnfree = true;
-             allowInsecurePredicate = x: true;
-             checkMeta = checkMeta;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411736
+base-commit: fe4fd46472f3d38f9c80f39b4af61248d28a9b74

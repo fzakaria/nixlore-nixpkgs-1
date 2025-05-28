@@ -1,40 +1,20 @@
-From: "Johannes Arnold" <jarnold@b1-systems.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deja-dup: add restic support
-Date: Wed, 28 May 2025 03:27:21 +0000
-Message-ID: <411618.patch.46fb146f4b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <411618@nixpkgs.nixlore.dev>
-References: <411618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] containerd: 2.0.5 -> 2.1.0
+Date: Wed, 28 May 2025 03:28:03 +0000
+Message-ID: <411619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411618/commits/46fb146f4b3ce21ed2ddbe3fbd0f39cdefa986d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411619
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65f536eb58d4743e7468185beaa0bb2e32a81ad3)
----
- pkgs/by-name/de/deja-dup/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #408004.
 
-diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
-index 0644dbd47458..80b7a04c6fc9 100644
---- a/pkgs/by-name/de/deja-dup/package.nix
-+++ b/pkgs/by-name/de/deja-dup/package.nix
-@@ -22,6 +22,7 @@
-   json-glib,
-   duplicity,
-   rclone,
-+  restic,
-   nix-update-script,
- }:
- 
-@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     "-Dduplicity_command=${lib.getExe duplicity}"
-     "-Drclone_command=${lib.getExe rclone}"
-+    "-Denable_restic=true"
-+    "-Drestic_command=${lib.getExe restic}"
-   ];
- 
-   preFixup = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411619
+base-commit: c59c81b5f4bced8fb97a6a37d2368ba2b70bce7b

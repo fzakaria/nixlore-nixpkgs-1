@@ -1,56 +1,34 @@
-From: "Antonio" <vozaanthony@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pam: add Google Authenticator 2FA support over XRDP
-Date: Wed, 28 May 2025 17:57:46 +0000
-Message-ID: <411826.patch.f0a47fd2a321@nixpkgs.nixlore.dev>
-In-Reply-To: <411826@nixpkgs.nixlore.dev>
-References: <411826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-22
+Date: Wed, 28 May 2025 17:59:33 +0000
+Message-ID: <411623.r2875974268@nixpkgs.nixlore.dev>
+In-Reply-To: <411623@nixpkgs.nixlore.dev>
+References: <411623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411826/commits/f0a47fd2a32138305fd1a7cba84b3fc7ec33e9d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411623#pullrequestreview-2875974268
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 833118797651cc67fdd21d24af2e959c1e49276d)
----
- nixos/modules/security/pam.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index ad4e32e82561..0020ace8da5d 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -249,6 +249,23 @@ let
-               to provide Google Authenticator token to log in.
-             '';
-           };
-+          allowNullOTP = lib.mkOption {
-+            type = lib.types.bool;
-+            default = false;
-+            description = ''
-+              Whether to allow login for accounts that have no OTP set
-+              (i.e., accounts with no OTP configured or no existing
-+              {file}`~/.google_authenticator`).
-+            '';
-+          };
-+          forwardPass = lib.mkOption {
-+            type = lib.types.bool;
-+            default = false;
-+            description = ''
-+              The authentication provides a single field requiring
-+              the user's password followed by the one-time password (OTP).
-+            '';
-+          };
-         };
- 
-         otpwAuth = lib.mkOption {
-@@ -1048,6 +1065,8 @@ let
-                       modulePath = "${pkgs.google-authenticator}/lib/security/pam_google_authenticator.so";
-                       settings = {
-                         no_increment_hotp = true;
-+                        forward_pass = cfg.googleAuthenticator.forwardPass;
-+                        nullok = cfg.googleAuthenticator.allowNullOTP;
-                       };
-                     }
-                     {
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411623 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `2caff470dd7e7aa377373f2d4eaa056bfebe493e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev)
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

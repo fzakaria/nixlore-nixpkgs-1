@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kabbone" <Kabbone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri.hook: fix installation when $out already exists
-Date: Wed, 28 May 2025 03:29:57 +0000
-Message-ID: <407796.c2914783567@nixpkgs.nixlore.dev>
-In-Reply-To: <407796@nixpkgs.nixlore.dev>
-References: <407796@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mautrix-whatsapp: broken config generation
+Date: Wed, 28 May 2025 06:32:20 +0000
+Message-ID: <407670.c2915133154@nixpkgs.nixlore.dev>
+In-Reply-To: <407670@nixpkgs.nixlore.dev>
+References: <407670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407796#issuecomment-2914783567
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407670#issuecomment-2915133154
+X-GitHub-Login: Kabbone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411621
+#350448 seems to be stale

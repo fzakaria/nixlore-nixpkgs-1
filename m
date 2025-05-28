@@ -1,50 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edopro: Switch to projectignis for card image downloads
-Date: Wed, 28 May 2025 17:29:17 +0000
-Message-ID: <411814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edopro: Switch to projectignis for card image downloads
+Date: Wed, 28 May 2025 17:29:18 +0000
+Message-ID: <411814.patch.7c21bc7b9db8@nixpkgs.nixlore.dev>
+In-Reply-To: <411814@nixpkgs.nixlore.dev>
+References: <411814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814/commits/7c21bc7b9db823c1204119934ff8e6437945dc4a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was pointed out to me (via links to messages on the ygoprodeck discord) that the ygoprodeck owner is not a fan of sims using their hosted images, especially not in an automated manner.
-
-Let's honour this, and not default to their images hosting. This can still be overwritten by users who are willing to ignore the owner's wishes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was pointed out to me that the ygoprodeck owner is not a fan of sims using their hosted images,
+especially not in an automated manner.
 ---
+ pkgs/by-name/ed/edopro/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411814
-base-commit: 077773ea4276988c2410cc99939edc00b9b484de
+diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
+index a19f90aed995..0093f27fd1a7 100644
+--- a/pkgs/by-name/ed/edopro/package.nix
++++ b/pkgs/by-name/ed/edopro/package.nix
+@@ -37,11 +37,10 @@
+   zenity,
+   covers_url ? "https://pics.projectignis.org:2096/pics/cover/{}.jpg",
+   fields_url ? "https://pics.projectignis.org:2096/pics/field/{}.png",
+-  # While ygoprodeck has higher quality images, "spamming" of their api results in a ban.
+-  # Thats why this link can change since it's compiled into the program, However it will
+-  # download assets when needed so it is unlikely to get banned. Unless you search the
+-  # card list with no filters of any kind. When testing use ProjectIgnis' website instead.
+-  pics_url ? "https://images.ygoprodeck.com/images/cards/{}.jpg",
++  # While ygoprodeck has higher quality images:
++  # 1. automated downloads for sims via their API are discouraged by the owner
++  # 2. images for prerelease cards are unavailable on their service
++  pics_url ? "https://pics.projectignis.org:2096/pics/{}.jpg",
+ }:
+ let
+   archLabel =

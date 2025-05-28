@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncdu_1: 1.18.1 -> 1.22
-Date: Wed, 28 May 2025 12:52:40 +0000
-Message-ID: <404104.merged.1748436760@nixpkgs.nixlore.dev>
-In-Reply-To: <404104@nixpkgs.nixlore.dev>
-References: <404104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spicedb-zed: 0.27.0 -> 0.30.2
+Date: Wed, 28 May 2025 13:00:30 +0000
+Message-ID: <404447.merged.1748437230@nixpkgs.nixlore.dev>
+In-Reply-To: <404447@nixpkgs.nixlore.dev>
+References: <404447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404447
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 801314e28327222cfa706305f9a60a18524a42ee.
+Merged into master as 81e2ec5bbf4d085978c63df3581a42fe660e2a5f.

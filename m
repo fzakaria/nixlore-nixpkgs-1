@@ -1,15 +1,23 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw-tes3mp: add missing stl includes
-Date: Wed, 28 May 2025 00:51:36 +0000
-Message-ID: <410968.c2914541752@nixpkgs.nixlore.dev>
-In-Reply-To: <410968@nixpkgs.nixlore.dev>
-References: <410968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: Update gems to latest versions
+Date: Wed, 28 May 2025 00:53:59 +0000
+Message-ID: <410831.rc2110627253@nixpkgs.nixlore.dev>
+In-Reply-To: <410831@nixpkgs.nixlore.dev>
+References: <410831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410968#issuecomment-2914541752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410831#discussion_r2110627253
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to build now on 25.05, https://hydra.nixos.org/build/297592447, has there been some other fix merged?
+> diff --git a/pkgs/by-name/ox/oxidized/package.nix b/pkgs/by-name/ox/oxidized/package.nix
+> @@ -16,7 +16,7 @@ bundlerApp {
+>      "oxs"
+>    ];
+>  
+> -  passthru.updateScript = bundlerUpdateScript "oxidized";
+> +  passthru.updateScript = bundlerUpdateScript pname;
+
+please revert this change

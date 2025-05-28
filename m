@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rescrobbled: 0.7.1 -> 0.7.2
-Date: Wed, 28 May 2025 01:49:20 +0000
-Message-ID: <409540.merged.1748396960@nixpkgs.nixlore.dev>
-In-Reply-To: <409540@nixpkgs.nixlore.dev>
-References: <409540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmenu: 0.1.9-unstable-2025-03-01 -> 0.2.0
+Date: Wed, 28 May 2025 02:43:44 +0000
+Message-ID: <409543.r2873378296@nixpkgs.nixlore.dev>
+In-Reply-To: <409543@nixpkgs.nixlore.dev>
+References: <409543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409540
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409543#pullrequestreview-2873378296
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55fe72e1fd2f0bf5f96ae1e2a7318ca2558be062.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

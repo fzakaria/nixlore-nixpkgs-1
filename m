@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediamtx: 1.12.2 -> 1.12.3
-Date: Wed, 28 May 2025 07:56:02 +0000
-Message-ID: <411557.r2873998222@nixpkgs.nixlore.dev>
-In-Reply-To: <411557@nixpkgs.nixlore.dev>
-References: <411557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e1s: 1.0.47 -> 1.0.48
+Date: Wed, 28 May 2025 07:57:51 +0000
+Message-ID: <411590.r2874003838@nixpkgs.nixlore.dev>
+In-Reply-To: <411590@nixpkgs.nixlore.dev>
+References: <411590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411557#pullrequestreview-2873998222
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411590#pullrequestreview-2874003838
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Reviewed-by: karstx <karstx@users.noreply.github.com>

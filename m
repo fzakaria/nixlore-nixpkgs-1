@@ -1,35 +1,28 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: remove unecessary dependency
-Date: Wed, 28 May 2025 17:22:13 +0000
-Message-ID: <411811.patch.49b7ae226ced@nixpkgs.nixlore.dev>
-In-Reply-To: <411811@nixpkgs.nixlore.dev>
-References: <411811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] yazi: 25.4.8 -> 25.5.28
+Date: Wed, 28 May 2025 17:25:49 +0000
+Message-ID: <411810.c2917087008@nixpkgs.nixlore.dev>
+In-Reply-To: <411810@nixpkgs.nixlore.dev>
+References: <411810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411811/commits/49b7ae226cedb0adb403758e0c63d09762297a22
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411810#issuecomment-2917087008
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KIO no longer seems necessary for KeePassXC, so removing it should
-decrease the closure size significantly.
+## `nixpkgs-review` result
 
-Reported-by: chopper2000uk <>
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411810`
+Commit: `e6d4a7a0520736b2ef879aadc4e7cf24630bce40`
+
 ---
- pkgs/by-name/ke/keepassxc/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-index 170cc7bfe8e3..40b6dc15170f 100644
---- a/pkgs/by-name/ke/keepassxc/package.nix
-+++ b/pkgs/by-name/ke/keepassxc/package.nix
-@@ -142,7 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
-       libXi
-       libXtst
-       libargon2
--      libsForQt5.kio
-       libsForQt5.qtbase
-       libsForQt5.qtsvg
-       minizip
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

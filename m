@@ -1,38 +1,20 @@
-From: "Solomon Victorino" <git@solomonvictorino.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oqs-provider: 0.8.0 -> 0.9.0
+Subject: [PATCH 0/1] [Backport release-25.05] lock: 1.6.1 -> 1.6.2
 Date: Wed, 28 May 2025 20:00:09 +0000
-Message-ID: <411862.patch.cda4a3550cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <411862@nixpkgs.nixlore.dev>
-References: <411862@nixpkgs.nixlore.dev>
+Message-ID: <411863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411862/commits/cda4a3550cf2501d5ee0033c8c6914fcb6327dba
-X-GitHub-Login: sgvictorino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oq/oqs-provider/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #409011.
 
-diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
-index 09fd6c0444b3..9e20798b1b71 100644
---- a/pkgs/by-name/oq/oqs-provider/package.nix
-+++ b/pkgs/by-name/oq/oqs-provider/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   name = "oqs-provider";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-quantum-safe";
-     repo = "oqs-provider";
-     rev = finalAttrs.version;
--    hash = "sha256-P3UEiWYchHVQ5s3JXHOzaDaN09K62pMYjnrW/gS5x/I=";
-+    hash = "sha256-R9rau/Q+KSkr0hNxpvc3ub9eLQqS1kIONoOEw8zFUBk=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411863
+base-commit: 0ec1b79c9f7111d5df758d106bfa9aedad362ca0

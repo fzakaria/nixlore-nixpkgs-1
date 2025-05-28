@@ -1,40 +1,96 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lact: init
-Date: Wed, 28 May 2025 11:01:34 +0000
-Message-ID: <411707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lact: init
+Date: Wed, 28 May 2025 11:01:35 +0000
+Message-ID: <411707.patch.304aa966b1b5@nixpkgs.nixlore.dev>
+In-Reply-To: <411707@nixpkgs.nixlore.dev>
+References: <411707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707/commits/304aa966b1b55e71b4dee1aec3fce463f22fe399
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only basic service configuration for now, without any settings options, as those can be configured using the program itself.
+On AMD GPU, you should enable overdrive mode by using `hardware.amdgpu.overdrive.enable = true;` in your configuration.
 
-Also large PRs do take time for review. @darkylein you can make a PR extending this module later if you wish. (https://github.com/NixOS/nixpkgs/pull/338059#issuecomment-2913323086)
-
-Closes https://github.com/NixOS/nixpkgs/pull/338059
-Closes https://github.com/NixOS/nixpkgs/pull/317611
-
-## Things done
-
-- [x] Tested, as applicable:
-  - with my own configuration
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: PopeRigby <poperigby@mailbox.org>
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .../manual/release-notes/rl-2511.section.md   |  3 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/hardware/lact.nix      | 39 +++++++++++++++++++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/lact.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411707
-base-commit: 6b312e2cca63e8577795dacfb7d474dba8c4c70c
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 8ca8f4bd3f46..8ce0ca415f58 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -14,6 +14,9 @@
+ 
+ - [FileBrowser](https://filebrowser.org/), a web application for managing and sharing files. Available as [services.filebrowser](#opt-services.filebrowser.enable).
+ 
++- [LACT](https://github.com/ilya-zlobintsev/LACT), a GPU monitoring and configuration tool, can now be enabled through [services.lact.enable](#opt-services.lact.enable).
++  Note that for LACT to work properly on AMD GPU systems, you need to enable [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable).
++
+ - [SuiteNumérique Docs](https://github.com/suitenumerique/docs), a collaborative note taking, wiki and documentation web platform and alternative to Notion or Outline. Available as [services.lasuite-docs](#opt-services.lasuite-docs.enable).
+ 
+ ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 27a2c3010c0b..b618a08fc379 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -646,6 +646,7 @@
+   ./services/hardware/kanata.nix
+   ./services/hardware/keyd.nix
+   ./services/hardware/kmonad.nix
++  ./services/hardware/lact.nix
+   ./services/hardware/lcd.nix
+   ./services/hardware/libinput.nix
+   ./services/hardware/lirc.nix
+diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
+new file mode 100644
+index 000000000000..e16712338ab8
+--- /dev/null
++++ b/nixos/modules/services/hardware/lact.nix
+@@ -0,0 +1,39 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.lact;
++in
++{
++  meta.maintainers = [ lib.maintainers.johnrtitor ];
++
++  options.services.lact = {
++    enable = lib.mkEnableOption null // {
++      description = ''
++        Whether to enable LACT, a tool for monitoring, configuring and overclocking GPUs.
++
++        ::: {.note}
++        If you are on an AMD GPU, it is recommended to enable overdrive mode by using
++        `hardware.amdgpu.overdrive.enable = true;` in your configuration.
++        See [LACT wiki](https://github.com/ilya-zlobintsev/LACT/wiki/Overclocking-(AMD)) for more information.
++        :::
++      '';
++    };
++
++    package = lib.mkPackageOption pkgs "lact" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    systemd.packages = [ cfg.package ];
++
++    systemd.services.lactd = {
++      description = "LACT GPU Control Daemon";
++      wantedBy = [ "multi-user.target" ];
++    };
++  };
++}

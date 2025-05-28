@@ -1,29 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] `mkDerivation`: support `__functor` functions and clean up
-Date: Wed, 28 May 2025 15:22:28 +0000
-Message-ID: <411760.rc2112181930@nixpkgs.nixlore.dev>
-In-Reply-To: <411760.patch.1af65a4adcae@nixpkgs.nixlore.dev>
-References: <411760@nixpkgs.nixlore.dev> <411760.patch.1af65a4adcae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/mediagoblin: fix gmg argument parsing and media reprocessing
+Date: Wed, 28 May 2025 15:22:29 +0000
+Message-ID: <411751.c2916746578@nixpkgs.nixlore.dev>
+In-Reply-To: <411751@nixpkgs.nixlore.dev>
+References: <411751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760#discussion_r2112181930
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411751#issuecomment-2916746578
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -62,14 +62,7 @@ let
-> [...]
-> -    fnOrAttrs:
-> -    makeDerivationExtensible (
-> -      if isFunction fnOrAttrs then
-> -        fnOrAttrs
-> -      else
-> -        (_: fnOrAttrs)
-> -    );
-> +  mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
-
-`toFunction`'s definition is `toFunction = v: if isFunction v then v else k: v;`
-
-✅
+It's a backport of https://github.com/NixOS/nixpkgs/pull/362655 which has been open for nearly 6 months, when 24.11 was still a thing.

@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-repl: 0.3.239 -> 0.3.247
-Date: Wed, 28 May 2025 05:19:30 +0000
-Message-ID: <411639.patch.07a2ef8a4aed@nixpkgs.nixlore.dev>
-In-Reply-To: <411639@nixpkgs.nixlore.dev>
-References: <411639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.173 -> 2.178
+Date: Wed, 28 May 2025 05:20:38 +0000
+Message-ID: <411640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411639/commits/07a2ef8a4aedf3cb67b444455a5e7815fcce7946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotnet-repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #411082.
 
-diff --git a/pkgs/by-name/do/dotnet-repl/package.nix b/pkgs/by-name/do/dotnet-repl/package.nix
-index 3941b45926fa..eb9cda528b7d 100644
---- a/pkgs/by-name/do/dotnet-repl/package.nix
-+++ b/pkgs/by-name/do/dotnet-repl/package.nix
-@@ -6,15 +6,15 @@
- 
- buildDotnetGlobalTool {
-   pname = "dotnet-repl";
--  version = "0.3.239";
-+  version = "0.3.247";
- 
-   dotnet-sdk = dotnetCorePackages.sdk_9_0;
-   dotnet-runtime = dotnetCorePackages.runtime_9_0;
- 
--  nugetHash = "sha256-wn4i0zC56gxnjsgjdiMxLinmUsSROhmimu0lmBZo1hA=";
-+  nugetHash = "sha256-nD5GqLG+3VAWMy/8E9XviwJq2wKBg+BISlcB4xWtrx4=";
- 
-   meta = {
--    description = "A polyglot REPL built on .NET Interactive";
-+    description = "Polyglot REPL built on .NET Interactive";
-     homepage = "https://github.com/jonsequitur/dotnet-repl";
-     license = lib.licenses.mit;
-     mainProgram = "dotnet-repl";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411640
+base-commit: c59c81b5f4bced8fb97a6a37d2368ba2b70bce7b

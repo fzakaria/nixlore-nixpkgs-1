@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
-Date: Wed, 28 May 2025 08:15:33 +0000
-Message-ID: <410674.c2915398779@nixpkgs.nixlore.dev>
-In-Reply-To: <410674@nixpkgs.nixlore.dev>
-References: <410674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dness: init at 0.5.7
+Date: Wed, 28 May 2025 08:25:00 +0000
+Message-ID: <411007.c2915426489@nixpkgs.nixlore.dev>
+In-Reply-To: <411007@nixpkgs.nixlore.dev>
+References: <411007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#issuecomment-2915398779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411007#issuecomment-2915426489
+X-GitHub-Login: LoganBarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @siraben, are those haskell build failures on darwin in any way related to this PR?
-
-No, they are not. `uutils` does not have any downstream consumers.
+Alright, all the checks pass.  Ready for review!

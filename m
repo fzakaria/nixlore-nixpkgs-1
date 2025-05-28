@@ -1,10 +1,12 @@
-From: "leojrfs" <leojrfs@users.noreply.github.com>
+From: "Leo Soares" <leojrfs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file: add patch to fix stack overrun issue
-Date: Wed, 28 May 2025 19:20:09 +0000
-Message-ID: <411845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file: add patch to fix stack overrun issue
+Date: Wed, 28 May 2025 19:20:10 +0000
+Message-ID: <411845.patch.95b17270b98d@nixpkgs.nixlore.dev>
+In-Reply-To: <411845@nixpkgs.nixlore.dev>
+References: <411845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411845/commits/95b17270b98d5baa22dfe96f01c8a5a8895657ea
 X-GitHub-Login: leojrfs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +16,63 @@ This was fixed upstream but not yet released.
 
 Issue: https://bugs.astron.com/view.php?id=638
 Fix: https://github.com/file/file/commit/FILE5_46-7-gb3384a1f
-
-It should be considered to be backported to `25.05`, as the issue is a regression (no issue on `24.11`, `file` version `5.45`).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...4a1f-PR-579-net147-Fix-stack-overrun.patch | 31 +++++++++++++++++++
+ pkgs/tools/misc/file/default.nix              |  6 ++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/file/FILE5_46-7-gb3384a1f-PR-579-net147-Fix-stack-overrun.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411845
-base-commit: 32957298e56e084bb4374aed5903ac1ea29cc80b
+diff --git a/pkgs/tools/misc/file/FILE5_46-7-gb3384a1f-PR-579-net147-Fix-stack-overrun.patch b/pkgs/tools/misc/file/FILE5_46-7-gb3384a1f-PR-579-net147-Fix-stack-overrun.patch
+new file mode 100644
+index 000000000000..cfab0c1364f9
+--- /dev/null
++++ b/pkgs/tools/misc/file/FILE5_46-7-gb3384a1f-PR-579-net147-Fix-stack-overrun.patch
+@@ -0,0 +1,31 @@
++From b3384a1fbfa1fee99986e5750ab8e700de4f24ad Mon Sep 17 00:00:00 2001
++From: Christos Zoulas <christos@zoulas.com>
++Date: Thu, 5 Dec 2024 18:35:40 +0000
++Subject: [PATCH] PR/579: net147: Fix stack overrun.
++
++---
++ src/readelf.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/readelf.c b/src/readelf.c
++index fe4cf54138..d209d86dfb 100644
++--- a/src/readelf.c
+++++ b/src/readelf.c
++@@ -27,7 +27,7 @@
++ #include "file.h"
++ 
++ #ifndef lint
++-FILE_RCSID("@(#)$File: readelf.c,v 1.196 2024/11/11 15:49:11 christos Exp $")
+++FILE_RCSID("@(#)$File: readelf.c,v 1.197 2024/12/05 18:35:40 christos Exp $")
++ #endif
++ 
++ #ifdef BUILTIN_ELF
++@@ -1726,7 +1726,7 @@ dophn_exec(struct magic_set *ms, int clazz, int swap, int fd, off_t off,
++ 	Elf64_Phdr ph64;
++ 	const char *linking_style;
++ 	unsigned char nbuf[NBUFSIZE];
++-	char interp[128];
+++	char interp[NBUFSIZE];
++ 	ssize_t bufsize;
++ 	size_t offset, align, need = 0;
++ 	int pie = 0, dynamic = 0;
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 40becb915e1f..f486290dad5c 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -26,6 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ycx3x8VgxUMTXtxVWvYJ1WGdvvARmX6YjOQKPXXYYIg=";
+   };
+ 
++  patches = [
++    # https://github.com/file/file/commit/FILE5_46-7-gb3384a1f
++    # https://bugs.astron.com/view.php?id=638
++    ./FILE5_46-7-gb3384a1f-PR-579-net147-Fix-stack-overrun.patch
++  ];
++
+   outputs = [
+     "out"
+     "dev"

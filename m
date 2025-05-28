@@ -1,47 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zencraftr" <zencraftr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfcpu: 0.10.2 -> 0.11.0
-Date: Wed, 28 May 2025 19:53:35 +0000
-Message-ID: <411858.patch.64ddb8dc33e5@nixpkgs.nixlore.dev>
-In-Reply-To: <411858@nixpkgs.nixlore.dev>
-References: <411858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_heroku_10.6.1_=E2=86=92_10.8.0?=
+Date: Wed, 28 May 2025 19:54:47 +0000
+Message-ID: <411859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411858/commits/64ddb8dc33e5e7d8767da63372a54d9964749a0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411859
+X-GitHub-Login: zencraftr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdfcpu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pd/pdfcpu/package.nix b/pkgs/by-name/pd/pdfcpu/package.nix
-index f05af5f56ea7..800ccce43934 100644
---- a/pkgs/by-name/pd/pdfcpu/package.nix
-+++ b/pkgs/by-name/pd/pdfcpu/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "pdfcpu";
--  version = "0.10.2";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "pdfcpu";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vfU0mFfOW9K3rgVNdfN2RBiKJLbijoVMtuywsoclEgE=";
-+    hash = "sha256-HTqaFl/ug/4sdchZBD4VQiXbD1L0/DVf2efZ3BV/vx4=";
-     # Apparently upstream requires that the compiled executable will know the
-     # commit hash and the date of the commit. This information is also presented
-     # in the output of `pdfcpu version` which we use as a sanity check in the
-@@ -37,7 +37,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-27YTR/vYuNggjUIbpKs3/yEJheUXMaLZk8quGPwgNNk=";
-+  vendorHash = "sha256-5qB3zXiee4yMFpV8Ia8jICZaw+8Zpxd2Fs7DZ/DW/Jg=";
- 
-   ldflags = [
-     "-s"
+- Unstable (25.11)
+
+### Package name
+
+heroku
+
+### Upstream version
+
+10.8.0
+
+### Nixpkgs version
+
+10.6.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Currently there is a PR to port `heroku` to version 10.7.0. However, there is anew version available, which is **10.8.0**.
+
+![Image](https://github.com/user-attachments/assets/376f52a2-ffd5-4163-961c-09c39b07278d)
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/411859

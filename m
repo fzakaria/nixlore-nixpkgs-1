@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] discord-ptb: 0.0.143 -> 0.0.144
-Date: Wed, 28 May 2025 18:31:15 +0000
-Message-ID: <411834.patch.7913abb31bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] discord-canary: 0.0.678 -> 0.0.687
+Date: Wed, 28 May 2025 18:31:16 +0000
+Message-ID: <411834.patch.2c6d1cb741ef@nixpkgs.nixlore.dev>
 In-Reply-To: <411834@nixpkgs.nixlore.dev>
 References: <411834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411834/commits/7913abb31bd9870fe464ac7e3eb9c9509c6a75be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411834/commits/2c6d1cb741ef1ac35348f9139079e8188c44fe2c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 5c98668d49f8..e22de3c345b7 100644
+index e22de3c345b7..1c93b280d85d 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-     if stdenv.hostPlatform.isLinux then
+@@ -11,7 +11,7 @@ let
        {
          stable = "0.0.95";
--        ptb = "0.0.143";
-+        ptb = "0.0.144";
-         canary = "0.0.678";
+         ptb = "0.0.144";
+-        canary = "0.0.678";
++        canary = "0.0.687";
          development = "0.0.75";
        }
-@@ -30,7 +30,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-Ki6+o+8/yQjc6kxKS7Re2gBbpfMi3m02L69muqsNm04=";
-+        hash = "sha256-URTBQ2YzkC8p7524RqR1OCqI3WkvtsClvd91RIWEQqU=";
+     else
+@@ -34,7 +34,7 @@ let
        };
        canary = fetchurl {
          url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-Z+pTuR5xZfbmucdx9aBti5diNp5oCpP1mu60mq7oPB8=";
++        hash = "sha256-OaDN+Qklxieo9xlP8qVeCwWzPBe6bLXoFUkMOFCoqPg=";
+       };
+       development = fetchurl {
+         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";

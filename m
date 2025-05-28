@@ -1,15 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.11.0 -> 2.11.1
-Date: Wed, 28 May 2025 12:50:05 +0000
-Message-ID: <411157.merged.1748436605@nixpkgs.nixlore.dev>
-In-Reply-To: <411157@nixpkgs.nixlore.dev>
-References: <411157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plink: init at 2.4.6
+Date: Wed, 28 May 2025 13:33:17 +0000
+Message-ID: <411057.rc2111938088@nixpkgs.nixlore.dev>
+In-Reply-To: <411057.rc2108978928@nixpkgs.nixlore.dev>
+References: <411057@nixpkgs.nixlore.dev> <411057.rc2108978928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411157
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#discussion_r2111938088
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6fffc5171da08606ef301e39fab8cbbb8cab571.
+> diff --git a/pkgs/development/python-modules/plink/default.nix b/pkgs/development/python-modules/plink/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "plink";
+> +    tag = "${version}_as_released";
+> +    hash = "sha256-+WUyQvQY9Fx47GikzJ4gcCpSIjvk5756FP0bDdF6Ack=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    sphinx
+
+@noiioiu could you try to remove the sphinx dependency with `substituteInPlace` on the `pyproject.toml`?
+If it doesn't work just say so and I'll hit the approve button. The package LGTM otherwise 😄

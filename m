@@ -1,30 +1,17 @@
-From: "vinicius" <viniciusvilela19@gmail.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] microsoft-edge: add maintainer leleuvilela
-Date: Wed, 28 May 2025 07:18:23 +0000
-Message-ID: <411663.patch.c02eb62cbf07@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: disable memlocking when building with PAM support
+Date: Wed, 28 May 2025 07:18:39 +0000
+Message-ID: <411653.r2873891674@nixpkgs.nixlore.dev>
+In-Reply-To: <411653@nixpkgs.nixlore.dev>
+References: <411653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663/commits/c02eb62cbf0778db8ab7901cd21f4e8cdafd2f0d
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411653#pullrequestreview-2873891674
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 05c8c8727a54..ee4ade1c3ab9 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -291,6 +291,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ulrikstrid
-       emaryn
-       maeve-oake
-+      leleuvilela
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Reviewed-by: numinit <numinit@users.noreply.github.com>

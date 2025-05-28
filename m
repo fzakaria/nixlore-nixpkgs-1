@@ -1,27 +1,19 @@
-From: "jennifgcrl" <jennifgcrl@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nebius: init at 0.12.64
-Date: Wed, 28 May 2025 18:41:49 +0000
-Message-ID: <411625.rc2112533156@nixpkgs.nixlore.dev>
-In-Reply-To: <411625.rc2112492815@nixpkgs.nixlore.dev>
-References: <411625@nixpkgs.nixlore.dev> <411625.rc2112492815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: add squat as maintainer
+Date: Wed, 28 May 2025 18:42:18 +0000
+Message-ID: <411776.r2876088300@nixpkgs.nixlore.dev>
+In-Reply-To: <411776@nixpkgs.nixlore.dev>
+References: <411776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411625#discussion_r2112533156
-X-GitHub-Login: jennifgcrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411776#pullrequestreview-2876088300
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nebius/package.nix b/pkgs/by-name/ne/nebius/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  installShellFiles,
-> +  buildPackages,
-> +  withShellCompletions ? stdenv.hostPlatform.emulatorAvailable buildPackages,
-> +  # tests
-> +  testers,
-> +}:
-> +let
-> +  pname = "nebius";
+Approved.
 
-What's wrong with having a pname?
+Cool, thanks! It's mostly just automated updates right now, but I appreciate any help.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

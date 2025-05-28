@@ -1,49 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nutpie: 0.15.0 -> 0.15.1
-Date: Wed, 28 May 2025 20:02:30 +0000
-Message-ID: <411865.patch.f48a5430484e@nixpkgs.nixlore.dev>
-In-Reply-To: <411865@nixpkgs.nixlore.dev>
-References: <411865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Wed, 28 May 2025 20:03:27 +0000
+Message-ID: <411842.rc2112656101@nixpkgs.nixlore.dev>
+In-Reply-To: <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev> <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411865/commits/f48a5430484ef9c87eba82914fedfc080e2aa947
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2112656101
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/nutpie/compare/refs/tags/v0.15.0...refs/tags/v0.15.1
+> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      cups
+> +    ];
+> +
+> +    unpackPhase = ''
+> +      rpmextract $src
+> +      tar -zxf epson-inkjet-printer-201310w-1.0.1.tar.gz
+> +      tar -zxf epson-inkjet-printer-filter-1.0.2.tar.gz
+> +      substituteInPlace epson-inkjet-printer-201310w-1.0.1/ppds/EPSON_L120.ppd --replace "/home/epson/projects/PrinterDriver/P2/_rpmbuild/SOURCES/epson-inkjet-printer-201310w-1.0.1/watermark" "$out/watermark"
 
-Changelog: https://github.com/pymc-devs/nutpie/blob/v0.15.1/CHANGELOG.md
----
- pkgs/development/python-modules/nutpie/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nutpie/default.nix b/pkgs/development/python-modules/nutpie/default.nix
-index 1543a38f9e93..a5b42f2d775c 100644
---- a/pkgs/development/python-modules/nutpie/default.nix
-+++ b/pkgs/development/python-modules/nutpie/default.nix
-@@ -31,20 +31,20 @@
- 
- buildPythonPackage rec {
-   pname = "nutpie";
--  version = "0.15.0";
-+  version = "0.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymc-devs";
-     repo = "nutpie";
-     tag = "v${version}";
--    hash = "sha256-451dkBysxPAhG71Z4Wnx8pQ0jV3vqmJYiNzWP9ylMM0=";
-+    hash = "sha256-Mt3hCgmkgT9zWaHMvyjmO6U77/2os7E4zNOiyKWrRMo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-k17M2YhhNQWfxJCI0LX7FuwSgbpv2WtJw8X2+PF/g4M=";
-+    hash = "sha256-ZUBrZqdesy0qKaxuD5gSlq7qOoXWn0aZNOidUb0grMM=";
-   };
- 
-   build-system = [
+--replace is deprecated. Use --replace-fail

@@ -1,28 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/nufetch: init module
-Date: Wed, 28 May 2025 20:19:13 +0000
-Message-ID: <411780.rc2112677490@nixpkgs.nixlore.dev>
-In-Reply-To: <411780.patch.555823a2159f@nixpkgs.nixlore.dev>
-References: <411780@nixpkgs.nixlore.dev> <411780.patch.555823a2159f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protonplus: 0.4.27 -> 0.4.30
+Date: Wed, 28 May 2025 20:19:30 +0000
+Message-ID: <411878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780#discussion_r2112677490
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix b/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +pkgs.neofetch.overrideAttrs (old: {
-> +  pname = "nufetch-for-nixos-module";
-> +  patches = (old.patches or [ ]) ++ [ ./patches/neofetch-nixos-module.patch ];
-> +  postPatch =
-> +    (old.postPatch or "")
-> +    + ''
-> +      echo ">>> neofetch-nixos-module.patch applied"
-> +    '';
+Bot-based backport to `release-25.05`, triggered by a label in #410660.
 
-```suggestion
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411878
+base-commit: 0ec1b79c9f7111d5df758d106bfa9aedad362ca0

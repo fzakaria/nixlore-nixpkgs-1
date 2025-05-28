@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2025-03-12T18-04-18Z -> 2025-04-22T22-12-26Z
-Date: Tue, 27 May 2025 21:07:40 +0000
-Message-ID: <398660.reopened.1748380060@nixpkgs.nixlore.dev>
-In-Reply-To: <398660@nixpkgs.nixlore.dev>
-References: <398660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashspace: 2.3.29 -> 3.3.39
+Date: Wed, 28 May 2025 12:16:10 +0000
+Message-ID: <398629.merged.1748434570@nixpkgs.nixlore.dev>
+In-Reply-To: <398629@nixpkgs.nixlore.dev>
+References: <398629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398660
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398629
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b1380bd13aadcce506eb8a93cc7251553aad1344.

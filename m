@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-25.05] python313Packages.pydantic-core: 2.33.0 -> 2.33.2; python313Packages.pydantic: 2.11.1 -> 2.11.4
-Date: Wed, 28 May 2025 06:49:19 +0000
-Message-ID: <411096.c2915170105@nixpkgs.nixlore.dev>
-In-Reply-To: <411096@nixpkgs.nixlore.dev>
-References: <411096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pencil2d: add ffmpeg dependency; fix build id
+Date: Wed, 28 May 2025 08:20:52 +0000
+Message-ID: <411080.c2915414706@nixpkgs.nixlore.dev>
+In-Reply-To: <411080@nixpkgs.nixlore.dev>
+References: <411080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411096#issuecomment-2915170105
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411080#issuecomment-2915414706
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix hadn't made it to staging-25.05, yet, apparently, that's why the job was still failing silently. But the change LGTM.
+@scribblemaniac could you please explain how the version baked into the build is derived from .git? I've grep'd around in the source files but couldn't gain an understanding of what's going on

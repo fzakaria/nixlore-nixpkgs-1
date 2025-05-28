@@ -1,15 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20240611 -> 20250512
-Date: Wed, 28 May 2025 11:31:06 +0000
-Message-ID: <409442.merged.1748431866@nixpkgs.nixlore.dev>
-In-Reply-To: <409442@nixpkgs.nixlore.dev>
-References: <409442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.4.4 -> 1.5.1
+Date: Wed, 28 May 2025 12:21:42 +0000
+Message-ID: <409122.c2916098843@nixpkgs.nixlore.dev>
+In-Reply-To: <409122@nixpkgs.nixlore.dev>
+References: <409122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409442
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409122#issuecomment-2916098843
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8513523e395e1191de239f2adedddc14c51a50fd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 409122`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15299708969
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kargo
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kargo
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kargo
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kargo

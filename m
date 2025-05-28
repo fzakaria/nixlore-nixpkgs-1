@@ -1,33 +1,27 @@
-From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] authelia: add current package maintainers as module maintainers
-Date: Wed, 28 May 2025 20:02:12 +0000
-Message-ID: <411864.patch.575e5b882b57@nixpkgs.nixlore.dev>
-In-Reply-To: <411864@nixpkgs.nixlore.dev>
-References: <411864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Wed, 28 May 2025 20:02:27 +0000
+Message-ID: <411842.rc2112654801@nixpkgs.nixlore.dev>
+In-Reply-To: <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev> <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411864/commits/575e5b882b57dd9310de0d2d9194639f5fe2cd93
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2112654801
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/authelia.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  lib.fix (self: {
+> +    pname = "epson_201310w";
+> +    version = "1.0.1";
+> +
+> +    src = fetchurl {
+> +      urls = [
+> +        "https://download3.ebz.epson.net/dsc/f/03/00/15/64/77/6f825c323a9f4b8429e3f9f0f4e9c50b1b15f583/epson-inkjet-printer-201310w-${self.version}-1.src.rpm"
+> +        "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/15/64/77/6f825c323a9f4b8429e3f9f0f4e9c50b1b15f583/epson-inkjet-printer-201310w-${self.version}-1.src.rpm"
 
-diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-index cd5273bd2163..7b93a7f9f7b3 100644
---- a/nixos/modules/services/security/authelia.nix
-+++ b/nixos/modules/services/security/authelia.nix
-@@ -476,4 +476,10 @@ in
-         map (instance: lib.mkIf instance.enable (mkInstanceUsersConfig instance)) instances
-       );
-     };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    jk
-+    dit7ya
-+    nicomem
-+  ];
- }
+Why is the Internet Archive link necessary? If the download link isn't stable and reproducible, then this package either shouldn't be in Nixpkgs or the user should be prompted to download the driver themself (via say `requireFile`)

@@ -1,25 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-language-server-fhs: Can't build on darwin
-Date: Tue, 27 May 2025 16:10:07 +0000
-Message-ID: <408666.c2913160614@nixpkgs.nixlore.dev>
-In-Reply-To: <408666@nixpkgs.nixlore.dev>
-References: <408666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncast: 0.2.0 -> 0.2.3
+Date: Wed, 28 May 2025 01:10:34 +0000
+Message-ID: <408679.merged.1748394634@nixpkgs.nixlore.dev>
+In-Reply-To: <408679@nixpkgs.nixlore.dev>
+References: <408679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408666#issuecomment-2913160614
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408679
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't want to introduce another reason for a mismatch between our systems.
-
-I see, good point.
-
-> Do you have any other packages which use the stdenvNoCC or fhs versions of packages.
-
-I don't think I do. At least, I don't see any of those in `/nix/store/*` files.
-
-> Maybe we need to include such a host in this part of the package.nix
-
-I'm fine testing that.
+Merged into master as b17a7232eb9c9b7fa41c78f4eee96ed3e1dc4194.

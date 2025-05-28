@@ -1,49 +1,16 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx: 36.0.0 -> 36.0.3
-Date: Wed, 28 May 2025 14:50:02 +0000
-Message-ID: <410458.c2916635008@nixpkgs.nixlore.dev>
-In-Reply-To: <410458@nixpkgs.nixlore.dev>
-References: <410458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-02-23 -> 0-unstable-2025-05-18
+Date: Wed, 28 May 2025 15:23:35 +0000
+Message-ID: <410310.c2916750108@nixpkgs.nixlore.dev>
+In-Reply-To: <410310@nixpkgs.nixlore.dev>
+References: <410310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410458#issuecomment-2916635008
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410310#issuecomment-2916750108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 410458`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15303061867
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fx
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fx
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fx
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- fx
+Successfully created backport PR for `release-25.05`:
+- #411769

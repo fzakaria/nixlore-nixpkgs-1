@@ -1,21 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.11.3 -> 2.11.4
-Date: Wed, 28 May 2025 13:57:45 +0000
-Message-ID: <409879.r2875230694@nixpkgs.nixlore.dev>
-In-Reply-To: <409879@nixpkgs.nixlore.dev>
-References: <409879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxConsoleTools: drop SDL
+Date: Wed, 28 May 2025 16:33:52 +0000
+Message-ID: <409772.c2916955432@nixpkgs.nixlore.dev>
+In-Reply-To: <409772@nixpkgs.nixlore.dev>
+References: <409772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409879#pullrequestreview-2875230694
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409772#issuecomment-2916955432
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-lgtm. yes python package nats-py tests on darwin are unrelated to this pr.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-edit: even linux, the tests passed the second time, they seem to be flaky
+Command: `nixpkgs-review pr 409772`
+Commit: `3fe7caccd7a56fc5ab59ec0cfc8805ddc302bab0`
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linuxConsoleTools
+- oversteer

@@ -1,15 +1,25 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
-Date: Wed, 28 May 2025 10:51:24 +0000
-Message-ID: <402019.c2915867016@nixpkgs.nixlore.dev>
-In-Reply-To: <402019@nixpkgs.nixlore.dev>
-References: <402019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.discourse: fix eval
+Date: Wed, 28 May 2025 11:34:03 +0000
+Message-ID: <401991.rc2111624169@nixpkgs.nixlore.dev>
+In-Reply-To: <401991.rc2061292655@nixpkgs.nixlore.dev>
+References: <401991@nixpkgs.nixlore.dev> <401991.rc2061292655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#issuecomment-2915867016
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401991#discussion_r2111624169
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 switched to `v3.0.0-beta.1` and squashed the previous commits. Also put all the nixpkgs changes into single patch. Rest of the patches is either merged in the `v3_develop` branch or pending review.
+> diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+> @@ -434,8 +434,8 @@ let
+>        plugins = callPackage ./plugins/all-plugins.nix { inherit mkDiscoursePlugin; };
+>        ruby = rubyEnv.wrappedRuby;
+>        tests = import ../../../../nixos/tests/discourse.nix {
+> -        inherit (stdenv) system;
+> -        inherit pkgs;
+> +        inherit lib;
+> +        hostPkgs = stdenv.hostPlatform.pkgs;
+
+This would be really annoying to get right without https://github.com/NixOS/nixpkgs/pull/299542

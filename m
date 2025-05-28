@@ -1,61 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lact: fix opencl support
-Date: Wed, 28 May 2025 21:13:20 +0000
-Message-ID: <411886.c2917627515@nixpkgs.nixlore.dev>
-In-Reply-To: <411886@nixpkgs.nixlore.dev>
-References: <411886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/nufetch: init module
+Date: Wed, 28 May 2025 21:14:56 +0000
+Message-ID: <411780.c2917630981@nixpkgs.nixlore.dev>
+In-Reply-To: <411780@nixpkgs.nixlore.dev>
+References: <411780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411886#issuecomment-2917627515
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780#issuecomment-2917630981
+X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi - overall I'm very confused as to the point of this PR. I'm aware that this is an attempt to upstream an existing Nufetch project, but shouldn't this be instead incorporated an actual Neofetch module? (Also - Neofetch is not even maintained anymore, so is there any point to this? Why not Fastfetch?)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hey there, this is my first PR into nixpkgs so forgive me if I ask some dumb questions. You are correct that this is an attempt to upstream github.com/gignsky/nufetch (a flake I wrote to solve an issue another user was having while trying to bash together a neofetch config with nix), I think that is what you mean? 
 
-Command: `nixpkgs-review pr 411886`
+What do you mean by incorporating this into an actual neofetch module? Are you suggesting that rather than call this nufetch it should just be a module called neofetch? If that is the better approach I am happy to change the names around so that this is the case!
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15310286679
+As for neofetch no longer being maintained, while this is true many users including myself still use it and I can imagine that having the ability to extend it via nix would be helpful to more people than just myself. I was also not aware fastfetch existed but will certainly look into it, maybe it needs a module too if it is extensible in a similar way to neofetch, I'll look into that after we get this PR resolved.
 
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lact
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- lact
-
----
-
-Error logs: `aarch64-linux`
-
-lact
-<pre>   Compiling easy_fuser v0.4.0
-error[E0308]: mismatched types
-   --> /build/lact-0.7.4-vendor/easy_fuser-0.4.0/src/unix_fs.rs:844:56
-    |
-844 |         unsafe { unix_impl::listxattr(c_path.as_ptr(), buf.as_mut_ptr() as *mut i8, buf.len()) };
-    |                  --------------------                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut u8`, found `*mut i8`
-    |                  |
-    |                  arguments to this function are incorrect
-    |
-    = note: expected raw pointer `*mut u8`
-               found raw pointer `*mut i8`
-note: function defined here
-   --> /build/lact-0.7.4-vendor/easy_fuser-0.4.0/src/unix_fs/linux_fs.rs:58:22
-    |
-58  | pub(super) unsafe fn listxattr(path: *const c_char, list: *mut c_char, size: size_t) -> ssize_t {
-    |                      ^^^^^^^^^                      -----------------
-
-For more information about this error, try `rustc --explain E0308`.
-error: could not compile `easy_fuser` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...</pre>
+Looking into your suggested changes now...

@@ -1,27 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/nufetch: init module
-Date: Wed, 28 May 2025 20:18:08 +0000
-Message-ID: <411780.rc2112675988@nixpkgs.nixlore.dev>
-In-Reply-To: <411780.patch.2ea89357ff1c@nixpkgs.nixlore.dev>
-References: <411780@nixpkgs.nixlore.dev> <411780.patch.2ea89357ff1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kea: 2.6.1 -> 2.6.2
+Date: Wed, 28 May 2025 20:18:22 +0000
+Message-ID: <411877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780#discussion_r2112675988
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nufetch/nufetch.nix b/nixos/modules/programs/nufetch/nufetch.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +    enable = mkEnableOption "Enable Neofetch with custom options, a command-line utility to display system information.";
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.nufetch-for-nixos-module;
-> +      defaultText = "pkgs.nufetch-for-nixos-module";
-> +      description = "Set version of nufetch package to use.";
-> +    };
-> +    os = mkOption {
+Bot-based backport to `release-24.11`, triggered by a label in #393443.
 
-This should *probably* be under a `settings` option according to RFC 42...?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411877
+base-commit: 0b2a973a7823f9a3c7f04db62d95cd3950a53364

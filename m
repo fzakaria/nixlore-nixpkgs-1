@@ -1,37 +1,32 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] crc: use versionCheckKeepEnvironment
-Date: Wed, 28 May 2025 02:32:34 +0000
-Message-ID: <411609.patch.d1f617cb88a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ec2-instance-selector: add versionCheckHook
+Date: Wed, 28 May 2025 02:32:35 +0000
+Message-ID: <411609.patch.90917c52b87f@nixpkgs.nixlore.dev>
 In-Reply-To: <411609@nixpkgs.nixlore.dev>
 References: <411609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411609/commits/d1f617cb88a02f5276968a9b4f975eb00208f7b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411609/commits/90917c52b87f9ac419dba9ceddb0717506a6ec08
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ec/ec2-instance-selector/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-index 9cc8c078bbda..61d50c67af92 100644
---- a/pkgs/by-name/cr/crc/package.nix
-+++ b/pkgs/by-name/cr/crc/package.nix
-@@ -47,12 +47,12 @@ buildGoModule (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/ec/ec2-instance-selector/package.nix b/pkgs/by-name/ec/ec2-instance-selector/package.nix
+index c6620d0af98f..8d37de3d7d11 100644
+--- a/pkgs/by-name/ec/ec2-instance-selector/package.nix
++++ b/pkgs/by-name/ec/ec2-instance-selector/package.nix
+@@ -31,6 +31,9 @@ buildGoModule (finalAttrs: {
+     mv $out/bin/cmd $out/bin/ec2-instance-selector
+   '';
  
-   doInstallCheck = true;
--  nativeCheckInputs = [
-+  nativeInstallCheckInputs = [
-     versionCheckHook
-     writableTmpDirAsHomeHook
-   ];
-   versionCheckProgramArg = "version";
--  versionCheckDontIgnoreEnvironment = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
 +  versionCheckKeepEnvironment = [ "HOME" ];
+   doInstallCheck = true;
  
-   passthru.updateScript = ./update.sh;
- 
+   passthru.updateScript = nix-update-script { };

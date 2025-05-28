@@ -1,16 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs 20.19.0
-Date: Wed, 28 May 2025 08:32:54 +0000
-Message-ID: <402079.c2915449034@nixpkgs.nixlore.dev>
-In-Reply-To: <402079@nixpkgs.nixlore.dev>
-References: <402079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.192 -> 0.193
+Date: Wed, 28 May 2025 09:22:29 +0000
+Message-ID: <402441.merged.1748424149@nixpkgs.nixlore.dev>
+In-Reply-To: <402441@nixpkgs.nixlore.dev>
+References: <402441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2915449034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402441
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, it keeps timing out on 24.11:
-https://hydra.nixos.org/build/297874334#tabs-buildsteps
+Merged into staging as 9fe2db9bda5eb4cd9fe23581cea44c13b856abb5.

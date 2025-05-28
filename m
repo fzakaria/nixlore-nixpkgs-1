@@ -1,33 +1,22 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_4: 4.4.5 -> 4.4.6
-Date: Wed, 28 May 2025 19:32:07 +0000
-Message-ID: <411849.patch.4cd9944dbf8b@nixpkgs.nixlore.dev>
-In-Reply-To: <411849@nixpkgs.nixlore.dev>
-References: <411849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Switch to projectignis for card image downloads
+Date: Wed, 28 May 2025 19:32:13 +0000
+Message-ID: <411814.r2876215739@nixpkgs.nixlore.dev>
+In-Reply-To: <411814@nixpkgs.nixlore.dev>
+References: <411814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411849/commits/4cd9944dbf8b8008b7a54fc41c65e0b3011fdbf0
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814#pullrequestreview-2876215739
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index dfeedd46896f..f24b6b45669f 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -16,8 +16,8 @@ let
-     );
- 
-   v4 = {
--    version = "4.4.5";
--    hash = "sha256-GrKNGYI8kO47Yoi82dMV30ymuXSjxo4gH+yB8jIUa2A=";
-+    version = "4.4.6";
-+    hash = "sha256-IM+1+WJWHuUNHZCVs+eKlmaEkfbvay4vQ2I/GbV1fqk=";
-   };
- 
-   v6 = {
+If this is the discussion I've seen and has been brought up here before I disagree. The context that you are missing from that discussion is someone was using a curl script to request every card at once. That is not how edopro works, it uses libcurl to request cards as needed, the most requests that could be sent is if someone opens the deck builder for the first time and tries to load all the cards. This conforms to the wishes of ygopro
+
+> Please download and store all data pulled from this API locally to keep the amount of API calls used to a minimum. Failure to do so may result in either your IP address being blacklisted or the API being rolled back.
+https://ygoprodeck.com/api-guide/
+
+We meet this requirement. The cards edopro hosts are low-res and outdated, if this was merged the quality of the application will be lowered.

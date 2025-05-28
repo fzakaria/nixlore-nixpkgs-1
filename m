@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.IOTty: Fix RiscV cross-compilation
-Date: Wed, 28 May 2025 05:43:15 +0000
-Message-ID: <411195.closed.1748410995@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 05:43:16 +0000
+Message-ID: <411195.reopened.1748410996@nixpkgs.nixlore.dev>
 In-Reply-To: <411195@nixpkgs.nixlore.dev>
 References: <411195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.11] discourse: mark vulnerable
-Date: Mon, 26 May 2025 18:30:39 +0000
-Message-ID: <397220.merged.1748284239@nixpkgs.nixlore.dev>
-In-Reply-To: <397220@nixpkgs.nixlore.dev>
-References: <397220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
+Date: Wed, 28 May 2025 12:44:12 +0000
+Message-ID: <397211.c2916176766@nixpkgs.nixlore.dev>
+In-Reply-To: <397211@nixpkgs.nixlore.dev>
+References: <397211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397220
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#issuecomment-2916176766
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 98ae2f32be9cad3989cb0bebe67ade5646dea69e.
+bump; would be great to get this merged

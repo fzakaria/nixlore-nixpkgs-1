@@ -1,35 +1,44 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] ci/check-cherry-picks: allow cherry-picking from haskell-updates and python-updates
-Date: Wed, 28 May 2025 13:56:02 +0000
-Message-ID: <411737.patch.5f23ca9c9961@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] ci/check-cherry-picks: never check older stable branches
+Date: Wed, 28 May 2025 13:56:03 +0000
+Message-ID: <411737.patch.bcf8f3fa45d4@nixpkgs.nixlore.dev>
 In-Reply-To: <411737@nixpkgs.nixlore.dev>
 References: <411737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411737/commits/5f23ca9c9961d1da61991f196845b231d286b0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411737/commits/bcf8f3fa45d4131327067fa8e7a2dbae93fcb6d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are protected branches, which can't be force pushed to - so the
-commits will remain. Thus, we can also backport from them.
+This makes the job significantly faster when the commit can't be found
+on master or staging directly. Before this change, the script would have
+had to iterate through 20+ release branches before finding the latest
+one. With lazy fetching for git enabled, this would take a few minutes.
 
-(cherry picked from commit ea636d1728f25328511401c4919eec96e7426de0)
+(cherry picked from commit a9b718b79640e9c0ad4366391654fd4138248187)
 ---
- ci/check-cherry-picks.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ci/check-cherry-picks.sh | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index 580d6da6a38e..2d1e6eb7c03c 100755
+index 2d1e6eb7c03c..0ef8ff904f4a 100755
 --- a/ci/check-cherry-picks.sh
 +++ b/ci/check-cherry-picks.sh
-@@ -11,7 +11,7 @@ fi
- # Make sure we are inside the nixpkgs repo, even when called from outside
- cd "$(dirname "${BASH_SOURCE[0]}")"
+@@ -46,7 +46,14 @@ while read -r new_commit_sha ; do
+   for pattern in $PICKABLE_BRANCHES ; do
+     set +f # re-enable pathname expansion
  
--PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
-+PICKABLE_BRANCHES="master release-??.?? staging-??.?? haskell-updates python-updates"
- problem=0
+-    branches="$(git for-each-ref --format="%(refname)" "refs/remotes/${remote:-origin}/$pattern")"
++    # Reverse sorting by refname and taking one match only means we can only backport
++    # from unstable and the latest stable. That makes sense, because even right after
++    # branch-off, when we have two supported stable branches, we only ever want to cherry-pick
++    # **to** the older one, but never **from** it.
++    # This makes the job significantly faster in the case when commits can't be found,
++    # because it doesn't need to iterate through 20+ branches, which all need to be fetched.
++    branches="$(git for-each-ref --sort=-refname --format="%(refname)" \
++      "refs/remotes/${remote:-origin}/$pattern" | head -n1)"
  
- # Not everyone calls their remote "origin"
+     while read -r picked_branch ; do
+       if git merge-base --is-ancestor "$original_commit_sha" "$picked_branch" ; then

@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/check-cherry-picks: fix silent failure
-Date: Wed, 28 May 2025 11:08:33 +0000
-Message-ID: <411476.rc2111579805@nixpkgs.nixlore.dev>
-In-Reply-To: <411476.rc2109838714@nixpkgs.nixlore.dev>
-References: <411476@nixpkgs.nixlore.dev> <411476.rc2109838714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-bsblan: 1.2.1 -> 1.2.2
+Date: Wed, 28 May 2025 11:11:25 +0000
+Message-ID: <411482.c2915917758@nixpkgs.nixlore.dev>
+In-Reply-To: <411482@nixpkgs.nixlore.dev>
+References: <411482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411476#discussion_r2111579805
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411482#issuecomment-2915917758
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
-> @@ -1,16 +1,23 @@
-> [...]
-> +cd "$(dirname "${BASH_SOURCE[0]}")"
-> +
->  PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
->  problem=0
->  
-> +commits="$(git rev-list \
-> +  -E -i --grep="cherry.*[0-9a-f]{40}" --reverse \
-> +  "$1..$2")"
-
-Agreed. Improved the formatting in #411709.
+Duplicate of #410295

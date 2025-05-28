@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gritql: init at 0.1.0-alpha.1743007075
-Date: Tue, 27 May 2025 22:25:51 +0000
-Message-ID: <396075.closed.1748384751@nixpkgs.nixlore.dev>
-In-Reply-To: <396075@nixpkgs.nixlore.dev>
-References: <396075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlandPlugins.hyprfocus: 0-unstable-2025-01-04 -> 0-unstable-2025-04-01
+Date: Wed, 28 May 2025 01:04:09 +0000
+Message-ID: <396134.c2914561249@nixpkgs.nixlore.dev>
+In-Reply-To: <396134@nixpkgs.nixlore.dev>
+References: <396134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396075
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396134#issuecomment-2914561249
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+please rebase rather than merge from master

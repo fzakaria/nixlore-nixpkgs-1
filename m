@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: patch CVE-2025-3144
-Date: Wed, 28 May 2025 09:43:54 +0000
-Message-ID: <396919.c2915677178@nixpkgs.nixlore.dev>
-In-Reply-To: <396919@nixpkgs.nixlore.dev>
-References: <396919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwe: 0.0.30 -> 0.0.31
+Date: Wed, 28 May 2025 13:31:14 +0000
+Message-ID: <396614.c2916377642@nixpkgs.nixlore.dev>
+In-Reply-To: <396614@nixpkgs.nixlore.dev>
+References: <396614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396919#issuecomment-2915677178
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396614#issuecomment-2916377642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #411691
+please rebase rather than merge from master

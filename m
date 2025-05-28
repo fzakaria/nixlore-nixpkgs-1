@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 136.0.7103.113 -> 137.0.7151.55
-Date: Wed, 28 May 2025 13:03:13 +0000
-Message-ID: <411607.merged.1748437393@nixpkgs.nixlore.dev>
-In-Reply-To: <411607@nixpkgs.nixlore.dev>
-References: <411607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.133.1 -> 1.134.0
+Date: Wed, 28 May 2025 13:03:47 +0000
+Message-ID: <411592.c2916246013@nixpkgs.nixlore.dev>
+In-Reply-To: <411592@nixpkgs.nixlore.dev>
+References: <411592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411607
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411592#issuecomment-2916246013
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b807a0706dd1e0c3ce27857effbf17cf75c59f54.
+https://github.com/NixOS/nixpkgs/pull/410948 needs to be merged first to make the backport work.

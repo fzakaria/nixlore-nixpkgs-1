@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn: 1.42 -> 1.43
-Date: Wed, 28 May 2025 09:49:01 +0000
-Message-ID: <391985.merged.1748425741@nixpkgs.nixlore.dev>
-In-Reply-To: <391985@nixpkgs.nixlore.dev>
-References: <391985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.2.4 -> 6.0.1
+Date: Wed, 28 May 2025 10:21:05 +0000
+Message-ID: <391563.c2915784549@nixpkgs.nixlore.dev>
+In-Reply-To: <391563@nixpkgs.nixlore.dev>
+References: <391563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391985
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391563#issuecomment-2915784549
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c88c2e2a7c953b011f03c53df4c8d79db4f42a1c.
+I think so.
+I'll put the migration notice in the next batch of release notes, then.

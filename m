@@ -1,76 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pretalx: 2024.3.1 -> 2025.1.0
-Date: Wed, 28 May 2025 16:01:11 +0000
-Message-ID: <411784.patch.21d627b95467@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pretalx.plugins.media-ccc-de: 1.4.0 -> 1.4.1
+Date: Wed, 28 May 2025 16:01:12 +0000
+Message-ID: <411784.patch.88ccda128b17@nixpkgs.nixlore.dev>
 In-Reply-To: <411784@nixpkgs.nixlore.dev>
 References: <411784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411784/commits/21d627b95467607149045add5a2d45e094286944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411784/commits/88ccda128b17ee91394bc3ead4be941786d75a46
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretalx.com/p/news/releasing-pretalx-2025-1-0/
-https://docs.pretalx.org/changelog/#2025.1.0
+https://github.com/pretalx/pretalx-media-ccc-de/compare/v1.4.0...v1.4.1
 ---
- pkgs/by-name/pr/pretalx/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 66afbf46c56f..a2dccadd422e 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -22,13 +22,13 @@ let
-     };
-   };
+diff --git a/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
+index c240be878ad1..ce8225a2d3d7 100644
+--- a/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
++++ b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
+@@ -7,14 +7,14 @@
  
--  version = "2024.3.1";
-+  version = "2025.1.0";
+ buildPythonPackage rec {
+   pname = "pretalx-media-ccc-de";
+-  version = "1.4.0";
++  version = "1.4.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretalx";
-     repo = "pretalx";
+     repo = "pretalx-media-ccc-de";
      rev = "v${version}";
--    hash = "sha256-y3BsNmLh9M5NgDPURCjCGWYci40hYcQtDVqsu2HqPRU=";
-+    hash = "sha256-BlPmrfHbpsLI8DCldzoRudpf7T4SUpJXQA5h9o4Thek=";
+-    hash = "sha256-U+26hit4xXUzN8JT3WL+iGohqomX1ENb+ihM9IT1XWQ=";
++    hash = "sha256-76hxS9cYvaRcToD8ooW0Fnp36+7n17j3UR1VD9v2zR8=";
    };
  
-   meta = with lib; {
-@@ -48,7 +48,7 @@ let
- 
-     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
- 
--    npmDepsHash = "sha256-i7awRuR7NxhpxN2IZuI01PsN6FjXht7BxTbB1k039HA=";
-+    npmDepsHash = "sha256-8difCdoG7j75wqwuWA/VBRk9oTjsM0QqLnR0iLkd/FY=";
- 
-     npmBuildScript = "build";
- 
-@@ -79,6 +79,7 @@ python.pkgs.buildPythonApplication rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "beautifulsoup4"
-     "bleach"
-     "celery"
-     "css-inline"
-@@ -106,8 +107,8 @@ python.pkgs.buildPythonApplication rec {
-       beautifulsoup4
-       bleach
-       celery
--      css-inline
-       csscompressor
-+      css-inline
-       cssutils
-       defusedcsv
-       defusedxml
-@@ -124,6 +125,8 @@ python.pkgs.buildPythonApplication rec {
-       django-libsass
-       django-scopes
-       djangorestframework
-+      drf-flex-fields
-+      drf-spectacular
-       libsass
-       markdown
-       pillow
+   build-system = [ setuptools ];

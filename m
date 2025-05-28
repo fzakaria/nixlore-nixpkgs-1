@@ -1,50 +1,39 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "Diego" <diego@strebel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpu-x 5.3.0 -> 5.3.1
-Date: Wed, 28 May 2025 13:48:56 +0000
-Message-ID: <411734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpu-x 5.3.0 -> 5.3.1
+Date: Wed, 28 May 2025 13:48:57 +0000
+Message-ID: <411734.patch.04ef04a31d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <411734@nixpkgs.nixlore.dev>
+References: <411734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411734/commits/04ef04a31d6d23323b2c1aed9bbfac9bb40a00a9
 X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated cpu-x from 5.3.0 to 5.3.1.
-Also changed to the new repo owner `TheTumultuousUnicornOfDarkness`.
-https://github.com/TheTumultuousUnicornOfDarkness/CPU-X
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cpu-x/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411734
-base-commit: 6d97fbb83e8bf4602bd6a5215c70966b950aa5e3
+diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
+index a787aea6bccd..85da4636a76a 100644
+--- a/pkgs/by-name/cp/cpu-x/package.nix
++++ b/pkgs/by-name/cp/cpu-x/package.nix
+@@ -39,13 +39,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cpu-x";
+-  version = "5.3.0";
++  version = "5.3.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "X0rg";
++    owner = "TheTumultuousUnicornOfDarkness";
+     repo = "CPU-X";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UOOqPkOXsyZthreg0Fv/KMJcm0Syd7/Uni9G3H6UJ2E=";
++    hash = "sha256-yrDTvOdMeUw2fxLtNjCZggs9M9P1YKeMxm/dI5MRyYQ=";
+   };
+ 
+   nativeBuildInputs = [

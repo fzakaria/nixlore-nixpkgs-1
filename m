@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.elastic-apm: disable failing test
-Date: Wed, 28 May 2025 21:06:06 +0000
-Message-ID: <411892.c2917613651@nixpkgs.nixlore.dev>
-In-Reply-To: <411892@nixpkgs.nixlore.dev>
-References: <411892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.7.1 -> 1.7.2
+Date: Wed, 28 May 2025 21:10:39 +0000
+Message-ID: <411884.r2876445993@nixpkgs.nixlore.dev>
+In-Reply-To: <411884@nixpkgs.nixlore.dev>
+References: <411884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411892#issuecomment-2917613651
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411884#pullrequestreview-2876445993
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411892`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.elastic-apm
-- python312Packages.elastic-apm.dist
-- python313Packages.elastic-apm
-- python313Packages.elastic-apm.dist
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

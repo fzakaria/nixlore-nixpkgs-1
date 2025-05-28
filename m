@@ -1,48 +1,71 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imgdataopt: init at 2023-04-18
-Date: Wed, 28 May 2025 17:05:24 +0000
-Message-ID: <411804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imgdataopt: init at 0-unstable-2023-04-18
+Date: Wed, 28 May 2025 17:05:25 +0000
+Message-ID: <411804.patch.336fdf317839@nixpkgs.nixlore.dev>
+In-Reply-To: <411804@nixpkgs.nixlore.dev>
+References: <411804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411804/commits/336fdf3178399a335e70b9686b32d56a3c278ac4
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[imgdataopt](https://github.com/pts/imgdataopt/) is a command-line tool that converts PNG and PNM raster (bitmap) image formats to each other, doing some lossless size optimizations such as converting RGB to grayscale or indexed (palette), converting high bit depth to low, saving the PNG file with a high flate compression level.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/im/imgdataopt/package.nix | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/im/imgdataopt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411804
-base-commit: 398a6177a9f0f632e43ac9a49282b879942f6875
+diff --git a/pkgs/by-name/im/imgdataopt/package.nix b/pkgs/by-name/im/imgdataopt/package.nix
+new file mode 100644
+index 000000000000..825bd22318f3
+--- /dev/null
++++ b/pkgs/by-name/im/imgdataopt/package.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  zlib,
++}:
++stdenv.mkDerivation {
++  pname = "imgdataopt";
++  version = "0-unstable-2023-04-18";
++
++  src = fetchFromGitHub {
++    owner = "pts";
++    repo = "imgdataopt";
++    rev = "5906ee33826d090e470889b82fdac8f1a0e7c673";
++    hash = "sha256-Fd2mQLVzx2PdWlPFDCTz4PsBPgMbB8X7DkCvGKoCMwc=";
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "CC = gcc" ""
++  '';
++
++  buildInputs = [ zlib ];
++
++  makeFlags = [ "imgdataopt.lz" ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm0755 imgdataopt.lz $out/bin/imgdataopt
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
++
++  meta = {
++    description = "Command-line tool that converts PNG and PNM raster (bitmap) image formats to each other, doing some lossless size optimizations";
++    homepage = "https://github.com/pts/imgdataopt";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ jwillikers ];
++    mainProgram = "imgdataopt";
++  };
++}

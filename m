@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.13.4 -> 0.13.6
-Date: Wed, 28 May 2025 06:33:06 +0000
-Message-ID: <411571.c2915134698@nixpkgs.nixlore.dev>
-In-Reply-To: <411571@nixpkgs.nixlore.dev>
-References: <411571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 24.0.3.1 -> 25.0.2.1
+Date: Wed, 28 May 2025 06:35:54 +0000
+Message-ID: <411585.c2915140266@nixpkgs.nixlore.dev>
+In-Reply-To: <411585@nixpkgs.nixlore.dev>
+References: <411585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411571#issuecomment-2915134698
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411585#issuecomment-2915140266
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411571`
-Commit: `2bfb071649168502ea9c07799ffc24fdd848c145`
+Command: `nixpkgs-review pr 411585`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- cargo-edit
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- wgpu-native
+- wgpu-native.dev

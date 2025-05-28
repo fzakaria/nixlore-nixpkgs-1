@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] bird3: 3.1.1 -> 3.1.2
-Date: Wed, 28 May 2025 13:37:05 +0000
-Message-ID: <411731.merged.1748439425@nixpkgs.nixlore.dev>
-In-Reply-To: <411731@nixpkgs.nixlore.dev>
-References: <411731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensed: 5.0.0 -> 5.0.4
+Date: Wed, 28 May 2025 13:37:51 +0000
+Message-ID: <411622.c2916398268@nixpkgs.nixlore.dev>
+In-Reply-To: <411622@nixpkgs.nixlore.dev>
+References: <411622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411731
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411622#issuecomment-2916398268
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 26d611d949bbe5b637cefe899302f3701c983b23.
+No, nothing special, just what the update script had: `rm Gemfile.lock gemset.nix && bundler lock --update && bundix`

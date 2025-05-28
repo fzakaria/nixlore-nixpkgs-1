@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verapdf: 1.26.4 -> 1.26.5
-Date: Sun, 25 May 2025 21:36:16 +0000
-Message-ID: <390112.c2908098460@nixpkgs.nixlore.dev>
-In-Reply-To: <390112@nixpkgs.nixlore.dev>
-References: <390112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 3.5.4 -> 3.5.5
+Date: Wed, 28 May 2025 12:15:14 +0000
+Message-ID: <390389.merged.1748434514@nixpkgs.nixlore.dev>
+In-Reply-To: <390389@nixpkgs.nixlore.dev>
+References: <390389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390112#issuecomment-2908098460
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390389
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried building `verapdf` using the commit from this pull request and ended up with yet another hash for the Maven dependencies (`sha256-uFY92BFsIu9B6clwQV3l718DsBxvswANrKEBIFGNXN4=`). Rebuilding it multiple times consistently produced the same hash. It seems that downloading the Maven dependencies is not reproducible and changes over time, which then causes the hash mismatch.
+Merged into master as e52261f65de832a949944749962c3ccedb33c51b.

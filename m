@@ -1,22 +1,27 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: Switch to projectignis for card image downloads
-Date: Wed, 28 May 2025 19:32:13 +0000
-Message-ID: <411814.r2876215739@nixpkgs.nixlore.dev>
-In-Reply-To: <411814@nixpkgs.nixlore.dev>
-References: <411814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cypari: init at 2.5.5
+Date: Wed, 28 May 2025 19:32:31 +0000
+Message-ID: <411812.rc2112612843@nixpkgs.nixlore.dev>
+In-Reply-To: <411812.rc2112480926@nixpkgs.nixlore.dev>
+References: <411812@nixpkgs.nixlore.dev> <411812.rc2112480926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814#pullrequestreview-2876215739
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411812#discussion_r2112612843
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    owner = "3-manifolds";
+> +    repo = "CyPari";
+> +    tag = "${version}_as_released";
+> +    hash = "sha256:0ikglb00ll3zyw46mipc6j53jh2j2avm41929hj667h3mga4x7s4";
+> +  };
+> +
+> +  pariVersion = "pari-2.15.4";
+> +  pariSrc = fetchurl {
 
-If this is the discussion I've seen and has been brought up here before I disagree. The context that you are missing from that discussion is someone was using a curl script to request every card at once. That is not how edopro works, it uses libcurl to request cards as needed, the most requests that could be sent is if someone opens the deck builder for the first time and tries to load all the cards. This conforms to the wishes of ygopro
-
-> Please download and store all data pulled from this API locally to keep the amount of API calls used to a minimum. Failure to do so may result in either your IP address being blacklisted or the API being rolled back.
-https://ygoprodeck.com/api-guide/
-
-We meet this requirement. The cards edopro hosts are low-res and outdated, if this was merged the quality of the application will be lowered.
+Not only for the version

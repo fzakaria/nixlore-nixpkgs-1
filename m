@@ -1,17 +1,27 @@
-From: "mig4ng" <mig4ng@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 2.7.11 -> 2.7.12
-Date: Wed, 28 May 2025 20:37:07 +0000
-Message-ID: <411813.r2876363962@nixpkgs.nixlore.dev>
-In-Reply-To: <411813@nixpkgs.nixlore.dev>
-References: <411813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Wed, 28 May 2025 20:37:58 +0000
+Message-ID: <411842.rc2112710289@nixpkgs.nixlore.dev>
+In-Reply-To: <411842.rc2112654801@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev> <411842.rc2112654801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411813#pullrequestreview-2876363962
-X-GitHub-Login: mig4ng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2112710289
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  lib.fix (self: {
+> +    pname = "epson_201310w";
+> +    version = "1.0.1";
+> +
+> +    src = fetchurl {
+> +      urls = [
+> +        "https://download3.ebz.epson.net/dsc/f/03/00/15/64/77/6f825c323a9f4b8429e3f9f0f4e9c50b1b15f583/epson-inkjet-printer-201310w-${self.version}-1.src.rpm"
+> +        "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/15/64/77/6f825c323a9f4b8429e3f9f0f4e9c50b1b15f583/epson-inkjet-printer-201310w-${self.version}-1.src.rpm"
 
-Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
+We should try to avoid using the Wayback Machine as a substitute CDN, especially when the legality thereof is *questionable*. See #359366

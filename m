@@ -1,49 +1,34 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] ci/check-cherry-picks: support different remotes than "origin"
-Date: Wed, 28 May 2025 11:08:10 +0000
-Message-ID: <411709.patch.2fea2bbf527e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] ci/check-cherry-picks: never use a pager
+Date: Wed, 28 May 2025 11:08:11 +0000
+Message-ID: <411709.patch.245b1c1c4859@nixpkgs.nixlore.dev>
 In-Reply-To: <411709@nixpkgs.nixlore.dev>
 References: <411709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411709/commits/2fea2bbf527ec30a62892f146d1a42305f7aa8f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411709/commits/245b1c1c4859d4e5636dd2d3bccb3e4d3c44558e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default is to checkout a contributors fork as "origin", thus the
-NixOS/nixpkgs remote is most likely named differently. But not everybody
-keeps their fork's main branches up-to-date all the time. Thus the
-script would fail locally.
+In a small terminal window this would just stop running after each
+commit until you exit the pager. That's not what we want when running it
+locally.
 ---
- ci/check-cherry-picks.sh | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ ci/check-cherry-picks.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index 9e12464526d2..44924ab8d8ab 100755
+index 44924ab8d8ab..dd8e9bb0ca19 100755
 --- a/ci/check-cherry-picks.sh
 +++ b/ci/check-cherry-picks.sh
-@@ -14,6 +14,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
- PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
- problem=0
- 
-+# Not everyone calls their remote "origin"
-+remote="$(git remote -v | grep -i 'NixOS/nixpkgs' | head -n1 | cut -f1 || true)"
-+
- commits="$(git rev-list -E -i --grep="cherry.*[0-9a-f]{40}" --reverse "$1..$2")"
- 
- while read -r new_commit_sha ; do
-@@ -40,10 +43,10 @@ while read -r new_commit_sha ; do
-   fi
- 
-   set -f # prevent pathname expansion of patterns
--  for branch_pattern in $PICKABLE_BRANCHES ; do
-+  for pattern in $PICKABLE_BRANCHES ; do
-     set +f # re-enable pathname expansion
- 
--    branches="$(git for-each-ref --format="%(refname)" "refs/remotes/origin/$branch_pattern")"
-+    branches="$(git for-each-ref --format="%(refname)" "refs/remotes/${remote:-origin}/$pattern")"
- 
-     while read -r picked_branch ; do
+@@ -52,7 +52,7 @@ while read -r new_commit_sha ; do
        if git merge-base --is-ancestor "$original_commit_sha" "$picked_branch" ; then
+         echo "  ✔ $original_commit_sha present in branch $picked_branch"
+ 
+-        range_diff_common='git range-diff
++        range_diff_common='git --no-pager range-diff
+           --no-notes
+           --creation-factor=100
+           '"$original_commit_sha~..$original_commit_sha"'

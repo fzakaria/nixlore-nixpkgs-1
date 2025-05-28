@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mona-sans: 1.0.1 -> 2.0
-Date: Wed, 28 May 2025 01:56:42 +0000
-Message-ID: <411597.patch.d4519a6f74c1@nixpkgs.nixlore.dev>
-In-Reply-To: <411597@nixpkgs.nixlore.dev>
-References: <411597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vault-tasks: 0.11.0 -> 0.11.1
+Date: Wed, 28 May 2025 02:01:20 +0000
+Message-ID: <411598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411597/commits/d4519a6f74c14cb7d800ac2e793cba65bc3c421e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mona-sans/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408327.
 
-diff --git a/pkgs/by-name/mo/mona-sans/package.nix b/pkgs/by-name/mo/mona-sans/package.nix
-index bc41d2d58f28..c7942b3ef057 100644
---- a/pkgs/by-name/mo/mona-sans/package.nix
-+++ b/pkgs/by-name/mo/mona-sans/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mona-sans";
--  version = "1.0.1";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${finalAttrs.version}";
-     owner = "github";
-     repo = "mona-sans";
--    sha256 = "sha256-XvqLFzlgIqx9aZH2SEAtwMiuWgUiDi/gHGSpfreUHuk=";
-+    sha256 = "sha256-pFc6EUzf4FlA0LVdDEnFNr7m5V1FLc4jTAvtZdOslTg=";
-   };
- 
-   installPhase = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411598
+base-commit: c59c81b5f4bced8fb97a6a37d2368ba2b70bce7b

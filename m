@@ -1,50 +1,110 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avr-sim: drop
-Date: Wed, 28 May 2025 19:50:18 +0000
-Message-ID: <411856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avr-sim: drop
+Date: Wed, 28 May 2025 19:50:19 +0000
+Message-ID: <411856.patch.1c320d5bd44a@nixpkgs.nixlore.dev>
+In-Reply-To: <411856@nixpkgs.nixlore.dev>
+References: <411856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411856/commits/1c320d5bd44adbc9fef8a23dd971166434df55fb
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build broken since at least march 4th, the program will no longer be updated (currently points to a sketchy gambling page, last update in the previous sitemap in archive.org is from 2018) and could in some part be replaced by `simavr`, [SimulAVR](https://savannah.nongnu.org/news/?id=9606) or AVRStudio (Atmel). It may be used by some university courses, but considering academia in electrical engineering they probably distribute the windows executable anyways (which most likely runs under wine).
-
-It also depends on GTK2 which is EOL #410814
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/av/avr-sim/package.nix | 72 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 72 deletions(-)
+ delete mode 100644 pkgs/by-name/av/avr-sim/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411856
-base-commit: 9a66d538aedbbf2515bd1f450eb0dc3cefbe2bcb
+diff --git a/pkgs/by-name/av/avr-sim/package.nix b/pkgs/by-name/av/avr-sim/package.nix
+deleted file mode 100644
+index 9a4ad182a95f..000000000000
+--- a/pkgs/by-name/av/avr-sim/package.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchzip,
+-  lazarus,
+-  fpc,
+-  pango,
+-  cairo,
+-  glib,
+-  atk,
+-  gtk2,
+-  libX11,
+-  gdk-pixbuf,
+-}:
+-stdenv.mkDerivation rec {
+-  pname = "avr-sim";
+-  version = "2.8";
+-
+-  # Unfortunately old releases get removed:
+-  # http://www.avr-asm-tutorial.net/avr_sim/avr_sim-download.html
+-  # Therefore, fallback to an archive.org snapshot
+-  src = fetchzip {
+-    urls = [
+-      "http://www.avr-asm-tutorial.net/avr_sim/28/avr_sim_28_lin_src.zip"
+-      "https://web.archive.org/web/20231129125754/http://www.avr-asm-tutorial.net/avr_sim/28/avr_sim_28_lin_src.zip"
+-    ];
+-    hash = "sha256-7MgUzMs+l+3RVUbORAWyU1OUpgrKIeWhS+ObgRJtOHc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    lazarus
+-    fpc
+-  ];
+-
+-  buildInputs = [
+-    pango
+-    cairo
+-    glib
+-    atk
+-    gtk2
+-    libX11
+-    gdk-pixbuf
+-  ];
+-
+-  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    lazbuild --lazarusdir=${lazarus}/share/lazarus --build-mode=Release avr_sim.lpi
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-
+-    cp avr_sim $out/bin
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "AVR assembler simulator for the stepwise execution of assembler source code - with many extras";
+-    homepage = "http://www.avr-asm-tutorial.net/avr_sim/index_en.html";
+-    license = licenses.unfree;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ameer ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a6cf0e2bdd4d..9caf4fd322e5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -318,6 +318,7 @@ mapAliases {
+   authy = throw "'authy' has been removed since it reached end of life"; # Added 2024-04-19
+   autoadb = throw "'autoadb' has been removed due to lack of maintenance upstream"; # Added 2025-01-25
+   avldrums-lv2 = throw "'avldrums-lv2' has been renamed to/replaced by 'x42-avldrums'"; # Converted to throw 2024-10-17
++  avr-sim = throw "'avr-sim' has been removed as it was broken and unmaintained. Possible alternatives are 'simavr', SimulAVR and AVRStudio."; # Added 2025-05-31
+   avrlibcCross = avrlibc; # Added 2024-09-06
+   axmldec = throw "'axmldec' has been removed as it was broken and unmaintained for 8 years"; # Added 2025-05-17
+   awesome-4-0 = awesome; # Added 2022-05-05

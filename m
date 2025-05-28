@@ -1,50 +1,120 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyfugue: fix build
-Date: Wed, 28 May 2025 17:37:41 +0000
-Message-ID: <411819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyfugue: fix build
+Date: Wed, 28 May 2025 17:37:42 +0000
+Message-ID: <411819.patch.0171f786f558@nixpkgs.nixlore.dev>
+In-Reply-To: <411819@nixpkgs.nixlore.dev>
+References: <411819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411819/commits/0171f786f558927cdef75619dd7e1fdcc46a1500
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:
-- https://github.com/NixOS/nixpkgs/issues/388196
-- https://github.com/NixOS/nixpkgs/pull/356812
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ti/tinyfugue/001-darwin-fixes.patch       | 27 -----------
+ pkgs/by-name/ti/tinyfugue/fix-build.patch     | 46 +++++++++++++++++++
+ pkgs/by-name/ti/tinyfugue/package.nix         |  2 +-
+ 3 files changed, 47 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/ti/tinyfugue/001-darwin-fixes.patch
+ create mode 100644 pkgs/by-name/ti/tinyfugue/fix-build.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411819
-base-commit: 077773ea4276988c2410cc99939edc00b9b484de
+diff --git a/pkgs/by-name/ti/tinyfugue/001-darwin-fixes.patch b/pkgs/by-name/ti/tinyfugue/001-darwin-fixes.patch
+deleted file mode 100644
+index 4a65f274f98d..000000000000
+--- a/pkgs/by-name/ti/tinyfugue/001-darwin-fixes.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/src/malloc.h b/src/malloc.h
+-index cc4d3bf..bbf78cd 100644
+---- a/src/malloc.h
+-+++ b/src/malloc.h
+-@@ -34,6 +34,10 @@ extern int low_memory_warning;
+- # define realloc(ptr, size)		mrealloc(NULL, ptr, size)
+- # define free(ptr)			mfree(NULL, ptr)
+- #else
+-+#ifdef __APPLE__
+-+    #include <stdlib.h>
+-+    #include <sys/types.h>
+-+#endif
+- # define mmalloc(md, size)		malloc(size)
+- # define mcalloc(md, size)		calloc(size)
+- # define mrealloc(md, ptr, size)	realloc(ptr, size)
+-diff --git a/src/tfio.c b/src/tfio.c
+-index 2cd2103..8640f2b 100644
+---- a/src/tfio.c
+-+++ b/src/tfio.c
+-@@ -70,6 +70,7 @@ static void fileputs(const char *str, FILE *fp);
+- static void filenputs(const char *str, int n, FILE *fp);
+- static void queueputline(conString *line, TFILE *file);
+- 
+-+extern void    main_loop(void);
+- 
+- void init_tfio(void)
+- {
+diff --git a/pkgs/by-name/ti/tinyfugue/fix-build.patch b/pkgs/by-name/ti/tinyfugue/fix-build.patch
+new file mode 100644
+index 000000000000..f39c9bdbb7d7
+--- /dev/null
++++ b/pkgs/by-name/ti/tinyfugue/fix-build.patch
+@@ -0,0 +1,46 @@
++diff -ur a/src/malloc.c b/src/malloc.c
++--- a/src/malloc.c
+++++ b/src/malloc.c
++@@ -12,7 +12,6 @@
++ #include "signals.h"
++ #include "malloc.h"
++ 
++-caddr_t mmalloc_base = NULL;
++ int low_memory_warning = 0;
++ static char *reserve = NULL;
++ 
++diff -ur a/src/malloc.h b/src/malloc.h
++--- a/src/malloc.h
+++++ b/src/malloc.h
++@@ -34,6 +34,8 @@
++ # define realloc(ptr, size)		mrealloc(NULL, ptr, size)
++ # define free(ptr)			mfree(NULL, ptr)
++ #else
+++# include <stdlib.h>
+++# include <sys/types.h>
++ # define mmalloc(md, size)		malloc(size)
++ # define mcalloc(md, size)		calloc(size)
++ # define mrealloc(md, ptr, size)	realloc(ptr, size)
++diff -ur a/src/socket.c b/src/socket.c
++--- a/src/socket.c
+++++ b/src/socket.c
++@@ -2600,7 +2600,7 @@
++ 	    socks_with_lines--;
++ 
++ 	if (line->attrs & (F_TFPROMPT)) {
++-	    incoming_text = line;
+++	    incoming_text = (String*)line;
++ 	    handle_prompt(incoming_text, 0, TRUE);
++ 	    continue;
++ 	}
++diff -ur a/src/tfio.c b/src/tfio.c
++--- a/src/tfio.c
+++++ b/src/tfio.c
++@@ -70,6 +70,7 @@
++ static void filenputs(const char *str, int n, FILE *fp);
++ static void queueputline(conString *line, TFILE *file);
++ 
+++extern void main_loop(void);
++ 
++ void init_tfio(void)
++ {
+diff --git a/pkgs/by-name/ti/tinyfugue/package.nix b/pkgs/by-name/ti/tinyfugue/package.nix
+index 982e6038592d..f2bfe84940d9 100644
+--- a/pkgs/by-name/ti/tinyfugue/package.nix
++++ b/pkgs/by-name/ti/tinyfugue/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
+-    ./001-darwin-fixes.patch
++    ./fix-build.patch
+   ];
+ 
+   configureFlags = optional (!sslSupport) "--disable-ssl";

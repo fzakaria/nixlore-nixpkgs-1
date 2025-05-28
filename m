@@ -1,12 +1,12 @@
 From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mealie: add extraOptions to allow setting trusted proxies
-Date: Wed, 28 May 2025 07:34:43 +0000
-Message-ID: <408843.rc2111155774@nixpkgs.nixlore.dev>
-In-Reply-To: <408843.rc2108311015@nixpkgs.nixlore.dev>
-References: <408843@nixpkgs.nixlore.dev> <408843.rc2108311015@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 07:34:46 +0000
+Message-ID: <408843.rc2111155858@nixpkgs.nixlore.dev>
+In-Reply-To: <408843.rc2108314886@nixpkgs.nixlore.dev>
+References: <408843@nixpkgs.nixlore.dev> <408843.rc2108314886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2111155774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2111155858
 X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 >      };
 >  
 > +    extraOptions = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      default = [ ];
+> +      example = [ "--forwarded-allow-ips=10.44.0.11" ];
 
-Alright, could you then put in the description that it's the commandline arguments for `gunicorn` ?
+For example `--log-level LEVEL` (you could link to [the gunicorn docs](https://docs.gunicorn.org/en/stable/settings.html) in the description of the option as well)

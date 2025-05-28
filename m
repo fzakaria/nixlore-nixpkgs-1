@@ -1,23 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sourcehut: nginx integration cannot find static files
-Date: Wed, 28 May 2025 01:59:40 +0000
-Message-ID: <411553.c2914652759@nixpkgs.nixlore.dev>
-In-Reply-To: <411553@nixpkgs.nixlore.dev>
-References: <411553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semantic-release: 24.2.4 -> 24.2.5
+Date: Wed, 28 May 2025 02:17:23 +0000
+Message-ID: <411309.r2873337878@nixpkgs.nixlore.dev>
+In-Reply-To: <411309@nixpkgs.nixlore.dev>
+References: <411309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411553#issuecomment-2914652759
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411309#pullrequestreview-2873337878
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the module is missing a fix for the following upstream breaking change from January 2025:
+Approved.
 
-> ## Static web resources relocated
-> 
-> Static files used by the web frontend (e.g. CSS) have been moved to
-> /usr/share/sourcehut/static, from their previous location at
-> /usr/lib/python3.x.
+It works well locally!
 
-https://lists.sr.ht/~sircmpwn/sr.ht-admins/%3C9b26df48-b9be-4239-8b58-7c169228aa20@bitfehler.net%3E
+```
+❯ nix build github:r-ryantm/nixpkgs/b5740d8c2749d65a0263e4dbc3eb6e3450c918fd#semantic-release
+❯ ./result/bin/semantic-release --version
+24.2.5
+```
+
+Reviewed-by: sestrella <sestrella@users.noreply.github.com>

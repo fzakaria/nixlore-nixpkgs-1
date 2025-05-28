@@ -1,15 +1,16 @@
-From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dness: init at 0.5.7
-Date: Wed, 28 May 2025 08:25:00 +0000
-Message-ID: <411007.c2915426489@nixpkgs.nixlore.dev>
-In-Reply-To: <411007@nixpkgs.nixlore.dev>
-References: <411007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.maximedenes.vscoq: 2.2.5 -> 2.2.6
+Date: Wed, 28 May 2025 09:34:29 +0000
+Message-ID: <410879.c2915641585@nixpkgs.nixlore.dev>
+In-Reply-To: <410879@nixpkgs.nixlore.dev>
+References: <410879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411007#issuecomment-2915426489
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410879#issuecomment-2915641585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, all the checks pass.  Ready for review!
+Successfully created backport PR for `release-25.05`:
+- #411690

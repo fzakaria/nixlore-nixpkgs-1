@@ -1,15 +1,49 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-02-23 -> 0-unstable-2025-05-18
-Date: Wed, 28 May 2025 14:39:54 +0000
-Message-ID: <410310.c2916601635@nixpkgs.nixlore.dev>
-In-Reply-To: <410310@nixpkgs.nixlore.dev>
-References: <410310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 36.0.0 -> 36.0.3
+Date: Wed, 28 May 2025 14:50:02 +0000
+Message-ID: <410458.c2916635008@nixpkgs.nixlore.dev>
+In-Reply-To: <410458@nixpkgs.nixlore.dev>
+References: <410458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410310#issuecomment-2916601635
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410458#issuecomment-2916635008
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can this backport stable as well?  this version bumps to v45 of the mux protocol, so new (current) clients will not be able to connect to the version ((v44) on 25.05 now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410458`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15303061867
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx

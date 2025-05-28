@@ -1,31 +1,19 @@
-From: "Mason Mackaman" <masondeanm@aol.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add meta.mainProgram to crane/go-containerregistry
-Date: Wed, 28 May 2025 17:16:07 +0000
-Message-ID: <411807.patch.694246f27585@nixpkgs.nixlore.dev>
-In-Reply-To: <411807@nixpkgs.nixlore.dev>
-References: <411807@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: unnecessary kio build input
+Date: Wed, 28 May 2025 17:16:10 +0000
+Message-ID: <411721.c2917059701@nixpkgs.nixlore.dev>
+In-Reply-To: <411721@nixpkgs.nixlore.dev>
+References: <411721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411807/commits/694246f27585877eff8bb568ab6310c781d4b3a9
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411721#issuecomment-2917059701
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so `lib.getExe pkgs.crane` works
----
- pkgs/by-name/go/go-containerregistry/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/go/go-containerregistry/package.nix b/pkgs/by-name/go/go-containerregistry/package.nix
-index bd307c577a14..2e8bf5d90543 100644
---- a/pkgs/by-name/go/go-containerregistry/package.nix
-+++ b/pkgs/by-name/go/go-containerregistry/package.nix
-@@ -68,6 +68,7 @@ buildGoModule rec {
-     description = "Tools for interacting with remote images and registries including crane and gcrane";
-     homepage = "https://github.com/google/go-containerregistry";
-     license = licenses.asl20;
-+    mainProgram = "crane";
-     maintainers = with maintainers; [ yurrriq ];
-   };
- }
+Well, this certainly does wonders for the closure size:
+```bash
+/nix/store/xpinf75gxhl8aglw2z7631k89iiml7rz-keepassxc-2.7.10      38.1 MiB       884.4 MiB # current master
+/nix/store/ybqfbc07i4w7cs5n1m9x33racy2zksd7-keepassxc-2.7.10      38.0 MiB       560.3 MiB # KIO removed
+```

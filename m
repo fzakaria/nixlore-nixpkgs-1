@@ -1,46 +1,80 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] siyuan: 3.1.28 -> 3.1.31
-Date: Wed, 28 May 2025 00:23:59 +0000
-Message-ID: <411576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] siyuan: 3.1.28 -> 3.1.31
+Date: Wed, 28 May 2025 00:24:00 +0000
+Message-ID: <411576.patch.33a3784d5e37@nixpkgs.nixlore.dev>
+In-Reply-To: <411576@nixpkgs.nixlore.dev>
+References: <411576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411576/commits/33a3784d5e37111b2e933cec41ce2532c8dca2b8
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/siyuan/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411576
-base-commit: 5abd5971abda61b26066518c4ab9a3a5a27e4803
+diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+index 2f731da1646f..1eee8fc15de6 100644
+--- a/pkgs/by-name/si/siyuan/package.nix
++++ b/pkgs/by-name/si/siyuan/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  buildGo123Module,
++  buildGoModule,
+   replaceVars,
+   pandoc,
+   nodejs,
+@@ -35,20 +35,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "siyuan";
+-  version = "3.1.28";
++  version = "3.1.31";
+ 
+   src = fetchFromGitHub {
+     owner = "siyuan-note";
+     repo = "siyuan";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-s36rtNmVAp17Okj71NE/jgIM/pEZNS+oOYZ8rnjv6Ow=";
++    hash = "sha256-l9FAGZzu8z5Q4gRoaZ8Z8tYkBEw9Yq9mfmWOKO39KLI=";
+   };
+ 
+-  kernel = buildGo123Module {
++  kernel = buildGoModule {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/kernel";
+-    vendorHash = "sha256-i/hpP9S9vGS/jP3gKceDY00wgnBDkmsfYRZtsYQOjck=";
++    vendorHash = "sha256-uREgNsDGFLzkOBkO2D2/vbJJ8A2rfy0nK2Dx/OvWf9c=";
+ 
+     patches = [
+       (replaceVars ./set-pandoc-path.patch {
+@@ -75,6 +75,12 @@ stdenv.mkDerivation (finalAttrs: {
+     tags = [ "fts5" ];
+   };
+ 
++  # this should contain a 'packages' key, but it doesn't...
++  # we can remove it because it's not needed to build
++  postPatch = ''
++    rm pnpm-workspace.yaml
++  '';
++
+   nativeBuildInputs = [
+     nodejs
+     pnpm.configHook
+@@ -88,8 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       sourceRoot
++      postPatch
+       ;
+-    hash = "sha256-5KqMmpcI+4iy3Ff72D8aUvhPttW2vwTI8aTwXBJ7sqo=";
++    hash = "sha256-U8n9FLwJqBq16CTmiIDSh0u4lguSn0rF4jUkU25iu98=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/app";

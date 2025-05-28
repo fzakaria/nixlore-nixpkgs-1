@@ -1,26 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.230.0 -> 1.231.0
-Date: Tue, 27 May 2025 22:50:27 +0000
-Message-ID: <410385.c2914363855@nixpkgs.nixlore.dev>
-In-Reply-To: <410385@nixpkgs.nixlore.dev>
-References: <410385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 6.2.0 -> 6.3.2
+Date: Wed, 28 May 2025 00:23:01 +0000
+Message-ID: <410061.merged.1748391781@nixpkgs.nixlore.dev>
+In-Reply-To: <410061@nixpkgs.nixlore.dev>
+References: <410061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410385#issuecomment-2914363855
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410061
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can merge this pr made by r-ryantm
-
-- if you are a maintainer and
-- if your package is in `pkgs/by-name`
-
-just comment
-
-```
-@NixOS/nixpkgs-merge-bot merge
-```
-
-See https://github.com/NixOS/nixpkgs-merge-bot#features
+Merged into master as 5abd5971abda61b26066518c4ab9a3a5a27e4803.

@@ -1,15 +1,15 @@
-From: "bemyak" <bemyak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 5.2.4 -> 6.0.1
-Date: Wed, 28 May 2025 09:20:55 +0000
-Message-ID: <391563.c2915595542@nixpkgs.nixlore.dev>
-In-Reply-To: <391563@nixpkgs.nixlore.dev>
-References: <391563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libidn: 1.42 -> 1.43
+Date: Wed, 28 May 2025 09:48:34 +0000
+Message-ID: <391985.c2915691562@nixpkgs.nixlore.dev>
+In-Reply-To: <391985@nixpkgs.nixlore.dev>
+References: <391985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391563#issuecomment-2915595542
-X-GitHub-Login: bemyak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391985#issuecomment-2915691562
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the release is out of the door now, can we proceed with merging this? :slightly_smiling_face:
+Announcement: https://lists.gnu.org/archive/html/help-libidn/2025-03/msg00014.html

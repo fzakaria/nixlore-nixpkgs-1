@@ -1,50 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.libcst: 1.7.0 -> 1.8.0
-Date: Wed, 28 May 2025 16:50:18 +0000
-Message-ID: <411796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyyaml-ft: init at 7.0.1
+Date: Wed, 28 May 2025 16:50:19 +0000
+Message-ID: <411796.patch.bdcf7778484e@nixpkgs.nixlore.dev>
+In-Reply-To: <411796@nixpkgs.nixlore.dev>
+References: <411796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411796/commits/bdcf7778484e884a7e908f6ec428e3c888774aac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Instagram/LibCST/compare/refs/tags/v1.7.0...refs/tags/v1.8.0
-
-Changelog: https://github.com/Instagram/LibCST/blob/v1.8.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyyaml-ft/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyyaml-ft/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411796
-base-commit: e1e2f77161214578ab7bbc7c746d20ca3553ca66
+diff --git a/pkgs/development/python-modules/pyyaml-ft/default.nix b/pkgs/development/python-modules/pyyaml-ft/default.nix
+new file mode 100644
+index 000000000000..5106be721f67
+--- /dev/null
++++ b/pkgs/development/python-modules/pyyaml-ft/default.nix
+@@ -0,0 +1,44 @@
++{
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  lib,
++  libyaml,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pyyaml";
++  version = "7.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.13";
++
++  src = fetchFromGitHub {
++    owner = "Quansight-Labs";
++    repo = "pyyaml-ft";
++    tag = "v${version}";
++    hash = "sha256-hmHozVmqQuS+NqRN2SSEqNCemyKcBM19elhka4GykE0=";
++  };
++
++  build-system = [
++    cython
++    setuptools
++  ];
++
++  buildInputs = [ libyaml ];
++
++  pythonImportsCheck = [ "yaml" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    changelog = "https://github.com/Quansight-Labs/pyyaml-ft/blob/${src.tag}/CHANGES";
++    description = "YAML parser and emitter for Python with support for free-threading";
++    homepage = "https://github.com/Quansight-Labs/pyyaml-ft";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbd80431a5b1..68ec7d508c8c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14682,6 +14682,8 @@ self: super: with self; {
+ 
+   pyyaml-env-tag = callPackage ../development/python-modules/pyyaml-env-tag { };
+ 
++  pyyaml-ft = callPackage ../development/python-modules/pyyaml-ft { };
++
+   pyyaml-include = callPackage ../development/python-modules/pyyaml-include { };
+ 
+   pyyardian = callPackage ../development/python-modules/pyyardian { };

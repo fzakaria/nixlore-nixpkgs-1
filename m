@@ -1,17 +1,22 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.173 -> 2.178
-Date: Wed, 28 May 2025 07:05:08 +0000
-Message-ID: <411640.r2873842957@nixpkgs.nixlore.dev>
-In-Reply-To: <411640@nixpkgs.nixlore.dev>
-References: <411640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: fix eval
+Date: Wed, 28 May 2025 07:06:46 +0000
+Message-ID: <411634.rc2111099043@nixpkgs.nixlore.dev>
+In-Reply-To: <411634.rc2111087299@nixpkgs.nixlore.dev>
+References: <411634@nixpkgs.nixlore.dev> <411634.rc2111087299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411640#pullrequestreview-2873842957
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411634#discussion_r2111099043
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/discourse.nix b/nixos/tests/discourse.nix
+> @@ -62,7 +59,7 @@ in
+>  
+>        services.discourse = {
+>          enable = true;
+> -        inherit admin package;
 
-Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
+Okay then I'll fix this.

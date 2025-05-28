@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.133.1 -> 1.134.0
-Date: Wed, 28 May 2025 12:54:11 +0000
-Message-ID: <411592.c2916205577@nixpkgs.nixlore.dev>
-In-Reply-To: <411592@nixpkgs.nixlore.dev>
-References: <411592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: patch CVE-2025-4947 and CVE-2025-5025 for WolfSSL backend
+Date: Wed, 28 May 2025 12:56:28 +0000
+Message-ID: <411667.c2916214294@nixpkgs.nixlore.dev>
+In-Reply-To: <411667@nixpkgs.nixlore.dev>
+References: <411667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411592#issuecomment-2916205577
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411667#issuecomment-2916214294
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-411592-to-release-25.05 origin/release-25.05
-cd .worktree/backport-411592-to-release-25.05
-git switch --create backport-411592-to-release-25.05
-git cherry-pick -x 56632eb784483ae5e747a54ff5298f0f4c219d1b
-```
+curl 8.14.0 has been released at the same time as the advisory. I think we should be able to update here instead of backporting the patch

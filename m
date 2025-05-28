@@ -1,48 +1,86 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone: 1.69.2 -> 1.69.3
-Date: Wed, 28 May 2025 12:58:19 +0000
-Message-ID: <411726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: 1.69.2 -> 1.69.3
+Date: Wed, 28 May 2025 12:58:20 +0000
+Message-ID: <411726.patch.ff4ae73e2078@nixpkgs.nixlore.dev>
+In-Reply-To: <411726@nixpkgs.nixlore.dev>
+References: <411726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411726/commits/ff4ae73e20782c2cbe348770c784707478867c72
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://rclone.org/changelog/#v1-69-3-2025-05-21
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/sync/rclone/default.nix        | 11 ++------
+ .../sync/rclone/purego-update.patch           | 28 -------------------
+ 2 files changed, 3 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/rclone/purego-update.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411726
-base-commit: 801314e28327222cfa706305f9a60a18524a42ee
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index 82de95739948..10df3c901135 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildGoModule rec {
+   pname = "rclone";
+-  version = "1.69.2";
++  version = "1.69.3";
+ 
+   outputs = [
+     "out"
+@@ -28,15 +28,10 @@ buildGoModule rec {
+     owner = "rclone";
+     repo = "rclone";
+     tag = "v${version}";
+-    hash = "sha256-WhviYa9H3FsYRgnUhheP6dRj9A9l2nrGeFAhUj5TCKU=";
++    hash = "sha256-VLE9cWR4Wp+MDbwmfNaJArxhXTOcVfM2C1TMCymKflw=";
+   };
+ 
+-  patches = [
+-    # TODO: remove after updating to 1.69.3
+-    ./purego-update.patch
+-  ];
+-
+-  vendorHash = "sha256-Wu9d98SIENCkJYoGT/f9KN8vnYYGMN7HxhzqtkOYQ/8=";
++  vendorHash = "sha256-WY5xBBOhDRl+mU0KuVxph0wDhfUYLI0gmiGY1boxmKU=";
+ 
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/applications/networking/sync/rclone/purego-update.patch b/pkgs/applications/networking/sync/rclone/purego-update.patch
+deleted file mode 100644
+index b936c1c0a07f..000000000000
+--- a/pkgs/applications/networking/sync/rclone/purego-update.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index f4d830b89..af23fc0d9 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -134,7 +134,7 @@ require (
+- 	github.com/cronokirby/saferith v0.33.0 // indirect
+- 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
+- 	github.com/dustin/go-humanize v1.0.1 // indirect
+--	github.com/ebitengine/purego v0.8.1 // indirect
+-+	github.com/ebitengine/purego v0.8.3 // indirect
+- 	github.com/emersion/go-message v0.18.0 // indirect
+- 	github.com/emersion/go-textwrapper v0.0.0-20200911093747-65d896831594 // indirect
+- 	github.com/emersion/go-vcard v0.0.0-20230815062825-8fda7d206ec9 // indirect
+-diff --git a/go.sum b/go.sum
+-index 06a76c5ef..28b4dddbe 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -213,8 +213,8 @@ github.com/dsnet/try v0.0.3/go.mod h1:WBM8tRpUmnXXhY1U6/S8dt6UWdHTQ7y8A5YSkRCkq4
+- github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
+- github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
+- github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
+--github.com/ebitengine/purego v0.8.1 h1:sdRKd6plj7KYW33EH5As6YKfe8m9zbN9JMrOjNVF/BE=
+--github.com/ebitengine/purego v0.8.1/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
+-+github.com/ebitengine/purego v0.8.3 h1:K+0AjQp63JEZTEMZiwsI9g0+hAMNohwUOtY0RPGexmc=
+-+github.com/ebitengine/purego v0.8.3/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
+- github.com/emersion/go-message v0.18.0 h1:7LxAXHRpSeoO/Wom3ZApVZYG7c3d17yCScYce8WiXA8=
+- github.com/emersion/go-message v0.18.0/go.mod h1:Zi69ACvzaoV/MBnrxfVBPV3xWEuCmC2nEN39oJF4B8A=
+- github.com/emersion/go-textwrapper v0.0.0-20200911093747-65d896831594 h1:IbFBtwoTQyw0fIM5xv1HF+Y+3ZijDR839WMulgxCcUY=

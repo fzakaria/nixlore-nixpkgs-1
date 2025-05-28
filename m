@@ -1,56 +1,30 @@
-From: "BlockListed" <BlockListed@users.noreply.github.com>
+From: "BlockListed" <44610569+BlockListed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] printrun: add missing platformdirs dependency
-Date: Wed, 28 May 2025 20:26:54 +0000
-Message-ID: <411882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] printrun: add platformdirs dependency
+Date: Wed, 28 May 2025 20:26:55 +0000
+Message-ID: <411882.patch.d1d8aedb4598@nixpkgs.nixlore.dev>
+In-Reply-To: <411882@nixpkgs.nixlore.dev>
+References: <411882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882/commits/d1d8aedb459852446943c6d75a5e7e72cb454b8b
 X-GitHub-Login: BlockListed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added the `platformdirs` dependency to the printrun package. Without it
-neither pronterface nor pronsole work.
-
-Overriding printrun like this fixed the issue for me.
-```
-(pkgs.printrun.overridePythonAttrs (old: {
-  propagatedBuildInputs = old.propagatedBuildInputs ++ [ pkgs.python3Packages.platformdirs ];
-}))
-```
-I applied this fix to the original package.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/printrun/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411882
-base-commit: 2cd3cac16691a933e94276f0a810453f17775c28
+diff --git a/pkgs/by-name/pr/printrun/package.nix b/pkgs/by-name/pr/printrun/package.nix
+index dffe40707e5b..7962606dd906 100644
+--- a/pkgs/by-name/pr/printrun/package.nix
++++ b/pkgs/by-name/pr/printrun/package.nix
+@@ -34,6 +34,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3Packages; [
+     appdirs
++    platformdirs
+     cython
+     dbus-python
+     numpy

@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-native: 24.0.3.1 -> 25.0.2.1
-Date: Wed, 28 May 2025 06:35:54 +0000
-Message-ID: <411585.c2915140266@nixpkgs.nixlore.dev>
-In-Reply-To: <411585@nixpkgs.nixlore.dev>
-References: <411585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-05-14 -> latest-unstable-2025-05-19
+Date: Wed, 28 May 2025 06:40:46 +0000
+Message-ID: <411643.c2915150165@nixpkgs.nixlore.dev>
+In-Reply-To: <411643@nixpkgs.nixlore.dev>
+References: <411643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411585#issuecomment-2915140266
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411643#issuecomment-2915150165
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411585`
+Command: `nixpkgs-review pr 411643`
+Commit: `20b87a2b145996abee2a8a40c60a5f8ab7c2f08e`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.wgpu-py
-- python312Packages.wgpu-py.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
-- wgpu-native
-- wgpu-native.dev
+- polarity

@@ -1,19 +1,27 @@
-From: "emmertex" <emmertex@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.132.3 -> 1.133.1
-Date: Wed, 28 May 2025 06:39:55 +0000
-Message-ID: <409815.c2915148432@nixpkgs.nixlore.dev>
-In-Reply-To: <409815@nixpkgs.nixlore.dev>
-References: <409815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: fix Darwin and musl tests
+Date: Wed, 28 May 2025 08:13:46 +0000
+Message-ID: <409705.rc2111233127@nixpkgs.nixlore.dev>
+In-Reply-To: <409705.rc2103226207@nixpkgs.nixlore.dev>
+References: <409705@nixpkgs.nixlore.dev> <409705.rc2103226207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409815#issuecomment-2915148432
-X-GitHub-Login: emmertex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409705#discussion_r2111233127
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry for not responding earlier @dotlambda @Scrumplex ,  I have tried to fix it but I am somewhat at a loss.  
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -134,69 +134,75 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      for f in regress/sftp-cmds.sh regress/forwarding.sh; do
+> +        substituteInPlace $f --replace '/bin' "$(dirname $(type -p ls))"
+> +      done
+> +
+> +      # set up NIX_REDIRECTS for direct invocations
+> +      set -a; source ~/.ssh/environment.base; set +a
+> +    ''
+> +    + lib.optionalString (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isMusl) ''
 
-If it is an issue with my configuration and not a nixos bug I am not sure, as this is an untouched dedicated immich/nixos deployment since @dotlambda very first got this into nixos.  
-
-I am rather busy for now, and I will try again in a few days, if no one else has had it and been resolved, I will post an issue then.
+I think softhsm is available on `unix` so we may need this one to be specifically "not Darwin and musl"?

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc94: don't roundtrip C compilation via assembly
-Date: Wed, 28 May 2025 11:35:53 +0000
-Message-ID: <410085.c2915978692@nixpkgs.nixlore.dev>
-In-Reply-To: <410085@nixpkgs.nixlore.dev>
-References: <410085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptpad: fix broken symlink that renders cryptpad unusable
+Date: Wed, 28 May 2025 12:34:22 +0000
+Message-ID: <410514.c2916147491@nixpkgs.nixlore.dev>
+In-Reply-To: <410514@nixpkgs.nixlore.dev>
+References: <410514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410085#issuecomment-2915978692
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410514#issuecomment-2916147491
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411716
+Thank you!

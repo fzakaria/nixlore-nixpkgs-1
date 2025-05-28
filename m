@@ -1,81 +1,46 @@
-From: "Isaac Spencer" <isaac.spencer@idp.wichita.edu>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: raylib patch adds vendored.patch to patch vendored packages that are normally builtin
-Date: Wed, 28 May 2025 19:41:28 +0000
-Message-ID: <411850.patch.5da92926c0f7@nixpkgs.nixlore.dev>
-In-Reply-To: <411850@nixpkgs.nixlore.dev>
-References: <411850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.colcon-package-information: init at 0.4.0
+Date: Wed, 28 May 2025 19:42:13 +0000
+Message-ID: <411851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411850/commits/5da92926c0f76a555c9b389258e6635c15c5286f
-X-GitHub-Login: 22ispencer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411851
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/package.nix    |  1 +
- pkgs/by-name/od/odin/vendored.patch | 43 +++++++++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/od/odin/vendored.patch
+## Things done
 
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index 6fea6313b0f2..1b2d3e1a2a33 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./darwin-remove-impure-links.patch
-+    ./vendored.patch
-   ];
-   postPatch = ''
-     patchShebangs --build build_odin.sh
-diff --git a/pkgs/by-name/od/odin/vendored.patch b/pkgs/by-name/od/odin/vendored.patch
-new file mode 100644
-index 000000000000..325c0cbd0afd
---- /dev/null
-+++ b/pkgs/by-name/od/odin/vendored.patch
-@@ -0,0 +1,43 @@
-+--- a/vendor/raylib/raylib.odin
-++++ b/vendor/raylib/raylib.odin
-+@@ -102,39 +102,7 @@ MAX_TEXT_BUFFER_LENGTH :: #config(RAYLIB_MAX_TEXT_BUFFER_LENGTH, 1024)
-+ RAYLIB_SHARED :: #config(RAYLIB_SHARED, false)
-+ RAYLIB_WASM_LIB :: #config(RAYLIB_WASM_LIB, "wasm/libraylib.a")
-+ 
-+-when ODIN_OS == .Windows {
-+-	@(extra_linker_flags="/NODEFAULTLIB:" + ("msvcrt" when RAYLIB_SHARED else "libcmt"))
-+-	foreign import lib {
-+-		"windows/raylibdll.lib" when RAYLIB_SHARED else "windows/raylib.lib" ,
-+-		"system:Winmm.lib",
-+-		"system:Gdi32.lib",
-+-		"system:User32.lib",
-+-		"system:Shell32.lib",
-+-	}
-+-} else when ODIN_OS == .Linux  {
-+-	foreign import lib {
-+-		// Note(bumbread): I'm not sure why in `linux/` folder there are
-+-		// multiple copies of raylib.so, but since these bindings are for
-+-		// particular version of the library, I better specify it. Ideally,
-+-		// though, it's best specified in terms of major (.so.4)
-+-		"linux/libraylib.so.550" when RAYLIB_SHARED else "linux/libraylib.a",
-+-		"system:dl",
-+-		"system:pthread",
-+-	}
-+-} else when ODIN_OS == .Darwin {
-+-	foreign import lib {
-+-		"macos/libraylib.550.dylib" when RAYLIB_SHARED else "macos/libraylib.a",
-+-		"system:Cocoa.framework",
-+-		"system:OpenGL.framework",
-+-		"system:IOKit.framework",
-+-	} 
-+-} else when ODIN_ARCH == .wasm32 || ODIN_ARCH == .wasm64p32 {
-+-	foreign import lib {
-+-		RAYLIB_WASM_LIB,
-+-	}
-+-} else {
-+-	foreign import lib "system:raylib"
-+-}
-++foreign import lib "system:raylib"
-+ 
-+ VERSION_MAJOR :: 5
-+ VERSION_MINOR :: 5
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411851
+base-commit: 7211320f1aa9765f04dbfbb211f8b5818baeb4df

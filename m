@@ -1,41 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.zxcvbn: 4.4.28 -> 4.5.0
-Date: Wed, 28 May 2025 16:01:10 +0000
-Message-ID: <411784.patch.2bd507537eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pretalx: 2024.3.1 -> 2025.1.0
+Date: Wed, 28 May 2025 16:01:11 +0000
+Message-ID: <411784.patch.21d627b95467@nixpkgs.nixlore.dev>
 In-Reply-To: <411784@nixpkgs.nixlore.dev>
 References: <411784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411784/commits/2bd507537eeb376d7a1e6a42d9af5b1f3d9cecca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411784/commits/21d627b95467607149045add5a2d45e094286944
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dwolfhub/zxcvbn-python/compare/refs/tags/v4.4.28...refs/tags/v4.5.0
+https://pretalx.com/p/news/releasing-pretalx-2025-1-0/
+https://docs.pretalx.org/changelog/#2025.1.0
 ---
- pkgs/development/python-modules/zxcvbn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/pretalx/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zxcvbn/default.nix b/pkgs/development/python-modules/zxcvbn/default.nix
-index 1c4708846e13..689d7dd3459f 100644
---- a/pkgs/development/python-modules/zxcvbn/default.nix
-+++ b/pkgs/development/python-modules/zxcvbn/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "zxcvbn";
--  version = "4.4.28";
-+  version = "4.5.0";
-   format = "setuptools";
- 
-   # no tests included in PyPI tarball
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "dwolfhub";
-     repo = "zxcvbn-python";
-     tag = "v${version}";
--    hash = "sha256-etcST7pxlpOH5Q9KtOPGf1vmnkyjEp6Cd5QCmBjW9Hc=";
-+    hash = "sha256-0SVJkJMEMnZVMpamDVP02kMwWRSj5zGlrMYG9kn0aXQ=";
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 66afbf46c56f..a2dccadd422e 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -22,13 +22,13 @@ let
+     };
    };
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  version = "2024.3.1";
++  version = "2025.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pretalx";
+     repo = "pretalx";
+     rev = "v${version}";
+-    hash = "sha256-y3BsNmLh9M5NgDPURCjCGWYci40hYcQtDVqsu2HqPRU=";
++    hash = "sha256-BlPmrfHbpsLI8DCldzoRudpf7T4SUpJXQA5h9o4Thek=";
+   };
+ 
+   meta = with lib; {
+@@ -48,7 +48,7 @@ let
+ 
+     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
+ 
+-    npmDepsHash = "sha256-i7awRuR7NxhpxN2IZuI01PsN6FjXht7BxTbB1k039HA=";
++    npmDepsHash = "sha256-8difCdoG7j75wqwuWA/VBRk9oTjsM0QqLnR0iLkd/FY=";
+ 
+     npmBuildScript = "build";
+ 
+@@ -79,6 +79,7 @@ python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   pythonRelaxDeps = [
++    "beautifulsoup4"
+     "bleach"
+     "celery"
+     "css-inline"
+@@ -106,8 +107,8 @@ python.pkgs.buildPythonApplication rec {
+       beautifulsoup4
+       bleach
+       celery
+-      css-inline
+       csscompressor
++      css-inline
+       cssutils
+       defusedcsv
+       defusedxml
+@@ -124,6 +125,8 @@ python.pkgs.buildPythonApplication rec {
+       django-libsass
+       django-scopes
+       djangorestframework
++      drf-flex-fields
++      drf-spectacular
+       libsass
+       markdown
+       pillow

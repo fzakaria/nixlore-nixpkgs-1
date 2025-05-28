@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svdtools: 0.4.6 -> 0.5.0
-Date: Wed, 28 May 2025 02:01:58 +0000
-Message-ID: <410734.merged.1748397718@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 02:01:59 +0000
+Message-ID: <410734.c2914656585@nixpkgs.nixlore.dev>
 In-Reply-To: <410734@nixpkgs.nixlore.dev>
 References: <410734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410734#issuecomment-2914656585
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 058ad3555c8a1b49f0ff3653f528095febb58400.
+Merge completed (#306934)

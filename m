@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: 0.11.8 -> 0.12.2
-Date: Wed, 28 May 2025 21:45:55 +0000
-Message-ID: <409178.rc2112806002@nixpkgs.nixlore.dev>
-In-Reply-To: <409178.rc2112794694@nixpkgs.nixlore.dev>
-References: <409178@nixpkgs.nixlore.dev> <409178.rc2112794694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: Fix bind paths
+Date: Wed, 28 May 2025 23:19:04 +0000
+Message-ID: <409310.c2917825199@nixpkgs.nixlore.dev>
+In-Reply-To: <409310@nixpkgs.nixlore.dev>
+References: <409310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409178#discussion_r2112806002
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409310#issuecomment-2917825199
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-
-See https://github.com/NixOS/nixpkgs/pull/409178#issuecomment-2913553532 - we have to create a mechanism to support that. Currently in 0.x users will have to check themselves before upgrading.
+For whatever it's worth, LGTM. I'm all in favor of removing the directory mount logic; it should make #407768 much simpler as I can simply set the option read-write with a note about adding a `ReadWritePath`(/`BindPath`? Not exactly sure what the difference is, they seem to be functionally and technically identical), no need to worry about a separate database folder as my PR currently recommends. I'll rebase #407768 once this is merged.

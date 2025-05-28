@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prrte: 3.0.10 -> 3.0.11
-Date: Wed, 28 May 2025 08:28:53 +0000
-Message-ID: <411108.c2915437268@nixpkgs.nixlore.dev>
-In-Reply-To: <411108@nixpkgs.nixlore.dev>
-References: <411108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smtp4dev: use finalAttrs pattern, fix updateScript, adopt
+Date: Wed, 28 May 2025 09:40:37 +0000
+Message-ID: <411238.r2874326686@nixpkgs.nixlore.dev>
+In-Reply-To: <411238@nixpkgs.nixlore.dev>
+References: <411238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411108#issuecomment-2915437268
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411238#pullrequestreview-2874326686
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411677
+Approved.
+
+LGTM many thanks for this!
+
+Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>

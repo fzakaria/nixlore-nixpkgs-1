@@ -1,17 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.62.3 -> 2.63.0
-Date: Wed, 28 May 2025 06:28:19 +0000
-Message-ID: <411648.r2873752931@nixpkgs.nixlore.dev>
-In-Reply-To: <411648@nixpkgs.nixlore.dev>
-References: <411648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: disable memlocking when building with PAM support
+Date: Wed, 28 May 2025 06:28:34 +0000
+Message-ID: <411653.c2915126017@nixpkgs.nixlore.dev>
+In-Reply-To: <411653@nixpkgs.nixlore.dev>
+References: <411653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411648#pullrequestreview-2873752931
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411653#issuecomment-2915126017
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Daholli <Daholli@users.noreply.github.com>
+https://discourse.nixos.org/t/does-anyone-experienced-sshd-crash/64818/3

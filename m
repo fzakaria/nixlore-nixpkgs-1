@@ -1,15 +1,33 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "netbrain" <netbrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yaziPlugins.smart-enter and yaziPlugins.smart-paste: collision when attempting to install together
-Date: Wed, 28 May 2025 06:43:04 +0000
-Message-ID: <411347.c2915155583@nixpkgs.nixlore.dev>
-In-Reply-To: <411347@nixpkgs.nixlore.dev>
-References: <411347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tektoncd-cli-pac: init at 0.37.0
+Date: Wed, 28 May 2025 06:43:52 +0000
+Message-ID: <411357.rc2111057768@nixpkgs.nixlore.dev>
+In-Reply-To: <411357.patch.1e66baf758ea@nixpkgs.nixlore.dev>
+References: <411357@nixpkgs.nixlore.dev> <411357.patch.1e66baf758ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411347#issuecomment-2915155583
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411357#discussion_r2111057768
+X-GitHub-Login: netbrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How are you installing it with hm?
+> diff --git a/pkgs/by-name/te/tektoncd-cli-pac/package.nix b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    description = "Provides a CLI for interacting with Tekton Pipelines as Code - tkn-pac";
+> +    longDescription = ''
+> +      tkn-pac CLI Plugin – Easily manage Pipelines-as-Code repositories.
+> +    '';
+> +    license = licenses.apsl20;
+> +    maintainers = with maintainers; [
+> +      netbrain
+> +    ];
+
+```suggestion
+    maintainers = with maintainers; [
+      netbrain
+      vdemeester
+      chmouel
+    ];
+```

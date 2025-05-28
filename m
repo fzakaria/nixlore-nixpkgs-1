@@ -1,240 +1,279 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildOctavePackage: add octave.withPackages passthru test
-Date: Wed, 28 May 2025 11:45:09 +0000
-Message-ID: <411718.patch.f5b8914cdcca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildOctavePackage: add octave 'pkg test' passthru test
+Date: Wed, 28 May 2025 11:45:10 +0000
+Message-ID: <411718.patch.a25d57dc5bec@nixpkgs.nixlore.dev>
 In-Reply-To: <411718@nixpkgs.nixlore.dev>
 References: <411718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718/commits/f5b8914cdccacfec13713e58f944df4f936dfc0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718/commits/a25d57dc5bec9599402a5631ad647490a10c5bd0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While revieweing a octavePackages PR, an ecosystem I'm not familiar with, I was puzzled to find there was no real install test.
-While `buildOctavePackage` does run `octave-cli --eval "pkg build ..."`, it isn't before the user calls `octave.withPackages` that `octave-cli --eval "pkg install ..."` is run.
-This PR adds a sniff test that does just that to all octave packages. This test si most often only needed when bumping and adding octave packages, although it would be nice to somehow do this during `installCheckPhase` instead.
+test successes:
 
-While the `self` approach here _works_, this builder ought to be refactored to use `lib.extendMkDerivation` instead, but I leave that for the octave maintainers.
+* `octavePackages.bim.tests.testOctavePkgTests` -> `/nix/store/rvm4zzmb41gfvda04fzacfbav1kkr7a0-octave-10.1.0-bim-1.1.6-pkg-test`
+* `octavePackages.bsltl.tests.testOctavePkgTests` -> `/nix/store/khldlkk16g6f9iyxwpzi5mrlxfy66n25-octave-10.1.0-bsltl-1.3.1-pkg-test`
+* `octavePackages.cgi.tests.testOctavePkgTests` -> `/nix/store/k742s20zh6zmhlm0jsn0af7wlij265iq-octave-10.1.0-cgi-0.1.2-pkg-test`
+* `octavePackages.communications.tests.testOctavePkgTests` -> `/nix/store/38kpxq4p7bl619grvlmgl15h0d54l6vr-octave-10.1.0-communications-1.2.7-pkg-test`
+* `octavePackages.dataframe.tests.testOctavePkgTests` -> `/nix/store/7svdgvbhd04dl2j89g18n8mi21bfhj41-octave-10.1.0-dataframe-1.2.0-pkg-test`
+* `octavePackages.dicom.tests.testOctavePkgTests` -> `/nix/store/9g4wpr0j49hghjzn054lpl00zlg936nx-octave-10.1.0-dicom-0.6.1-pkg-test`
+* `octavePackages.divand.tests.testOctavePkgTests` -> `/nix/store/rja901hkzlkyrqrvg7qbdf3d4jabj9my-octave-10.1.0-divand-1.1.2-pkg-test`
+* `octavePackages.doctest.tests.testOctavePkgTests` -> `/nix/store/5dxnn1hrc184zlpvy00cs10szwlqmgpd-octave-10.1.0-doctest-0.8.0-pkg-test`
+* `octavePackages.fpl.tests.testOctavePkgTests` -> `/nix/store/4ixfranhmz824rlzqa34l2snf6xqbnsl-octave-10.1.0-fpl-1.3.5-pkg-test`
+* `octavePackages.fuzzy-logic-toolkit.tests.testOctavePkgTests` -> `/nix/store/d91hadx59bv0cw0a7z8zdx48inha8bji-octave-10.1.0-fuzzy-logic-toolkit-0.6.1-pkg-test`
+* `octavePackages.ga.tests.testOctavePkgTests` -> `/nix/store/2jwhq7iv54aqzshg4m8xq3h8plxrihfn-octave-10.1.0-ga-0.10.4-pkg-test`
+* `octavePackages.general.tests.testOctavePkgTests` -> `/nix/store/bjd00kl6m86fz9cp70ai6jni6jfijw2g-octave-10.1.0-general-2.1.3-pkg-test`
+* `octavePackages.generate_html.tests.testOctavePkgTests` -> `/nix/store/29z3q919nzrkd2afzr7i9c325fk8h966-octave-10.1.0-generate_html-0.3.3-pkg-test`
+* `octavePackages.io.tests.testOctavePkgTests` -> `/nix/store/qpj69a8swl3rzs039fkyf77krb3nbqf6-octave-10.1.0-io-2.7.0-pkg-test`
+* `octavePackages.linear-algebra.tests.testOctavePkgTests` -> `/nix/store/x28qgln5fww84z8sjr5ynnh4h9yxhhz7-octave-10.1.0-linear-algebra-2.2.3-pkg-test`
+* `octavePackages.matgeom.tests.testOctavePkgTests` -> `/nix/store/f7r4rvv6czh56phmf67ihn7ki7p0j7fa-octave-10.1.0-matgeom-1.2.4-pkg-test`
+* `octavePackages.miscellaneous.tests.testOctavePkgTests` -> `/nix/store/1vp5vpi3fgbw5bwf409vsz1q9n7qvwv4-octave-10.1.0-miscellaneous-1.3.1-pkg-test`
+* `octavePackages.mvn.tests.testOctavePkgTests` -> `/nix/store/882fwfw2yda00qv021ih45agx0iqimcm-octave-10.1.0-mvn-1.1.0-pkg-test`
+* `octavePackages.netcdf.tests.testOctavePkgTests` -> `/nix/store/zdba74gxzh5xf4vnmhv36wjf81zy48jj-octave-10.1.0-netcdf-1.0.18-pkg-test`
+* `octavePackages.nurbs.tests.testOctavePkgTests` -> `/nix/store/jcm76br2zv1f4pmx2jvv63mqwd6pk1wi-octave-10.1.0-nurbs-1.4.4-pkg-test`
+* `octavePackages.octclip.tests.testOctavePkgTests` -> `/nix/store/6phn6qz154i3861gswx50bwaa76kf2nh-octave-10.1.0-octclip-2.0.3-pkg-test`
+* `octavePackages.octproj.tests.testOctavePkgTests` -> `/nix/store/ylllvmg0via7i99rf121znwq4dr9k4b9-octave-10.1.0-octproj-3.0.2-pkg-test`
+* `octavePackages.optics.tests.testOctavePkgTests` -> `/nix/store/407nl9b2j85z22p163xsiy94rd4sczrz-octave-10.1.0-optics-0.1.4-pkg-test`
+* `octavePackages.optiminterp.tests.testOctavePkgTests` -> `/nix/store/a7yq31rp93a37fwz269f7qra3qc2kjr7-octave-10.1.0-optiminterp-0.3.7-pkg-test`
+* `octavePackages.quaternion.tests.testOctavePkgTests` -> `/nix/store/fxb9gwljpqyidl1v21y5782fl9v08bbp-octave-10.1.0-quaternion-2.4.0-pkg-test`
+* `octavePackages.sockets.tests.testOctavePkgTests` -> `/nix/store/jcgbc9g54s49d82xq19ifxjzx45f1pdx-octave-10.1.0-sockets-1.4.1-pkg-test`
+* `octavePackages.splines.tests.testOctavePkgTests` -> `/nix/store/sydyfjl35z4snh45bjk79n5vxqps42iq-octave-10.1.0-splines-1.3.5-pkg-test`
+* `octavePackages.strings.tests.testOctavePkgTests` -> `/nix/store/ksx4g1axic4lgqkk2551winz3sdk6bsy-octave-10.1.0-strings-1.3.1-pkg-test`
+* `octavePackages.struct.tests.testOctavePkgTests` -> `/nix/store/ib8pmcjwyga08s3qq9mv04g5421796q7-octave-10.1.0-struct-1.0.18-pkg-test`
+* `octavePackages.tsa.tests.testOctavePkgTests` -> `/nix/store/d2c2fjr9b5fxaaw571a299v5h2jxmj56-octave-10.1.0-tsa-4.6.3-pkg-test`
+* `octavePackages.windows.tests.testOctavePkgTests` -> `/nix/store/dp5rwkr9li4w5346ibl3fyrs9p0l566j-octave-10.1.0-windows-1.6.5-pkg-test`
+* `octavePackages.zeromq.tests.testOctavePkgTests` -> `/nix/store/39zr8n4ccyxi94hkpk95p1h13v9kw4n8-octave-10.1.0-zeromq-1.5.5-pkg-test`
 
-Testing:
+test failures:
 
-Builds fine, albeit with some warnings here and there:
-
-* `octavePackages.audio.tests` -> `/nix/store/gfsfcffvg139g1mxvb0klwlyx2gdjix7-octave-10.1.0-env`
-* `octavePackages.bim.tests` -> `/nix/store/5qnxx078760j600wj5j934pg1qi6vnjp-octave-10.1.0-env`
-* `octavePackages.bsltl.tests` -> `/nix/store/di46mpwws75v9limprr669ap1kdcqg6p-octave-10.1.0-env`
-* `octavePackages.cgi.tests` -> `/nix/store/ydmv60i8sw1ka6blgbb7i0b00jpa06ba-octave-10.1.0-env`
-* `octavePackages.communications.tests` -> `/nix/store/fgyvys3llwga8dffkbmvvfd4j2bmgir7-octave-10.1.0-env`
-* `octavePackages.control.tests` -> `/nix/store/jmsx2h17py4if2sxks90kzxk8yva179y-octave-10.1.0-env`
-* `octavePackages.database.tests` -> `/nix/store/n7750sl8ycq80jddjsk7jfhrynshk7hh-octave-10.1.0-env`
-* `octavePackages.dataframe.tests` -> `/nix/store/n47kcw9akf3g1rrvkg43qvhdspypgqxz-octave-10.1.0-env`
-* `octavePackages.dicom.tests` -> `/nix/store/mgkbc1bgn54y5lzv152x0zrkmv5g8n3g-octave-10.1.0-env`
-* `octavePackages.divand.tests` -> `/nix/store/dxpmqirr60qcj810n89lq4q6fylwbrvz-octave-10.1.0-env`
-* `octavePackages.doctest.tests` -> `/nix/store/wh5nhndxlfg8ahf2dhsi4k7s4q24kn4x-octave-10.1.0-env`
-* `octavePackages.fpl.tests` -> `/nix/store/3mx9s9dbvcx20m0m4hm8mgfrvl2f8c4j-octave-10.1.0-env`
-* `octavePackages.fuzzy-logic-toolkit.tests` -> `/nix/store/ysx68g7wpy4fbz21q9x9zdgb4yj9li13-octave-10.1.0-env`
-* `octavePackages.ga.tests` -> `/nix/store/9p6mgsv3166il24s4bfpxbaqy7pr3np3-octave-10.1.0-env`
-* `octavePackages.general.tests` -> `/nix/store/bhjm2ar1n379c2dg4k7wmby721qi3w9b-octave-10.1.0-env`
-* `octavePackages.generate_html.tests` -> `/nix/store/r33k2qna874ncyf0rzfvmxwbkl3sal4k-octave-10.1.0-env`
-* `octavePackages.geometry.tests` -> `/nix/store/3pxrh2wb9wlv69kvrrg6jjpgwxy2rjqr-octave-10.1.0-env`
-* `octavePackages.image-acquisition.tests` -> `/nix/store/r0ywp3kq967ay64y6hhmpxkqjy8n69q9-octave-10.1.0-env`
-* `octavePackages.image.tests` -> `/nix/store/pssi79pdvp0k14z1lbvsnlh46ygq78ya-octave-10.1.0-env`
-* `octavePackages.instrument-control.tests` -> `/nix/store/61m4n8ii3qsnbgbd0zzc8x0bk72cx5vv-octave-10.1.0-env`
-* `octavePackages.interval.tests` -> `/nix/store/g78z6ah6xxjrnvz2fafn5nx9fm2pgnyv-octave-10.1.0-env`
-* `octavePackages.io.tests` -> `/nix/store/dw8lav38xn5wp4h88q926b3krxvfczdn-octave-10.1.0-env`
-* `octavePackages.linear-algebra.tests` -> `/nix/store/wriqa38xf9vfnrhhv6slfpc6k5arv5cm-octave-10.1.0-env`
-* `octavePackages.lssa.tests` -> `/nix/store/wwhj069fgnazbmwyakqkrhbrfdkfvwhc-octave-10.1.0-env`
-* `octavePackages.matgeom.tests` -> `/nix/store/di1dp02ds6lvlm8ifwmsmxafki0my5j3-octave-10.1.0-env`
-* `octavePackages.miscellaneous.tests` -> `/nix/store/pbh2khwbs3asxr98ww3dadynyp4w5gjl-octave-10.1.0-env`
-* `octavePackages.msh.tests` -> `/nix/store/g609r2iy0skgcv2kginkxqpp6kcvk8nb-octave-10.1.0-env`
-* `octavePackages.mvn.tests` -> `/nix/store/y84dhsf3h4kz0vs729lvncjbs75rlls3-octave-10.1.0-env`
-* `octavePackages.nan.tests` -> `/nix/store/gm7ma33w5v67379wjvghx6lmpk39r4a4-octave-10.1.0-env`
-* `octavePackages.ncarray.tests` -> `/nix/store/xdqn7cd3a7q0aj0f42l2ifskhn1k9c4m-octave-10.1.0-env`
-* `octavePackages.netcdf.tests` -> `/nix/store/4rzqbs8i1hkhsgl9q67laf5srz25gwh5-octave-10.1.0-env`
-* `octavePackages.nurbs.tests` -> `/nix/store/gnsx5i5c6ky8y5s5j8izlgjz74prp1ys-octave-10.1.0-env`
-* `octavePackages.octclip.tests` -> `/nix/store/bd723m3w1ffig5a1cnvaf1wkhnc66hfv-octave-10.1.0-env`
-* `octavePackages.octproj.tests` -> `/nix/store/pi19581cqja36m3zlh09l6mpk4yynq34-octave-10.1.0-env`
-* `octavePackages.optics.tests` -> `/nix/store/ig9f7adp173c2qngkclp01iv388ivxsk-octave-10.1.0-env`
-* `octavePackages.optiminterp.tests` -> `/nix/store/249dq2sadln4bgknylaxzc13yg4lcbbp-octave-10.1.0-env`
-* `octavePackages.quaternion.tests` -> `/nix/store/amw45jgwqqf7bw55qwc8bsjzx9khlbyj-octave-10.1.0-env`
-* `octavePackages.signal.tests` -> `/nix/store/q8banm7pkgzka9ygpzqivn44gn88iqpd-octave-10.1.0-env`
-* `octavePackages.sockets.tests` -> `/nix/store/74xb0m3ykpxny8grbz2a0c84bp5x8qk2-octave-10.1.0-env`
-* `octavePackages.splines.tests` -> `/nix/store/1yk0p5yxl46b2bl1mlmiw32s2d0a5vxm-octave-10.1.0-env`
-* `octavePackages.statistics.tests` -> `/nix/store/r161lfb3cg4ajk3ky06gnlr94y1g7n1l-octave-10.1.0-env`
-* `octavePackages.stk.tests` -> `/nix/store/djf5x4jsi0yx2jsw3jrs3cnzn8mc7v44-octave-10.1.0-env`
-* `octavePackages.strings.tests` -> `/nix/store/f8hhf2p6ykrchjnc8nngsbbscagkhiyl-octave-10.1.0-env`
-* `octavePackages.struct.tests` -> `/nix/store/y8svqkjsfxv75s7nxim9wk1qba72xrvm-octave-10.1.0-env`
-* `octavePackages.symbolic.tests` -> `/nix/store/f3r2brimsfymqk28fl44cf9ddsw34w3x-octave-10.1.0-env`
-* `octavePackages.tsa.tests` -> `/nix/store/rvga4qc13dcrf913mjrmq4nr4gb6rk54-octave-10.1.0-env`
-* `octavePackages.video.tests` -> `/nix/store/h6m2d90qjviq3qv89mnrysbasmg55zbi-octave-10.1.0-env`
-* `octavePackages.windows.tests` -> `/nix/store/qx79vshxqm1hr5d7chqzzc751iqcq75x-octave-10.1.0-env`
-* `octavePackages.zeromq.tests` -> `/nix/store/ws42x3gpqvfrqm7bvbffcphf0snb994i-octave-10.1.0-env`
-
-Build failure:
-
-* `octavePackages.arduino.tests`
-* `octavePackages.financial.tests`
-* `octavePackages.gsl.tests`
-* `octavePackages.mapping.tests`
-* `octavePackages.queueing.tests`
-
-No eval (the majority because they're marked broken):
-
-* `octavePackages.data-smoothing.tests`
-* `octavePackages.econometrics.tests`
-* `octavePackages.fem-fenics.tests`
-* `octavePackages.fits.tests`
-* `octavePackages.level-set.tests`
-* `octavePackages.ltfat.tests`
-* `octavePackages.ocl.tests`
-* `octavePackages.optim.tests`
-* `octavePackages.parallel.tests`
-* `octavePackages.sparsersb.tests`
-* `octavePackages.tisean.tests`
-* `octavePackages.vibes.tests`
-* `octavePackages.vrml.tests`
-* `octavePackages.writeRequiredOctavePackagesHook.tests`
+* `octavePackages.audio.tests.testOctavePkgTests`
+* `octavePackages.control.tests.testOctavePkgTests`
+* `octavePackages.database.tests.testOctavePkgTests`
+* `octavePackages.geometry.tests.testOctavePkgTests`
+* `octavePackages.image-acquisition.tests.testOctavePkgTests`
+* `octavePackages.image.tests.testOctavePkgTests`
+* `octavePackages.instrument-control.tests.testOctavePkgTests`
+* `octavePackages.interval.tests.testOctavePkgTests`
+* `octavePackages.lssa.tests.testOctavePkgTests`
+* `octavePackages.msh.tests.testOctavePkgTests`
+* `octavePackages.nan.tests.testOctavePkgTests`
+* `octavePackages.ncarray.tests.testOctavePkgTests`
+* `octavePackages.signal.tests.testOctavePkgTests`
+* `octavePackages.statistics.tests.testOctavePkgTests`
+* `octavePackages.stk.tests.testOctavePkgTests`
+* `octavePackages.symbolic.tests.testOctavePkgTests`
+* `octavePackages.video.tests.testOctavePkgTests`
 ---
- .../octave/build-octave-package.nix           | 106 ++++++++++--------
- 1 file changed, 57 insertions(+), 49 deletions(-)
+ .../octave/build-octave-package.nix           | 151 +++++++++---------
+ .../interpreters/octave/run-pkg-test.nix      |  25 +++
+ 2 files changed, 101 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/development/interpreters/octave/run-pkg-test.nix
 
 diff --git a/pkgs/development/interpreters/octave/build-octave-package.nix b/pkgs/development/interpreters/octave/build-octave-package.nix
-index 43760c6c511e..a040eb49b206 100644
+index a040eb49b206..8fc219d00d74 100644
 --- a/pkgs/development/interpreters/octave/build-octave-package.nix
 +++ b/pkgs/development/interpreters/octave/build-octave-package.nix
-@@ -64,12 +64,19 @@ let
+@@ -9,6 +9,7 @@
+   stdenv,
+   config,
+   octave,
++  callPackage,
+   texinfo,
+   computeRequiredOctavePackages,
+   writeRequiredOctavePackagesHook,
+@@ -64,20 +65,6 @@ let
      writeRequiredOctavePackagesHook
    ] ++ nativeBuildInputs;
  
--  passthru' = {
--    updateScript = [
--      ../../../../maintainers/scripts/update-octave-packages
--      (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
--    ];
--  } // passthru;
-+  passthru' =
-+    {
-+      updateScript = [
-+        ../../../../maintainers/scripts/update-octave-packages
-+        (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
-+      ];
-+    }
-+    // passthru
-+    // {
-+      tests = {
-+        testOctaveBuildEnv = octave.withPackages (ps: [ self ]);
-+      } // passthru.tests or { };
-+    };
- 
+-  passthru' =
+-    {
+-      updateScript = [
+-        ../../../../maintainers/scripts/update-octave-packages
+-        (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
+-      ];
+-    }
+-    // passthru
+-    // {
+-      tests = {
+-        testOctaveBuildEnv = octave.withPackages (ps: [ self ]);
+-      } // passthru.tests or { };
+-    };
+-
    # This step is required because when
    # a = { test = [ "a" "b" ]; }; b = { test = [ "c" "d" ]; };
-@@ -82,63 +89,64 @@ let
+   # (a // b).test = [ "c" "d" ];
+@@ -88,65 +75,79 @@ let
+     "nativeBuildInputs"
      "passthru"
    ];
- 
--in
--stdenv.mkDerivation (
--  {
--    packageName = "${fullLibName}";
--    # The name of the octave package ends up being
--    # "octave-version-package-version"
--    name = "${octave.pname}-${octave.version}-${fullLibName}";
-+  self = stdenv.mkDerivation (
-+    {
-+      packageName = "${fullLibName}";
-+      # The name of the octave package ends up being
-+      # "octave-version-package-version"
-+      name = "${octave.pname}-${octave.version}-${fullLibName}";
- 
--    # This states that any package built with the function that this returns
--    # will be an octave package. This is used for ensuring other octave
--    # packages are installed into octave during the environment building phase.
--    isOctavePackage = true;
-+      # This states that any package built with the function that this returns
-+      # will be an octave package. This is used for ensuring other octave
-+      # packages are installed into octave during the environment building phase.
-+      isOctavePackage = true;
- 
--    OCTAVE_HISTFILE = "/dev/null";
-+      OCTAVE_HISTFILE = "/dev/null";
- 
--    inherit src;
-+      inherit src;
- 
--    inherit dontPatch patches patchPhase;
-+      inherit dontPatch patches patchPhase;
- 
--    dontConfigure = true;
-+      dontConfigure = true;
- 
--    enableParallelBuilding = enableParallelBuilding;
-+      enableParallelBuilding = enableParallelBuilding;
- 
--    requiredOctavePackages = requiredOctavePackages';
-+      requiredOctavePackages = requiredOctavePackages';
- 
--    nativeBuildInputs = nativeBuildInputs';
-+      nativeBuildInputs = nativeBuildInputs';
- 
--    buildInputs = buildInputs ++ requiredOctavePackages';
-+      buildInputs = buildInputs ++ requiredOctavePackages';
- 
--    propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
-+      propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
- 
--    preBuild =
--      if preBuild == "" then
--        ''
--          # This trickery is needed because Octave expects a single directory inside
--          # at the top-most level of the tarball.
--          tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
--        ''
--      else
--        preBuild;
-+      preBuild =
-+        if preBuild == "" then
-+          ''
-+            # This trickery is needed because Octave expects a single directory inside
-+            # at the top-most level of the tarball.
-+            tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
-+          ''
-+        else
-+          preBuild;
- 
--    buildPhase = ''
--      runHook preBuild
-+      buildPhase = ''
-+        runHook preBuild
- 
--      mkdir -p $out
--      octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
-+        mkdir -p $out
-+        octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
- 
--      runHook postBuild
--    '';
-+        runHook postBuild
-+      '';
- 
--    # We don't install here, because that's handled when we build the environment
--    # together with Octave.
--    dontInstall = true;
-+      # We don't install here, because that's handled when we build the environment
-+      # together with Octave.
-+      dontInstall = true;
- 
--    passthru = passthru';
-+      passthru = passthru';
- 
--    inherit meta;
--  }
--  // attrs'
--)
-+      inherit meta;
-+    }
-+    // attrs'
-+  );
-+in
-+self
+-
+-  self = stdenv.mkDerivation (
+-    {
+-      packageName = "${fullLibName}";
+-      # The name of the octave package ends up being
+-      # "octave-version-package-version"
+-      name = "${octave.pname}-${octave.version}-${fullLibName}";
+-
+-      # This states that any package built with the function that this returns
+-      # will be an octave package. This is used for ensuring other octave
+-      # packages are installed into octave during the environment building phase.
+-      isOctavePackage = true;
+-
+-      OCTAVE_HISTFILE = "/dev/null";
+-
+-      inherit src;
+-
+-      inherit dontPatch patches patchPhase;
+-
+-      dontConfigure = true;
+-
+-      enableParallelBuilding = enableParallelBuilding;
+-
+-      requiredOctavePackages = requiredOctavePackages';
+-
+-      nativeBuildInputs = nativeBuildInputs';
+-
+-      buildInputs = buildInputs ++ requiredOctavePackages';
+-
+-      propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
+-
+-      preBuild =
+-        if preBuild == "" then
+-          ''
+-            # This trickery is needed because Octave expects a single directory inside
+-            # at the top-most level of the tarball.
+-            tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
+-          ''
+-        else
+-          preBuild;
+-
+-      buildPhase = ''
+-        runHook preBuild
+-
+-        mkdir -p $out
+-        octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
+-
+-        runHook postBuild
+-      '';
+-
+-      # We don't install here, because that's handled when we build the environment
+-      # together with Octave.
+-      dontInstall = true;
+-
+-      passthru = passthru';
+-
+-      inherit meta;
+-    }
+-    // attrs'
+-  );
+ in
+-self
++stdenv.mkDerivation (
++  finalAttrs:
++  {
++    packageName = "${fullLibName}";
++    # The name of the octave package ends up being
++    # "octave-version-package-version"
++    name = "${octave.pname}-${octave.version}-${fullLibName}";
++
++    # This states that any package built with the function that this returns
++    # will be an octave package. This is used for ensuring other octave
++    # packages are installed into octave during the environment building phase.
++    isOctavePackage = true;
++
++    OCTAVE_HISTFILE = "/dev/null";
++
++    inherit src;
++
++    inherit dontPatch patches patchPhase;
++
++    dontConfigure = true;
++
++    enableParallelBuilding = enableParallelBuilding;
++
++    requiredOctavePackages = requiredOctavePackages';
++
++    nativeBuildInputs = nativeBuildInputs';
++
++    buildInputs = buildInputs ++ requiredOctavePackages';
++
++    propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
++
++    preBuild =
++      if preBuild == "" then
++        ''
++          # This trickery is needed because Octave expects a single directory inside
++          # at the top-most level of the tarball.
++          tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
++        ''
++      else
++        preBuild;
++
++    buildPhase = ''
++      runHook preBuild
++
++      mkdir -p $out
++      octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
++
++      runHook postBuild
++    '';
++
++    # We don't install here, because that's handled when we build the environment
++    # together with Octave.
++    dontInstall = true;
++
++    passthru =
++      {
++        updateScript = [
++          ../../../../maintainers/scripts/update-octave-packages
++          (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
++        ];
++      }
++      // passthru
++      // {
++        tests = {
++          testOctaveBuildEnv = (octave.withPackages (os: [ finalAttrs.finalPackage ])).overrideAttrs (old: {
++            name = "${finalAttrs.name}-pkg-install";
++          });
++          testOctavePkgTests = callPackage ./run-pkg-test.nix { } finalAttrs.finalPackage;
++        } // passthru.tests or { };
++      };
++
++    inherit meta;
++  }
++  // attrs'
++)
+diff --git a/pkgs/development/interpreters/octave/run-pkg-test.nix b/pkgs/development/interpreters/octave/run-pkg-test.nix
+new file mode 100644
+index 000000000000..4665fc92f527
+--- /dev/null
++++ b/pkgs/development/interpreters/octave/run-pkg-test.nix
+@@ -0,0 +1,25 @@
++{
++  octave,
++  runCommand,
++}:
++package:
++
++runCommand "${package.name}-pkg-test"
++  {
++    nativeBuildInputs = [
++      (octave.withPackages (os: [ package ]))
++    ];
++  }
++  ''
++    { octave-cli --eval 'pkg test ${package.pname}' || touch FAILED_ERRCODE; } \
++      |& tee >( grep --quiet '^Failure Summary:$' && touch FAILED_OUTPUT || : ; cat >/dev/null )
++    if [[ -f FAILED_ERRCODE ]]; then
++      echo >&2 "octave-cli returned with non-zero exit code."
++      false
++    elif [[ -f FAILED_OUTPUT ]]; then
++      echo >&2 "Test failures detected in output."
++      false
++    else
++      touch $out
++    fi
++  ''

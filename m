@@ -1,35 +1,25 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Wed, 28 May 2025 14:48:58 +0000
-Message-ID: <410606.c2916631371@nixpkgs.nixlore.dev>
-In-Reply-To: <410606@nixpkgs.nixlore.dev>
-References: <410606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: handleTest -> runTest, batch 1
+Date: Wed, 28 May 2025 15:21:22 +0000
+Message-ID: <410569.c2916743240@nixpkgs.nixlore.dev>
+In-Reply-To: <410569@nixpkgs.nixlore.dev>
+References: <410569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#issuecomment-2916631371
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410569#issuecomment-2916743240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> `mergiraf`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+That supports nix 🤔 I need to look into that. Thanks for the tip!
 
-Command: `nixpkgs-review pr 410606`
+> I suppose it's #385637?
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15303044828
+yep
 
----
-### `x86_64-linux` (sandbox = true)
+> This PR only changes the first and the last line, and other lines only have indent changes. So you should be able to just apply your changes first, then remove the two lines, then format.
 
-  :white_check_mark: 1 package built:
-
-- honey-home
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- honey-home
+That's what I ended up doing 😅 shame that git couldn't resolve it on its own

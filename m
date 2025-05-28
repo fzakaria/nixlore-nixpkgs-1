@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcat-unwrapped: 0.2.8 -> 0.3.0
-Date: Wed, 28 May 2025 20:11:12 +0000
-Message-ID: <411871.patch.147139cc9e26@nixpkgs.nixlore.dev>
-In-Reply-To: <411871@nixpkgs.nixlore.dev>
-References: <411871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpredict-unstable: 2.4.0-unstable-2024-09-17 -> 2.2.1-unstable-2024-09-17
+Date: Wed, 28 May 2025 20:12:06 +0000
+Message-ID: <411868.r2876301517@nixpkgs.nixlore.dev>
+In-Reply-To: <411868@nixpkgs.nixlore.dev>
+References: <411868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411871/commits/147139cc9e26eb4192401db5ca0602a56b04470b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411868#pullrequestreview-2876301517
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcat-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcat-unwrapped/package.nix b/pkgs/by-name/mc/mcat-unwrapped/package.nix
-index 9732a5dfd3ab..12e941b39717 100644
---- a/pkgs/by-name/mc/mcat-unwrapped/package.nix
-+++ b/pkgs/by-name/mc/mcat-unwrapped/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mcat-unwrapped";
--  version = "0.2.8";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Skardyy";
-     repo = "mcat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XvZBikp+Q/pe80eOTQj2rKZ14kXEUBjIroWsh8xmr8A=";
-+    hash = "sha256-+uq2mqUpdpO5lStf4dj6nYpOff3LOL45fXB338mnlZ8=";
-   };
- 
--  cargoHash = "sha256-DIvKCPyqD82IgOqs7+fsAz3sj5IkXacxfZOttSEQ1aA=";
-+  cargoHash = "sha256-m1TJ255jwQOEGqz22t5CmrW0zRyGqgQls84yGK5taWU=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+This is apparently correct; the contribution guidelines say that the version should be the latest stable followed by the unstable identifier.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

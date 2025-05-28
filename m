@@ -1,19 +1,35 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: disable memlocking when building with PAM support
-Date: Wed, 28 May 2025 07:12:47 +0000
-Message-ID: <411653.c2915228527@nixpkgs.nixlore.dev>
-In-Reply-To: <411653@nixpkgs.nixlore.dev>
-References: <411653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-telegram-bot: 22.0 -> 22.1
+Date: Wed, 28 May 2025 07:13:50 +0000
+Message-ID: <411660.c2915231061@nixpkgs.nixlore.dev>
+In-Reply-To: <411660@nixpkgs.nixlore.dev>
+References: <411660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411653#issuecomment-2915228527
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411660#issuecomment-2915231061
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep I saw the patch but I preferred to wait until it lands in OpenSSH tree to be conservative.
+## `nixpkgs-review` result
 
-> Should we target staging? I count 714 rebuilds not including the NixOS tests that will need to rerun.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Some OpenSSH upgrades landed directly in master so it should be fine, that's said I'm fine with rebasing against staging.
+Command: `nixpkgs-review pr 411660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- errbot
+- errbot.dist
+- flexget
+- flexget.dist
+- home-assistant-component-tests.telegram
+- home-assistant-component-tests.telegram_bot
+- python312Packages.python-telegram-bot
+- python312Packages.python-telegram-bot.dist
+- python313Packages.python-telegram-bot
+- python313Packages.python-telegram-bot.dist

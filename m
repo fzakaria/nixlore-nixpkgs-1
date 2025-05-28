@@ -1,35 +1,29 @@
-From: "Maxwell Rupp" <gignsky@gmail.com>
+From: "Maxwell Rupp" <gig@gignsky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] nufetch-for-nixos-module: followed suggestion to remove postPatch debug line
-Date: Wed, 28 May 2025 15:48:57 +0000
-Message-ID: <411780.patch.cf1cf858dfe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] nixos/nufetch: added lib to maintainers
+Date: Wed, 28 May 2025 15:48:58 +0000
+Message-ID: <411780.patch.89b281a47ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <411780@nixpkgs.nixlore.dev>
 References: <411780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780/commits/cf1cf858dfe8559499f57d11333cf40921d078cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780/commits/89b281a47ab4a2a029baa0f37bb4af202f595275
 X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
 ---
- pkgs/by-name/nu/nufetch-for-nixos-module/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ nixos/modules/programs/nufetch/nufetch.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix b/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix
-index 88d66ce4acda..5d2ac60f17a4 100644
---- a/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix
-+++ b/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix
-@@ -8,11 +8,6 @@
- pkgs.neofetch.overrideAttrs (old: {
-   pname = "nufetch-for-nixos-module";
-   patches = (old.patches or [ ]) ++ [ ./patches/neofetch-nixos-module.patch ];
--  postPatch =
--    (old.postPatch or "")
--    + ''
--      echo ">>> neofetch-nixos-module.patch applied"
--    '';
-   meta = old.meta // {
-     description = "A patched version of neofetch for the nufetch NixOS module";
-     homepage = "https://github.com/gignsky/nufetch";
+diff --git a/nixos/modules/programs/nufetch/nufetch.nix b/nixos/modules/programs/nufetch/nufetch.nix
+index c32fa26e6358..099a1fea266d 100644
+--- a/nixos/modules/programs/nufetch/nufetch.nix
++++ b/nixos/modules/programs/nufetch/nufetch.nix
+@@ -122,5 +122,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = with maintainers; [ gignsky ];
++  meta.maintainers = with lib.maintainers; [ gignsky ];
+ }

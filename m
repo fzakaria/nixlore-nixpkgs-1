@@ -1,96 +1,80 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lact: init
-Date: Wed, 28 May 2025 11:01:35 +0000
-Message-ID: <411707.patch.304aa966b1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTest.lact: init
+Date: Wed, 28 May 2025 11:01:36 +0000
+Message-ID: <411707.patch.322c443af162@nixpkgs.nixlore.dev>
 In-Reply-To: <411707@nixpkgs.nixlore.dev>
 References: <411707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707/commits/304aa966b1b55e71b4dee1aec3fce463f22fe399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707/commits/322c443af1629e292feb6c6c48280dddfa0aece1
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On AMD GPU, you should enable overdrive mode by using `hardware.amdgpu.overdrive.enable = true;` in your configuration.
-
-Co-authored-by: PopeRigby <poperigby@mailbox.org>
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- .../manual/release-notes/rl-2511.section.md   |  3 ++
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/hardware/lact.nix      | 39 +++++++++++++++++++
- 3 files changed, 43 insertions(+)
- create mode 100644 nixos/modules/services/hardware/lact.nix
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/lact.nix             | 18 ++++++++++++++++++
+ pkgs/by-name/la/lact/package.nix |  4 ++++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/lact.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 8ca8f4bd3f46..8ce0ca415f58 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -14,6 +14,9 @@
- 
- - [FileBrowser](https://filebrowser.org/), a web application for managing and sharing files. Available as [services.filebrowser](#opt-services.filebrowser.enable).
- 
-+- [LACT](https://github.com/ilya-zlobintsev/LACT), a GPU monitoring and configuration tool, can now be enabled through [services.lact.enable](#opt-services.lact.enable).
-+  Note that for LACT to work properly on AMD GPU systems, you need to enable [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable).
-+
- - [SuiteNumérique Docs](https://github.com/suitenumerique/docs), a collaborative note taking, wiki and documentation web platform and alternative to Notion or Outline. Available as [services.lasuite-docs](#opt-services.lasuite-docs.enable).
- 
- ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 27a2c3010c0b..b618a08fc379 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -646,6 +646,7 @@
-   ./services/hardware/kanata.nix
-   ./services/hardware/keyd.nix
-   ./services/hardware/kmonad.nix
-+  ./services/hardware/lact.nix
-   ./services/hardware/lcd.nix
-   ./services/hardware/libinput.nix
-   ./services/hardware/lirc.nix
-diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 747ce6390695..a91b390baa91 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -714,6 +714,7 @@ in
+   kthxbye = runTest ./kthxbye.nix;
+   kubernetes = handleTestOn [ "x86_64-linux" ] ./kubernetes { };
+   kubo = import ./kubo { inherit recurseIntoAttrs runTest; };
++  lact = runTest ./lact.nix;
+   ladybird = runTest ./ladybird.nix;
+   languagetool = runTest ./languagetool.nix;
+   lanraragi = runTest ./lanraragi.nix;
+diff --git a/nixos/tests/lact.nix b/nixos/tests/lact.nix
 new file mode 100644
-index 000000000000..e16712338ab8
+index 000000000000..ebfda66ad11e
 --- /dev/null
-+++ b/nixos/modules/services/hardware/lact.nix
-@@ -0,0 +1,39 @@
++++ b/nixos/tests/lact.nix
+@@ -0,0 +1,18 @@
++{ pkgs, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.lact;
-+in
-+{
-+  meta.maintainers = [ lib.maintainers.johnrtitor ];
-+
-+  options.services.lact = {
-+    enable = lib.mkEnableOption null // {
-+      description = ''
-+        Whether to enable LACT, a tool for monitoring, configuring and overclocking GPUs.
-+
-+        ::: {.note}
-+        If you are on an AMD GPU, it is recommended to enable overdrive mode by using
-+        `hardware.amdgpu.overdrive.enable = true;` in your configuration.
-+        See [LACT wiki](https://github.com/ilya-zlobintsev/LACT/wiki/Overclocking-(AMD)) for more information.
-+        :::
-+      '';
-+    };
-+
-+    package = lib.mkPackageOption pkgs "lact" { };
++  name = "lact";
++  meta = {
++    inherit (pkgs.lact.meta) maintainers;
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+    systemd.packages = [ cfg.package ];
-+
-+    systemd.services.lactd = {
-+      description = "LACT GPU Control Daemon";
-+      wantedBy = [ "multi-user.target" ];
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      services.lact.enable = true;
 +    };
-+  };
++
++  testScript = ''
++    machine.wait_for_unit("lactd.service")
++    machine.wait_for_file("/run/lactd.sock")
++  '';
 +}
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index 8da5d876e930..98d799aad363 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -14,6 +14,7 @@
+   coreutils,
+   systemdMinimal,
+   nix-update-script,
++  nixosTests,
+   hwdata,
+   fuse3,
+   autoAddDriverRunpath,
+@@ -113,6 +114,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
++  passthru.tests = {
++    inherit (nixosTests) lact;
++  };
+ 
+   meta = {
+     description = "Linux GPU Configuration Tool for AMD and NVIDIA";

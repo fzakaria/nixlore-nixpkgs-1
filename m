@@ -1,53 +1,53 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nvidia-vaapi-driver: backport 575 driver fixes
-Date: Wed, 28 May 2025 20:09:57 +0000
-Message-ID: <411869.patch.ce3e1175c703@nixpkgs.nixlore.dev>
-In-Reply-To: <411869@nixpkgs.nixlore.dev>
-References: <411869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
+Date: Wed, 28 May 2025 20:10:43 +0000
+Message-ID: <411870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411869/commits/ce3e1175c703a2f26b6b475d7074bf07fe79d7b5
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #410585
----
- pkgs/by-name/nv/nvidia-vaapi-driver/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+1. Resolves package duplication by replacing `python3Packages.pulsar-client` with the contents of `python3Packages.pulsar` and removing the latter.
+2. Aliases `python3Packages.pulsar` to `python3Packages.pulsar-client`.
+3. Cleanup
+4. Version bump
 
-diff --git a/pkgs/by-name/nv/nvidia-vaapi-driver/package.nix b/pkgs/by-name/nv/nvidia-vaapi-driver/package.nix
-index e5a0f2d5c23b..d2abd4fd4679 100644
---- a/pkgs/by-name/nv/nvidia-vaapi-driver/package.nix
-+++ b/pkgs/by-name/nv/nvidia-vaapi-driver/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   meson,
-   ninja,
-   pkg-config,
-@@ -26,6 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./0001-hardcode-install_dir.patch
-+    (fetchpatch {
-+      # Quick fix for driver version 575 failures.
-+      url = "https://github.com/elFarto/nvidia-vaapi-driver/commit/0ef97c1849fac3e07cdf39ffe4cd9aa9f352896f.patch";
-+      hash = "sha256-Hyo5iO7/Ls5R1pRJo7FhKE3RPihc2xTh619HCFaODEg=";
-+      # Last part of the patch wasn't in the release, drop it.
-+      postFetch = ''
-+        head -n -10 "$out" > truncated.patch
-+        mv truncated.patch "$out"
-+      '';
-+    })
-+    (fetchpatch {
-+      # Fix 545.29 driver version check.
-+      url = "https://github.com/elFarto/nvidia-vaapi-driver/commit/14b519df56fe2655248c54d1553bced51ac154a9.patch";
-+      hash = "sha256-72mpEyhaSMXdrSkCicYh9ezR5pxGydXQV3nu4mCdvNo=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Fixes #411861
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411870
+base-commit: 9ff2edbd1da172269d9dd58bcb482676d89b6d5b

@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Wed, 28 May 2025 17:07:12 +0000
-Message-ID: <411771.rc2112376543@nixpkgs.nixlore.dev>
-In-Reply-To: <411771.patch.944ef0ea3b9c@nixpkgs.nixlore.dev>
-References: <411771@nixpkgs.nixlore.dev> <411771.patch.944ef0ea3b9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 3.4.3 -> 3.4.4
+Date: Wed, 28 May 2025 17:08:07 +0000
+Message-ID: <411757.c2917039682@nixpkgs.nixlore.dev>
+In-Reply-To: <411757@nixpkgs.nixlore.dev>
+References: <411757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2112376543
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411757#issuecomment-2917039682
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/perses.nix b/nixos/modules/services/monitoring/perses.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.perses = {
-> +      description = "Preses Daemon";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "networking.target" ];
-> +
-> +      script = ''
-
-Use `ExecStart`.
+I might work since the rebase 30 minutes ago, it didn't when I opened the PR.

@@ -1,15 +1,20 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-tray-loader: 1.0.7 -> 1.0.9
-Date: Wed, 28 May 2025 03:40:30 +0000
-Message-ID: <411599.merged.1748403630@nixpkgs.nixlore.dev>
-In-Reply-To: <411599@nixpkgs.nixlore.dev>
-References: <411599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-22
+Date: Wed, 28 May 2025 03:44:20 +0000
+Message-ID: <411623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411599
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411623
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a682217ad04284bcc96165613c76b61a66d8ce10.
+Bot-based backport to `release-24.11`, triggered by a label in #409889.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411623
+base-commit: 8b93ae07db3ba91d3729f76258b70a517f1b717d

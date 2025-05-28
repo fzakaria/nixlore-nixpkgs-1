@@ -1,19 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teekuningas" <teekuningas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Wed, 28 May 2025 18:35:05 +0000
-Message-ID: <411803.c2917262339@nixpkgs.nixlore.dev>
-In-Reply-To: <411803@nixpkgs.nixlore.dev>
-References: <411803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
+Date: Wed, 28 May 2025 18:38:24 +0000
+Message-ID: <411827.rc2112528036@nixpkgs.nixlore.dev>
+In-Reply-To: <411827.rc2112493817@nixpkgs.nixlore.dev>
+References: <411827@nixpkgs.nixlore.dev> <411827.rc2112493817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2917262339
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827#discussion_r2112528036
+X-GitHub-Login: teekuningas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will open an issue, however, and see what they say.
+> diff --git a/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch b/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +@@ -136,9 +136,7 @@
+> +     def flake8_lint(self, rel_fname):
+> +         fatal = "E9,F821,F823,F831,F406,F407,F701,F702,F704,F706"
+> +         flake8_cmd = [
+> +-            sys.executable,
+> +-            "-m",
+> +-            "flake8",
+> ++            "flake8",
 
-It was mentioned multiple times, but they don't want to make properly updating their version a habit
-
-See https://github.com/usebruno/bruno/issues/3784
+Just tested that having no flake8 binary on system does not matter, the packaging correctly provides it to the environment. Would it still be better to make it explicit?

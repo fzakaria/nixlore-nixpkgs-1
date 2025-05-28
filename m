@@ -1,33 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.svelte.svelte-vscode: 109.8.0 -> 109.8.1
-Date: Wed, 28 May 2025 07:59:17 +0000
-Message-ID: <411671.patch.af0cee180a01@nixpkgs.nixlore.dev>
-In-Reply-To: <411671@nixpkgs.nixlore.dev>
-References: <411671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymc: 5.22.0 -> 5.23.0
+Date: Wed, 28 May 2025 08:05:04 +0000
+Message-ID: <411656.c2915369515@nixpkgs.nixlore.dev>
+In-Reply-To: <411656@nixpkgs.nixlore.dev>
+References: <411656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411671/commits/af0cee180a0126056cf5f50c03e1846778bd8456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411656#issuecomment-2915369515
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9448bc408906..ee70a4a68dcd 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4669,8 +4669,8 @@ let
-         mktplcRef = {
-           name = "svelte-vscode";
-           publisher = "svelte";
--          version = "109.8.0";
--          hash = "sha256-T0pNjjeKKX/T1Oc+zvOHu74H4r4F9Ogk5gDV7z0+D9I=";
-+          version = "109.8.1";
-+          hash = "sha256-ILZ7YA7LngwpU3U+qsgHPd+oxyqLNGRiKUCFC/OMBAo=";
-         };
-         meta = {
-           changelog = "https://github.com/sveltejs/language-tools/releases";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411656`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist

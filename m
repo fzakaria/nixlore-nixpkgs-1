@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/mediagoblin: fix gmg argument parsing and media reprocessing
-Date: Wed, 28 May 2025 14:35:56 +0000
-Message-ID: <411751.c2916588795@nixpkgs.nixlore.dev>
-In-Reply-To: <411751@nixpkgs.nixlore.dev>
-References: <411751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.05] libarchive: 3.7.8 -> 3.8.0
+Date: Wed, 28 May 2025 14:37:17 +0000
+Message-ID: <411754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411751#issuecomment-2916588795
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you intend to target `release-24.11` and not master?
+Bot-based backport to `staging-25.05`, triggered by a label in #409300.
 
-Edit: Although none of the referenced commits have been merged, yet. Is this even a backport?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411754
+base-commit: c51600518c1635803d0c38b307a8807019af3d6e

@@ -1,17 +1,22 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/stalwart-mail: webadmin improperly configured
-Date: Wed, 28 May 2025 21:47:28 +0000
-Message-ID: <411351.c2917692427@nixpkgs.nixlore.dev>
-In-Reply-To: <411351@nixpkgs.nixlore.dev>
-References: <411351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Mount /sysroot/run with rbind
+Date: Wed, 28 May 2025 22:29:10 +0000
+Message-ID: <411514.rc2112871111@nixpkgs.nixlore.dev>
+In-Reply-To: <411514.rc2110153594@nixpkgs.nixlore.dev>
+References: <411514@nixpkgs.nixlore.dev> <411514.rc2110153594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411351#issuecomment-2917692427
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411514#discussion_r2112871111
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> that just updates the server to the compatible version version. the declaration of the webadmin resources is still not correct since 0.11.x, i did override that manually in my config to mitigate.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1291,6 +1291,7 @@ in
+>    systemd-confinement = handleTest ./systemd-confinement { };
+>    systemd-coredump = runTest ./systemd-coredump.nix;
+>    systemd-cryptenroll = runTest ./systemd-cryptenroll.nix;
+> +  systemd-credentials-cmdline = runTest ./systemd-credentials-cmdline.nix;
 
-yeah, seems like i should not work on stuff after a certain time. i am a bit confused as to why this didn't happen to my server so far
+Yea, thanks.

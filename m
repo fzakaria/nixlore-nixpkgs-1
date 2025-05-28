@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: 3.4.3 -> 3.4.4
-Date: Wed, 28 May 2025 17:08:07 +0000
-Message-ID: <411757.c2917039682@nixpkgs.nixlore.dev>
-In-Reply-To: <411757@nixpkgs.nixlore.dev>
-References: <411757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] android-studio: add libsecret to allow for os keyring access; OWNERS: take ownership of android things
+Date: Wed, 28 May 2025 17:08:18 +0000
+Message-ID: <411798.c2917040116@nixpkgs.nixlore.dev>
+In-Reply-To: <411798@nixpkgs.nixlore.dev>
+References: <411798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411757#issuecomment-2917039682
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411798#issuecomment-2917040116
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might work since the rebase 30 minutes ago, it didn't when I opened the PR.
+@gromif please test this PR:
+
+you can do so by running:
+
+```
+NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/refs/pull/411798/merge#android-studio
+```

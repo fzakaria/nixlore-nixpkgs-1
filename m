@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jennifgcrl" <jennifgcrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: 8.13.0 -> 8.14.0
-Date: Wed, 28 May 2025 18:43:09 +0000
-Message-ID: <411836.c2917282592@nixpkgs.nixlore.dev>
-In-Reply-To: <411836@nixpkgs.nixlore.dev>
-References: <411836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nebius: init at 0.12.64
+Date: Wed, 28 May 2025 18:44:35 +0000
+Message-ID: <411625.rc2112537372@nixpkgs.nixlore.dev>
+In-Reply-To: <411625.rc2112492815@nixpkgs.nixlore.dev>
+References: <411625@nixpkgs.nixlore.dev> <411625.rc2112492815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411836#issuecomment-2917282592
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411625#discussion_r2112537372
+X-GitHub-Login: jennifgcrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could cherry pick #411667 here, and have your commit undo it as well
+> diff --git a/pkgs/by-name/ne/nebius/package.nix b/pkgs/by-name/ne/nebius/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  installShellFiles,
+> +  buildPackages,
+> +  withShellCompletions ? stdenv.hostPlatform.emulatorAvailable buildPackages,
+> +  # tests
+> +  testers,
+> +}:
+> +let
+> +  pname = "nebius";
+
+Or, is there an example package with no pname I can look at?

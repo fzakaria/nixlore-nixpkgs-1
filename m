@@ -1,36 +1,20 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elfutils: 0.192 -> 0.193 / fix CVE's
-Date: Wed, 28 May 2025 14:14:07 +0000
-Message-ID: <411746.patch.5731a37e33e1@nixpkgs.nixlore.dev>
-In-Reply-To: <411746@nixpkgs.nixlore.dev>
-References: <411746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] nixos/mediagoblin: fix gmg argument parsing and media reprocessing
+Date: Wed, 28 May 2025 14:15:11 +0000
+Message-ID: <411747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411746/commits/5731a37e33e19dc4443a8b667a27cc6993da7164
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elfutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #362655.
 
-diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
-index f07ab5b6aebc..28ace30609ee 100644
---- a/pkgs/by-name/el/elfutils/package.nix
-+++ b/pkgs/by-name/el/elfutils/package.nix
-@@ -29,11 +29,11 @@
- # TODO: Look at the hardcoded paths to kernel, modules etc.
- stdenv.mkDerivation rec {
-   pname = "elfutils";
--  version = "0.192";
-+  version = "0.193";
- 
-   src = fetchurl {
-     url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-YWCZvq4kq6Efm2PYbKbMjVZtlouAI5EzTJHfVOq0FrQ=";
-+    hash = "sha256-eFf0S2JPTY1CHfhRqq57FALP5rzdLYBJ8V/AfT3edjU=";
-   };
- 
-   patches =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411747
+base-commit: 9dedc0e7da89a809e9878bb63c91d40956d4b23a

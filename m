@@ -1,25 +1,25 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octavePackages.mapping: 1.4.2 -> 1.4.3
-Date: Wed, 28 May 2025 01:39:07 +0000
-Message-ID: <406300.c2914623677@nixpkgs.nixlore.dev>
-In-Reply-To: <406300@nixpkgs.nixlore.dev>
-References: <406300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoconfCacheHook: init (skips configure checks)
+Date: Wed, 28 May 2025 02:36:29 +0000
+Message-ID: <406509.c2914710365@nixpkgs.nixlore.dev>
+In-Reply-To: <406509@nixpkgs.nixlore.dev>
+References: <406509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406300#issuecomment-2914623677
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406509#issuecomment-2914710365
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds, yes this output is expected. Octave is a weird packaging environment. Every octave package's output (rather any Octave package produced by `buildOctavePackage`) is a tarball. Building a single `octavePackage.*` is useless (unless you want the compiled output). 
+> What does this need?
 
-Instead, you must couple your package selection with an `octave` package using the `withPackages` function. If you do that, then each package's output tarball is then fed into an octave environment where the tarball is unpacked and the requested Octave has the packages installed.
+If this hook is turned on by default (as done on this PR), then the ignore list needs to be curated further, by:
+- mass rebuilding as many packages as possible
+- checking which packages broke and identifying bad cache entries
+- add these cache entries to the ignore list
+- then re-trigger the mass rebuild
 
-```sh
-nix-shell -p 'octave.withPackages (os: with os; [ mapping ])'
-```
-will install `octavePackages.mapping` into the correct spot in the environment, make octave aware of it, and make the `octave` command available for use.
+A hydra instance that I can work with to identify these issues could be useful.
 
-See the nixpkgs documentation for more explanation.
-https://nixos.org/manual/nixpkgs/stable/#ssec-octave-packaging
+Alternatively we could shortcut this, by not enabling the hook by default and instead selectively using it in packages. That way there is no risk in breaking anyone packages, but it also reduces the impact.

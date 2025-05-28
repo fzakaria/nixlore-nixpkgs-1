@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: patch CVE-2025-4947 and CVE-2025-5025 for WolfSSL backend
-Date: Wed, 28 May 2025 18:23:55 +0000
-Message-ID: <411667.c2917229028@nixpkgs.nixlore.dev>
-In-Reply-To: <411667@nixpkgs.nixlore.dev>
-References: <411667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: 0.6.1 -> 0.7.0
+Date: Wed, 28 May 2025 18:24:28 +0000
+Message-ID: <411816.c2917230255@nixpkgs.nixlore.dev>
+In-Reply-To: <411816@nixpkgs.nixlore.dev>
+References: <411816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411667#issuecomment-2917229028
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411816#issuecomment-2917230255
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411833
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411816`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkssh

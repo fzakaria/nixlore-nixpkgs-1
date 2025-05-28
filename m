@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/eval: don't evaluate packages marked as broken
-Date: Wed, 28 May 2025 14:45:30 +0000
-Message-ID: <411735.merged.1748443530@nixpkgs.nixlore.dev>
-In-Reply-To: <411735@nixpkgs.nixlore.dev>
-References: <411735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ci/check-cherry-picks: fail without proper cherry-pick
+Date: Wed, 28 May 2025 14:47:21 +0000
+Message-ID: <411709.c2916625901@nixpkgs.nixlore.dev>
+In-Reply-To: <411709@nixpkgs.nixlore.dev>
+References: <411709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411735
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411709#issuecomment-2916625901
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 7ddacf0dfe9e0cc19b5940ed8236961578b0d41e.
+How hard is it to make this CI check add a comment, like the "hey you didn't get the merge target of the PR right" check does? That would be a wonderful place to both link to the appropriate documentation and include a checkbox that a committer could check showing they paid attention to the matter.

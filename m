@@ -1,48 +1,95 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpeg2png: init at 1.02
-Date: Wed, 28 May 2025 17:36:53 +0000
-Message-ID: <411817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpeg2png: init at 1.02
+Date: Wed, 28 May 2025 17:36:54 +0000
+Message-ID: <411817.patch.09d623a34484@nixpkgs.nixlore.dev>
+In-Reply-To: <411817@nixpkgs.nixlore.dev>
+References: <411817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411817/commits/09d623a344849093668c03918192b72d17d6e6e3
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[jpeg2png](https://github.com/ThioJoe/jpeg2png) is a silky smooth JPEG decoding. This is the ThioJoe fork of the original project. The [original project](https://github.com/victorvde/jpeg2png) has been inactive for some time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jp/jpeg2png/package.nix | 70 ++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/jp/jpeg2png/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411817
-base-commit: c8d9d38e94c4e484b15e30ae32bd3b0b0afc6003
+diff --git a/pkgs/by-name/jp/jpeg2png/package.nix b/pkgs/by-name/jp/jpeg2png/package.nix
+new file mode 100644
+index 000000000000..c8290e71616e
+--- /dev/null
++++ b/pkgs/by-name/jp/jpeg2png/package.nix
+@@ -0,0 +1,70 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  libjpeg,
++  libpng,
++  nix-update-script,
++  llvmPackages,
++  versionCheckHook,
++  zlib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jpeg2png";
++  version = "1.02";
++
++  src = fetchFromGitHub {
++    owner = "ThioJoe";
++    repo = "jpeg2png";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GTc2r9w87PUKQqhPPOD26smpqt6fIH4QyM14hmfYB1Q=";
++  };
++
++  postPatch = ''
++    ${lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
++      substituteInPlace Makefile \
++        --replace-fail "CFLAGS+=-msse2 -mfpmath=sse" ""
++    ''}
++    ${lib.optionalString (!stdenv.hostPlatform.isWindows) ''
++      substituteInPlace Makefile \
++        --replace-fail "LIBS += -ljpeg -lpng -lm -lz -lpsapi" "LIBS += -ljpeg -lpng -lm -lz"
++    ''}
++  '';
++
++  buildInputs = [
++    libjpeg
++    libpng
++    zlib
++  ] ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
++
++  makeFlags =
++    lib.optionals (!stdenv.hostPlatform.isx86_64) [
++      "SIMD=0"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isWindows [
++      "WINDOWS=1"
++    ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm0755 --target-directory=$out/bin jpeg2png
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Silky smooth JPEG decoding";
++    homepage = "https://github.com/ThioJoe/jpeg2png";
++    changelog = "https://github.com/ThioJoe/jpeg2png/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ jwillikers ];
++    mainProgram = "jpeg2png";
++  };
++})

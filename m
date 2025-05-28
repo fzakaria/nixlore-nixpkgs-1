@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theharvester: 4.7.1 -> 4.8.0
-Date: Wed, 28 May 2025 22:14:08 +0000
-Message-ID: <411903.c2917733496@nixpkgs.nixlore.dev>
-In-Reply-To: <411903@nixpkgs.nixlore.dev>
-References: <411903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/nufetch: init module
+Date: Wed, 28 May 2025 22:15:01 +0000
+Message-ID: <411780.rc2112851757@nixpkgs.nixlore.dev>
+In-Reply-To: <411780.rc2112679670@nixpkgs.nixlore.dev>
+References: <411780@nixpkgs.nixlore.dev> <411780.rc2112679670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411903#issuecomment-2917733496
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780#discussion_r2112851757
+X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix b/pkgs/by-name/nu/nufetch-for-nixos-module/package.nix
+> @@ -0,0 +1,25 @@
+> +{
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411903`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- theharvester
-- theharvester.dist
+I'm moving this into the module directory, but I'm not sure how you mean I could remove the patch file because while I am wrapping the program I have to patch its source to change the neofetch config directory path inside the bash script

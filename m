@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: 25.4.8 -> 25.5.28
-Date: Wed, 28 May 2025 17:13:13 +0000
-Message-ID: <411767.r2875850743@nixpkgs.nixlore.dev>
-In-Reply-To: <411767@nixpkgs.nixlore.dev>
-References: <411767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] hwdata: 0.393 -> 0.395
+Date: Wed, 28 May 2025 17:13:17 +0000
+Message-ID: <411801.c2917052294@nixpkgs.nixlore.dev>
+In-Reply-To: <411801@nixpkgs.nixlore.dev>
+References: <411801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411767#pullrequestreview-2875850743
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411801#issuecomment-2917052294
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@JohnRTitor: I think you accidentally rolled back the first commit in #395495.

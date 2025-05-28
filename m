@@ -1,32 +1,23 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] mkDerivation: Add comment about version override check
-Date: Wed, 28 May 2025 15:09:36 +0000
-Message-ID: <411760.patch.1af65a4adcae@nixpkgs.nixlore.dev>
-In-Reply-To: <411760@nixpkgs.nixlore.dev>
-References: <411760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ci/check-cherry-picks: fail without proper cherry-pick
+Date: Wed, 28 May 2025 15:10:08 +0000
+Message-ID: <411709.c2916708283@nixpkgs.nixlore.dev>
+In-Reply-To: <411709@nixpkgs.nixlore.dev>
+References: <411709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760/commits/1af65a4adcae8091d1fb74202b877b4ed7d0aa27
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411709#issuecomment-2916708283
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/make-derivation.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> How hard is it to make this CI check add a comment, like the "hey you didn't get the merge target of the PR right" check does?
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 9b7fdddb8683..7bd3301169c9 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -96,6 +96,9 @@ let
-                 warnForBadVersionOverride = (
-                   thisOverlay ? version
-                   && prev ? version
-+                  # We could check that the version is actually distinct, but that
-+                  # would probably just delay the inevitable, or preserve tech debt.
-+                  # && prev.version != thisOverlay.version
-                   && !(thisOverlay ? src)
-                   && !(thisOverlay.__intentionallyOverridingVersion or false)
-                 );
+We can't be 100% certain that this isn't a proper commit to the stable branches, which can't be cherry-picked. Although, I'd say those are rather infrequent. The most likely case, by far, is that contributors don't know they should have cherry-picked.
+
+So yeah, I think we could do that.
+
+> include a checkbox that a committer could check showing they paid attention to the matter.
+
+I don't think we'd need that, because the CI job would still fail (?). Once this is fixed, the job would pass... so CI paid attention to that matter!

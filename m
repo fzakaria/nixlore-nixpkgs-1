@@ -1,38 +1,19 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] librewolf-unwrapped: remove patch filtering
-Date: Wed, 28 May 2025 23:42:51 +0000
-Message-ID: <411921.patch.08fe59a61266@nixpkgs.nixlore.dev>
-In-Reply-To: <411921@nixpkgs.nixlore.dev>
-References: <411921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-hdr-layer-kwin6: 0-unstable-2025-04-16 -> 0-unstable-2025-05-22
+Date: Wed, 28 May 2025 23:43:20 +0000
+Message-ID: <411589.r2876701403@nixpkgs.nixlore.dev>
+In-Reply-To: <411589@nixpkgs.nixlore.dev>
+References: <411589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411921/commits/08fe59a612664953908b014c14d879e73288bb94
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411589#pullrequestreview-2876701403
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f2d0aead118c0dba08616cac535fb0bcd8bd35c)
----
- .../networking/browsers/librewolf/librewolf.nix           | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-index 85dc784ae873..a87745795204 100644
---- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-@@ -15,12 +15,8 @@ rec {
- 
-   extraPostPatch = ''
-     while read patch_name; do
--      if [ "$patch_name" != "patches/macos-import-vector.patch" ]; then
--        echo "applying LibreWolf patch: $patch_name"
--        patch -p1 < ${source}/$patch_name
--      else
--        echo "skipping LibreWolf patch: $patch"
--      fi
-+      echo "applying LibreWolf patch: $patch_name"
-+      patch -p1 < ${source}/$patch_name
-     done <${source}/assets/patches.txt
- 
-     cp -r ${source}/themes/browser .
+Diff: https://github.com/Drakulix/VK_hdr_layer/compare/3b276e68136eb10825aa7cabd06abb324897f0e8...1384036ea24a9bc38a5c684dac5122d5e3431ae6
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-dns: 0.35.0 -> 0.35.1
-Date: Wed, 28 May 2025 06:44:46 +0000
-Message-ID: <411425.c2915159314@nixpkgs.nixlore.dev>
-In-Reply-To: <411425@nixpkgs.nixlore.dev>
-References: <411425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aardwolf: 0.2.11 -> 0.2.12
+Date: Wed, 28 May 2025 06:45:40 +0000
+Message-ID: <411404.c2915161292@nixpkgs.nixlore.dev>
+In-Reply-To: <411404@nixpkgs.nixlore.dev>
+References: <411404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411425#issuecomment-2915159314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411404#issuecomment-2915161292
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411425`
+Command: `nixpkgs-review pr 411404`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
-- python312Packages.google-cloud-dns
-- python312Packages.google-cloud-dns.dist
-- python313Packages.google-cloud-dns
-- python313Packages.google-cloud-dns.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist

@@ -1,15 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tsung-ju" <tsung-ju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] runitor: 1.3.0 -> 1.4.0
-Date: Wed, 28 May 2025 15:02:55 +0000
-Message-ID: <411562.closed.1748444575@nixpkgs.nixlore.dev>
-In-Reply-To: <411562@nixpkgs.nixlore.dev>
-References: <411562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda.withPackages: allow installing Agda without GHC using `ghc = null;`
+Date: Wed, 28 May 2025 15:03:14 +0000
+Message-ID: <411666.rc2112142226@nixpkgs.nixlore.dev>
+In-Reply-To: <411666.rc2112089638@nixpkgs.nixlore.dev>
+References: <411666@nixpkgs.nixlore.dev> <411666.rc2112089638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411562
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411666#discussion_r2112142226
+X-GitHub-Login: tsung-ju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -66,7 +66,7 @@ let
+>        ''
+>          mkdir -p $out/bin
+>          makeWrapper ${Agda.bin}/bin/agda $out/bin/agda \
+> -          --add-flags "--with-compiler=${ghc}/bin/ghc" \
+> +          ${if ghc != null then ''--add-flags "--with-compiler=${ghc}/bin/ghc"'' else ""} \
+
+Nice catch! Fixed.

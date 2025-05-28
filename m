@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Freelens
-Date: Wed, 28 May 2025 17:24:24 +0000
-Message-ID: <411420.c2917083695@nixpkgs.nixlore.dev>
-In-Reply-To: <411420@nixpkgs.nixlore.dev>
-References: <411420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melange-json: init at version 2.0.0
+Date: Wed, 28 May 2025 17:33:13 +0000
+Message-ID: <411337.r2875903581@nixpkgs.nixlore.dev>
+In-Reply-To: <411337@nixpkgs.nixlore.dev>
+References: <411337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411420#issuecomment-2917083695
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411337#pullrequestreview-2875903581
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

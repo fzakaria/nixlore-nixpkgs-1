@@ -1,22 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mealie: add extraOptions to allow setting trusted proxies
-Date: Wed, 28 May 2025 19:58:53 +0000
-Message-ID: <408843.rc2112649973@nixpkgs.nixlore.dev>
-In-Reply-To: <408843.rc2108311015@nixpkgs.nixlore.dev>
-References: <408843@nixpkgs.nixlore.dev> <408843.rc2108311015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lock: 1.6.1 -> 1.6.2
+Date: Wed, 28 May 2025 19:59:13 +0000
+Message-ID: <409011.r2876274532@nixpkgs.nixlore.dev>
+In-Reply-To: <409011@nixpkgs.nixlore.dev>
+References: <409011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#discussion_r2112649973
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409011#pullrequestreview-2876274532
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
-> @@ -39,6 +39,15 @@ in
->        };
->      };
->  
-> +    extraOptions = lib.mkOption {
+Approved.
 
-Oops my bad :sweat_smile:
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,30 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coeurl: support curl 8.13
-Date: Wed, 28 May 2025 09:52:55 +0000
-Message-ID: <411684.c2915704319@nixpkgs.nixlore.dev>
-In-Reply-To: <411684@nixpkgs.nixlore.dev>
-References: <411684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.3.2 -> 9.3.3
+Date: Wed, 28 May 2025 10:04:39 +0000
+Message-ID: <411678.c2915738164@nixpkgs.nixlore.dev>
+In-Reply-To: <411678@nixpkgs.nixlore.dev>
+References: <411678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411684#issuecomment-2915704319
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411678#issuecomment-2915738164
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-without it nheko is nonfunctional with https matrix instances (aka all of them)
+## `nixpkgs-review` result
 
-The changed line disable support for the altsvc mechanism, meaning that connections do not get upgraded to HTTP/3 automatically (potentially HTTP/2 too?)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The bug comes from one of the following features being disabled in curl (not bothering to check which):
+Command: `nixpkgs-review pr 411678`
 
-- altsvc support
-- http/1 support (very unlikely)
-- http/2 support (unlikely)
-- http/3 support
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/15296851095
 
-with curl 8.13 this became an error, as previously the unsupported flags would just be ignored
+---
+### `x86_64-linux` (sandbox = true)
 
-The alternative can be found here: https://git.chir.rs/darkkirb/nixos-config/src/commit/3fee04c0c722eef5644f672555bb552b8a90e528/overlays/workarounds.nix
+  :x: 1 package failed to build:
 
-which just overrides the version of CURL used by nheko and coeurl to be the older one
+- limine.passthru.tests.secureBoot
+
+  :white_check_mark: 8 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)

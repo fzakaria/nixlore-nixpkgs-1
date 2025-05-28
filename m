@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] versionCheckHook: add `versionCheckDontIgnoreEnvironment` parameter
-Date: Wed, 28 May 2025 02:33:29 +0000
-Message-ID: <403971.c2914706116@nixpkgs.nixlore.dev>
-In-Reply-To: <403971@nixpkgs.nixlore.dev>
-References: <403971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: 2.13.0 -> 2.13.1
+Date: Wed, 28 May 2025 09:23:16 +0000
+Message-ID: <404052.merged.1748424196@nixpkgs.nixlore.dev>
+In-Reply-To: <404052@nixpkgs.nixlore.dev>
+References: <404052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403971#issuecomment-2914706116
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404052
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it would be great if there was an option to specify a list of environment variables to pass to the version command (e.g. only `HOME`), so you wouldn't have to allow either all or none of them.
-
-#411609
+Merged into staging as 3878dce9d87cc4c17ce593acbfa4e17a08ffab3c.

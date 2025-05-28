@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-photos-library-api: fix failing tests on Darwin
-Date: Tue, 27 May 2025 23:29:07 +0000
-Message-ID: <407800.merged.1748388547@nixpkgs.nixlore.dev>
-In-Reply-To: <407800@nixpkgs.nixlore.dev>
-References: <407800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leanify: unstable-2023-12-17 -> unstable-2025-05-20
+Date: Wed, 28 May 2025 01:22:24 +0000
+Message-ID: <407673.merged.1748395344@nixpkgs.nixlore.dev>
+In-Reply-To: <407673@nixpkgs.nixlore.dev>
+References: <407673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407800
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407673
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 930c260e30b6a5cb8aee38abfbdfaef4c01e575a.
+Merged into master as bd05f384bbbe116209d895cb76e27efc6b92cbf8.

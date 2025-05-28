@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.29.6 -> 1.29.7
-Date: Wed, 28 May 2025 10:20:00 +0000
-Message-ID: <410538.c2915781807@nixpkgs.nixlore.dev>
-In-Reply-To: <410538@nixpkgs.nixlore.dev>
-References: <410538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptpad: fix broken symlink that renders cryptpad unusable
+Date: Wed, 28 May 2025 10:39:42 +0000
+Message-ID: <410514.c2915837436@nixpkgs.nixlore.dev>
+In-Reply-To: <410514@nixpkgs.nixlore.dev>
+References: <410514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410538#issuecomment-2915781807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410514#issuecomment-2915837436
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411696
+the common timeout on nixos tests are 900, but that is a testing nightmare

@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] authelia: 4.39.3 -> 4.39.4
-Date: Wed, 28 May 2025 00:40:18 +0000
-Message-ID: <410714.merged.1748392818@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 00:40:54 +0000
+Message-ID: <410714.c2914528593@nixpkgs.nixlore.dev>
 In-Reply-To: <410714@nixpkgs.nixlore.dev>
 References: <410714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410714
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410714#issuecomment-2914528593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b036d713bf8e46f6fa8d3b362ff4ebc76e52b97.
+Successfully created backport PR for `release-25.05`:
+- #411580

@@ -1,33 +1,48 @@
-From: "eV" <8796196+evq@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wyoming-satellite: fix override to use dependencies
-Date: Wed, 28 May 2025 20:53:01 +0000
-Message-ID: <411891.patch.7ca9f213611f@nixpkgs.nixlore.dev>
-In-Reply-To: <411891@nixpkgs.nixlore.dev>
-References: <411891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.packages.vmware: fix build for 6.15
+Date: Wed, 28 May 2025 20:53:33 +0000
+Message-ID: <411885.c2917586541@nixpkgs.nixlore.dev>
+In-Reply-To: <411885@nixpkgs.nixlore.dev>
+References: <411885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411891/commits/7ca9f213611f4a2ee11baa55a1972336d25af6c0
-X-GitHub-Login: evq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411885#issuecomment-2917586541
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/wyoming/satellite.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/home-automation/wyoming/satellite.nix b/nixos/modules/services/home-automation/wyoming/satellite.nix
-index b0064569cc32..532129dc7552 100644
---- a/nixos/modules/services/home-automation/wyoming/satellite.nix
-+++ b/nixos/modules/services/home-automation/wyoming/satellite.nix
-@@ -23,8 +23,8 @@ let
-     ;
- 
-   finalPackage = cfg.package.overridePythonAttrs (oldAttrs: {
--    propagatedBuildInputs =
--      oldAttrs.propagatedBuildInputs
-+    dependencies =
-+      oldAttrs.dependencies
-       # for audio enhancements like auto-gain, noise suppression
-       ++ cfg.package.optional-dependencies.webrtc
-       # vad is currently optional, because it is broken on aarch64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- linuxKernel.packages.linux_5_10.vmware
+- linuxPackages_5_10_hardened.vmware (linuxKernel.packages.linux_5_10_hardened.vmware)
+- linuxKernel.packages.linux_5_15.vmware
+- linuxPackages_5_15_hardened.vmware (linuxKernel.packages.linux_5_15_hardened.vmware)
+- linuxKernel.packages.linux_5_4.vmware
+- linuxKernel.packages.linux_6_1.vmware
+- linuxPackages.vmware (linuxKernel.packages.linux_6_12.vmware)
+- linuxPackages_hardened.vmware (linuxPackages_6_12_hardened.vmware)
+- linuxKernel.packages.linux_6_13.vmware
+- linuxPackages_6_13_hardened.vmware (linuxKernel.packages.linux_6_13_hardened.vmware)
+- linuxKernel.packages.linux_6_14.vmware
+- linuxPackages_6_14_hardened.vmware (linuxKernel.packages.linux_6_14_hardened.vmware)
+- linuxPackages_latest.vmware (linuxKernel.packages.linux_6_15.vmware)
+- linuxPackages_6_1_hardened.vmware (linuxKernel.packages.linux_6_1_hardened.vmware)
+- linuxKernel.packages.linux_6_6.vmware
+- linuxPackages_6_6_hardened.vmware (linuxKernel.packages.linux_6_6_hardened.vmware)
+- linuxPackages_ham.vmware (linuxKernel.packages.linux_ham.vmware)
+- linuxPackages_latest-libre.vmware (linuxKernel.packages.linux_latest_libre.vmware)
+- linuxPackages-libre.vmware (linuxKernel.packages.linux_libre.vmware)
+- linuxPackages_lqx.vmware (linuxKernel.packages.linux_lqx.vmware)
+- linuxPackages_xanmod.vmware (linuxKernel.packages.linux_xanmod.vmware)
+- linuxPackages_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_latest.vmware, linuxPackages_xanmod_stable.vmware)
+- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)

@@ -1,47 +1,73 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyghidra: init at 2.1.0
-Date: Wed, 28 May 2025 21:44:08 +0000
-Message-ID: <411904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyghidra: init at 2.1.0
+Date: Wed, 28 May 2025 21:44:09 +0000
+Message-ID: <411904.patch.ffc18b08085f@nixpkgs.nixlore.dev>
+In-Reply-To: <411904@nixpkgs.nixlore.dev>
+References: <411904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411904/commits/ffc18b08085fd904079e17611f93227733dca4aa
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-`pyhidra` has been integrated into Ghidra and is being actively developed as `pyghidra`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyghidra/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyghidra/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411904
-base-commit: 5abb39e7268cc4b24180987d1e7f1b8bf7d6fba1
+diff --git a/pkgs/development/python-modules/pyghidra/default.nix b/pkgs/development/python-modules/pyghidra/default.nix
+new file mode 100644
+index 000000000000..2565c00a40a8
+--- /dev/null
++++ b/pkgs/development/python-modules/pyghidra/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  jpype1,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pyghidra";
++  version = "2.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Ql9aJmh2uR2XqtmhfaaoXjg+ow46McLwUInegplGr7A=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ jpype1 ];
++
++  pythonImportsCheck = [ "pyghidra" ];
++
++  meta = with lib; {
++    description = "Enables Ghidra GUI and headless Ghidra to run scripts written in native CPython 3, as well as interact with the Ghidra GUI through a builtin-REPL";
++    homepage = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Features/PyGhidra";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ cything ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 624586dabd2d..e6cae320db59 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12421,6 +12421,8 @@ self: super: with self; {
+ 
+   pygetwindow = callPackage ../development/python-modules/pygetwindow { };
+ 
++  pyghidra = callPackage ../development/python-modules/pyghidra { };
++
+   pyghmi = callPackage ../development/python-modules/pyghmi { };
+ 
+   pygit2 = callPackage ../development/python-modules/pygit2 { };

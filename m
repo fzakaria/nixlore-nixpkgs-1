@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.yara-x: 0.14.0 -> 0.15.0
-Date: Wed, 28 May 2025 06:21:57 +0000
-Message-ID: <411448.merged.1748413317@nixpkgs.nixlore.dev>
-In-Reply-To: <411448@nixpkgs.nixlore.dev>
-References: <411448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-llms-ollama: 0.5.4 -> 0.5.6
+Date: Wed, 28 May 2025 06:23:00 +0000
+Message-ID: <411388.merged.1748413380@nixpkgs.nixlore.dev>
+In-Reply-To: <411388@nixpkgs.nixlore.dev>
+References: <411388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411388
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2882e87bb1d0f25c6fb70156a167946164697fb.
+Merged into master as e0a4c509394393a806fe3b2afdd2c35c9dc12625.

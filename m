@@ -1,16 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-continuwuity: add rocksdb to passthru; add direct_tls build feature
-Date: Tue, 27 May 2025 23:56:08 +0000
-Message-ID: <411161.c2914464300@nixpkgs.nixlore.dev>
-In-Reply-To: <411161@nixpkgs.nixlore.dev>
-References: <411161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kassert: init at 0.2.2
+Date: Wed, 28 May 2025 00:11:29 +0000
+Message-ID: <411250.r2873116003@nixpkgs.nixlore.dev>
+In-Reply-To: <411250@nixpkgs.nixlore.dev>
+References: <411250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411161#issuecomment-2914464300
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411250#pullrequestreview-2873116003
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, done!
-I've built and ran the tests, everything passed. Edited PR title/description accordingly.
+Approved.
+
+Very nice. LGTM.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

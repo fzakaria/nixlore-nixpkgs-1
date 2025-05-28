@@ -1,56 +1,36 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] workflows/check-cherry-picks: reduce checkout time
-Date: Wed, 28 May 2025 14:03:46 +0000
-Message-ID: <411743.patch.84917f1e4d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] ci/check-cherry-picks: allow cherry-picking from haskell-updates and python-updates
+Date: Wed, 28 May 2025 14:03:47 +0000
+Message-ID: <411743.patch.5c1c923f32cb@nixpkgs.nixlore.dev>
 In-Reply-To: <411743@nixpkgs.nixlore.dev>
 References: <411743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411743/commits/84917f1e4d03a93d46ac576dc84c3d1433c8a8b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411743/commits/5c1c923f32cbddc4a02ea2b4fc341aedb1f07211
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a `tree:0` filter instead of `blob:none` reduces the checkout time
-from over 3 minutes to about 45 seconds. The required trees/blobs will
-then be fetched on-demand.
+Those are protected branches, which can't be force pushed to - so the
+commits will remain. Thus, we can also backport from them.
 
-This on-demand fetching creates additional output for `git range-diff`
-on stderr, so we hide that. This only happens the first time it's run,
-so we don't need to adjust the other calls - which will still return any
-real errors, should they happen.
-
-(cherry picked from commit e575364ae613c5e208862350c48a60e6234b3086)
-(cherry picked from commit 331bbc41f8a04d30f1f06a7f300e6f75a7ed5286)
+(cherry picked from commit ea636d1728f25328511401c4919eec96e7426de0)
+(cherry picked from commit 5f23ca9c9961d1da61991f196845b231d286b0d8)
 ---
- .github/workflows/check-cherry-picks.yml | 2 +-
- ci/check-cherry-picks.sh                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ ci/check-cherry-picks.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-index 5bd93ee4bbf9..3c6ef1d18920 100644
---- a/.github/workflows/check-cherry-picks.yml
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -20,7 +20,7 @@ jobs:
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-         with:
-           fetch-depth: 0
--          filter: blob:none
-+          filter: tree:0
-           path: trusted
- 
-       - name: Check cherry-picks
 diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index dd8e9bb0ca19..580d6da6a38e 100755
+index 580d6da6a38e..2d1e6eb7c03c 100755
 --- a/ci/check-cherry-picks.sh
 +++ b/ci/check-cherry-picks.sh
-@@ -59,7 +59,7 @@ while read -r new_commit_sha ; do
-           '"$new_commit_sha~..$new_commit_sha"'
-         '
+@@ -11,7 +11,7 @@ fi
+ # Make sure we are inside the nixpkgs repo, even when called from outside
+ cd "$(dirname "${BASH_SOURCE[0]}")"
  
--        if $range_diff_common --no-color | grep -E '^ {4}[+-]{2}' > /dev/null ; then
-+        if $range_diff_common --no-color 2> /dev/null | grep -E '^ {4}[+-]{2}' > /dev/null ; then
-           if [ "$GITHUB_ACTIONS" = 'true' ] ; then
-             echo ::endgroup::
-             echo -n "::warning ::"
+-PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
++PICKABLE_BRANCHES="master release-??.?? staging-??.?? haskell-updates python-updates"
+ problem=0
+ 
+ # Not everyone calls their remote "origin"

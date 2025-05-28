@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.commitizen: 4.7.1 -> 4.8.2
-Date: Wed, 28 May 2025 23:53:30 +0000
-Message-ID: <411603.merged.1748476410@nixpkgs.nixlore.dev>
-In-Reply-To: <411603@nixpkgs.nixlore.dev>
-References: <411603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-output: init at 0.2.13
+Date: Wed, 28 May 2025 23:54:29 +0000
+Message-ID: <411825.rc2112939690@nixpkgs.nixlore.dev>
+In-Reply-To: <411825.patch.6dd418b7dc62@nixpkgs.nixlore.dev>
+References: <411825@nixpkgs.nixlore.dev> <411825.patch.6dd418b7dc62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411603
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411825#discussion_r2112939690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e3b0681af2af29e4ab93a24c76cd9104551a3b.
+> diff --git a/pkgs/development/python-modules/colcon-output/default.nix b/pkgs/development/python-modules/colcon-output/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    colcon
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytest-cov
+
+```suggestion
+    pytest-cov-stub
+```

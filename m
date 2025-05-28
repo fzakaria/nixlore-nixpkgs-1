@@ -1,19 +1,20 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] libarchive: 3.7.8 -> 3.8.0
-Date: Wed, 28 May 2025 21:53:21 +0000
-Message-ID: <411754.c2917701521@nixpkgs.nixlore.dev>
-In-Reply-To: <411754@nixpkgs.nixlore.dev>
-References: <411754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pixelflasher: 7.11.4.0 -> 8.0.1.0
+Date: Wed, 28 May 2025 21:54:24 +0000
+Message-ID: <411907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411754#issuecomment-2917701521
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that @vcunat has some concerns [on Matrix](https://matrix.to/#/!ZRgXNaHrdpGqwUnGnj:nixos.org/$Rtwli1N0Ojc5uM55FOFmdf5zRXXPqun67b8I0G385dg?via=nixos.org&via=matrix.org&via=nixos.dev) about backporting.
+Bot-based backport to `release-25.05`, triggered by a label in #406298.
 
-This release does introduce new features in addition to security fixes, but it should not be breaking. The only "breaking" change that I can think of is https://github.com/libarchive/libarchive/pull/2607 which disallows multiple `--files-from`/`-T` arguments which did not work anyways and would result in incorrect behavior.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Alternatively, we can manually apply the security-relevant patches (Debian-style) but I don't think it's worth the effort.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411907
+base-commit: 8ace53bd4dfcfd4c0d2d83a57e8dea8a9c237da1

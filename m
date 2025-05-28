@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.14 -> 6.15
-Date: Wed, 28 May 2025 10:20:14 +0000
-Message-ID: <411295.c2915782438@nixpkgs.nixlore.dev>
-In-Reply-To: <411295@nixpkgs.nixlore.dev>
-References: <411295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-ncurses: drop
+Date: Wed, 28 May 2025 10:40:50 +0000
+Message-ID: <411492.r2874509479@nixpkgs.nixlore.dev>
+In-Reply-To: <411492@nixpkgs.nixlore.dev>
+References: <411492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411295#issuecomment-2915782438
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411492#pullrequestreview-2874509479
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411697
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

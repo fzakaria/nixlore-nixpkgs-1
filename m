@@ -1,23 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: Update gems to latest versions
-Date: Wed, 28 May 2025 00:54:39 +0000
-Message-ID: <410831.rc2110629922@nixpkgs.nixlore.dev>
-In-Reply-To: <410831.rc2110627253@nixpkgs.nixlore.dev>
-References: <410831@nixpkgs.nixlore.dev> <410831.rc2110627253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svdtools: 0.4.6 -> 0.5.0
+Date: Wed, 28 May 2025 02:01:42 +0000
+Message-ID: <410734.r2873315647@nixpkgs.nixlore.dev>
+In-Reply-To: <410734@nixpkgs.nixlore.dev>
+References: <410734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410831#discussion_r2110629922
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410734#pullrequestreview-2873315647
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxidized/package.nix b/pkgs/by-name/ox/oxidized/package.nix
-> @@ -16,7 +16,7 @@ bundlerApp {
->      "oxs"
->    ];
->  
-> -  passthru.updateScript = bundlerUpdateScript "oxidized";
-> +  passthru.updateScript = bundlerUpdateScript pname;
+Approved.
 
-unless of course overriding the pname is intended to affect the updateScript
+Reviewed-by: newAM <newAM@users.noreply.github.com>

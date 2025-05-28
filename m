@@ -1,28 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: 25.4.8 -> 25.5.28
-Date: Wed, 28 May 2025 17:18:34 +0000
-Message-ID: <411767.c2917069033@nixpkgs.nixlore.dev>
-In-Reply-To: <411767@nixpkgs.nixlore.dev>
-References: <411767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3{13,14}FreeThreading: pass interpreter as self
+Date: Wed, 28 May 2025 17:18:43 +0000
+Message-ID: <411808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411767#issuecomment-2917069033
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #411797.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411767`
-Commit: `978c04ed74800486689b68d6e9d4399308519966`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yazi
-- yazi-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/411808
+base-commit: 2dbf20138c0182de5c8a542889853701d831f056

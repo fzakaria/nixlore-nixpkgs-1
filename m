@@ -1,36 +1,63 @@
 From: "Lucas" <me@keyruu.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add keyruu
-Date: Wed, 28 May 2025 22:12:11 +0000
-Message-ID: <411908.patch.0631a6fdda55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mcp-proxy: init at 0.7.0
+Date: Wed, 28 May 2025 22:12:12 +0000
+Message-ID: <411908.patch.1619f658b45a@nixpkgs.nixlore.dev>
 In-Reply-To: <411908@nixpkgs.nixlore.dev>
 References: <411908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908/commits/0631a6fdda553f58b007882d684da279f93d4cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908/commits/1619f658b45a91d8179ac3a5d6383fd67058598f
 X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/mc/mcp-proxy/package.nix | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-proxy/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 98f29cfab550..98dd452b2142 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12903,6 +12903,13 @@
-     githubId = 8211181;
-     name = "Kevin Kandlbinder";
-   };
-+  keyruu = {
-+    name = "Lucas";
-+    email = "me@keyruu.de";
-+    matrix = "@keyruu:matrix.org";
-+    github = "Keyruu";
-+    githubId = 53177682;
+diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
+new file mode 100644
+index 000000000000..bd06f716c7c0
+--- /dev/null
++++ b/pkgs/by-name/mc/mcp-proxy/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "mcp-proxy";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "sparfenyuk";
++    repo = "mcp-proxy";
++    tag = "v${version}";
++    hash = "sha256-xHy+IwnUoyICSTusqTzGf/kOvT0FvJYcTT9Do0C5DiY=";
 +  };
-   keysmashes = {
-     email = "x-89cjg9@keysmash.solutions";
-     github = "keysmashes";
++
++  pyproject = true;
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = with python3Packages; [
++    uvicorn
++    mcp
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  meta = {
++    description = "MCP server which proxies other MCP servers from stdio to SSE or from SSE to stdio";
++    homepage = "https://github.com/sparfenyuk/mcp-proxy";
++    mainProgram = "mcp-proxy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ keyruu ];
++  };
++}

@@ -1,19 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: 1.46.1 -> 1.47.0
-Date: Wed, 28 May 2025 13:38:54 +0000
-Message-ID: <409221.r2875161604@nixpkgs.nixlore.dev>
-In-Reply-To: <409221@nixpkgs.nixlore.dev>
-References: <409221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tacacsplus: disable libwrap
+Date: Wed, 28 May 2025 14:01:32 +0000
+Message-ID: <409127.merged.1748440892@nixpkgs.nixlore.dev>
+In-Reply-To: <409127@nixpkgs.nixlore.dev>
+References: <409127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409221#pullrequestreview-2875161604
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409127
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into master as 44c8b608d463455521359b91b59c1be61338ac2d.

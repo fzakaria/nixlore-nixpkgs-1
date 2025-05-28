@@ -1,43 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nutpie: 0.14.3 -> 0.15.0
-Date: Wed, 28 May 2025 08:42:43 +0000
-Message-ID: <411676.c2915479244@nixpkgs.nixlore.dev>
-In-Reply-To: <411676@nixpkgs.nixlore.dev>
-References: <411676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parseque coq library: init at version 0.2.2
+Date: Wed, 28 May 2025 08:43:17 +0000
+Message-ID: <411657.c2915480906@nixpkgs.nixlore.dev>
+In-Reply-To: <411657@nixpkgs.nixlore.dev>
+References: <411657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411676#issuecomment-2915479244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411657#issuecomment-2915480906
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411676`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
+Sorry, I hadn't noticed that this was already done. Let's merge then!

@@ -1,18 +1,17 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parseque coq library: init at version 0.2.2
-Date: Wed, 28 May 2025 08:39:12 +0000
-Message-ID: <411657.c2915468084@nixpkgs.nixlore.dev>
-In-Reply-To: <411657@nixpkgs.nixlore.dev>
-References: <411657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymc: 5.22.0 -> 5.23.0
+Date: Wed, 28 May 2025 08:39:53 +0000
+Message-ID: <411656.r2874135706@nixpkgs.nixlore.dev>
+In-Reply-To: <411656@nixpkgs.nixlore.dev>
+References: <411656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411657#issuecomment-2915468084
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411656#pullrequestreview-2874135706
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For a more complete CI, please open a PR on https://github.com/rocq-community/coq-nix-toolbox by following [these instructions](https://github.com/rocq-community/coq-nix-toolbox?tab=readme-ov-file#testing-rocqpackages-updates-in-nixpkgs).
+Approved.
 
-thanks for the reply.
-https://github.com/rocq-community/coq-nix-toolbox/pull/353
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

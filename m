@@ -1,110 +1,83 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xfce.parole: 4.18.2 -> 4.20.0
-Date: Wed, 28 May 2025 15:55:24 +0000
-Message-ID: <411782.patch.910eb26adcb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xfce.xfce4-panel-profiles: 1.0.15 -> 1.1.1
+Date: Wed, 28 May 2025 15:55:25 +0000
+Message-ID: <411782.patch.6a3ce221e24e@nixpkgs.nixlore.dev>
 In-Reply-To: <411782@nixpkgs.nixlore.dev>
 References: <411782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411782/commits/910eb26adcb45bf94330fcf8da4e6abebe0c0d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411782/commits/6a3ce221e24e9302fa2bfe1a51ae34551c7aac46
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/parole/-/compare/parole-4.18.2...parole-4.20.0
+https://gitlab.xfce.org/apps/xfce4-panel-profiles/-/compare/xfce4-panel-profiles-1.0.15...xfce4-panel-profiles-1.1.1
 ---
- .../xfce/applications/parole/default.nix      | 57 ++++++++++++++-----
- 1 file changed, 42 insertions(+), 15 deletions(-)
+ .../xfce4-panel-profiles/default.nix          | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/parole/default.nix b/pkgs/desktops/xfce/applications/parole/default.nix
-index 59f753cfecf2..f3a5c0de09ae 100644
---- a/pkgs/desktops/xfce/applications/parole/default.nix
-+++ b/pkgs/desktops/xfce/applications/parole/default.nix
-@@ -1,9 +1,15 @@
- {
-+  stdenv,
-   lib,
--  mkXfceDerivation,
-+  fetchFromGitLab,
+diff --git a/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix b/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+index 02a0bb707455..88d2741a52f5 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+@@ -4,10 +4,14 @@
+   fetchFromGitLab,
+   gettext,
+   gobject-introspection,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  wrapGAppsHook3,
-   dbus,
-   dbus-glib,
-   gst_all_1,
-+  glib,
+   wrapGAppsHook3,
+   glib,
    gtk3,
-   libnotify,
-   libX11,
-@@ -11,24 +17,40 @@
-   libxfce4util,
-   taglib,
-   xfconf,
-+  gitUpdater,
+   libxfce4ui,
++  libxfce4util,
+   python3,
+   gitUpdater,
  }:
+@@ -20,19 +24,22 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-panel-profiles";
+-  version = "1.0.15";
++  version = "1.1.1";
  
--# Doesn't seem to find H.264 codec even though built with gst-plugins-bad.
--
--mkXfceDerivation {
--  category = "apps";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "parole";
--  version = "4.18.2";
-+  version = "4.20.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "apps";
-+    repo = "parole";
-+    tag = "parole-${finalAttrs.version}";
-+    hash = "sha256-I1wZsuZ/NM5bH6QTJpwd5WL9cIGNtkAxA2j5vhhdaTE=";
-+  };
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "apps";
+     repo = "xfce4-panel-profiles";
+     rev = "xfce4-panel-profiles-${finalAttrs.version}";
+-    sha256 = "sha256-UxXxj0lxJhaMv5cQoyz+glJiLwvIFfpPu27TCNDhoL0=";
++    hash = "sha256-4sUNlabWp6WpBlePVFHejq/+TXiJYSQTnZFp5B258Wc=";
+   };
  
--  sha256 = "sha256-C4dGiMYn51YuASsQeQs3Cbc+KkPqcOrsCMS+dYfP+Ps=";
-+  strictDeps = true;
- 
--  buildInputs = with gst_all_1; [
-+  nativeBuildInputs = [
-+    dbus-glib # dbus-binding-tool
-+    glib # glib-genmarshal
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
 +    meson
 +    ninja
 +    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-     dbus
-     dbus-glib
--    gst-plugins-bad
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-ugly
-+    glib
-     gtk3
-     libnotify
-     libX11
-@@ -38,9 +60,14 @@ mkXfceDerivation {
-     xfconf
+     wrapGAppsHook3
    ];
  
--  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "parole-"; };
-+
-+  meta = {
-     description = "Modern simple media player";
-+    homepage = "https://gitlab.xfce.org/apps/parole";
-+    license = lib.licenses.gpl2Plus;
-     mainProgram = "parole";
--    teams = [ teams.xfce ];
-+    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+@@ -40,15 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     gtk3
+     libxfce4ui
++    libxfce4util
+     pythonEnv
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-    # This is just a handcrafted script and does not accept additional arguments.
+-    ./configure --prefix=$out
+-    runHook postConfigure
+-  '';
++  mesonFlags = [
++    "-Dpython-path=${lib.getExe pythonEnv}"
++  ];
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "xfce4-panel-profiles-"; };
+ 

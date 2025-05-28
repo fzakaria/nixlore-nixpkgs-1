@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] msedgedriver: 130.0.2849.1 -> 146.0.3856.72
-Date: Wed, 28 May 2025 11:16:16 +0000
-Message-ID: <393123.c2915929278@nixpkgs.nixlore.dev>
-In-Reply-To: <393123@nixpkgs.nixlore.dev>
-References: <393123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python313Packages.atopile: 0.2.69 -> 0.11.2
+Date: Wed, 28 May 2025 12:57:52 +0000
+Message-ID: <393261.c2916218357@nixpkgs.nixlore.dev>
+In-Reply-To: <393261@nixpkgs.nixlore.dev>
+References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393123#issuecomment-2915929278
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261#issuecomment-2916218357
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/building-update-script-that-updates-itself-and-a-dependent-package/64890/1
+please split the package additions in https://github.com/NixOS/nixpkgs/pull/393261/commits/384105944f8fb310a7b887b26591a1c696aeb1d1 to separate commits

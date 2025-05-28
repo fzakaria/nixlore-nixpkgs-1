@@ -1,46 +1,92 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.colcon-output: init at 0.2.13
-Date: Wed, 28 May 2025 17:49:39 +0000
-Message-ID: <411825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.colcon-output: init at 0.2.13
+Date: Wed, 28 May 2025 17:49:40 +0000
+Message-ID: <411825.patch.6dd418b7dc62@nixpkgs.nixlore.dev>
+In-Reply-To: <411825@nixpkgs.nixlore.dev>
+References: <411825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411825/commits/6dd418b7dc62e463c4ff285e2798883b23026ed1
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/colcon-output/default.nix  | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-output/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411825
-base-commit: 70954f1db39e849f837518f9b4b46e2db8ff50b0
+diff --git a/pkgs/development/python-modules/colcon-output/default.nix b/pkgs/development/python-modules/colcon-output/default.nix
+new file mode 100644
+index 000000000000..388b49c4bbda
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-output/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  colcon,
++  pytest-cov-stub,
++  pytestCheckHook,
++  setuptools,
++  scspell,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage rec {
++  pname = "colcon-output";
++  version = "0.2.13";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-output";
++    tag = version;
++    hash = "sha256-6HFpqGJMjQswKaGSUXVdzoKW677mdmy/PeEZFBCzaMU=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    colcon
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++    scspell
++    writableTmpDirAsHomeHook
++  ];
++
++  pythonImportsCheck = [
++    "colcon_output"
++  ];
++
++  disabledTestPaths = [
++    "test/test_flake8.py"
++  ];
++
++  meta = {
++    description = "Extension for colcon-core to customize the output in various ways";
++    downloadPage = "https://github.com/colcon/colcon-output";
++    homepage = "http://colcon.readthedocs.io/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e9257619529..516d356b65d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2695,6 +2695,8 @@ self: super: with self; {
+ 
+   colcon-notification = callPackage ../development/python-modules/colcon-notification { };
+ 
++  colcon-output = callPackage ../development/python-modules/colcon-output { };
++
+   colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
+ 
+   colcon-ros-domain-id-coordinator =

@@ -1,37 +1,188 @@
 From: "Ruby Iris Juric" <ruby@srxl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add srxl
-Date: Wed, 28 May 2025 05:02:43 +0000
-Message-ID: <411635.patch.203ec9fd8c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sharkey: init at 2025.4.3
+Date: Wed, 28 May 2025 05:02:44 +0000
+Message-ID: <411635.patch.1f7b6c5b355a@nixpkgs.nixlore.dev>
 In-Reply-To: <411635@nixpkgs.nixlore.dev>
 References: <411635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635/commits/203ec9fd8c7facb2923160faaf5dc2fa8941db9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635/commits/1f7b6c5b355a3616be827ea861b83b32de390e3c
 X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/sh/sharkey/package.nix | 163 ++++++++++++++++++++++++++++
+ 1 file changed, 163 insertions(+)
+ create mode 100644 pkgs/by-name/sh/sharkey/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e87f59bdfc24..50bcabe4a891 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23891,6 +23891,14 @@
-     githubId = 18124752;
-     email = "m@rvinvogt.com";
-   };
-+  srxl = {
-+    name = "Ruby Iris Juric";
-+    email = "ruby@srxl.me";
-+    matrix = "@ruby:isincredibly.gay";
-+    github = "Sorixelle";
-+    githubId = 38685302;
-+    keys = [ { fingerprint = "2D76 76C7 A28E 16FC 75C7  268D 1B55 6ED8 4B0E 303A"; } ];
+diff --git a/pkgs/by-name/sh/sharkey/package.nix b/pkgs/by-name/sh/sharkey/package.nix
+new file mode 100644
+index 000000000000..0f8494c79341
+--- /dev/null
++++ b/pkgs/by-name/sh/sharkey/package.nix
+@@ -0,0 +1,163 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  bash,
++  cairo,
++  cctools,
++  ffmpeg-headless,
++  jemalloc,
++  makeWrapper,
++  nodejs,
++  pango,
++  pixman,
++  pkg-config,
++  pnpm_9,
++  python3,
++  vips,
++  xcbuild,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sharkey";
++  version = "2025.4.3";
++
++  src = fetchFromGitLab {
++    domain = "activitypub.software";
++    owner = "TransFem-org";
++    repo = "Sharkey";
++    tag = finalAttrs.version;
++    hash = "sha256-B268bSR5VFyJ/TaWg3xxpnP4oRj07XUpikJZ2Tb9FEY=";
++    fetchSubmodules = true;
 +  };
-   Srylax = {
-     name = "Srylax";
-     email = "srylax+nixpkgs@srylax.dev";
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-S8LxawbtguFOEZyYbS1FQWw/TcRm4Z6mG7dUhfXbf1c=";
++  };
++
++  nativeBuildInputs =
++    [
++      makeWrapper
++      nodejs
++      pkg-config
++      pnpm_9.configHook
++      python3
++    ]
++    ++ (lib.optionals stdenv.hostPlatform.isDarwin [
++      cctools
++      xcbuild
++    ]);
++
++  buildInputs = [
++    cairo
++    pango
++    pixman
++    vips
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    # pnpm.fetchDeps doesn't run build scripts, so we need to run postinstall for this package otherwise the frontend
++    # build fails
++    pushd node_modules/.pnpm/node_modules/v-code-diff
++    pnpm postinstall
++    popd
++
++    # rebuild some node modules that have native dependencies
++    export npm_config_nodedir=${nodejs}
++
++    pushd node_modules/.pnpm/node_modules/re2
++    pnpm rebuild
++    popd
++
++    pushd node_modules/.pnpm/node_modules/sharp
++    pnpm run install
++    popd
++
++    pushd node_modules/.pnpm/node_modules/canvas
++    pnpm run install
++    popd
++
++    pnpm build
++    node scripts/trim-deps.mjs
++    pnpm prune --prod --ignore-scripts
++
++    runHook postBuild
++  '';
++
++  installPhase =
++    let
++      binPath = lib.makeBinPath [
++        bash
++        nodejs
++        pnpm_9
++      ];
++      libPath = lib.makeLibraryPath [
++        ffmpeg-headless
++        jemalloc
++        stdenv.cc.cc
++      ];
++    in
++    ''
++      runHook preInstall
++
++      # adapted from repo dockerfile
++      # https://activitypub.software/TransFem-org/Sharkey/-/blob/develop/Dockerfile?ref_type=heads
++      mkdir -p $out/sharkey
++      cp -r built fluent-emojis node_modules package.json pnpm-workspace.yaml $out/sharkey/
++
++      mkdir -p $out/sharkey/packages/backend
++      cp -r packages/backend/{assets,built,migration,node_modules,ormconfig.js,package.json} $out/sharkey/packages/backend/
++      mkdir -p $out/sharkey/packages/backend/scripts
++      cp -r packages/backend/scripts/check_connect.js $out/sharkey/packages/backend/scripts/
++
++      mkdir -p $out/sharkey/packages/megalodon
++      cp -r packages/megalodon/{lib,node_modules,package.json} $out/sharkey/packages/megalodon/
++
++      mkdir -p $out/sharkey/packages/misskey-{bubble-game,js,reversi}
++      cp -r packages/misskey-bubble-game/{built,node_modules,package.json} $out/sharkey/packages/misskey-bubble-game/
++      cp -r packages/misskey-js/{built,node_modules,package.json} $out/sharkey/packages/misskey-js/
++      cp -r packages/misskey-reversi/{built,node_modules,package.json} $out/sharkey/packages/misskey-reversi/
++
++      mkdir -p $out/sharkey/packages/frontend{,-embed}
++      cp -r packages/frontend/assets $out/sharkey/packages/frontend/
++      cp -r packages/frontend-embed/assets $out/sharkey/packages/frontend-embed/
++
++      mkdir -p $out/sharkey/tossface-emojis
++      cp -r tossface-emojis/dist $out/sharkey/tossface-emojis/
++
++      # create a wrapper script for running sharkey commands (ie. alias for pnpm run)
++      makeWrapper ${lib.getExe pnpm_9} $out/bin/sharkey \
++        --chdir $out/sharkey \
++        --add-flags run \
++        --set-default NODE_ENV production \
++        --prefix PATH : ${binPath} \
++        --prefix LD_LIBRARY_PATH : ${libPath}
++
++      runHook postInstall
++    '';
++
++  fixupPhase = ''
++    runHook preFixup
++
++    # cleanup dangling symlinks in node_modules, referencing workspace packages we don't include in the final output
++    rm -r $out/sharkey/node_modules/.pnpm/node_modules/{sw,misskey-js-type-generator,frontend-shared}
++
++    # remove packageManager line from package.json; tries to download a different pnpm version into $HOME otherwise
++    sed -i -e '9d' $out/sharkey/package.json
++
++    runHook postFixup
++  '';
++
++  meta = {
++    description = "Sharkish microblogging platform";
++    homepage = "https://joinsharkey.org";
++    changelog = "https://activitypub.software/TransFem-org/Sharkey/-/releases/${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    platforms = with lib.platforms; linux ++ darwin;
++    mainProgram = "sharkey";
++    maintainers = with lib.maintainers; [ srxl ];
++  };
++})

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.10.4 -> 0.10.5
-Date: Wed, 28 May 2025 14:33:21 +0000
-Message-ID: <411605.c2916580321@nixpkgs.nixlore.dev>
-In-Reply-To: <411605@nixpkgs.nixlore.dev>
-References: <411605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/mediagoblin: fix gmg argument parsing and media reprocessing
+Date: Wed, 28 May 2025 14:35:56 +0000
+Message-ID: <411751.c2916588795@nixpkgs.nixlore.dev>
+In-Reply-To: <411751@nixpkgs.nixlore.dev>
+References: <411751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411605#issuecomment-2916580321
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411751#issuecomment-2916588795
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Did you intend to target `release-24.11` and not master?
+
+Edit: Although none of the referenced commits have been merged, yet. Is this even a backport?

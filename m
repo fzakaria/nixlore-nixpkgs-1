@@ -1,29 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/nufetch: init module
-Date: Wed, 28 May 2025 20:17:13 +0000
-Message-ID: <411780.rc2112674649@nixpkgs.nixlore.dev>
-In-Reply-To: <411780.patch.2ea89357ff1c@nixpkgs.nixlore.dev>
-References: <411780@nixpkgs.nixlore.dev> <411780.patch.2ea89357ff1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] skim: 0.17.2 -> 0.17.3
+Date: Wed, 28 May 2025 20:17:42 +0000
+Message-ID: <411876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411780#discussion_r2112674649
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nufetch/nufetch.nix b/nixos/modules/programs/nufetch/nufetch.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +  configFile = pkgs.writeText "nufetch.conf" (import ./lib/config-maker.nix { inherit cfg lib; });
-> +in
-> +{
-> +
-> +  config = mkIf config.programs.nufetch.enable {
-> +    environment.systemPackages = [
-> +      (pkgs.writeShellScriptBin "neofetch" ''
-> +        exec ${pkgs.nufetch-for-nixos-module}/bin/neofetch --config /etc/nufetch.conf "$@"
+Bot-based backport to `release-25.05`, triggered by a label in #409325.
 
-```suggestion
-        exec ${lib.getExe pkgs.nufetch-for-nixos-module} --config /etc/nufetch.conf "$@"
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411876
+base-commit: 0ec1b79c9f7111d5df758d106bfa9aedad362ca0

@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird3: 3.1.1 -> 3.1.2
-Date: Wed, 28 May 2025 13:31:37 +0000
-Message-ID: <411702.merged.1748439097@nixpkgs.nixlore.dev>
-In-Reply-To: <411702@nixpkgs.nixlore.dev>
-References: <411702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bird2: switch from fetching tarball to fetchFromGitLab
+Date: Wed, 28 May 2025 13:32:28 +0000
+Message-ID: <411730.merged.1748439148@nixpkgs.nixlore.dev>
+In-Reply-To: <411730@nixpkgs.nixlore.dev>
+References: <411730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411730
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 844a0eefe56436898c3af31095957fc243c71eaf.
+Merged into release-25.05 as 1caf9285801f10408b38de0c882a742bcf62d5ea.

@@ -1,48 +1,68 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencsg: fix
-Date: Wed, 28 May 2025 11:30:51 +0000
-Message-ID: <411715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencsg: fix
+Date: Wed, 28 May 2025 11:30:52 +0000
+Message-ID: <411715.patch.76d13bcc5e1e@nixpkgs.nixlore.dev>
+In-Reply-To: <411715@nixpkgs.nixlore.dev>
+References: <411715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411715/commits/76d13bcc5e1e1726b402a2c01702bcffc0fb1724
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #411700
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencsg/default.nix   | 16 +++++-----------
+ .../libraries/opencsg/opencsgexample.patch       |  8 ++++++++
+ 2 files changed, 13 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/libraries/opencsg/opencsgexample.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411715
-base-commit: 72f7b6d06b91eae0ae328d100cf683b99d2b0ce2
+diff --git a/pkgs/development/libraries/opencsg/default.nix b/pkgs/development/libraries/opencsg/default.nix
+index 160398456550..6b885033d2e0 100644
+--- a/pkgs/development/libraries/opencsg/default.nix
++++ b/pkgs/development/libraries/opencsg/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-r8wASontO8R4qeS6ObIPPVibJOI+J1tzg/kaWQ1NV8U=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./opencsgexample.patch ];
++
+   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+   buildInputs =
+@@ -37,17 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = false;
+ 
+-  postInstall =
+-    ''
+-      install -D ../copying.txt "$out/share/doc/opencsg/copying.txt"
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications
+-      mv $out/bin/*.app $out/Applications
+-      rmdir $out/bin || true
+-    '';
+-
+-  dontWrapQtApps = true;
++  postInstall = ''
++    install -D ../copying.txt "$out/share/doc/opencsg/copying.txt"
++  '';
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     app=$out/Applications/opencsgexample.app/Contents/MacOS/opencsgexample
+diff --git a/pkgs/development/libraries/opencsg/opencsgexample.patch b/pkgs/development/libraries/opencsg/opencsgexample.patch
+new file mode 100644
+index 000000000000..c6b9ead494bb
+--- /dev/null
++++ b/pkgs/development/libraries/opencsg/opencsgexample.patch
+@@ -0,0 +1,8 @@
++--- a/example/CMakeLists.txt
+++++ b/example/CMakeLists.txt
++@@ -19,4 +19,5 @@
++ 
++ install(TARGETS opencsgexample
++     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+++    BUNDLE DESTINATION ${CMAKE_INSTALL_PREFIX}/Applications
++ )

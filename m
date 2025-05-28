@@ -1,15 +1,37 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwig-studio: segfaults on launch
-Date: Wed, 28 May 2025 07:07:30 +0000
-Message-ID: <410805.c2915212634@nixpkgs.nixlore.dev>
-In-Reply-To: <410805@nixpkgs.nixlore.dev>
-References: <410805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.30 -> 0.1.0
+Date: Wed, 28 May 2025 07:36:19 +0000
+Message-ID: <410674.c2915290597@nixpkgs.nixlore.dev>
+In-Reply-To: <410674@nixpkgs.nixlore.dev>
+References: <410674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410805#issuecomment-2915212634
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410674#issuecomment-2915290597
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange : compiling with #403389 in the unstable environment works perfectly, but fails when ported to 25.05.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410674`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix

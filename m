@@ -1,44 +1,65 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] ci/check-cherry-picks: never check older stable branches
-Date: Wed, 28 May 2025 13:56:03 +0000
-Message-ID: <411737.patch.bcf8f3fa45d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] ci/check-cherry-picks: fail without proper cherry-pick
+Date: Wed, 28 May 2025 13:56:04 +0000
+Message-ID: <411737.patch.d630bf454d53@nixpkgs.nixlore.dev>
 In-Reply-To: <411737@nixpkgs.nixlore.dev>
 References: <411737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411737/commits/bcf8f3fa45d4131327067fa8e7a2dbae93fcb6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411737/commits/d630bf454d53e420b15e2c1057e9dc524eda403e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the job significantly faster when the commit can't be found
-on master or staging directly. Before this change, the script would have
-had to iterate through 20+ release branches before finding the latest
-one. With lazy fetching for git enabled, this would take a few minutes.
+When cherry-picking without -x or not cherry-picking at all, the
+check-cherry-picks job would usually remain green. This is annoying to
+deal with for reviewers, because "all green" still needs attention -
+have all commits been cherry-picked properly?
 
-(cherry picked from commit a9b718b79640e9c0ad4366391654fd4138248187)
+If a commit was not cherry-picked correctly, either without -x or not at
+all, because it's a genuine commit to begin with, the reviewers
+attention is required anyway. Thus we can also let the job fail in this
+case.
+
+(cherry picked from commit dfaefc053531399e9359f4d41054be4f7b597e45)
 ---
- ci/check-cherry-picks.sh | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ ci/check-cherry-picks.sh | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index 2d1e6eb7c03c..0ef8ff904f4a 100755
+index 0ef8ff904f4a..612174925f57 100755
 --- a/ci/check-cherry-picks.sh
 +++ b/ci/check-cherry-picks.sh
-@@ -46,7 +46,14 @@ while read -r new_commit_sha ; do
-   for pattern in $PICKABLE_BRANCHES ; do
-     set +f # re-enable pathname expansion
+@@ -17,7 +17,7 @@ problem=0
+ # Not everyone calls their remote "origin"
+ remote="$(git remote -v | grep -i 'NixOS/nixpkgs' | head -n1 | cut -f1 || true)"
  
--    branches="$(git for-each-ref --format="%(refname)" "refs/remotes/${remote:-origin}/$pattern")"
-+    # Reverse sorting by refname and taking one match only means we can only backport
-+    # from unstable and the latest stable. That makes sense, because even right after
-+    # branch-off, when we have two supported stable branches, we only ever want to cherry-pick
-+    # **to** the older one, but never **from** it.
-+    # This makes the job significantly faster in the case when commits can't be found,
-+    # because it doesn't need to iterate through 20+ branches, which all need to be fetched.
-+    branches="$(git for-each-ref --sort=-refname --format="%(refname)" \
-+      "refs/remotes/${remote:-origin}/$pattern" | head -n1)"
+-commits="$(git rev-list -E -i --grep="cherry.*[0-9a-f]{40}" --reverse "$1..$2")"
++commits="$(git rev-list --reverse "$1..$2")"
  
-     while read -r picked_branch ; do
-       if git merge-base --is-ancestor "$original_commit_sha" "$picked_branch" ; then
+ while read -r new_commit_sha ; do
+   if [ -z "$new_commit_sha" ] ; then
+@@ -34,11 +34,19 @@ while read -r new_commit_sha ; do
+   original_commit_sha=$(
+     git rev-list --max-count=1 --format=format:%B "$new_commit_sha" \
+     | grep -Ei -m1 "cherry.*[0-9a-f]{40}" \
+-    | grep -Eoi -m1 '[0-9a-f]{40}'
++    | grep -Eoi -m1 '[0-9a-f]{40}' || true
+   )
+   if [ -z "$original_commit_sha" ] ; then
+-    echo "  ? Couldn't locate original commit hash in message"
+-    [ "$GITHUB_ACTIONS" = 'true' ] && echo ::endgroup::
++    if [ "$GITHUB_ACTIONS" = 'true' ] ; then
++      echo ::endgroup::
++      echo -n "::error ::"
++    else
++      echo -n "  ✘ "
++    fi
++    echo "Couldn't locate original commit hash in message"
++    echo "Note this should not necessarily be treated as a hard fail, but a reviewer's attention should" \
++      "be drawn to it and github actions have no way of doing that but to raise a 'failure'"
++    problem=1
+     continue
+   fi
+ 

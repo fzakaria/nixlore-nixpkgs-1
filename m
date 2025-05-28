@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong date in `crystal --version`
-Date: Thu, 22 May 2025 12:19:56 +0000
-Message-ID: <306765.closed.1747916396@nixpkgs.nixlore.dev>
-In-Reply-To: <306765@nixpkgs.nixlore.dev>
-References: <306765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Filebrowser service
+Date: Wed, 28 May 2025 19:24:50 +0000
+Message-ID: <306615.closed.1748460290@nixpkgs.nixlore.dev>
+In-Reply-To: <306615@nixpkgs.nixlore.dev>
+References: <306615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306765
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306615
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

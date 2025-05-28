@@ -1,71 +1,45 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] avalanchego: use finalAttrs
-Date: Wed, 28 May 2025 16:57:57 +0000
-Message-ID: <411802.patch.47a68b522468@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] avalanchego: 1.12.1 -> 1.13.0
+Date: Wed, 28 May 2025 16:57:58 +0000
+Message-ID: <411802.patch.ef559bc06c36@nixpkgs.nixlore.dev>
 In-Reply-To: <411802@nixpkgs.nixlore.dev>
 References: <411802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411802/commits/47a68b5224687236592a1c16e5f391e78e085253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411802/commits/ef559bc06c36efb5eba617da7037572c5ac2515e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/av/avalanchego/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/av/avalanchego/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/av/avalanchego/package.nix b/pkgs/by-name/av/avalanchego/package.nix
-index 2aca48c2cbc5..bce61c8fa9f1 100644
+index bce61c8fa9f1..68c136d666ce 100644
 --- a/pkgs/by-name/av/avalanchego/package.nix
 +++ b/pkgs/by-name/av/avalanchego/package.nix
-@@ -3,17 +3,16 @@
-   fetchFromGitHub,
-   lib,
-   nix-update-script,
--  stdenv,
- }:
+@@ -7,19 +7,19 @@
  
--buildGo123Module rec {
-+buildGo123Module (finalAttrs: {
+ buildGo123Module (finalAttrs: {
    pname = "avalanchego";
-   version = "1.12.1";
+-  version = "1.12.1";
++  version = "1.13.0";
  
    src = fetchFromGitHub {
      owner = "ava-labs";
      repo = "avalanchego";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-elbY0KNsOmKSTX61nps2tjIFTJH5Nnqmwq6mWwd88aE=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-elbY0KNsOmKSTX61nps2tjIFTJH5Nnqmwq6mWwd88aE=";
++    hash = "sha256-t6KruPHt51wJ4aJaCG/8tuwKYtaifHvQ3z9oVknNS4E=";
    };
  
-@@ -27,11 +26,11 @@ buildGo123Module rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/ava-labs/avalanchego/version.GitCommit=${version}"
-+    "-X github.com/ava-labs/avalanchego/version.GitCommit=${finalAttrs.version}"
-   ];
+   # https://github.com/golang/go/issues/57529
+   proxyVendor = true;
  
-   postInstall = ''
--    mv $out/bin/{main,${pname}}
-+    mv $out/bin/{main,avalanchego}
-   '';
+-  vendorHash = "sha256-HRhgnf6vHBrJTHspH+HwR3g5o63i+dCm7kPuBKdSV8s=";
++  vendorHash = "sha256-iyx9k8mPPOwpHo9lEdNPf0sQHxbKbNTVLUZrPYY8dWM=";
  
-   passthru.updateScript = nix-update-script { };
-@@ -39,7 +38,7 @@ buildGo123Module rec {
-   meta = {
-     description = "Go implementation of an Avalanche node";
-     homepage = "https://github.com/ava-labs/avalanchego";
--    changelog = "https://github.com/ava-labs/avalanchego/releases/tag/v${version}";
-+    changelog = "https://github.com/ava-labs/avalanchego/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       urandom
-@@ -47,4 +46,4 @@ buildGo123Module rec {
-     ];
-     mainProgram = "avalanchego";
-   };
--}
-+})
+   subPackages = [ "main" ];
+ 

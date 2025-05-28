@@ -1,17 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-output: init at 0.2.13
-Date: Wed, 28 May 2025 18:11:19 +0000
-Message-ID: <411825.r2876003009@nixpkgs.nixlore.dev>
-In-Reply-To: <411825@nixpkgs.nixlore.dev>
-References: <411825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cypari: init at 2.5.5
+Date: Wed, 28 May 2025 18:11:56 +0000
+Message-ID: <411812.rc2112483881@nixpkgs.nixlore.dev>
+In-Reply-To: <411812.patch.f92ec9fd150f@nixpkgs.nixlore.dev>
+References: <411812@nixpkgs.nixlore.dev> <411812.patch.f92ec9fd150f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411825#pullrequestreview-2876003009
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411812#discussion_r2112483881
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  '';
+> +
+> +  build-system = [
+> +    setuptools
+> +    cython
+> +    gnum4
+> +    perl
+> +    texliveBasic
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Those should be in `nativeBuildInputs`.

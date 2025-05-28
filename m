@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-gtk: does not set DISPLAY= properly on X11, fails to start
-Date: Mon, 26 May 2025 15:04:13 +0000
-Message-ID: <396840.c2910036854@nixpkgs.nixlore.dev>
-In-Reply-To: <396840@nixpkgs.nixlore.dev>
-References: <396840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giflib: patch CVE-2025-3144
+Date: Wed, 28 May 2025 09:42:36 +0000
+Message-ID: <396919.merged.1748425356@nixpkgs.nixlore.dev>
+In-Reply-To: <396919@nixpkgs.nixlore.dev>
+References: <396919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396840#issuecomment-2910036854
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396919
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, yes, but it would have been fixed on service restart in that case.
+Merged into staging as e075b4e6d805101e09bb02da524ba77109a1eea8.

@@ -1,39 +1,95 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drf-pydantic: init at 2.7.1
-Date: Wed, 28 May 2025 13:04:19 +0000
-Message-ID: <411728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drf-pydantic: init at 2.7.1
+Date: Wed, 28 May 2025 13:04:20 +0000
+Message-ID: <411728.patch.7d692b1c1df0@nixpkgs.nixlore.dev>
+In-Reply-To: <411728@nixpkgs.nixlore.dev>
+References: <411728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411728/commits/7d692b1c1df0797094ebd7a5dd9148eb8f5049bd
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Apply suggestions from code review
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 
+Update pkgs/development/python-modules/drf-pydantic/default.nix
+
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
+
+Update pkgs/development/python-modules/drf-pydantic/default.nix
+
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411728
-base-commit: e5f2a0e974489c601bfc81699a4757dc3e884676
+ .../python-modules/drf-pydantic/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-pydantic/default.nix
+
+diff --git a/pkgs/development/python-modules/drf-pydantic/default.nix b/pkgs/development/python-modules/drf-pydantic/default.nix
+new file mode 100644
+index 000000000000..c9c9d90eb247
+--- /dev/null
++++ b/pkgs/development/python-modules/drf-pydantic/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  django,
++  pydantic,
++  hatchling,
++  djangorestframework,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "drf-pydantic";
++  version = "2.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "georgebv";
++    repo = "drf-pydantic";
++    tag = "v${version}";
++    hash = "sha256-ABtSoxj/+HHq4hj4Yb6bEiyOl00TCO/9tvBzhv6afxM=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    django
++    pydantic
++    djangorestframework
++  ];
++
++  nativeChecksInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/georgebv/drf-pydantic/releases/tag/${src.tag}";
++    description = "Use pydantic with the Django REST framework";
++    homepage = "https://github.com/georgebv/drf-pydantic";
++    maintainers = [ maintainers.kiara ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 946865d79763..86cadaed9737 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4310,6 +4310,8 @@ self: super: with self; {
+ 
+   drf-orjson-renderer = callPackage ../development/python-modules/drf-orjson-renderer { };
+ 
++  drf-pydantic = callPackage ../development/python-modules/drf-pydantic { };
++
+   drf-spectacular = callPackage ../development/python-modules/drf-spectacular { };
+ 
+   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };

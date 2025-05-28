@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildOctavePackage: add passthru tests
-Date: Wed, 28 May 2025 11:45:08 +0000
-Message-ID: <411718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildOctavePackage: add octave.withPackages passthru test
+Date: Wed, 28 May 2025 11:45:09 +0000
+Message-ID: <411718.patch.f5b8914cdcca@nixpkgs.nixlore.dev>
+In-Reply-To: <411718@nixpkgs.nixlore.dev>
+References: <411718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718/commits/f5b8914cdccacfec13713e58f944df4f936dfc0f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -76,7 +78,6 @@ Build failure:
 * `octavePackages.financial.tests`
 * `octavePackages.gsl.tests`
 * `octavePackages.mapping.tests`
-  * fixed by https://github.com/NixOS/nixpkgs/pull/406300
 * `octavePackages.queueing.tests`
 
 No eval (the majority because they're marked broken):
@@ -95,38 +96,145 @@ No eval (the majority because they're marked broken):
 * `octavePackages.vibes.tests`
 * `octavePackages.vrml.tests`
 * `octavePackages.writeRequiredOctavePackagesHook.tests`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../octave/build-octave-package.nix           | 106 ++++++++++--------
+ 1 file changed, 57 insertions(+), 49 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411718
-base-commit: a1c9a174dfcc069d1f35f7d19d0cda39ca388e09
+diff --git a/pkgs/development/interpreters/octave/build-octave-package.nix b/pkgs/development/interpreters/octave/build-octave-package.nix
+index 43760c6c511e..a040eb49b206 100644
+--- a/pkgs/development/interpreters/octave/build-octave-package.nix
++++ b/pkgs/development/interpreters/octave/build-octave-package.nix
+@@ -64,12 +64,19 @@ let
+     writeRequiredOctavePackagesHook
+   ] ++ nativeBuildInputs;
+ 
+-  passthru' = {
+-    updateScript = [
+-      ../../../../maintainers/scripts/update-octave-packages
+-      (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
+-    ];
+-  } // passthru;
++  passthru' =
++    {
++      updateScript = [
++        ../../../../maintainers/scripts/update-octave-packages
++        (builtins.unsafeGetAttrPos "pname" octave.pkgs.${attrs.pname}).file
++      ];
++    }
++    // passthru
++    // {
++      tests = {
++        testOctaveBuildEnv = octave.withPackages (ps: [ self ]);
++      } // passthru.tests or { };
++    };
+ 
+   # This step is required because when
+   # a = { test = [ "a" "b" ]; }; b = { test = [ "c" "d" ]; };
+@@ -82,63 +89,64 @@ let
+     "passthru"
+   ];
+ 
+-in
+-stdenv.mkDerivation (
+-  {
+-    packageName = "${fullLibName}";
+-    # The name of the octave package ends up being
+-    # "octave-version-package-version"
+-    name = "${octave.pname}-${octave.version}-${fullLibName}";
++  self = stdenv.mkDerivation (
++    {
++      packageName = "${fullLibName}";
++      # The name of the octave package ends up being
++      # "octave-version-package-version"
++      name = "${octave.pname}-${octave.version}-${fullLibName}";
+ 
+-    # This states that any package built with the function that this returns
+-    # will be an octave package. This is used for ensuring other octave
+-    # packages are installed into octave during the environment building phase.
+-    isOctavePackage = true;
++      # This states that any package built with the function that this returns
++      # will be an octave package. This is used for ensuring other octave
++      # packages are installed into octave during the environment building phase.
++      isOctavePackage = true;
+ 
+-    OCTAVE_HISTFILE = "/dev/null";
++      OCTAVE_HISTFILE = "/dev/null";
+ 
+-    inherit src;
++      inherit src;
+ 
+-    inherit dontPatch patches patchPhase;
++      inherit dontPatch patches patchPhase;
+ 
+-    dontConfigure = true;
++      dontConfigure = true;
+ 
+-    enableParallelBuilding = enableParallelBuilding;
++      enableParallelBuilding = enableParallelBuilding;
+ 
+-    requiredOctavePackages = requiredOctavePackages';
++      requiredOctavePackages = requiredOctavePackages';
+ 
+-    nativeBuildInputs = nativeBuildInputs';
++      nativeBuildInputs = nativeBuildInputs';
+ 
+-    buildInputs = buildInputs ++ requiredOctavePackages';
++      buildInputs = buildInputs ++ requiredOctavePackages';
+ 
+-    propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
++      propagatedBuildInputs = propagatedBuildInputs ++ [ texinfo ];
+ 
+-    preBuild =
+-      if preBuild == "" then
+-        ''
+-          # This trickery is needed because Octave expects a single directory inside
+-          # at the top-most level of the tarball.
+-          tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
+-        ''
+-      else
+-        preBuild;
++      preBuild =
++        if preBuild == "" then
++          ''
++            # This trickery is needed because Octave expects a single directory inside
++            # at the top-most level of the tarball.
++            tar --transform 's,^,${fullLibName}/,' -cz * -f ${fullLibName}.tar.gz
++          ''
++        else
++          preBuild;
+ 
+-    buildPhase = ''
+-      runHook preBuild
++      buildPhase = ''
++        runHook preBuild
+ 
+-      mkdir -p $out
+-      octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
++        mkdir -p $out
++        octave-cli --eval "pkg build $out ${fullLibName}.tar.gz"
+ 
+-      runHook postBuild
+-    '';
++        runHook postBuild
++      '';
+ 
+-    # We don't install here, because that's handled when we build the environment
+-    # together with Octave.
+-    dontInstall = true;
++      # We don't install here, because that's handled when we build the environment
++      # together with Octave.
++      dontInstall = true;
+ 
+-    passthru = passthru';
++      passthru = passthru';
+ 
+-    inherit meta;
+-  }
+-  // attrs'
+-)
++      inherit meta;
++    }
++    // attrs'
++  );
++in
++self

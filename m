@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.UUID4Tiny: add loongarch64 and riscv64 support
-Date: Wed, 28 May 2025 16:14:35 +0000
-Message-ID: <404642.merged.1748448875@nixpkgs.nixlore.dev>
-In-Reply-To: <404642@nixpkgs.nixlore.dev>
-References: <404642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: 3.3.5 -> 3.3.7
+Date: Wed, 28 May 2025 17:06:52 +0000
+Message-ID: <404630.c2917036718@nixpkgs.nixlore.dev>
+In-Reply-To: <404630@nixpkgs.nixlore.dev>
+References: <404630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404642
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404630#issuecomment-2917036718
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f115bcc7f2f41b97d4a17156229de5d3236f645.
+Duplicate of #403935

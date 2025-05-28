@@ -1,17 +1,17 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Wed, 28 May 2025 17:51:37 +0000
-Message-ID: <411803.c2917149750@nixpkgs.nixlore.dev>
-In-Reply-To: <411803@nixpkgs.nixlore.dev>
-References: <411803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.393 -> 0.395
+Date: Wed, 28 May 2025 17:52:57 +0000
+Message-ID: <411824.r2875956531@nixpkgs.nixlore.dev>
+In-Reply-To: <411824@nixpkgs.nixlore.dev>
+References: <411824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2917149750
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411824#pullrequestreview-2875956531
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the problem with the version number is actually an upstream bug
+Approved.
 
-I am not sure that it is. I ran the v2.3.0 deb that upstream publishes and the version showed correctly. I assume they inject the correct version when building, like I attempted here, but I did not find how they do that.
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

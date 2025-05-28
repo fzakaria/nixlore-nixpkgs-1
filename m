@@ -1,17 +1,17 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showmethekey: 1.18.1 -> 1.18.2
-Date: Wed, 28 May 2025 08:15:10 +0000
-Message-ID: <411674.r2874059187@nixpkgs.nixlore.dev>
-In-Reply-To: <411674@nixpkgs.nixlore.dev>
-References: <411674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
+Date: Wed, 28 May 2025 08:15:43 +0000
+Message-ID: <411663.c2915399320@nixpkgs.nixlore.dev>
+In-Reply-To: <411663@nixpkgs.nixlore.dev>
+References: <411663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411674#pullrequestreview-2874059187
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2915399320
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~I would love to but sadly you deleted the branch so i cannot cherrypick it :(~~
 
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+nvm Got it to work

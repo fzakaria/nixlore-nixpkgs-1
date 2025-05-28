@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgroundcontrol: 4.4.4 -> 4.4.5
-Date: Wed, 28 May 2025 23:48:40 +0000
-Message-ID: <411673.merged.1748476120@nixpkgs.nixlore.dev>
-In-Reply-To: <411673@nixpkgs.nixlore.dev>
-References: <411673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] printrun: add missing platformdirs dependency
+Date: Wed, 28 May 2025 23:50:31 +0000
+Message-ID: <411882.rc2112936806@nixpkgs.nixlore.dev>
+In-Reply-To: <411882.patch.1f1123878fec@nixpkgs.nixlore.dev>
+References: <411882@nixpkgs.nixlore.dev> <411882.patch.1f1123878fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411673
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882#discussion_r2112936806
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b0e599d8c22ce3ef46e46d1210f79b1e98b40f.
+> diff --git a/pkgs/by-name/pr/printrun/package.nix b/pkgs/by-name/pr/printrun/package.nix
+> @@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = with python3Packages; [
+
+```suggestion
+  dependencies = with python3Packages; [
+```

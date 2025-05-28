@@ -1,19 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] `mkDerivation`: support `__functor` functions and clean up
-Date: Wed, 28 May 2025 15:38:55 +0000
-Message-ID: <411760.r2875532011@nixpkgs.nixlore.dev>
-In-Reply-To: <411760@nixpkgs.nixlore.dev>
-References: <411760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: 25.4.8 -> 25.5.28
+Date: Wed, 28 May 2025 15:40:28 +0000
+Message-ID: <411767.c2916804548@nixpkgs.nixlore.dev>
+In-Reply-To: <411767@nixpkgs.nixlore.dev>
+References: <411767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760#pullrequestreview-2875532011
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411767#issuecomment-2916804548
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The changes looks great to me, and the commit separation is greatly appreciated since it made the simplifications obvious.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The swath of eval failures, on the other hand, mean that no good deed is done easily. How should we handle these?
+Command: `nixpkgs-review pr 411767`
+Commit: `978c04ed74800486689b68d6e9d4399308519966`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

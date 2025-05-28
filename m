@@ -1,8 +1,8 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Wed, 28 May 2025 07:47:03 +0000
-Message-ID: <411663.closed.1748418423@nixpkgs.nixlore.dev>
+Date: Wed, 28 May 2025 07:50:54 +0000
+Message-ID: <411663.reopened.1748418654@nixpkgs.nixlore.dev>
 In-Reply-To: <411663@nixpkgs.nixlore.dev>
 References: <411663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

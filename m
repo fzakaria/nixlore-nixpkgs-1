@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2025-05-17 -> 0-unstable-2025-05-21
-Date: Wed, 28 May 2025 09:09:16 +0000
-Message-ID: <411658.merged.1748423356@nixpkgs.nixlore.dev>
-In-Reply-To: <411658@nixpkgs.nixlore.dev>
-References: <411658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2025-04-13 -> 0-unstable-2025-05-23
+Date: Wed, 28 May 2025 09:09:21 +0000
+Message-ID: <411638.r2874228484@nixpkgs.nixlore.dev>
+In-Reply-To: <411638@nixpkgs.nixlore.dev>
+References: <411638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411638#pullrequestreview-2874228484
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99f945160f2a9bc0986f04fb2a0b5564e0dbd9c.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

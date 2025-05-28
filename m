@@ -1,19 +1,26 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ci/check-cherry-picks: fail without proper cherry-pick
-Date: Wed, 28 May 2025 15:35:39 +0000
-Message-ID: <411709.c2916787523@nixpkgs.nixlore.dev>
-In-Reply-To: <411709@nixpkgs.nixlore.dev>
-References: <411709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] `mkDerivation`: support `__functor` functions and clean up
+Date: Wed, 28 May 2025 15:36:29 +0000
+Message-ID: <411760.rc2112210681@nixpkgs.nixlore.dev>
+In-Reply-To: <411760.patch.1af65a4adcae@nixpkgs.nixlore.dev>
+References: <411760@nixpkgs.nixlore.dev> <411760.patch.1af65a4adcae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411709#issuecomment-2916787523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411760#discussion_r2112210681
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe we actually want a comment instead of a failure?
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -136,24 +136,7 @@ let
+>      in
+>      finalPackage;
+>  
+> -  #makeDerivationExtensibleConst = attrs: makeDerivationExtensible (_: attrs);
+> -  # but pre-evaluated for a slight improvement in performance.
+> -  makeDerivationExtensibleConst =
 
-I can see some obvious benefits to that approach. There are so many fewer clicks to read the PR body page (it's where the merge button is!) that information surfaced there is higher value by that fact alone. Add on the ability to link, have informative text, and be interactive and the value rises even higher.
+Not a breaking change because it doesn't escape the `let` clause in which it's defined.
 
-The failure case, in my mind, ought to be "DO NOT MERGE THIS PR" if it's surfaced in that way. Such cases might exist, but none are coming to mind.
+Appreciate the mea culpa in the commit, @roberth ❤️

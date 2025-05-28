@@ -1,53 +1,280 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
-Date: Wed, 28 May 2025 20:10:43 +0000
-Message-ID: <411870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pulsar-client: remove duplicate derivation
+Date: Wed, 28 May 2025 20:10:44 +0000
+Message-ID: <411870.patch.9a519a5b5b75@nixpkgs.nixlore.dev>
+In-Reply-To: <411870@nixpkgs.nixlore.dev>
+References: <411870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870/commits/9a519a5b5b7552ecd55a956b3232bbc047a5a279
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Resolves package duplication by replacing `python3Packages.pulsar-client` with the contents of `python3Packages.pulsar` and removing the latter.
-2. Aliases `python3Packages.pulsar` to `python3Packages.pulsar-client`.
-3. Cleanup
-4. Version bump
-
-Fixes #411861
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Copy `python3Packages.pulsar`'s `default.nix` to `python3Packages.pulsar-client`, then remove `python3Packages.pulsar` and apply alias.
 ---
+ .../python-modules/pulsar-client/default.nix  | 164 +++++-------------
+ .../python-modules/pulsar/default.nix         |  57 ------
+ pkgs/top-level/python-packages.nix            |   2 -
+ 3 files changed, 44 insertions(+), 179 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pulsar/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411870
-base-commit: 9ff2edbd1da172269d9dd58bcb482676d89b6d5b
+diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+index 2c236dca67fd..84407f37b1c3 100644
+--- a/pkgs/development/python-modules/pulsar-client/default.nix
++++ b/pkgs/development/python-modules/pulsar-client/default.nix
+@@ -1,133 +1,57 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+-  fetchPypi,
+-  python,
++  fetchFromGitHub,
++  pythonOlder,
++  cmake,
++  pkg-config,
++  libpulsar,
++  pybind11,
++  certifi,
+ }:
+-let
+-  version = "3.4.0";
+ 
+-  inherit (python) pythonVersion;
++buildPythonPackage rec {
++  pname = "pulsar";
++  version = "3.6.1";
++  format = "setuptools";
+ 
+-  Srcs =
+-    let
+-      getSrcFromPypi =
+-        {
+-          platform,
+-          dist,
+-          hash,
+-        }:
+-        fetchPypi {
+-          inherit
+-            version
+-            platform
+-            dist
+-            hash
+-            ;
+-          pname = "pulsar_client";
+-          format = "wheel";
+-          python = dist;
+-          abi = dist;
+-        };
+-    in
+-    {
+-      "3.9-x86_64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+-        dist = "cp39";
+-        hash = "sha256-1P5ArMoLZiUkHUoQ/mJccbNj5/7el/op+Qo6cGQ33xE=";
+-      };
+-      "3.9-aarch64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
+-        dist = "cp39";
+-        hash = "sha256-11JQZRwMLtt7sK/JlCBqqRyfTVIAVJFN2sL+nAkQgvU=";
+-      };
+-      "3.9-aarch64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp39";
+-        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
+-      };
+-      "3.9-x86_64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp39";
+-        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
+-      };
+-      "3.10-x86_64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+-        dist = "cp310";
+-        hash = "sha256-swp1kuQsdgNOmo1k1C3VurNhQl+GneVi6cytaY4ZzYg=";
+-      };
+-      "3.10-aarch64-linux" = getSrcFromPypi {
+-        platform = "musllinux_1_1_aarch64";
+-        dist = "cp310";
+-        hash = "sha256-1ZYwkKeKVkS6JfQdo6bUnqPwDJcrCVuv82WRbcJGQmo=";
+-      };
+-      "3.10-aarch64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp310";
+-        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
+-      };
+-      "3.10-x86_64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp310";
+-        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
+-      };
+-      "3.11-x86_64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+-        dist = "cp311";
+-        hash = "sha256-M1cd6ZzYmDSfF5eLpi4rg56gJ1+3Bn8xv19uv+rgmH0=";
+-      };
+-      "3.11-aarch64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
+-        dist = "cp311";
+-        hash = "sha256-+HQ8MgqpZ5jSDK+pjql6aMQpX8SHLCOs1eAS/TbLBro=";
+-      };
+-      "3.11-aarch64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp311";
+-        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
+-      };
+-      "3.11-x86_64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp311";
+-        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
+-      };
+-      "3.12-x86_64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+-        dist = "cp312";
+-        hash = "sha256-xgbATzVzQQQvpsdUd959IgT3rlCqKcL3SyTlTIX0f5Y=";
+-      };
+-      "3.12-aarch64-linux" = getSrcFromPypi {
+-        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
+-        dist = "cp312";
+-        hash = "sha256-8gK4Th9oPWRnLdGXERRgCuLlw3NVhyhv+b+0MThfCOg=";
+-      };
+-      "3.12-aarch64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp312";
+-        hash = "sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=";
+-      };
+-      "3.12-x86_64-darwin" = getSrcFromPypi {
+-        platform = "macosx_10_15_universal2";
+-        dist = "cp312";
+-        hash = "sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=";
+-      };
+-    };
+-in
+-buildPythonPackage {
+-  pname = "pulsar-client";
+-  inherit version;
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "pulsar-client-python";
++    tag = "v${version}";
++    hash = "sha256-KdPLp0BmZnobU4F6tuMj2DY/ya4QHeGcM/eEAivoXNI=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libpulsar
++    pybind11
++  ];
++
++  preBuild = ''
++    make -j$NIX_BUILD_CORES
++    make install
++    cd ..
++  '';
++
++  propagatedBuildInputs = [ certifi ];
+ 
+-  format = "wheel";
++  # Requires to setup a cluster
++  doCheck = false;
+ 
+-  src =
+-    Srcs."${pythonVersion}-${stdenv.hostPlatform.system}"
+-      or (throw "Unsupported '${pythonVersion}-${stdenv.hostPlatform.system}' target");
++  pythonImportsCheck = [ "pulsar" ];
+ 
+   meta = with lib; {
+-    description = "Client for pulsar";
+-    homepage = "https://pypi.org/project/pulsar-client/";
++    description = "Apache Pulsar Python client library";
++    homepage = "https://pulsar.apache.org/docs/next/client-libraries-python/";
++    changelog = "https://github.com/apache/pulsar-client-python/releases/tag/${src.tag}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = with maintainers; [ gaelreyrol ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
+deleted file mode 100644
+index 84407f37b1c3..000000000000
+--- a/pkgs/development/python-modules/pulsar/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pythonOlder,
+-  cmake,
+-  pkg-config,
+-  libpulsar,
+-  pybind11,
+-  certifi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pulsar";
+-  version = "3.6.1";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "apache";
+-    repo = "pulsar-client-python";
+-    tag = "v${version}";
+-    hash = "sha256-KdPLp0BmZnobU4F6tuMj2DY/ya4QHeGcM/eEAivoXNI=";
+-  };
+-
+-  disabled = pythonOlder "3.7";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    libpulsar
+-    pybind11
+-  ];
+-
+-  preBuild = ''
+-    make -j$NIX_BUILD_CORES
+-    make install
+-    cd ..
+-  '';
+-
+-  propagatedBuildInputs = [ certifi ];
+-
+-  # Requires to setup a cluster
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pulsar" ];
+-
+-  meta = with lib; {
+-    description = "Apache Pulsar Python client library";
+-    homepage = "https://pulsar.apache.org/docs/next/client-libraries-python/";
+-    changelog = "https://github.com/apache/pulsar-client-python/releases/tag/${src.tag}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ gaelreyrol ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbd80431a5b1..351cc02ffa32 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11724,8 +11724,6 @@ self: super: with self; {
+ 
+   pulp = callPackage ../development/python-modules/pulp { };
+ 
+-  pulsar = callPackage ../development/python-modules/pulsar { };
+-
+   pulsar-client = callPackage ../development/python-modules/pulsar-client { };
+ 
+   pulsectl = callPackage ../development/python-modules/pulsectl { };

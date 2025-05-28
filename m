@@ -1,47 +1,52 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Xfce updates 2025-05-28
-Date: Wed, 28 May 2025 15:55:21 +0000
-Message-ID: <411782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xfce.catfish: 4.20.0 -> 4.20.1
+Date: Wed, 28 May 2025 15:55:22 +0000
+Message-ID: <411782.patch.3fc0e6bf2afa@nixpkgs.nixlore.dev>
+In-Reply-To: <411782@nixpkgs.nixlore.dev>
+References: <411782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411782/commits/3fc0e6bf2afa74c4db0b859736a243b9b822606c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 6th PR for the mass autotools -> meson transition, previous:
-
-- https://github.com/NixOS/nixpkgs/pull/409074
-- https://github.com/NixOS/nixpkgs/pull/409413
-- https://github.com/NixOS/nixpkgs/pull/409803
-- https://github.com/NixOS/nixpkgs/pull/410534
-- https://github.com/NixOS/nixpkgs/pull/411149
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/apps/catfish/-/compare/catfish-4.20.0...catfish-4.20.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/411782
-base-commit: 672fb590ecf00af2703f73a801b706db5090af35
+ pkgs/desktops/xfce/applications/catfish/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/catfish/default.nix b/pkgs/desktops/xfce/applications/catfish/default.nix
+index 23b20da18793..0102a1241999 100644
+--- a/pkgs/desktops/xfce/applications/catfish/default.nix
++++ b/pkgs/desktops/xfce/applications/catfish/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  desktop-file-utils,
+   gobject-introspection,
+   meson,
+   ninja,
+@@ -19,18 +18,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "catfish";
+-  version = "4.20.0";
++  version = "4.20.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "apps";
+     repo = "catfish";
+     rev = "catfish-${finalAttrs.version}";
+-    hash = "sha256-7ERE6R714OuqTjeNZw3K6HvQTA8OIglG6+8Kiawwzu8=";
++    hash = "sha256-mTAunc1GJLkSu+3oWD5+2sCQemWdVsUURlP09UkbVyw=";
+   };
+ 
+   nativeBuildInputs = [
+-    desktop-file-utils
+     gobject-introspection
+     meson
+     ninja

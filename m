@@ -1,110 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mediagoblin: fix initial media reprocessing with gmg
-Date: Wed, 28 May 2025 14:15:13 +0000
-Message-ID: <411747.patch.c44d6d705d92@nixpkgs.nixlore.dev>
-In-Reply-To: <411747@nixpkgs.nixlore.dev>
-References: <411747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: fix eval
+Date: Wed, 28 May 2025 14:16:29 +0000
+Message-ID: <411634.r2875297483@nixpkgs.nixlore.dev>
+In-Reply-To: <411634@nixpkgs.nixlore.dev>
+References: <411634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411747/commits/c44d6d705d925ced0fcbcd2cbbe02a3e6632ac73
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411634#pullrequestreview-2875297483
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `mediagoblin-gmg reprocess initial` before would fail with
-missing GST_PLUGIN_PATH and tools in PATH.
+Approved.
 
-(cherry picked from commit 81d2a488e6f8a4f9cfb99c7fc261afdf5f77da32)
----
- .../modules/services/web-apps/mediagoblin.nix | 42 ++++++++++---------
- 1 file changed, 23 insertions(+), 19 deletions(-)
+Tested with `( set -ex;  nix-instantiate nixos/release.nix -A tests.breitbandmessung.x86_64-linux; nix-instantiate nixos/release.nix -A tests.brscan5.x86_64-linux; nix-instantiate nixos/release.nix -A tests.consul.x86_64-linux; nix-instantiate nixos/release.nix -A tests.deconz.x86_64-linux; nix-instantiate nixos/release.nix -A tests.discourse.x86_64-linux; nix-instantiate nixos/release.nix -A tests.fanout.x86_64-linux; nix-instantiate nixos/release.nix -A tests.gnome-extensions.x86_64-linux; nix-instantiate nixos/release.nix -A tests.initrd-luks-empty-passphrase.x86_64-linux; nix-instantiate nixos/release.nix -A tests.minecraft-server.x86_64-linux; nix-instantiate nixos/release.nix -A tests.netbox-upgrade.x86_64-linux; nix-instantiate nixos/release.nix -A tests.odoo.x86_64-linux; nix-instantiate nixos/release.nix -A tests.odoo16.x86_64-linux; nix-instantiate nixos/release.nix -A tests.odoo17.x86_64-linux; nix-instantiate nixos/release.nix -A tests.openldap.x86_64-linux; nix-instantiate nixos/release.nix -A tests.outline.x86_64-linux; nix-instantiate nixos/release.nix -A tests.quake3.x86_64-linux; nix-instantiate nixos/release.nix -A tests.sabnzbd.x86_64-linux; nix-instantiate nixos/release.nix -A tests.squid.x86_64-linux; nix-instantiate nixos/release.nix -A tests.systemd-analyze.x86_64-linux; nix-instantiate nixos/release.nix -A tests.systemd-initrd-luks-empty-passphrase.x86_64-linux; nix-instantiate nixos/release.nix -A tests.systemd-initrd-shutdown.x86_64-linux; nix-instantiate nixos/release.nix -A tests.systemd-shutdown.x86_64-linux; nix-instantiate nixos/release.nix -A tests.without-nix.x86_64-linux; )`
 
-diff --git a/nixos/modules/services/web-apps/mediagoblin.nix b/nixos/modules/services/web-apps/mediagoblin.nix
-index c72969ceb2cc..6fa5fac9f5c9 100644
---- a/nixos/modules/services/web-apps/mediagoblin.nix
-+++ b/nixos/modules/services/web-apps/mediagoblin.nix
-@@ -25,22 +25,32 @@ let
- 
-   iniFormat = pkgs.formats.ini { };
- 
--  # we need to build our own GI_TYPELIB_PATH because celery and paster need this information, too and cannot easily be re-wrapped
--  GI_TYPELIB_PATH =
-+  # we need to build our own GI_TYPELIB_PATH and GST_PLUGIN_PATH because celery, paster and gmg need this information and it cannot easily be re-wrapped
-+  gst =
-     let
-       needsGst =
-         (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.audio")
-         || (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.video");
-     in
--    lib.makeSearchPathOutput "out" "lib/girepository-1.0" (
--      with pkgs.gst_all_1;
-+    with pkgs.gst_all_1;
-+    [
-+      pkgs.glib
-+      gst-plugins-base
-+      gstreamer
-+    ]
-+    # audio and video share most dependencies, so we can just take audio
-+    ++ lib.optionals needsGst cfg.package.optional-dependencies.audio;
-+  GI_TYPELIB_PATH = lib.makeSearchPathOutput "out" "lib/girepository-1.0" gst;
-+  GST_PLUGIN_PATH = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst;
-+
-+  path =
-+    lib.optionals (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.stl") [ pkgs.blender ]
-+    ++ lib.optionals (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.pdf") (
-+      with pkgs;
-       [
--        pkgs.glib
--        gst-plugins-base
--        gstreamer
-+        poppler-utils
-+        unoconv
-       ]
--      # audio and video share most dependencies, so we can just take audio
--      ++ lib.optionals needsGst cfg.package.optional-dependencies.audio
-     );
- 
-   finalPackage = cfg.package.python.buildEnv.override {
-@@ -189,7 +199,7 @@ in
-         if [[ "$USER" != mediagoblin ]]; then
-          sudo='exec /run/wrappers/bin/sudo -u mediagoblin'
-         fi
--        $sudo sh -c "cd /var/lib/mediagoblin; env GI_TYPELIB_PATH=${GI_TYPELIB_PATH} ${lib.getExe' finalPackage "gmg"} $*"
-+        $sudo sh -c "cd /var/lib/mediagoblin; env GI_TYPELIB_PATH=${GI_TYPELIB_PATH} GST_PLUGIN_PATH=${GST_PLUGIN_PATH} PATH=$PATH:${lib.makeBinPath path} ${lib.getExe' finalPackage "gmg"} $*"
-       '')
-     ];
- 
-@@ -248,15 +258,7 @@ in
-       let
-         serviceDefaults = {
-           wantedBy = [ "multi-user.target" ];
--          path =
--            lib.optionals (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.stl") [ pkgs.blender ]
--            ++ lib.optionals (cfg.settings.mediagoblin.plugins ? "mediagoblin.media_types.pdf") (
--              with pkgs;
--              [
--                poppler-utils
--                unoconv
--              ]
--            );
-+          inherit path;
-           serviceConfig = {
-             AmbientCapabilities = "";
-             CapabilityBoundingSet = [ "" ];
-@@ -325,6 +327,7 @@ in
-             Environment = [
-               "CELERY_CONFIG_MODULE=mediagoblin.init.celery.from_celery"
-               "GI_TYPELIB_PATH=${GI_TYPELIB_PATH}"
-+              "GST_PLUGIN_PATH=${GST_PLUGIN_PATH}"
-               "MEDIAGOBLIN_CONFIG=/var/lib/mediagoblin/mediagoblin.ini"
-               "PASTE_CONFIG=${pasteConfig}"
-             ];
-@@ -350,6 +353,7 @@ in
-             Environment = [
-               "CELERY_ALWAYS_EAGER=false"
-               "GI_TYPELIB_PATH=${GI_TYPELIB_PATH}"
-+              "GST_PLUGIN_PATH=${GST_PLUGIN_PATH}"
-             ];
-             ExecStart = "${lib.getExe' finalPackage "paster"} serve /var/lib/mediagoblin/paste.ini";
-           };
+The discourse passthru test can be fixed forward, probably in https://github.com/NixOS/nixpkgs/pull/401991
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

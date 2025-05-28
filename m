@@ -1,17 +1,17 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15: update patches for 15 version
-Date: Wed, 28 May 2025 19:50:00 +0000
-Message-ID: <411025.c2917442925@nixpkgs.nixlore.dev>
-In-Reply-To: <411025@nixpkgs.nixlore.dev>
-References: <411025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.4.27 -> 0.4.30
+Date: Wed, 28 May 2025 20:18:38 +0000
+Message-ID: <410660.r2876314784@nixpkgs.nixlore.dev>
+In-Reply-To: <410660@nixpkgs.nixlore.dev>
+References: <410660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411025#issuecomment-2917442925
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410660#pullrequestreview-2876314784
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  No idea about x86_64-darwin.
+Approved.
 
-FWIW x86_64-darwin does build with these patches applied.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

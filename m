@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "zencraftr" <zencraftr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
-Date: Wed, 28 May 2025 20:03:27 +0000
-Message-ID: <411842.rc2112656101@nixpkgs.nixlore.dev>
-In-Reply-To: <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
-References: <411842@nixpkgs.nixlore.dev> <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_heroku_10.6.1_=E2=86=92_10.8.0?=
+Date: Wed, 28 May 2025 20:03:30 +0000
+Message-ID: <411859.c2917473793@nixpkgs.nixlore.dev>
+In-Reply-To: <411859@nixpkgs.nixlore.dev>
+References: <411859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2112656101
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411859#issuecomment-2917473793
+X-GitHub-Login: zencraftr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      cups
-> +    ];
-> +
-> +    unpackPhase = ''
-> +      rpmextract $src
-> +      tar -zxf epson-inkjet-printer-201310w-1.0.1.tar.gz
-> +      tar -zxf epson-inkjet-printer-filter-1.0.2.tar.gz
-> +      substituteInPlace epson-inkjet-printer-201310w-1.0.1/ppds/EPSON_L120.ppd --replace "/home/epson/projects/PrinterDriver/P2/_rpmbuild/SOURCES/epson-inkjet-printer-201310w-1.0.1/watermark" "$out/watermark"
-
---replace is deprecated. Use --replace-fail
+Done, sorry about that, first issue here...

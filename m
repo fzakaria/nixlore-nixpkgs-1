@@ -1,71 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiny-dfr: 0.3.2 -> 0.3.5
-Date: Wed, 28 May 2025 10:27:32 +0000
-Message-ID: <411698.patch.4d6af36c7368@nixpkgs.nixlore.dev>
-In-Reply-To: <411698@nixpkgs.nixlore.dev>
-References: <411698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2503a -> 2503
+Date: Wed, 28 May 2025 10:31:38 +0000
+Message-ID: <411681.closed.1748428298@nixpkgs.nixlore.dev>
+In-Reply-To: <411681@nixpkgs.nixlore.dev>
+References: <411681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411698/commits/4d6af36c7368131c503ff0527f260889c71c1592
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411681
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project has moved to the AsahiLinux org, and now needs librsvg.
----
- pkgs/by-name/ti/tiny-dfr/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ti/tiny-dfr/package.nix b/pkgs/by-name/ti/tiny-dfr/package.nix
-index 0f217d0f7492..fea0a478aee2 100644
---- a/pkgs/by-name/ti/tiny-dfr/package.nix
-+++ b/pkgs/by-name/ti/tiny-dfr/package.nix
-@@ -7,6 +7,7 @@
-   gdk-pixbuf,
-   glib,
-   libinput,
-+  librsvg,
-   libxml2,
-   pango,
-   udev,
-@@ -14,17 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tiny-dfr";
--  version = "0.3.2";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
--    owner = "WhatAmISupposedToPutHere";
-+    owner = "AsahiLinux";
-     repo = "tiny-dfr";
--    rev = "v${version}";
--    hash = "sha256-5u5jyoDEt7aMs8/8QrhrUrUzFJJCNayqbN2WrMhUCV4=";
-+    tag = "v${version}";
-+    hash = "sha256-G4OeYZH3VF6fKWxHYLTmwzQmQ4JupgYNH/6aJSgINvg=";
-   };
- 
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-9UlH2W8wNzdZJxIgOafGylliS2RjaBlpirxSWHJ/SIQ=";
-+  cargoHash = "sha256-/PtoAc2ZNJfW5gegcFQAAlEmjSMysZ+QebVfHtW35Nk=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage rec {
-     gdk-pixbuf
-     glib
-     libinput
-+    librsvg
-     libxml2
-     pango
-     udev
-@@ -49,7 +50,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://github.com/WhatAmISupposedToPutHere/tiny-dfr";
-+    homepage = "https://github.com/AsahiLinux/tiny-dfr";
-     description = "Most basic dynamic function row daemon possible";
-     license = [
-       licenses.asl20
+Closed without merging.

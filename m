@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pkginfo2: refactor
-Date: Wed, 28 May 2025 21:04:27 +0000
-Message-ID: <411883.c2917610485@nixpkgs.nixlore.dev>
-In-Reply-To: <411883@nixpkgs.nixlore.dev>
-References: <411883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librewolf-unwrapped: 138.0.4-1 -> 139.0-1, adopt
+Date: Wed, 28 May 2025 21:04:37 +0000
+Message-ID: <411847.r2876434962@nixpkgs.nixlore.dev>
+In-Reply-To: <411847@nixpkgs.nixlore.dev>
+References: <411847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411883#issuecomment-2917610485
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411847#pullrequestreview-2876434962
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411883`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pkginfo2
-- python312Packages.pkginfo2.dist
-- python312Packages.scancode-toolkit
-- python312Packages.scancode-toolkit.dist
-- python313Packages.pkginfo2
-- python313Packages.pkginfo2.dist
-- python313Packages.scancode-toolkit
-- python313Packages.scancode-toolkit.dist
+Reviewed-by: DominicWrege <DominicWrege@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.gst-python: fix darwin build
-Date: Thu, 29 May 2025 07:14:53 +0000
-Message-ID: <411991.merged.1748502893@nixpkgs.nixlore.dev>
-In-Reply-To: <411991@nixpkgs.nixlore.dev>
-References: <411991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
+Date: Thu, 29 May 2025 07:17:26 +0000
+Message-ID: <411958.c2918540147@nixpkgs.nixlore.dev>
+In-Reply-To: <411958@nixpkgs.nixlore.dev>
+References: <411958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411991
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#issuecomment-2918540147
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as cb7a4afeb1cd4162a1a40695eb55262906e761a7.
+I'm not opposed to packaging the beta version, actually even in favor. I'm just not sure how to name the attribute. Should we use `postgresql_18` already? Or should we use something like `postgresql_18_beta`? Or maybe a generic `postgresql_beta`, which will be kept fresh?
+
+In terms of dealing with removed attributes etc., I think `postgresql_18` makes the most sense.
+
+WDYT @ma27?

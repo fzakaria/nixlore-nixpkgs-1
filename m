@@ -1,15 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "teekuningas" <teekuningas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 2503-2 -> 2503-5
-Date: Thu, 29 May 2025 11:33:37 +0000
-Message-ID: <411706.merged.1748518417@nixpkgs.nixlore.dev>
-In-Reply-To: <411706@nixpkgs.nixlore.dev>
-References: <411706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
+Date: Thu, 29 May 2025 11:41:40 +0000
+Message-ID: <411827.rc2113777119@nixpkgs.nixlore.dev>
+In-Reply-To: <411827.rc2112493817@nixpkgs.nixlore.dev>
+References: <411827@nixpkgs.nixlore.dev> <411827.rc2112493817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411706
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827#discussion_r2113777119
+X-GitHub-Login: teekuningas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4406bc7f3cf84f0dbb61caec0d7da0b131293b6e.
+> diff --git a/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch b/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +@@ -136,9 +136,7 @@
+> +     def flake8_lint(self, rel_fname):
+> +         fatal = "E9,F821,F823,F831,F406,F407,F701,F702,F704,F706"
+> +         flake8_cmd = [
+> +-            sys.executable,
+> +-            "-m",
+> +-            "flake8",
+> ++            "flake8",
+
+Ok thanks, should now use replaceVars

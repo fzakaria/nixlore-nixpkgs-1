@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cromite: 135.0.7049.100 -> 137.0.7151.44
-Date: Thu, 29 May 2025 15:03:12 +0000
-Message-ID: <403794.merged.1748530992@nixpkgs.nixlore.dev>
-In-Reply-To: <403794@nixpkgs.nixlore.dev>
-References: <403794@nixpkgs.nixlore.dev>
+Subject: Re: dotnetCorePackages: ICU issues in several versions of NixOS
+Date: Thu, 29 May 2025 17:23:32 +0000
+Message-ID: <403945.c2920073697@nixpkgs.nixlore.dev>
+In-Reply-To: <403945@nixpkgs.nixlore.dev>
+References: <403945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403794
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403945#issuecomment-2920073697
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7f861a97085192c0186f61fd1646da3a70d9f1d.
+I have solved this issue on my end, it doesn't look like anyone is interested in "fixing" it and it will resolve itself :) Thanks to everyone who helped!

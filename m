@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.1.7 -> 3.2.0
-Date: Thu, 29 May 2025 12:51:32 +0000
-Message-ID: <412074.patch.1901d2b321f0@nixpkgs.nixlore.dev>
-In-Reply-To: <412074@nixpkgs.nixlore.dev>
-References: <412074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Thu, 29 May 2025 12:52:20 +0000
+Message-ID: <412068.rc2113881599@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412074/commits/1901d2b321f08a03551058de9d968f0ad5fd2b6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2113881599
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
+> @@ -24,8 +25,91 @@ jobs:
+> [...]
+>            HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+>          run: |
+> -          ./trusted/ci/check-cherry-picks.sh "$BASE_SHA" "$HEAD_SHA"
+> +          ./trusted/ci/check-cherry-picks.sh "$BASE_SHA" "$HEAD_SHA" checked-cherry-picks.md
+> +          if [ -s checked-cherry-picks.md ]; then
+> +            {
+> +              cat trusted/ci/check-cherry-picks.md checked-cherry-picks.md
+> +              echo -e "\n_Hint: The diffs are also available in the runner logs with slightly better highlighting._"
 
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index 68b49fbc45e6..6f6064061d31 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -42,11 +42,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.1.7";
-+  version = "3.2.0";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-o5UmRO+TmzYmDZHYGjNWNqqbRFcrTLi2ABJy+IVFxmY=";
-+    hash = "sha256-92KuMbyhtR/rieQ5Xjbhf4Z8JTcqEIU8cNKSw90Xt7A=";
-   };
- 
-   buildInputs =
+```suggestion
+              echo -e "\n_Hint: The diffs are also available in the [runner logs]($RUN_URL) with slightly better highlighting._"
+```
+
+Can we link to the logs? Hopefully there's enough info in github's [context](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/accessing-contextual-information-about-workflow-runs#github-context) to produce a link? See [below](https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2113882726):

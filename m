@@ -1,32 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdf5 missing from $NIX_LD_LIBRARY_PATH
-Date: Sat, 17 May 2025 16:07:06 +0000
-Message-ID: <317539.c2888473866@nixpkgs.nixlore.dev>
-In-Reply-To: <317539@nixpkgs.nixlore.dev>
-References: <317539@nixpkgs.nixlore.dev>
+Subject: Re: Option request: LACT systemd service
+Date: Thu, 29 May 2025 22:13:06 +0000
+Message-ID: <317544.closed.1748556786@nixpkgs.nixlore.dev>
+In-Reply-To: <317544@nixpkgs.nixlore.dev>
+References: <317544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317539#issuecomment-2888473866
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The standard way to develop a package under nix is `nix-shell` see https://nix.dev/guides/recipes/python-environment.html or https://nixos.wiki/wiki/Python
-
-That way you "install" your own development shell whilest not clobbering other packages you have installed for system/user-wide packages.
-
-So your `shell.nix` would be
-```nix
-let
-  pkgs = mport <nixpkgs> { };
-  pyenv = pkgs.python3.withPackages (pp: with pp; [
-    tables
-  ]);
-in
-pkgs.mkShell {
-  buildInputs = [
-    pyenv
-  ];
-};
-```
+Closed.

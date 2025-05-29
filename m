@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
-Date: Thu, 29 May 2025 18:55:36 +0000
-Message-ID: <411827.merged.1748544936@nixpkgs.nixlore.dev>
-In-Reply-To: <411827@nixpkgs.nixlore.dev>
-References: <411827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] discourse: 3.4.3 -> 3.4.4
+Date: Thu, 29 May 2025 19:05:15 +0000
+Message-ID: <412053.merged.1748545515@nixpkgs.nixlore.dev>
+In-Reply-To: <412053@nixpkgs.nixlore.dev>
+References: <412053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412053
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1468aaa792358cb0b96c32bc29bca811da2b262.
+Merged into release-25.05 as 76e395b51f3432652a7a6f59b709eafcbe124669.

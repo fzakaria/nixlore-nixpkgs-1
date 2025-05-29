@@ -1,81 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-url-dispatcher: 0.1.3 -> 0.1.4
-Date: Thu, 29 May 2025 21:48:03 +0000
-Message-ID: <412179.patch.fa3c7a517b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <412179@nixpkgs.nixlore.dev>
-References: <412179@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lazpaint:_7.2.2-unstable-2024-01-23_=E2=86=92_7.3?=
+Date: Thu, 29 May 2025 21:49:02 +0000
+Message-ID: <412180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412179/commits/fa3c7a517b6a43068141114121b9517feef90b30
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412180
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b841f2f53334187f005517b23908fbb36e5d26a)
----
- .../lomiri-url-dispatcher/default.nix         | 26 +++++--------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
+https://github.com/bgrabitmap/lazpaint/releases/tag/v7.3
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-index 0ece914e0eef..c46beb634630 100644
---- a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   testers,
-   cmake,
-@@ -31,13 +30,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-url-dispatcher";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-url-dispatcher";
--    rev = finalAttrs.version;
--    hash = "sha256-kde/HzhBHxTeyc2TCUJwpG7IfC8doDd/jNMF8KLM7KU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+3/C6z8wyiNSpt/eyMl+j/TGJW0gZ5T3Vd1NmghK67k=";
-   };
- 
-   outputs = [
-@@ -46,22 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "lib"
-   ];
- 
--  patches = [
--    # Fix case-sensitivity in tests
--    # Remove when https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/merge_requests/8 merged & in release
--    (fetchpatch {
--      url = "https://gitlab.com/sunweaver/lomiri-url-dispatcher/-/commit/ebdd31b9640ca243e90bc7b8aca7951085998bd8.patch";
--      hash = "sha256-g4EohB3oDcWK4x62/3r/g6CFxqb7/rdK51+E/Fji1Do=";
--    })
--
--    # Make lomiri-url-dispatcher-gui wrappable
--    # Remove when https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/merge_requests/28 merged & in release
--    (fetchpatch {
--      url = "https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/commit/6512937e2b388ad1350072b8ed3b4140439b2321.patch";
--      hash = "sha256-P1A3hi8l7fJWFjGeK5hWYl8BoZMzRfo44MUTeM7vG2A=";
--    })
--  ];
--
-   postPatch =
-     ''
-       substituteInPlace CMakeLists.txt \
-@@ -174,6 +157,9 @@ stdenv.mkDerivation (finalAttrs: {
-       starting them inside its own Application Confinement.
-     '';
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-url-dispatcher";
-+    changelog = "https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/blob/${
-+      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
-+    }/ChangeLog";
-     license = with lib.licenses; [
-       lgpl3Only
-       gpl3Only
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412180
+base-commit: 65953062ad4575480fb0bfd398529a4ace338949

@@ -1,45 +1,39 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.nvidiaPackages.production: fix for linux 6.15
-Date: Thu, 29 May 2025 19:09:44 +0000
-Message-ID: <412157.patch.d3a965f419d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linuxPackages.nvidiaPackages.latest: apply 6.15 patch
+Date: Thu, 29 May 2025 19:09:45 +0000
+Message-ID: <412157.patch.00dde0b624a1@nixpkgs.nixlore.dev>
 In-Reply-To: <412157@nixpkgs.nixlore.dev>
 References: <412157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412157/commits/d3a965f419d230b175b5fba31ceb0ca9bda6d161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412157/commits/00dde0b624a11db4a62e327bfbcc956a9b98647a
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 794aa112a410..58218116dda6 100644
+index 58218116dda6..8064396631b4 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -53,6 +53,14 @@ let
-     rev = "94dffc01e23a93c354a765ea7ac64484a3ef96c1";
-     hash = "sha256-c94qXNZyMrSf7Dik7jvz2ECaGELqN7WEYNpnbUkzeeU=";
-   };
-+
-+  # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/840
-+  gpl_symbols_linux_615_patch = fetchpatch {
-+    url = "https://github.com/CachyOS/kernel-patches/raw/914aea4298e3744beddad09f3d2773d71839b182/6.15/misc/nvidia/0003-Workaround-nv_vm_flags_-calling-GPL-only-code.patch";
-+    hash = "sha256-YOTAvONchPPSVDP9eJ9236pAPtxYK5nAePNtm2dlvb4=";
-+    stripLen = 1;
-+    extraPrefix = "kernel/";
-+  };
- in
- rec {
-   mkDriver = generic;
-@@ -70,6 +78,7 @@ rec {
+@@ -78,6 +78,7 @@ rec {
      openSha256 = "sha256-2DpY3rgQjYFuPfTY4U/5TcrvNqsWWnsOSX0f2TfVgTs=";
      settingsSha256 = "sha256-5m6caud68Owy4WNqxlIQPXgEmbTe4kZV2vZyTWHWe+M=";
      persistencedSha256 = "sha256-OSo4Od7NmezRdGm7BLLzYseWABwNGdsomBCkOsNvOxA=";
-+    patches = [ gpl_symbols_linux_615_patch ];
++
+     patches = [ gpl_symbols_linux_615_patch ];
    };
  
-   latest = selectHighestVersion production (generic {
+@@ -88,6 +89,8 @@ rec {
+     openSha256 = "sha256-DOJw73sjhQoy+5R0GHGnUddE6xaXb/z/Ihq3BKBf+lg=";
+     settingsSha256 = "sha256-AIeeDXFEo9VEKCgXnY3QvrW5iWZeIVg4LBCeRtMs5Io=";
+     persistencedSha256 = "sha256-Len7Va4HYp5r3wMpAhL4VsPu5S0JOshPFywbO7vYnGo=";
++
++    patches = [ gpl_symbols_linux_615_patch ];
+   });
+ 
+   beta = selectHighestVersion latest (generic {

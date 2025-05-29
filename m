@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20250522 -> 20250529
-Date: Thu, 29 May 2025 13:08:58 +0000
-Message-ID: <412077.patch.663deef3172b@nixpkgs.nixlore.dev>
-In-Reply-To: <412077@nixpkgs.nixlore.dev>
-References: <412077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Thu, 29 May 2025 13:10:14 +0000
+Message-ID: <412068.c2919347768@nixpkgs.nixlore.dev>
+In-Reply-To: <412068@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412077/commits/663deef3172bbe86becfdaceb9662bb983d0dbe0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#issuecomment-2919347768
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > the workflow will now post review comments as "Request Changes".
+>
+> Sometimes we have to modify a commit, for conflict resolution. This is bad, it'll block the PR, as commiters have the permission to "block" the PR by "requesting changes". nixpkgs-ci in the sense is also a commiter.
+>
+> IMO, review "Comment" should be used instead.
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 67408a76f914..36724a0f8983 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20250522";
-+  version = "20250529";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     rev = version;
--    hash = "sha256-gfwlFvLoOPqL4GfV+Xv2m+afsfXjWR1gumn9VHp3etU=";
-+    hash = "sha256-7TUyH2J4DFOAM1HWjWK4l4Dta0/aANhVUBNEbNF1G14=";
-   };
- 
-   nativeBuildInputs =
+I disagree. Anyone who can merge a PR can also [dismiss](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review) a "Request changes" review.
+
+This being a manual step encourages the reviewer to actually check whether the review _should_ be dismissed or not.
+
+Example
+
+![Screenshot From 2025-05-29 14-08-38](https://github.com/user-attachments/assets/3874d763-a0d7-4910-bd45-a4a1e0ce1632)
+![Screenshot From 2025-05-29 14-08-52](https://github.com/user-attachments/assets/756b2d55-1088-40ba-b304-e1d44733e6de)
+
+The generated review text explicitly mentions that committers should dismiss the review if it is invalid.

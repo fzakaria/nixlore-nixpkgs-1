@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] render50: init at 9.2.7
-Date: Thu, 29 May 2025 22:27:25 +0000
-Message-ID: <411292.rc2114839709@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 23:08:07 +0000
+Message-ID: <411292.rc2114872731@nixpkgs.nixlore.dev>
 In-Reply-To: <411292.rc2114511573@nixpkgs.nixlore.dev>
 References: <411292@nixpkgs.nixlore.dev> <411292.rc2114511573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#discussion_r2114839709
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#discussion_r2114872731
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.unix;
 > +    broken = stdenv.hostPlatform.isDarwin; # weasyprint is currently borked on Darwin, causing this downstream failure
 
-You're right. I apologize. I should've done it in a separate commit/PR. Thanks for opening that up.
+No worries :)

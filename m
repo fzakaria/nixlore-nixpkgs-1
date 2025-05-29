@@ -1,40 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Thu, 29 May 2025 12:28:07 +0000
-Message-ID: <412068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ci/check-cherry-picks: remove unused condition
+Date: Thu, 29 May 2025 12:28:08 +0000
+Message-ID: <412068.patch.4c345b2fb485@nixpkgs.nixlore.dev>
+In-Reply-To: <412068@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068/commits/4c345b2fb4857b46b97c6ef89464f1be4d427c2b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of failing the job, the workflow will now post review comments as "Request Changes". This makes the feedback more readily visible and avoids having to merge despite a failing CI job. It is also a pre-requisite to enable required status checks / required workflows in the future.
-
-Committers are asked to confirm the differences by explicitly dismissing the generated review. After dismissal, the related review comment will automatically be marked as "resolved".
-
-The comments only report warnings and errors. Reviews are automatically dismissed when they have been addressed by the author and no problems remain. If problems remain, existing, still pending, review comments will be updated. If the same problems had already been dismissed earlier, no new review comment will be created either.
-
-Discussed in https://github.com/NixOS/nixpkgs/pull/411709#issuecomment-2916804988
-
-Note: The full content of an example comment for this PR can be found in the summary page for the check-cherry-picks workflow. This is an example based on this PR, which is not a backport, so will only raise warnings for each commit, because there is no commit hash to pick. The workflow can't post the comment in this PR, because it runs in the `pull_request` context right now, which doesn't have the permissions to do so. Posting review comments will only work once the workflow runs in the `pull_request_target` context after merge.
-
-The example doesn't contain a sample of the "please review the diff" case. In this case there will be a collapsable diff displayed in the warning, which is created as a github codeblock of type `diff`. This gives some basic colors for added/removed lines. In the summary page, the commit hashes are display as raw values, but in the comment GitHub will automatically turn them into links to the actual commits, which also allow hovering over them to see the commit message.
-
-## Things done
-
-- [x] Tested the script locally.
-- [x] Tested the actions in my fork. 
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The command substitution style we recently switched to strips trailing
+newlines, so we don't need to check for empty lines anymore.
 ---
+ ci/check-cherry-picks.sh | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412068
-base-commit: 0d0bc640d371e9e8c9914c42951b3d6522bc5dda
+diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
+index e7c9e289b22b..cc6c19a0ac43 100755
+--- a/ci/check-cherry-picks.sh
++++ b/ci/check-cherry-picks.sh
+@@ -20,9 +20,6 @@ remote="$(git remote -v | grep -i 'NixOS/nixpkgs' | head -n1 | cut -f1 || true)"
+ commits="$(git rev-list --reverse "$1..$2")"
+ 
+ while read -r new_commit_sha ; do
+-  if [ -z "$new_commit_sha" ] ; then
+-    continue  # skip empty lines
+-  fi
+   if [ "$GITHUB_ACTIONS" = 'true' ] ; then
+     echo "::group::Commit $new_commit_sha"
+   else

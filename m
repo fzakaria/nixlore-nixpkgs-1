@@ -1,13 +1,13 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Thu, 29 May 2025 18:33:48 +0000
-Message-ID: <410912.rc2114528196@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 18:56:14 +0000
+Message-ID: <410912.rc2114563049@nixpkgs.nixlore.dev>
 In-Reply-To: <410912.rc2114359276@nixpkgs.nixlore.dev>
 References: <410912@nixpkgs.nixlore.dev> <410912.rc2114359276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2114528196
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2114563049
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,23 @@ Content-Transfer-Encoding: 8bit
 > +              options = {
 > +                section = {
 
-Do you mean a conflict with a dovecot section? The 'all settings' page of dovecot (https://doc.dovecot.org/2.4.0/core/summaries/settings.html) does not list anything with the word 'section' in it - regardless, I'm not against prefixing this with an underscore tbh
+> Do you mean a conflict with a dovecot section?
 
-- clear distinction from other option - `_section` is not a dovecot setting, but an option related to the NixOS module
-- you can use this module without ever using `section` and not miss out on anything - it's there for those who want to do something with it, but I cannot think of any option for which the use of `section` is required
-- avoid any potential future naming conflict, dovecot adding an option named `_section` is even less unlikely than `section`
+Doesn't the current `section` attr sit alongside the freeform "contents" of the section?
 
-cc @2xsaiko since you also chimed in on a similar discussion in #401565
+Effectively:
+
+```nix
+sectionBody =
+  freeformAttrs
+  // {
+    section = {
+      name = "";
+      type = "";
+    };
+  };
+```
+
+?
+
+So it's more an option _within_ a section that I'm concerned about, however that could also be a nested section I guess.

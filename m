@@ -1,28 +1,23 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cctag: 1.0.3 -> 1.0.4
-Date: Thu, 29 May 2025 15:11:59 +0000
-Message-ID: <411790.c2919709574@nixpkgs.nixlore.dev>
-In-Reply-To: <411790@nixpkgs.nixlore.dev>
-References: <411790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] printrun: add missing platformdirs dependency
+Date: Thu, 29 May 2025 15:14:34 +0000
+Message-ID: <411882.c2919716818@nixpkgs.nixlore.dev>
+In-Reply-To: <411882@nixpkgs.nixlore.dev>
+References: <411882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411790#issuecomment-2919709574
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882#issuecomment-2919716818
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I found out the package also needs cython to be added, so I did that.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That should be in `build-system`.
 
-Command: `nixpkgs-review pr 411790`
-Commit: `4eea7ff42736d0fba240ce2fadb7ce00aeffbaca`
 
----
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+> PS: am I supposed to squash my commits before the merge?
 
-- cctag
-- cctag.dev
+Yes. Also make sure to run nixfmt.

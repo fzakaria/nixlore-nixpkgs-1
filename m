@@ -1,30 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiogithubapi: 24.6.0 -> 25.5.0
-Date: Thu, 29 May 2025 09:08:36 +0000
-Message-ID: <412013.c2918790271@nixpkgs.nixlore.dev>
-In-Reply-To: <412013@nixpkgs.nixlore.dev>
-References: <412013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.3.3635.12 -> 7.4.3684.38
+Date: Thu, 29 May 2025 09:08:40 +0000
+Message-ID: <412022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412013#issuecomment-2918790271
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #409227.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412013`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.github
-- python312Packages.aiogithubapi
-- python312Packages.aiogithubapi.dist
-- python313Packages.aiogithubapi
-- python313Packages.aiogithubapi.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/412022
+base-commit: d7a042ced421500c3380cba046a6783714db0f8b

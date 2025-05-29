@@ -1,35 +1,34 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-libzfs: fix gcc 14 compilation
-Date: Thu, 29 May 2025 13:20:14 +0000
-Message-ID: <412079.patch.707cdfb7a4c0@nixpkgs.nixlore.dev>
-In-Reply-To: <412079@nixpkgs.nixlore.dev>
-References: <412079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Thu, 29 May 2025 13:23:48 +0000
+Message-ID: <412068.rc2113939242@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2113882726@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2113882726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412079/commits/707cdfb7a4c04e1248109d0a8a3b5f534c432ef0
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2113939242
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-libzfs/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
+> @@ -24,8 +25,91 @@ jobs:
+>            path: trusted
+>  
+>        - name: Check cherry-picks
+> +        id: check
+>          env:
+>            BASE_SHA: ${{ github.event.pull_request.base.sha }}
+>            HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
-diff --git a/pkgs/development/python-modules/py-libzfs/default.nix b/pkgs/development/python-modules/py-libzfs/default.nix
-index 9932d97e2670..d049fd5ee206 100644
---- a/pkgs/development/python-modules/py-libzfs/default.nix
-+++ b/pkgs/development/python-modules/py-libzfs/default.nix
-@@ -25,6 +25,12 @@ buildPythonPackage rec {
-       url = "https://github.com/truenas/py-libzfs/commit/b5ffe1f1d6097df6e2f5cc6dd3c968872ec60804.patch";
-       hash = "sha256-6r5hQ/o7c4vq4Tfh0l1WbeK3AuPvi+1wzkwkIn1qEes=";
-     })
-+    # Upstream has open PR. Debian uses the patch.
-+    # https://github.com/truenas/py-libzfs/pull/277
-+    (fetchpatch2 {
-+      url = "https://salsa.debian.org/python-team/packages/py-libzfs/-/raw/debian/0.0+git20240510.5ae7d5e-1/debian/patches/fix-compilation-on-gcc-14.patch";
-+      hash = "sha256-KLxRx2k1LQGtmzMqJe9b84ApOnIXn8ZeBZun5BAxEjc=";
-+    })
-   ];
- 
-   build-system = [ cython_0 ];
+> I wasn't sure whether I wanted to spend an extra api call just for that.
+> Do you think it's worth the dance to make another API call to fetch the job id to display that link?
+
+I think there's an argument to be made either way. If it's not much effort and won't have a _significant_ hit to our ratelimits, then I'd be in favour.
+
+It could also be done in followup work, if that makes this PR easier to land.
+
+> but this leads you to the summary page. Where the same markdown doc is posted. This is very confusing
+
+Agreed :+1:

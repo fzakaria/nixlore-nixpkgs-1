@@ -1,17 +1,20 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mangohud: missing libX11.so
-Date: Thu, 29 May 2025 05:42:28 +0000
-Message-ID: <411956.c2918360015@nixpkgs.nixlore.dev>
-In-Reply-To: <411956@nixpkgs.nixlore.dev>
-References: <411956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] {k3s,nixos/kubernetes}: use util-linux.withPatches
+Date: Thu, 29 May 2025 05:43:29 +0000
+Message-ID: <411970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411956#issuecomment-2918360015
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411970
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, In a conventional distro, you'd be forced to have one version of `libX11.so` installed and everything would just use that. The flexibility of Nix is what makes this a potential issue.
+Bot-based backport to `release-25.05`, triggered by a label in #409332.
 
-I think it might be better to extend `hardcode-dependencies.patch` to also include `libX11`, and `libGL`. That way mangohud would still pickup the dependencies if you enabled it through the vulkan layer with `MANGOHUD=1`.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411970
+base-commit: ac478dcb45918646e99f36658c5bebfc2789834c

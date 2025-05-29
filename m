@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.15.3+20250507git91a4bb342 -> 1.15.3+20250528gitc8bcc4cd7
-Date: Thu, 29 May 2025 06:19:24 +0000
-Message-ID: <411978.patch.860e2dd3f6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <411978@nixpkgs.nixlore.dev>
-References: <411978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: init at 0.6.10
+Date: Thu, 29 May 2025 06:19:35 +0000
+Message-ID: <411917.c2918426700@nixpkgs.nixlore.dev>
+In-Reply-To: <411917@nixpkgs.nixlore.dev>
+References: <411917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411978/commits/860e2dd3f6d2a68f294a7cc3dbb112bd03d16b5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411917#issuecomment-2918426700
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM
+```console
+[nix-shell:~/.cache/nixpkgs-review/pr-411917]$ ./results/vfox-x86_64-linux/bin/vfox add nodejs
+Fetching nodejs manifest...
+Downloading vfox-nodejs-0.3.0.zip...
+Validating /home/alice/.version-fox/plugin/vfox-nodejs-0.3.0.zip ...
+Plugin info:
+Name     -> nodejs
+Version  -> 0.3.0
+Homepage -> https://github.com/version-fox/vfox-nodejs
+Desc     -> Node.js runtime environment.
+Add nodejs plugin successfully!
+Please use `vfox install nodejs@<version>` to install the version you need.
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 4f3dbc2f2dff..e2f8983b2923 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,11 +7,11 @@
- renode.overrideAttrs (
-   finalAttrs: _: {
-     pname = "renode-unstable";
--    version = "1.15.3+20250507git91a4bb342";
-+    version = "1.15.3+20250528gitc8bcc4cd7";
- 
-     src = fetchurl {
-       url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
--      hash = "sha256-x0g7wsaDCi3QUTEQcw/gGtzkWTmJB7ZZVqCE9fOyCFI=";
-+      hash = "sha256-bt4IWsZXiOmv+FU4vlKg7Uehk3cinumCXC2LHNjtdZ4=";
-     };
- 
-     passthru.updateScript =
+[nix-shell:~/.cache/nixpkgs-review/pr-411917]$ ./results/vfox-x86_64-linux/bin/vfox i nodejs@latest
+Preinstalling nodejs@24.1.0...
+Downloading... 100% [======================================================================================================================================================================================================================================================================================================================================================] (33 MB/s)
+Verifying checksum 4d2beaa55d962c1b31d6a4663cc831087f79f83f304a066963b65c8f4495843f...
+Unpacking /home/alice/.version-fox/cache/nodejs/node-v24.1.0-linux-x64.tar.gz...
+Install nodejs@24.1.0 success!
+Please use vfox use nodejs@24.1.0 to use it.
+
+```

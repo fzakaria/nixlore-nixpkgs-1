@@ -1,32 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] taler: 0.14 -> 1.0
-Date: Thu, 29 May 2025 08:50:54 +0000
-Message-ID: <406967.c2918748422@nixpkgs.nixlore.dev>
-In-Reply-To: <406967@nixpkgs.nixlore.dev>
-References: <406967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.debugpy: Enable riscv64 platform
+Date: Thu, 29 May 2025 09:01:37 +0000
+Message-ID: <406762.merged.1748509297@nixpkgs.nixlore.dev>
+In-Reply-To: <406762@nixpkgs.nixlore.dev>
+References: <406762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406967#issuecomment-2918748422
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406762
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `4ee41ea961ef70689377ba816bcbe07d8ab09aad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- libeufin
-- taler-challenger
-- taler-exchange
-- taler-merchant
-- taler-sync
-- taler-wallet-core
+Merged into master as c716389f3896c898d0a998de8775b6a5e21e7409.

@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: patch bugs involving EM_CACHE permissions
-Date: Thu, 29 May 2025 15:57:30 +0000
-Message-ID: <411251.c2919855333@nixpkgs.nixlore.dev>
-In-Reply-To: <411251@nixpkgs.nixlore.dev>
-References: <411251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] libadwaita: 1.7.2 -> 1.7.3
+Date: Thu, 29 May 2025 17:40:33 +0000
+Message-ID: <411172.merged.1748540433@nixpkgs.nixlore.dev>
+In-Reply-To: <411172@nixpkgs.nixlore.dev>
+References: <411172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411251#issuecomment-2919855333
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. To confirm, this doesn't obviate the need for EM_CACHE, right? It only makes it work under 4.0.x again as was the case with 3.x?
+Merged into staging-25.05 as 635fd5f4d83cd8d16d85d2d6e501ade15d2ac7d9.

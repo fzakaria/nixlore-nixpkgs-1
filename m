@@ -1,38 +1,49 @@
-From: "zspher" <66728045+zspher@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.klevernote: add missing dependency
-Date: Thu, 29 May 2025 15:41:51 +0000
-Message-ID: <412117.patch.dc3e29aa46cc@nixpkgs.nixlore.dev>
-In-Reply-To: <412117@nixpkgs.nixlore.dev>
-References: <412117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alistral: 0.5.8 -> 0.5.10
+Date: Thu, 29 May 2025 15:46:22 +0000
+Message-ID: <412115.c2919818626@nixpkgs.nixlore.dev>
+In-Reply-To: <412115@nixpkgs.nixlore.dev>
+References: <412115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412117/commits/dc3e29aa46cc18ee9ead71c66bfb7870f127af60
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412115#issuecomment-2919818626
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/klevernotes/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/kde/misc/klevernotes/default.nix b/pkgs/kde/misc/klevernotes/default.nix
-index 0ad4056f0d15..2a7c14b9cefd 100644
---- a/pkgs/kde/misc/klevernotes/default.nix
-+++ b/pkgs/kde/misc/klevernotes/default.nix
-@@ -5,6 +5,7 @@
-   qtsvg,
-   qtwebengine,
-   kconfigwidgets,
-+  kitemmodels,
- }:
- mkKdeDerivation rec {
-   pname = "klevernotes";
-@@ -19,6 +20,7 @@ mkKdeDerivation rec {
-     qtsvg
-     qtwebengine
-     kconfigwidgets
-+    kitemmodels
-   ];
- 
-   meta.license = with lib.licenses; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412115`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15327513870
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alistral
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alistral
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alistral
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alistral

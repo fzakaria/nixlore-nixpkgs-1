@@ -1,198 +1,147 @@
 From: "Tobias M" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hotspot: use qt6
-Date: Thu, 29 May 2025 16:41:07 +0000
-Message-ID: <412125.patch.fae935a9f4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] kddockwidgets: move to by-name
+Date: Thu, 29 May 2025 16:41:08 +0000
+Message-ID: <412125.patch.b15b952554a0@nixpkgs.nixlore.dev>
 In-Reply-To: <412125@nixpkgs.nixlore.dev>
 References: <412125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412125/commits/fae935a9f4f11194b8e6b9019e808f708898957b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412125/commits/b15b952554a0311909622831d45044ff6b1f3f5c
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port hotspot as well as kddockwidgets to use qt6.
-As hotspot is the only reverse dependency of kddockwidgets,
-kddockwidgets is simply moved to qt6 alongside hotspot.
-Also prepare for by-name migration by taking top-level qt6 as an input.
 ---
- .../libraries/kddockwidgets/default.nix       | 16 ++--
- .../tools/analysis/hotspot/default.nix        | 77 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 49 insertions(+), 48 deletions(-)
+ pkgs/by-name/kd/kddockwidgets/package.nix     | 50 +++++++++++++++++++
+ .../libraries/kddockwidgets/default.nix       | 50 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 50 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/kd/kddockwidgets/package.nix
+ delete mode 100644 pkgs/development/libraries/kddockwidgets/default.nix
 
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-index a9c2e8cd44d5..6b3afa39ad12 100644
---- a/pkgs/development/libraries/kddockwidgets/default.nix
-+++ b/pkgs/development/libraries/kddockwidgets/default.nix
-@@ -3,10 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  qtbase,
--  qtdeclarative,
--  qtquickcontrols2,
--  qtx11extras,
+diff --git a/pkgs/by-name/kd/kddockwidgets/package.nix b/pkgs/by-name/kd/kddockwidgets/package.nix
+new file mode 100644
+index 000000000000..6b3afa39ad12
+--- /dev/null
++++ b/pkgs/by-name/kd/kddockwidgets/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
 +  qt6,
-   spdlog,
-   fmt,
-   nlohmann_json,
-@@ -29,13 +26,13 @@ stdenv.mkDerivation rec {
-     fmt
-     nlohmann_json
-   ];
--  propagatedBuildInputs = [
++  spdlog,
++  fmt,
++  nlohmann_json,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "KDDockWidgets";
++  version = "2.2.5";
++
++  src = fetchFromGitHub {
++    owner = "KDAB";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-4xaTfNwfAIQox2YcusEZJt5f9/Kld+zveFEiIVw5dRc=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [
++    spdlog
++    fmt
++    nlohmann_json
++  ];
 +  propagatedBuildInputs = with qt6; [
-     qtbase
-     qtdeclarative
--    qtquickcontrols2
--    qtx11extras
-   ];
- 
++    qtbase
++    qtdeclarative
++  ];
++
 +  cmakeFlags = [ (lib.strings.cmakeBool "KDDockWidgets_QT6" true) ];
 +
-   dontWrapQtApps = true;
- 
-   meta = with lib; {
-@@ -45,6 +42,9 @@ stdenv.mkDerivation rec {
-       gpl2Only
-       gpl3Only
-     ];
--    maintainers = with maintainers; [ _1000teslas ];
++  dontWrapQtApps = true;
++
++  meta = with lib; {
++    description = "KDAB's Dock Widget Framework for Qt";
++    homepage = "https://www.kdab.com/development-resources/qt-tools/kddockwidgets";
++    license = with licenses; [
++      gpl2Only
++      gpl3Only
++    ];
 +    maintainers = with maintainers; [
 +      _1000teslas
 +      tmarkus
 +    ];
-   };
- }
-diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
-index 65c09e9cc453..cf6c26885172 100644
---- a/pkgs/development/tools/analysis/hotspot/default.nix
-+++ b/pkgs/development/tools/analysis/hotspot/default.nix
-@@ -3,29 +3,16 @@
-   stdenv,
-   binutils,
-   cmake,
--  extra-cmake-modules,
-   patchelfUnstable,
--  wrapQtAppsHook,
-   elfutils,
-   fetchFromGitHub,
--  kconfigwidgets,
-+  fetchpatch,
-   kddockwidgets,
--  kgraphviewer,
--  ki18n,
--  kio,
--  kitemmodels,
--  kitemviews,
--  konsole,
--  kparts,
--  kwindowsystem,
-+  kdePackages,
-   libelf,
-   linuxPackages,
--  qcustomplot,
--  qtbase,
--  qtsvg,
-+  qt6,
-   rustc-demangle,
--  syntax-highlighting,
--  threadweaver,
-   zstd,
- }:
- 
-@@ -43,34 +30,48 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
--    extra-cmake-modules
-+    kdePackages.extra-cmake-modules
-     # stable patchelf corrupts the binary
-     patchelfUnstable
--    wrapQtAppsHook
-+    qt6.wrapQtAppsHook
-   ];
- 
++  };
++}
+diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
+deleted file mode 100644
+index 6b3afa39ad12..000000000000
+--- a/pkgs/development/libraries/kddockwidgets/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  qt6,
+-  spdlog,
+-  fmt,
+-  nlohmann_json,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "KDDockWidgets";
+-  version = "2.2.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "KDAB";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-4xaTfNwfAIQox2YcusEZJt5f9/Kld+zveFEiIVw5dRc=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
 -  buildInputs = [
--    (elfutils.override { enableDebuginfod = true; }) # perfparser needs to find debuginfod.h
--    kconfigwidgets
--    kddockwidgets
--    kgraphviewer
--    ki18n
--    kio
--    kitemmodels
--    kitemviews
--    konsole
--    kparts
--    kwindowsystem
--    libelf
--    qcustomplot
+-    spdlog
+-    fmt
+-    nlohmann_json
+-  ];
+-  propagatedBuildInputs = with qt6; [
 -    qtbase
--    qtsvg
--    rustc-demangle
--    syntax-highlighting
--    threadweaver
--    zstd
-+  patches = [
-+    # Fix build issue with Qt 6.9, can be removed in next release
-+    (fetchpatch {
-+      url = "https://github.com/KDAB/hotspot/pull/694/commits/5ef04c1dd60846b0d1746132e7e63289ee25f259.patch";
-+      hash = "sha256-WYMM1/CY05fztSiRNZQ2Q16n5erjY+AE6gSQgSlb3HA=";
-+    })
-   ];
- 
-+  cmakeFlags = [ (lib.strings.cmakeBool "QT6_BUILD" true) ];
-+
-+  buildInputs =
-+    [
-+      (elfutils.override { enableDebuginfod = true; }) # perfparser needs to find debuginfod.h
-+      kddockwidgets
-+      libelf
-+      qt6.qtbase
-+      qt6.qtsvg
-+      rustc-demangle
-+      zstd
-+    ]
-+    ++ (with kdePackages; [
-+      kconfig
-+      kconfigwidgets
-+      kgraphviewer
-+      ki18n
-+      kio
-+      kitemmodels
-+      kitemviews
-+      konsole
-+      kparts
-+      kwindowsystem
-+      qcustomplot
-+      syntax-highlighting
-+      threadweaver
-+    ]);
-+
-   qtWrapperArgs = [
-     "--suffix PATH : ${
-       lib.makeBinPath [
+-    qtdeclarative
+-  ];
+-
+-  cmakeFlags = [ (lib.strings.cmakeBool "KDDockWidgets_QT6" true) ];
+-
+-  dontWrapQtApps = true;
+-
+-  meta = with lib; {
+-    description = "KDAB's Dock Widget Framework for Qt";
+-    homepage = "https://www.kdab.com/development-resources/qt-tools/kddockwidgets";
+-    license = with licenses; [
+-      gpl2Only
+-      gpl3Only
+-    ];
+-    maintainers = with maintainers; [
+-      _1000teslas
+-      tmarkus
+-    ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index acf278a13c50..d0383e111034 100644
+index d0383e111034..38ba7bc76d1e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3312,7 +3312,7 @@ with pkgs;
- 
-   hotdoc = python3Packages.callPackage ../development/tools/hotdoc { };
- 
--  hotspot = libsForQt5.callPackage ../development/tools/analysis/hotspot { };
-+  hotspot = callPackage ../development/tools/analysis/hotspot { };
- 
-   hpccm = with python3Packages; toPythonApplication hpccm;
- 
-@@ -8602,7 +8602,7 @@ with pkgs;
+@@ -8602,8 +8602,6 @@ with pkgs;
  
    json2yaml = haskell.lib.compose.justStaticExecutables haskellPackages.json2yaml;
  
--  kddockwidgets = libsForQt5.callPackage ../development/libraries/kddockwidgets { };
-+  kddockwidgets = callPackage ../development/libraries/kddockwidgets { };
- 
+-  kddockwidgets = callPackage ../development/libraries/kddockwidgets { };
+-
    keybinder = callPackage ../development/libraries/keybinder {
      automake = automake111x;
+     lua = lua5_1;

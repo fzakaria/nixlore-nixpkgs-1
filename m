@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: 3.5.4 -> 3.5.5
-Date: Wed, 28 May 2025 12:15:14 +0000
-Message-ID: <390389.merged.1748434514@nixpkgs.nixlore.dev>
-In-Reply-To: <390389@nixpkgs.nixlore.dev>
-References: <390389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verapdf: 1.26.4 -> 1.26.5
+Date: Thu, 29 May 2025 08:14:34 +0000
+Message-ID: <390112.merged.1748506474@nixpkgs.nixlore.dev>
+In-Reply-To: <390112@nixpkgs.nixlore.dev>
+References: <390112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390389
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390112
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52261f65de832a949944749962c3ccedb33c51b.
+Merged into master as 3866ad91cfc172f08a6839def503d8fc2923c603.

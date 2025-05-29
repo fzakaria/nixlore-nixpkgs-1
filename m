@@ -1,48 +1,82 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-image-renderer: 3.12.5 -> 3.12.6
-Date: Thu, 29 May 2025 23:45:39 +0000
-Message-ID: <412200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-image-renderer: 3.12.5 -> 3.12.6
+Date: Thu, 29 May 2025 23:45:40 +0000
+Message-ID: <412200.patch.8487c267b587@nixpkgs.nixlore.dev>
+In-Reply-To: <412200@nixpkgs.nixlore.dev>
+References: <412200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412200/commits/8487c267b5872b27ed7c3cb2ef56a69f029cc081
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/grafana/grafana-image-renderer/blob/fad0870550b74210ca58fe5112d41bbb91ecd1e6/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grafana-image-renderer/package.json | 10 +++++++++-
+ pkgs/by-name/gr/grafana-image-renderer/package.nix  |  6 +++---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412200
-base-commit: ee2477b0b50e045c6e4e4ea66b69bb803aed6040
+diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.json b/pkgs/by-name/gr/grafana-image-renderer/package.json
+index 3c8f51add47c..07b8aeaa9292 100644
+--- a/pkgs/by-name/gr/grafana-image-renderer/package.json
++++ b/pkgs/by-name/gr/grafana-image-renderer/package.json
+@@ -28,22 +28,30 @@
+     "@grpc/grpc-js": "^1.8.22",
+     "@grpc/proto-loader": "^0.7.2",
+     "@hapi/boom": "^10.0.0",
++    "@opentelemetry/api": "^1.9.0",
++    "@opentelemetry/auto-instrumentations-node": "^0.49.0",
++    "@opentelemetry/exporter-trace-otlp-http": "^0.52.1",
++    "@opentelemetry/resources": "^1.25.1",
++    "@opentelemetry/sdk-node": "^0.52.1",
++    "@opentelemetry/semantic-conventions": "^1.25.1",
+     "@puppeteer/browsers": "^2.3.1",
+     "chokidar": "^3.5.2",
+     "dompurify": "^3.2.4",
+     "express": "^4.21.1",
+     "express-prom-bundle": "^6.5.0",
++    "ioredis": "^5.6.1",
+     "jimp": "^0.22.12",
+     "jsdom": "20.0.0",
+     "lodash": "^4.17.21",
+     "minimist": "^1.2.6",
+     "morgan": "^1.9.0",
+-    "multer": "^1.4.5-lts.1",
++    "multer": "^2.0.0",
+     "on-finished": "^2.3.0",
+     "poolpeteer": "^0.24.0",
+     "prom-client": "^14.1.0",
+     "puppeteer": "^22.8.2",
+     "puppeteer-cluster": "^0.24.0",
++    "rate-limiter-flexible": "^7.0.0",
+     "unique-filename": "^2.0.1",
+     "winston": "^3.8.2"
+   },
+diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
+index 5bc87e3fa7f3..1859d7a75225 100644
+--- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
++++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
+@@ -14,18 +14,18 @@
+ 
+ mkYarnPackage rec {
+   pname = "grafana-image-renderer";
+-  version = "3.12.5";
++  version = "3.12.6";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "grafana-image-renderer";
+     rev = "v${version}";
+-    hash = "sha256-dcWmMcvWwG4wGEEyFKa1R0jGGpK5x1F5Amr74JzJaLE=";
++    hash = "sha256-xParYkEeH/jH18SH0tTwN4a8NsO8D30Tcmc76Xy77Ew=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-BBu+vOO0UgX3L7Svj0HgVKHR2lSe4tD6c9HDgJZdhHU=";
++    hash = "sha256-lV+4r+5E55J4H1zl05SimxIhGVD/PvEkIr3j1yhZS4o=";
+   };
+ 
+   packageJSON = ./package.json;

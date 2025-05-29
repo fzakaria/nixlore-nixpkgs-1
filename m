@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.bthome-ble: 3.12.5 -> 3.13.0
-Date: Thu, 29 May 2025 09:36:37 +0000
-Message-ID: <412011.merged.1748511397@nixpkgs.nixlore.dev>
-In-Reply-To: <412011@nixpkgs.nixlore.dev>
-References: <412011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.asdf-coordinates-schemas: 0.3.0 -> 0.4.0, python313Packages.asdf-transform-schemas: 0.5.0 -> 0.6.0
+Date: Thu, 29 May 2025 09:36:48 +0000
+Message-ID: <412012.merged.1748511408@nixpkgs.nixlore.dev>
+In-Reply-To: <412012@nixpkgs.nixlore.dev>
+References: <412012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412012
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b478eb165254438a084a7752dc19625d4cf9d7.
+Merged into master as 302d06a6af8f3672ede2db3d48485aafa5b15de4.

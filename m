@@ -1,60 +1,17 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_tor-browser_14.5.2_=E2=86=92_14.5.3?=
-Date: Thu, 29 May 2025 11:34:43 +0000
-Message-ID: <412058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.113.0 -> 2.113.2
+Date: Thu, 29 May 2025 11:34:51 +0000
+Message-ID: <412057.r2877979166@nixpkgs.nixlore.dev>
+In-Reply-To: <412057@nixpkgs.nixlore.dev>
+References: <412057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412058
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412057#pullrequestreview-2877979166
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Stable (25.05)
-
-### Package name
-
-tor-browser
-
-### Upstream version
-
-14.5.3
-
-### Nixpkgs version
-
-14.5.2
-
-### Changelog
-
-https://blog.torproject.org/new-release-tor-browser-1453/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@felschr @panicgh @joachifm @hax404
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/412058
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>

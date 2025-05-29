@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] touchegg: remove unused pcre dependency, modernize
-Date: Thu, 29 May 2025 21:36:37 +0000
-Message-ID: <412110.merged.1748554597@nixpkgs.nixlore.dev>
-In-Reply-To: <412110@nixpkgs.nixlore.dev>
-References: <412110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 10.4.2 -> 10.6.1
+Date: Thu, 29 May 2025 21:43:31 +0000
+Message-ID: <412159.c2920655769@nixpkgs.nixlore.dev>
+In-Reply-To: <412159@nixpkgs.nixlore.dev>
+References: <412159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412110
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412159#issuecomment-2920655769
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecbb9cc2fc60a80e3f1a8d79ffd891b412b34bee.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-google-analytics-app: cleanup
-Date: Thu, 29 May 2025 00:41:06 +0000
-Message-ID: <409963.c2917920489@nixpkgs.nixlore.dev>
-In-Reply-To: <409963@nixpkgs.nixlore.dev>
-References: <409963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.11.3 -> 2.11.4
+Date: Thu, 29 May 2025 01:38:46 +0000
+Message-ID: <409879.c2917983960@nixpkgs.nixlore.dev>
+In-Reply-To: <409879@nixpkgs.nixlore.dev>
+References: <409879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409963#issuecomment-2917920489
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409879#issuecomment-2917983960
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409963`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.django-google-analytics-app
-- python312Packages.django-google-analytics-app.dist
-- python313Packages.django-google-analytics-app
-- python313Packages.django-google-analytics-app.dist
+You can merge via `@NixOS/nixpkgs-merge-bot merge` @derekcollison

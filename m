@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.nord: 0-unstable-2025-05-14 -> 0-unstable-2025-05-20
-Date: Thu, 29 May 2025 07:39:09 +0000
-Message-ID: <411995.patch.5667658ebef1@nixpkgs.nixlore.dev>
-In-Reply-To: <411995@nixpkgs.nixlore.dev>
-References: <411995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 31.0 -> 31.1
+Date: Thu, 29 May 2025 07:44:29 +0000
+Message-ID: <411854.merged.1748504669@nixpkgs.nixlore.dev>
+In-Reply-To: <411854@nixpkgs.nixlore.dev>
+References: <411854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411995/commits/5667658ebef1f50f93f659450935af45fbee1964
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411854
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yazi/plugins/nord/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ya/yazi/plugins/nord/default.nix b/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-index 5bb867500c5e..57d4b6e5d012 100644
---- a/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "nord.yazi";
--  version = "0-unstable-2025-05-14";
-+  version = "0-unstable-2025-05-20";
- 
-   src = fetchFromGitHub {
-     owner = "stepbrobd";
-     repo = "nord.yazi";
--    rev = "0f8eff4367021be1b741391d98853fbd1a34baf9";
--    hash = "sha256-bcYIbKFU1bvGRS6lgEBMe2jT13bECYgQATuh3QKmhQE=";
-+    rev = "c9a58b4361ac82d5ddc91e6e27b620bb096d0bee";
-+    hash = "sha256-yjxdoZlOPFliNbp+SwNFd+PPWlD7j8edXC8urQo7WZA=";
-   };
- 
-   meta = {
+Merged into staging as a9810a8ea86dbe06b7376320d8430b2dad271281.

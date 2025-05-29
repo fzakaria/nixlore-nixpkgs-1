@@ -1,29 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] no-broken-symlinks: fail on links to /build
-Date: Thu, 29 May 2025 12:46:49 +0000
-Message-ID: <411775.rc2113872629@nixpkgs.nixlore.dev>
-In-Reply-To: <411775.rc2112294578@nixpkgs.nixlore.dev>
-References: <411775@nixpkgs.nixlore.dev> <411775.rc2112294578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Thu, 29 May 2025 12:52:19 +0000
+Message-ID: <411842.rc2113881583@nixpkgs.nixlore.dev>
+In-Reply-To: <411842.rc2113434618@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev> <411842.rc2113434618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411775#discussion_r2113872629
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2113881583
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
-> @@ -51,6 +51,11 @@ noBrokenSymlinks() {
->        symlinkTarget="$(realpath --no-symlinks --canonicalize-missing "$pathParent/$symlinkTarget")"
->      fi
->  
-> +    if [[ $symlinkTarget = /build/* ]]; then
+> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://download3.ebz.epson.net/dsc/f/03/00/15/64/77/6f825c323a9f4b8429e3f9f0f4e9c50b1b15f583/epson-inkjet-printer-201310w-${finalAttrs.version}-1.src.rpm";
+> +    hash = "sha256-596qMon5KmMHe7mh+ykdpWeazJOCGA6HmmtvdGheRmA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    rpmextract
+> +    autoreconfHook
 
-> The issue isn't about the variable not being set, but about it not being set to the path where the build actually happens.
-
-Ah! Thanks for (re)explaining, I had read it too fast... Right...
-
-> Data point: audit-tmpdir.sh uses $TMPDIR instead of hardcoding /build.
-
-hm, I'm a bit split on this as I believe this is more likely to see stuff starting to fail with TMPDIR if someone changes it... But I guess we might as well be consistent as the idea behind this check is really identical to audit-tmpdir.sh, and it's still unlikely enough that TMPDIR is set to somewhere links might target in the output derivation, so I went with that (with a comment saying why)
-Thank you for checking
+no, they are not needed for anything. thx for pointing

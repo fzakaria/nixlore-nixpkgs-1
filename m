@@ -1,15 +1,17 @@
-From: "teekuningas" <teekuningas@users.noreply.github.com>
+From: "famfo" <famfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
-Date: Thu, 29 May 2025 15:50:18 +0000
-Message-ID: <411827.c2919832069@nixpkgs.nixlore.dev>
-In-Reply-To: <411827@nixpkgs.nixlore.dev>
-References: <411827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace-bridge: 1.2.9 -> 1.2.10
+Date: Thu, 29 May 2025 15:56:57 +0000
+Message-ID: <411963.r2878799155@nixpkgs.nixlore.dev>
+In-Reply-To: <411963@nixpkgs.nixlore.dev>
+References: <411963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827#issuecomment-2919832069
-X-GitHub-Login: teekuningas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411963#pullrequestreview-2878799155
+X-GitHub-Login: famfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be squashed now!
+Approved.
+
+Reviewed-by: famfo <famfo@users.noreply.github.com>

@@ -1,15 +1,49 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.percol: remove
-Date: Thu, 29 May 2025 19:23:00 +0000
-Message-ID: <411544.merged.1748546580@nixpkgs.nixlore.dev>
-In-Reply-To: <411544@nixpkgs.nixlore.dev>
-References: <411544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexigif: init at 2018.11a
+Date: Thu, 29 May 2025 21:32:25 +0000
+Message-ID: <411281.c2920637248@nixpkgs.nixlore.dev>
+In-Reply-To: <411281@nixpkgs.nixlore.dev>
+References: <411281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411544
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411281#issuecomment-2920637248
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 373f3813bfb7ef52595f26312af0eca4d7e116a1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 411281`
+
+Logs: https://github.com/jwillikers/nixpkgs-review-gha/actions/runs/15333869063
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flexigif
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flexigif
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flexigif
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flexigif

@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raider: 3.0.2 -> 3.1.0
-Date: Thu, 29 May 2025 10:25:09 +0000
-Message-ID: <412039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raider: 3.0.2 -> 3.1.0
+Date: Thu, 29 May 2025 10:25:10 +0000
+Message-ID: <412039.patch.d83fe72f3c84@nixpkgs.nixlore.dev>
+In-Reply-To: <412039@nixpkgs.nixlore.dev>
+References: <412039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412039/commits/d83fe72f3c844cb1a34358c34577cfeddc1f6f58
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,58 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ADBeveridge/raider/compare/v3.0.2...v3.1.0
 
 Changelog: https://github.com/ADBeveridge/raider/releases/tag/v3.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/raider/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412039
-base-commit: d1c235f033e148be31e4c5b9679f030d49b2a9be
+diff --git a/pkgs/by-name/ra/raider/package.nix b/pkgs/by-name/ra/raider/package.nix
+index 31f536bc8dd3..f1f662b3906a 100644
+--- a/pkgs/by-name/ra/raider/package.nix
++++ b/pkgs/by-name/ra/raider/package.nix
+@@ -15,15 +15,15 @@
+   wrapGAppsHook4,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "raider";
+-  version = "3.0.2";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ADBeveridge";
+     repo = "raider";
+-    rev = "v${version}";
+-    hash = "sha256-fOv4Y5kBbZazFNkPrLS3D7LMLLvT/kIYmsCezsl/fxQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X8VIpxOhfvOIf5CYQOBVrC9T6Dhgz/oMIQCaoRch4Oo=";
+   };
+ 
+   nativeBuildInputs =
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     updateScript = nix-update-script { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Permanently delete your files (also named File Shredder)";
+     longDescription = ''
+       Raider is a shredding program built for the GNOME
+@@ -63,12 +63,13 @@ stdenv.mkDerivation rec {
+       money and patience required to extract it effectively.
+     '';
+     homepage = "https://apps.gnome.org/Raider";
+-    license = licenses.gpl3Plus;
++    changelog = "https://github.com/ADBeveridge/raider/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "raider";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       benediktbroich
+     ];
+     teams = [ lib.teams.gnome-circle ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

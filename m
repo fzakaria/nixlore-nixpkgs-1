@@ -1,36 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Thu, 29 May 2025 12:53:02 +0000
-Message-ID: <412068.rc2113882726@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.3.2.14 -> 2024.3.2.15
+Date: Thu, 29 May 2025 12:54:22 +0000
+Message-ID: <412065.merged.1748523262@nixpkgs.nixlore.dev>
+In-Reply-To: <412065@nixpkgs.nixlore.dev>
+References: <412065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2113882726
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412065
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-> @@ -24,8 +25,91 @@ jobs:
->            path: trusted
->  
->        - name: Check cherry-picks
-> +        id: check
->          env:
->            BASE_SHA: ${{ github.event.pull_request.base.sha }}
->            HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-
-E.g. something like:
-
-```yaml
-RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-```
-
-Or, assuming the current job is the one with the relevant logs:
-
-
-```yaml
-JOB_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs/${{ github.job }}
-```
+Merged into master as 9e0df1205d7c2acb4504a25091ee603fd1dd9865.

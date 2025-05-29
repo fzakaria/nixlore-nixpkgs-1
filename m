@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "llego" <llego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dataclass-wizard: 0.22.2 -> 0.35.0
-Date: Thu, 29 May 2025 09:09:21 +0000
-Message-ID: <412015.c2918791986@nixpkgs.nixlore.dev>
-In-Reply-To: <412015@nixpkgs.nixlore.dev>
-References: <412015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wyoming-satellite: fix override to use dependencies
+Date: Thu, 29 May 2025 09:09:22 +0000
+Message-ID: <411891.c2918792022@nixpkgs.nixlore.dev>
+In-Reply-To: <411891@nixpkgs.nixlore.dev>
+References: <411891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412015#issuecomment-2918791986
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411891#issuecomment-2918792022
+X-GitHub-Login: llego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> the error was also reported in https://github.com/NixOS/nixpkgs/issues/393505, but was incorrectly attrbuted to the pysilero-vad optional dependency. I have an overlay which fixes pysilero-vad on aarch64-linux ( it's a test issue only ), however it does not resolve the issue originally reported.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412015`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- dataclass-wizard (python312Packages.dataclass-wizard)
-- dataclass-wizard.dist (python312Packages.dataclass-wizard.dist)
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python313Packages.dataclass-wizard
-- python313Packages.dataclass-wizard.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
+Mind sharing the overlay for pysilero-vad with me?

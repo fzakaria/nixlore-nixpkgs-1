@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.35.0 -> 0.36.0
-Date: Thu, 29 May 2025 15:12:53 +0000
-Message-ID: <412081.merged.1748531573@nixpkgs.nixlore.dev>
-In-Reply-To: <412081@nixpkgs.nixlore.dev>
-References: <412081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: add StartupWMClass for .desktop file
+Date: Thu, 29 May 2025 15:17:06 +0000
+Message-ID: <412108.c2919724555@nixpkgs.nixlore.dev>
+In-Reply-To: <412108@nixpkgs.nixlore.dev>
+References: <412108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412081
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412108#issuecomment-2919724555
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2955e73f55956ab87e5e3025471da9c81f8364.
+I would prefer for this to be a proper patch (you can check in the source where the desktop file is created and patch that file) so it fails once it is adopted in upstream, as otherwise this might linger forever.

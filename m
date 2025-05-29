@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "yunusnode" <yunusnode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airdrop-cli: init at 0-unstable-2024-04-13
-Date: Wed, 21 May 2025 10:03:20 +0000
-Message-ID: <355209.merged.1747821800@nixpkgs.nixlore.dev>
-In-Reply-To: <355209@nixpkgs.nixlore.dev>
-References: <355209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsc-safenet: 10.8.28 -> 10.8.1050
+Date: Thu, 29 May 2025 05:24:50 +0000
+Message-ID: <355186.c2918330502@nixpkgs.nixlore.dev>
+In-Reply-To: <355186@nixpkgs.nixlore.dev>
+References: <355186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355209
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355186#issuecomment-2918330502
+X-GitHub-Login: yunusnode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbb499b12f09eaa32b12250e6eb408cca5e0907.
+I have e-signature belonging to safenet, I installed it. Safenet client was installed but unfortunately it does not work. The icon should appear in the status bar when the client is run and the client should see the signature when client tools is opened, but it is not working. I request it to be reviewed again. (In addition, I use hyprland)

@@ -1,77 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] workflows/check-cherry-picks: truncate long diffs after 10k characters
-Date: Thu, 29 May 2025 12:28:13 +0000
-Message-ID: <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <412068@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.azure-mgmt-databoxedge: 1.0.0 -> 2.0.0
+Date: Thu, 29 May 2025 12:29:30 +0000
+Message-ID: <412069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068/commits/856792f93ef48454c154a728000fe01e2b27f5fd
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub comments have a length limit, so we can't just dump everything.
-The 10k limit is arbitrary, but the assumption is that reviewing the
-range-diff is not the sensible thing to do once it becomes a certain
-size - reviewing the regular diff and treating the commit as "new" is
-easier to do in that case. Thus, truncating should work out fine,
-especially when the full range-diff is still available in the runner
-log.
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-databoxedge_2.0.0/sdk/databox/azure-mgmt-databox/CHANGELOG.md
 
-This could still end up in with an error, if a PR has multiple commits,
-which all hit the limit. Let's get there first, before we try to fix
-that hypothetical case, too.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .github/workflows/check-cherry-picks.yml |  5 ++++-
- ci/check-cherry-picks.sh                 | 13 ++++++++++++-
- 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-index b44027e326d2..84ed5604443d 100644
---- a/.github/workflows/check-cherry-picks.yml
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -49,7 +49,7 @@ jobs:
-             const header = await readFile('trusted/ci/check-cherry-picks.md')
-             const body = await readFile('checked-cherry-picks.md')
-             const footer =
--              `\n_Hint: The diffs are also available in the [runner logs](${job_url}) with slightly better highlighting._`
-+              `\n_Hint: The full diffs are also available in the [runner logs](${job_url}) with slightly better highlighting._`
- 
-             const review = header + body + footer
-             await writeFile('review.md', review)
-@@ -79,6 +79,9 @@ jobs:
-               )
-             )
- 
-+            // Either of those two requests could fail for very long comments. This can only happen
-+            // with multiple commits all hitting the truncation limit for the diff. If you ever hit
-+            // this case, consider just splitting up those commits into multiple PRs.
-             if (pendingReview) {
-               await github.rest.pulls.updateReview({
-                 owner: context.repo.owner,
-diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index e0b278207875..6036d5a1529a 100755
---- a/ci/check-cherry-picks.sh
-+++ b/ci/check-cherry-picks.sh
-@@ -112,7 +112,18 @@ while read -r new_commit_sha ; do
-           echo '> ```diff' >> $markdown_file
-           # The output of `git range-diff` is indented with 4 spaces, which we need to match with the
-           # code blocks indent to get proper syntax highlighting on GitHub.
--          $range_diff_common | tail -n +2 | sed -Ee 's/^ {4}/> /g' >> $markdown_file
-+          diff="$($range_diff_common | tail -n +2 | sed -Ee 's/^ {4}/> /g')"
-+          # Also limit the output to 10k bytes (and remove the last, potentially incomplete line), because
-+          # GitHub comments are limited in length. The value of 10k is arbitrary with the assumption, that
-+          # after the range-diff becomes a certain size, a reviewer is better off reviewing the regular diff
-+          # in GitHub's UI anyway, thus treating the commit as "new" and not cherry-picked.
-+          # Note: This could still lead to a too lengthy comment with multiple commits touching the limit. We
-+          # consider this too unlikely to happen, to deal with explicitly.
-+          max_length=10000
-+          if [ "${#diff}" -gt $max_length ]; then
-+            printf -v diff "%s\n\n[...truncated...]" "$(echo "$diff" | head -c $max_length | head -n-1)"
-+          fi
-+          echo "$diff" >> $markdown_file
-           echo '> ```' >> $markdown_file
-           echo "> </details>" >> $markdown_file
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412069
+base-commit: f3c0abb6bb12e6a20cb525c09c97fa4e8caa9004

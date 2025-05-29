@@ -1,10 +1,12 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-symlinks-relative.sh: optimize - use multiple cores
-Date: Thu, 29 May 2025 06:41:06 +0000
-Message-ID: <411981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-symlinks-relative.sh: optimize - use multiple cores
+Date: Thu, 29 May 2025 06:41:07 +0000
+Message-ID: <411981.patch.c66b12ff9076@nixpkgs.nixlore.dev>
+In-Reply-To: <411981@nixpkgs.nixlore.dev>
+References: <411981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411981/commits/c66b12ff90768587735a54e94e0d448558cf5046
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,38 +21,214 @@ The following improvements were made:
 - replace multiple find calls with single find call over all outputs
 - use xargs -P to process symlinks in parallel
 - add test to check that the hook operates as expected
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/make-symlinks-relative.sh     | 52 ++++++-----
+ pkgs/test/stdenv/default.nix                  |  7 +-
+ pkgs/test/stdenv/hooks.nix                    | 90 ++++++++++++-------
+ 3 files changed, 90 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411981
-base-commit: 572d53b673fce7aa8fecb7f8a770a90ed888008e
+diff --git a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
+index b07b0c5ae804..478543afed11 100644
+--- a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
++++ b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
+@@ -1,37 +1,35 @@
+ # symlinks are often created in postFixup
+ # don't use fixupOutputHooks, it is before postFixup
+-postFixupHooks+=(_makeSymlinksRelativeInAllOutputs)
++if [[ -z "${dontRewriteSymlinks-}" ]]; then
++  postFixupHooks+=(_makeSymlinksRelative)
++fi
++
+ 
+ # For every symlink in $output that refers to another file in $output
+-# ensure that the symlink is relative. This removes references to the output
+-# has from the resulting store paths and thus the NAR files.
++# ensure that the symlink is relative.
++# This increases the chance that NAR files can be deduplicated.
+ _makeSymlinksRelative() {
+-    local symlinkTarget
+-
+-    if [ "${dontRewriteSymlinks-}" ] || [ ! -e "$prefix" ]; then
+-       return
+-    fi
+-
+-    while IFS= read -r -d $'\0' f; do
+-        symlinkTarget=$(readlink "$f")
+-        if [[ "$symlinkTarget"/ != "$prefix"/* ]]; then
+-            # skip this symlink as it doesn't point to $prefix
+-            continue
+-        fi
++  local prefixes
++  prefixes=()
++  for output in $(getAllOutputNames); do
++    [ ! -e "${!output}" ] && continue
++    prefixes+=( "${!output}" )
++  done
++  find "${prefixes[@]}" -type l -printf '%H\0%p\0' \
++    | xargs -0 -n2 -r -P "$NIX_BUILD_CORES" sh -c '
++      output="$1"
++      link="$2"
+ 
+-        if [ ! -e "$symlinkTarget" ]; then
+-            echo "the symlink $f is broken, it points to $symlinkTarget (which is missing)"
+-        fi
++      linkTarget=$(readlink "$link")
+ 
+-        echo "rewriting symlink $f to be relative to $prefix"
+-        ln -snrf "$symlinkTarget" "$f"
++      # only touch links that point inside the same output tree
++      [[ $linkTarget == "$output"/* ]] || exit 0
+ 
+-    done < <(find $prefix -type l -print0)
+-}
++      if [ ! -e "$linkTarget" ]; then
++        echo "the symlink $link is broken, it points to $linkTarget (which is missing)"
++      fi
+ 
+-_makeSymlinksRelativeInAllOutputs() {
+-  local output
+-  for output in $(getAllOutputNames); do
+-    prefix="${!output}" _makeSymlinksRelative
+-  done
++      echo "making symlink relative: $link"
++      ln -snrf "$linkTarget" "$link"
++    ' _
+ }
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index cf09258d6fbc..ecc7bbaadac0 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -9,6 +9,9 @@
+ }:
+ 
+ let
++  # tests can be based on builtins.derivation and bootstrapTools directly to minimize rebuilds
++  # see test 'make-symlinks-relative' in ./hooks.nix as an example.
++  bootstrapTools = stdenv.bootstrapTools;
+   # early enough not to rebuild gcc but late enough to have patchelf
+   earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
+   earlierPkgs =
+@@ -223,7 +226,7 @@ in
+     import ./hooks.nix {
+       stdenv = bootStdenv;
+       pkgs = earlyPkgs;
+-      inherit lib;
++      inherit bootstrapTools lib;
+     }
+   );
+ 
+@@ -433,7 +436,7 @@ in
+       import ./hooks.nix {
+         stdenv = bootStdenvStructuredAttrsByDefault;
+         pkgs = earlyPkgs;
+-        inherit lib;
++        inherit bootstrapTools lib;
+       }
+     );
+ 
+diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
+index aa138040d50f..70daaf5d403e 100644
+--- a/pkgs/test/stdenv/hooks.nix
++++ b/pkgs/test/stdenv/hooks.nix
+@@ -1,4 +1,5 @@
+ {
++  bootstrapTools,
+   stdenv,
+   pkgs,
+   lib,
+@@ -28,36 +29,65 @@
+         [[ -e $out/share/man/small-man.1.gz ]]
+       '';
+     };
+-  make-symlinks-relative = stdenv.mkDerivation {
+-    name = "test-make-symlinks-relative";
+-    outputs = [
+-      "out"
+-      "man"
+-    ];
+-    buildCommand = ''
+-      mkdir -p $out/{bar,baz}
+-      mkdir -p $man/share/{x,y}
+-      source1="$out/bar/foo"
+-      destination1="$out/baz/foo"
+-      source2="$man/share/x/file1"
+-      destination2="$man/share/y/file2"
+-      echo foo > $source1
+-      echo foo > $source2
+-      ln -s $source1 $destination1
+-      ln -s $source2 $destination2
+-      echo "symlink before patching: $(readlink $destination1)"
+-      echo "symlink before patching: $(readlink $destination2)"
+-
+-      _makeSymlinksRelativeInAllOutputs
+-
+-      echo "symlink after patching: $(readlink $destination1)"
+-      ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
+-      ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
+-      echo "symlink after patching: $(readlink $destination2)"
+-      ([[ -e $destination2 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
+-      ([[ $(readlink $destination2) == "../x/file1" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
+-    '';
+-  };
++  # test based on bootstrapTools to minimize rebuilds
++  make-symlinks-relative =
++    (derivation {
++      name = "test-make-symlinks-relative";
++      system = stdenv.system;
++      builder = "${bootstrapTools}/bin/bash";
++      initialPath = "${bootstrapTools}";
++      outputs = [
++        "out"
++        "out2"
++      ];
++      args = [
++        "-c"
++        ''
++          set -euo pipefail
++          . ${../../stdenv/generic/setup.sh}
++          . ${../../build-support/setup-hooks/make-symlinks-relative.sh}
++
++          mkdir -p $out $out2
++
++          # create symlink targets
++          touch $out/target $out2/target
++
++          # link within out
++          ln -s $out/target $out/linkToOut
++
++          # link across different outputs
++          ln -s $out2/target $out/linkToOut2
++
++          # broken link
++          ln -s $out/does-not-exist $out/brokenLink
++
++          # call hook
++          _makeSymlinksRelative
++
++          # verify link within out became relative
++          echo "readlink linkToOut: $(readlink $out/linkToOut)"
++          if test "$(readlink $out/linkToOut)" != 'target'; then
++            echo "Expected relative link, got: $(readlink $out/linkToOut)"
++            exit 1
++          fi
++
++          # verify link across outputs is still absolute
++          if test "$(readlink $out/linkToOut2)" != "$out2/target"; then
++            echo "Expected absolute link, got: $(readlink $out/linkToOut2)"
++            exit 1
++          fi
++
++          # verify broken link was made relative
++          if test "$(readlink $out/brokenLink)" != 'does-not-exist'; then
++            echo "Expected relative broken link, got: $(readlink $out/brokenLink)"
++            exit 1
++          fi
++        ''
++      ];
++    })
++    // {
++      meta = { };
++    };
+   move-docs = stdenv.mkDerivation {
+     name = "test-move-docs";
+     buildCommand = ''

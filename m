@@ -1,46 +1,17 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailwindcss_4: 4.1.7 -> 4.1.8
-Date: Thu, 29 May 2025 06:56:52 +0000
-Message-ID: <411985.patch.427f860490c2@nixpkgs.nixlore.dev>
-In-Reply-To: <411985@nixpkgs.nixlore.dev>
-References: <411985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: fix version in about page
+Date: Thu, 29 May 2025 06:57:03 +0000
+Message-ID: <411803.c2918498909@nixpkgs.nixlore.dev>
+In-Reply-To: <411803@nixpkgs.nixlore.dev>
+References: <411803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411985/commits/427f860490c2833078f98eef80591fe20d668e4d
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2918498909
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailwindcss_4/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I agree that this is an upstream issue. They've acknowledged that the version could be updated there https://github.com/usebruno/bruno/issues/4789#issuecomment-2917436544.
 
-diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
-index c7a31b4ba1a1..c0dfe093055b 100644
---- a/pkgs/by-name/ta/tailwindcss_4/package.nix
-+++ b/pkgs/by-name/ta/tailwindcss_4/package.nix
-@@ -7,7 +7,7 @@
-   makeWrapper,
- }:
- let
--  version = "4.1.7";
-+  version = "4.1.8";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "tailwindcss has not been packaged for ${system} yet.";
- 
-@@ -22,10 +22,10 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-CjzOBmhnEW0c+V6utNKPROhAOx1ql2vG8S4G1hT6Wdo=";
--      aarch64-linux = "sha256-jEGaZiGW8FcmVRrQBr2DQfR7i+344MtlFofZrjwK4GY=";
--      x86_64-darwin = "sha256-TN7TKW561j9qvgadL/P/cQhhum1lCrsjNglhxgz9GSw=";
--      x86_64-linux = "sha256-BwYpKTWpdzxsh54X0jYlMi5EkOfo96CtDmiPquTe+YE=";
-+      aarch64-darwin = "sha256-GeUnkdNW3VnbaCdK42pYebqwzp2sI8x7Dxn8e3wdN6I=";
-+      aarch64-linux = "sha256-KKd9Hlmw5FtBaDweOUdiH9/nP2iVsF23w09j8/SJjo0=";
-+      x86_64-darwin = "sha256-SmyyYNdcS9ygck+8w7I6WttScVrW14WVRjyGEoyhwyk=";
-+      x86_64-linux = "sha256-j4TOgQvf8iXlmXgdHi2qgrQoIikCHIZ6cbQZ9Z+aqDY=";
-     }
-     .${system} or throwSystem;
- in
+I've found a more robust way to fix the version but I am also happy to close this pull request instead.

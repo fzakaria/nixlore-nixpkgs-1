@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.fileset: support fileFilter for file sets
-Date: Thu, 29 May 2025 08:28:34 +0000
-Message-ID: <411409.c2918696185@nixpkgs.nixlore.dev>
-In-Reply-To: <411409@nixpkgs.nixlore.dev>
-References: <411409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/terminfo:_ignore_packages_with_incompatib?= =?utf-8?q?le_platforms_in_all-te=E2=80=A6?=
+Date: Thu, 29 May 2025 09:16:02 +0000
+Message-ID: <411317.r2877637376@nixpkgs.nixlore.dev>
+In-Reply-To: <411317@nixpkgs.nixlore.dev>
+References: <411317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411409#issuecomment-2918696185
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411317#pullrequestreview-2877637376
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, this example works fine. Because `virtual ./.` represents an empty directory, given that there are no files listed explicitly. Thus, the result is an empty directory as well: `virtual ./.`.
+Approved.
 
-Strike that, this breaks and rightly so. I remember I wanted to add a check there, because `difference <virtual> <anything>` is not well defined. We would have to only allow real filesets as the first argument to difference. I can't remember finding any others that wouldn't work in principle.
+LGTM!
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

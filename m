@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-search-documents: 14.0.0 -> 11.5.2
-Date: Thu, 29 May 2025 17:35:36 +0000
-Message-ID: <410946.c2920104065@nixpkgs.nixlore.dev>
-In-Reply-To: <410946@nixpkgs.nixlore.dev>
-References: <410946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
+Date: Thu, 29 May 2025 17:37:04 +0000
+Message-ID: <410912.c2920107352@nixpkgs.nixlore.dev>
+In-Reply-To: <410912@nixpkgs.nixlore.dev>
+References: <410912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410946#issuecomment-2920104065
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#issuecomment-2920107352
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+quota is probably possible, but I'm totally unfamiliar with that plugin so haven't looked too much into it yet
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-410946-to-release-25.05 origin/release-25.05
-cd .worktree/backport-410946-to-release-25.05
-git switch --create backport-410946-to-release-25.05
-git cherry-pick -x e45d7a752c47bfe31595edf3b01f7789b4607e06
-```
+SSL is more complicated, the options got renamed in 2.4 (see https://doc.dovecot.org/2.4.0/installation/upgrade/2.3-to-2.4.html#converted-settings)
+
+if you want to do something like `mkRenamedOptionModule`, you need to know what to rename the option to and thus you need to evaluate `package.version`, which is - as far as I know - not possible since that creates a circular dependency -> infrec
+
+fwiw, these are the options in question:
+
+2.3:
+`cfg.ssl_ca`, `cfg.ssl_cert`, `cfg.ssl_key`
+
+2.4:
+`cfg.settings.ssl_server_ca_file`, `cfg.settings.ssl_server_cert_file`, `cfg.settings.ssl_server_key_file`

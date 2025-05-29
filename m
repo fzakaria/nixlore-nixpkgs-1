@@ -1,20 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
-Date: Thu, 29 May 2025 17:06:45 +0000
-Message-ID: <397211.c2920031005@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 20:25:38 +0000
+Message-ID: <397211.r2879522885@nixpkgs.nixlore.dev>
 In-Reply-To: <397211@nixpkgs.nixlore.dev>
 References: <397211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#issuecomment-2920031005
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#pullrequestreview-2879522885
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397211`
-Commit: `1fbf7675ab3bd0a23fb95b38beb4e6ab316bd371`
+Reviewed-by: drupol <drupol@users.noreply.github.com>

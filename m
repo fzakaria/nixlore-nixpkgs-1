@@ -1,27 +1,32 @@
-From: "teekuningas" <teekuningas@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
-Date: Thu, 29 May 2025 11:41:40 +0000
-Message-ID: <411827.rc2113777119@nixpkgs.nixlore.dev>
-In-Reply-To: <411827.rc2112493817@nixpkgs.nixlore.dev>
-References: <411827@nixpkgs.nixlore.dev> <411827.rc2112493817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.kdl: init
+Date: Thu, 29 May 2025 11:46:53 +0000
+Message-ID: <412029.c2919159732@nixpkgs.nixlore.dev>
+In-Reply-To: <412029@nixpkgs.nixlore.dev>
+References: <412029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827#discussion_r2113777119
-X-GitHub-Login: teekuningas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-2919159732
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch b/pkgs/development/python-modules/aider-chat/fix-flake8-invoke.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +@@ -136,9 +136,7 @@
-> +     def flake8_lint(self, rel_fname):
-> +         fatal = "E9,F821,F823,F831,F406,F407,F701,F702,F704,F706"
-> +         flake8_cmd = [
-> +-            sys.executable,
-> +-            "-m",
-> +-            "flake8",
-> ++            "flake8",
+## `nixpkgs-review` result
 
-Ok thanks, should now use replaceVars
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412029`
+Commit: `ee6046a1f116e8cd8976ba8fb8a1b2960e12935c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- json2kdl

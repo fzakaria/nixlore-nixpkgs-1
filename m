@@ -1,48 +1,78 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Thu, 29 May 2025 03:58:48 +0000
-Message-ID: <411958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_18: init at 18beta1
+Date: Thu, 29 May 2025 03:58:49 +0000
+Message-ID: <411958.patch.6cdfc25ae47e@nixpkgs.nixlore.dev>
+In-Reply-To: <411958@nixpkgs.nixlore.dev>
+References: <411958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958/commits/6cdfc25ae47ecc37f8d96c839e384a67e64f44e8
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/about/news/postgresql-18-beta-1-released-3070/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/18.nix      | 11 +++++++++++
+ pkgs/servers/sql/postgresql/default.nix |  1 +
+ pkgs/top-level/all-packages.nix         |  3 +++
+ 3 files changed, 15 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/18.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411958
-base-commit: 1161c1470c91344224bd8df9979768e5c9fd0e7d
+diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
+new file mode 100644
+index 000000000000..89d408e5a720
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/18.nix
+@@ -0,0 +1,11 @@
++import ./generic.nix {
++  version = "18beta1";
++  rev = "refs/tags/REL_18_BETA1";
++  hash = "sha256-P86bVYfPzkwK/rcvUInYZew/pKejk58/IcnDGx/BWno=";
++  muslPatches = {
++    dont-use-locale-a = {
++      url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
++      hash = "sha256-6zjz3OpMx4qTETdezwZxSJPPdOvhCNu9nXvAaU9SwH8=";
++    };
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 348620c54360..f9ceda8e500a 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -14,6 +14,7 @@ let
+     postgresql_15 = ./15.nix;
+     postgresql_16 = ./16.nix;
+     postgresql_17 = ./17.nix;
++    postgresql_18 = ./18.nix;
+   };
+ 
+   mkAttributes =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80a1ad392d14..9e952f100497 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10580,6 +10580,7 @@ with pkgs;
+     postgresql_15
+     postgresql_16
+     postgresql_17
++    postgresql_18
+     ;
+ 
+   inherit (postgresqlJitVersions)
+@@ -10588,6 +10589,7 @@ with pkgs;
+     postgresql_15_jit
+     postgresql_16_jit
+     postgresql_17_jit
++    postgresql_18_jit
+     ;
+   postgresql = postgresql_17;
+   postgresql_jit = postgresql_17_jit;
+@@ -10597,6 +10599,7 @@ with pkgs;
+   postgresql15Packages = recurseIntoAttrs postgresql_15.pkgs;
+   postgresql16Packages = recurseIntoAttrs postgresql_16.pkgs;
+   postgresql17Packages = recurseIntoAttrs postgresql_17.pkgs;
++  postgresql18Packages = recurseIntoAttrs postgresql_18.pkgs;
+ 
+   postgres-websockets = haskellPackages.postgres-websockets.bin;
+   postgrest = haskellPackages.postgrest.bin;

@@ -1,63 +1,19 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp: 11.26.2 -> 11.27.0
-Date: Thu, 29 May 2025 17:36:12 +0000
-Message-ID: <412138.patch.16c2a2eb1772@nixpkgs.nixlore.dev>
-In-Reply-To: <412138@nixpkgs.nixlore.dev>
-References: <412138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: add StartupWMClass for .desktop file
+Date: Thu, 29 May 2025 17:37:00 +0000
+Message-ID: <412108.c2920107226@nixpkgs.nixlore.dev>
+In-Reply-To: <412108@nixpkgs.nixlore.dev>
+References: <412108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412138/commits/16c2a2eb1772f3d7baa69fedae4fa2aad2d88fcd
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412108#issuecomment-2920107226
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update the description to what the upstream project uses.
+## `nixpkgs-review` result
 
-Release announcement: https://blog.floorp.app/en/release/11.27.0.html
-Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.26.2...v11.27.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- pkgs/applications/networking/browsers/floorp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 3a27b7a78531..2538b67d31f2 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
- (
-   (buildMozillaMach rec {
-     pname = "floorp";
--    packageVersion = "11.26.2";
-+    packageVersion = "11.27.0";
-     applicationName = "Floorp";
-     binaryName = "floorp";
-     branding = "browser/branding/official";
-@@ -17,14 +17,14 @@
-     allowAddonSideload = true;
- 
-     # Must match the contents of `browser/config/version.txt` in the source tree
--    version = "128.11.0";
-+    version = "128.12.0";
- 
-     src = fetchFromGitHub {
-       owner = "Floorp-Projects";
-       repo = "Floorp";
-       fetchSubmodules = true;
-       rev = "v${packageVersion}";
--      hash = "sha256-tbdEiCFwMkeBB5n82TycyZ0wwE2+cCgLmjROl9kTHS8=";
-+      hash = "sha256-lQ84NNWlu4hVKK/CDIDS5JKGdD4i7TTjv4x/dQhDJwo=";
-     };
- 
-     extraConfigureFlags = [
-@@ -45,7 +45,7 @@
-     updateScript = ./update.sh;
- 
-     meta = {
--      description = "Fork of Firefox, focused on keeping the Open, Private and Sustainable Web alive, built in Japan";
-+      description = "Fork of Firefox that seeks balance between versatility, privacy and web openness";
-       homepage = "https://floorp.app/";
-       maintainers = with lib.maintainers; [ christoph-heiss ];
-       platforms = lib.platforms.unix;
+Command: `nixpkgs-review pr 412108`

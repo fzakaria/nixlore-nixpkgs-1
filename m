@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laze: 0.1.35 -> 0.1.36
-Date: Thu, 29 May 2025 07:24:08 +0000
-Message-ID: <411992.patch.7e5768cfd087@nixpkgs.nixlore.dev>
-In-Reply-To: <411992@nixpkgs.nixlore.dev>
-References: <411992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.opensfm: fix build, fixup, add maintainer pbsds
+Date: Thu, 29 May 2025 07:28:04 +0000
+Message-ID: <411993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411992/commits/7e5768cfd0877361a07f7d923ce957fa9b38d024
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/laze/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #406414.
 
-diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
-index 7c49d7a0a941..f4dac3b56fc9 100644
---- a/pkgs/by-name/la/laze/package.nix
-+++ b/pkgs/by-name/la/laze/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "laze";
--  version = "0.1.35";
-+  version = "0.1.36";
- 
-   src = fetchFromGitHub {
-     owner = "kaspar030";
-     repo = "laze";
-     tag = finalAttrs.version;
--    hash = "sha256-/ACHYaAR9xtC7r5+bn1mXGr1eM3kV0L68+YMRIgxAsI=";
-+    hash = "sha256-516VJ6yzQOn8a1ufpxbJ8lCHcs09PVzPmXyWU7F+REk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xiJz+JEF5feytwYgml+mfrarmLPntKbxCAQQvBnwAkI=";
-+  cargoHash = "sha256-vLlkgF8vfL4RbFH7S3pQaAgHs08glHJaIkFIBYLoAWE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411993
+base-commit: cb7a4afeb1cd4162a1a40695eb55262906e761a7

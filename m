@@ -1,27 +1,35 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] uvwasi: init at 0.0.21
-Date: Thu, 29 May 2025 14:35:22 +0000
-Message-ID: <412092.c2919603432@nixpkgs.nixlore.dev>
-In-Reply-To: <412092@nixpkgs.nixlore.dev>
-References: <412092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: 3.14.1 -> 3.15.0
+Date: Thu, 29 May 2025 14:35:32 +0000
+Message-ID: <412094.c2919604210@nixpkgs.nixlore.dev>
+In-Reply-To: <412094@nixpkgs.nixlore.dev>
+References: <412094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412092#issuecomment-2919603432
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412094#issuecomment-2919604210
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 412092`
-Commit: `c1398063d3ed22ebe3aebd7f653d5980846709a8`
+Command: `nixpkgs-review pr 412094`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/15326207123
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- uvwasi
+- abuild
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- abuild

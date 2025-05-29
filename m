@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnd: fix build with graalvm-ce 24
-Date: Thu, 29 May 2025 07:35:00 +0000
-Message-ID: <407817.c2918576019@nixpkgs.nixlore.dev>
-In-Reply-To: <407817@nixpkgs.nixlore.dev>
-References: <407817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Google Authenticator 2FA support over XRDP
+Date: Thu, 29 May 2025 12:40:22 +0000
+Message-ID: <407736.c2919274372@nixpkgs.nixlore.dev>
+In-Reply-To: <407736@nixpkgs.nixlore.dev>
+References: <407736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407817#issuecomment-2918576019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407736#issuecomment-2919274372
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #411994
+> The commit message doesn't follow the guidelines: https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
+
+I tried to change the commit message like the PR title but I think I cannot because it has been already merged.

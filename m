@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capa: init 9.2.1
-Date: Thu, 29 May 2025 20:41:26 +0000
-Message-ID: <411848.r2879555454@nixpkgs.nixlore.dev>
-In-Reply-To: <411848@nixpkgs.nixlore.dev>
-References: <411848@nixpkgs.nixlore.dev>
+Subject: Re: brave: `The SUID sandbox helper binary was found, but is not configured correctly.`
+Date: Thu, 29 May 2025 20:47:07 +0000
+Message-ID: <412023.c2920547221@nixpkgs.nixlore.dev>
+In-Reply-To: <412023@nixpkgs.nixlore.dev>
+References: <412023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411848#pullrequestreview-2879555454
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412023#issuecomment-2920547221
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This isn't a bug, setuid isn't a thing in the nix store. You _may_ be able to use `security.wrappers` to configure this.

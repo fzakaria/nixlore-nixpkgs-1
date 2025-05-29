@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lauti.tests: fix the eval
-Date: Thu, 29 May 2025 09:05:06 +0000
-Message-ID: <411823.c2918781778@nixpkgs.nixlore.dev>
-In-Reply-To: <411823@nixpkgs.nixlore.dev>
-References: <411823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.asdf-coordinates-schemas: 0.3.0 -> 0.4.0, python313Packages.asdf-transform-schemas: 0.5.0 -> 0.6.0
+Date: Thu, 29 May 2025 09:06:08 +0000
+Message-ID: <412012.c2918784225@nixpkgs.nixlore.dev>
+In-Reply-To: <412012@nixpkgs.nixlore.dev>
+References: <412012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411823#issuecomment-2918781778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412012#issuecomment-2918784225
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-411823-to-release-25.05 origin/release-25.05
-cd .worktree/backport-411823-to-release-25.05
-git switch --create backport-411823-to-release-25.05
-git cherry-pick -x 342c8ac9ec680ad50b1f2bb9b5922bd6872c72fe
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412012`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python312Packages.asdf
+- python312Packages.asdf-astropy
+- python312Packages.asdf-astropy.dist
+- python312Packages.asdf-coordinates-schemas
+- python312Packages.asdf-coordinates-schemas.dist
+- python312Packages.asdf-transform-schemas
+- python312Packages.asdf-transform-schemas.dist
+- python312Packages.asdf-wcs-schemas
+- python312Packages.asdf-wcs-schemas.dist
+- python312Packages.asdf.dist
+- python312Packages.gwcs
+- python312Packages.gwcs.dist
+- python313Packages.asdf
+- python313Packages.asdf-astropy
+- python313Packages.asdf-astropy.dist
+- python313Packages.asdf-coordinates-schemas
+- python313Packages.asdf-coordinates-schemas.dist
+- python313Packages.asdf-transform-schemas
+- python313Packages.asdf-transform-schemas.dist
+- python313Packages.asdf-wcs-schemas
+- python313Packages.asdf-wcs-schemas.dist
+- python313Packages.asdf.dist
+- python313Packages.gwcs
+- python313Packages.gwcs.dist

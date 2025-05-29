@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.AlienLibGumbo: fix build
-Date: Thu, 29 May 2025 08:20:35 +0000
-Message-ID: <411028.c2918677980@nixpkgs.nixlore.dev>
-In-Reply-To: <411028@nixpkgs.nixlore.dev>
-References: <411028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylamarzocco: 2.0.4 -> 2.0.7
+Date: Thu, 29 May 2025 09:38:34 +0000
+Message-ID: <410635.c2918859178@nixpkgs.nixlore.dev>
+In-Reply-To: <410635@nixpkgs.nixlore.dev>
+References: <410635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411028#issuecomment-2918677980
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410635#issuecomment-2918859178
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-411028-to-release-25.05 origin/release-25.05
-cd .worktree/backport-411028-to-release-25.05
-git switch --create backport-411028-to-release-25.05
-git cherry-pick -x ad08ee8ee2ae088cbb886ba823e0195ba7e36938
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 410635`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.lamarzocco
+- python312Packages.pylamarzocco
+- python312Packages.pylamarzocco.dist
+- python313Packages.pylamarzocco
+- python313Packages.pylamarzocco.dist

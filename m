@@ -1,48 +1,78 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] burpsuite: add updateScript, burpsuite: 2025.4.2 -> 2025.5.1
-Date: Thu, 29 May 2025 16:48:41 +0000
-Message-ID: <412127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] burpsuite: add updateScript
+Date: Thu, 29 May 2025 16:48:42 +0000
+Message-ID: <412127.patch.7f030992944f@nixpkgs.nixlore.dev>
+In-Reply-To: <412127@nixpkgs.nixlore.dev>
+References: <412127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412127/commits/7f030992944ff9bc51dc451bedc3a9ddb6d8f19d
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add an update script that automaticly feches the latest version of burpsuite from PortSwigger
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/burpsuite/package.nix |  2 ++
+ pkgs/by-name/bu/burpsuite/update.sh   | 39 +++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100755 pkgs/by-name/bu/burpsuite/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412127
-base-commit: c579bdd6d57b214c6b89c46b5b15e22b83ca7f9e
+diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
+index b3d2fea710aa..17d84183b9f6 100644
+--- a/pkgs/by-name/bu/burpsuite/package.nix
++++ b/pkgs/by-name/bu/burpsuite/package.nix
+@@ -91,6 +91,8 @@ buildFHSEnv {
+     cp -r ${desktopItem}/share/applications $out/share
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     inherit description;
+     longDescription = ''
+diff --git a/pkgs/by-name/bu/burpsuite/update.sh b/pkgs/by-name/bu/burpsuite/update.sh
+new file mode 100755
+index 000000000000..7d0214045c50
+--- /dev/null
++++ b/pkgs/by-name/bu/burpsuite/update.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq xxd gnused diffutils
++set -eu -o pipefail
++
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
++
++curl -s 'https://portswigger.net/burp/releases/data' |
++  jq -r '
++      [[
++        .ResultSet.Results[]
++        | select(
++            (.categories | sort) == (["Professional","Community"] | sort)
++            and .releaseChannels == ["Early Adopter"]
++          )
++      ][0].builds[]
++      | select(.ProductPlatform == "Jar")
++    ]' >latest.json
++
++version=$(jq -r '.[0].Version' latest.json)
++
++comm_hex=$(jq -r '.[] | select(.ProductId=="community") .Sha256Checksum' latest.json)
++pro_hex=$(jq -r '.[] | select(.ProductId=="pro") .Sha256Checksum' latest.json)
++
++comm_sri="sha256-$(printf %s "$comm_hex" | xxd -r -p | base64 -w0)"
++pro_sri="sha256-$(printf %s "$pro_hex" | xxd -r -p | base64 -w0)"
++
++sed -i \
++  -e "s|^\(\s*version = \)\"[^\"]*\";|\1\"$version\";|" \
++  -e "/productName = \"community\"/,/hash =/ {
++        s|sha256-[^\"]*|$comm_sri|
++     }" \
++  -e "/productName = \"pro\"/,/hash =/ {
++        s|sha256-[^\"]*|$pro_sri|
++     }" \
++  $SCRIPT_DIR/package.nix
++
++echo "burpsuite → $version"
++echo "  community: $comm_sri"
++echo "  pro      : $pro_sri"

@@ -1,19 +1,23 @@
-From: "kp-samuel-tam" <kp-samuel-tam@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Thu, 29 May 2025 16:49:54 +0000
-Message-ID: <404906.c2919990811@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] catspeak: init at 0.4.0
+Date: Thu, 29 May 2025 23:25:21 +0000
+Message-ID: <404932.c2920799699@nixpkgs.nixlore.dev>
+In-Reply-To: <404932@nixpkgs.nixlore.dev>
+References: <404932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2919990811
-X-GitHub-Login: kp-samuel-tam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404932#issuecomment-2920799699
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am looking at release notes at the moment, it seems that Linux doesn't have a stable release... so I will look at Darwin versions instead. So now `4.44.63` is only released as a beta here: https://slack.com/release-notes/mac-beta. And current stable is `4.44.60`: https://slack.com/release-notes/mac.
+Hello, is there any update on this? It's been nearly a week again.
 
-Looking at `4.44.60`, it was released as a beta on May 14, and later also as a stable on May 19. I guess if beta releases will become stable releases eventually, the package definition will be correct at some point. 😅
+To summarize: I've included all suggested changes (of 3 people), got one approval and one nack(?).
+As I got a pull request of another user upstream, I can confirm, I'm not the only person using this package.
 
-Then again, I think beta releases in nixpkgs should be marked as such and shouldn't be confused with stable. But if we really want that we can always make a `slack-beta`. :D
+I don't like having open pull requests and would be happy to get it merged.
+If you have any suggestions, just let me know.
+
+Have a great day!

@@ -1,15 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: 0.10.1 -> 0.10.3, xorgxrdp: 0.10.2 -> 0.10.4
-Date: Thu, 29 May 2025 17:32:32 +0000
-Message-ID: <409534.c2920097295@nixpkgs.nixlore.dev>
-In-Reply-To: <409534@nixpkgs.nixlore.dev>
-References: <409534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 668->678
+Date: Thu, 29 May 2025 18:01:37 +0000
+Message-ID: <409382.c2920166178@nixpkgs.nixlore.dev>
+In-Reply-To: <409382@nixpkgs.nixlore.dev>
+References: <409382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409534#issuecomment-2920097295
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409382#issuecomment-2920166178
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amadejkastelic  @chvp @lucasew @k900 @SuperSandro2000 FYI
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2403

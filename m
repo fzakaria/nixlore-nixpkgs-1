@@ -1,30 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.klevernote: add missing dependency
-Date: Thu, 29 May 2025 16:32:55 +0000
-Message-ID: <412117.c2919947354@nixpkgs.nixlore.dev>
-In-Reply-To: <412117@nixpkgs.nixlore.dev>
-References: <412117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] maintainers: donteatoreo remove expired keys, add matrix
+Date: Thu, 29 May 2025 16:33:18 +0000
+Message-ID: <412096.merged.1748536398@nixpkgs.nixlore.dev>
+In-Reply-To: <412096@nixpkgs.nixlore.dev>
+References: <412096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412117#issuecomment-2919947354
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412096
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412117`
-Commit: `dc3e29aa46cc18ee9ead71c66bfb7870f127af60`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kdePackages.klevernotes
-- kdePackages.klevernotes.debug
-- kdePackages.klevernotes.dev
-- kdePackages.klevernotes.devtools
+Merged into release-24.11 as 19ee5207caa18719652ab58420083a36cdc0b12e.

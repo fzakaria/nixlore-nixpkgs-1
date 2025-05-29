@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 136.0.7103.113-1 -> 137.0.7151.55-1
-Date: Thu, 29 May 2025 19:20:28 +0000
-Message-ID: <411927.merged.1748546428@nixpkgs.nixlore.dev>
-In-Reply-To: <411927@nixpkgs.nixlore.dev>
-References: <411927@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `linuxKernel.packages.linux_6_15.nvidia_x11_latest_open`
+Date: Thu, 29 May 2025 19:23:05 +0000
+Message-ID: <411829.c2920361328@nixpkgs.nixlore.dev>
+In-Reply-To: <411829@nixpkgs.nixlore.dev>
+References: <411829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411927
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411829#issuecomment-2920361328
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 24bbba3f96926e7e8a3b35a9ed8c93bdc5c76068.
+A new version of NVIDIA driver has been released. See: https://www.nvidia.com/en-us/drivers/details/245537/

@@ -1,17 +1,68 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.173 -> 2.178
-Date: Thu, 29 May 2025 06:41:31 +0000
-Message-ID: <411640.r2877262837@nixpkgs.nixlore.dev>
-In-Reply-To: <411640@nixpkgs.nixlore.dev>
-References: <411640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spsdk-pyocd: 0.3.1 -> 0.3.2
+Date: Thu, 29 May 2025 06:45:52 +0000
+Message-ID: <411961.c2918477511@nixpkgs.nixlore.dev>
+In-Reply-To: <411961@nixpkgs.nixlore.dev>
+References: <411961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411640#pullrequestreview-2877262837
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411961#issuecomment-2918477511
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411961`
+Commit: `ac687a5b3ec3c347bb710513f307fdc5018e1195`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.spsdk
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python312Packages.spsdk.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+- python313Packages.spsdk.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.spsdk
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python312Packages.spsdk.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+- python313Packages.spsdk.dist

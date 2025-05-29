@@ -1,96 +1,100 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ruff: reuse already built ruff binary
-Date: Thu, 29 May 2025 15:23:50 +0000
-Message-ID: <412112.patch.cf311adc9984@nixpkgs.nixlore.dev>
-In-Reply-To: <412112@nixpkgs.nixlore.dev>
-References: <412112@nixpkgs.nixlore.dev>
+Subject: nixos/borgmatic: postgres backup fails with `pg_dumpall: unrecognized option '--format`
+Date: Thu, 29 May 2025 15:25:47 +0000
+Message-ID: <412113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412112/commits/cf311adc9984df12064973ddb2ded771731cae5c
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412113
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maturin build system cannot see that we already build the ruff binary in nixpkgs.
-This leads to the ruff binary being rebuilt and placed inside of the resulting Python package.
-Every nixpkgs-review that passes through the `pkgs.ruff` package therefore builds `ruff` 3 times per architecture.
-Said binary was never even used due to the patching that already occurs in `find_ruff_bin`.
+### Nixpkgs version
 
-Especially with how time-consuming release builds can be in Rust, there is no reason to keep this package in this state.
+- Stable (25.05)
 
-master: `nix-build -A python3Packages.ruff` - `0.44s user 0.28s system 0% cpu 5:09.64 total`
-branch: `nix-build -A python3Packages.ruff` - `0.36s user 0.12s system 9% cpu 4.856 total`
+### Describe the bug
+
+The borgmatic NixOS module configures borgmatic to use `pg_dumpall` for `postgresql_databases` entries with `name == "all"`.
+
+This does not work when the `postgresql_databases` entry has `format` set.
+
+### Steps to reproduce
+
+Set up borgmatic like this:
+
+```nix
+services.borgmatic.settings.postgresql_databases = [
+  {
+    name = "all";
+
+    # dump each database to a separate file.
+    format = "custom";
+  }
+];
+```
+
+Run borgmatic.
+
+### Expected behaviour
+
+The database backup succeeds, with each database backed up to an individual file.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+May 29 01:02:22 db sudo[4375]:     root : PWD=/ ; USER=postgres ; COMMAND=/nix/store/jv81ci303qlq69qvqzlh7810m1mpjx0c-postgresql-15.13/bin/pg_dumpall --no-password --clean --if-exists --username postgres --format custom postgres
+May 29 01:02:23 db borgmatic[4333]: ERROR /nix/store/jv81ci303qlq69qvqzlh7810m1mpjx0c-postgresql-15.13/bin/pg_dumpall: unrecognized option '--format'
+May 29 01:02:23 db borgmatic[4333]: ERROR pg_dumpall: hint: Try "pg_dumpall --help" for more information.
+```
+
+### Additional context
+
+Looking at [the upstream code][]:
+
+- if the database name is `all` and `format` is not set, `pg_dumpall` is used
+- if the database name is `all` and `format` is set, `pg_dump` is used (looping over the full list of databases) 
+- otherwise `pg_dump` is used on a single database
+
+The NixOS module is incorrectly setting `pg_dump_command` to `pg_dumpall` in the second case.
+
+[the upstream code]: https://github.com/borgmatic-collective/borgmatic/blob/8e8d9e62673edd868e033a00a20ea44cf93706ff/borgmatic/hooks/data_source/postgresql.py#L79-L80
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.83, NixOS, 25.05 (Warbler), 25.05.20250522.55d1f92`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/2g8wdl6qgkpk9dhj9rir7zkf9nxnjqzw-source`
+
+### Notify maintainers
+
+
+
 ---
- .../python-modules/ruff/default.nix           | 46 ++++++++++++-------
- 1 file changed, 29 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ruff/default.nix b/pkgs/development/python-modules/ruff/default.nix
-index 8155727dc221..edd44682d7f7 100644
---- a/pkgs/development/python-modules/ruff/default.nix
-+++ b/pkgs/development/python-modules/ruff/default.nix
-@@ -1,8 +1,8 @@
- {
-   buildPythonPackage,
-+  hatchling,
-+  lib,
-   ruff,
--  rustPlatform,
--  installShellFiles,
- }:
- 
- buildPythonPackage {
-@@ -10,26 +10,38 @@ buildPythonPackage {
-     pname
-     version
-     src
--    cargoDeps
--    postInstall
-     meta
-     ;
-+  pyproject = true;
- 
--  # Do not rely on path lookup at runtime to find the ruff binary
--  postPatch = ''
--    substituteInPlace python/ruff/__main__.py \
--      --replace-fail \
--        'ruff_exe = "ruff" + sysconfig.get_config_var("EXE")' \
--        'return "${placeholder "out"}/bin/ruff"'
--  '';
-+  build-system = [ hatchling ];
- 
--  pyproject = true;
-+  postPatch =
-+    # Do not rely on path lookup at runtime to find the ruff binary.
-+    # Use the propagated binary instead.
-+    ''
-+      substituteInPlace python/ruff/__main__.py \
-+        --replace-fail \
-+          'ruff_exe = "ruff" + sysconfig.get_config_var("EXE")' \
-+          'return "${lib.getExe ruff}"'
-+    ''
-+    # Sidestep the maturin build system in favour of reusing the binary already built by nixpkgs,
-+    # to avoid rebuilding the ruff binary for every active python package set.
-+    + ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail 'requires = ["maturin>=1.0,<2.0"]' 'requires = ["hatchling"]' \
-+        --replace-fail 'build-backend = "maturin"' 'build-backend = "hatchling.build"'
- 
--  nativeBuildInputs = [
--    installShellFiles
--    rustPlatform.cargoSetupHook
--    rustPlatform.maturinBuildHook
--  ];
-+      cat >> pyproject.toml <<EOF
-+      [tool.hatch.build]
-+      packages = ['python/ruff']
-+
-+      EOF
-+    '';
-+
-+  postInstall = ''
-+    mkdir -p $out/bin && ln -s ${lib.getExe ruff} $out/bin/ruff
-+  '';
- 
-   pythonImportsCheck = [ "ruff" ];
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412113

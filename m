@@ -1,17 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] librewolf-unwrapped: 138.0.4-1 -> 139.0-1, adopt
-Date: Thu, 29 May 2025 21:33:54 +0000
-Message-ID: <411920.r2879666623@nixpkgs.nixlore.dev>
-In-Reply-To: <411920@nixpkgs.nixlore.dev>
-References: <411920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtg-tools: 3.12.1 -> 3.13
+Date: Thu, 29 May 2025 21:38:25 +0000
+Message-ID: <411936.c2920647444@nixpkgs.nixlore.dev>
+In-Reply-To: <411936@nixpkgs.nixlore.dev>
+References: <411936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411920#pullrequestreview-2879666623
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411936#issuecomment-2920647444
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DominicWrege <DominicWrege@users.noreply.github.com>
+Supersed by #412178.

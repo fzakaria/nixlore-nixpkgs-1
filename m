@@ -1,21 +1,23 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Thu, 29 May 2025 19:37:34 +0000
-Message-ID: <411803.r2879411516@nixpkgs.nixlore.dev>
-In-Reply-To: <411803@nixpkgs.nixlore.dev>
-References: <411803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Emscripten: node_modules fix, cache location fix.
+Date: Thu, 29 May 2025 19:39:07 +0000
+Message-ID: <411979.rc2114629487@nixpkgs.nixlore.dev>
+In-Reply-To: <411979.r2879414881@nixpkgs.nixlore.dev>
+References: <411979@nixpkgs.nixlore.dev> <411979.r2879414881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#pullrequestreview-2879411516
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411979#discussion_r2114629487
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/emscripten/locate_cache.sh b/pkgs/development/compilers/emscripten/locate_cache.sh
+> @@ -0,0 +1,6 @@
+> +if [ -z "${EM_CACHE}" ]
+> +then
+> +  export EM_CACHE="/tmp/$(basename $(realpath $(dirname $(which emcc))/..))_cache"
+> +  cp -r $(dirname $(which emcc))/../share/emscripten/cache $EM_CACHE
+> +  chmod +rwX -R $EM_CACHE
 
-Given that the version is pretty easily modifiable with `jq`, and it only has to be done in a single place, I think this is pretty stable to keep, we probably do not have to modify it at all in subsequent releases.
-
-It does suck that upstream isn't willing to track their versions properly in the JSON file, since it seems like a fairly trivial thing to ensure upon release. But I digress.
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+Per @Technius need to diagnose if these two lines can be removed with the patches from #411251 now merged.

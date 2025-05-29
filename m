@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.7.4 -> 5.7.6
-Date: Wed, 28 May 2025 15:20:13 +0000
-Message-ID: <379197.c2916739798@nixpkgs.nixlore.dev>
-In-Reply-To: <379197@nixpkgs.nixlore.dev>
-References: <379197@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk: pyopenssl >= 24.3.0 not supported
+Date: Thu, 29 May 2025 13:48:55 +0000
+Message-ID: <379291.c2919469032@nixpkgs.nixlore.dev>
+In-Reply-To: <379291@nixpkgs.nixlore.dev>
+References: <379291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379197#issuecomment-2916739798
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2919469032
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+@iAmMrinal0 @marcusramberg @pradyuman @stephenmw @zimbatm Problem ist still present, can you overwrite the problematic pyopenssl anyhow for 25.05 as fix please?  Similar to https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/by-name/pd/pdm/package.nix#L12

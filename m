@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-genai: 1.16.1 -> 1.17.0
-Date: Thu, 29 May 2025 13:12:01 +0000
-Message-ID: <412078.patch.6c0caf2b3041@nixpkgs.nixlore.dev>
-In-Reply-To: <412078@nixpkgs.nixlore.dev>
-References: <412078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Thu, 29 May 2025 13:13:09 +0000
+Message-ID: <412068.c2919355709@nixpkgs.nixlore.dev>
+In-Reply-To: <412068@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412078/commits/6c0caf2b3041367daebd92b1d1b5b340dad87161
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#issuecomment-2919355709
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-genai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sometimes we have to modify a commit, for conflict resolution. This is bad, it'll block the PR, as commiters have the permission to "block" the PR by "requesting changes". nixpkgs-ci in the sense is also a commiter.
 
-diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
-index 634683d16678..31d72928d775 100644
---- a/pkgs/development/python-modules/google-genai/default.nix
-+++ b/pkgs/development/python-modules/google-genai/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-genai";
--  version = "1.16.1";
-+  version = "1.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-genai";
-     tag = "v${version}";
--    hash = "sha256-P37dGIfpr02aO7N6Y3jGWXTjwz8IZPuZQYG0uJqeek4=";
-+    hash = "sha256-ks8MU+Sg6TM57QiNmZD6rTGF8Di32mKtHFTF1pCTouQ=";
-   };
- 
-   build-system = [
+Well, that's exactly the intention. To block it **temporarily**. Every committer can **dismiss** such a "requesting changes" review, a link to the docs on how to do that is even included in the comment.
+
+So it's basically a mandatory checkbox you have to check off: "Yes, I did go through the diff, all good".

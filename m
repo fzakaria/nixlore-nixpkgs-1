@@ -1,15 +1,19 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.2.12 -> 2.3.3
-Date: Thu, 29 May 2025 05:19:09 +0000
-Message-ID: <410717.closed.1748495949@nixpkgs.nixlore.dev>
-In-Reply-To: <410717@nixpkgs.nixlore.dev>
-References: <410717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espup: 0.15.0 -> 0.15.1
+Date: Thu, 29 May 2025 08:11:57 +0000
+Message-ID: <410643.r2877470565@nixpkgs.nixlore.dev>
+In-Reply-To: <410643@nixpkgs.nixlore.dev>
+References: <410643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410717
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410643#pullrequestreview-2877470565
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+still works
+
+Reviewed-by: knightpp <knightpp@users.noreply.github.com>

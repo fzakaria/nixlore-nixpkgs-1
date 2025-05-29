@@ -1,17 +1,15 @@
-From: "RohanHart" <RohanHart@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2024.8.5191 -> 2025.0.5296
-Date: Thu, 29 May 2025 23:01:20 +0000
-Message-ID: <411943.c2920769944@nixpkgs.nixlore.dev>
-In-Reply-To: <411943@nixpkgs.nixlore.dev>
-References: <411943@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `linuxKernel.packages.linux_6_15.nvidia_x11_latest_open`
+Date: Thu, 29 May 2025 23:02:38 +0000
+Message-ID: <411829.c2920771682@nixpkgs.nixlore.dev>
+In-Reply-To: <411829@nixpkgs.nixlore.dev>
+References: <411829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411943#issuecomment-2920769944
-X-GitHub-Login: RohanHart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411829#issuecomment-2920771682
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you let us know how you have been aware of that new update?
-
-Went to install on a new machine and got a failure. Traced it back to the `deb` we were using no longer being hosted, returning a `403` instead. Guess that means this will randomly break in the future if AWS aren't going to keep old versions around in their  `apt` repository.
+Closed by https://github.com/NixOS/nixpkgs/pull/412157

@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.reolink-aio: 0.13.3 -> 0.13.4
-Date: Thu, 29 May 2025 09:07:34 +0000
-Message-ID: <412020.patch.ae870488b960@nixpkgs.nixlore.dev>
-In-Reply-To: <412020@nixpkgs.nixlore.dev>
-References: <412020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vivaldi: 7.3.3635.12 -> 7.4.3684.38
+Date: Thu, 29 May 2025 09:08:24 +0000
+Message-ID: <412021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412020/commits/ae870488b9605682448b5330cc8d472b115d129b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.13.3...refs/tags/0.13.4
+Bot-based backport to `release-24.11`, triggered by a label in #409227.
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.13.4
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index bc9da18d8115..5ae40b5523f1 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.13.3";
-+  version = "0.13.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = version;
--    hash = "sha256-VOVVUDcjSn8BkXEIRJKHiPkDoFE+4w2iI/uNkY7I8Yg=";
-+    hash = "sha256-/r7aMZqX7JxvG/3FVXLABPP9zDOWhEmWaxzgIsb5SAk=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/412021
+base-commit: 63d0b8ab7df06ee41f414684b02e740297f9949c

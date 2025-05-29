@@ -1,147 +1,269 @@
 From: "Tobias M" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kddockwidgets: move to by-name
-Date: Thu, 29 May 2025 16:41:08 +0000
-Message-ID: <412125.patch.b15b952554a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] hotspot: move to by-name
+Date: Thu, 29 May 2025 16:41:09 +0000
+Message-ID: <412125.patch.0ed8766367c1@nixpkgs.nixlore.dev>
 In-Reply-To: <412125@nixpkgs.nixlore.dev>
 References: <412125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412125/commits/b15b952554a0311909622831d45044ff6b1f3f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412125/commits/0ed8766367c1b2da3b9444174d6ba7e9bf304d98
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kd/kddockwidgets/package.nix     | 50 +++++++++++++++++++
- .../libraries/kddockwidgets/default.nix       | 50 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 50 insertions(+), 52 deletions(-)
- create mode 100644 pkgs/by-name/kd/kddockwidgets/package.nix
- delete mode 100644 pkgs/development/libraries/kddockwidgets/default.nix
+ pkgs/by-name/ho/hotspot/package.nix           | 111 ++++++++++++++++++
+ .../tools/analysis/hotspot/default.nix        | 111 ------------------
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 111 insertions(+), 113 deletions(-)
+ create mode 100644 pkgs/by-name/ho/hotspot/package.nix
+ delete mode 100644 pkgs/development/tools/analysis/hotspot/default.nix
 
-diff --git a/pkgs/by-name/kd/kddockwidgets/package.nix b/pkgs/by-name/kd/kddockwidgets/package.nix
+diff --git a/pkgs/by-name/ho/hotspot/package.nix b/pkgs/by-name/ho/hotspot/package.nix
 new file mode 100644
-index 000000000000..6b3afa39ad12
+index 000000000000..cf6c26885172
 --- /dev/null
-+++ b/pkgs/by-name/kd/kddockwidgets/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/ho/hotspot/package.nix
+@@ -0,0 +1,111 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  binutils,
 +  cmake,
++  patchelfUnstable,
++  elfutils,
++  fetchFromGitHub,
++  fetchpatch,
++  kddockwidgets,
++  kdePackages,
++  libelf,
++  linuxPackages,
 +  qt6,
-+  spdlog,
-+  fmt,
-+  nlohmann_json,
++  rustc-demangle,
++  zstd,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "KDDockWidgets";
-+  version = "2.2.5";
++  pname = "hotspot";
++  version = "1.5.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "KDAB";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-4xaTfNwfAIQox2YcusEZJt5f9/Kld+zveFEiIVw5dRc=";
++    repo = "hotspot";
++    tag = "v${version}";
++    hash = "sha256-O2wp19scyHIwIY2AzKmPmorGXDH249/OhSg+KtzOYhI=";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    spdlog
-+    fmt
-+    nlohmann_json
-+  ];
-+  propagatedBuildInputs = with qt6; [
-+    qtbase
-+    qtdeclarative
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    # stable patchelf corrupts the binary
++    patchelfUnstable
++    qt6.wrapQtAppsHook
 +  ];
 +
-+  cmakeFlags = [ (lib.strings.cmakeBool "KDDockWidgets_QT6" true) ];
++  patches = [
++    # Fix build issue with Qt 6.9, can be removed in next release
++    (fetchpatch {
++      url = "https://github.com/KDAB/hotspot/pull/694/commits/5ef04c1dd60846b0d1746132e7e63289ee25f259.patch";
++      hash = "sha256-WYMM1/CY05fztSiRNZQ2Q16n5erjY+AE6gSQgSlb3HA=";
++    })
++  ];
 +
-+  dontWrapQtApps = true;
++  cmakeFlags = [ (lib.strings.cmakeBool "QT6_BUILD" true) ];
++
++  buildInputs =
++    [
++      (elfutils.override { enableDebuginfod = true; }) # perfparser needs to find debuginfod.h
++      kddockwidgets
++      libelf
++      qt6.qtbase
++      qt6.qtsvg
++      rustc-demangle
++      zstd
++    ]
++    ++ (with kdePackages; [
++      kconfig
++      kconfigwidgets
++      kgraphviewer
++      ki18n
++      kio
++      kitemmodels
++      kitemviews
++      konsole
++      kparts
++      kwindowsystem
++      qcustomplot
++      syntax-highlighting
++      threadweaver
++    ]);
++
++  qtWrapperArgs = [
++    "--suffix PATH : ${
++      lib.makeBinPath [
++        linuxPackages.perf
++        binutils
++      ]
++    }"
++  ];
++
++  preFixup = ''
++    patchelf \
++      --add-rpath ${lib.makeLibraryPath [ rustc-demangle ]} \
++      --add-needed librustc_demangle.so \
++      $out/libexec/hotspot-perfparser
++  '';
 +
 +  meta = with lib; {
-+    description = "KDAB's Dock Widget Framework for Qt";
-+    homepage = "https://www.kdab.com/development-resources/qt-tools/kddockwidgets";
++    description = "GUI for Linux perf";
++    mainProgram = "hotspot";
++    longDescription = ''
++      hotspot is a GUI replacement for `perf report`.
++      It takes a perf.data file, parses and evaluates its contents and
++      then displays the result in a graphical way.
++    '';
++    homepage = "https://github.com/KDAB/hotspot";
++    changelog = "https://github.com/KDAB/hotspot/releases/tag/v${version}";
 +    license = with licenses; [
 +      gpl2Only
 +      gpl3Only
 +    ];
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [
-+      _1000teslas
++      nh2
 +      tmarkus
 +    ];
 +  };
 +}
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
+diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
 deleted file mode 100644
-index 6b3afa39ad12..000000000000
---- a/pkgs/development/libraries/kddockwidgets/default.nix
+index cf6c26885172..000000000000
+--- a/pkgs/development/tools/analysis/hotspot/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,111 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  binutils,
 -  cmake,
+-  patchelfUnstable,
+-  elfutils,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  kddockwidgets,
+-  kdePackages,
+-  libelf,
+-  linuxPackages,
 -  qt6,
--  spdlog,
--  fmt,
--  nlohmann_json,
+-  rustc-demangle,
+-  zstd,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "KDDockWidgets";
--  version = "2.2.5";
+-  pname = "hotspot";
+-  version = "1.5.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "KDAB";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-4xaTfNwfAIQox2YcusEZJt5f9/Kld+zveFEiIVw5dRc=";
+-    repo = "hotspot";
+-    tag = "v${version}";
+-    hash = "sha256-O2wp19scyHIwIY2AzKmPmorGXDH249/OhSg+KtzOYhI=";
+-    fetchSubmodules = true;
 -  };
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [
--    spdlog
--    fmt
--    nlohmann_json
--  ];
--  propagatedBuildInputs = with qt6; [
--    qtbase
--    qtdeclarative
+-  nativeBuildInputs = [
+-    cmake
+-    kdePackages.extra-cmake-modules
+-    # stable patchelf corrupts the binary
+-    patchelfUnstable
+-    qt6.wrapQtAppsHook
 -  ];
 -
--  cmakeFlags = [ (lib.strings.cmakeBool "KDDockWidgets_QT6" true) ];
+-  patches = [
+-    # Fix build issue with Qt 6.9, can be removed in next release
+-    (fetchpatch {
+-      url = "https://github.com/KDAB/hotspot/pull/694/commits/5ef04c1dd60846b0d1746132e7e63289ee25f259.patch";
+-      hash = "sha256-WYMM1/CY05fztSiRNZQ2Q16n5erjY+AE6gSQgSlb3HA=";
+-    })
+-  ];
 -
--  dontWrapQtApps = true;
+-  cmakeFlags = [ (lib.strings.cmakeBool "QT6_BUILD" true) ];
+-
+-  buildInputs =
+-    [
+-      (elfutils.override { enableDebuginfod = true; }) # perfparser needs to find debuginfod.h
+-      kddockwidgets
+-      libelf
+-      qt6.qtbase
+-      qt6.qtsvg
+-      rustc-demangle
+-      zstd
+-    ]
+-    ++ (with kdePackages; [
+-      kconfig
+-      kconfigwidgets
+-      kgraphviewer
+-      ki18n
+-      kio
+-      kitemmodels
+-      kitemviews
+-      konsole
+-      kparts
+-      kwindowsystem
+-      qcustomplot
+-      syntax-highlighting
+-      threadweaver
+-    ]);
+-
+-  qtWrapperArgs = [
+-    "--suffix PATH : ${
+-      lib.makeBinPath [
+-        linuxPackages.perf
+-        binutils
+-      ]
+-    }"
+-  ];
+-
+-  preFixup = ''
+-    patchelf \
+-      --add-rpath ${lib.makeLibraryPath [ rustc-demangle ]} \
+-      --add-needed librustc_demangle.so \
+-      $out/libexec/hotspot-perfparser
+-  '';
 -
 -  meta = with lib; {
--    description = "KDAB's Dock Widget Framework for Qt";
--    homepage = "https://www.kdab.com/development-resources/qt-tools/kddockwidgets";
+-    description = "GUI for Linux perf";
+-    mainProgram = "hotspot";
+-    longDescription = ''
+-      hotspot is a GUI replacement for `perf report`.
+-      It takes a perf.data file, parses and evaluates its contents and
+-      then displays the result in a graphical way.
+-    '';
+-    homepage = "https://github.com/KDAB/hotspot";
+-    changelog = "https://github.com/KDAB/hotspot/releases/tag/v${version}";
 -    license = with licenses; [
 -      gpl2Only
 -      gpl3Only
 -    ];
+-    platforms = platforms.linux;
 -    maintainers = with maintainers; [
--      _1000teslas
+-      nh2
 -      tmarkus
 -    ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0383e111034..38ba7bc76d1e 100644
+index 38ba7bc76d1e..270ba852460d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8602,8 +8602,6 @@ with pkgs;
+@@ -3312,8 +3312,6 @@ with pkgs;
  
-   json2yaml = haskell.lib.compose.justStaticExecutables haskellPackages.json2yaml;
+   hotdoc = python3Packages.callPackage ../development/tools/hotdoc { };
  
--  kddockwidgets = callPackage ../development/libraries/kddockwidgets { };
+-  hotspot = callPackage ../development/tools/analysis/hotspot { };
 -
-   keybinder = callPackage ../development/libraries/keybinder {
-     automake = automake111x;
-     lua = lua5_1;
+   hpccm = with python3Packages; toPythonApplication hpccm;
+ 
+   hqplayer-desktop = qt6Packages.callPackage ../applications/audio/hqplayer-desktop { };

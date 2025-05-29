@@ -1,48 +1,71 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome: remove dependency to stdenv
-Date: Thu, 29 May 2025 18:48:14 +0000
-Message-ID: <412150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: remove dependency to stdenv
+Date: Thu, 29 May 2025 18:48:15 +0000
+Message-ID: <412150.patch.4cf6edd8befc@nixpkgs.nixlore.dev>
+In-Reply-To: <412150@nixpkgs.nixlore.dev>
+References: <412150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412150/commits/4cf6edd8befccfbcff96168531c49f9b87028a28
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to pull the entire stdenv, we just need couple of tools from bintools.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ pkgs/by-name/go/google-chrome/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412150
-base-commit: eaf31a9636fbefac2b513eddc6c482064da0d2e3
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index e14866776f08..eb061b7902c4 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -3,8 +3,8 @@
+   lib,
+   makeWrapper,
+   patchelf,
+-  stdenv,
+   stdenvNoCC,
++  bintools,
+ 
+   # Linked dynamic libraries.
+   alsa-lib,
+@@ -169,7 +169,7 @@ let
+       qt6.qtwayland
+     ];
+ 
+-  linux = stdenv.mkDerivation (finalAttrs: {
++  linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+     version = "137.0.7151.55";
+ 
+@@ -199,7 +199,7 @@ let
+ 
+     unpackPhase = ''
+       runHook preUnpack
+-      ar x $src
++      ${lib.getExe' bintools "ar"} x $src
+       tar xf data.tar.xz
+       runHook postUnpack
+     '';
+@@ -267,7 +267,7 @@ let
+ 
+       for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
+         patchelf --set-rpath $rpath $elf
+-        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
++        patchelf --set-interpreter ${bintools.dynamicLinker} $elf
+       done
+ 
+       runHook postInstall
+@@ -327,4 +327,9 @@ let
+     mainProgram = "google-chrome-stable";
+   };
+ in
+-if stdenvNoCC.hostPlatform.isDarwin then darwin else linux
++if stdenvNoCC.hostPlatform.isDarwin then
++  darwin
++else if stdenvNoCC.hostPlatform.isLinux then
++  linux
++else
++  throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}"

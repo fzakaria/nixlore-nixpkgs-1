@@ -1,41 +1,52 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucenepp: unpin boost
-Date: Thu, 29 May 2025 12:18:57 +0000
-Message-ID: <412062.patch.c874cc3f75c8@nixpkgs.nixlore.dev>
-In-Reply-To: <412062@nixpkgs.nixlore.dev>
-References: <412062@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/go-away
+Date: Thu, 29 May 2025 12:19:18 +0000
+Message-ID: <412063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412062/commits/c874cc3f75c851c9e925cdff50b54905efb02d9f
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412063
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build with boost 1.87 has fixed in https://github.com/NixOS/nixpkgs/pull/376024
----
- pkgs/by-name/lu/lucenepp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/lu/lucenepp/package.nix b/pkgs/by-name/lu/lucenepp/package.nix
-index c2cf950e4750..84c2dd1585e3 100644
---- a/pkgs/by-name/lu/lucenepp/package.nix
-+++ b/pkgs/by-name/lu/lucenepp/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   cmake,
--  boost186,
-+  boost,
-   gtest,
-   zlib,
- }:
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
--    boost186
-+    boost
-     gtest
-     zlib
-   ];
+- Unstable (25.11)
+
+### Describe the proposed module
+
+Module for [`go-away`](https://git.gammaspectra.live/git/go-away), a self-hosted abuse detection and rule enforcement against low-effort mass AI scraping and bots, similar to Anubis.
+
+`go-away` is already packaged in Nixpkgs:
+
+https://search.nixos.org/packages?channel=25.05&show=go-away&query=go-away
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412063

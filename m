@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uvwasi: init at 0.0.21
-Date: Thu, 29 May 2025 14:23:57 +0000
-Message-ID: <406004.c2919570733@nixpkgs.nixlore.dev>
-In-Reply-To: <406004@nixpkgs.nixlore.dev>
-References: <406004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
+Date: Thu, 29 May 2025 17:10:10 +0000
+Message-ID: <405918.c2920039332@nixpkgs.nixlore.dev>
+In-Reply-To: <405918@nixpkgs.nixlore.dev>
+References: <405918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406004#issuecomment-2919570733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-2920039332
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412092
+Updated base to latest nixpkgs-unstable

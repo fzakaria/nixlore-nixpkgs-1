@@ -1,15 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "teekuningas" <teekuningas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Mount /sysroot/run with rbind
-Date: Thu, 29 May 2025 11:52:37 +0000
-Message-ID: <411514.c2919171324@nixpkgs.nixlore.dev>
-In-Reply-To: <411514@nixpkgs.nixlore.dev>
-References: <411514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
+Date: Thu, 29 May 2025 12:00:53 +0000
+Message-ID: <411459.c2919188473@nixpkgs.nixlore.dev>
+In-Reply-To: <411459@nixpkgs.nixlore.dev>
+References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411514#issuecomment-2919171324
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#issuecomment-2919188473
+X-GitHub-Login: teekuningas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this the same as https://github.com/NixOS/nixpkgs/pull/405687#event-17864911645
+Will the following
+```
+(python312.withPackages (ps: with ps; [ llm llm-ollama ]))
+```
+still work fine if needed? Thanks for all the plugin updates!

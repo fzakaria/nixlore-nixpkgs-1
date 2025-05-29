@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render50: init at 9.2.7
-Date: Thu, 29 May 2025 17:05:27 +0000
-Message-ID: <411292.rc2114384892@nixpkgs.nixlore.dev>
-In-Reply-To: <411292.rc2114362053@nixpkgs.nixlore.dev>
-References: <411292@nixpkgs.nixlore.dev> <411292.rc2114362053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: strip weak C++ symbols in parallel
+Date: Thu, 29 May 2025 17:26:05 +0000
+Message-ID: <411299.rc2114422890@nixpkgs.nixlore.dev>
+In-Reply-To: <411299.patch.f398f4689046@nixpkgs.nixlore.dev>
+References: <411299@nixpkgs.nixlore.dev> <411299.patch.f398f4689046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#discussion_r2114384892
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411299#discussion_r2114422890
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/render50/package.nix b/pkgs/by-name/re/render50/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
+> @@ -44,15 +44,16 @@ self: super: {
 > [...]
-> +    pypdf
-> +    requests
-> +    six
-> +    termcolor
-> +    weasyprint
-> +  ];
-> +
-> +  nativeCheckInputs = [ versionCheckHook ];
+> +        printf "Stripping weak C++ symbols from %s\n" "$stub"
+>          llvm-readtapi --filetype=tbd-v5 "$stub" \
+> -        | jq '
+> +        | jq "
+>            (.main_library, .libraries[]?).exported_symbols[]?.data.weak[]? |=
+> -            select(startswith("__Z") | not)
+> -        ' > $stub~
+> +          select(startswith(\"__Z\") | not)
 
-No, I'll add a comment.
+nit: indentation here is intentional (it is the RHS of the `|=` operator).

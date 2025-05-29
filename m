@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slackdump: 3.1.1 -> 3.1.3
-Date: Thu, 29 May 2025 10:23:55 +0000
-Message-ID: <412038.patch.c91890b6176c@nixpkgs.nixlore.dev>
-In-Reply-To: <412038@nixpkgs.nixlore.dev>
-References: <412038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: drop
+Date: Thu, 29 May 2025 10:24:29 +0000
+Message-ID: <412025.merged.1748514269@nixpkgs.nixlore.dev>
+In-Reply-To: <412025@nixpkgs.nixlore.dev>
+References: <412025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412038/commits/c91890b6176c49c266bc572714209cdc3f69fe51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412025
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slackdump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
-index 7e951c177f4d..4edf9e05cda1 100644
---- a/pkgs/by-name/sl/slackdump/package.nix
-+++ b/pkgs/by-name/sl/slackdump/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "slackdump";
--  version = "3.1.1";
-+  version = "3.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "rusq";
-     repo = "slackdump";
-     tag = "v${version}";
--    hash = "sha256-DBIBOHoQIUp2WXj50w2ixhB9W8qBzdrBmNCKSuAJMGk=";
-+    hash = "sha256-Ophs/HLdjwVPn8Q6Jng2F/GKp+Dmy8ULxGJm9L7IQXI=";
-   };
- 
-   nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.IOKitTools;
-@@ -32,7 +32,7 @@ buildGoModule rec {
-       "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-     ];
- 
--  vendorHash = "sha256-TEeYHT2jvU0ioMb3h/xjUg1fISsi5oHY5xKEcHwhC0Y=";
-+  vendorHash = "sha256-iT5hCLOSWuquNsaSe3Wra6LsJeRF4NvI3+NXYkPoLEI=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+Merged into master as b893a5f61d46b2ba0ae7f52f15bea300f7926eab.

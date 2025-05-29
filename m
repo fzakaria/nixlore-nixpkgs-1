@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Google Authenticator 2FA support over XRDP
-Date: Thu, 29 May 2025 12:40:22 +0000
-Message-ID: <407736.c2919274372@nixpkgs.nixlore.dev>
-In-Reply-To: <407736@nixpkgs.nixlore.dev>
-References: <407736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.tornado: 6.4.2 -> 6.5.1
+Date: Thu, 29 May 2025 14:57:34 +0000
+Message-ID: <407877.closed.1748530654@nixpkgs.nixlore.dev>
+In-Reply-To: <407877@nixpkgs.nixlore.dev>
+References: <407877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407736#issuecomment-2919274372
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message doesn't follow the guidelines: https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
-
-I tried to change the commit message like the PR title but I think I cannot because it has been already merged.
+Closed without merging.

@@ -1,42 +1,91 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyopenssl: 25.0.0 -> 25.1.0
-Date: Thu, 29 May 2025 17:25:41 +0000
-Message-ID: <412136.patch.c2c247d4f448@nixpkgs.nixlore.dev>
-In-Reply-To: <412136@nixpkgs.nixlore.dev>
-References: <412136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-triage: 1.23.1 -> 1.44.5
+Date: Thu, 29 May 2025 17:26:50 +0000
+Message-ID: <412133.c2920082475@nixpkgs.nixlore.dev>
+In-Reply-To: <412133@nixpkgs.nixlore.dev>
+References: <412133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412136/commits/c2c247d4f448c29227fefd1984ef9dbbb0543889
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412133#issuecomment-2920082475
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyca/pyopenssl/compare/refs/tags/25.0.0...refs/tags/25.1.0
+## `nixpkgs-review` result for [#412133](https://github.com/NixOS/nixpkgs/pull/412133)
 
-Changelog: https://github.com/pyca/pyopenssl/blob/25.1.0/CHANGELOG.rst
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412133`
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/15329510585
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-412133-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/yxq1g2hk8pjq8bwq0hrfr1sdlz0z120w-gitlab-triage-1.44.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-412133-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/wq5msr7njyyx2zcfrfszcww83lkd52hr-gitlab-triage-1.44.5
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-412133-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/8wr4z37xiq51n51bjk26i9b335fvzrjl-gitlab-triage-1.44.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-412133-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/zinsir3z8mjjafkbm9rcf1ayvb5k9w3g-gitlab-triage-1.44.5
+```
 ---
- pkgs/development/python-modules/pyopenssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux` (sandbox = true)
 
-diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
-index f70aef65ec33..b6b36e82b520 100644
---- a/pkgs/development/python-modules/pyopenssl/default.nix
-+++ b/pkgs/development/python-modules/pyopenssl/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyopenssl";
--  version = "25.0.0";
-+  version = "25.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "pyopenssl";
-     tag = version;
--    hash = "sha256-CQHLEtNb2jX7WNAYlmv5EIgepetMl81Xl3AJuRqOHow=";
-+    hash = "sha256-QF511MVyjfddmkTd2H7RNJeoWs+e0me4i55YGP4t910=";
-   };
- 
-   outputs = [
+  :white_check_mark: 1 package built:
+
+- gitlab-triage
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitlab-triage
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitlab-triage
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitlab-triage

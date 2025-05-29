@@ -1,44 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 1.4.3 -> 1.4.4
-Date: Thu, 29 May 2025 09:16:50 +0000
-Message-ID: <412024.patch.846b2babe7db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] pipewire: 1.4.3 -> 1.4.4
+Date: Thu, 29 May 2025 09:18:07 +0000
+Message-ID: <412024.merged.1748510287@nixpkgs.nixlore.dev>
 In-Reply-To: <412024@nixpkgs.nixlore.dev>
 References: <412024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412024/commits/846b2babe7db8642585366d26b7240d179ae267b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412024
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.4.3...1.4.4
-
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.4.4
-(cherry picked from commit 964792e46c76b09666cadba8b293d3c561d16914)
----
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 68a2bd829df4..7b582819b565 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -82,7 +82,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipewire";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   outputs = [
-     "out"
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-0gvtWhfR0mMqaQ/VWivXWoGHJ4cq+iUPo7xPTaiE2Tw=";
-+    sha256 = "sha256-ullr00XbYrjwAAkQ6tWRayoS3aFuQsbDpSv06pgBDSA=";
-   };
- 
-   patches = [
+Merged into staging-25.05 as 8b32a2d4ed8ac2a4ccccfb082bb0d74de5c8d760.

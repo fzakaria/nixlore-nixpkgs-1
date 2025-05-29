@@ -1,19 +1,15 @@
-From: "cadkin" <cadkin@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
-Date: Thu, 29 May 2025 01:02:11 +0000
-Message-ID: <405793.c2917943781@nixpkgs.nixlore.dev>
-In-Reply-To: <405793@nixpkgs.nixlore.dev>
-References: <405793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uvwasi: init at 0.0.21
+Date: Thu, 29 May 2025 08:30:05 +0000
+Message-ID: <406004.c2918699613@nixpkgs.nixlore.dev>
+In-Reply-To: <406004@nixpkgs.nixlore.dev>
+References: <406004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-2917943781
-X-GitHub-Login: cadkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406004#issuecomment-2918699613
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe related: #398669
-
-Although, this branch seems to cross compile fine given that everything is using a newer GCC version now. Maybe clang on darwin is lagging behind enough for this problem to crop up here as well?
-
-Either way, a fix might be something similar to [this](https://github.com/NixOS/nixpkgs/blob/e0fc6ccfe3c7419fbbd25d9a933eef5906529ad0/pkgs/development/libraries/gettext/default.nix#L135).
+I'd like to include this in https://github.com/NixOS/nixpkgs/pull/401454, I've confirmed I can build nodejs_20, nodejs_22, and nodejs_24 using shared uvwasi from this PR.

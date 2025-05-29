@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] pipewire: 1.4.3 -> 1.4.4
-Date: Thu, 29 May 2025 09:16:49 +0000
-Message-ID: <412024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: 1.4.3 -> 1.4.4
+Date: Thu, 29 May 2025 09:16:50 +0000
+Message-ID: <412024.patch.846b2babe7db@nixpkgs.nixlore.dev>
+In-Reply-To: <412024@nixpkgs.nixlore.dev>
+References: <412024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412024/commits/846b2babe7db8642585366d26b7240d179ae267b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #412017.
+Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.4.3...1.4.4
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.4.4
+(cherry picked from commit 964792e46c76b09666cadba8b293d3c561d16914)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412024
-base-commit: c7b842021b751e678da6b73d40846074980e17e8
+ pkgs/development/libraries/pipewire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 68a2bd829df4..7b582819b565 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -82,7 +82,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pipewire";
+-  version = "1.4.3";
++  version = "1.4.4";
+ 
+   outputs = [
+     "out"
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-0gvtWhfR0mMqaQ/VWivXWoGHJ4cq+iUPo7xPTaiE2Tw=";
++    sha256 = "sha256-ullr00XbYrjwAAkQ6tWRayoS3aFuQsbDpSv06pgBDSA=";
+   };
+ 
+   patches = [

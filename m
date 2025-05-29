@@ -1,17 +1,31 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
-Date: Thu, 29 May 2025 18:01:35 +0000
-Message-ID: <411870.c2920166068@nixpkgs.nixlore.dev>
-In-Reply-To: <411870@nixpkgs.nixlore.dev>
-References: <411870@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 18:02:54 +0000
+Message-ID: <411870.rc2114483086@nixpkgs.nixlore.dev>
+In-Reply-To: <411870.patch.e7afe8614943@nixpkgs.nixlore.dev>
+References: <411870@nixpkgs.nixlore.dev> <411870.patch.e7afe8614943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870#issuecomment-2920166068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870#discussion_r2114483086
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This creates a conundrum: the `functions` option wants `apache-bookkeeper-client` but it (and the rest of apache bookkeeper) aren't in nixpkgs.
+> diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+> @@ -1,133 +1,104 @@
+> [...]
+> +  pythonRemoveDeps = [
+> +    # not avalilable in nixpkgs, doesn't seem to bother chromadb
+> +    "apache-bookkeeper-client"
+> +  ];
+> +
+> +  optional-dependencies = {
+> +    functions = functionDependencies;
+> +    avro = avroDependencies;
 
-You can comment `apache-bookkeeper-client` out for now.
+```suggestion
+    avro = [
+      fastavro
+    ];
+```

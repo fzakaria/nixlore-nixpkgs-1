@@ -1,61 +1,51 @@
-From: "Gongqi Huang" <gongqih@hotmail.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typst: Update typst packages in typst update script
-Date: Thu, 29 May 2025 03:22:46 +0000
-Message-ID: <411954.patch.55333e69a743@nixpkgs.nixlore.dev>
-In-Reply-To: <411954@nixpkgs.nixlore.dev>
-References: <411954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-webui: 0.6.11 -> 0.6.12
+Date: Thu, 29 May 2025 03:23:06 +0000
+Message-ID: <411955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411954/commits/55333e69a74338127c40fac6ed9177e8b92bb1da
-X-GitHub-Login: cherrypiejam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411955
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <emaryn@users.noreply.github.com>
----
- pkgs/by-name/ty/typst/package.nix | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+Update open-webui.
 
-diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
-index eda1ea51344f..e7b3c02efe20 100644
---- a/pkgs/by-name/ty/typst/package.nix
-+++ b/pkgs/by-name/ty/typst/package.nix
-@@ -5,7 +5,9 @@
-   installShellFiles,
-   pkg-config,
-   openssl,
--  nix-update-script,
-+  writeShellScript,
-+  nix-update,
-+  gitMinimal,
-   versionCheckHook,
-   callPackage,
- }:
-@@ -60,7 +62,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
- 
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = {
-+      command = [
-+        (writeShellScript "update-typst.sh" ''
-+          currentVersion=$(nix-instantiate --eval -E "with import ./. {}; typst.version or (lib.getVersion typst)" | tr -d '"')
-+          ${lib.getExe nix-update} typst > /dev/null
-+          latestVersion=$(nix-instantiate --eval -E "with import ./. {}; typst.version or (lib.getVersion typst)" | tr -d '"')
-+          changes=()
-+          if [[ "$currentVersion" != "$latestVersion" ]]; then
-+            changes+=("{\"attrPath\":\"typst\",\"oldVersion\":\"$currentVersion\",\"newVersion\":\"$latestVersion\",\"files\":[\"pkgs/by-name/ty/typst/package.nix\"]}")
-+          fi
-+          maintainers/scripts/update-typst-packages.py --output pkgs/by-name/ty/typst/typst-packages-from-universe.toml > /dev/null
-+          ${lib.getExe gitMinimal} diff --quiet HEAD -- pkgs/by-name/ty/typst/typst-packages-from-universe.toml || changes+=("{\"attrPath\":\"typstPackages\",\"oldVersion\":\"0\",\"newVersion\":\"1\",\"files\":[\"pkgs/by-name/ty/typst/typst-packages-from-universe.toml\"]}")
-+          echo -n "["
-+            IFS=,; echo -n "''${changes[*]}"
-+          echo "]"
-+        '')
-+      ];
-+      supportedFeatures = [ "commit" ];
-+    };
-     packages = callPackage ./typst-packages.nix { };
-     withPackages = callPackage ./with-packages.nix { };
-   };
+- Changelog: https://github.com/open-webui/open-webui/releases/tag/v0.6.12
+- Diff: https://github.com/open-webui/open-webui/compare/v0.6.11..v0.6.12
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/411955
+base-commit: a57c628caf6cb0a91a48ac166cb87423655e3797

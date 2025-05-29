@@ -1,49 +1,79 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.6.11 -> 0.6.12
-Date: Thu, 29 May 2025 03:23:07 +0000
-Message-ID: <411955.patch.72353fc1fa61@nixpkgs.nixlore.dev>
-In-Reply-To: <411955@nixpkgs.nixlore.dev>
-References: <411955@nixpkgs.nixlore.dev>
+Subject: mangohud: missing libX11.so
+Date: Thu, 29 May 2025 03:25:31 +0000
+Message-ID: <411956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411955/commits/72353fc1fa61189fb76133d50c519e871c858c39
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411956
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/open-webui/open-webui/releases/tag/v0.6.12
-- Diff: https://github.com/open-webui/open-webui/compare/v0.6.11..v0.6.12
----
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 207f7c8c9e6c..dcc8fbd39452 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.6.11";
-+  version = "0.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-G5rbSClztrphQwVYoBvfFTZ/dPHCuxL1PdZZhSy2RbQ=";
-+    hash = "sha256-q8pb+XIBKzU8zWohBtKNQhYBwcQF51/uqgVrMxcKcUc=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-qQzAehIXMWyXmz7jT0aU6zsSXi3WVcOjchcA+3M7tAU=";
-+    npmDepsHash = "sha256-576Cd7I4CzOItSycQH8CwLAelLoNnQcJVZ338IhMb/k=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+- Unstable (25.11)
+
+### Describe the bug
+
+Launching something with mangohud results in errors and mangohud does not work. While it appears that libX11 is available in the build environment for mangohud, it does not know where to look for the .so during execution.
+
+### Steps to reproduce
+
+1. Run `mangohud vkcube`
+2. Observe output
+3. Overlay doesn't show up, and toggle_hud keybind does nothing
+4. Repeat, but with the envvar `LD_LIBRARY_PATH=/nix/store/mpvxc1dbpnk74345lk69dw497iqcjvj0-libX11-1.8.12/lib` set (or whatever store path `xorg.libX11` evaluates to; make sure that package is already built as well). Everything works correcty now.
+
+### Expected behaviour
+
+Mangohud should have access to libX11.so.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[2025-05-28 23:18:30.367] [MANGOHUD] [error] [loader_x11.cpp:19] Failed to open 64bit libX11.so.6: libX11.so.6: cannot open shared object file: No such file or directory
+[2025-05-28 23:18:30.367] [MANGOHUD] [error] [shared_x11.cpp:23] X11 loader failed to load
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.29, NixOS, 25.11 (Xantusia), 25.11.20250525.62b852f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/nfqw3h3qc2mq37v6amw80b1rpi0g9x61-source`
+
+### Notify maintainers
+
+@kira-bruneau @zeratax
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/411956

@@ -1,29 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Thu, 29 May 2025 16:16:11 +0000
-Message-ID: <410912.rc2114296382@nixpkgs.nixlore.dev>
-In-Reply-To: <410912.patch.6cc069c68101@nixpkgs.nixlore.dev>
-References: <410912@nixpkgs.nixlore.dev> <410912.patch.6cc069c68101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Thu, 29 May 2025 16:16:22 +0000
+Message-ID: <410796.c2919905527@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2114296382
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2919905527
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -106,121 +96,67 @@ let
-> [...]
-> +    else if isInt v then
-> +      toOption indent n (toString v)
-> +    else if isBool v then
-> +      toOption indent n (yesOrNo v)
-> +    else if isString v then
-> +      toOption indent n v
-> +    else if isList v then
-> +      if (all (b: b) (map isString v)) then
+And note that I used `nix-update` as it is used more widely, and has optimizations for various fetchers. It'll be more efficient than naive Git updaters.
 
-```suggestion
-      if all isString v then
+Make sure to test that the updaters work. E.g. write info for older versions to the Nix files and
+```console
+$ nix-update --use-update-script ranger
+$ nix-update --use-update-script ranger-unstable
 ```

@@ -1,29 +1,53 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nodezator: init at 1.5.4
-Date: Thu, 29 May 2025 11:38:45 +0000
-Message-ID: <378920.rc2113772193@nixpkgs.nixlore.dev>
-In-Reply-To: <378920.rc1957421135@nixpkgs.nixlore.dev>
-References: <378920@nixpkgs.nixlore.dev> <378920.rc1957421135@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 12:26:37 +0000
+Message-ID: <378920.c2919244291@nixpkgs.nixlore.dev>
+In-Reply-To: <378920@nixpkgs.nixlore.dev>
+References: <378920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378920#discussion_r2113772193
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378920#issuecomment-2919244291
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nodezator/package.nix b/pkgs/by-name/no/nodezator/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +python3Packages.buildPythonApplication {
-> +  inherit pname version;
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-qa7OWKoc45/giFHX6j9SGwQwWvLYfBDfMD09oiVfZUQ=";
-> +  };
+## `nixpkgs-review` result
 
-The documentation has been updated, the derivation is now fetching the source code from GitHub instead of PyPi.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-See https://github.com/NixOS/nixpkgs/pull/405714.
+Command: `nixpkgs-review pr 378920`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15323346471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nodezator
+- nodezator.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nodezator
+- nodezator.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nodezator
+- nodezator.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nodezator
+- nodezator.dist

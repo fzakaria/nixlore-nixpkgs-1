@@ -1,40 +1,63 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discourse: 3.4.3 -> 3.4.4
-Date: Thu, 29 May 2025 10:58:44 +0000
-Message-ID: <412053.patch.8d3e9ccf606a@nixpkgs.nixlore.dev>
-In-Reply-To: <412053@nixpkgs.nixlore.dev>
-References: <412053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_ivm: 1.10 -> 1.11
+Date: Thu, 29 May 2025 11:04:34 +0000
+Message-ID: <411945.c2919063178@nixpkgs.nixlore.dev>
+In-Reply-To: <411945@nixpkgs.nixlore.dev>
+References: <411945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412053/commits/8d3e9ccf606ad164db7619922f741483b24144f7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411945#issuecomment-2919063178
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://meta.discourse.org/t/3-4-4-bug-fix-and-ux-release/367301/1
-(cherry picked from commit b26b82374f1ee090eb84275a55969ddc2cae41d1)
----
- pkgs/servers/web-apps/discourse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index c088be485201..9cdc0889e307 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -46,13 +46,13 @@
- }@args:
- 
- let
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-TvJKQAdtKuyiWuFrG67NkO/KiXeTjOOQrAnLeyPZ9K8=";
-+    sha256 = "sha256-rA42fOhSJVrNPcFSB2+On7JVeZch8t2yNo+36UK+QcA=";
-   };
- 
-   ruby = ruby_3_3;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411945`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_ivm
+- postgresql14Packages.pg_ivm
+- postgresql15Packages.pg_ivm
+- postgresql16Packages.pg_ivm
+- postgresqlPackages.pg_ivm (postgresql17Packages.pg_ivm)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_ivm
+- postgresql14Packages.pg_ivm
+- postgresql15Packages.pg_ivm
+- postgresql16Packages.pg_ivm
+- postgresqlPackages.pg_ivm (postgresql17Packages.pg_ivm)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_ivm
+- postgresql14Packages.pg_ivm
+- postgresql15Packages.pg_ivm
+- postgresql16Packages.pg_ivm
+- postgresqlPackages.pg_ivm (postgresql17Packages.pg_ivm)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql13Packages.pg_ivm
+- postgresql14Packages.pg_ivm
+- postgresql15Packages.pg_ivm
+- postgresql16Packages.pg_ivm
+- postgresqlPackages.pg_ivm (postgresql17Packages.pg_ivm)

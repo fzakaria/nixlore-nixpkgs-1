@@ -1,93 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/manual-nixpkgs: build nixpkgs manual on staging and stable branches
-Date: Thu, 29 May 2025 14:58:56 +0000
-Message-ID: <412102.patch.ef1077013b86@nixpkgs.nixlore.dev>
-In-Reply-To: <412102@nixpkgs.nixlore.dev>
-References: <412102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tailwindcss_4: 4.1.7 -> 4.1.8
+Date: Thu, 29 May 2025 14:59:06 +0000
+Message-ID: <412103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412102/commits/ef1077013b863132e7429e946d221b4c810b5f53
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412103
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By using the pinned nixpkgs we have for CI, we can lift the restriction
-of building the nixpkgs manual only in PRs targeting master.
+Bot-based backport to `release-25.05`, triggered by a label in #411985.
 
-At the same time, this uses the pinned nixpkgs for the doc/ folder's dev
-shell. This allows entering that shell while working on a staging-based
-branch and write documentation.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Why should staging be un(der)documented, after all?
-
-Note: The package that is available in nixpkgs as pkgs.nixpkgs-manual
-will still be built with the current nixpkgs checkout, not the pinned
-version. This is the same that hydra builds.
 ---
- .github/workflows/manual-nixpkgs-v2.yml | 4 +---
- ci/default.nix                          | 4 ++--
- doc/default.nix                         | 4 ++--
- doc/shell.nix                           | 8 +-------
- 4 files changed, 6 insertions(+), 14 deletions(-)
-
-diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
-index 13949dd3c36e..c6af1f14b34e 100644
---- a/.github/workflows/manual-nixpkgs-v2.yml
-+++ b/.github/workflows/manual-nixpkgs-v2.yml
-@@ -5,8 +5,6 @@ on:
-     paths:
-       - .github/workflows/manual-nixpkgs-v2.yml
-   pull_request_target:
--    branches:
--      - master
-     paths:
-       - 'doc/**'
-       - 'lib/**'
-@@ -38,4 +36,4 @@ jobs:
-           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
- 
-       - name: Building Nixpkgs manual
--        run: NIX_PATH=nixpkgs=$(pwd)/untrusted nix-build --option restrict-eval true untrusted/ci -A manual-nixpkgs -A manual-nixpkgs-tests
-+        run: nix-build untrusted/ci -A manual-nixpkgs -A manual-nixpkgs-tests
-diff --git a/ci/default.nix b/ci/default.nix
-index 939e8411d27a..94d049903fca 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -82,8 +82,8 @@ in
-   # CI jobs
-   lib-tests = import ../lib/tests/release.nix { inherit pkgs; };
-   manual-nixos = (import ../nixos/release.nix { }).manual.${system} or null;
--  manual-nixpkgs = (import ../pkgs/top-level/release.nix { }).manual;
--  manual-nixpkgs-tests = (import ../pkgs/top-level/release.nix { }).manual.tests;
-+  manual-nixpkgs = (import ../doc { });
-+  manual-nixpkgs-tests = (import ../doc { }).tests;
-   nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix { };
-   parse = pkgs.lib.recurseIntoAttrs {
-     latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
-diff --git a/doc/default.nix b/doc/default.nix
-index 2c9a0439feb5..7e2d0df152cc 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -1,6 +1,6 @@
- {
--  pkgs ? (import ./.. { }),
-+  pkgs ? (import ../ci { }).pkgs,
-   nixpkgs ? { },
- }:
- 
--pkgs.nixpkgs-manual.override { inherit nixpkgs; }
-+pkgs.callPackage ./doc-support/package.nix { inherit nixpkgs; }
-diff --git a/doc/shell.nix b/doc/shell.nix
-index 3aad697742b2..fbd4670b9465 100644
---- a/doc/shell.nix
-+++ b/doc/shell.nix
-@@ -1,7 +1 @@
--let
--  pkgs = import ../. {
--    config = { };
--    overlays = [ ];
--  };
--in
--pkgs.nixpkgs-manual.shell
-+(import ./default.nix { }).shell
+GitHub: https://github.com/NixOS/nixpkgs/pull/412103
+base-commit: 4ccbc9ba34dd0c807f56c841bffc13eb344792c2

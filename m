@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidenv: fix autoupdate and custom XMLs
-Date: Thu, 29 May 2025 08:32:45 +0000
-Message-ID: <411999.c2918705747@nixpkgs.nixlore.dev>
-In-Reply-To: <411999@nixpkgs.nixlore.dev>
-References: <411999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
+Date: Thu, 29 May 2025 08:33:54 +0000
+Message-ID: <411908.r2877503605@nixpkgs.nixlore.dev>
+In-Reply-To: <411908@nixpkgs.nixlore.dev>
+References: <411908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411999#issuecomment-2918705747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#pullrequestreview-2877503605
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Forgot one comment..
 
-https://discourse.nixos.org/t/hash-mismatch-in-android-sdk/64595/5
+Also you can think about setting a `mainProgram` it that makes sense.

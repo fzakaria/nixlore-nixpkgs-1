@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyathena: 3.14.0 -> 3.14.1
-Date: Thu, 29 May 2025 14:23:30 +0000
-Message-ID: <412091.patch.a042119893fb@nixpkgs.nixlore.dev>
-In-Reply-To: <412091@nixpkgs.nixlore.dev>
-References: <412091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] uvwasi: init at 0.0.21
+Date: Thu, 29 May 2025 14:23:56 +0000
+Message-ID: <412092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412091/commits/a042119893fb4f059e0f79d01ddb219cd41cf030
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyathena/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #406004.
 
-diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
-index 0bf6692537e4..ccfbde940234 100644
---- a/pkgs/development/python-modules/pyathena/default.nix
-+++ b/pkgs/development/python-modules/pyathena/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyathena";
--  version = "3.14.0";
-+  version = "3.14.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Dgst0gFmHsQwhScz83cIE7B1xbcSKcYslfCGtm3yuh0=";
-+    hash = "sha256-/2KCYVlbUrwrdICcQu+JiG90vgE3FQbiif2wvE9lOZM=";
-   };
- 
-   build-system = [ hatchling ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412092
+base-commit: dcd6307d266b8bc4d5472373271c129010a8a045

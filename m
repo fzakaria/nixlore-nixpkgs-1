@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-kms: refactor
-Date: Thu, 29 May 2025 18:34:14 +0000
-Message-ID: <409933.closed.1748543654@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 18:34:15 +0000
+Message-ID: <409933.reopened.1748543655@nixpkgs.nixlore.dev>
 In-Reply-To: <409933@nixpkgs.nixlore.dev>
 References: <409933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

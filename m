@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: follow systemd /run propagation
-Date: Thu, 29 May 2025 09:21:50 +0000
-Message-ID: <405687.merged.1748510510@nixpkgs.nixlore.dev>
-In-Reply-To: <405687@nixpkgs.nixlore.dev>
-References: <405687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uvwasi: init at 0.0.21
+Date: Thu, 29 May 2025 10:48:17 +0000
+Message-ID: <406004.r2877861886@nixpkgs.nixlore.dev>
+In-Reply-To: <406004@nixpkgs.nixlore.dev>
+References: <406004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405687
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406004#pullrequestreview-2877861886
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d03d70e9d23785633e5427398b693011ce9795d.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

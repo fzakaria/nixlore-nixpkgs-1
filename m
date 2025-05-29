@@ -1,50 +1,34 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linux-rt_5_4: 5.4.290-rt96 -> 5.4.293-rt98
-Date: Thu, 29 May 2025 19:13:13 +0000
-Message-ID: <412158.patch.6e2a7bf3e17b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] linux_latest-libre: 19795 -> 19812
+Date: Thu, 29 May 2025 19:13:14 +0000
+Message-ID: <412158.patch.82f65d098e60@nixpkgs.nixlore.dev>
 In-Reply-To: <412158@nixpkgs.nixlore.dev>
 References: <412158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412158/commits/6e2a7bf3e17be83c87e878bbefb9d319c51034f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412158/commits/82f65d098e604f1869153ab27fd9e11041a790a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e552d5730abb3e9748f5fb8989dcc46bd1ea43bd)
+(cherry picked from commit 346546c62f62bb5773cf2a9f7963899020fd5c73)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index 570c7db2a285..a621d24576fd 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 62ea09bef719..baec656fcae8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -5,8 +5,8 @@
+   linux,
+   scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19795";
+-    sha256 = "1gcg9n5b2yyd3nhzf4v8xiy7xxnizmk33bwnp6c768vckxbzmhdh";
++    rev = "19812";
++    sha256 = "1bhkc0r5p3d4mmmi26k5lsk56jgbc8hi46bfih313hxmrnsd07dy";
+   },
+   ...
  }@args:
- 
- let
--  version = "5.4.290-rt96"; # updated by ./update-rt.sh
-+  version = "5.4.293-rt98"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in
-@@ -22,7 +22,7 @@ buildLinux (
- 
-     src = fetchurl {
-       url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--      sha256 = "0mm4q8f6kbqddy4zaxjf5xyqpnla5qprvsf7v3vq01gmlzr3rivc";
-+      sha256 = "0b9p8l6ndm75751f7s03rnxg7yg9c4pj9rb537lhsv6pqx096n1l";
-     };
- 
-     kernelPatches =
-@@ -31,7 +31,7 @@ buildLinux (
-           name = "rt";
-           patch = fetchurl {
-             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--            sha256 = "1vcyz46n6yznbil5lqiqrn9vrdf0cpva7br9fj7lrr958yjv7101";
-+            sha256 = "0vsb893cmc1rqrb2jqpc748748py2dc8nz8p5x3rh35ky8p3shss";
-           };
-         };
-       in

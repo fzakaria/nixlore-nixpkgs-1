@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/terminfo:_ignore_packages_with_incompatib?= =?utf-8?q?le_platforms_in_all-te=E2=80=A6?=
-Date: Thu, 29 May 2025 07:29:34 +0000
-Message-ID: <411317.c2918564601@nixpkgs.nixlore.dev>
-In-Reply-To: <411317@nixpkgs.nixlore.dev>
-References: <411317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/encrypted-dns-server: init
+Date: Thu, 29 May 2025 07:31:34 +0000
+Message-ID: <411530.rc2113388930@nixpkgs.nixlore.dev>
+In-Reply-To: <411530.patch.c5488e952915@nixpkgs.nixlore.dev>
+References: <411530@nixpkgs.nixlore.dev> <411530.patch.c5488e952915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411317#issuecomment-2918564601
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411530#discussion_r2113388930
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, right, I see.
+> diff --git a/nixos/tests/encrypted-dns-server.nix b/nixos/tests/encrypted-dns-server.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +          };
+> +        };
+> +      };
+> +    };
+> +
+> +    testScript = ''
+> +      server.wait_for_unit("encrypted-dns-server")
+> +      server.wait_until_succeeds("ss --numeric --processes --listening | grep -q ${toString dnscryptServicePort}")
 
-I think you want to use `lib.meta.availableOn` then, instead of reimplementing that logic.
+What's the difference with `server.wait_for_open_port()` ?

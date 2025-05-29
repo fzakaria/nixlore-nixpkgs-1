@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: google-cloud-sdk: pyopenssl >= 24.3.0 not supported
-Date: Thu, 29 May 2025 15:10:08 +0000
-Message-ID: <379291.c2919704366@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 15:41:15 +0000
+Message-ID: <379291.c2919798231@nixpkgs.nixlore.dev>
 In-Reply-To: <379291@nixpkgs.nixlore.dev>
 References: <379291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2919704366
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2919798231
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought pyopenssl has to be provided because it's not vendored. Thus the only solution is unvendoring everything.
+https://github.com/NixOS/nixpkgs/pull/412116 should fix it theoretically

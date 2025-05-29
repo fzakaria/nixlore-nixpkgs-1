@@ -1,17 +1,37 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/encrypted-dns-server: init
-Date: Thu, 29 May 2025 09:39:03 +0000
-Message-ID: <411530.c2918860189@nixpkgs.nixlore.dev>
-In-Reply-To: <411530@nixpkgs.nixlore.dev>
-References: <411530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.libtmux: 0.46.1 -> 0.46.2
+Date: Thu, 29 May 2025 09:39:57 +0000
+Message-ID: <411433.c2918862298@nixpkgs.nixlore.dev>
+In-Reply-To: <411433@nixpkgs.nixlore.dev>
+References: <411433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411530#issuecomment-2918860189
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411433#issuecomment-2918862298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please add `nixosTests` to the `encrypted-dns-server` package too now?
+## `nixpkgs-review` result
 
-The package has a versionCheckHook to ensure the binary build process, the service integration does at least has port bind verification now. Can you help me out to understand your request? What is missing? A real-world end-to-end application layer/data test?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411433`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- arsenal
+- arsenal.dist
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- tmuxp
+- tmuxp.dist

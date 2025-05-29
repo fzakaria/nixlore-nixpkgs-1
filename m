@@ -1,46 +1,65 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _1password-gui{-beta,}: 8.10.80-18, 8.10.78
-Date: Thu, 29 May 2025 00:31:09 +0000
-Message-ID: <411935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _1password-gui: 8.10.76 -> 8.10.78
+Date: Thu, 29 May 2025 00:31:10 +0000
+Message-ID: <411935.patch.f2ff67e5c270@nixpkgs.nixlore.dev>
+In-Reply-To: <411935@nixpkgs.nixlore.dev>
+References: <411935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411935/commits/f2ff67e5c270dd6fa6778336b8e4019d6314beae
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/_1/_1password-gui/sources.json  | 16 ++++++++--------
+ pkgs/by-name/_1/_1password-gui/versions.json |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411935
-base-commit: c0e7f06a57477627f9c156ab7d0d12be4f56d986
+diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
+index 072a76f730b0..95bdc2c394e8 100644
+--- a/pkgs/by-name/_1/_1password-gui/sources.json
++++ b/pkgs/by-name/_1/_1password-gui/sources.json
+@@ -1,20 +1,20 @@
+ {
+   "stable": {
+     "x86_64-linux": {
+-      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.76.x64.tar.gz",
+-      "hash": "sha256-vEbmZP0WQ0Ha92V/owFKtxavahWMpV73vRiflZ1dpzQ="
++      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.78.x64.tar.gz",
++      "hash": "sha256-COmXSjbCetPsbm40OrWGVtULPheEgnHEO0ZcIgWaG1w="
+     },
+     "aarch64-linux": {
+-      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.76.arm64.tar.gz",
+-      "hash": "sha256-4GHFLlpThIJ5oAVgwXUAy4Gb0569RLXK1kdLErOr6j8="
++      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.78.arm64.tar.gz",
++      "hash": "sha256-diy7VhKRluSnVSR35Ogamf9RDHdqxSJifLOOYmMrJHE="
+     },
+     "x86_64-darwin": {
+-      "url": "https://downloads.1password.com/mac/1Password-8.10.76-x86_64.zip",
+-      "hash": "sha256-hAIVQ7QVpZzQqW5ikCjp6HsskQWH5bbzM85DNyY0hFQ="
++      "url": "https://downloads.1password.com/mac/1Password-8.10.78-x86_64.zip",
++      "hash": "sha256-8fbjEc/Z0xCdXq/uHp4bQE5Js5hNLbVCRZxnepUdLUs="
+     },
+     "aarch64-darwin": {
+-      "url": "https://downloads.1password.com/mac/1Password-8.10.76-aarch64.zip",
+-      "hash": "sha256-jfdtLBsd1IvntJHZOJ0pxIrwjIUOcG3thfyjTMNIMK4="
++      "url": "https://downloads.1password.com/mac/1Password-8.10.78-aarch64.zip",
++      "hash": "sha256-x03dZ/eVrvFcbese1cBAvyJKwtWe6rOcgytn0OsEFDQ="
+     }
+   },
+   "beta": {
+diff --git a/pkgs/by-name/_1/_1password-gui/versions.json b/pkgs/by-name/_1/_1password-gui/versions.json
+index 93f47b2a9435..f41806f7dbfe 100644
+--- a/pkgs/by-name/_1/_1password-gui/versions.json
++++ b/pkgs/by-name/_1/_1password-gui/versions.json
+@@ -1,6 +1,6 @@
+ {
+-  "stable-linux": "8.10.76",
+-  "stable-darwin": "8.10.76",
++  "stable-linux": "8.10.78",
++  "stable-darwin": "8.10.78",
+   "beta-linux":"8.10.76-32.BETA",
+   "beta-darwin": "8.10.76-32.BETA"
+ }

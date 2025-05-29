@@ -1,77 +1,73 @@
 From: "Wulpey" <wulpine@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.osrparse: init at 7.0.1
-Date: Thu, 29 May 2025 16:09:02 +0000
-Message-ID: <412122.patch.bb94f544b050@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.typing-utils: init at 0.1.0
+Date: Thu, 29 May 2025 16:09:03 +0000
+Message-ID: <412122.patch.5e1e35996b90@nixpkgs.nixlore.dev>
 In-Reply-To: <412122@nixpkgs.nixlore.dev>
 References: <412122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122/commits/bb94f544b050f58565e613a8174f230486149019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122/commits/5e1e35996b9056b48aeb583a35accdbf9d9c543e
 X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osrparse/default.nix       | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/osrparse/default.nix
+ .../python-modules/typing-utils/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typing-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/osrparse/default.nix b/pkgs/development/python-modules/osrparse/default.nix
+diff --git a/pkgs/development/python-modules/typing-utils/default.nix b/pkgs/development/python-modules/typing-utils/default.nix
 new file mode 100644
-index 000000000000..2100dc311790
+index 000000000000..fef5f3bdc435
 --- /dev/null
-+++ b/pkgs/development/python-modules/osrparse/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/typing-utils/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hypothesis,
 +  pytestCheckHook,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "osrparse";
-+  version = "7.0.1";
++  pname = "typing-utils";
++  version = "0.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "kszlim";
-+    repo = "osu-replay-parser";
++    owner = "bojiang";
++    repo = "typing_utils";
 +    tag = "v${version}";
-+    hash = "sha256-MBE4z1SDkr0YA5ommF+WZyR2N67Y1/xmDhxrTrUhQJk=";
++    hash = "sha256-eXVGpe1wCH1JG+7ZP0evlxhw189GrrRzTwNDCALn3JI=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "osrparse" ];
++  pythonImportsCheck = [ "typing_utils" ];
 +
 +  meta = {
-+    description = "Parser for osr (osu! replays) file format";
-+    homepage = "https://github.com/kszlim/osu-replay-parser";
-+    changelog = "https://github.com/kszlim/osu-replay-parser/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
++    description = "Utils to inspect Python type annotations";
++    homepage = "https://github.com/bojiang/typing_utils";
++    changelog = "https://github.com/bojiang/typing_utils/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ wulpine ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a067aa7bf69a..62cf9e9b47a5 100644
+index 62cf9e9b47a5..44d43f43b73e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10891,6 +10891,8 @@ self: super: with self; {
+@@ -18637,6 +18637,8 @@ self: super: with self; {
  
-   osqp = callPackage ../development/python-modules/osqp { };
+   typing-inspection = callPackage ../development/python-modules/typing-inspection { };
  
-+  osrparse = callPackage ../development/python-modules/osrparse { };
++  typing-utils = callPackage ../development/python-modules/typing-utils { };
 +
-   oss2 = callPackage ../development/python-modules/oss2 { };
+   typing-validation = callPackage ../development/python-modules/typing-validation { };
  
-   ossfs = callPackage ../development/python-modules/ossfs { };
+   typish = callPackage ../development/python-modules/typish { };

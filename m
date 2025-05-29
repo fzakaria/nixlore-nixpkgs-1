@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.atomman: 1.4.11 -> 1.5.0
-Date: Thu, 29 May 2025 12:26:31 +0000
-Message-ID: <412067.patch.c9b3c4f0d1d7@nixpkgs.nixlore.dev>
-In-Reply-To: <412067@nixpkgs.nixlore.dev>
-References: <412067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Thu, 29 May 2025 12:28:07 +0000
+Message-ID: <412068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412067/commits/c9b3c4f0d1d70345fb8ead45b6fa14af9c9258d1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/usnistgov/atomman/compare/refs/tags/v1.4.11...refs/tags/v1.5.0
+Instead of failing the job, the workflow will now post review comments as "Request Changes". This makes the feedback more readily visible and avoids having to merge despite a failing CI job. It is also a pre-requisite to enable required status checks / required workflows in the future.
 
-Changelog: https://github.com/usnistgov/atomman/blob/refs/tags/v1.5.0/UPDATES.rst
+Committers are asked to confirm the differences by explicitly dismissing the generated review. After dismissal, the related review comment will automatically be marked as "resolved".
+
+The comments only report warnings and errors. Reviews are automatically dismissed when they have been addressed by the author and no problems remain. If problems remain, existing, still pending, review comments will be updated. If the same problems had already been dismissed earlier, no new review comment will be created either.
+
+Discussed in https://github.com/NixOS/nixpkgs/pull/411709#issuecomment-2916804988
+
+Note: The full content of an example comment for this PR can be found in the summary page for the check-cherry-picks workflow. This is an example based on this PR, which is not a backport, so will only raise warnings for each commit, because there is no commit hash to pick. The workflow can't post the comment in this PR, because it runs in the `pull_request` context right now, which doesn't have the permissions to do so. Posting review comments will only work once the workflow runs in the `pull_request_target` context after merge.
+
+The example doesn't contain a sample of the "please review the diff" case. In this case there will be a collapsable diff displayed in the warning, which is created as a github codeblock of type `diff`. This gives some basic colors for added/removed lines. In the summary page, the commit hashes are display as raw values, but in the comment GitHub will automatically turn them into links to the actual commits, which also allow hovering over them to see the commit message.
+
+## Things done
+
+- [x] Tested the script locally.
+- [x] Tested the actions in my fork. 
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/atomman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
-index e53f91efaa99..58da8ec41364 100644
---- a/pkgs/development/python-modules/atomman/default.nix
-+++ b/pkgs/development/python-modules/atomman/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "atomman";
--  version = "1.4.11";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "usnistgov";
-     repo = "atomman";
-     tag = "v${version}";
--    hash = "sha256-2yxHv9fSgLM5BeUkXV9NX+xyplXtyfWodwS9sVUVzqU=";
-+    hash = "sha256-NFv811grKNZcC5RrC371k0kK/pPYLg3V0cnr+gX7Cnw=";
-   };
- 
-   build-system = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412068
+base-commit: 0d0bc640d371e9e8c9914c42951b3d6522bc5dda

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cloudflare: 4.1.0 -> 4.2.0
-Date: Wed, 28 May 2025 21:23:23 +0000
-Message-ID: <410774.merged.1748467403@nixpkgs.nixlore.dev>
-In-Reply-To: <410774@nixpkgs.nixlore.dev>
-References: <410774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rwalk: 0.9.0 -> 0.10.4-dev
+Date: Thu, 29 May 2025 00:42:59 +0000
+Message-ID: <411026.c2917922528@nixpkgs.nixlore.dev>
+In-Reply-To: <411026@nixpkgs.nixlore.dev>
+References: <411026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410774
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411026#issuecomment-2917922528
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64a0a2ae536d629d1927cece91bc8c13c7f76c13.
+Closing it, the dev doesn't want the 0.10v.

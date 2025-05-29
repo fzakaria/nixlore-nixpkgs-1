@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Clarify that fetchPypi is not preferred for python
-Date: Thu, 29 May 2025 11:58:12 +0000
-Message-ID: <405714.c2919182867@nixpkgs.nixlore.dev>
-In-Reply-To: <405714@nixpkgs.nixlore.dev>
-References: <405714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uvwasi: init at 0.0.21
+Date: Thu, 29 May 2025 14:23:57 +0000
+Message-ID: <406004.c2919570733@nixpkgs.nixlore.dev>
+In-Reply-To: <406004@nixpkgs.nixlore.dev>
+References: <406004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405714#issuecomment-2919182867
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406004#issuecomment-2919570733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @booxter, I cant find a discussion on this within #387072. Can you link a discussion about this? I would like to see more about the reasons behind the change. Thanks!
+Successfully created backport PR for `release-25.05`:
+- #412092

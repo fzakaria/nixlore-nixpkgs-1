@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.4.0 -> 0.5.0
-Date: Thu, 29 May 2025 07:46:59 +0000
-Message-ID: <410469.c2918603221@nixpkgs.nixlore.dev>
-In-Reply-To: <410469@nixpkgs.nixlore.dev>
-References: <410469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: make error message on broken redirects less verbose
+Date: Thu, 29 May 2025 13:58:36 +0000
+Message-ID: <410219.c2919500261@nixpkgs.nixlore.dev>
+In-Reply-To: <410219@nixpkgs.nixlore.dev>
+References: <410219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410469#issuecomment-2918603221
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410219#issuecomment-2919500261
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+mypy is not happy, but that can't be caused by this.

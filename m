@@ -1,15 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Thu, 29 May 2025 14:16:32 +0000
-Message-ID: <411803.c2919550001@nixpkgs.nixlore.dev>
-In-Reply-To: <411803@nixpkgs.nixlore.dev>
-References: <411803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpeg2png: init at 1.02
+Date: Thu, 29 May 2025 14:21:49 +0000
+Message-ID: <411817.rc2114082727@nixpkgs.nixlore.dev>
+In-Reply-To: <411817.rc2112967988@nixpkgs.nixlore.dev>
+References: <411817@nixpkgs.nixlore.dev> <411817.rc2112967988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2919550001
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411817#discussion_r2114082727
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I'm not bothered by the version being wrong in the about window but I'm also not opposed to a solution if it will survive upstream manual bumps to the same part of the package config. I'm also only one of the maintainers and I don't mind being outvoted on this.
+> diff --git a/pkgs/by-name/jp/jpeg2png/package.nix b/pkgs/by-name/jp/jpeg2png/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "jpeg2png";
+> +  version = "1.02";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ThioJoe";
+> +    repo = "jpeg2png";
+> +    rev = "v${version}";
+
+Done.

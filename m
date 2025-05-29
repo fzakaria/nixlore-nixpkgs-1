@@ -1,47 +1,17 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.11.11 -> 0.11.12
-Date: Thu, 29 May 2025 13:39:20 +0000
-Message-ID: <412083.patch.b7692f391ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <412083@nixpkgs.nixlore.dev>
-References: <412083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pythonPackages.yara-x: 0.14.0 -> 0.15.0
+Date: Thu, 29 May 2025 13:39:58 +0000
+Message-ID: <412080.r2878323123@nixpkgs.nixlore.dev>
+In-Reply-To: <412080@nixpkgs.nixlore.dev>
+References: <412080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412083/commits/b7692f391ce892202d57d9915e0564783dbc09c4
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412080#pullrequestreview-2878323123
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: astral-sh/ruff@refs/tags/0.11.11...refs/tags/0.11.12
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.11.12
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index c78d0bb75bbd..625968ee98b0 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,19 +16,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.11.11";
-+  version = "0.11.12";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-PPryfsdge0kOb7RyEkGl7c3pFucRzt0+9tACet3nDGM=";
-+    hash = "sha256-5oLMhP4PKzZTp0ab+Fitq97GAVLV/GJmR2JH9IXlfuU";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-LAEuoGTvSXXtx74t1OX+TaGxgvI8UAB3bM+fwiSfFws=";
-+  cargoHash = "sha256-PIzR9d0O82M/b7HgmPigc2h8KwjSHi08vs3jAQyXbzs";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>

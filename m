@@ -1,40 +1,33 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] anki: add withAddons
-Date: Thu, 29 May 2025 04:57:25 +0000
-Message-ID: <404045.rc2113171234@nixpkgs.nixlore.dev>
-In-Reply-To: <404045.rc2105764335@nixpkgs.nixlore.dev>
-References: <404045@nixpkgs.nixlore.dev> <404045.rc2105764335@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 05:15:19 +0000
+Message-ID: <404045.rc2113188132@nixpkgs.nixlore.dev>
+In-Reply-To: <404045.rc2105776377@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev> <404045.rc2105776377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2113171234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#discussion_r2113188132
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/addons/default.nix b/pkgs/games/anki/addons/default.nix
+> diff --git a/pkgs/games/anki/patches/allow-setting-addons-folder.patch b/pkgs/games/anki/patches/allow-setting-addons-folder.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> +--- a/qt/aqt/profiles.py
+> ++++ b/qt/aqt/profiles.py
+> +@@ -310,7 +310,9 @@ def profileFolder(self, create: bool = True) -> str:
+> +         return path
+> + 
+> +     def addonFolder(self) -> str:
+> +-        return self._ensureExists(os.path.join(self.base, "addons21"))
+> ++        path = Path(os.environ.get("ANKI_ADDONS") or Path(self.base) / "addons21")
 
-This is my first time using [lib.makeScope](https://noogle.dev/f/lib/makeScope), so please correct me if I'm wrong, but what I understood is that this would allow us to reference addons and compose them together:
-```nix
-{
-  lib,
-  buildAnkiAddon,
-  fetchFromSourcehut,
-  nix-update-script,
-  adjust-sound-volume,  # <---
-}:
-buildAnkiAddon (finalAttrs: {
-  pname = "anki-connect";
-  version = "24.7.25.0";
+> For just trying stuff out, you could use the unwrapped Anki executable or run it with a custom `ANKI_ADDONS` if the wrapper is changed to use `--set-default`.
 
-  # ...
+But as a user, this would make my Nix-installed plugins go away and probably disrupt my general workflow.
 
-  postFixup = ''
-    mkdir -p $out/addons/sound
-    cp -R ${adjust-sound-volume}/share/anki/addons/adjust-sound-volume/* $out/addons/sound
-  '';
-})
-```
-Plus other interesting things like extending the scope with `newScope` or making overlays with `overrideScope`.
+> That would probably only make sense with the original non-readonly add-ons folder.
 
-Now, whether we need this or not is definitely up to discussion, but what's really essential to me is that we split the package set into separate files, which IMO sets up a good foundation that we can iterate on.
+I'm sort of thinking of having 2 add-ons folders and managing what loads first in case of an overlap, but this is probably a bit too complex and definitely out of scope of this PR.

@@ -1,17 +1,25 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: init at 3.2.6-unstable-2018-01-17
-Date: Thu, 29 May 2025 22:41:11 +0000
-Message-ID: <412148.c2920741244@nixpkgs.nixlore.dev>
-In-Reply-To: <412148@nixpkgs.nixlore.dev>
-References: <412148@nixpkgs.nixlore.dev>
+Subject: Re: nautilus: can't open trash:///
+Date: Thu, 29 May 2025 22:44:02 +0000
+Message-ID: <412131.c2920745421@nixpkgs.nixlore.dev>
+In-Reply-To: <412131@nixpkgs.nixlore.dev>
+References: <412131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412148#issuecomment-2920741244
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412131#issuecomment-2920745421
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand the hesitancy. Unfortunately there aren't really many other options for R/W interaction with HFS volumes (the kernel module is read-only), and as such hfsutils is still the de facto standard for interfacing with these old filesystems (working with emulation images, data archival, etc) and is in other package managers like apt and homebrew despite being unmaintained for this reason.
+The services are [started on demand](https://gitlab.gnome.org/GNOME/gvfs/-/blob/master/docs/documentation.md#requirements-running-and-usage) by a program that tries to use gvfs GIO module. Though for the program to be able to see the module, it needs to have it on `GIO_EXTRA_MODULES` path.
 
-If it doesn't make sense in nixpkgs I'll just keep it in a separate flake, but I imagine others might find its inclusion helpful. HFS is not a moving target, as Apple's use / development of it ended decades ago now.
+For most programs, including Nautilus, we rely on them picking it up from NixOS environment:
+
+https://github.com/NixOS/nixpkgs/blob/5ca04a99bff9bd22fc8be92987aa951e66eaf0af/nixos/modules/services/desktops/gvfs.nix#L52
+
+For some reason, the environment variable from the session no longer reaches Nautilus.
+
+If it resolved, most likely some program that sees gvfs module spawned the service for you.
+
+Though the trash does not even need the service IIRC, just the GIO module.

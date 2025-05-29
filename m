@@ -1,29 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
-Date: Thu, 29 May 2025 08:26:11 +0000
-Message-ID: <411908.rc2113470144@nixpkgs.nixlore.dev>
-In-Reply-To: <411908.patch.1619f658b45a@nixpkgs.nixlore.dev>
-References: <411908@nixpkgs.nixlore.dev> <411908.patch.1619f658b45a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] rofi-unwrapped: 1.7.8 -> 1.7.9
+Date: Thu, 29 May 2025 08:30:36 +0000
+Message-ID: <412003.merged.1748507436@nixpkgs.nixlore.dev>
+In-Reply-To: <412003@nixpkgs.nixlore.dev>
+References: <412003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2113470144
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412003
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    uvicorn
-> +    mcp
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An MCP server which proxies other MCP servers from stdio to SSE or from SSE to stdio.";
-
-```suggestion
-    description = "MCP server which proxies other MCP servers from stdio to SSE or from SSE to stdio.";
-```
+Merged into release-25.05 as d7a042ced421500c3380cba046a6783714db0f8b.

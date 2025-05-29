@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.3.3635.12 -> 7.4.3684.38
-Date: Thu, 29 May 2025 09:08:42 +0000
-Message-ID: <409227.c2918790500@nixpkgs.nixlore.dev>
-In-Reply-To: <409227@nixpkgs.nixlore.dev>
-References: <409227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
+Date: Thu, 29 May 2025 10:49:35 +0000
+Message-ID: <409244.c2919030879@nixpkgs.nixlore.dev>
+In-Reply-To: <409244@nixpkgs.nixlore.dev>
+References: <409244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409227#issuecomment-2918790500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#issuecomment-2919030879
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412022
+@natsukium (sorry for the ping!)
+Could you merge this, or should we wait until #410552 is merged?
+If we wait, we can also bump pymupdf4llm to the latest version.

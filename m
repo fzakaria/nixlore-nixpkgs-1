@@ -1,17 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: 8.13.0 -> 8.14.0
-Date: Thu, 29 May 2025 08:26:04 +0000
-Message-ID: <411836.c2918690667@nixpkgs.nixlore.dev>
-In-Reply-To: <411836@nixpkgs.nixlore.dev>
-References: <411836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-proxy: init at 0.7.0
+Date: Thu, 29 May 2025 08:26:11 +0000
+Message-ID: <411908.rc2113470144@nixpkgs.nixlore.dev>
+In-Reply-To: <411908.patch.1619f658b45a@nixpkgs.nixlore.dev>
+References: <411908@nixpkgs.nixlore.dev> <411908.patch.1619f658b45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411836#issuecomment-2918690667
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411908#discussion_r2113470144
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably should go into staging-25.05.
+> diff --git a/pkgs/by-name/mc/mcp-proxy/package.nix b/pkgs/by-name/mc/mcp-proxy/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+> +    uvicorn
+> +    mcp
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An MCP server which proxies other MCP servers from stdio to SSE or from SSE to stdio.";
 
-24.11 is still on curl 8.12.1 so will need to be manually backported (not sure if we usually do that, if so feel free to add the staging-24.11 tag but I wasn't sure since we didn't go to 8.13 there)
+```suggestion
+    description = "MCP server which proxies other MCP servers from stdio to SSE or from SSE to stdio.";
+```

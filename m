@@ -1,17 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render50: init at 9.2.7
-Date: Thu, 29 May 2025 04:18:15 +0000
-Message-ID: <411292.r2877014945@nixpkgs.nixlore.dev>
-In-Reply-To: <411292@nixpkgs.nixlore.dev>
-References: <411292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/encrypted-dns-server: init
+Date: Thu, 29 May 2025 06:17:19 +0000
+Message-ID: <411530.rc2113286249@nixpkgs.nixlore.dev>
+In-Reply-To: <411530.patch.c5488e952915@nixpkgs.nixlore.dev>
+References: <411530@nixpkgs.nixlore.dev> <411530.patch.c5488e952915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#pullrequestreview-2877014945
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411530#discussion_r2113286249
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/encrypted-dns-server.nix b/nixos/modules/services/networking/encrypted-dns-server.nix
+> @@ -0,0 +1,130 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +with lib;
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Remove this and only import the strict necessary.

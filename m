@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lact: init
-Date: Thu, 29 May 2025 22:13:04 +0000
-Message-ID: <411707.merged.1748556784@nixpkgs.nixlore.dev>
-In-Reply-To: <411707@nixpkgs.nixlore.dev>
-References: <411707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-folders: 1.13.1 -> 1.14.0
+Date: Thu, 29 May 2025 22:15:59 +0000
+Message-ID: <411873.r2879733718@nixpkgs.nixlore.dev>
+In-Reply-To: <411873@nixpkgs.nixlore.dev>
+References: <411873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411873#pullrequestreview-2879733718
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 202780360bb3b8fb32660834d3070d682d1917ed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

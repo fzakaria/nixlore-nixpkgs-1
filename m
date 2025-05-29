@@ -1,19 +1,39 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Thu, 29 May 2025 15:29:49 +0000
-Message-ID: <410912.c2919762283@nixpkgs.nixlore.dev>
-In-Reply-To: <410912@nixpkgs.nixlore.dev>
-References: <410912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Thu, 29 May 2025 16:06:35 +0000
+Message-ID: <410796.c2919881170@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#issuecomment-2919762283
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2919881170
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> quota breaks - options got removed
->
-> ssl options break - options got removed
+Could you refactor the stable and unstable version info to different files, like in the uiua example?
 
-I'd look in a bit more detail once the PR is more finalised, but it should be possible to provide a sane migration path for removed/deprecated options using things like `mkDerivedConfig`, `mkChangedOptionModule`, `mkRenamedOptionModule`, etc.
+The updater script needs to override the filename. For example:
+```sh
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p nix-update
+
+nix-update --override-filename pkgs/by-name/ra/ranger/stable.nix ranger
+# add correct options
+```
+and
+```sh
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p nix-update
+
+nix-update --override-filename pkgs/by-name/ra/ranger/unstable.nix ranger-unstable
+# add nix-update options for Git commit updates
+```
+
+If you get this working, it'd be more idiomatic:
+```nix
+passthru.updaterScript = nix-update-script { extraArgs = [ "--override-filename" "asdf" "--whatever-unstable" "args" ]; }
+```
+
+Also add the unstable version as a new attrname to `all-packages.nix`: https://github.com/NixOS/nixpkgs/commit/3c1facf9a7a38bd5b3b1c2325a7da4bc47797a2d#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22

@@ -1,52 +1,80 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-cloud-spanner: 3.54.0 -> 3.55.0
-Date: Thu, 29 May 2025 21:17:38 +0000
-Message-ID: <412176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-cloud-spanner: add optional dependencies for tracing
+Date: Thu, 29 May 2025 21:17:39 +0000
+Message-ID: <412176.patch.21806777f2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <412176@nixpkgs.nixlore.dev>
+References: <412176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412176/commits/21806777f2c18104f043bb229f29adf5358983f2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Added optional `tracing` imports (less `opentelemetry-resourcedetector-gcp` which is unavailable)
-2. Version bump
-3. Disabled flaky test that compares execution time to a constant
-
-Supersedes #412104 to disable flaky test
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../google-cloud-spanner/default.nix          | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412176
-base-commit: 6dcfa18c9dacba525d65537daf3420f176b7b086
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index 66b18afb7c96..f1e6c1129008 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -19,14 +19,14 @@
+ 
+   # optional dependencies
+   libcst,
+-
+-  # testing
+-  google-cloud-monitoring,
+-  mmh3,
+-  mock,
+   opentelemetry-api,
+   opentelemetry-sdk,
+   opentelemetry-semantic-conventions,
++  google-cloud-monitoring,
++  mmh3,
++
++  # testing
++  mock,
+   pytest-asyncio,
+   pytestCheckHook,
+ }:
+@@ -54,10 +54,18 @@ buildPythonPackage rec {
+     proto-plus
+     protobuf
+     sqlparse
+-  ] ++ google-api-core.optional-dependencies.grpc;
++  ];
+ 
+   optional-dependencies = {
+     libcst = [ libcst ];
++    tracing = [
++      opentelemetry-api
++      opentelemetry-sdk
++      opentelemetry-semantic-conventions
++      # opentelemetry-resourcedetector-gcp # Not available in nixpkgs
++      google-cloud-monitoring
++      mmh3
++    ];
+   };
+ 
+   nativeCheckInputs = [
+@@ -70,7 +78,7 @@ buildPythonPackage rec {
+     opentelemetry-semantic-conventions
+     pytest-asyncio
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   preCheck = ''
+     # prevent google directory from shadowing google imports
+@@ -117,7 +125,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Cloud Spanner API client library";
+     homepage = "https://github.com/googleapis/python-spanner";
+-    changelog = "https://github.com/googleapis/python-spanner/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/python-spanner/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.sarahec ];
+   };

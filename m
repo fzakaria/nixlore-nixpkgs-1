@@ -1,49 +1,88 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangohud: hardcode libGL & libX11
-Date: Thu, 29 May 2025 05:53:07 +0000
-Message-ID: <411974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangohud: hardcode libGL & libX11
+Date: Thu, 29 May 2025 05:53:08 +0000
+Message-ID: <411974.patch.62f1946374dc@nixpkgs.nixlore.dev>
+In-Reply-To: <411974@nixpkgs.nixlore.dev>
+References: <411974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411974/commits/62f1946374dc9d463544293244ffc596f22b5c59
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #411956
-Fixes #347777
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/mangohud/default.nix      |  5 +++-
+ .../mangohud/hardcode-dependencies.patch      | 27 ++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/411974
-base-commit: 79aa28e0c752fb3dbc9b2cf3c618402be4846083
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index cba3c24f70d8..b565ce52b92c 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -10,6 +10,8 @@
+   gnused,
+   xdg-utils,
+   dbus,
++  libGL,
++  libX11,
+   hwdata,
+   mangohud32,
+   addDriverRunpath,
+@@ -20,7 +22,6 @@
+   ninja,
+   pkg-config,
+   unzip,
+-  libX11,
+   wayland,
+   libXNVCtrl,
+   nlohmann_json,
+@@ -138,6 +139,8 @@ stdenv.mkDerivation (finalAttrs: {
+       ];
+ 
+       libdbus = dbus.lib;
++      libGL = libGL;
++      libX11 = libX11;
+       inherit hwdata;
+     })
+   ];
+diff --git a/pkgs/tools/graphics/mangohud/hardcode-dependencies.patch b/pkgs/tools/graphics/mangohud/hardcode-dependencies.patch
+index c19b2081c97f..14589826208d 100644
+--- a/pkgs/tools/graphics/mangohud/hardcode-dependencies.patch
++++ b/pkgs/tools/graphics/mangohud/hardcode-dependencies.patch
+@@ -11,8 +11,33 @@ index 7379af1..4eef3fe 100644
+          SPDLOG_ERROR("Could not load libdbus-1.so.3");
+          return false;
+      }
++diff --git a/src/loaders/loader_glx.cpp b/src/loaders/loader_glx.cpp
++index aa453b8..0f6479d 100644
++--- a/src/loaders/loader_glx.cpp
+++++ b/src/loaders/loader_glx.cpp
++@@ -23,7 +23,7 @@ bool glx_loader::Load() {
++   handle = real_dlopen("glxtrace.so", RTLD_LAZY);
++ #endif
++   if (!handle)
++-    handle = real_dlopen("libGL.so.1", RTLD_LAZY);
+++    handle = real_dlopen("@libGL@/lib/libGL.so.1", RTLD_LAZY);
++   if (!handle) {
++     SPDLOG_ERROR("Failed to open " MANGOHUD_ARCH " libGL.so.1: {}", dlerror());
++     return false;
++diff --git a/src/loaders/loader_x11.cpp b/src/loaders/loader_x11.cpp
++index 214fd50..2f08857 100644
++--- a/src/loaders/loader_x11.cpp
+++++ b/src/loaders/loader_x11.cpp
++@@ -110,6 +110,6 @@ static std::shared_ptr<libx11_loader> loader;
++ std::shared_ptr<libx11_loader> get_libx11()
++ {
++     if (!loader)
++-        loader = std::make_shared<libx11_loader>("libX11.so.6");
+++        loader = std::make_shared<libx11_loader>("@libX11@/lib/libX11.so.6");
++     return loader;
++ }
+ diff --git a/src/logging.cpp b/src/logging.cpp
+-index ca986d4..c4d99ea 100644
++index 4ef7023..e24f6da 100644
+ --- a/src/logging.cpp
+ +++ b/src/logging.cpp
+ @@ -28,8 +28,12 @@ string exec(string command) {

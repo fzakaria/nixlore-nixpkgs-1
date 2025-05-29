@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.41 -> 0.8.42
-Date: Thu, 29 May 2025 22:59:04 +0000
-Message-ID: <412111.merged.1748559544@nixpkgs.nixlore.dev>
-In-Reply-To: <412111@nixpkgs.nixlore.dev>
-References: <412111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thefuck: drop
+Date: Thu, 29 May 2025 22:59:23 +0000
+Message-ID: <412191.r2879788515@nixpkgs.nixlore.dev>
+In-Reply-To: <412191@nixpkgs.nixlore.dev>
+References: <412191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412111
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412191#pullrequestreview-2879788515
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b76749a6ec6ffac6a58eb81b9099be34661f3fc.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

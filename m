@@ -1,27 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lact: init
-Date: Thu, 29 May 2025 14:33:12 +0000
-Message-ID: <411707.c2919596637@nixpkgs.nixlore.dev>
-In-Reply-To: <411707@nixpkgs.nixlore.dev>
-References: <411707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.kdl: init
+Date: Thu, 29 May 2025 14:33:18 +0000
+Message-ID: <412029.r2878526112@nixpkgs.nixlore.dev>
+In-Reply-To: <412029@nixpkgs.nixlore.dev>
+References: <412029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411707#issuecomment-2919596637
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#pullrequestreview-2878526112
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411707 --package nixosTests.lact`
-Commit: `322c443af1629e292feb6c6c48280dddfa0aece1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.lact
+Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>

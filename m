@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] homebridge: init at 1.11.0; homebridge-config-ui-x: init at 5.1.0; nixos/homebridge: init
-Date: Sun, 25 May 2025 19:11:10 +0000
-Message-ID: <262427.c2908020512@nixpkgs.nixlore.dev>
-In-Reply-To: <262427@nixpkgs.nixlore.dev>
-References: <262427@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 19:02:21 +0000
+Message-ID: <262427.rc2114571901@nixpkgs.nixlore.dev>
+In-Reply-To: <262427.patch.257c0b3921d4@nixpkgs.nixlore.dev>
+References: <262427@nixpkgs.nixlore.dev> <262427.patch.257c0b3921d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#issuecomment-2908020512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#discussion_r2114571901
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +let
+> +  version = "1.9.0";
+> +  src = fetchFromGitHub {
+> +    owner = "homebridge";
+> +    repo = "homebridge";
+> +    tag = "v${version}";
+> +    hash = "sha256-Ofj1QzDIeu4hjuonOlAHqrFDeU81gCEbMQaymyae8Pk=";
+> +  };
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2396
+AFAIK, buildNpmPackage has finalAttrs support, so don't use a let binding here.

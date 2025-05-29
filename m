@@ -1,80 +1,61 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] shaderc: refactor
-Date: Thu, 29 May 2025 15:03:02 +0000
-Message-ID: <412105.patch.1accecb7148f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] koboldcpp: 1.86.2 -> 1.92
+Date: Thu, 29 May 2025 15:03:03 +0000
+Message-ID: <412105.patch.69b0298f0735@nixpkgs.nixlore.dev>
 In-Reply-To: <412105@nixpkgs.nixlore.dev>
 References: <412105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412105/commits/1accecb7148f421927f0b4b28c72452cccbe9c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412105/commits/69b0298f0735e0218945d2f8c9f3715ea92d4fe4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 720370cb4010c407e102fa8fb708d1ec00bc6175)
+Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.92
+Diff: https://github.com/LostRuins/koboldcpp/compare/v1.86.2...v1.92
+(cherry picked from commit a547e041f6b367b6f129b2a4749a9750434468e8)
 ---
- .../development/compilers/shaderc/default.nix | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
-index 82c032985c86..e7df901ed2dc 100644
---- a/pkgs/development/compilers/shaderc/default.nix
-+++ b/pkgs/development/compilers/shaderc/default.nix
-@@ -7,11 +7,13 @@
-   autoSignDarwinBinariesHook,
-   cctools,
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 7b8acf13820a..c794db976700 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -25,6 +25,7 @@
+ 
+   vulkanSupport ? (!stdenv.hostPlatform.isDarwin),
+   vulkan-loader,
++  shaderc,
+   metalSupport ? stdenv.hostPlatform.isDarwin,
+   nix-update-script,
  }:
--# Like many google projects, shaderc doesn't gracefully support separately compiled dependencies, so we can't easily use
--# the versions of glslang and spirv-tools used by vulkan-loader. Exact revisions are taken from
-+# Like many google projects, shaderc doesn't gracefully support separately
-+# compiled dependencies, so we can't easily use the versions of glslang and
-+# spirv-tools used by vulkan-loader. Exact revisions are taken from
- # https://github.com/google/shaderc/blob/known-good/known_good.json
- 
--# Future work: extract and fetch all revisions automatically based on a revision of shaderc's known-good branch.
-+# Future work: extract and fetch all revisions automatically based on a revision
-+# of shaderc's known-good branch.
- let
-   glslang = fetchFromGitHub {
-     owner = "KhronosGroup";
-@@ -32,7 +34,7 @@ let
-     hash = "sha256-Q1i6i5XimULuGufP6mimwDW674anAETUiIEvDQwvg5Y=";
-   };
+@@ -40,13 +41,13 @@ let
  in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "shaderc";
-   version = "2025.2";
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.86.2";
++  version = "1.92";
  
-@@ -47,7 +49,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "google";
-     repo = "shaderc";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-u3gmH2lrkwBTZg9j4jInQceXK4MUWhKZPSPsN98mEkk=";
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zB/X4tfygpf3ZrQ9FtQCd3sxN11Ewlxz1+YCiw7iUZU=";
++    hash = "sha256-tVY8j3RlRiZ3UK5YTzyhV77nk97jRF8frtjq4Ws84WU=";
    };
  
-@@ -77,14 +79,14 @@ stdenv.mkDerivation rec {
-   # Fix the paths in .pc, even though it's unclear if all these .pc are really useful.
-   postFixup = ''
-     substituteInPlace "$dev"/lib/pkgconfig/*.pc \
--      --replace '=''${prefix}//' '=/' \
--      --replace "$dev/$dev/" "$dev/"
-+      --replace-fail '=''${prefix}//' '=/' \
-+      --replace-fail "$dev/$dev/" "$dev/"
-   '';
+   enableParallelBuilding = true;
+@@ -72,7 +73,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       clblast
+       ocl-icd
+     ]
+-    ++ lib.optionals vulkanSupport [ vulkan-loader ];
++    ++ lib.optionals vulkanSupport [
++      vulkan-loader
++      shaderc
++    ];
  
--  meta = with lib; {
--    inherit (src.meta) homepage;
-+  meta = {
-     description = "Collection of tools, libraries and tests for shader compilation";
--    platforms = platforms.all;
--    license = [ licenses.asl20 ];
-+    inherit (finalAttrs.src.meta) homepage;
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+   pythonPath = finalAttrs.pythonInputs;
+ 

@@ -1,15 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpeg2png: init at 1.02
-Date: Thu, 29 May 2025 14:26:21 +0000
-Message-ID: <411817.r2878503650@nixpkgs.nixlore.dev>
-In-Reply-To: <411817@nixpkgs.nixlore.dev>
-References: <411817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2hs: init at v4.1
+Date: Thu, 29 May 2025 14:27:03 +0000
+Message-ID: <412049.rc2114092411@nixpkgs.nixlore.dev>
+In-Reply-To: <412049.patch.f7c64722e523@nixpkgs.nixlore.dev>
+References: <412049@nixpkgs.nixlore.dev> <412049.patch.f7c64722e523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411817#pullrequestreview-2878503650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412049#discussion_r2114092411
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/d2/d2hs/package.nix b/pkgs/by-name/d2/d2hs/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  cmake,
+> +  pkg-config,
+> +  nlohmann_json,
+> +  spdlog,
+> +  argparse,
+> +  curl,
+> +}:
+> +stdenv.mkDerivation rec {
+
+consider using finalAttrs

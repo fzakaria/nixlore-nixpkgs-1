@@ -1,15 +1,16 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v4l2loopback
-Date: Thu, 29 May 2025 09:31:57 +0000
-Message-ID: <411759.closed.1748511117@nixpkgs.nixlore.dev>
-In-Reply-To: <411759@nixpkgs.nixlore.dev>
-References: <411759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedigroups: drop
+Date: Thu, 29 May 2025 09:32:20 +0000
+Message-ID: <411758.c2918844623@nixpkgs.nixlore.dev>
+In-Reply-To: <411758@nixpkgs.nixlore.dev>
+References: <411758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411759
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411758#issuecomment-2918844623
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://git.ondrovo.com/MightyPork/group-actor/pulls/21
+https://git.ondrovo.com/MightyPork/elefren-fork/pulls/1

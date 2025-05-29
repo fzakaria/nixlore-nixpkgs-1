@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gql: remove postPatch section
-Date: Thu, 29 May 2025 08:51:15 +0000
-Message-ID: <411879.merged.1748508675@nixpkgs.nixlore.dev>
-In-Reply-To: <411879@nixpkgs.nixlore.dev>
-References: <411879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mongodb-6_0: 6.0.19 -> 6.0.23
+Date: Thu, 29 May 2025 08:52:11 +0000
+Message-ID: <412010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4003f1b3c36afe24a8192f4d3762cf43d225db67.
+Bot-based backport to `release-25.05`, triggered by a label in #399593.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412010
+base-commit: d7a042ced421500c3380cba046a6783714db0f8b

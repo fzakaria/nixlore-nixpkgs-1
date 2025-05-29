@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 4.0.3 -> 4.1.0
-Date: Thu, 29 May 2025 23:32:56 +0000
-Message-ID: <411694.c2920810150@nixpkgs.nixlore.dev>
-In-Reply-To: <411694@nixpkgs.nixlore.dev>
-References: <411694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Switch to projectignis for card image downloads
+Date: Thu, 29 May 2025 23:40:22 +0000
+Message-ID: <411814.r2879834513@nixpkgs.nixlore.dev>
+In-Reply-To: <411814@nixpkgs.nixlore.dev>
+References: <411814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411694#issuecomment-2920810150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814#pullrequestreview-2879834513
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412197
+Approved.
+
+I could have swore they had prerelease cards, maybe they did in the past and it was changed.
+
+Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] openssh: disable memlocking when building with PAM support
-Date: Thu, 29 May 2025 04:55:27 +0000
-Message-ID: <411778.merged.1748494527@nixpkgs.nixlore.dev>
-In-Reply-To: <411778@nixpkgs.nixlore.dev>
-References: <411778@nixpkgs.nixlore.dev>
+Subject: Re: mangohud: missing libX11.so
+Date: Thu, 29 May 2025 04:57:06 +0000
+Message-ID: <411956.c2918295435@nixpkgs.nixlore.dev>
+In-Reply-To: <411956@nixpkgs.nixlore.dev>
+References: <411956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411778
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411956#issuecomment-2918295435
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ac478dcb45918646e99f36658c5bebfc2789834c.
+Ah, displaying by default was disabled in my config. Testing with [the example config](https://github.com/flightlessmango/MangoHud/blob/master/data/MangoHud.conf) suggests that only keybinds are broken.
+
+I wonder if hardcoding libX11.so in the LD_LIBRARY_PATH would cause issues. My hope is that the game would use the correct version if it's picky, and then it would just be available as a fallback if necessary, but I don't know enough about dynamic linking.

@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sortedl1: init at 1.0.1
-Date: Thu, 29 May 2025 19:19:12 +0000
-Message-ID: <402148.rc2114600465@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2025 20:00:00 +0000
+Message-ID: <402148.rc2114660312@nixpkgs.nixlore.dev>
 In-Reply-To: <402148.rc2062565736@nixpkgs.nixlore.dev>
 References: <402148@nixpkgs.nixlore.dev> <402148.rc2062565736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402148#discussion_r2114600465
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402148#discussion_r2114660312
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchPypi {
 
-See: https://github.com/NixOS/nixpkgs/pull/405714
+Thanks for the clarification, @Sigmanificient !

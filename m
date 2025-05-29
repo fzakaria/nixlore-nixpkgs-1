@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-testutils: 1.6.0 -> 1.6.4
-Date: Thu, 29 May 2025 18:47:29 +0000
-Message-ID: <409941.c2920276275@nixpkgs.nixlore.dev>
-In-Reply-To: <409941@nixpkgs.nixlore.dev>
-References: <409941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-google-analytics-app: cleanup
+Date: Thu, 29 May 2025 18:55:42 +0000
+Message-ID: <409963.r2879302931@nixpkgs.nixlore.dev>
+In-Reply-To: <409963@nixpkgs.nixlore.dev>
+References: <409963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409941#issuecomment-2920276275
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409963#pullrequestreview-2879302931
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need to target staging. I can run nixpkgs-review for you.
+Approved.
 
-OK, rebased.
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

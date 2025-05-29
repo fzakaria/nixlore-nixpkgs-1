@@ -1,12 +1,12 @@
 From: "datNoko" <sepp.niedermann@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] updated to v0.13.0
-Date: Thu, 29 May 2025 10:10:10 +0000
-Message-ID: <412033.patch.6dc68758bd42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] feishin: 0.12.6 -> 0.13.0
+Date: Thu, 29 May 2025 10:10:11 +0000
+Message-ID: <412033.patch.c929f91e90d6@nixpkgs.nixlore.dev>
 In-Reply-To: <412033@nixpkgs.nixlore.dev>
 References: <412033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412033/commits/6dc68758bd423b4c1c0fe213acf38a05a52b034f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412033/commits/c929f91e90d63d083282949231567b288cff7865
 X-GitHub-Login: datNoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

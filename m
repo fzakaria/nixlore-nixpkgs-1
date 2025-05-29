@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Thu, 29 May 2025 10:26:54 +0000
-Message-ID: <411663.c2918973314@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermost: disable more tests
+Date: Thu, 29 May 2025 10:27:54 +0000
+Message-ID: <412040.merged.1748514474@nixpkgs.nixlore.dev>
+In-Reply-To: <412040@nixpkgs.nixlore.dev>
+References: <412040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2918973314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412040
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally do not, but fair enough, I can live with it.
+Merged into release-25.05 as a4ccc4d05741e9b123fa644ec150fae7dd5194e5.

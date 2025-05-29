@@ -1,17 +1,27 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v4l2loopback
-Date: Thu, 29 May 2025 20:01:24 +0000
-Message-ID: <411759.c2920444558@nixpkgs.nixlore.dev>
-In-Reply-To: <411759@nixpkgs.nixlore.dev>
-References: <411759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epson_201310w: init at 1.0.1
+Date: Thu, 29 May 2025 20:01:37 +0000
+Message-ID: <411842.rc2114662564@nixpkgs.nixlore.dev>
+In-Reply-To: <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
+References: <411842@nixpkgs.nixlore.dev> <411842.patch.23b852ddd3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411759#issuecomment-2920444558
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411842#discussion_r2114662564
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyone know if there's a way to apply the fix on the stable branch (25.05)? I've found guides for using unstable packages, but I don't know how to get it working for a kernel module.
+> diff --git a/pkgs/by-name/ep/epson_201310w/package.nix b/pkgs/by-name/ep/epson_201310w/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  stdenv,
+> +  fetchurl,
+> +  rpmextract,
+> +  libjpeg,
+> +  cups,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "epson_201310w";
 
-https://github.com/amadejkastelic/nixos-config/blob/main/hosts/ryzen/hardware-configuration.nix#L26-L37
+I'm not super familiar with Epson printers, but wouldn't it make more sense to call this `epson_l120` or something like it, given this is the driver for that series of printers?

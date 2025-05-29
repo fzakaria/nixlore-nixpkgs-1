@@ -1,15 +1,49 @@
-From: "valentinegb" <valentinegb@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: not available on darwin platform
-Date: Thu, 29 May 2025 20:48:48 +0000
-Message-ID: <411190.c2920550490@nixpkgs.nixlore.dev>
-In-Reply-To: <411190@nixpkgs.nixlore.dev>
-References: <411190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tif22pnm: init at 2014-01-09
+Date: Thu, 29 May 2025 21:12:10 +0000
+Message-ID: <411166.c2920595409@nixpkgs.nixlore.dev>
+In-Reply-To: <411166@nixpkgs.nixlore.dev>
+References: <411166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411190#issuecomment-2920550490
-X-GitHub-Login: valentinegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411166#issuecomment-2920595409
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've gone the second route already and am currently using an obs-studio-bin package I made. I'm fairly new to Nix so I don't expect I'd be able to help much, but I could contribute obs-studio-bin to nixpkgs as a temporary solution if obs-studio isn't trivial to fix and there aren't any objections.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 411166`
+
+Logs: https://github.com/jwillikers/nixpkgs-review-gha/actions/runs/15332696119
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tif22pnm
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tif22pnm
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tif22pnm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tif22pnm

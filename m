@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.eza-preview init at 0-unstable-2025-05-22
-Date: Thu, 29 May 2025 16:14:22 +0000
-Message-ID: <409946.c2919900513@nixpkgs.nixlore.dev>
-In-Reply-To: <409946@nixpkgs.nixlore.dev>
-References: <409946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.11.3 -> 2.11.4
+Date: Thu, 29 May 2025 17:12:33 +0000
+Message-ID: <409879.c2920044977@nixpkgs.nixlore.dev>
+In-Reply-To: <409879@nixpkgs.nixlore.dev>
+References: <409879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409946#issuecomment-2919900513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409879#issuecomment-2920044977
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5518
+It's an option you have as a maintainer for this package. up to you

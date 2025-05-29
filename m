@@ -1,15 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "cadkin" <cadkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbctl: 0.16 -> 0.17, adoption
-Date: Wed, 28 May 2025 23:47:53 +0000
-Message-ID: <406002.r2876705017@nixpkgs.nixlore.dev>
-In-Reply-To: <406002@nixpkgs.nixlore.dev>
-References: <406002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
+Date: Thu, 29 May 2025 01:02:11 +0000
+Message-ID: <405793.c2917943781@nixpkgs.nixlore.dev>
+In-Reply-To: <405793@nixpkgs.nixlore.dev>
+References: <405793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406002#pullrequestreview-2876705017
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-2917943781
+X-GitHub-Login: cadkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Maybe related: #398669
+
+Although, this branch seems to cross compile fine given that everything is using a newer GCC version now. Maybe clang on darwin is lagging behind enough for this problem to crop up here as well?
+
+Either way, a fix might be something similar to [this](https://github.com/NixOS/nixpkgs/blob/e0fc6ccfe3c7419fbbd25d9a933eef5906529ad0/pkgs/development/libraries/gettext/default.nix#L135).

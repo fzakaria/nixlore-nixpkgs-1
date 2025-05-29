@@ -1,29 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
-Date: Thu, 29 May 2025 18:03:51 +0000
-Message-ID: <411870.rc2114484372@nixpkgs.nixlore.dev>
-In-Reply-To: <411870.patch.e7afe8614943@nixpkgs.nixlore.dev>
-References: <411870@nixpkgs.nixlore.dev> <411870.patch.e7afe8614943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.187.9 -> 0.188.3 (Fixes login issue)
+Date: Thu, 29 May 2025 18:12:47 +0000
+Message-ID: <412047.c2920192984@nixpkgs.nixlore.dev>
+In-Reply-To: <412047@nixpkgs.nixlore.dev>
+References: <412047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870#discussion_r2114484372
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412047#issuecomment-2920192984
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
-> @@ -1,133 +1,104 @@
-> [...]
-> +    # not avalilable in nixpkgs, doesn't seem to bother chromadb
-> +    "apache-bookkeeper-client"
-> +  ];
-> +
-> +  optional-dependencies = {
-> +    functions = functionDependencies;
-> +    avro = avroDependencies;
-> +    all = functionDependencies ++ avroDependencies;
+## `nixpkgs-review` result
 
-```suggestion
-    lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies))
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412047`
+Commit: `f76714dc442ea29f07d9f4d7426ffb0a54e353c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

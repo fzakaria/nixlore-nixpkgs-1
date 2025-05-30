@@ -1,41 +1,15 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] softhsm: fix and enable strictDeps
-Date: Fri, 30 May 2025 17:27:49 +0000
-Message-ID: <412425.patch.916d98f71ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] libspng: disable broken tests (#413837)
+Date: Fri, 30 May 2025 17:27:50 +0000
+Message-ID: <412425.patch.78e387e51eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/916d98f71ff31cb95428a280a81bf37e7af55982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/78e387e51eb07869e9ca4587bb89567d3e3baf5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/softhsm/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-index 48d64a0935d2..19be262667a4 100644
---- a/pkgs/by-name/so/softhsm/package.nix
-+++ b/pkgs/by-name/so/softhsm/package.nix
-@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
-     "--with-objectstore-backend-db"
-     "--sysconfdir=$out/etc"
-     "--localstatedir=$out/var"
-+    # The configure script checks for the sqlite3 command, but never uses it.
-+    # Provide an arbitrary executable file for cross scenarios.
-+    "ac_cv_path_SQLITE3=/"
-   ];
- 
-   buildInputs = [
-@@ -29,6 +32,8 @@ stdenv.mkDerivation rec {
-     sqlite
-   ];
- 
-+  strictDeps = true;
-+
-   postInstall = "rm -rf $out/var";
- 
-   meta = with lib; {
+[nixlore: commit 78e387e51eb07869e9ca4587bb89567d3e3baf5e is a merge and has no patch of its own.]

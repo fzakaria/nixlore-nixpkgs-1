@@ -1,48 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] toolong: unpin python311
-Date: Fri, 30 May 2025 00:10:10 +0000
-Message-ID: <412204.patch.26576db882c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] dooit-extras: unpin python311
+Date: Fri, 30 May 2025 00:10:11 +0000
+Message-ID: <412204.patch.94ea5940baeb@nixpkgs.nixlore.dev>
 In-Reply-To: <412204@nixpkgs.nixlore.dev>
 References: <412204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412204/commits/26576db882c4fd5c5558744a8ec7617018aeea5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412204/commits/94ea5940baeb3818b132d1dd920d4e91d68fd9c9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/toolong/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/do/dooit-extras/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/to/toolong/package.nix b/pkgs/by-name/to/toolong/package.nix
-index 43001174c7e8..43124204e9bf 100644
---- a/pkgs/by-name/to/toolong/package.nix
-+++ b/pkgs/by-name/to/toolong/package.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
+index ec68b74ba121..2d84146d45a6 100644
+--- a/pkgs/by-name/do/dooit-extras/package.nix
++++ b/pkgs/by-name/do/dooit-extras/package.nix
+@@ -1,13 +1,10 @@
  {
    lib,
--  python311Packages,
-+  python3Packages,
    fetchFromGitHub,
-   testers,
-   toolong,
+-  python311,
++  python3,
+   dooit,
+   nix-update-script,
  }:
- 
--python311Packages.buildPythonApplication {
-+python3Packages.buildPythonApplication {
-   pname = "toolong";
-   version = "1.4.0";
-   pyproject = true;
-@@ -18,8 +18,8 @@ python311Packages.buildPythonApplication {
-     hash = "sha256-HrmU7HxWKYrbV25Y5CHLw7/7tX8Y5mTsTL1aXGGTSIo=";
-   };
- 
--  build-system = [ python311Packages.poetry-core ];
--  dependencies = with python311Packages; [
-+  build-system = [ python3Packages.poetry-core ];
-+  dependencies = with python3Packages; [
-     click
-     textual
-     typing-extensions
+-let
+-  python3 = python311;
+-in
+ python3.pkgs.buildPythonPackage rec {
+   pname = "dooit-extras";
+   version = "0.2.0";

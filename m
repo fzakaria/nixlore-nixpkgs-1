@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] rcu: 2025.001s -> 4.0.24
-Date: Fri, 30 May 2025 15:30:21 +0000
-Message-ID: <412380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rcu: 2025.001s -> 4.0.24
+Date: Fri, 30 May 2025 15:30:22 +0000
+Message-ID: <412380.patch.66edb16a6b19@nixpkgs.nixlore.dev>
+In-Reply-To: <412380@nixpkgs.nixlore.dev>
+References: <412380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412380/commits/66edb16a6b193995bb8f4c121ca0616ab39cfb5a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410770.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 79e0c73b8f5b709be488b1b1382f7841b1dea489)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412380
-base-commit: 428e791bafca85337a8b81519c94db4247a8a201
+ pkgs/by-name/rc/rcu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index a34559c31e47..0605e31f57f7 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -20,15 +20,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "2025.001s";
++  version = "4.0.24";
+ 
+   format = "other";
+ 
+   src =
+     let
+       src-tarball = requireFile {
+-        name = "rcu-d${version}-source.tar.gz";
+-        hash = "sha256-QC9ieulYAmE9pwt1/eZmyI5MZfRV0f24Pe5oKtuXNok=";
++        name = "rcu-${version}-source.tar.gz";
++        hash = "sha256-3rZiqg8Uuta3kI2m+2rBZ1XzN9bFds+emhivH5X7sJg=";
+         url = "https://www.davisr.me/projects/rcu/";
+       };
+     in

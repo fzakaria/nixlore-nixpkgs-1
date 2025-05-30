@@ -1,146 +1,99 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] tests/taler: authenticate users with tokens
-Date: Fri, 30 May 2025 10:07:33 +0000
-Message-ID: <412297.patch.a6db9673e7da@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] tests/taler: create exchange credentials at runtime
+Date: Fri, 30 May 2025 10:07:34 +0000
+Message-ID: <412297.patch.a5b156567bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <412297@nixpkgs.nixlore.dev>
 References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/a6db9673e7daf30dc19354df7af5cbd5ffbed656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/a5b156567bd34d3dd2ac4397eaa50e3c8179478c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Basic auth is deprecated, so exchange credentials must be set at runtime
+because it requires a token from the bank.
 ---
- nixos/tests/taler/common/scripts.nix | 18 ++++++++++++++++--
- nixos/tests/taler/tests/basic.nix    | 20 +++++++++++++++-----
- 2 files changed, 31 insertions(+), 7 deletions(-)
+ nixos/tests/taler/common/nodes.nix         |  7 ++++++-
+ nixos/tests/taler/common/scripts.nix       | 11 +++++++++++
+ nixos/tests/taler/conf/taler-accounts.conf |  6 ------
+ nixos/tests/taler/tests/basic.nix          |  6 ++++++
+ 4 files changed, 23 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/tests/taler/common/nodes.nix b/nixos/tests/taler/common/nodes.nix
+index fcfcb6d6648f..2b9a9ea6a878 100644
+--- a/nixos/tests/taler/common/nodes.nix
++++ b/nixos/tests/taler/common/nodes.nix
+@@ -55,7 +55,12 @@ rec {
+             settings = {
+               taler.CURRENCY = CURRENCY;
+             };
+-            includes = [ ../conf/taler-accounts.conf ];
++            includes = [
++              ../conf/taler-accounts.conf
++              # The exchange requires a token from the bank, so its credentials
++              # need to be set at runtime
++              "/etc/taler/secrets/exchange-account.secret.conf"
++            ];
+             exchange = {
+               enable = true;
+               debug = true;
 diff --git a/nixos/tests/taler/common/scripts.nix b/nixos/tests/taler/common/scripts.nix
-index 98487c76ccf6..c074e9b03c6c 100644
+index c074e9b03c6c..cad9935fc98a 100644
 --- a/nixos/tests/taler/common/scripts.nix
 +++ b/nixos/tests/taler/common/scripts.nix
-@@ -68,6 +68,20 @@ in
-               + command
-           )
+@@ -83,6 +83,17 @@ in
+           return json.loads(response)["access_token"]
  
-+      # https://docs.taler.net/core/api-corebank.html#authentication
-+      def create_token(machine, username, password):
-+          """Create a read-write bank access token for a user"""
-+          response = succeed(machine, [
-+              "curl -X POST",
-+              f"-u {username}:{password}",
-+              "-H 'Content-Type: application/json'",
-+              """
-+              --data '{ "scope": "readwrite" }'
-+              """,
-+              f"-sSfL 'http://bank:8082/accounts/{username}/token'"
-+          ])
-+          return json.loads(response)["access_token"]
+ 
++      # Basic auth is deprecated, so exchange credentials must be set at
++      # runtime because it requires a token from the bank.
++      def create_exchange_auth(token: str):
++          template = f"""
++          [exchange-accountcredentials-test]
++          WIRE_GATEWAY_URL = http://bank:8082/accounts/exchange/taler-wire-gateway/
++          WIRE_GATEWAY_AUTH_METHOD = BEARER
++          TOKEN = "{token}"
++          """
++          return "\n".join([line.strip() for line in template.splitlines()])
 +
- 
        def verify_balance(balanceWanted: str):
            """Compare Taler CLI wallet balance with expected amount"""
-@@ -84,14 +98,14 @@ in
-               client.succeed(f"echo Withdraw successfully made. New balance: {balanceWanted}")
- 
- 
--      def verify_conversion(regionalWanted: str):
-+      def verify_conversion(regionalWanted: str, accessToken: str):
-           """Compare converted Libeufin Nexus funds with expected regional currency"""
-           # Get transaction details
-           response = json.loads(
-               succeed(bank, [
-                   "curl -sSfL",
-+                  f"-H 'Authorization: Bearer {accessToken}'",
-                   # TODO: get exchange from config?
--                  "-u exchange:exchange",
-                   "http://bank:8082/accounts/exchange/transactions"
-               ])
-           )
+           balance = wallet_cli("balance --json")
+diff --git a/nixos/tests/taler/conf/taler-accounts.conf b/nixos/tests/taler/conf/taler-accounts.conf
+index 9246c25a83ad..8cfb482eb063 100644
+--- a/nixos/tests/taler/conf/taler-accounts.conf
++++ b/nixos/tests/taler/conf/taler-accounts.conf
+@@ -2,9 +2,3 @@
+ PAYTO_URI = payto://x-taler-bank/bank:8082/exchange?receiver-name=Exchange
+ ENABLE_DEBIT = YES
+ ENABLE_CREDIT = YES
+-
+-[exchange-accountcredentials-test]
+-WIRE_GATEWAY_URL = http://bank:8082/accounts/exchange/taler-wire-gateway/
+-WIRE_GATEWAY_AUTH_METHOD = BASIC
+-USERNAME = exchange
+-PASSWORD = exchange
 diff --git a/nixos/tests/taler/tests/basic.nix b/nixos/tests/taler/tests/basic.nix
-index 3eeb50b04fa9..83c9e90cffe5 100644
+index 83c9e90cffe5..4dc750adc45a 100644
 --- a/nixos/tests/taler/tests/basic.nix
 +++ b/nixos/tests/taler/tests/basic.nix
-@@ -78,6 +78,9 @@ import ../../make-test-python.nix (
+@@ -76,11 +76,17 @@ import ../../make-test-python.nix (
+ 
+ 
          exchange.start()
++
++        # exchange credentials must be set at runtime because it requires a token from the bank
++        exchange.succeed("mkdir -p /etc/taler/secrets/")
++        exchange.succeed("touch /etc/taler/secrets/exchange-account.secret.conf")
++
          exchange.wait_for_open_port(8081)
  
-+        # Create access token for exchange
-+        accessTokenExchange = create_token(exchange, "exchange", "exchange")
-+
+         # Create access token for exchange
+         accessTokenExchange = create_token(exchange, "exchange", "exchange")
+ 
++        exchange.succeed(f'echo "{create_exchange_auth(accessTokenExchange)}" > /etc/taler/secrets/exchange-account.secret.conf')
  
          with subtest("Set up exchange"):
              exchange.wait_until_succeeds("taler-exchange-offline download sign upload")
-@@ -96,12 +99,14 @@ import ../../make-test-python.nix (
-         merchant.start()
-         merchant.wait_for_open_port(8083)
- 
-+        # Create access token for merchant
-+        accessTokenMerchant = create_token(client, "merchant", "merchant")
- 
-         with subtest("Set up merchant"):
-             # Create default instance (similar to admin)
-             succeed(merchant, [
-                 "curl -X POST",
--                "-H 'Authorization: Bearer secret-token:super_secret'",
-+                f"-H 'Authorization: Bearer {accessTokenMerchant}'",
-                 """
-                 --data '{
-                   "auth": { "method": "external" },
-@@ -150,6 +155,8 @@ import ../../make-test-python.nix (
- 
-         client.succeed("curl -s http://exchange:8081/")
- 
-+        # Create access token for user
-+        accessTokenUser = create_token(client, "${TUSER}", "${TPASS}")
- 
-         # Make a withdrawal from the CLI wallet
-         with subtest("Make a withdrawal from the CLI wallet"):
-@@ -164,7 +171,7 @@ import ../../make-test-python.nix (
-             withdrawal = json.loads(
-                 succeed(client, [
-                     "curl -X POST",
--                    "-u ${TUSER}:${TPASS}",
-+                    f"-H 'Authorization: Bearer {accessTokenUser}'",
-                     "-H 'Content-Type: application/json'",
-                     f"""--data '{{"amount": "{balanceWanted}"}}'""", # double brackets escapes them
-                     "-sSfL 'http://bank:8082/accounts/${TUSER}/withdrawals'"
-@@ -176,7 +183,7 @@ import ../../make-test-python.nix (
-                 wallet_cli(f"withdraw accept-uri {withdrawal["taler_withdraw_uri"]} --exchange http://exchange:8081/")
-                 succeed(client, [
-                     "curl -X POST",
--                    "-u ${TUSER}:${TPASS}",
-+                    f"-H 'Authorization: Bearer {accessTokenUser}'",
-                     "-H 'Content-Type: application/json'",
-                     f"-sSfL 'http://bank:8082/accounts/${TUSER}/withdrawals/{withdrawal["withdrawal_id"]}/confirm'"
-                 ])
-@@ -231,14 +238,17 @@ import ../../make-test-python.nix (
-             with subtest("Libeufin Nexus currency conversion"):
-                 regionalWanted = "20"
- 
-+                # Create access token
-+                accessTokenAdmin = create_token(bank, "${AUSER}", "${APASS}")
-+
-                 # Setup Nexus ebics keys
-                 systemd_run(bank, "libeufin-nexus ebics-setup -L debug -c /etc/libeufin/libeufin.conf", "libeufin-nexus")
- 
-                 # Set currency conversion rates (1:1)
-                 succeed(bank, [
-                     "curl -X POST",
-+                    f"-H 'Authorization: Bearer {accessTokenAdmin}'",
-                     "-H 'Content-Type: application/json'",
--                    "-u ${AUSER}:${APASS}",
-                     """
-                     --data '{
-                       "cashin_ratio": "1",
-@@ -264,7 +274,7 @@ import ../../make-test-python.nix (
-                 systemd_run(bank, f"""libeufin-nexus testing fake-incoming -c ${bankConfig} --amount="${FIAT_CURRENCY}:{regionalWanted}" --subject="{reservePub}" "payto://iban/CH4740123RW4167362694" """, "libeufin-nexus")
-                 wallet_cli("run-until-done")
- 
--                verify_conversion(regionalWanted)
-+                verify_conversion(regionalWanted, accessTokenExchange)
-       '';
-   }
- )

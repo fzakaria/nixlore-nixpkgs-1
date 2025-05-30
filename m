@@ -1,15 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: unpin python311
-Date: Fri, 30 May 2025 02:12:26 +0000
-Message-ID: <412204.c2921041498@nixpkgs.nixlore.dev>
-In-Reply-To: <412204@nixpkgs.nixlore.dev>
-References: <412204@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_15.virtualbox
+Date: Fri, 30 May 2025 02:19:57 +0000
+Message-ID: <412144.c2921051838@nixpkgs.nixlore.dev>
+In-Reply-To: <412144@nixpkgs.nixlore.dev>
+References: <412144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412204#issuecomment-2921041498
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412144#issuecomment-2921051838
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i dug through the git history to see why they were pinned to begin with, i ended up reverting two of my original commits
+From my investigation, this is most likely being caused by the removal of the following lines from `lib/modules/6.14.8/source/scripts/Makefile.lib` in the kbuild build system.
+
+```make
+# Backward compatibility
+asflags-y  += $(EXTRA_AFLAGS)
+ccflags-y  += $(EXTRA_CFLAGS)
+cppflags-y += $(EXTRA_CPPFLAGS)
+ldflags-y  += $(EXTRA_LDFLAGS)
+```
+
+Therefore, this is most likely a VirtualBox problem, as they are relying on `EXTRA_CFLAGS` to define include directories.

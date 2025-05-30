@@ -1,29 +1,29 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] python3Packages.matplotlib-scalebar: init at 0.9.0
-Date: Fri, 30 May 2025 21:30:12 +0000
-Message-ID: <412482.patch.64b2aebbd7e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] python3Packages.orix: init at 0.13.3
+Date: Fri, 30 May 2025 21:30:13 +0000
+Message-ID: <412482.patch.b752a1bc6ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/64b2aebbd7e96366e5a338ddcfeabac9ddff0437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/b752a1bc6ad7517af99dfebaec2317922d84193b
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../matplotlib-scalebar/default.nix           | 48 +++++++++++++++++++
+ .../python-modules/orix/default.nix           | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/matplotlib-scalebar/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orix/default.nix
 
-diff --git a/pkgs/development/python-modules/matplotlib-scalebar/default.nix b/pkgs/development/python-modules/matplotlib-scalebar/default.nix
+diff --git a/pkgs/development/python-modules/orix/default.nix b/pkgs/development/python-modules/orix/default.nix
 new file mode 100644
-index 000000000000..8ffa476429f3
+index 000000000000..83f821560e2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/matplotlib-scalebar/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/orix/default.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,41 +31,66 @@ index 000000000000..8ffa476429f3
 +  pythonOlder,
 +
 +  hatchling,
-+  hatch-vcs,
 +
++  dask,
++  diffpy-structure,
++  h5py,
 +  matplotlib,
++  numba,
++  numpy,
++  pooch,
++  pycifrw,
++  scipy,
++  tqdm,
++  typing-extensions,
++  matplotlib-scalebar,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "matplotlib-scalebar";
-+  version = "0.9.0";
++  pname = "orix";
++  version = "0.13.3";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ppinard";
++    owner = "pyxem";
 +    repo = pname;
-+    tag = version;
-+    hash = "sha256-qVm3nfLzlrWnrKUP2fHCsUNkNDKABFDXwL5xcQ/FBDo=";
++    rev = "v${version}";
++    hash = "sha256-nXLRdv96fkq5ADlgoGzFKJudD+aRH/gdCbipDcqj0x0=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
++  postPatch = ''
++    # Ignore pinned versions
++    sed -i "s/\"\(.*\)\(==\|>=\).*\"/\"\1\"/g" pyproject.toml
++  '';
 +
-+  build-system = [
++  disabled = pythonOlder "3.10";
++
++  buildInputs = [
 +    hatchling
-+    hatch-vcs
 +  ];
 +
 +  dependencies = [
++    dask
++    diffpy-structure
++    h5py
 +    matplotlib
++    numba
++    numpy
++    pooch
++    pycifrw
++    scipy
++    tqdm
++    typing-extensions
++    matplotlib-scalebar
 +  ];
 +
-+  pythonImportsCheck = [ "matplotlib_scalebar" ];
++  pythonImportsCheck = [ "orix" ];
 +
 +  meta = with lib; {
-+    description = "Provides a new artist for matplotlib to display a scale bar, aka micron bar";
-+    homepage = "https://github.com/ppinard/matplotlib-scalebar";
-+    license = licenses.bsd2;
++    description = "An open-source Python library for analysing orientations and crystal symmetry";
++    homepage = "https://github.com/pyxem/orix";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [
 +      classic-ally
 +      hcenge
@@ -73,15 +98,15 @@ index 000000000000..8ffa476429f3
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c33b3050bb6..046dd84c52e5 100644
+index 046dd84c52e5..0f1d84cd94a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8622,6 +8622,8 @@ self: super: with self; {
+@@ -10665,6 +10665,8 @@ self: super: with self; {
  
-   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };
+   orgparse = callPackage ../development/python-modules/orgparse { };
  
-+  matplotlib-scalebar = callPackage ../development/python-modules/matplotlib-scalebar { };
++  orix = callPackage ../development/python-modules/orix { };
 +
-   matplotlib-sixel = callPackage ../development/python-modules/matplotlib-sixel { };
+   orjson = callPackage ../development/python-modules/orjson { };
  
-   matplotlib-venn = callPackage ../development/python-modules/matplotlib-venn { };
+   orm = callPackage ../development/python-modules/orm { };

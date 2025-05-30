@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edopro: Switch to projectignis for card image downloads
-Date: Fri, 30 May 2025 12:33:31 +0000
-Message-ID: <411814.c2922276986@nixpkgs.nixlore.dev>
-In-Reply-To: <411814@nixpkgs.nixlore.dev>
-References: <411814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: configurable blocksize
+Date: Fri, 30 May 2025 12:40:40 +0000
+Message-ID: <411966.r2881241912@nixpkgs.nixlore.dev>
+In-Reply-To: <411966@nixpkgs.nixlore.dev>
+References: <411966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411814#issuecomment-2922276986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411966#pullrequestreview-2881241912
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412326
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2hs: init at v4.1
-Date: Fri, 30 May 2025 07:28:44 +0000
-Message-ID: <412049.c2921472185@nixpkgs.nixlore.dev>
-In-Reply-To: <412049@nixpkgs.nixlore.dev>
-References: <412049@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networkd-dispatcher: Tailscale UDP GRO rule not being applied correctly
+Date: Fri, 30 May 2025 08:04:49 +0000
+Message-ID: <411980.c2921551395@nixpkgs.nixlore.dev>
+In-Reply-To: <411980@nixpkgs.nixlore.dev>
+References: <411980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412049#issuecomment-2921472185
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411980#issuecomment-2921551395
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The installPhase has to be modified since the package tries to install to /etc.
+Maybe @onny can help since they maintain the package? I'm not using the module anymore, so not sure I can be of much help here. Sorry.

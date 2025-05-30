@@ -1,18 +1,15 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] satty: 0.18.0 -> 0.18.1
-Date: Fri, 30 May 2025 12:20:28 +0000
-Message-ID: <412315.c2922247778@nixpkgs.nixlore.dev>
-In-Reply-To: <412315@nixpkgs.nixlore.dev>
-References: <412315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsop: 0.6.4 -> 0.7.0
+Date: Fri, 30 May 2025 12:21:13 +0000
+Message-ID: <412317.merged.1748607673@nixpkgs.nixlore.dev>
+In-Reply-To: <412317@nixpkgs.nixlore.dev>
+References: <412317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412315#issuecomment-2922247778
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412317
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the current version (0.18.0) suffers from a regression which introduced a crash with cryptic error message when no config file is present (default).
-[upstream ref](https://github.com/gabm/Satty/releases/tag/v0.18.1)
-
-it is fixed in 0.18.1
+Merged into master as 59649e0e8046ec76e9facf55939a23fd03773849.

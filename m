@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.google-cloud-iam: 2.18.3 -> 2.19.0
-Date: Fri, 30 May 2025 18:55:15 +0000
-Message-ID: <409586.rc2116470446@nixpkgs.nixlore.dev>
-In-Reply-To: <409586.patch.5b53db3dba24@nixpkgs.nixlore.dev>
-References: <409586@nixpkgs.nixlore.dev> <409586.patch.5b53db3dba24@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 19:06:53 +0000
+Message-ID: <409586.rc2116488476@nixpkgs.nixlore.dev>
+In-Reply-To: <409586.rc2116470446@nixpkgs.nixlore.dev>
+References: <409586@nixpkgs.nixlore.dev> <409586.rc2116470446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586#discussion_r2116470446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586#discussion_r2116488476
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    tag = "google-cloud-iam-v${version}";
 > +    sha256 = "sha256-E1LISOLQcXqUMTTPLR+lwkR6gF1fuGGB44j38cIK/Z4=";
 
-```suggestion
-    hash = "sha256-E1LISOLQcXqUMTTPLR+lwkR6gF1fuGGB44j38cIK/Z4=";
-```
+$BADWORD. Fixed.
+
+I wish we had a linter that would catch this stuff.

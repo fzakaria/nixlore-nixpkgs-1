@@ -1,24 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
-Date: Fri, 30 May 2025 17:18:36 +0000
-Message-ID: <397211.rc2116293117@nixpkgs.nixlore.dev>
-In-Reply-To: <397211.patch.b27f4ff50d50@nixpkgs.nixlore.dev>
-References: <397211@nixpkgs.nixlore.dev> <397211.patch.b27f4ff50d50@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 18:27:00 +0000
+Message-ID: <397211.c2923110596@nixpkgs.nixlore.dev>
+In-Reply-To: <397211@nixpkgs.nixlore.dev>
+References: <397211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#discussion_r2116293117
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#issuecomment-2923110596
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/segger-jlink/package.nix b/pkgs/by-name/se/segger-jlink/package.nix
-> @@ -4,6 +4,11 @@
->    fetchurl,
->    callPackage,
->    autoPatchelfHook,
-> +  cpio,
-> +  gzip,
-> +  makeWrapper,
+## `nixpkgs-review` result
 
-Shouldn't we use makeBinaryWrapper by default ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397211 --extra-nixpkgs-config '{ allowUnfree = true; segger-jlink.acceptLicense = true; permittedInsecurePackages = [ "segger-jlink-qt4-824" ]; }'`

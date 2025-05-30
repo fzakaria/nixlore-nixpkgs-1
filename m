@@ -1,44 +1,78 @@
-From: "viitorags" <viitorags@users.noreply.github.com>
+From: "viitorags" <vitorgabriels1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] pokemon-colorscripts: init at 2024-10-19-8fab453
-Date: Fri, 30 May 2025 20:51:58 +0000
-Message-ID: <412473@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] pokemon-colorscripts: init at 2024-10-19-8fab453
+Date: Fri, 30 May 2025 20:51:59 +0000
+Message-ID: <412473.patch.3229f9ba4a17@nixpkgs.nixlore.dev>
+In-Reply-To: <412473@nixpkgs.nixlore.dev>
+References: <412473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412473/commits/3229f9ba4a1717d1ac0db180431b48d20f9038ed
 X-GitHub-Login: viitorags
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the new package `pokemon-colorscripts`.
-
-It's a collection of scripts that display Pokémon sprites with colors in the terminal.
-Homepage: https://gitlab.com/phoneybadger/pokemon-colorscripts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [ ] NixOS test(s)
-  - and/or [ ] package tests
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - [ ] made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- Nixpkgs 25.11 Release Notes (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- NixOS 25.11 Release Notes (https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412473
-base-commit: 668b089f3418d09158ea72075b9819ac3a6560dc
+ .../po/pokemon-colorscripts/package.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/po/pokemon-colorscripts/package.nix
+
+diff --git a/pkgs/by-name/po/pokemon-colorscripts/package.nix b/pkgs/by-name/po/pokemon-colorscripts/package.nix
+new file mode 100644
+index 000000000000..5f9dd8c4007d
+--- /dev/null
++++ b/pkgs/by-name/po/pokemon-colorscripts/package.nix
+@@ -0,0 +1,39 @@
++{
++  stdenv,
++  fetchFromGitLab,
++  # patchShebangs,
++  lib,
++  ...
++}:
++
++stdenv.mkDerivation {
++  pname = "pokemon-colorscripts";
++  version = "2024-10-19-8fab453";
++
++  src = fetchFromGitLab {
++    owner = "phoneybadger";
++    repo = "pokemon-colorscripts";
++    rev = "8fab453f15eeb20cbae61e297698e2a892a690b9";
++    sha256 = "19bybxbdid0xf92sz4w8i0rcjf0xr0v0yjrchnbjvvddfaj6d9c0";
++  };
++
++  # nativeBuildInputs = [ patchShebangs ];
++
++  postPatch = ''
++    patchShebangs ./install.sh
++    substituteInPlace install.sh --replace /usr/local $out
++  '';
++
++  installPhase = ''
++    mkdir -p $out/opt
++    mkdir -p $out/bin
++    ./install.sh
++  '';
++
++  meta = with lib; {
++    description = "Scripts for Pokémon color manipulation";
++    homepage = "https://gitlab.com/phoneybadger/pokemon-colorscripts";
++    license = licenses.mit;
++    maintainers = with maintainers; [ viitorags ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5d3682cdcca..4eb4de781857 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2365,6 +2365,8 @@ with pkgs;
+     electron = electron_35;
+   };
+ 
++  pokemon-colorscripts = callPackage ../by-name/po/pokemon-colorscripts/package.nix { };
++
+   pixcat = with python3Packages; toPythonApplication pixcat;
+ 
+   pyznap = python3Packages.callPackage ../tools/backup/pyznap { };

@@ -1,31 +1,21 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Thu, 29 May 2025 14:31:26 +0000
-Message-ID: <385143.c2919591347@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 09:10:30 +0000
+Message-ID: <385143.c2921727527@nixpkgs.nixlore.dev>
 In-Reply-To: <385143@nixpkgs.nixlore.dev>
 References: <385143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2919591347
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2921727527
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said before, I am very sorry that I failed to notice this PR earlier. I think there is mischaracterization that because of this failure the PR is being treated unfairly. That isn't true.
+I understand the risks, but I feel like they are blown out of proportion. My own sense is that we will get at most 10 users of this feature in the next release cycle. We won't see any difference in quality of the packages because people still have to learn to patch them after 2 weeks. The impact scope is limited because this feature is behind a flag. Which also help redirect users back to @Ekleog if they are having any issues.
 
-> A better way to find out, is to merge the PR, wait for the future to happen, and then change/remove the feature accordingly
+So how do we find out who is right or wrong?
 
-Our users should be the subjects of a great experiment? This sounds reckless to me.
+That's what I mean by hypothetical, it's the nature of the argument. I don't mean to disparage you. I believe you are being truthful and basing your own asseement based on your extensive personal experience. At the same time, nobody's future prediction are 100% accurate. That's why I am asking if @winterqt (but this also applies to you), if you are really sure. Especially since this is coming in so late in the PR.
 
-> is your opinion that strong that it's worth losing @Ekleog as a contributor?
-
-If these are the stakes then it is artificial. Why should Ekleog's contributions hold more weight than my own, or anyone else's? It is not a normal conclusion that because your change is not included therefore you will scorch the project from your efforts. We shouldn't cater Nixpkgs to Ekleog's intentions.
-
-> not based on strong technical argument that would be revealed, but based on hypothetical scenarios.
-
-This is an extremely disingenuous representation of the arguments made by me and others. The opinions against this PR are not hypothetical. I am also a nixpkgs contributor, so are the others. We're not making up the idea that these sorts of things lead to maintenance struggles. We've lived it. Indeed, this PR will create confusion and struggle that I personally am not looking forward to dealing with.
-
----
-
-I feel this PR is experiencing a crisis of identity. It has become political, but that doesn't change its substance. Indeed, the objection I have is the result of analysis of the substance, not a political one. Is my opinion strong enough "that it's worth losing @Ekleog as a contributor"? It's not for me to decide. These are the norms in nixpkgs. If one doesn't like it, there's not much to be done.
+Another approach could be to say; since there was an issue with the process and this was found out late, we will let the experiment run behind an experimental flag. Note all the objections, and then re-assess at the next NixOS release how things are going. And then you'll have the pleasure to tell me I was wrong :-). That would feel more fair and collaborative to me.

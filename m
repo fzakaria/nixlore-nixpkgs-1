@@ -1,27 +1,48 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: fix and enable strictDeps build
-Date: Fri, 30 May 2025 21:58:36 +0000
-Message-ID: <412489.rc2116714900@nixpkgs.nixlore.dev>
-In-Reply-To: <412489.patch.66496d64caba@nixpkgs.nixlore.dev>
-References: <412489@nixpkgs.nixlore.dev> <412489.patch.66496d64caba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.clangd_extensions-nvim: unstable-2025-10-05 -> 0-unstable-2025-01-27
+Date: Fri, 30 May 2025 21:59:12 +0000
+Message-ID: <412402.c2923591812@nixpkgs.nixlore.dev>
+In-Reply-To: <412402@nixpkgs.nixlore.dev>
+References: <412402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412489#discussion_r2116714900
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412402#issuecomment-2923591812
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
-> @@ -70,17 +72,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    perl
-> +    pkg-config
->      tcl
-> +    w3m
->      which
->      zlib
-> -    w3m
-> -    pkg-config
+## `nixpkgs-review` result
 
-I just sorted the build list here, the only actual additions were perl and libkrb5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412402`
+Commit: `849d9e13df8a3af5fe3cdbb2df5d71673a30d62a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.clangd_extensions-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.clangd_extensions-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.clangd_extensions-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.clangd_extensions-nvim

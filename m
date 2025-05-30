@@ -1,45 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caldetas" <caldetas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sea-orm-cli: 1.1.11 -> 1.1.12
-Date: Fri, 30 May 2025 13:25:11 +0000
-Message-ID: <412344.patch.5033057ec17e@nixpkgs.nixlore.dev>
-In-Reply-To: <412344@nixpkgs.nixlore.dev>
-References: <412344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] seafile: update outdated manual links in package metadata
+Date: Fri, 30 May 2025 13:26:04 +0000
+Message-ID: <412345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412344/commits/5033057ec17e382fe5cff94236f80d112f5946ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412345
+X-GitHub-Login: caldetas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sea-orm-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR updates outdated or broken Seafile documentation links in the package metadata (`description`, `longDescription`, etc.).
 
-diff --git a/pkgs/by-name/se/sea-orm-cli/package.nix b/pkgs/by-name/se/sea-orm-cli/package.nix
-index 98d140d5de49..cde6bcbd2dd9 100644
---- a/pkgs/by-name/se/sea-orm-cli/package.nix
-+++ b/pkgs/by-name/se/sea-orm-cli/package.nix
-@@ -9,11 +9,11 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sea-orm-cli";
--  version = "1.1.11";
-+  version = "1.1.12";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-JaUlRQfYTg/5GC3SHjDRYHc54naOW4NpdfB6lMcQqog=";
-+    hash = "sha256-549ZThGMQ601q0nrzAD20MIrErANcghtB+DxYPUBUt4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-oytYVAbmGPotnnI7morg8ePH8Ox1hD1WhGwEct4F0vw=";
-+  cargoHash = "sha256-pwOsuet1qV7175pso5tZm1VY4JznCx63XNcBX0Jh4F4=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+The previous links pointed to deprecated or missing pages. These have been replaced with the current Seafile manual URLs at `https://manual.seafile.com/`.
+
+This improves the accuracy of the metadata and helps users find relevant documentation more easily.
+
+## Things done
+
+- [x] Updated metadata only (no package rebuild required)
+- [x] Verified that all new links are correct and accessible
+- [ ] Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` (not required for meta-only changes)
+
+No release notes or functional testing required for this type of change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412345
+base-commit: 728fa078d4cd5099b377c2a86614c18c815171ac

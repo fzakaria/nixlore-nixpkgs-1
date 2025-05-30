@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] marisa: 0.2.7 -> 0.3.0
-Date: Fri, 30 May 2025 18:50:08 +0000
-Message-ID: <411283.merged.1748631008@nixpkgs.nixlore.dev>
-In-Reply-To: <411283@nixpkgs.nixlore.dev>
-References: <411283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.8 -> 1.31.9
+Date: Fri, 30 May 2025 20:45:16 +0000
+Message-ID: <411505.merged.1748637916@nixpkgs.nixlore.dev>
+In-Reply-To: <411505@nixpkgs.nixlore.dev>
+References: <411505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411283
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411505
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33d22008e33a73944eb8c5819352bb12d19b7e4.
+Merged into master as b596c19135d03694ab5e996c8dc42b2137ec4245.

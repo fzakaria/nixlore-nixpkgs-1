@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-22
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-05-22
 Date: Fri, 30 May 2025 04:11:53 +0000
-Message-ID: <411623.c2921173965@nixpkgs.nixlore.dev>
-In-Reply-To: <411623@nixpkgs.nixlore.dev>
-References: <411623@nixpkgs.nixlore.dev>
+Message-ID: <411624.c2921173956@nixpkgs.nixlore.dev>
+In-Reply-To: <411624@nixpkgs.nixlore.dev>
+References: <411624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411623#issuecomment-2921173965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411624#issuecomment-2921173956
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

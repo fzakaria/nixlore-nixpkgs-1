@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hebcal: 5.9.1 -> 5.9.2
-Date: Fri, 30 May 2025 07:26:23 +0000
-Message-ID: <412272.patch.56c34d2ee80c@nixpkgs.nixlore.dev>
-In-Reply-To: <412272@nixpkgs.nixlore.dev>
-References: <412272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.15.11 -> 0.3.16.8
+Date: Fri, 30 May 2025 07:30:55 +0000
+Message-ID: <412172.c2921476763@nixpkgs.nixlore.dev>
+In-Reply-To: <412172@nixpkgs.nixlore.dev>
+References: <412172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412272/commits/56c34d2ee80cbab14123f6ca3b673e0b597bac97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412172#issuecomment-2921476763
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hebcal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Darwin is still broken but this isn't different from before.
 
-diff --git a/pkgs/by-name/he/hebcal/package.nix b/pkgs/by-name/he/hebcal/package.nix
-index 7da5bf824f44..6e567c8439ca 100644
---- a/pkgs/by-name/he/hebcal/package.nix
-+++ b/pkgs/by-name/he/hebcal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hebcal";
--  version = "5.9.1";
-+  version = "5.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "hebcal";
-     repo = "hebcal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IhN0n3qa+QlWtSxHyzm3muldsFFrkRzCwulgCcg50eA=";
-+    hash = "sha256-6iyltrnA1pLtTUg0AUIp0yciN53oeoLE88dAbTxBK6I=";
-   };
- 
--  vendorHash = "sha256-Rpg+PVXY01+diJnE26iZ/oJhVVSoLdM7nWJFmfXBuHc=";
-+  vendorHash = "sha256-azKie/qJUmRSVgkfqsL04NpnePx9ToUPjz6RUOFRdUw=";
- 
-   preBuild = ''
-     make dcity.go
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/ywjck04af6q28n5f3lm5cg4fq3jkzcna-LM-Studio-0.3.16-8-arm64.dmg
+Creating temp directory
+Mounting DMG file into "/tmp/nix-xEJxNqX8TG"
+/nix/store/d8302dk9mnwh4z2f10ybs6i24smf15jp-stdenv-darwin/setup: line 288: /usr/bin/hdiutil: Operation not permitted
+Copying extracted content into "sourceRoot"
+cp: cannot stat '/tmp/nix-xEJxNqX8TG/LM Studio.app': No such file or directory
+error: only HFS file systems are supported.
+do not know how to unpack source archive /nix/store/ywjck04af6q28n5f3lm5cg4fq3jkzcna-LM-Studio-0.3.16-8-arm64.dmg
+Ejecting temp directory
+/nix/store/d8302dk9mnwh4z2f10ybs6i24smf15jp-stdenv-darwin/setup: line 281: /usr/bin/hdiutil: Operation not permitted
+```

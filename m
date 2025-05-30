@@ -1,29 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regrippy: init at 2.0.1
-Date: Fri, 30 May 2025 15:41:13 +0000
-Message-ID: <412366.rc2116157076@nixpkgs.nixlore.dev>
-In-Reply-To: <412366.patch.f76e058136cc@nixpkgs.nixlore.dev>
-References: <412366@nixpkgs.nixlore.dev> <412366.patch.f76e058136cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.50.0 -> 1.51.0
+Date: Fri, 30 May 2025 15:41:23 +0000
+Message-ID: <412356.c2922735301@nixpkgs.nixlore.dev>
+In-Reply-To: <412356@nixpkgs.nixlore.dev>
+References: <412356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412366#discussion_r2116157076
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412356#issuecomment-2922735301
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/regrippy/package.nix b/pkgs/by-name/re/regrippy/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    python3.pkgs.importlib-resources
-> +    python3.pkgs.pytest
-> +    python3.pkgs.python-registry
-> +    python3.pkgs.setuptools
-> +  ];
-> +
-> +  meta = {
-> +    description = "A modern Python-3-based alternative to RegRipper";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Modern Python-3-based alternative to RegRipper";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412356`
+Commit: `fd1131b86c48ffd38297b71629fd0a7369bf473f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hcloud

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmlstarlet: fix build
-Date: Fri, 30 May 2025 17:29:38 +0000
-Message-ID: <412407.closed.1748626178@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 17:29:39 +0000
+Message-ID: <412407.reopened.1748626179@nixpkgs.nixlore.dev>
 In-Reply-To: <412407@nixpkgs.nixlore.dev>
 References: <412407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

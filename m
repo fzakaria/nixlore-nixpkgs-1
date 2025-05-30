@@ -1,15 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
-Date: Thu, 29 May 2025 08:24:07 +0000
-Message-ID: <387363.c2918686099@nixpkgs.nixlore.dev>
-In-Reply-To: <387363@nixpkgs.nixlore.dev>
-References: <387363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dunst: init module
+Date: Fri, 30 May 2025 21:35:14 +0000
+Message-ID: <387511.c2923550908@nixpkgs.nixlore.dev>
+In-Reply-To: <387511@nixpkgs.nixlore.dev>
+References: <387511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-2918686099
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387511#issuecomment-2923550908
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branch updated and rebased to consider https://github.com/NixOS/nixpkgs/pull/410569 (which re-did the original intent of the pull-request at hand): The vmtest commit is no longer needed and dropped.
+To fix the CI failures, you will have to rebase on latest master (also to solve the conflict).

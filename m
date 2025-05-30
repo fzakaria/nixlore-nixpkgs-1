@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 257.5 -> 257.6
-Date: Fri, 30 May 2025 11:32:48 +0000
-Message-ID: <412147.r2881075899@nixpkgs.nixlore.dev>
-In-Reply-To: <412147@nixpkgs.nixlore.dev>
-References: <412147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.05] python3Packages.tornado: 6.4.2 -> 6.5.1
+Date: Fri, 30 May 2025 11:32:52 +0000
+Message-ID: <412290.c2922136812@nixpkgs.nixlore.dev>
+In-Reply-To: <412290@nixpkgs.nixlore.dev>
+References: <412290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412147#pullrequestreview-2881075899
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412290#issuecomment-2922136812
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Rebased to fix CI.
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Also dropped the last two commits, because that was an immediate revert of the prior commit.

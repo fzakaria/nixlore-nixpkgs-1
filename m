@@ -1,57 +1,123 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/74] libevents: init at 0-unstable-2026-10-27
-Date: Fri, 30 May 2025 06:59:36 +0000
-Message-ID: <412266.patch.467c2c99b21d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/74] xz-embedded: init at 2024-12-30
+Date: Fri, 30 May 2025 06:59:37 +0000
+Message-ID: <412266.patch.c35756cc3e32@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/467c2c99b21d270bb6bb1aaa0b4acc934800b376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/c35756cc3e322148a602a43a660d727dff645939
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C++ library for the MAVLink events protocol (health/arming check
-descriptions, event parsing), used by QGroundControl's health/arming
-check UI. Upstream's own CMake build already exports a proper
-LibEvents::LibEvents target; the one patch here only adds installing
-generated/events_generated.h, a public-API header upstream's install()
-omits.
+Tiny XZ decompressor for embedded use (e.g. decompressing PX4 firmware
+images in QGroundControl's firmware upgrade flow). Upstream ships no
+build system at all, meant to be vendored piecemeal; the CMake build
+added here mirrors exactly the subset of files and compile
+definitions QGroundControl itself used to assemble ad hoc.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../libevents/install-generated-header.patch  | 13 ++++++
- pkgs/by-name/li/libevents/package.nix         | 44 +++++++++++++++++++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/li/libevents/install-generated-header.patch
- create mode 100644 pkgs/by-name/li/libevents/package.nix
+ pkgs/by-name/xz/xz-embedded/cmake-build.patch | 80 +++++++++++++++++++
+ pkgs/by-name/xz/xz-embedded/package.nix       | 59 ++++++++++++++
+ 2 files changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/xz/xz-embedded/cmake-build.patch
+ create mode 100644 pkgs/by-name/xz/xz-embedded/package.nix
 
-diff --git a/pkgs/by-name/li/libevents/install-generated-header.patch b/pkgs/by-name/li/libevents/install-generated-header.patch
+diff --git a/pkgs/by-name/xz/xz-embedded/cmake-build.patch b/pkgs/by-name/xz/xz-embedded/cmake-build.patch
 new file mode 100644
-index 000000000000..b087c6d0157e
+index 000000000000..1e2e9379411b
 --- /dev/null
-+++ b/pkgs/by-name/li/libevents/install-generated-header.patch
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 1111111..2222222 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -48,6 +48,8 @@
-+ 		EXPORT libevents
-+ 		LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-+ 		PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/libevents)
-++install(FILES generated/events_generated.h
-++		DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/libevents/generated)
-+ install(EXPORT libevents
-+ 		FILE libevents.cmake
-+ 		DESTINATION lib/cmake/libevents
-diff --git a/pkgs/by-name/li/libevents/package.nix b/pkgs/by-name/li/libevents/package.nix
++++ b/pkgs/by-name/xz/xz-embedded/cmake-build.patch
+@@ -0,0 +1,80 @@
++diff -ruN xz-embedded-pristine/cmake/xz-embeddedConfig.cmake.in xz-embedded-src/cmake/xz-embeddedConfig.cmake.in
++--- xz-embedded-pristine/cmake/xz-embeddedConfig.cmake.in	1969-12-31 19:00:00.000000000 -0500
+++++ xz-embedded-src/cmake/xz-embeddedConfig.cmake.in	2026-10-29 00:52:05.744026125 -0400
++@@ -0,0 +1,3 @@
+++@PACKAGE_INIT@
+++
+++include("${CMAKE_CURRENT_LIST_DIR}/@PROJECT_NAME@Targets.cmake")
++diff -ruN xz-embedded-pristine/CMakeLists.txt xz-embedded-src/CMakeLists.txt
++--- xz-embedded-pristine/CMakeLists.txt	1969-12-31 19:00:00.000000000 -0500
+++++ xz-embedded-src/CMakeLists.txt	2026-10-29 00:51:58.335906573 -0400
++@@ -0,0 +1,69 @@
+++cmake_minimum_required(VERSION 3.16)
+++project(xz-embedded VERSION 1.0 LANGUAGES C)
+++
+++set(CMAKE_C_STANDARD 99)
+++set(CMAKE_C_STANDARD_REQUIRED ON)
+++
+++add_library(xz STATIC
+++    linux/lib/xz/xz_crc32.c
+++    linux/lib/xz/xz_crc64.c
+++    linux/lib/xz/xz_dec_lzma2.c
+++    linux/lib/xz/xz_dec_stream.c
+++)
+++
+++target_include_directories(xz
+++    PUBLIC
+++        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/linux/include/linux>
+++        $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
+++    PRIVATE
+++        linux/lib/xz
+++        userspace
+++)
+++
+++target_compile_definitions(xz
+++    PRIVATE
+++        XZ_DEC_ANY_CHECK
+++    PUBLIC
+++        XZ_USE_CRC64
+++)
+++
+++set_target_properties(xz PROPERTIES POSITION_INDEPENDENT_CODE ON)
+++
+++add_library(${PROJECT_NAME}::xz ALIAS xz)
+++
+++install(TARGETS xz
+++    EXPORT ${PROJECT_NAME}Targets
+++    ARCHIVE DESTINATION lib
+++    LIBRARY DESTINATION lib
+++    RUNTIME DESTINATION bin
+++)
+++
+++install(FILES linux/include/linux/xz.h
+++    DESTINATION include/${PROJECT_NAME}
+++)
+++
+++install(EXPORT ${PROJECT_NAME}Targets
+++    FILE ${PROJECT_NAME}Targets.cmake
+++    NAMESPACE ${PROJECT_NAME}::
+++    DESTINATION lib/cmake/${PROJECT_NAME}
+++)
+++
+++include(CMakePackageConfigHelpers)
+++
+++write_basic_package_version_file(
+++    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+++    VERSION ${PROJECT_VERSION}
+++    COMPATIBILITY AnyNewerVersion
+++)
+++
+++configure_package_config_file(
+++    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/${PROJECT_NAME}Config.cmake.in"
+++    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+++    INSTALL_DESTINATION lib/cmake/${PROJECT_NAME}
+++)
+++
+++install(FILES
+++    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+++    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+++    DESTINATION lib/cmake/${PROJECT_NAME}
+++)
+diff --git a/pkgs/by-name/xz/xz-embedded/package.nix b/pkgs/by-name/xz/xz-embedded/package.nix
 new file mode 100644
-index 000000000000..833dbd403e85
+index 000000000000..eacd09ae837d
 --- /dev/null
-+++ b/pkgs/by-name/li/libevents/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/xz/xz-embedded/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
@@ -60,38 +126,53 @@ index 000000000000..833dbd403e85
 +  nix-update-script,
 +}:
 +
++# Upstream ships no build system (it's meant to be vendored piecemeal into
++# whatever project needs it, e.g. the Linux kernel or QGroundControl); the
++# CMake build here is ours, mirroring exactly the subset of files and
++# compile definitions QGroundControl itself used to assemble ad hoc.
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libevents";
-+  version = "0-unstable-2026-09-27";
++  pname = "xz-embedded";
++  version = "2024.12.30";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +  separateDebugInfo = true;
 +
++  # Upstream's own tags are dashed ("v2024-12-30"), but version is kept
++  # dot-separated to match what the version-regex below always produces
++  # (see the updateScript comment) - reconstruct the dashed tag from it
++  # here instead of pinning it separately, so the two can't drift apart.
 +  src = fetchFromGitHub {
-+    owner = "mavlink";
-+    repo = "libevents";
-+    rev = "0ef305faa4cffdb09f01ca862ebfc108b7ff0cd5";
-+    hash = "sha256-DcuY5Z3ZgsA+Je6NHVqOKaanP6FdYdetfG8qHKtZ/GM=";
++    owner = "tukaani-project";
++    repo = "xz-embedded";
++    tag = "v${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
++    hash = "sha256-0UrEB893EzZrWH2oS5gCe6aIxvhfu7hdPoB5pIZ7Bys=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/libs/cpp";
-+
-+  # Upstream installs common/, parse/ and protocol/ but not generated/, even
-+  # though that header is part of the library's public API (consumers are
-+  # expected to vendor the checkout directly). TODO: Upstream.
-+  patches = [ ./install-generated-header.patch ];
-+
-+  cmakeFlags = [ (lib.cmakeBool "ENABLE_TESTING" false) ];
++  patches = [
++    ./cmake-build.patch
++  ];
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  # Plain --version-regex-less nix-update treats "v20240322" (one 8-digit
++  # run) and "v2024-12-30" (three dash-separated runs) as segment-unequal
++  # version strings and picks whichever has the longest individual segment,
++  # which silently *downgrades* this package (or, for any future release,
++  # could wrongly prefer a stale compact-dated tag over a newer dashed one)
++  # - normalize both tag styles to "YYYY.MM.DD" so they always compare
++  # correctly regardless of upstream's inconsistent dashing.
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "v([0-9]{4})-?([0-9]{2})-?([0-9]{2})$"
++    ];
++  };
 +
 +  meta = {
-+    description = "C++ library for the MAVLink events protocol (health/arming checks, event parsing)";
-+    homepage = "https://github.com/mavlink/libevents";
-+    license = lib.licenses.bsd3;
++    description = "Tiny XZ decompressor for embedded use, with no library dependencies";
++    homepage = "https://github.com/tukaani-project/xz-embedded";
++    license = lib.licenses.isc;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trimmomatic: fix build by switching to JDK 21
-Date: Fri, 30 May 2025 11:14:48 +0000
-Message-ID: <410808.c2922079557@nixpkgs.nixlore.dev>
-In-Reply-To: <410808@nixpkgs.nixlore.dev>
-References: <410808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 30 May 2025 11:19:10 +0000
+Message-ID: <410869.merged.1748603950@nixpkgs.nixlore.dev>
+In-Reply-To: <410869@nixpkgs.nixlore.dev>
+References: <410869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410808#issuecomment-2922079557
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410869
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+Merged into master as c4d264fc8293628083f58ea5ff32787d1af97cbb.

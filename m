@@ -1,15 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 11.1.0 -> 11.1.1
-Date: Fri, 30 May 2025 23:25:23 +0000
-Message-ID: <411344.merged.1748647523@nixpkgs.nixlore.dev>
-In-Reply-To: <411344@nixpkgs.nixlore.dev>
-References: <411344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
+Date: Fri, 30 May 2025 23:53:38 +0000
+Message-ID: <411459.c2923748410@nixpkgs.nixlore.dev>
+In-Reply-To: <411459@nixpkgs.nixlore.dev>
+References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411344
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#issuecomment-2923748410
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59fcb526aadb4c7a5f86a986c9e7c1ac5bab6e44.
+> Will the following
+> 
+> ```
+> (python312.withPackages (ps: with ps; [ llm llm-ollama ]))
+> ```
+> 
+> still work fine if needed? Thanks for all the plugin updates!
+
+Yes it will.

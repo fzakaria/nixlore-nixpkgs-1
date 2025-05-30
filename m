@@ -1,40 +1,20 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.tornado: 6.5.0 -> 6.5.1
-Date: Fri, 30 May 2025 09:17:32 +0000
-Message-ID: <412289.patch.f200fddc5c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <412289@nixpkgs.nixlore.dev>
-References: <412289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.05] python3Packages.tornado: 6.4.2 -> 6.5.1
+Date: Fri, 30 May 2025 09:17:48 +0000
+Message-ID: <412290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412289/commits/f200fddc5c0a6f9289805c0c8ae43162368a5630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412290
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85ad579bdf749e9e70e5093d544717f33dd4d0ba)
----
- pkgs/development/python-modules/tornado/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #407877.
 
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index b4ee1b4b8947..0d0787591b4c 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "tornado";
--  version = "6.5.0";
-+  version = "6.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tornadoweb";
-     repo = "tornado";
-     tag = "v${version}";
--    hash = "sha256-VHH0pjticsiCKr2J/YvaJca+Cwk7SYDNpcrO/cVTST0=";
-+    hash = "sha256-CtmIjPKxKC0T8PGQW1wIAJm/+XxMzZXVZyZxV56sZME=";
-   };
- 
-   build-system = [ setuptools ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412290
+base-commit: 7fa4ae5d85d1b21138c3724c46c3912c12daa67c

@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Marco_K=C3=B6pcke?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-25.05] python3Packages.tornado: 6.4.2 -> 6.5.1
-Date: Fri, 30 May 2025 09:17:48 +0000
-Message-ID: <412290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.tornado: 6.4.2 -> 6.5.0
+Date: Fri, 30 May 2025 09:17:49 +0000
+Message-ID: <412290.patch.4b7196517435@nixpkgs.nixlore.dev>
+In-Reply-To: <412290@nixpkgs.nixlore.dev>
+References: <412290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412290/commits/4b71965174357ca87482b01ab82d3762ea83645e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #407877.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9eee3b6cf287d6141ceb219eba86be12fcfb8af4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412290
-base-commit: 7fa4ae5d85d1b21138c3724c46c3912c12daa67c
+ pkgs/development/python-modules/tornado/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+index a4cbb09bf553..b4ee1b4b8947 100644
+--- a/pkgs/development/python-modules/tornado/default.nix
++++ b/pkgs/development/python-modules/tornado/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "tornado";
+-  version = "6.4.2";
++  version = "6.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tornadoweb";
+     repo = "tornado";
+     tag = "v${version}";
+-    hash = "sha256-qgJh8pnC1ALF8KxhAYkZFAc0DE6jHVB8R/ERJFL4OFc=";
++    hash = "sha256-VHH0pjticsiCKr2J/YvaJca+Cwk7SYDNpcrO/cVTST0=";
+   };
+ 
+   build-system = [ setuptools ];

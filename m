@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py3exiv2: fix build on Darwin
-Date: Fri, 30 May 2025 21:29:44 +0000
-Message-ID: <399005.merged.1748640584@nixpkgs.nixlore.dev>
-In-Reply-To: <399005@nixpkgs.nixlore.dev>
-References: <399005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
+Date: Fri, 30 May 2025 23:41:27 +0000
+Message-ID: <398727.c2923721845@nixpkgs.nixlore.dev>
+In-Reply-To: <398727@nixpkgs.nixlore.dev>
+References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399005
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#issuecomment-2923721845
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 058f7cfe06aa1e436433e5ec97ddf703a5bcf2a1.
+It might be easier to review if we split up the “using Nix‐built `libc++` with system `libc++abi`” and “using system `libc++`” changes? Especially since AIUI the former will go unused in Nixpkgs at present if we do the latter.

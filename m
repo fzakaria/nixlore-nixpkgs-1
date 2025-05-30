@@ -1,21 +1,17 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qsv: enable all features, qsvlite: init
-Date: Fri, 30 May 2025 15:57:00 +0000
-Message-ID: <407590.r2881773966@nixpkgs.nixlore.dev>
-In-Reply-To: <407590@nixpkgs.nixlore.dev>
-References: <407590@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ly: services cannot find WAYLAND_DISPLAY or related variables after log in
+Date: Fri, 30 May 2025 20:40:39 +0000
+Message-ID: <407700.c2923438398@nixpkgs.nixlore.dev>
+In-Reply-To: <407700@nixpkgs.nixlore.dev>
+References: <407700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407590#pullrequestreview-2881773966
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407700#issuecomment-2923438398
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> take a look at [this comment](https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2348783988). It may be related.
 
-If there's an established precedent that supports not merging, then we should just keep as-is and add a qsv-full. My sense is that it isn't clear and this is one of those [rules that ought to be written down](https://github.com/NixOS/nixpkgs/issues/387072). 
-
-That said, I'm in favor of merging this change given that this feature is the default upstream behavior and there's a second smaller 'qsvlite' binary. I don't think it's totally unreasonable to make changes like this if we're getting closer to what upstream provides. Happy to receive push-back here though.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Indeed, applied the line on my config, ran the steps and the three services in question started successfully. Thank you.

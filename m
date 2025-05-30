@@ -1,20 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libplacebo: fails to compile shader on vulkan
-Date: Fri, 30 May 2025 17:16:39 +0000
-Message-ID: <412382.c2922933082@nixpkgs.nixlore.dev>
-In-Reply-To: <412382@nixpkgs.nixlore.dev>
-References: <412382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 257.5 -> 257.6
+Date: Fri, 30 May 2025 17:21:48 +0000
+Message-ID: <412147.merged.1748625708@nixpkgs.nixlore.dev>
+In-Reply-To: <412147@nixpkgs.nixlore.dev>
+References: <412147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2922933082
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412147
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting this.
-
-I can confirm that it also happens on Intel integrated graphics.
-
-Is it [_light urple_](https://www.youtube.com/watch?v=df5iwY7QUTY&t=172s), though?
-(SCNR)
+Merged into staging as 0002d4fba62a97fe1260dc41f00deaac9a53f63d.

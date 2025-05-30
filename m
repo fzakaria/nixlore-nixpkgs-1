@@ -1,17 +1,20 @@
-From: "jhollowe" <jhollowe@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamrs-pro: 2.37.1 -> 2.38.0
-Date: Fri, 30 May 2025 17:32:07 +0000
-Message-ID: <412412.r2881980575@nixpkgs.nixlore.dev>
-In-Reply-To: <412412@nixpkgs.nixlore.dev>
-References: <412412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Fri, 30 May 2025 17:32:08 +0000
+Message-ID: <412068.rc2116312456@nixpkgs.nixlore.dev>
+In-Reply-To: <412068@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412412#pullrequestreview-2881980575
-X-GitHub-Login: jhollowe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2116312456
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/reviews.yml b/.github/workflows/reviews.yml
 
-Reviewed-by: jhollowe <jhollowe@users.noreply.github.com>
+Maybe this file needs some additional context, such as a comment explaining why it exists?
+
+> The `check-cherry-picks` workflow creates review comments that should sometimes be manually dismissed.
+> When a Ci-generated review is dismissed, this workflow automatically minimizes it, to prevent it from cluttering the PR.

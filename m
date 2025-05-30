@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.6.0 -> 1.6.2
-Date: Fri, 30 May 2025 13:21:22 +0000
-Message-ID: <412263.c2922386240@nixpkgs.nixlore.dev>
-In-Reply-To: <412263@nixpkgs.nixlore.dev>
-References: <412263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbox: 4.47.2 -> 4.47.3
+Date: Fri, 30 May 2025 13:23:12 +0000
+Message-ID: <412305.r2881355196@nixpkgs.nixlore.dev>
+In-Reply-To: <412305@nixpkgs.nixlore.dev>
+References: <412305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412263#issuecomment-2922386240
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412305#pullrequestreview-2881355196
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: tensor5 <tensor5@users.noreply.github.com>

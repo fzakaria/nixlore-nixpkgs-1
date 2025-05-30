@@ -1,47 +1,100 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compare50: init at 1.2.6
-Date: Fri, 30 May 2025 18:10:19 +0000
-Message-ID: <412432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compare50: init at 1.2.6
+Date: Fri, 30 May 2025 18:10:20 +0000
+Message-ID: <412432.patch.b9e249951a62@nixpkgs.nixlore.dev>
+In-Reply-To: <412432@nixpkgs.nixlore.dev>
+References: <412432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412432/commits/b9e249951a6268b949510dd9de3d4f87041bc01d
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working now.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/co/compare50/package.nix | 74 +++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/co/compare50/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412432
-base-commit: 728cf36ba13356f600ed0dd57cfec21dc9db9c40
+diff --git a/pkgs/by-name/co/compare50/package.nix b/pkgs/by-name/co/compare50/package.nix
+new file mode 100644
+index 000000000000..0981bb9454b7
+--- /dev/null
++++ b/pkgs/by-name/co/compare50/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "compare50";
++  version = "1.2.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cs50";
++    repo = "compare50";
++    tag = "v${version}";
++    hash = "sha256-T7ts/9Uux2gVhh5EGv8PRh9cbCQDbLBYD06sWqNSvLU=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace-fail \
++      'scripts=["bin/compare50"]' 'entry_points={"console_scripts": ["compare50=compare50.__main__:main"]}'
++    # auto included in current python version, no install needed
++    substituteInPlace setup.py --replace-fail \
++      'importlib' ' '
++  '';
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    attrs
++    intervaltree
++    jinja2
++    lib50
++    numpy
++    packaging
++    pygments
++    termcolor
++    tqdm
++  ];
++
++  pythonRelaxDeps = [
++    "attrs"
++    "numpy"
++    "termcolor"
++  ];
++
++  pythonImportsCheck = [ "compare50" ];
++
++  versionCheckProgramArg = "--version";
++  nativeCheckInputs = [ versionCheckHook ];
++
++  # repo does not use pytest
++  checkPhase = ''
++    runHook preCheck
++
++    ${python3Packages.python.interpreter} -m tests
++
++    runHook postCheck
++  '';
++
++  meta = {
++    description = "Tool for detecting similarity in code supporting over 300 languages";
++    homepage = "https://cs50.readthedocs.io/projects/compare50/en/latest/";
++    downloadPage = "https://github.com/cs50/compare50";
++    changelog = "https://github.com/cs50/compare50/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    mainProgram = "compare50";
++  };
++}

@@ -1,85 +1,67 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] python3Packages.atomap: init at 0.4.2
-Date: Fri, 30 May 2025 21:30:19 +0000
-Message-ID: <412482.patch.09736db6d022@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] python3Packages.particlespy: init at 0.6.2
+Date: Fri, 30 May 2025 21:30:20 +0000
+Message-ID: <412482.patch.66ea8775db47@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/09736db6d0224839227143c9d5ca59887edf4c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/66ea8775db47078a6acaf04c85f650fd3b798a0c
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atomap/default.nix         | 63 +++++++++++++++++++
+ .../python-modules/particlespy/default.nix    | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/atomap/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/particlespy/default.nix
 
-diff --git a/pkgs/development/python-modules/atomap/default.nix b/pkgs/development/python-modules/atomap/default.nix
+diff --git a/pkgs/development/python-modules/particlespy/default.nix b/pkgs/development/python-modules/particlespy/default.nix
 new file mode 100644
-index 000000000000..0e28989c4907
+index 000000000000..4fb9153d99a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/atomap/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/particlespy/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +
-+  setuptools,
-+
-+  scipy,
-+  numpy,
-+  h5py,
-+  matplotlib,
++  hyperspy,
++  exspy,
 +  scikit-learn,
 +  scikit-image,
-+  hyperspy,
-+  ase,
-+  numba,
-+  exspy,
++  trackpy,
++  numpy,
++  pyqt5,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "atomap";
-+  version = "0.4.2";
-+
-+  pyproject = true;
++  pname = "particlespy";
++  version = "0.6.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-1eQoNTXx8tpofuSqX47t+1xeVwhzrE9S5GsQzwvuk3U=";
++    sha256 = "sha256-EAYoTK7eboIACRBTPybb+KHKcLA04fGzw9lZWKvkIC0=";
 +  };
 +
-+  buildInputs = [
-+    setuptools
-+  ];
-+
 +  dependencies = [
-+    scipy
-+    numpy
-+    h5py
-+    matplotlib
++    hyperspy
++    exspy
 +    scikit-learn
 +    scikit-image
-+    hyperspy
-+    ase
-+    numba
-+    exspy
++    trackpy
++    numpy
++    pyqt5
 +  ];
 +
-+  preInstallCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  pythonImportsCheck = [ "atomap.api" ];
++  pythonImportsCheck = [ "particlespy.api" ];
 +
 +  meta = with lib; {
-+    description = "Library for analysing atomic resolution images";
-+    homepage = "https://atomap.org";
++    description = "Package for analysing particles in electron microscopy data sets";
++    homepage = "https://epsic-dls.github.io/particlespy/index.html";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [
 +      classic-ally
@@ -88,15 +70,15 @@ index 000000000000..0e28989c4907
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 44f3a6ea95e7..1c8e5f5b55d5 100644
+index 1c8e5f5b55d5..bb6eba70be24 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1054,6 +1054,8 @@ self: super: with self; {
+@@ -10924,6 +10924,8 @@ self: super: with self; {
  
-   atom = callPackage ../development/python-modules/atom { };
+   particle = callPackage ../development/python-modules/particle { };
  
-+  atomap = callPackage ../development/python-modules/atomap { };
++  particlespy = callPackage ../development/python-modules/particlespy { };
 +
-   atomiclong = callPackage ../development/python-modules/atomiclong { };
+   parts = callPackage ../development/python-modules/parts { };
  
-   atomicwrites = callPackage ../development/python-modules/atomicwrites { };
+   parver = callPackage ../development/python-modules/parver { };

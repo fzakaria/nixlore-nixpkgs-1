@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.33.1 -> 0.34.0
-Date: Fri, 30 May 2025 19:15:16 +0000
-Message-ID: <412450.patch.df2e488e87bf@nixpkgs.nixlore.dev>
-In-Reply-To: <412450@nixpkgs.nixlore.dev>
-References: <412450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
+Date: Fri, 30 May 2025 19:16:20 +0000
+Message-ID: <412102.rc2116499869@nixpkgs.nixlore.dev>
+In-Reply-To: <412102.patch.ef1077013b86@nixpkgs.nixlore.dev>
+References: <412102@nixpkgs.nixlore.dev> <412102.patch.ef1077013b86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412450/commits/df2e488e87bf1c377866a80f3b978c78534891b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412102#discussion_r2116499869
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
+> @@ -38,4 +36,4 @@ jobs:
+>            authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+>  
+>        - name: Building Nixpkgs manual
+> -        run: NIX_PATH=nixpkgs=$(pwd)/untrusted nix-build --option restrict-eval true untrusted/ci -A manual-nixpkgs -A manual-nixpkgs-tests
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index 2a5e7fb0b346..12cbc9dcf09d 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   name = "regal";
--  version = "0.33.1";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-4H2/qHJA+/a2yoFNHhVUAslsyetesGdDqA8jHWN8L7E=";
-+    hash = "sha256-o/vJh7ZZBNjoOmqlj6VhksJKc5EyK3kRtsmkApmE6zo=";
-   };
- 
--  vendorHash = "sha256-JlbNTQYRGlmzoPP+mIEVjtObGNI1/uuseLz5trxN5gM=";
-+  vendorHash = "sha256-TeGrqwLgxr4w9Ig/5mekyff6T5xlvKUHQoxqwferWew=";
- 
-   ldflags = [
-     "-s"
+Seems this isn't having an effect on _this_ PR's build.
+
+https://github.com/NixOS/nixpkgs/actions/runs/15326984888/job/43123920179?pr=412102#step:6:46
+
+I assume because this is a `pull_request_target` workflow, so the workflow file used to run CI on _this_ PR is the one without this change.
+
+I guess if we want to test this PR effectively we need to land this change separately or test exclusively in forks?

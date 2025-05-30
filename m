@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immudb: 1.9.6 -> 1.9.7
-Date: Fri, 30 May 2025 20:39:21 +0000
-Message-ID: <412355.merged.1748637561@nixpkgs.nixlore.dev>
-In-Reply-To: <412355@nixpkgs.nixlore.dev>
-References: <412355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport 25.05] awsebcli: 2.23.3 -> 2.24.1
+Date: Fri, 30 May 2025 20:39:40 +0000
+Message-ID: <412467.closed.1748637580@nixpkgs.nixlore.dev>
+In-Reply-To: <412467@nixpkgs.nixlore.dev>
+References: <412467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412355
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb57084bacf23f05645c621d2bca27593e15eeed.
+Closed without merging.

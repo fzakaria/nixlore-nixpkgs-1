@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tailwindcss_4: 4.1.7 -> 4.1.8
-Date: Fri, 30 May 2025 18:49:43 +0000
-Message-ID: <412103.merged.1748630983@nixpkgs.nixlore.dev>
-In-Reply-To: <412103@nixpkgs.nixlore.dev>
-References: <412103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rflink: 0.0.66 -> 0.0.67
+Date: Fri, 30 May 2025 18:50:30 +0000
+Message-ID: <412137.merged.1748631030@nixpkgs.nixlore.dev>
+In-Reply-To: <412137@nixpkgs.nixlore.dev>
+References: <412137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412103
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 65011b5d410cbef98e6438a7829695fd47567769.
+Merged into master as 7b2309ba5f916e2cf4fa20ff36dca006c8189aa9.

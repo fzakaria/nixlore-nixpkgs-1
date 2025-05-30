@@ -1,27 +1,22 @@
-From: "apgrucza" <apgrucza@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Fri, 30 May 2025 00:41:01 +0000
-Message-ID: <409394.rc2114948478@nixpkgs.nixlore.dev>
-In-Reply-To: <409394.rc2114312294@nixpkgs.nixlore.dev>
-References: <409394@nixpkgs.nixlore.dev> <409394.rc2114312294@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 03:16:34 +0000
+Message-ID: <409394.rc2115070916@nixpkgs.nixlore.dev>
+In-Reply-To: <409394.patch.cbb1618779b9@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev> <409394.patch.cbb1618779b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2114948478
-X-GitHub-Login: apgrucza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2115070916
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1164,6 +1164,29 @@ with pkgs;
-> [...]
-> +      };
-> +    }).overrideAttrs
-> +      (oldAttrs: {
-> +        name = "${oldAttrs.pname}-minimal-${oldAttrs.version}";
-> +        meta = oldAttrs.meta // {
-> +          description = "${oldAttrs.meta.description} (minimal JRE)";
-> +        };
-> +      });
+> @@ -1164,6 +1164,24 @@ with pkgs;
+>      jdk = jdk8;
+>    };
+>  
+> +  sonar-scanner-cli-minimal = (
 
-Ok I've made these changes. `valgrind-light` is an example that overrides description but I suppose it's in a minority.
+Nit: We don't need the surrounding parentheses now that the subsequent attributes override is gone.

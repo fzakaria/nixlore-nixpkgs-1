@@ -1,12 +1,12 @@
 From: "MikeHorn-git" <123373126+MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/by-name/us/usnparser/package.nix
-Date: Fri, 30 May 2025 15:29:31 +0000
-Message-ID: <412378.patch.44abf922a72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/by-name/us/usnparser/package.nix
+Date: Fri, 30 May 2025 15:29:32 +0000
+Message-ID: <412378.patch.a1ae7205c736@nixpkgs.nixlore.dev>
 In-Reply-To: <412378@nixpkgs.nixlore.dev>
 References: <412378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412378/commits/44abf922a72b76ad78050a05c4194e23ba9d9de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412378/commits/a1ae7205c7367f32ec71e6d8ad1add5c81e69fa2
 X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/us/usnparser/package.nix b/pkgs/by-name/us/usnparser/package.nix
-index 586cacc50656..f913afa120ca 100644
+index f913afa120ca..7c2e2a04c790 100644
 --- a/pkgs/by-name/us/usnparser/package.nix
 +++ b/pkgs/by-name/us/usnparser/package.nix
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication {
-   };
+@@ -6,7 +6,7 @@
  
-   meta = {
--    description = "A Python script to parse the NTFS USN Journal";
-+    description = "Python script to parse the NTFS USN Journal";
-     homepage = "https://github.com/PoorBillionaire/USN-Journal-Parser";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.all;
+ python3.pkgs.buildPythonApplication {
+   pname = "usnparser";
+-  version = "4.1.6";
++  version = "4.1.6-unstable-2021-04-27";
+ 
+   src = fetchFromGitHub {
+     owner = "PoorBillionaire";

@@ -1,180 +1,143 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/74] qgroundcontrol: fix Qt6/mavlink/libevents forward-compat breaks
-Date: Fri, 30 May 2025 06:59:43 +0000
-Message-ID: <412266.patch.dfbfdef947d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/74] qgroundcontrol: fix install phase
+Date: Fri, 30 May 2025 06:59:44 +0000
+Message-ID: <412266.patch.332153aa57c8@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/dfbfdef947d015ffa5d8bc8d9b46b0d93844f366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/332153aa57c8adbfa1b82134185b4696647c655d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three independent upstream dependencies moved on since QGC v5.0.2's
-release and now disagree with what QGC v5.0.2 itself expects:
+Replace the custom installPhase (which hardcoded a desktop file path
+that doesn't exist in v5.0.2 anymore - it moved to
+deploy/linux/org.mavlink.qgroundcontrol.desktop.in - among other
+staleness) with QGC's own real cmake/Install.cmake, which already
+installs the desktop file, AppStream metainfo and icon correctly.
 
-- Qt6 6.9+ made QFlags's implicit int conversion explicit-only,
-  breaking two QString::arg() overload resolutions (one for a plain
-  flag value, one for a QByteArray-indexed char).
-- libevents' send_request_event_message callback grew a
-  target_system_id parameter for wide (>255) MAVLink system IDs.
-- mavlink's unstable "development" dialect renamed CONTROL_STATUS's
-  sysid_in_control field to gcs_main and added gcs_secondary/flags.
+That install script unconditionally does two things that don't make
+sense under Nix: Qt's QML deploy script tries to vendor+RPATH-patch
+Qt's own QML plugins into the install prefix (pointless - Qt is
+already in the store and wrapQtAppsHook wires up QML search paths),
+and the Linux branch unconditionally tries to build an AppImage,
+file(DOWNLOAD)'ing x86_64-only prebuilt tools. no-appimage-in-install.patch
+removes just those two install() calls, keeping the legitimate ones.
 
-None of these are Nix-specific; they're exactly what pinning to an
-older commit/version of each dependency would normally paper over,
-but bumping those dependencies (rather than pinning backward) is
-what nixpkgs should do.
+Also drops 4 cmakeFlags (QGC_BUILD_STABLE, QGC_DISABLE_BUILD_SETUP,
+QGC_DISABLE_ETC_GROUP_CHECKS, DISABLE_AIRMAP) confirmed dead by
+grepping the whole repo - none of them are read by any CMakeLists.txt
+in v5.0.2 anymore.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../libevents-wide-target-system.patch        | 39 +++++++++++++++++++
- .../mavlink-control-status-field-rename.patch | 15 +++++++
- pkgs/by-name/qg/qgroundcontrol/package.nix    | 22 +++++++++++
- .../qbytearray-char-arg-overload.patch        | 13 +++++++
- .../qgroundcontrol/qflags-arg-overload.patch  | 13 +++++++
- 5 files changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
- create mode 100644 pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
- create mode 100644 pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
- create mode 100644 pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
+ .../no-appimage-in-install.patch              | 27 ++++++++++++
+ pkgs/by-name/qg/qgroundcontrol/package.nix    | 43 +++++++------------
+ 2 files changed, 42 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
 
-diff --git a/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch b/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
+diff --git a/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch b/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
 new file mode 100644
-index 000000000000..7aeb64dc306f
+index 000000000000..a44682b9b0e0
 --- /dev/null
-+++ b/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
-@@ -0,0 +1,39 @@
-+diff --git a/src/MAVLink/LibEvents/EventHandler.h b/src/MAVLink/LibEvents/EventHandler.h
++++ b/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
+@@ -0,0 +1,27 @@
++diff --git a/cmake/Install.cmake b/cmake/Install.cmake
 +index 1111111..2222222 100644
-+--- a/src/MAVLink/LibEvents/EventHandler.h
-++++ b/src/MAVLink/LibEvents/EventHandler.h
-+@@ -21,7 +21,7 @@
-+ {
-+     Q_OBJECT
-+ public:
-+-    using send_request_event_message_f = std::function<void(const mavlink_request_event_t& msg)>;
-++    using send_request_event_message_f = std::function<void(const mavlink_request_event_t& msg, uint32_t targetSystemId)>;
-+     using handle_event_f = std::function<void(std::unique_ptr<events::parser::ParsedEvent>)>;
++--- a/cmake/Install.cmake
+++++ b/cmake/Install.cmake
++@@ -31,7 +31,9 @@
++     NO_UNSUPPORTED_PLATFORM_ERROR
++     DEPLOY_USER_QML_MODULES_ON_UNSUPPORTED_PLATFORM
++ )
++-install(SCRIPT ${deploy_script})
+++if(NOT LINUX)
+++    install(SCRIPT ${deploy_script})
+++endif()
 + 
-+     EventHandler(QObject* parent, const QString& profile, handle_event_f handleEventCB,
-+diff --git a/src/Vehicle/Vehicle.cc b/src/Vehicle/Vehicle.cc
-+index 1111111..2222222 100644
-+--- a/src/Vehicle/Vehicle.cc
-++++ b/src/Vehicle/Vehicle.cc
-+@@ -1230,15 +1230,18 @@
-+     if (eventData == _events.end()) {
-+         // add new component
-+ 
-+-        auto sendRequestEventMessageCB = [this](const mavlink_request_event_t& msg) {
-++        auto sendRequestEventMessageCB = [this](const mavlink_request_event_t& msg, uint32_t targetSystemId) {
-+             SharedLinkInterfacePtr sharedLink = vehicleLinkManager()->primaryLink().lock();
-+             if (sharedLink) {
-+                 mavlink_message_t message;
-+-                mavlink_msg_request_event_encode_chan(MAVLinkProtocol::instance()->getSystemId(),
-++                // Use pack_chan (rather than encode_chan, which would just copy the
-++                // already-narrowed/sentineled msg.target_system back out) so a wide
-++                // target_system_id still ends up correctly in the extended header.
-++                mavlink_msg_request_event_pack_chan(MAVLinkProtocol::instance()->getSystemId(),
-+                         MAVLinkProtocol::getComponentId(),
-+                         sharedLink->mavlinkChannel(),
-+                         &message,
-+-                        &msg);
-++                        targetSystemId, msg.target_component, msg.first_sequence, msg.last_sequence);
-+                 sendMessageOnLinkThreadSafe(sharedLink.get(), message);
-+             }
-+         };
-diff --git a/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch b/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
-new file mode 100644
-index 000000000000..c110b2cca1c8
---- /dev/null
-+++ b/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
-@@ -0,0 +1,15 @@
-+diff --git a/src/Vehicle/Vehicle.cc b/src/Vehicle/Vehicle.cc
-+index 1111111..2222222 100644
-+--- a/src/Vehicle/Vehicle.cc
-++++ b/src/Vehicle/Vehicle.cc
-+@@ -4094,8 +4094,8 @@
-+         updateControlStatusSignals = true;
-+     }
-+ 
-+-    if (_sysid_in_control != controlStatus.sysid_in_control) {
-+-        _sysid_in_control = controlStatus.sysid_in_control;
-++    if (_sysid_in_control != controlStatus.gcs_main) {
-++        _sysid_in_control = controlStatus.gcs_main;
-+         updateControlStatusSignals = true;
-+     }
-+ 
++ if(ANDROID)
++     # get_target_property(QGC_ANDROID_DEPLOY_FILE ${CMAKE_PROJECT_NAME} QT_ANDROID_DEPLOYMENT_SETTINGS_FILE)
++@@ -60,11 +62,6 @@
++         FILES ${CMAKE_BINARY_DIR}/metainfo/org.mavlink.qgroundcontrol.metainfo.xml
++         DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo/
++     )
++-    install(
++-        FILES ${CMAKE_SOURCE_DIR}/deploy/linux/AppRun
++-        DESTINATION ${CMAKE_BINARY_DIR}
++-    )
++-    install(SCRIPT "${CMAKE_SOURCE_DIR}/cmake/CreateAppImage.cmake")
++ elseif(WIN32)
++     install(CODE "set(CMAKE_PROJECT_NAME ${CMAKE_PROJECT_NAME})")
++     install(CODE "set(QGC_ORG_NAME ${QGC_ORG_NAME})")
 diff --git a/pkgs/by-name/qg/qgroundcontrol/package.nix b/pkgs/by-name/qg/qgroundcontrol/package.nix
-index 271db5c08ad3..05597039b828 100644
+index 05597039b828..7af73aabaaa6 100644
 --- a/pkgs/by-name/qg/qgroundcontrol/package.nix
 +++ b/pkgs/by-name/qg/qgroundcontrol/package.nix
-@@ -81,6 +81,28 @@ stdenv.mkDerivation (finalAttrs: {
-     # (another case of relying on transitive inclusion that doesn't hold
-     # here). TODO: Upstream.
-     ./missing-unistd-include.patch
-+    # Newer Qt6 (6.9+; we're on 6.12, past QGC_QT_MAXIMUM_VERSION's 6.8.3
-+    # cap, which we override) made QFlags's implicit int conversion
-+    # explicit-only, breaking this QString::arg() overload resolution. A
-+    # real forward-compat gap, not Nix-specific. TODO: Upstream.
-+    ./qflags-arg-overload.patch
-+    # libevents' ReceiveProtocol::Callbacks::send_request_event_message grew
-+    # a target_system_id parameter (to support wide, >255 system IDs via
-+    # MAVLink's extended header) since QGC v5.0.2's release; update the one
-+    # callback that implements it to match, using the wide-target-aware
-+    # pack_chan function libevents' own doc comment says to use.
-+    ./libevents-wide-target-system.patch
-+    # mavlink's (unstable, "development"-dialect) CONTROL_STATUS message had
-+    # its sysid_in_control field renamed to gcs_main (plus new flags/
-+    # gcs_secondary fields) since QGC v5.0.2's release. development-dialect
-+    # messages are explicitly unstable upstream (see src/MAVLink/
-+    # CMakeLists.txt's own comment); not Nix-specific.
-+    ./mavlink-control-status-field-rename.patch
-+    # Same QString::arg() overload-resolution issue as
-+    # qflags-arg-overload.patch, here for a QByteArray-indexed char (newer
-+    # Qt6 is stricter about implicit char->integer promotion in arg()'s
-+    # overload set). TODO: Upstream.
-+    ./qbytearray-char-arg-overload.patch
+@@ -103,6 +103,17 @@ stdenv.mkDerivation (finalAttrs: {
+     # Qt6 is stricter about implicit char->integer promotion in arg()'s
+     # overload set). TODO: Upstream.
+     ./qbytearray-char-arg-overload.patch
++    # cmake/Install.cmake unconditionally does two things any plain `cmake
++    # --install .` on Linux would also hit, not just ours: (1) Qt's own QML
++    # deploy script tries to vendor-copy Qt's QML plugins into the install
++    # prefix and RPATH-patch them in place, which fails (and is pointless -
++    # Qt is already in the store and wrapQtAppsHook already wires up
++    # QML/plugin search paths); (2) the Linux branch unconditionally tries
++    # to build an AppImage, file(DOWNLOAD)'ing x86_64-only prebuilt tools.
++    # We don't want an AppImage anyway - nix distributes via the store, not
++    # bundled binaries. Keep the desktop/icon/metainfo install() rules,
++    # which are legitimate and correct.
++    ./no-appimage-in-install.patch
    ];
  
    # Never let a vendored copy of a dependency's sources (checked into QGC's
-diff --git a/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch b/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
-new file mode 100644
-index 000000000000..d875e87a762d
---- /dev/null
-+++ b/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/Vehicle/VehicleSetup/Bootloader.cc b/src/Vehicle/VehicleSetup/Bootloader.cc
-+index 1111111..2222222 100644
-+--- a/src/Vehicle/VehicleSetup/Bootloader.cc
-++++ b/src/Vehicle/VehicleSetup/Bootloader.cc
-+@@ -651,7 +651,7 @@
-+             
-+             for (int i=0; i<bytesToRead; i++) {
-+                 if ((uint8_t)imageBytes[bytesIndex + i] != readBuf[i]) {
-+-                    _errorString = tr("Compare failed: expected(0x%1) actual(0x%2) at address: 0x%3").arg(imageBytes[bytesIndex + i], 2, 16, QLatin1Char('0')).arg(readBuf[i], 2, 16, QLatin1Char('0')).arg(readAddress + i, 8, 16, QLatin1Char('0'));
-++                    _errorString = tr("Compare failed: expected(0x%1) actual(0x%2) at address: 0x%3").arg((uint8_t)imageBytes[bytesIndex + i], 2, 16, QLatin1Char('0')).arg(readBuf[i], 2, 16, QLatin1Char('0')).arg(readAddress + i, 8, 16, QLatin1Char('0'));
-+                     return false;
-+                 }
-+             }
-diff --git a/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch b/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
-new file mode 100644
-index 000000000000..02de81f8bed0
---- /dev/null
-+++ b/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/ADSB/ADSBVehicle.cc b/src/ADSB/ADSBVehicle.cc
-+index 1111111..2222222 100644
-+--- a/src/ADSB/ADSBVehicle.cc
-++++ b/src/ADSB/ADSBVehicle.cc
-+@@ -36,7 +36,7 @@
-+         return;
-+     }
-+ 
-+-    qCDebug(ADSBVehicleLog) << "Updating" << QStringLiteral("%1 Flags: %2").arg(vehicleInfo.icaoAddress, 0, 16).arg(vehicleInfo.availableFlags, 0, 2);
-++    qCDebug(ADSBVehicleLog) << "Updating" << QStringLiteral("%1 Flags: %2").arg(vehicleInfo.icaoAddress, 0, 16).arg(vehicleInfo.availableFlags.toInt(), 0, 2);
-+ 
-+     if (vehicleInfo.availableFlags & ADSB::LocationAvailable) {
-+         if (!QGC::fuzzyCompare(vehicleInfo.location.latitude(), coordinate().latitude()) || !QGC::fuzzyCompare(vehicleInfo.location.longitude(), coordinate().longitude())) {
+@@ -176,18 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ finalAttrs.propagatedBuildInputs;
+ 
+   cmakeFlags = [
+-    # TODO: This needs rationale.
+-    (lib.cmakeBool "QGC_BUILD_STABLE" true)
+     # Override maximum version to always accept the packaged qt6
+     (lib.cmakeFeature "QGC_QT_MAXIMUM_VERSION" qt6.qtbase.version)
+-    # Default install tries to copy Qt files into package
+-    # TODO: Confirm this is still the case
+-    (lib.cmakeBool "QGC_DISABLE_BUILD_SETUP" true)
+-    # Disables an /etc/group check that has false positives on nixos
+-    (lib.cmakeBool "QGC_DISABLE_ETC_GROUP_CHECKS" true)
+-    # Tries to download x86_64-only prebuilt binaries
+-    # TODO: Confirm this is still the case
+-    (lib.cmakeBool "DISABLE_AIRMAP" true)
+     # Qt's AUTOGEN machinery tries to add_dependencies() on every directly
+     # linked library for its timestamp-tracking target, which fails for any
+     # of them that's a plain IMPORTED target (as find_package Config-mode
+@@ -207,24 +208,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "QT_NO_PRIVATE_MODULE_WARNING" true)
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/applications
+-    sed 's/Exec=.*/Exec=QGroundControl/' --in-place deploy/qgroundcontrol.desktop
+-    cp -v deploy/qgroundcontrol.desktop $out/share/applications
+-
+-    mkdir -p $out/bin
+-    cp -v bin/QGroundControl $out/bin/
+-
+-    mkdir -p $out/share/qgroundcontrol
+-    cp -rv resources/ $out/share/qgroundcontrol
+-
+-    install -D resources/icons/qgroundcontrol.png -t $out/share/icons/hicolor/128x128/apps
+-
+-    runHook postInstall
+-  '';
+-
++  # The desktop file, AppStream metainfo and icon are installed by QGC's own
++  # cmake/Install.cmake (see no-appimage-in-install.patch); no custom
++  # installPhase needed. CMAKE_INSTALL_PREFIX is already $out via the
++  # standard cmake setup hook.
+   postInstall = ''
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';

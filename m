@@ -1,59 +1,43 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] zenoh*: 1.2.1 -> 1.4.0
-Date: Fri, 30 May 2025 21:03:32 +0000
-Message-ID: <412477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] zenoh: 1.2.1 -> 1.4.0
+Date: Fri, 30 May 2025 21:03:33 +0000
+Message-ID: <412477.patch.6ca520015d79@nixpkgs.nixlore.dev>
+In-Reply-To: <412477@nixpkgs.nixlore.dev>
+References: <412477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412477/commits/6ca520015d792bbdda361a9f1eee8368339104ec
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the whole Zenoh eco-system.
-
-Change logs:
-https://github.com/eclipse-zenoh/zenoh/releases/tag/1.4.0
-https://github.com/eclipse-zenoh/zenoh-python/releases
-https://github.com/eclipse-zenoh/zenoh-plugin-mqtt/releases/tag/1.4.0
-https://github.com/eclipse-zenoh/zenoh-plugin-webserver/releases/tag/1.4.0
-https://github.com/eclipse-zenoh/zenoh-backend-rocksdb/releases/tag/1.4.0
-https://github.com/eclipse-zenoh/zenoh-backend-filesystem/releases/tag/1.4.0
-https://github.com/eclipse-zenoh/zenoh-backend-influxdb/releases/tag/1.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @ck3d
-
 ---
+ pkgs/by-name/ze/zenoh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412477
-base-commit: 4d70278115a8865a75891e0dfaed90f1dc914213
+diff --git a/pkgs/by-name/ze/zenoh/package.nix b/pkgs/by-name/ze/zenoh/package.nix
+index ac38986f3bdb..e84c7db96429 100644
+--- a/pkgs/by-name/ze/zenoh/package.nix
++++ b/pkgs/by-name/ze/zenoh/package.nix
+@@ -8,17 +8,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "zenoh";
+-  version = "1.2.1"; # nixpkgs-update: no auto update
++  version = "1.4.0"; # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "eclipse-zenoh";
+     repo = "zenoh";
+     rev = version;
+-    hash = "sha256-iwimXL1jcBLwaek9tmvGuow56+LMCyA5qkvHsn72m+c=";
++    hash = "sha256-XibcNrT9R8gdOnf4BtOi5Jqu+4XjeWngA3i/MXnkfn8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-UF5tZyAYluSZ+jR03W7h0azAGiNw48Hum1Si0G5lTqA=";
++  cargoHash = "sha256-z0hSjcmVOefSiPgk6ige4wsR+LikNIjwi0On1/hyi78=";
+ 
+   cargoBuildFlags = [
+     "--workspace"

@@ -1,17 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pokemon-colorscripts: init at 2024-10-19-8fab453
-Date: Fri, 30 May 2025 21:17:55 +0000
-Message-ID: <412473.c2923519888@nixpkgs.nixlore.dev>
-In-Reply-To: <412473@nixpkgs.nixlore.dev>
-References: <412473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvm: 0.8.5 -> 0.8.7
+Date: Fri, 30 May 2025 21:18:06 +0000
+Message-ID: <412202.c2923520242@nixpkgs.nixlore.dev>
+In-Reply-To: <412202@nixpkgs.nixlore.dev>
+References: <412202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412473#issuecomment-2923519888
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412202#issuecomment-2923520242
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! Note that [`pokemon-colorscripts-mac`](https://github.com/nuke-dash/pokemon-colorscripts-mac) which we already package was forked from this in 2021 but seems inactive.
+## `nixpkgs-review` result
 
-Personally I'd be in favor of only including [`krabby`](https://github.com/yannjor/krabby) in nixpkgs since it's a rewrite of `pokemon-colorscripts` but with more features.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412202`
+Commit: `3add5630990f4a9a9809dbd4c4680e8e9577ad83`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zvm

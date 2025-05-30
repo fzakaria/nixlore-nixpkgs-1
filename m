@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flint: 2.9.0 -> 3.1.2
-Date: Sun, 30 Mar 2025 18:49:24 +0000
-Message-ID: <262701.merged.1743360564@nixpkgs.nixlore.dev>
-In-Reply-To: <262701@nixpkgs.nixlore.dev>
-References: <262701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate doc comments
+Date: Fri, 30 May 2025 22:13:32 +0000
+Message-ID: <262987.c2923612676@nixpkgs.nixlore.dev>
+In-Reply-To: <262987@nixpkgs.nixlore.dev>
+References: <262987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262701
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262987#issuecomment-2923612676
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f9c08cf294acf81920475aae34b2b9b77824613.
+Closing this, as it seems all relevant comments have been migrated.

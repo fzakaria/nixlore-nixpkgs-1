@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubexporter: 0.6.3 -> 0.6.4
-Date: Fri, 30 May 2025 16:06:07 +0000
-Message-ID: <412395.patch.5f73d90ca185@nixpkgs.nixlore.dev>
-In-Reply-To: <412395@nixpkgs.nixlore.dev>
-References: <412395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 5.0.0 -> 5.0.5
+Date: Fri, 30 May 2025 16:06:59 +0000
+Message-ID: <412194.c2922794113@nixpkgs.nixlore.dev>
+In-Reply-To: <412194@nixpkgs.nixlore.dev>
+References: <412194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412395/commits/5f73d90ca185656ea2a55f45bebb86fb74a3b740
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412194#issuecomment-2922794113
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubexporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubexporter/package.nix b/pkgs/by-name/ku/kubexporter/package.nix
-index 893aebb476a5..ed0a1da8550d 100644
---- a/pkgs/by-name/ku/kubexporter/package.nix
-+++ b/pkgs/by-name/ku/kubexporter/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "kubexporter";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "bakito";
-     repo = "kubexporter";
-     tag = "v${version}";
--    hash = "sha256-9TtoACuX6dEcoWX246a5PofEIksB5KnxzRjdk/HV/Ww=";
-+    hash = "sha256-J79AsxkR7Dm4SwnUmYli0H9jUit13RZ2BvLLhlTG5HU=";
-   };
- 
--  vendorHash = "sha256-SWStAW5XkZGM57ZoxrVdxM7vtmZpSPkByrhFREHqfW0=";
-+  vendorHash = "sha256-D3N0Trq0Izm6at5ikUOJSlHpD2qWmoKwu0ZYcm9l12o=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412194`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ticker

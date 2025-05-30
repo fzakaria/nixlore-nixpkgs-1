@@ -1,70 +1,53 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] lndir: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 30 May 2025 17:28:16 +0000
-Message-ID: <412425.patch.cce1cc10f5ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] bdftopcf: refactor and move to pkgs/by-name from xorg namespace
+Date: Fri, 30 May 2025 17:28:17 +0000
+Message-ID: <412425.patch.f7fe81799508@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/cce1cc10f5cab11d5e44847777b9b9570ac79abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/f7fe817995089c11f03cacd8d10b4b0518268990
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ln/lndir/package.nix             | 59 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 34 +----------
+ pkgs/by-name/bd/bdftopcf/package.nix          | 42 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 19 ------
+ pkgs/servers/x11/xorg/overrides.nix           |  7 ----
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 63 insertions(+), 52 deletions(-)
- create mode 100644 pkgs/by-name/ln/lndir/package.nix
+ 5 files changed, 46 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/bd/bdftopcf/package.nix
 
-diff --git a/pkgs/by-name/ln/lndir/package.nix b/pkgs/by-name/ln/lndir/package.nix
+diff --git a/pkgs/by-name/bd/bdftopcf/package.nix b/pkgs/by-name/bd/bdftopcf/package.nix
 new file mode 100644
-index 000000000000..9e18819a4947
+index 000000000000..0798ca5e6e7e
 --- /dev/null
-+++ b/pkgs/by-name/ln/lndir/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/bd/bdftopcf/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  updateAutotoolsGnuConfigScriptsHook,
++  pkg-config,
++  xorgproto,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "lndir";
-+  version = "1.0.5";
++  pname = "bdftopcf";
++  version = "1.1.2";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/util/lndir-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-O2VXelV1zOCVZk9UkhZKlpQYAP5ikKEjcx1H8+cQTds=";
++    url = "mirror://xorg/individual/util/bdftopcf-${finalAttrs.version}.tar.xz";
++    hash = "sha256-vGC+WQQzD6qj3dKu14dL7i8p5Dh8JF1nh1UvBn6wUjo=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-+
-+  preConfigure = ''
-+    # removes dependency on xorgproto
-+    # from commit 466f1d85d21f79237123d74598a3d7f073513685
-+    # also fix build due to missing import of unistd.h
-+    export XPROTO_CFLAGS=" "
-+    export XPROTO_LIBS=" "
-+    substituteInPlace lndir.c \
-+      --replace-fail '<X11/Xos.h>' "<unistd.h>" \
-+      --replace-fail '#include <X11/Xfuncproto.h>' "" \
-+      --replace-fail '_X_ATTRIBUTE_PRINTF(1,2)' '__attribute__((__format__(__printf__,1,2)))' \
-+      --replace-fail '_X_ATTRIBUTE_PRINTF(2,3)' '__attribute__((__format__(__printf__,2,3)))' \
-+      --replace-fail '_X_NORETURN' '__attribute__((noreturn))'
-+
-+    # supposed to make lndir it work on directories with st_nlink set to 1 (such as on btrfs).
-+    # from commit 26164c05c5a227462e8f076db6018a4c55fa1412
-+    substituteInPlace lndir.c \
-+      --replace-fail 'n_dirs--;' ""
-+  '';
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ xorgproto ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
@@ -78,40 +61,40 @@ index 000000000000..9e18819a4947
 +  };
 +
 +  meta = {
-+    description = "Create a shadow directory of symbolic links to another directory tree";
-+    homepage = "https://gitlab.freedesktop.org/xorg/util/lndir";
++    description = "Converts X font from Bitmap Distribution Format to Portable Compiled Format";
++    homepage = "https://gitlab.freedesktop.org/xorg/util/bdftopcf";
 +    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "lndir";
++    mainProgram = "bdftopcf";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index b14b319e7d4f..ba51e3bbd45f 100644
+index ba51e3bbd45f..194e3f4b4819 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -7,6 +7,7 @@
-   libpciaccess,
-   libpthread-stubs,
-   libxcvt,
-+  lndir,
-   luit,
-   makedepend,
-   pixman,
-@@ -27,6 +28,7 @@ self: with self; {
+@@ -1,6 +1,7 @@
+ # THIS IS A GENERATED FILE.  DO NOT EDIT!
+ {
+   lib,
++  bdftopcf,
+   font-alias,
+   font-util,
+   gccmakedep,
+@@ -25,6 +26,7 @@
+ self: with self; {
+ 
+   inherit
++    bdftopcf
      gccmakedep
      libpciaccess
      libxcvt
-+    lndir
-     luit
-     makedepend
-     pixman
-@@ -3407,38 +3409,6 @@ self: with self; {
+@@ -84,38 +86,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  lndir = callPackage (
+-  bdftopcf = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -120,12 +103,12 @@ index b14b319e7d4f..ba51e3bbd45f 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "lndir";
--      version = "1.0.5";
+-      pname = "bdftopcf";
+-      version = "1.1.2";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/util/lndir-1.0.5.tar.xz";
--        sha256 = "1nsd23kz6iqxfcis3432zq01i54n98b94m2gcsay1k3mamx5fr9v";
+-        url = "mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz";
+-        sha256 = "0fjjn1z0cbsmhxkms93w73j2jbzf9f3xgbnjvnisl3rk0icvwq5w";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -143,65 +126,54 @@ index b14b319e7d4f..ba51e3bbd45f 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   mkfontscale = callPackage (
+   bitmap = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index f89ea6a648d6..1367a000c954 100755
+index 1367a000c954..b7ae83e34097 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -281,6 +281,7 @@ print OUT <<EOF;
-   libpciaccess,
-   libpthread-stubs,
-   libxcvt,
-+  lndir,
-   luit,
-   makedepend,
-   pixman,
-@@ -301,6 +302,7 @@ self: with self; {
+@@ -275,6 +275,7 @@ print OUT <<EOF;
+ # THIS IS A GENERATED FILE.  DO NOT EDIT!
+ {
+   lib,
++  bdftopcf,
+   font-alias,
+   font-util,
+   gccmakedep,
+@@ -299,6 +300,7 @@ print OUT <<EOF;
+ self: with self; {
+ 
+   inherit
++    bdftopcf
      gccmakedep
      libpciaccess
      libxcvt
-+    lndir
-     luit
-     makedepend
-     pixman
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 61349a20b3b2..5593c179fbb9 100644
+index 5593c179fbb9..8579de2a9bf1 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1214,25 +1214,6 @@ self: super:
-     ];
+@@ -122,13 +122,6 @@ self: super:
+     };
    });
  
--  lndir = super.lndir.overrideAttrs (attrs: {
--    buildInputs = [ ];
--    nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
--    preConfigure = ''
--      export XPROTO_CFLAGS=" "
--      export XPROTO_LIBS=" "
--      substituteInPlace lndir.c \
--        --replace '<X11/Xos.h>' '<string.h>' \
--        --replace '<X11/Xfuncproto.h>' '<unistd.h>' \
--        --replace '_X_ATTRIBUTE_PRINTF(1,2)' '__attribute__((__format__(__printf__,1,2)))' \
--        --replace '_X_ATTRIBUTE_PRINTF(2,3)' '__attribute__((__format__(__printf__,2,3)))' \
--        --replace '_X_NORETURN' '__attribute__((noreturn))' \
--        --replace 'n_dirs--;' ""
--    '';
+-  bdftopcf = super.bdftopcf.overrideAttrs (attrs: {
+-    buildInputs = attrs.buildInputs ++ [ xorg.xorgproto ];
 -    meta = attrs.meta // {
--      mainProgram = "lndir";
+-      mainProgram = "bdftopcf";
 -    };
 -  });
 -
-   twm = super.twm.overrideAttrs (attrs: {
-     nativeBuildInputs = attrs.nativeBuildInputs ++ [
-       bison
+   bitmap = addMainProgram super.bitmap { };
+ 
+   editres = super.editres.overrideAttrs (attrs: {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ec7197f1404f..e5a23018121a 100644
+index e5a23018121a..ae6dca81a76b 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -200,5 +200,4 @@ mirror://xorg/individual/lib/libXxf86vm-1.1.6.tar.xz
+@@ -198,6 +198,5 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
+ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
+ mirror://xorg/individual/lib/libXxf86vm-1.1.6.tar.xz
  mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
- mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
+-mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
  mirror://xorg/individual/util/imake-1.0.10.tar.xz
--mirror://xorg/individual/util/lndir-1.0.5.tar.xz
  mirror://xorg/individual/xserver/xorg-server-21.1.16.tar.xz

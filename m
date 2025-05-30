@@ -1,28 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetryPlugins.poetry-plugin-lambda-build: init at 2.1.0
-Date: Fri, 30 May 2025 22:22:04 +0000
-Message-ID: <412192.rc2116801119@nixpkgs.nixlore.dev>
-In-Reply-To: <412192.patch.789fca0fa034@nixpkgs.nixlore.dev>
-References: <412192@nixpkgs.nixlore.dev> <412192.patch.789fca0fa034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.5.28 -> 25.5.31
+Date: Fri, 30 May 2025 22:24:21 +0000
+Message-ID: <412422.r2882798700@nixpkgs.nixlore.dev>
+In-Reply-To: <412422@nixpkgs.nixlore.dev>
+References: <412422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412192#discussion_r2116801119
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412422#pullrequestreview-2882798700
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-lambda-build.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-lambda-build.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    docker
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytest-cov
-> +    pytestCheckHook
-> +    poetry
-> +    pip
+Approved.
 
-```suggestion
-```
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

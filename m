@@ -1,50 +1,59 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] databricks-cli: 0.250.0 -> 0.253.0
-Date: Fri, 30 May 2025 08:19:36 +0000
-Message-ID: <412281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] databricks-cli: 0.250.0 -> 0.253.0
+Date: Fri, 30 May 2025 08:19:37 +0000
+Message-ID: <412281.patch.ff7d7582dc67@nixpkgs.nixlore.dev>
+In-Reply-To: <412281@nixpkgs.nixlore.dev>
+References: <412281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412281/commits/ff7d7582dc67c32ce4f865572cb0e7cc67c1a718
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/databricks/cli/releases/tag/v0.253.0
-added few more tests to skipped as they hanged (required network) and build failed on timeout
-@kfollesdal for testing
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/databricks-cli/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412281
-base-commit: 42cb1d0ae486978a3c15d455ca80c391d67edaea
+diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
+index 03b9c1470691..7d075b238577 100644
+--- a/pkgs/by-name/da/databricks-cli/package.nix
++++ b/pkgs/by-name/da/databricks-cli/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "databricks-cli";
+-  version = "0.250.0";
++  version = "0.253.0";
+ 
+   src = fetchFromGitHub {
+     owner = "databricks";
+     repo = "cli";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-AqXwlt7Aqi0cRoDiUfE1LFOJqtRmySuA6D4RMYOonU4=";
++    hash = "sha256-YSup167qj9yCgQEVf54ZYQ/zcprPWdQfkaTxh74eVCw=";
+   };
+ 
+   # Otherwise these tests fail asserting that the version is 0.0.0-dev
+@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
+       --replace-fail "cli/0.0.0-dev" "cli/${finalAttrs.version}"
+   '';
+ 
+-  vendorHash = "sha256-tpm7eCjJuRpVnZfMZais1bHVhnQ8DxchaN1/7ljKNOo=";
++  vendorHash = "sha256-3tQgYRSCdEhnqUai8R2NFUR3gEDESQx0LfKlvKRF8Ss=";
+ 
+   excludedPackages = [
+     "bundle/internal"
+@@ -50,6 +50,11 @@ buildGoModule (finalAttrs: {
+       "TestExpandPipelineGlobPaths"
+       "TestRelativePathTranslationDefault"
+       "TestRelativePathTranslationOverride"
++      "TestWorkspaceVerifyProfileForHost"
++      "TestWorkspaceVerifyProfileForHost/default_config_file_with_match"
++      "TestWorkspaceResolveProfileFromHost"
++      "TestWorkspaceResolveProfileFromHost/no_config_file"
++      "TestBundleConfigureDefault"
+       # Use uv venv which doesn't work with nix
+       # https://github.com/astral-sh/uv/issues/4450
+       "TestVenvSuccess"

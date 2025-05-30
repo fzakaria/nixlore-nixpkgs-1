@@ -1,13 +1,13 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] telegram-desktop: 5.13.1 -> 5.14.3
-Date: Fri, 30 May 2025 08:43:30 +0000
-Message-ID: <405944.rc2115421675@nixpkgs.nixlore.dev>
-In-Reply-To: <405944@nixpkgs.nixlore.dev>
-References: <405944@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 11:29:20 +0000
+Message-ID: <405944.rc2115746873@nixpkgs.nixlore.dev>
+In-Reply-To: <405944.rc2115421675@nixpkgs.nixlore.dev>
+References: <405944@nixpkgs.nixlore.dev> <405944.rc2115421675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#discussion_r2115421675
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#discussion_r2115746873
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,21 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tde2e = callPackage ../by-name/td/tdlib/package.nix { tde2eOnly = true; };
 
-AFAIK, currently the recommended way to do this is to create a "package" in `pkgs/by-name` with `.override { ... }` (https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#manual-migration-guidelines)
-
-i.e.
-
-`pkgs/by-name/td/tde2e/package.nix`:
-```nix
-{
-  tdlib,
-}:
-
-tdlib.override {
-  tde2eOnly = true;
-}
-```
-
-Also, I think it's better to make this change in a tdlib update commit or even in a separate commit (along with adding `tde2eOnly` mode)
-
-OR EVEN, is this alias really needed? Why not just add `(tdlib.override { tde2eOnly = true; })` to `telegram-desktop` dependencies with a comment explaining it?
+Yeah to me it's fine either way. But I figured since they are basically seperate packages (`TD_E2E_ONLY`, as per its name, configures the build so that the rest of tdlib isn't compiled). I'll just remove the alias.

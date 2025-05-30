@@ -1,27 +1,27 @@
-From: "powwu" <powwu@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
-Date: Fri, 30 May 2025 18:37:34 +0000
-Message-ID: <412433.rc2116432847@nixpkgs.nixlore.dev>
-In-Reply-To: <412433.rc2116426358@nixpkgs.nixlore.dev>
-References: <412433@nixpkgs.nixlore.dev> <412433.rc2116426358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Fri, 30 May 2025 18:37:41 +0000
+Message-ID: <412068.rc2116433131@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2116329928@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2116329928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433#discussion_r2116432847
-X-GitHub-Login: powwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2116433131
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nj/njq/package.nix b/pkgs/by-name/nj/njq/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/.github/workflows/reviews.yml b/.github/workflows/reviews.yml
+> @@ -0,0 +1,26 @@
 > [...]
-> +  '';
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "snix-eval-0.1.0" = "sha256-ciBpaYvwcjJ1YN2dc6xyQVebsERIKZ+p2q+xs6sO+CE=";
-> +    };
-> +  };
+> +          script: |
+> +            await github.graphql(`mutation($node_id:ID!) {
+> +              minimizeComment(input: {
+> +                classifier: RESOLVED,
+> +                subjectId: $node_id
+> +              })
+> +              { clientMutationId }
+> +            }`, { node_id: context.payload.review.node_id })
 
-Sure thing, I'll restructure. They're the same file, just called differently.
+Thanks for explaining!

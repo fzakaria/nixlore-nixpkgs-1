@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.38.2 -> 0.38.3
-Date: Fri, 30 May 2025 07:08:51 +0000
-Message-ID: <412247.c2921433043@nixpkgs.nixlore.dev>
-In-Reply-To: <412247@nixpkgs.nixlore.dev>
-References: <412247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.15.11 -> 0.3.16.8
+Date: Fri, 30 May 2025 07:09:55 +0000
+Message-ID: <412172.c2921435026@nixpkgs.nixlore.dev>
+In-Reply-To: <412172@nixpkgs.nixlore.dev>
+References: <412172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412247#issuecomment-2921433043
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412172#issuecomment-2921435026
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+We can probably backport tag this unless there's something breaking, which I did not notice in the changelog.

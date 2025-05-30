@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffuse: 0.9.0 -> 0.10.0
-Date: Fri, 30 May 2025 12:57:02 +0000
-Message-ID: <412334.patch.b810a4c4e17a@nixpkgs.nixlore.dev>
-In-Reply-To: <412334@nixpkgs.nixlore.dev>
-References: <412334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.56.1 -> 0.56.2
+Date: Fri, 30 May 2025 13:00:21 +0000
+Message-ID: <412310.r2881293227@nixpkgs.nixlore.dev>
+In-Reply-To: <412310@nixpkgs.nixlore.dev>
+References: <412310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412334/commits/b810a4c4e17a5908e00889a1802bb64c920b9779
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412310#pullrequestreview-2881293227
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diffuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/diffuse/package.nix b/pkgs/by-name/di/diffuse/package.nix
-index 41f5c6ba08da..c0f613a7a5c5 100644
---- a/pkgs/by-name/di/diffuse/package.nix
-+++ b/pkgs/by-name/di/diffuse/package.nix
-@@ -17,13 +17,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "diffuse";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "MightyCreak";
-     repo = "diffuse";
-     rev = "v${version}";
--    sha256 = "6GdUtdVhhIQL1cD9/e7Byv37PVKXmzVWhJC6GROK7OA=";
-+    sha256 = "Svt+llBwJKGXRJZ96dzzdzpL/5jrzXXM/FPZwA7Es8s=";
-   };
- 
-   format = "other";
+@NixOS/nixpkgs-merge-bot merge
+
+Tested manually, works well:
+```shell
+$ nix build github:r-ryantm/nixpkgs/7605f91e9199ee0ac87ea5764dfb69cba195c820#swiftformat
+$ ./result/bin/swiftformat --version
+0.56.2
+$ echo "class test{}" > test.swift
+$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
+Running SwiftFormat...
+SwiftFormat completed in 0.01s.
+1/1 files formatted.
+$ cat test.swift
+class test {}
+$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
+Running SwiftFormat...
+SwiftFormat completed in 0s.
+0/1 files formatted.
+```
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>

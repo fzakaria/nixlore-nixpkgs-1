@@ -1,17 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.7-zen1 -> 6.14.9-zen1, linuxKernel.kernels.linux_lqx: 6.14.7-lqx1 -> 6.14.9-lqx1
-Date: Fri, 30 May 2025 23:01:05 +0000
-Message-ID: <412497.r2882842397@nixpkgs.nixlore.dev>
-In-Reply-To: <412497@nixpkgs.nixlore.dev>
-References: <412497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pyradio: 0.9.3.11.11 -> 0.9.3.11.13
+Date: Fri, 30 May 2025 23:01:25 +0000
+Message-ID: <412506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412497#pullrequestreview-2882842397
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #410575.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412506
+base-commit: 9a7ee2e995f19baaec5bddac39dc2d1f3f1db6da

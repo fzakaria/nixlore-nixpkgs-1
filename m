@@ -1,23 +1,27 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Fri, 30 May 2025 11:21:37 +0000
-Message-ID: <379731.c2922100458@nixpkgs.nixlore.dev>
-In-Reply-To: <379731@nixpkgs.nixlore.dev>
-References: <379731@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 21:48:16 +0000
+Message-ID: <379731.rc2116707143@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.patch.c69a7311f62e@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.patch.c69a7311f62e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2922100458
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2116707143
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase.
-> 
-> > I don't think it's semantically correct to put it in `gnome-keyring`
-> 
-> right, could you add a note to gnome-keyring module's enable option that for SSH functionality we should use this option?
+> diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
+> @@ -80,11 +80,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +          ssh-add = '${lib.getExe' openssh "ssh-add"}'
+> +          ssh-agent = '${lib.getExe' openssh "ssh-agent"}'
+> +        ''
+> +        + lib.optionalString systemdSupport ''
+> +          systemctl = '${lib.getExe' systemd "systemctl"}'
+> +        ''
+> +      )
+> +    }"
 
-What would this look like? Do we want to use `mkRenamedOptionModule`, and alias it to our new gcr module?
-
-EDIT: Nevermind, I misread and thought you were referencing the `programs.ssh` module.
+Should we prefer using an INI writer instead of `writeText`?

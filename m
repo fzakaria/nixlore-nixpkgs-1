@@ -1,15 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 139.0-1 -> 139.0.1-1
-Date: Fri, 30 May 2025 16:47:05 +0000
-Message-ID: <412411.c2922875699@nixpkgs.nixlore.dev>
-In-Reply-To: <412411@nixpkgs.nixlore.dev>
-References: <412411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: fix CVE-2025-5278
+Date: Fri, 30 May 2025 16:47:42 +0000
+Message-ID: <412276.c2922876824@nixpkgs.nixlore.dev>
+In-Reply-To: <412276@nixpkgs.nixlore.dev>
+References: <412276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412411#issuecomment-2922875699
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412276#issuecomment-2922876824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the build to test it is in the cooker, though i will not try to replicate the nvidia bugs to see if they are fixed, even if i do technically have the hardware for that.
+Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.11
+git worktree add -d .worktree/backport-412276-to-staging-24.11 origin/staging-24.11
+cd .worktree/backport-412276-to-staging-24.11
+git switch --create backport-412276-to-staging-24.11
+git cherry-pick -x 79b4d7669a1ab4465ae96ee37835c85b86098f0b 59918e44cf78cd7a64a6dd7242d23e5d79650896
+```

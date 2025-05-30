@@ -1,24 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
-Date: Fri, 30 May 2025 19:38:04 +0000
-Message-ID: <412102.rc2116526219@nixpkgs.nixlore.dev>
-In-Reply-To: <412102.rc2116499869@nixpkgs.nixlore.dev>
-References: <412102@nixpkgs.nixlore.dev> <412102.rc2116499869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tor-browser: 14.5.2 -> 14.5.3
+Date: Fri, 30 May 2025 19:38:39 +0000
+Message-ID: <412454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412102#discussion_r2116526219
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
-> @@ -38,4 +36,4 @@ jobs:
->            authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
->  
->        - name: Building Nixpkgs manual
-> -        run: NIX_PATH=nixpkgs=$(pwd)/untrusted nix-build --option restrict-eval true untrusted/ci -A manual-nixpkgs -A manual-nixpkgs-tests
+Bot-based backport to `release-24.11`, triggered by a label in #412153.
 
-Have a look in the checks list, you will see **two** "Build nixpkgs manual" jobs. The one that is failing is triggered by the `pull_request_target` event, so it fails with the error I mentioned earlier. For that reason I removed the restrict-eval.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-The other one is passing now. This is triggered on the `pull_request` event, so uses this branch. So that change here works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412454
+base-commit: ad06b96e3bf30030a8b1901e3140fda7a31b53ac

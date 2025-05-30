@@ -1,34 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/check-cherry-picks: add staging-next as pickable branch
-Date: Fri, 30 May 2025 11:08:50 +0000
-Message-ID: <412306.patch.802f353d0506@nixpkgs.nixlore.dev>
-In-Reply-To: <412306@nixpkgs.nixlore.dev>
-References: <412306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] oxidized: fix symlink
+Date: Fri, 30 May 2025 11:12:12 +0000
+Message-ID: <412307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412306/commits/802f353d0506e4f6fb5b482989e5ae277d26dc8e
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though there is only a small window where a commit is not on
-staging, but already on staging-next, it is technically valid to
-backport commits from staging-next, too.
----
- ci/check-cherry-picks.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407382.
 
-diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-index 427f28a237ab..e7c9e289b22b 100755
---- a/ci/check-cherry-picks.sh
-+++ b/ci/check-cherry-picks.sh
-@@ -11,7 +11,7 @@ fi
- # Make sure we are inside the nixpkgs repo, even when called from outside
- cd "$(dirname "${BASH_SOURCE[0]}")"
- 
--PICKABLE_BRANCHES="master staging release-??.?? staging-??.?? haskell-updates python-updates"
-+PICKABLE_BRANCHES="master staging release-??.?? staging-??.?? haskell-updates python-updates staging-next staging-next-??.??"
- problem=0
- 
- # Not everyone calls their remote "origin"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412307
+base-commit: 05fd44fe19752651783859cc66fcbcb3bc1514dc

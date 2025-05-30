@@ -1,84 +1,105 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/74] microcdr: run its real googletest suite
-Date: Fri, 30 May 2025 07:00:20 +0000
-Message-ID: <412266.patch.601e9e896a10@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/74] micro-xrce-dds-client: run its real googletest/gmock suite
+Date: Fri, 30 May 2025 07:00:21 +0000
+Message-ID: <412266.patch.6aa297575a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/601e9e896a10fab47817f697b1d6ab13f2d430c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/6aa297575a8c0c64a112e75fce21598704ea6547
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UCDR_BUILD_TESTS needs find_package(GTest)/find_package(fastcdr), both
-satisfiable offline from nixpkgs. CMAKE_POLICY_VERSION_MINIMUM=3.5 is
-needed since test/CMakeLists.txt's own cmake_minimum_required(2.8.12)
-is otherwise rejected outright by modern CMake. Filters out the
-FastCDRSerialization cross-interop suite, which misserializes 64-bit
-values against nixpkgs' newer fastcdr (2.4.0) due to an XCDR
-alignment-assumption mismatch unrelated to microcdr itself.
+UCLIENT_BUILD_TESTS needs GTest+GMock, both provided by nixpkgs' gtest.
+Drops two test targets that are structurally incompatible with this
+package's PX4-matching profile choices (confirmed via real build/link
+errors, not guesswork): DiscoveryTransport needs
+UCLIENT_PROFILE_DISCOVERY (off, PX4 doesn't use it), and
+test/shared_memory re-invokes the whole top-level CMakeLists.txt in a
+nested ExternalProject_Add forcing UCLIENT_PROFILE_SHARED_MEMORY on -
+exactly the SuperBuild-style nested rebuild UCLIENT_SUPERBUILD=false
+already avoids, and it hits its own build-dir bug doing so.
+CMAKE_POLICY_VERSION_MINIMUM=3.5 is needed for the same reason as
+microcdr's equivalent fix.
 
-218/218 tests pass.
+15/15 tests pass.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- pkgs/by-name/mi/microcdr/package.nix | 35 +++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ .../mi/micro-xrce-dds-client/package.nix      | 41 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mi/microcdr/package.nix b/pkgs/by-name/mi/microcdr/package.nix
-index b86359709347..12ecece1299e 100644
---- a/pkgs/by-name/mi/microcdr/package.nix
-+++ b/pkgs/by-name/mi/microcdr/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
+diff --git a/pkgs/by-name/mi/micro-xrce-dds-client/package.nix b/pkgs/by-name/mi/micro-xrce-dds-client/package.nix
+index 7c9fd3d3bea8..39a493dcc2c5 100644
+--- a/pkgs/by-name/mi/micro-xrce-dds-client/package.nix
++++ b/pkgs/by-name/mi/micro-xrce-dds-client/package.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
    cmake,
-+  fastcdr,
+   microcdr,
 +  gtest,
    nix-update-script,
  }:
  
-@@ -31,10 +33,41 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "UCDR_SUPERBUILD" false)
-     (lib.cmakeBool "UCDR_ISOLATED_INSTALL" false)
+@@ -32,6 +33,34 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-vL2A2La1MdZfxO84BVVcSu31L74+PSmfk5fH5OcJtks=";
+   };
+ 
++  postPatch =
++    let
++      # test/unitary's DiscoveryTransport gtest target links microxrcedds_client
++      # expecting uxr_bytes_to_ip(), which only exists when UCLIENT_PROFILE_DISCOVERY
++      # is on - deliberately off below, since PX4's uxrce_dds_client module doesn't
++      # use the discovery profile. Drop just that one test target so the rest of
++      # the real test/unitary suite still builds and runs.
++      dropDiscoveryTransportTest = ''
++        sed -i \
++          -e '/unitary_test(DiscoveryTransport/d' \
++          -e '/target_link_libraries(DiscoveryTransport/d' \
++          test/unitary/CMakeLists.txt
++      '';
++      # test/shared_memory doesn't test anything this package actually ships
++      # (UCLIENT_PROFILE_SHARED_MEMORY is off below): it unconditionally
++      # re-invokes this same top-level CMakeLists.txt with that profile forced
++      # on, in a nested ExternalProject_Add - precisely the kind of
++      # SuperBuild-style nested rebuild UCLIENT_SUPERBUILD=false is here to
++      # avoid, and it hits its own bug doing so (its BUILD_BYPRODUCTS/
++      # IMPORTED_LOCATION hardcode a "lib" install dir that the nested
++      # GNUInstallDirs call doesn't actually use on this system, so it fails
++      # to link). Skip it.
++      dropSharedMemoryTest = ''
++        sed -i '/add_subdirectory(test\/shared_memory)/d' CMakeLists.txt
++      '';
++    in
++    dropDiscoveryTransportTest + dropSharedMemoryTest;
++
+   # UCLIENT_SUPERBUILD defaults on and would otherwise just return() early
+   # and delegate to cmake/SuperBuild.cmake, which vendors+rebuilds microcdr
+   # itself via an ExternalProject_Add(... GIT_REPOSITORY ...) that fetches
+@@ -53,7 +82,14 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "UCLIENT_PROFILE_CUSTOM_TRANSPORT" false)
+     (lib.cmakeBool "UCLIENT_PROFILE_MULTITHREAD" false)
+     (lib.cmakeBool "UCLIENT_PROFILE_SHARED_MEMORY" false)
 -  ];
-+    (lib.cmakeBool "UCDR_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "UCLIENT_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
 +  ]
-+  # test/CMakeLists.txt has its own cmake_minimum_required(VERSION 2.8.12),
-+  # which modern CMake (>= 4.0, dropping support for < 3.5) rejects outright.
++  # test/unitary/CMakeLists.txt (and the other test/ subdirectories) have
++  # their own cmake_minimum_required(VERSION 3.5.0), which modern CMake
++  # (>= 4.0, dropping support for < 3.5) rejects outright.
 +  ++ lib.optional finalAttrs.finalPackage.doCheck (
 +    lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5"
 +  );
  
+   # microxrcedds_clientConfig.cmake transitively find_package()s microcdr,
+   # so anything that find_package(microxrcedds_client)s this package also
+@@ -63,6 +99,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    nativeBuildInputs = [ cmake ];
  
-+  # test/CMakeLists.txt only builds its gtest-based suite (test/case's
-+  # UCDR_BUILD_CI_TESTS is a separate, unrelated installation/packaging
-+  # smoke test, not enabled here) when it can find GTest and fastcdr - both
-+  # satisfied offline from nixpkgs, so the real unit tests run under ctest.
-+  checkInputs = [
-+    fastcdr
-+    gtest
-+  ];
++  checkInputs = [ gtest ];
 +  doCheck = true;
-+
-+  # test/cross_serialization/FastCDRSerialization.cpp interops against
-+  # whatever fastcdr is on CMAKE_PREFIX_PATH, not a version pinned alongside
-+  # this 2.0.2 release - against nixpkgs' much newer fastcdr (2.4.0, with its
-+  # XCDR1/XCDR2 encoding support) its assumptions about 8-byte-aligned
-+  # 64-bit/double encoding no longer hold, so those cases misserialize
-+  # (observably: a deserialized uint64_t/int64_t/double comes back as
-+  # 2^32). That is a real fastcdr-version mismatch in a cross-library
-+  # interop test, not a bug in this library, so skip only that suite via
-+  # gtest's own filter - ctest here has just one registered test (the whole
-+  # binary; GTEST_INDIVIDUAL is off) so ctest -E can't select individual
-+  # gtest cases.
-+  preCheck = ''
-+    export GTEST_FILTER='*-FastCDRSerialization*'
-+  '';
 +
    passthru.updateScript = nix-update-script { };
  

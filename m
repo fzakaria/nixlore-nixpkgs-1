@@ -1,94 +1,85 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] python3Packages.exspy: init at 0.3.2
-Date: Fri, 30 May 2025 21:30:18 +0000
-Message-ID: <412482.patch.a4f92effc82a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] python3Packages.atomap: init at 0.4.2
+Date: Fri, 30 May 2025 21:30:19 +0000
+Message-ID: <412482.patch.09736db6d022@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/a4f92effc82aa831dc889adf9cc052ce2033bd66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/09736db6d0224839227143c9d5ca59887edf4c44
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/exspy/default.nix          | 72 +++++++++++++++++++
+ .../python-modules/atomap/default.nix         | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/exspy/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/atomap/default.nix
 
-diff --git a/pkgs/development/python-modules/exspy/default.nix b/pkgs/development/python-modules/exspy/default.nix
+diff --git a/pkgs/development/python-modules/atomap/default.nix b/pkgs/development/python-modules/atomap/default.nix
 new file mode 100644
-index 000000000000..f148eb4c8b98
+index 000000000000..0e28989c4907
 --- /dev/null
-+++ b/pkgs/development/python-modules/exspy/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/atomap/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
++  fetchPypi,
 +
 +  setuptools,
-+  setuptools-scm,
 +
-+  dask,
-+  hyperspy,
-+  matplotlib,
-+  numpy,
-+  pint,
-+  pooch,
-+  prettytable,
-+  requests,
 +  scipy,
-+  traits,
++  numpy,
 +  h5py,
++  matplotlib,
++  scikit-learn,
++  scikit-image,
++  hyperspy,
++  ase,
++  numba,
++  exspy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "exspy";
-+  version = "0.3.2";
++  pname = "atomap";
++  version = "0.4.2";
 +
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "hyperspy";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-llU5FwSmDbpEFCF9Vw8eEcSZcF9sm8Mk2lF98Ou94cI=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-1eQoNTXx8tpofuSqX47t+1xeVwhzrE9S5GsQzwvuk3U=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
-+
-+  build-system = [
++  buildInputs = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    dask
-+    hyperspy
-+    matplotlib
-+    numpy
-+    pint
-+    pooch
-+    prettytable
-+    requests
 +    scipy
-+    traits
++    numpy
 +    h5py
++    matplotlib
++    scikit-learn
++    scikit-image
++    hyperspy
++    ase
++    numba
++    exspy
 +  ];
 +
 +  preInstallCheck = ''
 +    export HOME=$(mktemp -d)
 +  '';
 +
-+  pythonImportsCheck = [ "exspy" ];
++  pythonImportsCheck = [ "atomap.api" ];
 +
 +  meta = with lib; {
-+    description = "Helping with the analysis of X-rays Energy Dispersive Spectroscopy (EDS) and Electron Energy Loss Spectroscopy (EELS) with the HyperSpy library";
-+    homepage = "https://hyperspy.org/exspy/";
++    description = "Library for analysing atomic resolution images";
++    homepage = "https://atomap.org";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [
 +      classic-ally
@@ -97,15 +88,15 @@ index 000000000000..f148eb4c8b98
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e844bdeff86..44f3a6ea95e7 100644
+index 44f3a6ea95e7..1c8e5f5b55d5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4711,6 +4711,8 @@ self: super: with self; {
+@@ -1054,6 +1054,8 @@ self: super: with self; {
  
-   exrex = callPackage ../development/python-modules/exrex { };
+   atom = callPackage ../development/python-modules/atom { };
  
-+  exspy = callPackage ../development/python-modules/exspy { };
++  atomap = callPackage ../development/python-modules/atomap { };
 +
-   extension-helpers = callPackage ../development/python-modules/extension-helpers { };
+   atomiclong = callPackage ../development/python-modules/atomiclong { };
  
-   extract-msg = callPackage ../development/python-modules/extract-msg { };
+   atomicwrites = callPackage ../development/python-modules/atomicwrites { };

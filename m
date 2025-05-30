@@ -1,99 +1,58 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] tests/taler: create exchange credentials at runtime
-Date: Fri, 30 May 2025 10:07:34 +0000
-Message-ID: <412297.patch.a5b156567bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] tests/taler: update merchant instance's endpoint
+Date: Fri, 30 May 2025 10:07:35 +0000
+Message-ID: <412297.patch.c9110cdefccd@nixpkgs.nixlore.dev>
 In-Reply-To: <412297@nixpkgs.nixlore.dev>
 References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/a5b156567bd34d3dd2ac4397eaa50e3c8179478c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/c9110cdefccd6f9f37eac733036edda9030bbd6a
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic auth is deprecated, so exchange credentials must be set at runtime
-because it requires a token from the bank.
 ---
- nixos/tests/taler/common/nodes.nix         |  7 ++++++-
- nixos/tests/taler/common/scripts.nix       | 11 +++++++++++
- nixos/tests/taler/conf/taler-accounts.conf |  6 ------
- nixos/tests/taler/tests/basic.nix          |  6 ++++++
- 4 files changed, 23 insertions(+), 7 deletions(-)
+ nixos/tests/taler/tests/basic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/taler/common/nodes.nix b/nixos/tests/taler/common/nodes.nix
-index fcfcb6d6648f..2b9a9ea6a878 100644
---- a/nixos/tests/taler/common/nodes.nix
-+++ b/nixos/tests/taler/common/nodes.nix
-@@ -55,7 +55,12 @@ rec {
-             settings = {
-               taler.CURRENCY = CURRENCY;
-             };
--            includes = [ ../conf/taler-accounts.conf ];
-+            includes = [
-+              ../conf/taler-accounts.conf
-+              # The exchange requires a token from the bank, so its credentials
-+              # need to be set at runtime
-+              "/etc/taler/secrets/exchange-account.secret.conf"
-+            ];
-             exchange = {
-               enable = true;
-               debug = true;
-diff --git a/nixos/tests/taler/common/scripts.nix b/nixos/tests/taler/common/scripts.nix
-index c074e9b03c6c..cad9935fc98a 100644
---- a/nixos/tests/taler/common/scripts.nix
-+++ b/nixos/tests/taler/common/scripts.nix
-@@ -83,6 +83,17 @@ in
-           return json.loads(response)["access_token"]
- 
- 
-+      # Basic auth is deprecated, so exchange credentials must be set at
-+      # runtime because it requires a token from the bank.
-+      def create_exchange_auth(token: str):
-+          template = f"""
-+          [exchange-accountcredentials-test]
-+          WIRE_GATEWAY_URL = http://bank:8082/accounts/exchange/taler-wire-gateway/
-+          WIRE_GATEWAY_AUTH_METHOD = BEARER
-+          TOKEN = "{token}"
-+          """
-+          return "\n".join([line.strip() for line in template.splitlines()])
-+
-       def verify_balance(balanceWanted: str):
-           """Compare Taler CLI wallet balance with expected amount"""
-           balance = wallet_cli("balance --json")
-diff --git a/nixos/tests/taler/conf/taler-accounts.conf b/nixos/tests/taler/conf/taler-accounts.conf
-index 9246c25a83ad..8cfb482eb063 100644
---- a/nixos/tests/taler/conf/taler-accounts.conf
-+++ b/nixos/tests/taler/conf/taler-accounts.conf
-@@ -2,9 +2,3 @@
- PAYTO_URI = payto://x-taler-bank/bank:8082/exchange?receiver-name=Exchange
- ENABLE_DEBIT = YES
- ENABLE_CREDIT = YES
--
--[exchange-accountcredentials-test]
--WIRE_GATEWAY_URL = http://bank:8082/accounts/exchange/taler-wire-gateway/
--WIRE_GATEWAY_AUTH_METHOD = BASIC
--USERNAME = exchange
--PASSWORD = exchange
 diff --git a/nixos/tests/taler/tests/basic.nix b/nixos/tests/taler/tests/basic.nix
-index 83c9e90cffe5..4dc750adc45a 100644
+index 4dc750adc45a..64d35ed2ecc3 100644
 --- a/nixos/tests/taler/tests/basic.nix
 +++ b/nixos/tests/taler/tests/basic.nix
-@@ -76,11 +76,17 @@ import ../../make-test-python.nix (
+@@ -139,7 +139,7 @@ import ../../make-test-python.nix (
+                   "credit_facade_credentials":{"type":"basic","username":"merchant","password":"merchant"}
+                 }'
+                 """,
+-                "-sSfL 'http://merchant:8083/private/accounts'"
++                "-sSfL 'http://merchant:8083/instances/default/private/accounts'"
+             ])
+             # Register a new product to be ordered
+             succeed(merchant, [
+@@ -155,7 +155,7 @@ import ../../make-test-python.nix (
+                   "next_restock": { "t_s": "never" }
+                 }'
+                 """,
+-                "-sSfL 'http://merchant:8083/private/products'"
++                "-sSfL 'http://merchant:8083/instances/default/private/products'"
+             ])
  
  
-         exchange.start()
-+
-+        # exchange credentials must be set at runtime because it requires a token from the bank
-+        exchange.succeed("mkdir -p /etc/taler/secrets/")
-+        exchange.succeed("touch /etc/taler/secrets/exchange-account.secret.conf")
-+
-         exchange.wait_for_open_port(8081)
- 
-         # Create access token for exchange
-         accessTokenExchange = create_token(exchange, "exchange", "exchange")
- 
-+        exchange.succeed(f'echo "{create_exchange_auth(accessTokenExchange)}" > /etc/taler/secrets/exchange-account.secret.conf')
- 
-         with subtest("Set up exchange"):
-             exchange.wait_until_succeeds("taler-exchange-offline download sign upload")
+@@ -214,7 +214,7 @@ import ../../make-test-python.nix (
+                       "inventory_products": [{ "product_id": "1", "quantity": 1 }]
+                     }'
+                     """,
+-                    "-sSfL 'http://merchant:8083/private/orders'"
++                    "-sSfL 'http://merchant:8083/instances/default/private/orders'"
+                 ])
+             )
+             order_id = response["order_id"]
+@@ -224,7 +224,7 @@ import ../../make-test-python.nix (
+             response = json.loads(
+                 succeed(merchant, [
+                     "curl -sSfL",
+-                    f"http://merchant:8083/private/orders/{order_id}"
++                    f"http://merchant:8083/instances/default/private/orders/{order_id}"
+                 ])
+             )
+             wallet_cli("run-until-done")

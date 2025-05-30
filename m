@@ -1,37 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: fix CVE-2025-5278
-Date: Fri, 30 May 2025 08:09:04 +0000
-Message-ID: <412276.rc2115369790@nixpkgs.nixlore.dev>
-In-Reply-To: <412276.patch.59918e44cf78@nixpkgs.nixlore.dev>
-References: <412276@nixpkgs.nixlore.dev> <412276.patch.59918e44cf78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2025.4.929 -> 2025.4.943
+Date: Fri, 30 May 2025 08:10:45 +0000
+Message-ID: <412243.c2921564466@nixpkgs.nixlore.dev>
+In-Reply-To: <412243@nixpkgs.nixlore.dev>
+References: <412243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412276#discussion_r2115369790
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412243#issuecomment-2921564466
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -124,6 +132,8 @@ stdenv.mkDerivation rec {
->      [
->        perl
->        xz.bin
-> +      autoconf
-> +      automake
+## `nixpkgs-review` result
 
-I tried moving autoreconfHook here, but that didn't work. The patch touches one of the tests .mk files.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Dies with:
+Command: `nixpkgs-review pr 412243`
+Commit: `4ee79b0cc4cb04fbe92dc202031ff23bed9723df`
 
-```
-m4/yield.m4:9: gl_YIELD is expanded from...
-m4/gnulib-comp.m4:1139: gl_INIT is expanded from...
-configure.ac:63: the top level
-configure:9985: error: possibly undefined macro: gl_ANYTHREADLIB_EARLY
-      If this token and others are legitimate, please use m4_pattern_allow.
-      See the Autoconf documentation.
-configure:23465: error: possibly undefined macro: gl_PTHREADLIB
-configure:23578: error: possibly undefined macro: gl_WEAK_SYMBOLS
-configure:26833: error: possibly undefined macro: gl_TYPE_WINT_T_PREREQ
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp

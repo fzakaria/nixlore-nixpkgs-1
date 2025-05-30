@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sincorchetes" <sincorchetes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.73.0 -> 2.74.0
-Date: Fri, 30 May 2025 10:31:57 +0000
-Message-ID: <412262.merged.1748601117@nixpkgs.nixlore.dev>
-In-Reply-To: <412262@nixpkgs.nixlore.dev>
-References: <412262@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11-570.144-6.15.drv: fatal error: nv-dmabuf.h: No such file or directory
+Date: Fri, 30 May 2025 10:32:07 +0000
+Message-ID: <412299.c2921958537@nixpkgs.nixlore.dev>
+In-Reply-To: <412299@nixpkgs.nixlore.dev>
+References: <412299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412262
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412299#issuecomment-2921958537
+X-GitHub-Login: sincorchetes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5fb14201eae32184574b4a3e1236cf2cc48223.
+Confirmed the same for: `linuxPackages_latest.nvidia_x11`

@@ -1,30 +1,18 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "panicrune" <panicrune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: 14.5.2 -> 14.5.3
-Date: Fri, 30 May 2025 12:19:12 +0000
-Message-ID: <412153.r2881184566@nixpkgs.nixlore.dev>
-In-Reply-To: <412153@nixpkgs.nixlore.dev>
-References: <412153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] satty: 0.18.0 -> 0.18.1
+Date: Fri, 30 May 2025 12:20:28 +0000
+Message-ID: <412315.c2922247778@nixpkgs.nixlore.dev>
+In-Reply-To: <412315@nixpkgs.nixlore.dev>
+References: <412315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412153#pullrequestreview-2881184566
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412315#issuecomment-2922247778
+X-GitHub-Login: panicrune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+the current version (0.18.0) suffers from a regression which introduced a crash with cryptic error message when no config file is present (default).
+[upstream ref](https://github.com/gabm/Satty/releases/tag/v0.18.1)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412153`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tor-browser
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+it is fixed in 0.18.1

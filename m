@@ -1,90 +1,138 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/74] python3Packages.symforce: init at 0.10.1
-Date: Fri, 30 May 2025 06:59:26 +0000
-Message-ID: <412266.patch.e6b8a81f1bea@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/74] px4-uorb-headers: init at 1.15.4
+Date: Fri, 30 May 2025 06:59:27 +0000
+Message-ID: <412266.patch.b1096d2ea290@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/e6b8a81f1bea58257dfb81edc1d434c3e4ce03eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/b1096d2ea2903503c93803c49f67cc48b5bafe87
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/symforce/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/symforce/default.nix
+ pkgs/by-name/px/px4-uorb-headers/package.nix | 113 +++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 pkgs/by-name/px/px4-uorb-headers/package.nix
 
-diff --git a/pkgs/development/python-modules/symforce/default.nix b/pkgs/development/python-modules/symforce/default.nix
+diff --git a/pkgs/by-name/px/px4-uorb-headers/package.nix b/pkgs/by-name/px/px4-uorb-headers/package.nix
 new file mode 100644
-index 000000000000..2231c2f362ed
+index 000000000000..494aecf6971f
 --- /dev/null
-+++ b/pkgs/development/python-modules/symforce/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/px/px4-uorb-headers/package.nix
+@@ -0,0 +1,113 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  stdenv,
 +  fetchFromGitHub,
-+  setuptools,
-+  git,
++
 +  cmake,
-+  pip,
-+  setuptools-scm,
-+  argh,
-+  eigen,
-+  catch2_3,
++  empy ? python3Packages.empy,
++  jinja2 ? python3Packages.jinja2,
++  kconfiglib ? python3Packages.kconfiglib,
++  ninja,
++  rsync,
++  symforce ? python3Packages.symforce,
++
++  python3Packages,
 +}:
 +
-+# TODO: This is WIP
-+# TODO: Unvendor dependencies from third_party
-+buildPythonPackage rec {
-+  pname = "symforce";
-+  version = "0.12.0";
-+  pyproject = true;
++let
++  # PX4-Autopilot vendors libmicroxrceddsclient as a git submodule at
++  # src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client. uorb_headers itself
++  # never builds or links against this module, but CMake's top-level
++  # configure (not just build) unconditionally add_subdirectory()s every
++  # module in the default px4_sitl_default module list, including
++  # modules/uxrce_dds_client, whose CMakeLists.txt calls ExternalProject_Add
++  # with SOURCE_DIR pointing at this submodule. ExternalProject_Add
++  # validates at *configure* time that SOURCE_DIR is an existing non-empty
++  # directory, so an empty/missing submodule placeholder is a hard
++  # `cmake -B` configure failure, not just a build failure -- confirmed by
++  # reproducing the configure step both with and without this submodule
++  # present. No other submodule is needed to configure or build
++  # uorb_headers, so only this one is fetched here instead of using
++  # fetchSubmodules = true on the whole PX4-Autopilot checkout.
++  microxrceddsclient = fetchFromGitHub {
++    owner = "PX4";
++    repo = "Micro-XRCE-DDS-Client";
++    rev = "711aef423edd1820347b866d1e4164832df35d04"; # px4 branch, pinned to the submodule commit PX4-Autopilot v1.17.0 references
++    hash = "sha256-ZnmhneL9Kgg+Tt6nBGveuBpowPYoTco6Leav/XxsEPY=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "px4-uorb-headers";
++  version = "1.17.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "symforce-org";
-+    repo = "symforce";
-+    tag = "v${version}";
-+    hash = "sha256-mEIszv14bHY/kCafIcXmG1h4sXQXTwVf5HhObDtm/SI=";
++    owner = "PX4";
++    repo = "PX4-Autopilot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-odGVL3MlJuFqq10eSGInx8Ixjl6qj0/oUlIgYTg4BZw=";
 +  };
 +
-+  # A band-aid fix for their band-aid fix
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "FATAL_ERROR" "WARNING"
++    rmdir src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client
++    cp -r --no-preserve=mode ${microxrceddsclient} src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client
++
++    cat > src/lib/version/CMakeLists.txt <<EOF
++      set(version_string "${finalAttrs.version}")
++
++      add_library(version version.c)
++
++      target_compile_definitions(version
++        PUBLIC
++          PX4_BOARD_NAME="''${PX4_BOARD_NAME}"
++          PX4_BOARD_LABEL="''${PX4_BOARD_LABEL}"
++        PRIVATE
++          BUILD_URI=''${BUILD_URI}
++        )
++    EOF
 +  '';
 +
-+  build-system = [
-+    setuptools
++  nativeBuildInputs = [
 +    cmake
-+    pip
-+    setuptools-scm
-+    git # TODO: Upstream patch that also catches FileNotFoundError when git not installed
++    empy
++    jinja2
++    kconfiglib
++    ninja
++    symforce
 +  ];
-+  dependencies = [
-+    argh
-+    eigen
-+    catch2_3
++
++  cmakeFlags = [
++    (lib.cmakeFeature "PX4_CONFIG" "px4_sitl_default")
 +  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    cmake -Bbuild -S. $CMAKE_FLAGS
++    cmake --build build --target uorb_headers
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/include/uORB/topics
++    cp -rv build/generated/uORB/topics/* $out/include/uORB/topics/
++
++    mkdir -p $out/share/px4-uorb/msg
++    cp -rv msg/* $out/share/px4-uorb/msg/
++
++    runHook postInstall
++  '';
 +
 +  meta = {
++    description = "Generated uORB topic headers for PX4";
++    homepage = "https://docs.px4.io/main/en/middleware/uorb.html";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42a99e50f7e2..d778f32203d9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20498,6 +20498,8 @@ self: super: with self; {
- 
-   symfc = callPackage ../development/python-modules/symfc { };
- 
-+  symforce = callPackage ../development/python-modules/symforce { };
-+
-   sympy = callPackage ../development/python-modules/sympy { };
- 
-   symspellpy = callPackage ../development/python-modules/symspellpy { };
++})

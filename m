@@ -1,44 +1,48 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccache: recommend ignoring random_seed
+Subject: [PATCH 0/1] blucontrol: fix typo
 Date: Fri, 30 May 2025 04:30:31 +0000
-Message-ID: <412241.patch.70ac7f8bd8e0@nixpkgs.nixlore.dev>
-In-Reply-To: <412241@nixpkgs.nixlore.dev>
-References: <412241@nixpkgs.nixlore.dev>
+Message-ID: <412242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412241/commits/70ac7f8bd8e0f5360bb396fff263d314a8009964
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412242
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/109033
----
- nixos/modules/programs/ccache.nix | 1 +
- pkgs/top-level/all-packages.nix   | 1 +
- 2 files changed, 2 insertions(+)
+I just so happened to notice this while making the same typo during a grep.
 
-diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
-index 99702f955162..7dad40fcec2c 100644
---- a/nixos/modules/programs/ccache.nix
-+++ b/nixos/modules/programs/ccache.nix
-@@ -81,6 +81,7 @@ in
-           ccacheWrapper = super.ccacheWrapper.override {
-             extraConfig = ''
-               export CCACHE_COMPRESS=1
-+              export CCACHE_SLOPPINESS=random_seed
-               export CCACHE_DIR="${cfg.cacheDir}"
-               export CCACHE_UMASK=007
-               if [ ! -d "$CCACHE_DIR" ]; then
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31d490db37ae..4d8730850804 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7145,6 +7145,7 @@ with pkgs;
-   #     ccacheWrapper = pkgs.ccacheWrapper.override {
-   #       extraConfig = ''
-   #         export CCACHE_COMPRESS=1
-+  #         export CCACHE_SLOPPINESS=random_seed
-   #         export CCACHE_DIR=/var/cache/ccache
-   #         export CCACHE_UMASK=007
-   #       '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412242
+base-commit: d32aab510c78db1cf9bd7ecbe453799421e3d530

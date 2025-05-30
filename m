@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
-Date: Fri, 30 May 2025 12:27:26 +0000
-Message-ID: <394294.rc2115837283@nixpkgs.nixlore.dev>
-In-Reply-To: <394294.patch.9dbc689a07a7@nixpkgs.nixlore.dev>
-References: <394294@nixpkgs.nixlore.dev> <394294.patch.9dbc689a07a7@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 12:33:41 +0000
+Message-ID: <394294.rc2115845642@nixpkgs.nixlore.dev>
+In-Reply-To: <394294.rc2115837283@nixpkgs.nixlore.dev>
+References: <394294@nixpkgs.nixlore.dev> <394294.rc2115837283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#discussion_r2115837283
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#discussion_r2115845642
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    "hppa-unknown-linux-gnu"
 > +    "i386-unknown-linux-gnu"
 
-@TethysSvensson I've just noticed — in Nixpkgs we would call always generate i686-unknown-linux-gnu as the triple for this. I think probably the best thing to do here would be to patch pwntools in Nixpkgs to match Nixpkgs conventions, and change this to i686, but what do you think?
+Do they behave identically? For compiler targets `i386-*` would usually avoid generating `i686-*`‐only instructions, but is that relevant for an assembler?
+
+If they aren’t identical, perhaps we should have both. If they are, it seems like the spirit of “all targets” might be to symlink one to the other, since they’re not necessarily identical outside of `gas`?

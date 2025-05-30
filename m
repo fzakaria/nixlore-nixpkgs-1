@@ -1,81 +1,51 @@
-From: "iwei20" <ivanw8288@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update and fix jextract for jdk23
-Date: Fri, 30 May 2025 03:32:11 +0000
-Message-ID: <412232.patch.6fe1b5b11010@nixpkgs.nixlore.dev>
-In-Reply-To: <412232@nixpkgs.nixlore.dev>
-References: <412232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl: apply patch for CVE-2025-40909
+Date: Fri, 30 May 2025 03:38:01 +0000
+Message-ID: <412233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412232/commits/6fe1b5b11010b2b5c4f3e5a20f3c702be92c1490
-X-GitHub-Login: iwei20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412233
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jextract/copy_lib_clang.patch | 13 +++++++++++++
- pkgs/by-name/je/jextract/package.nix          | 14 ++++++++------
- 2 files changed, 21 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/je/jextract/copy_lib_clang.patch
+Fixes CVE-2025-40909
 
-diff --git a/pkgs/by-name/je/jextract/copy_lib_clang.patch b/pkgs/by-name/je/jextract/copy_lib_clang.patch
-new file mode 100644
-index 000000000000..4b910ae275bd
---- /dev/null
-+++ b/pkgs/by-name/je/jextract/copy_lib_clang.patch
-@@ -0,0 +1,13 @@
-+diff --git a/build.gradle b/build.gradle
-+index 9ce544a..0c77609 100644
-+--- a/build.gradle
-++++ b/build.gradle
-+@@ -79,7 +79,7 @@ task copyLibClang(type: Sync) {
-+             "libclang.so.${clang_version}" : "*clang*"
-+ 
-+     from("${libclang_dir}") {
-+-        include(clang_path_include)
-++        include("libclang.so*")
-+         include("libLLVM.*")
-+         exclude("clang.exe")
-+         into("libs")
-diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
-index 65c28acc2e4c..46ddcad2cf1c 100644
---- a/pkgs/by-name/je/jextract/package.nix
-+++ b/pkgs/by-name/je/jextract/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation {
-   pname = "jextract";
--  version = "unstable-2024-03-13";
-+  version = "unstable-2025-05-08";
- 
-   src = fetchFromGitHub {
-     owner = "openjdk";
-     repo = "jextract";
--    rev = "b9ec8879cff052b463237fdd76382b3a5cd8ff2b";
--    hash = "sha256-+4AM8pzXPIO/CS3+Rd/jJf2xDvAo7K7FRyNE8rXvk5U=";
-+    rev = "ab6b30fd189e33a52d366846202f2e9b9b280142";
-+    hash = "sha256-cFXQo/DpjOuuW+HCP2G9HiOqdgVmmyPd3IXCB9X+w6M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -26,7 +26,11 @@ stdenv.mkDerivation {
- 
-   gradleFlags = [
-     "-Pllvm_home=${lib.getLib llvmPackages.libclang}"
--    "-Pjdk22_home=${jdk23}"
-+    "-Pjdk_home=${jdk23}"
-+  ];
-+
-+  patches = [
-+    ./copy_lib_clang.patch
-   ];
- 
-   doCheck = true;
-@@ -53,7 +57,5 @@ stdenv.mkDerivation {
-       jlesquembre
-       sharzy
-     ];
--    # Not yet updated for JDK 23
--    broken = true;
-   };
- }
+https://www.openwall.com/lists/oss-security/2025/05/22/2
+https://github.com/Perl/perl5/commit/918bfff86ca8d6d4e4ec5b30994451e0bd74aba9.patch
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412233
+base-commit: b366c9ee8ee169da482aa724eed85a63824f4448

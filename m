@@ -1,37 +1,49 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.56.1 -> 0.56.2
-Date: Fri, 30 May 2025 13:00:21 +0000
-Message-ID: <412310.r2881293227@nixpkgs.nixlore.dev>
-In-Reply-To: <412310@nixpkgs.nixlore.dev>
-References: <412310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sandsifter: init at 1.0.0-unstable-2024-12-13
+Date: Fri, 30 May 2025 13:01:02 +0000
+Message-ID: <412335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412310#pullrequestreview-2881293227
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412335
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Add [sandsifter](https://github.com/jakiki6/sandsifter). The x86 processor fuzzer presented at [BlackHat 2017](https://www.youtube.com/watch?v=KrksBdWcZgQ).
+The package is build from an updated fork, original repository is [sandsifter](https://github.com/xoreaxeaxeax/sandsifter).
 
-@NixOS/nixpkgs-merge-bot merge
+## Things done
 
-Tested manually, works well:
-```shell
-$ nix build github:r-ryantm/nixpkgs/7605f91e9199ee0ac87ea5764dfb69cba195c820#swiftformat
-$ ./result/bin/swiftformat --version
-0.56.2
-$ echo "class test{}" > test.swift
-$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
-Running SwiftFormat...
-SwiftFormat completed in 0.01s.
-1/1 files formatted.
-$ cat test.swift
-class test {}
-$ ./result/bin/swiftformat --swiftversion 5.8 test.swift
-Running SwiftFormat...
-SwiftFormat completed in 0s.
-0/1 files formatted.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412335
+base-commit: 9235c7df5daebe53538fe0eb438ca40a26378520

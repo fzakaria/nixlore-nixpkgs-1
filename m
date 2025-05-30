@@ -1,15 +1,15 @@
-From: "Industrial" <Industrial@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/nodeModules.task-master-ai
-Date: Fri, 30 May 2025 08:19:33 +0000
-Message-ID: <407451.closed.1748593173@nixpkgs.nixlore.dev>
-In-Reply-To: <407451@nixpkgs.nixlore.dev>
-References: <407451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: fix symlink
+Date: Fri, 30 May 2025 11:11:35 +0000
+Message-ID: <407382.merged.1748603495@nixpkgs.nixlore.dev>
+In-Reply-To: <407382@nixpkgs.nixlore.dev>
+References: <407382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407451
-X-GitHub-Login: Industrial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407382
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7940c17e07c593492f34744fd13e815ca0325e36.

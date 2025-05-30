@@ -1,320 +1,459 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/74] px4-uorb-headers: unvendor micro-xrce-dds-client, heatshrink, px4-gpsdrivers submodules
-Date: Fri, 30 May 2025 06:59:53 +0000
-Message-ID: <412266.patch.9a9a30834b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/74] px4-gpsdrivers: fix build after upstream sensor_gps_s->sensor_gnss_s rename
+Date: Fri, 30 May 2025 06:59:54 +0000
+Message-ID: <412266.patch.290cf022349f@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/9a9a30834b36b9510936bb87e29e202ee0000828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/290cf022349fa6876e7eb356ef43d84beaec8f78
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PX4-Autopilot's top-level CMakeLists.txt unconditionally
-add_subdirectory()s every module in the default px4_sitl_default
-module list at configure time, so the vendored git submodules these
-three modules reference (uxrce_dds_client's Micro-XRCE-DDS-Client,
-heatshrink's heatshrink, and drivers/gps's devices) have to be real
-for `cmake -B` configure to succeed, even though none of the three
-modules are ever actually built for this derivation's single
-uorb_headers target.
-
-Rather than vendoring the submodules via fetchSubmodules = true (which
-would pull in ~30 unrelated ones just for these three), patch each
-module to find_package() a real, independent nixpkgs package instead:
-micro-xrce-dds-client, heatshrink, and px4-gpsdrivers.
+Upstream renamed its GNSS schema (sensor_gps_s -> sensor_gnss_s, with
+several field renames to match) and added two new structs,
+sensor_gnss_rf_s/sensor_gnss_spectrum_s (matching PX4-Autopilot's
+msg/SensorGnssRf.msg/SensorGnssSpectrum.msg), reported respectively by
+GPSHelper::gotRFMessage() and gotSpectrumMessage(). Update
+build-overhaul.patch's hand-written definitions.h/struct set to match,
+and account for upstream's tests/ subdirectory restructuring.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../find-package-heatshrink.patch             |  21 ++++
- .../find-package-microxrcedds-client.patch    | 107 ++++++++++++++++++
- .../find-package-px4-gpsdrivers.patch         |  41 +++++++
- pkgs/by-name/px/px4-uorb-headers/package.nix  |  64 ++++++-----
- 4 files changed, 207 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/by-name/px/px4-uorb-headers/find-package-heatshrink.patch
- create mode 100644 pkgs/by-name/px/px4-uorb-headers/find-package-microxrcedds-client.patch
- create mode 100644 pkgs/by-name/px/px4-uorb-headers/find-package-px4-gpsdrivers.patch
+ .../px/px4-gpsdrivers/build-overhaul.patch    | 287 ++++++++++++++----
+ pkgs/by-name/px/px4-gpsdrivers/package.nix    |   3 +-
+ 2 files changed, 225 insertions(+), 65 deletions(-)
 
-diff --git a/pkgs/by-name/px/px4-uorb-headers/find-package-heatshrink.patch b/pkgs/by-name/px/px4-uorb-headers/find-package-heatshrink.patch
-new file mode 100644
-index 000000000000..e75fad3807cb
---- /dev/null
-+++ b/pkgs/by-name/px/px4-uorb-headers/find-package-heatshrink.patch
-@@ -0,0 +1,21 @@
-+--- a/src/lib/heatshrink/CMakeLists.txt	2026-10-30 13:50:47.825932973 -0400
-++++ b/src/lib/heatshrink/CMakeLists.txt	2026-10-30 13:51:12.023752133 -0400
-+@@ -31,12 +31,9 @@
-+ #
-+ ############################################################################
+diff --git a/pkgs/by-name/px/px4-gpsdrivers/build-overhaul.patch b/pkgs/by-name/px/px4-gpsdrivers/build-overhaul.patch
+index 4d79eb45fc7f..fec483699f09 100644
+--- a/pkgs/by-name/px/px4-gpsdrivers/build-overhaul.patch
++++ b/pkgs/by-name/px/px4-gpsdrivers/build-overhaul.patch
+@@ -2,21 +2,18 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
+ index ec078d6..ff06c08 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -1,30 +1,88 @@
++@@ -1,11 +1,87 @@
+  cmake_minimum_required(VERSION 3.16)
+--
 + 
-+-px4_add_git_submodule(TARGET git_heatshrink PATH heatshrink)
-+-
-+-px4_add_library(heatshrink
-+-	heatshrink/heatshrink_decoder.c
-+-)
-+-
-+-target_compile_options(heatshrink PRIVATE
-+-	${MAX_CUSTOM_OPT_LEVEL}
-+-	-DHEATSHRINK_DYNAMIC_ALLOC=0)
-++# Consumed as a real, independently-built nixpkgs package (pkgs/by-name/he/heatshrink)
-++# via find_package() instead of vendoring the submodule. heatshrink::heatshrink
-++# already publicly compiles with -DHEATSHRINK_DYNAMIC_ALLOC=0, matching what
-++# this module set here before.
-++find_package(heatshrink REQUIRED)
-++add_library(heatshrink ALIAS heatshrink::heatshrink)
-diff --git a/pkgs/by-name/px/px4-uorb-headers/find-package-microxrcedds-client.patch b/pkgs/by-name/px/px4-uorb-headers/find-package-microxrcedds-client.patch
-new file mode 100644
-index 000000000000..332192fba0de
---- /dev/null
-+++ b/pkgs/by-name/px/px4-uorb-headers/find-package-microxrcedds-client.patch
-@@ -0,0 +1,107 @@
-+--- a/src/modules/uxrce_dds_client/CMakeLists.txt	2026-10-30 13:32:07.468428359 -0400
-++++ b/src/modules/uxrce_dds_client/CMakeLists.txt	2026-10-30 13:32:44.896088723 -0400
-+@@ -36,84 +36,20 @@
-+ 
-+ else()
-+ 
-+-	set(microxrceddsclient_src_dir   ${CMAKE_CURRENT_SOURCE_DIR}/Micro-XRCE-DDS-Client)
-+-	set(microxrceddsclient_build_dir ${CMAKE_CURRENT_BINARY_DIR})
-++	# Micro-XRCE-DDS-Client (and transitively microcdr) are consumed as real,
-++	# independently-built nixpkgs packages via find_package(), instead of
-++	# vendoring+rebuilding the submodule from scratch on every PX4-Autopilot
-++	# build (see px4-uorb-headers/package.nix and
-++	# micro-xrce-dds-client/package.nix in nixpkgs). microxrcedds_clientConfig
-++	# transitively requires microcdr itself, so no separate find_package()
-++	# call for it is needed here.
-++	find_package(microxrcedds_client 2.4.0 REQUIRED)
-+ 
-+-	px4_add_git_submodule(TARGET git_micro_xrce_dds_client PATH "${microxrceddsclient_src_dir}")
-+-
-+-	# If a toolchain file is given, explicitly define its path when building the Micro-XRCE-DDS-CLient
-+-	if(CMAKE_TOOLCHAIN_FILE MATCHES "cmake$")
-+-		set(microxrceddsclient_toolchain ${CMAKE_TOOLCHAIN_FILE})
-+-	elseif(CMAKE_TOOLCHAIN_FILE)
-+-		set(microxrceddsclient_toolchain ${PX4_SOURCE_DIR}/platforms/${PX4_PLATFORM}/cmake/${CMAKE_TOOLCHAIN_FILE}.cmake)
-+-	endif()
-+-
-+-	# Include NuttX headers
-+-	get_property(include_dirs DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY INCLUDE_DIRECTORIES)
-+-	set(c_flags_with_includes "${CMAKE_C_FLAGS}")
-+-	set(cxx_flags_with_includes "${CMAKE_CXX_FLAGS}")
-+-	foreach(dir ${include_dirs})
-+-		set(c_flags_with_includes "${c_flags_with_includes} -I${dir}")
-+-		set(cxx_flags_with_includes "${cxx_flags_with_includes} -I${dir}")
-+-	endforeach()
-+-
-+-	set(lib_dir ${CMAKE_INSTALL_LIBDIR})
-+-	if("${lib_dir}" STREQUAL "")
-+-		set(lib_dir "lib")
-+-	endif()
-+-
-+-	include(ExternalProject)
-+-
-+-	ExternalProject_Add(
-+-		libmicroxrceddsclient_project
-+-		PREFIX      ${microxrceddsclient_build_dir}
-+-		SOURCE_DIR  ${microxrceddsclient_src_dir}
-+-		INSTALL_DIR ${CMAKE_CURRENT_BINARY_DIR}
-+-		CMAKE_CACHE_ARGS
-+-			-DCMAKE_CXX_COMPILER:FILEPATH=${CMAKE_CXX_COMPILER}
-+-			-DCMAKE_C_COMPILER:FILEPATH=${CMAKE_C_COMPILER}
-+-			-DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
-+-			-DCMAKE_C_FLAGS:STRING=${c_flags_with_includes}
-+-			-DCMAKE_CXX_FLAGS:STRING=${cxx_flags_with_includes}
-+-			-DCMAKE_EXE_LINKER_FLAGS:STRING=${CMAKE_EXE_LINKER_FLAGS}
-+-			-DUCLIENT_PIC:BOOL=OFF
-+-			-DUCLIENT_PROFILE_TCP:BOOL=OFF
-+-			-DUCLIENT_PROFILE_UDP:BOOL=ON
-+-			-DUCLIENT_PROFILE_SERIAL:BOOL=ON
-+-			-DUCLIENT_PROFILE_DISCOVERY:BOOL=OFF
-+-			-DUCLIENT_PROFILE_CUSTOM_TRANSPORT:BOOL=OFF
-+-			-DUCLIENT_PROFILE_MULTITHREAD:BOOL=OFF
-+-			-DUCLIENT_PROFILE_SHARED_MEMORY:BOOL=OFF
-+-			-DUCLIENT_PLATFORM_POSIX:BOOL=ON
-+-			-DUCLIENT_BUILD_MICROCDR:BOOL=ON
-+-			-DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_CURRENT_BINARY_DIR}
-+-			-DCMAKE_PREFIX_PATH:PATH=${CMAKE_CURRENT_BINARY_DIR}
-+-			-DCMAKE_TOOLCHAIN_FILE:STRING=${microxrceddsclient_toolchain}
-+-		BUILD_BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/${lib_dir}/libmicroxrcedds_client.a
-+-		BUILD_BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/${lib_dir}/libmicrocdr.a
-+-		DEPENDS prebuild_targets git_micro_xrce_dds_client
-+-		LOG_CONFIGURE true
-+-		LOG_BUILD true
-+-		LOG_INSTALL true
-+-		LOG_OUTPUT_ON_FAILURE true
-+-	)
-+-
-+-	add_library(libmicroxrceddsclient STATIC IMPORTED GLOBAL)
-+-	set_target_properties(libmicroxrceddsclient
-+-		PROPERTIES IMPORTED_LOCATION ${CMAKE_CURRENT_BINARY_DIR}/${lib_dir}/libmicroxrcedds_client.a
-+-	)
-+-
-+-	add_library(libmicrocdr STATIC IMPORTED GLOBAL)
-+-	set_target_properties(libmicrocdr
-+-		PROPERTIES IMPORTED_LOCATION ${CMAKE_CURRENT_BINARY_DIR}/${lib_dir}/libmicrocdr.a
-+-	)
-++	add_library(libmicroxrceddsclient ALIAS microxrcedds_client)
-++	add_library(libmicrocdr ALIAS microcdr)
-+ 
-+ 	add_library(microxrceddsclient INTERFACE)
-+-	add_dependencies(microxrceddsclient libmicroxrceddsclient)
-+-	add_dependencies(microxrceddsclient libmicrocdr)
-+-	add_dependencies(microxrceddsclient libmicroxrceddsclient_project)
-+-	target_include_directories(microxrceddsclient INTERFACE ${microxrceddsclient_build_dir}/include)
-+-
-++	target_link_libraries(microxrceddsclient INTERFACE libmicroxrceddsclient libmicrocdr)
-+ 
-+ 	add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/dds_topics.h
-+ 		COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/generate_dds_topics.py
-+@@ -147,8 +83,6 @@
-+ 			srv_base.cpp
-+ 			srv_base.h
-+ 		DEPENDS
-+-			git_micro_xrce_dds_client
-+-			libmicroxrceddsclient_project
-+ 			microxrceddsclient
-+ 			libmicroxrceddsclient
-+ 			libmicrocdr
-diff --git a/pkgs/by-name/px/px4-uorb-headers/find-package-px4-gpsdrivers.patch b/pkgs/by-name/px/px4-uorb-headers/find-package-px4-gpsdrivers.patch
-new file mode 100644
-index 000000000000..a099f22f90b6
---- /dev/null
-+++ b/pkgs/by-name/px/px4-uorb-headers/find-package-px4-gpsdrivers.patch
-@@ -0,0 +1,41 @@
-+--- a/src/drivers/gps/CMakeLists.txt	2026-10-30 13:51:37.450142976 -0400
-++++ b/src/drivers/gps/CMakeLists.txt	2026-10-30 13:52:22.543260800 -0400
-+@@ -31,7 +31,16 @@
-+ #
-+ ############################################################################
-+ 
-+-px4_add_git_submodule(TARGET git_gps_devices PATH "devices")
-++# Consumed as a real, independently-built nixpkgs package (pkgs/by-name/px/px4-gpsdrivers)
-++# via find_package() instead of vendoring the "devices" submodule, the same
-++# way QGroundControl's own copy of this same library is consumed in this
-++# nixpkgs tree (see use-px4-gpsdrivers.patch there). NOTE: gps.cpp's own
-++# #include "devices/src/ubx.h" is a path relative to this vendored submodule
-++# layout and is left untouched - it's irrelevant to configuring or building
-++# uorb_headers (this module is never part of that target's dependency
-++# graph), and only matters if this drivers__gps module is ever actually
-++# compiled standalone.
-++find_package(px4-gpsdrivers REQUIRED)
-+ 
-+ px4_add_module(
-+ 	MODULE drivers__gps
-+@@ -40,19 +49,8 @@
-+ 		-Wno-stringop-overflow # due to https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91707
-+ 	SRCS
-+ 		gps.cpp
-+-		devices/src/crc.cpp
-+-		devices/src/gps_helper.cpp
-+-		devices/src/mtk.cpp
-+-		devices/src/ashtech.cpp
-+-		devices/src/ubx.cpp
-+-		devices/src/rtcm.cpp
-+-		devices/src/emlid_reach.cpp
-+-		devices/src/femtomes.cpp
-+-		devices/src/nmea.cpp
-+-		devices/src/unicore.cpp
-+-		devices/src/crc.cpp
-+ 	MODULE_CONFIG
-+ 		module.yaml
-+ 	DEPENDS
-+-		git_gps_devices
-++		px4-gpsdrivers::gps
-+ 	)
-diff --git a/pkgs/by-name/px/px4-uorb-headers/package.nix b/pkgs/by-name/px/px4-uorb-headers/package.nix
-index 494aecf6971f..5136fdd32f96 100644
---- a/pkgs/by-name/px/px4-uorb-headers/package.nix
-+++ b/pkgs/by-name/px/px4-uorb-headers/package.nix
-@@ -5,37 +5,18 @@
- 
-   cmake,
-   empy ? python3Packages.empy,
-+  heatshrink,
-   jinja2 ? python3Packages.jinja2,
-   kconfiglib ? python3Packages.kconfiglib,
-+  micro-xrce-dds-client,
-   ninja,
-+  px4-gpsdrivers,
-   rsync,
-   symforce ? python3Packages.symforce,
- 
-   python3Packages,
- }:
- 
--let
--  # PX4-Autopilot vendors libmicroxrceddsclient as a git submodule at
--  # src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client. uorb_headers itself
--  # never builds or links against this module, but CMake's top-level
--  # configure (not just build) unconditionally add_subdirectory()s every
--  # module in the default px4_sitl_default module list, including
--  # modules/uxrce_dds_client, whose CMakeLists.txt calls ExternalProject_Add
--  # with SOURCE_DIR pointing at this submodule. ExternalProject_Add
--  # validates at *configure* time that SOURCE_DIR is an existing non-empty
--  # directory, so an empty/missing submodule placeholder is a hard
--  # `cmake -B` configure failure, not just a build failure -- confirmed by
--  # reproducing the configure step both with and without this submodule
--  # present. No other submodule is needed to configure or build
--  # uorb_headers, so only this one is fetched here instead of using
--  # fetchSubmodules = true on the whole PX4-Autopilot checkout.
--  microxrceddsclient = fetchFromGitHub {
--    owner = "PX4";
--    repo = "Micro-XRCE-DDS-Client";
--    rev = "711aef423edd1820347b866d1e4164832df35d04"; # px4 branch, pinned to the submodule commit PX4-Autopilot v1.17.0 references
--    hash = "sha256-ZnmhneL9Kgg+Tt6nBGveuBpowPYoTco6Leav/XxsEPY=";
--  };
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "px4-uorb-headers";
-   version = "1.17.0";
-@@ -47,13 +28,44 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "PX4";
-     repo = "PX4-Autopilot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-odGVL3MlJuFqq10eSGInx8Ixjl6qj0/oUlIgYTg4BZw=";
-+    hash = "sha256-wE0NlWqWEWYJ+G7NB6746hxTENrxpS2Zk70yq5oY9bw=";
-   };
- 
--  postPatch = ''
--    rmdir src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client
--    cp -r --no-preserve=mode ${microxrceddsclient} src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client
-+  # PX4-Autopilot's top-level CMakeLists.txt unconditionally
-+  # add_subdirectory()s every module in the default px4_sitl_default module
-+  # list at *configure* time (not just build time) - uorb_headers itself
-+  # never builds or links against any of the three modules patched below,
-+  # but CMake still validates each one's own CMakeLists.txt as it's walked,
-+  # so a vendored submodule any of them reference has to be real (or
-+  # replaced) for `cmake -B` configure to succeed at all, even though none
-+  # of them are ever actually built for this derivation's one target
-+  # (confirmed by reproducing the configure step with and without each
-+  # submodule present). No other submodule is needed to configure or build
-+  # uorb_headers.
-+  #
-+  # Rather than vendoring the submodules (fetchSubmodules = true would pull
-+  # in ~30 unrelated ones just for these three), each patch makes its module
-+  # find_package() a real, independent nixpkgs package instead:
-+  #   - modules/uxrce_dds_client's ExternalProject_Add validates at
-+  #     *configure* time that its submodule SOURCE_DIR is an existing
-+  #     non-empty directory, so an empty/missing placeholder is a hard
-+  #     configure failure.
-+  #   - lib/heatshrink and drivers/gps both list files from their
-+  #     submodules directly as SRCS, which CMake validates exist at
-+  #     generate time regardless of EXCLUDE_FROM_ALL.
-+  patches = [
-+    ./find-package-microxrcedds-client.patch
-+    ./find-package-heatshrink.patch
-+    ./find-package-px4-gpsdrivers.patch
-+  ];
- 
-+  buildInputs = [
-+    heatshrink
-+    micro-xrce-dds-client
-+    px4-gpsdrivers
-+  ];
-+
-+  postPatch = ''
-     cat > src/lib/version/CMakeLists.txt <<EOF
-       set(version_string "${finalAttrs.version}")
- 
+ -project(gps-parser-test CXX)
+ +project(px4-gpsdrivers VERSION 1.0 LANGUAGES CXX)
+  
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  
+--add_executable(gps-parser-test
+--    gps-parser-test.cpp
+--    src/unicore.cpp
+ +set(GPS_SOURCES
+ +    src/ashtech.cpp
+-     src/crc.cpp
+++    src/crc.cpp
+ +    src/emlid_reach.cpp
+ +    src/femtomes.cpp
+ +    src/gps_helper.cpp
+@@ -26,25 +23,16 @@ index ec078d6..ff06c08 100644
+ +    src/sbf.cpp
+ +    src/ubx.cpp
+ +    src/unicore.cpp
+- )
+- 
+--target_compile_options(gps-parser-test
+--    PRIVATE
+--    -Wall
+--    -Wextra
+--    -Wconversion
+--    -Wpedantic
+++)
+++
+ +add_library(gps ${GPS_SOURCES})
+ +
+ +target_include_directories(gps
+ +    PUBLIC
+ +        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+ +        $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
+- )
+- 
+--target_include_directories(gps-parser-test
+--    PRIVATE
+--    src/
+++)
+++
+ +# Use our own definitions.h unless a consumer vendoring these sources directly
+ +# (e.g. PX4-Autopilot) overrides GPS_DEFINITIONS_HEADER itself. PUBLIC: some
+ +# consumers (e.g. QGroundControl) don't just link this library, they also
+@@ -93,18 +81,16 @@ index ec078d6..ff06c08 100644
+ +    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+ +    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+ +    DESTINATION lib/cmake/${PROJECT_NAME}
+- )
+- 
+++)
+++
+  include(CTest)
+  enable_testing()
+  
+-+add_executable(gps-parser-test
+-+    gps-parser-test.cpp
+-+)
+-+
+-+target_link_libraries(gps-parser-test PRIVATE ${PROJECT_NAME}::gps)
+-+target_compile_definitions(gps-parser-test PRIVATE GPS_DEFINITIONS_HEADER="definitions.h")
+- add_test(NAME GPSParserTest COMMAND gps-parser-test)
+++# Upstream's own tests/ subdirectory builds its own test executables
+++# (gps-parser-test, gps-time-test, gps-ubx-test) against their own sources
+++# and their own tests/definitions.h, entirely independently of the `gps`
+++# library target above; nothing further is needed here to make them build.
++ add_subdirectory(tests)
+ diff --git a/cmake/px4-gpsdriversConfig.cmake.in b/cmake/px4-gpsdriversConfig.cmake.in
+ new file mode 100644
+ index 0000000..1497c36
+@@ -114,12 +100,12 @@ index 0000000..1497c36
+ +@PACKAGE_INIT@
+ +
+ +include("${CMAKE_CURRENT_LIST_DIR}/@PROJECT_NAME@Targets.cmake")
+-diff --git a/src/sensor_gps.h b/src/sensor_gps.h
++diff --git a/src/sensor_gnss.h b/src/sensor_gnss.h
+ new file mode 100644
+ index 0000000..1111111
+ --- /dev/null
+-+++ b/src/sensor_gps.h
+-@@ -0,0 +1,122 @@
+++++ b/src/sensor_gnss.h
++@@ -0,0 +1,144 @@
+ +/****************************************************************************
+ + *
+ + *   Copyright (c) 2024 PX4 Development Team. All rights reserved.
+@@ -154,10 +140,11 @@ index 0000000..1111111
+ + ****************************************************************************/
+ +
+ +/**
+-+ * @file sensor_gps.h
+-+ * Platform-independent definition of the GPS position report, matching the
+-+ * layout of PX4-Autopilot's generated uORB `sensor_gps_s` (msg/SensorGps.msg)
+-+ * so that consumers of this library can reinterpret the two interchangeably.
+++ * @file sensor_gnss.h
+++ * Platform-independent definition of the GNSS position report, matching the
+++ * layout of PX4-Autopilot's generated uORB `sensor_gnss_s` (msg/SensorGnss.msg,
+++ * formerly msg/SensorGps.msg) so that consumers of this library can
+++ * reinterpret the two interchangeably.
+ + */
+ +
+ +#pragma once
+@@ -169,19 +156,19 @@ index 0000000..1111111
+ +// links against it.
+ +#pragma pack(push, 1)
+ +
+-+struct sensor_gps_s {
+++struct sensor_gnss_s {
+ +	uint64_t timestamp;
+ +	uint64_t timestamp_sample;
+ +
+ +	uint32_t device_id;
+ +
+-+	double latitude_deg;
+-+	double longitude_deg;
+-+	double altitude_msl_m;
+-+	double altitude_ellipsoid_m;
+++	double latitude;
+++	double longitude;
+++	double altitude_msl;
+++	double altitude_ellipsoid;
+ +
+-+	float s_variance_m_s;
+-+	float c_variance_rad;
+++	float speed_accuracy;
+++	float course_accuracy;
+ +
+ +	static constexpr uint8_t FIX_TYPE_NONE = 1;
+ +	static constexpr uint8_t FIX_TYPE_2D = 2;
+@@ -198,27 +185,34 @@ index 0000000..1111111
+ +	float hdop;
+ +	float vdop;
+ +
+-+	int32_t noise_per_ms;
+++	int32_t noise;
+ +	uint16_t automatic_gain_control;
+ +
+ +	static constexpr uint8_t JAMMING_STATE_UNKNOWN = 0;
+ +	static constexpr uint8_t JAMMING_STATE_OK = 1;
+-+	static constexpr uint8_t JAMMING_STATE_WARNING = 2;
+-+	static constexpr uint8_t JAMMING_STATE_CRITICAL = 3;
+++	static constexpr uint8_t JAMMING_STATE_MITIGATED = 2;
+++	static constexpr uint8_t JAMMING_STATE_DETECTED = 3;
+ +	uint8_t jamming_state;
+ +	int32_t jamming_indicator;
+ +
+ +	static constexpr uint8_t SPOOFING_STATE_UNKNOWN = 0;
+-+	static constexpr uint8_t SPOOFING_STATE_NONE = 1;
+-+	static constexpr uint8_t SPOOFING_STATE_INDICATED = 2;
+-+	static constexpr uint8_t SPOOFING_STATE_MULTIPLE = 3;
+++	static constexpr uint8_t SPOOFING_STATE_OK = 1;
+++	static constexpr uint8_t SPOOFING_STATE_MITIGATED = 2;
+++	static constexpr uint8_t SPOOFING_STATE_DETECTED = 3;
+ +	uint8_t spoofing_state;
+ +
+-+	float vel_m_s;
+-+	float vel_n_m_s;
+-+	float vel_e_m_s;
+-+	float vel_d_m_s;
+-+	float cog_rad;
+++	static constexpr uint8_t AUTHENTICATION_STATE_UNKNOWN = 0;
+++	static constexpr uint8_t AUTHENTICATION_STATE_INITIALIZING = 1;
+++	static constexpr uint8_t AUTHENTICATION_STATE_ERROR = 2;
+++	static constexpr uint8_t AUTHENTICATION_STATE_OK = 3;
+++	static constexpr uint8_t AUTHENTICATION_STATE_DISABLED = 4;
+++	uint8_t authentication_state;
+++
+++	float ground_speed;
+++	float vel_north;
+++	float vel_east;
+++	float vel_down;
+++	float course;
+ +	bool vel_ned_valid;
+ +
+ +	int32_t timestamp_time_relative;
+@@ -226,19 +220,33 @@ index 0000000..1111111
+ +
+ +	uint8_t satellites_used;
+ +
+-+	float heading;
+-+	float heading_offset;
+-+	float heading_accuracy;
+++	static constexpr uint32_t SYSTEM_ERROR_OK = 0;
+++	static constexpr uint32_t SYSTEM_ERROR_INCOMING_CORRECTIONS = 1;
+++	static constexpr uint32_t SYSTEM_ERROR_CONFIGURATION = 2;
+++	static constexpr uint32_t SYSTEM_ERROR_SOFTWARE = 4;
+++	static constexpr uint32_t SYSTEM_ERROR_ANTENNA = 8;
+++	static constexpr uint32_t SYSTEM_ERROR_EVENT_CONGESTION = 16;
+++	static constexpr uint32_t SYSTEM_ERROR_CPU_OVERLOAD = 32;
+++	static constexpr uint32_t SYSTEM_ERROR_OUTPUT_CONGESTION = 64;
+++	uint32_t system_error;
+ +
+ +	float rtcm_injection_rate;
+ +	uint8_t selected_rtcm_instance;
+ +
+-+	bool rtcm_crc_failed;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_UNKNOWN = 0;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_RTCM3 = 1;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_SPARTN = 2;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_HAS = 3;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_PMP = 4;
+++	static constexpr uint8_t CORRECTIONS_PROTOCOL_QZSS_L6 = 5;
+++	uint8_t corrections_protocol;
+ +
+-+	static constexpr uint8_t RTCM_MSG_USED_UNKNOWN = 0;
+-+	static constexpr uint8_t RTCM_MSG_USED_NOT_USED = 1;
+-+	static constexpr uint8_t RTCM_MSG_USED_USED = 2;
+-+	uint8_t rtcm_msg_used;
+++	bool corrections_crc_failed;
+++
+++	static constexpr uint8_t CORRECTIONS_MSG_USED_UNKNOWN = 0;
+++	static constexpr uint8_t CORRECTIONS_MSG_USED_NOT_USED = 1;
+++	static constexpr uint8_t CORRECTIONS_MSG_USED_USED = 2;
+++	uint8_t corrections_msg_used;
+ +};
+ +
+ +#pragma pack(pop)
+@@ -298,7 +306,7 @@ index 0000000..1111111
+ +
+ +struct satellite_info_s {
+ +	uint64_t timestamp;
+-+	static constexpr uint8_t SAT_INFO_MAX_SATELLITES = 20;
+++	static constexpr uint8_t SAT_INFO_MAX_SATELLITES = 40;
+ +
+ +	uint8_t count;
+ +	uint8_t svid[SAT_INFO_MAX_SATELLITES];
+@@ -396,12 +404,161 @@ index 0000000..1111111
+ +};
+ +
+ +#pragma pack(pop)
++diff --git a/src/sensor_gnss_rf.h b/src/sensor_gnss_rf.h
++new file mode 100644
++index 0000000..1111111
++--- /dev/null
+++++ b/src/sensor_gnss_rf.h
++@@ -0,0 +1,71 @@
+++/****************************************************************************
+++ *
+++ *   Copyright (c) 2024 PX4 Development Team. All rights reserved.
+++ *
+++ * Redistribution and use in source and binary forms, with or without
+++ * modification, are permitted provided that the following conditions
+++ * are met:
+++ *
+++ * 1. Redistributions of source code must retain the above copyright
+++ *    notice, this list of conditions and the following disclaimer.
+++ * 2. Redistributions in binary form must reproduce the above copyright
+++ *    notice, this list of conditions and the following disclaimer in
+++ *    the documentation and/or other materials provided with the
+++ *    distribution.
+++ * 3. Neither the name PX4 nor the names of its contributors may be
+++ *    used to endorse or promote products derived from this software
+++ *    without specific prior written permission.
+++ *
+++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+++ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+++ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+++ * COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+++ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+++ * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+++ * OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+++ * AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+++ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+++ * ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+++ * POSSIBILITY OF SUCH DAMAGE.
+++ *
+++ ****************************************************************************/
+++
+++/**
+++ * @file sensor_gnss_rf.h
+++ * Platform-independent definition matching the layout of PX4-Autopilot's
+++ * generated uORB `sensor_gnss_rf_s` (msg/SensorGnssRf.msg). Reported
+++ * unconditionally by GPSHelper::gotRFMessage(), independent of
+++ * CONFIG_GPS_UBX_SPAN.
+++ */
+++
+++#pragma once
+++
+++#include <cstdint>
+++
+++// Packing is pinned explicitly (rather than relying on the default ABI) since
+++// this layout must match exactly between this library and any consumer that
+++// links against it.
+++#pragma pack(push, 1)
+++
+++struct sensor_gnss_rf_s {
+++	uint64_t timestamp;
+++	uint64_t timestamp_sample;
+++	uint32_t device_id;
+++	uint32_t post_status;
+++	uint32_t center_frequency;
+++	uint16_t noise_per_ms;
+++	uint16_t automatic_gain_control;
+++	uint8_t block_id;
+++	uint8_t antenna_status;
+++	uint8_t antenna_power;
+++	uint8_t jamming_indicator;
+++	uint8_t jamming_state;
+++	int8_t i_offset;
+++	uint8_t i_magnitude;
+++	int8_t q_offset;
+++	uint8_t q_magnitude;
+++	uint8_t _padding0[7];
+++};
+++
+++#pragma pack(pop)
++diff --git a/src/sensor_gnss_spectrum.h b/src/sensor_gnss_spectrum.h
++new file mode 100644
++index 0000000..1111111
++--- /dev/null
+++++ b/src/sensor_gnss_spectrum.h
++@@ -0,0 +1,66 @@
+++/****************************************************************************
+++ *
+++ *   Copyright (c) 2024 PX4 Development Team. All rights reserved.
+++ *
+++ * Redistribution and use in source and binary forms, with or without
+++ * modification, are permitted provided that the following conditions
+++ * are met:
+++ *
+++ * 1. Redistributions of source code must retain the above copyright
+++ *    notice, this list of conditions and the following disclaimer.
+++ * 2. Redistributions in binary form must reproduce the above copyright
+++ *    notice, this list of conditions and the following disclaimer in
+++ *    the documentation and/or other materials provided with the
+++ *    distribution.
+++ * 3. Neither the name PX4 nor the names of its contributors may be
+++ *    used to endorse or promote products derived from this software
+++ *    without specific prior written permission.
+++ *
+++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+++ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+++ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+++ * COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+++ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+++ * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+++ * OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+++ * AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+++ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+++ * ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+++ * POSSIBILITY OF SUCH DAMAGE.
+++ *
+++ ****************************************************************************/
+++
+++/**
+++ * @file sensor_gnss_spectrum.h
+++ * Platform-independent definition matching the layout of PX4-Autopilot's
+++ * generated uORB `sensor_gnss_spectrum_s` (msg/SensorGnssSpectrum.msg).
+++ * Only referenced by GPSHelper::gotSpectrumMessage() when built with
+++ * CONFIG_GPS_UBX_SPAN defined; defined unconditionally here so that macro is
+++ * free to be turned on by a consumer without also having to replace this
+++ * header.
+++ */
+++
+++#pragma once
+++
+++#include <cstdint>
+++
+++// Packing is pinned explicitly (rather than relying on the default ABI) since
+++// this layout must match exactly between this library and any consumer that
+++// links against it.
+++#pragma pack(push, 1)
+++
+++struct sensor_gnss_spectrum_s {
+++	uint64_t timestamp;
+++	uint64_t timestamp_sample;
+++	uint32_t device_id;
+++	uint32_t spectrum_span;
+++	uint32_t resolution;
+++	uint32_t center_frequency;
+++	uint8_t block_id;
+++	uint8_t spectrum[256];
+++	uint8_t programmable_gain_amplifier;
+++	uint8_t _padding0[6];
+++};
+++
+++#pragma pack(pop)
+ diff --git a/src/definitions.h b/src/definitions.h
+ new file mode 100644
+ index 0000000..1111111
+ --- /dev/null
+ +++ b/src/definitions.h
+-@@ -0,0 +1,88 @@
++@@ -0,0 +1,90 @@
+ +/****************************************************************************
+ + *
+ + *   Copyright (c) 2024 PX4 Development Team. All rights reserved.
+@@ -449,9 +606,11 @@ index 0000000..1111111
+ +#include <cstdio>
+ +#include <thread>
+ +
+-+#include "sensor_gps.h"
+++#include "sensor_gnss.h"
+ +#include "satellite_info.h"
+ +#include "sensor_gnss_relative.h"
+++#include "sensor_gnss_rf.h"
+++#include "sensor_gnss_spectrum.h"
+ +
+ +#ifndef M_DEG_TO_RAD
+ +#define M_DEG_TO_RAD (M_PI / 180.0)
+diff --git a/pkgs/by-name/px/px4-gpsdrivers/package.nix b/pkgs/by-name/px/px4-gpsdrivers/package.nix
+index 30e37a38d8db..a5facef3b94b 100644
+--- a/pkgs/by-name/px/px4-gpsdrivers/package.nix
++++ b/pkgs/by-name/px/px4-gpsdrivers/package.nix
+@@ -24,7 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # Adds a real CMake build (upstream is only consumable by vendoring its
+   # sources directly into a consumer's own build, see gps-parser-test in the
+   # original CMakeLists.txt) and a portable default `definitions.h`/struct
+-  # trio (mirroring PX4-Autopilot's msg/{SensorGps,SatelliteInfo,SensorGnssRelative}.msg)
++  # set (mirroring PX4-Autopilot's
++  # msg/{SensorGnss,SatelliteInfo,SensorGnssRelative,SensorGnssRf,SensorGnssSpectrum}.msg)
+   # so this can be a standalone, linkable library. TODO: Upstream.
+   patches = [
+     ./build-overhaul.patch

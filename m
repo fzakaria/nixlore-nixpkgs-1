@@ -1,388 +1,118 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Industrial" <Industrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsonSchemaCatalogs: init
-Date: Fri, 30 May 2025 08:15:09 +0000
-Message-ID: <412279.patch.bfe8a98e48ca@nixpkgs.nixlore.dev>
-In-Reply-To: <412279@nixpkgs.nixlore.dev>
-References: <412279@nixpkgs.nixlore.dev>
+Subject: qutebrowser: SIGSEGV
+Date: Fri, 30 May 2025 08:18:10 +0000
+Message-ID: <412280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412279/commits/bfe8a98e48ca0f75d9e29abfd75e5a190d9c8cfb
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412280
+X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../js/json-schema-catalog-rs/package.nix     |   4 +
- .../catalogs/json-patch-schemastore.nix       |  33 +++++
- .../data/json-schema/catalogs/json-schema.nix |  39 ++++++
- pkgs/data/json-schema/default.nix             |  28 ++++
- pkgs/data/json-schema/lib.nix                 | 120 ++++++++++++++++++
- pkgs/data/json-schema/tests.nix               |  69 ++++++++++
- pkgs/top-level/all-packages.nix               |   7 +
- 7 files changed, 300 insertions(+)
- create mode 100644 pkgs/data/json-schema/catalogs/json-patch-schemastore.nix
- create mode 100644 pkgs/data/json-schema/catalogs/json-schema.nix
- create mode 100644 pkgs/data/json-schema/default.nix
- create mode 100644 pkgs/data/json-schema/lib.nix
- create mode 100644 pkgs/data/json-schema/tests.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/js/json-schema-catalog-rs/package.nix b/pkgs/by-name/js/json-schema-catalog-rs/package.nix
-index 179906351b01..b441646e7283 100644
---- a/pkgs/by-name/js/json-schema-catalog-rs/package.nix
-+++ b/pkgs/by-name/js/json-schema-catalog-rs/package.nix
-@@ -1,6 +1,7 @@
- {
-   callPackage,
-   fetchFromGitHub,
-+  jsonSchemaCatalogs,
-   lib,
-   nix-update-script,
-   rustPlatform,
-@@ -28,6 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     tests = {
-       run = callPackage ./test-run.nix { json-schema-catalog-rs = finalAttrs.finalPackage; };
-+      jsonSchemaCatalogs = jsonSchemaCatalogs.tests.override {
-+        json-schema-catalog-rs = finalAttrs.finalPackage;
-+      };
-     };
- 
-     updateScript = nix-update-script { };
-diff --git a/pkgs/data/json-schema/catalogs/json-patch-schemastore.nix b/pkgs/data/json-schema/catalogs/json-patch-schemastore.nix
-new file mode 100644
-index 000000000000..7eea0445eb76
---- /dev/null
-+++ b/pkgs/data/json-schema/catalogs/json-patch-schemastore.nix
-@@ -0,0 +1,33 @@
-+{
-+  fetchurl,
-+  lib,
-+  newCatalog,
-+}:
-+
-+newCatalog {
-+  name = "json-patch-schemastore";
-+  displayName = "JSON Patch as maintained by the https://www.schemastore.org community";
-+  version = "2024-11-26";
-+  groups = {
-+    "JSON Patch" = {
-+      "https://json.schemastore.org/json-patch.json" = fetchurl {
-+        name = "json-patch-schema";
-+        # Note that we don't use the json.schemastore.org URLs directly, as those are mutable resources.
-+        # Make sure to update the version above!
-+        url = "https://github.com/schemastore/schemastore/raw/138439cd4f9d7bf57d6747b674ce5bbcffbfafdc/src/schemas/json/json-patch.json";
-+        hash = "sha256-vrqlgvlU61aEO6jd1SLLEqJDZG1k+eTBozcyPmhUp2U=";
-+      };
-+    };
-+  };
-+  extraDescription = ''
-+    A JSON Patch is a sequence of editing and checking operations to perform against another JSON document.
-+    It is specified in IETF RFC 6902: https://datatracker.ietf.org/doc/html/rfc6902/
-+
-+    The schema is maintained by the community at https://www.schemastore.org, which is a collection of JSON Schemas for various purposes.
-+  '';
-+  meta = {
-+    maintainers = with lib.maintainers; [ roberth ];
-+    license = lib.licenses.asl20;
-+    changelog = "https://github.com/schemastore/schemastore/commits/master/src/schemas/json/json-patch.json";
-+  };
-+}
-diff --git a/pkgs/data/json-schema/catalogs/json-schema.nix b/pkgs/data/json-schema/catalogs/json-schema.nix
-new file mode 100644
-index 000000000000..68defdc0b301
---- /dev/null
-+++ b/pkgs/data/json-schema/catalogs/json-schema.nix
-@@ -0,0 +1,39 @@
-+{
-+  fetchurl,
-+  lib,
-+  newCatalog,
-+}:
-+
-+newCatalog {
-+  name = "json-schema";
-+  displayName = "JSON Schema Metaschemas";
-+  groups = {
-+    "JSON Schema" = {
-+      "http://json-schema.org/draft-04/schema#" = fetchurl {
-+        name = "json-schema-draft-04";
-+        url = "https://json-schema.org/draft-04/schema";
-+        hash = "sha256-4UidC0dV8CeTMCWR0/y48Htok6gqlPJIlfjk7fEbguI=";
-+      };
-+      "http://json-schema.org/draft-06/schema#" = fetchurl {
-+        name = "json-schema-draft-06";
-+        url = "https://json-schema.org/draft-06/schema";
-+        hash = "sha256-AGTogLohS/8c7lEeZ4++SMmCbdNZ6R4kI/w23mey6+E=";
-+      };
-+      "http://json-schema.org/draft-07/schema#" = fetchurl {
-+        name = "json-schema-draft-07";
-+        url = "https://json-schema.org/draft-07/schema";
-+        hash = "sha256-aS4dFl5Hr8tfEbLOHGOWNf+oNANdbstrzzCHSB2uhAQ=";
-+      };
-+      # Unclear how newer metaschemas should be handled, so leaving them out for now.
-+      # https://github.com/roberth/json-schema-catalog-rs/issues/8
-+    };
-+  };
-+  meta = {
-+    maintainers = with lib.maintainers; [ roberth ];
-+    # https://github.com/json-schema-org/json-schema-spec/blob/main/LICENSE
-+    license = [
-+      lib.licenses.bsd3
-+      lib.licenses.afl3
-+    ];
-+  };
-+}
-diff --git a/pkgs/data/json-schema/default.nix b/pkgs/data/json-schema/default.nix
-new file mode 100644
-index 000000000000..f12bab479074
---- /dev/null
-+++ b/pkgs/data/json-schema/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  newScope,
-+  json-schema-catalog-rs,
-+  jsonschema-cli,
-+}:
-+let
-+  inherit (lib) concatMapAttrs optionalAttrs;
-+  inherit (lib.strings) hasSuffix removeSuffix;
-+
-+  jsonSchemaCatalogs = lib.makeScope newScope (
-+    self:
-+    {
-+      inherit ((self.callPackage ./lib.nix { }).lib) newCatalog;
-+      tests = self.callPackage ./tests.nix { };
-+    }
-+    // concatMapAttrs (
-+      k: v:
-+      optionalAttrs (v == "regular" && hasSuffix ".nix" k) {
-+        ${removeSuffix ".nix" k} = self.callPackage (./catalogs + "/${k}") { };
-+      }
-+    ) (builtins.readDir ./catalogs)
-+  );
-+in
-+{
-+  # Exported to `pkgs`
-+  inherit jsonSchemaCatalogs;
-+}
-diff --git a/pkgs/data/json-schema/lib.nix b/pkgs/data/json-schema/lib.nix
-new file mode 100644
-index 000000000000..6dfd96b90981
---- /dev/null
-+++ b/pkgs/data/json-schema/lib.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  json-schema-catalog-rs,
-+  runCommand,
-+  jq,
-+}:
-+let
-+
-+  /**
-+    A somewhat opinionated method for constructing a JSON Schema Catalog from files in a Nix store.
-+
-+    The input is a slightly simpler format:
-+
-+    ```nix
-+    {
-+      name = "my-catalog"; # derivation name, default displayName
-+      displayName = "My Catalog"; # optional
-+      groups = {
-+        "Group One" = {
-+          "https://example.com/schemas/one-v1.json" = pkgs.fetchurl { ... };
-+          "https://example.com/schemas/one-v2.json" = pkgs.fetchurl { ... };
-+          "https://example.com/schemas/one-common.json" = pkgs.fetchurl { ... };
-+        };
-+        "Group Two" = {
-+          "https://example.com/schemas/two-v1.json" = ./two-v1.json; # Files can be local
-+        };
-+      };
-+    }
-+    ```
-+  */
-+  newCatalog =
-+    {
-+      name,
-+      displayName ? name,
-+      groups,
-+      version ? null,
-+      extraDescription ? null,
-+      meta ? { },
-+    }:
-+    let
-+      # lazyDerivation tidies up the package attributes
-+      package = lib.lazyDerivation {
-+        derivation = drv;
-+        passthru = {
-+          name = "catalog-${name}";
-+          internals = drv;
-+        }
-+        // lib.optionalAttrs (version != null) {
-+          inherit version;
-+        };
-+        meta = {
-+          description = "JSON Schema Catalog for ${displayName}";
-+          longDescription =
-+            let
-+              licenses = lib.toList meta.license;
-+              show = license: license.fullName or license;
-+              theLicensesApply =
-+                if lib.length licenses == 1 then
-+                  "The package license, ${show (lib.head licenses)}, applies"
-+                else
-+                  "The package licenses, ${lib.concatMapStringsSep " / " show licenses}, apply";
-+            in
-+            ''
-+              A JSON Schema Catalog is a mapping from URIs to JSON Schema documents.
-+              It enables offline use, e.g. in build processes, and therefore it improves performance, robustness and safety.
-+              ${lib.optionalString (extraDescription != null) "\n${extraDescription}\n"}
-+              ${theLicensesApply} to the schemas in this catalog. The catalog file itself is licensed under the terms of the Nix expression that governs it, e.g. MIT in the case of Nixpkgs.
-+            '';
-+        }
-+        // meta;
-+      };
-+
-+      drvArgs = {
-+        pname = name;
-+        catalogJson = builtins.toJSON {
-+          name = displayName;
-+          groups = lib.mapAttrsToList (name: group: {
-+            inherit name;
-+            # TODO dedup the longest common prefix by putting it in baseLocation
-+            baseLocation = "/";
-+            schemas = lib.mapAttrsToList (id: location: {
-+              inherit id;
-+              inherit location;
-+            }) group;
-+          }) groups;
-+        };
-+        passAsFile = [ "catalogJson" ];
-+        passthru = {
-+          inherit groups;
-+        };
-+        nativeBuildInputs = [
-+          jq
-+          json-schema-catalog-rs
-+        ];
-+      }
-+      // lib.optionalAttrs (version != null) {
-+        inherit version;
-+      };
-+
-+      drv = runCommand "${package.name}${lib.optionalString (version != null) "-${version}"}" drvArgs ''
-+        out_dir="$out/share/json-schema-catalogs"
-+        out_file="$out_dir/$name.json"
-+
-+        mkdir -p "$out_dir"
-+
-+        # Write the catalog JSON. `jq` formats it nicely.
-+        jq . <"$catalogJsonPath" >"$out_file"
-+
-+        json-schema-catalog check "$out_file"
-+      '';
-+    in
-+    package;
-+in
-+{
-+  lib =
-+    # Exported as part of `pkgs.jsonSchemaCatalogs`
-+    {
-+      inherit newCatalog;
-+    };
-+}
-diff --git a/pkgs/data/json-schema/tests.nix b/pkgs/data/json-schema/tests.nix
-new file mode 100644
-index 000000000000..4929c9cf9cf5
---- /dev/null
-+++ b/pkgs/data/json-schema/tests.nix
-@@ -0,0 +1,69 @@
-+{
-+  json-schema,
-+  lib,
-+  json-schema-catalog-rs,
-+  runCommand,
-+}:
-+
-+lib.recurseIntoAttrs {
-+  test-with-json-schema-catalog-rs =
-+    runCommand "json-schema-catalogs-integration-test"
-+      {
-+        nativeBuildInputs = [
-+          json-schema
-+          json-schema-catalog-rs
-+        ];
-+      }
-+      ''
-+        cat >example.json <<"EOF"
-+        {
-+          "$id": "https://example.com/schemas/integration-test.json",
-+          "$schema": "http://json-schema.org/draft-07/schema#",
-+          "title": "Integration Test",
-+          "type": "object",
-+          "oneOf": [
-+            {
-+              "$ref": "http://json-schema.org/draft-07/schema#"
-+            },
-+            {
-+              "$ref": "http://json-schema.org/draft-07/schema#/definitions/yolo"
-+            },
-+            {
-+              "$ref": "./foo.json#/definitions/bar"
-+            }
-+          ]
-+        }
-+        EOF
-+        cat >example.json.expected <<"EOF"
-+        {
-+          "$id": "https://example.com/schemas/integration-test.json",
-+          "$schema": "http://json-schema.org/draft-07/schema#",
-+          "oneOf": [
-+            {
-+              "$ref": "file://${
-+                json-schema.internals.groups."JSON Schema"."http://json-schema.org/draft-07/schema#"
-+              }#"
-+            },
-+            {
-+              "$ref": "file://${
-+                json-schema.internals.groups."JSON Schema"."http://json-schema.org/draft-07/schema#"
-+              }#/definitions/yolo"
-+            },
-+            {
-+              "$ref": "./foo.json#/definitions/bar"
-+            }
-+          ],
-+          "title": "Integration Test",
-+          "type": "object"
-+        }
-+        EOF
-+        ( set -x;
-+          ! grep '##' example.json.expected
-+        )
-+
-+        json-schema-catalog replace --verbose example.json > example.json.out
-+
-+        diff -U3 --color=always example.json.expected example.json.out
-+        touch $out
-+      '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f4de0910ec4..6b79decd22cf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11474,6 +11474,13 @@ with pkgs;
- 
-   iosevka-comfy = recurseIntoAttrs (callPackages ../data/fonts/iosevka/comfy.nix { });
- 
-+  /**
-+    A JSON Schema Catalog is a mapping from URIs to JSON Schema documents.
-+
-+    It enables offline use, e.g. in build processes, and it improves performance, robustness and safety.
-+  */
-+  inherit (callPackage ../data/json-schema/default.nix { }) jsonSchemaCatalogs;
-+
-   kde-rounded-corners =
-     kdePackages.callPackage ../data/themes/kwin-decorations/kde-rounded-corners
-       { };
+- Unstable (25.11)
+
+### Describe the bug
+
+Crashes a few seconds after launch.
+
+### Steps to reproduce
+```
+❯ qutebrowser
+10:12:27 INFO: Run :adblock-update to get adblock lists.
+Received signal 11 SEGV_MAPERR 000000000000
+#0 0x7fb6bd052f05 base::debug::CollectStackTrace()
+#1 0x7fb6bd036546 base::debug::StackTrace::StackTrace()
+#2 0x7fb6bd0536f9 base::debug::(anonymous namespace)::StackDumpSignalHandler()
+#3 0x7fb6ce041470 (/nix/store/cg9s562sa33k78m63njfn1rw47dp9z0i-glibc-2.40-66/lib/libc.so.6+0x4146f)
+#4 0x7fb6b8c71074 gfx::GpuFenceHandle::Clone()
+#5 0x7fb6bf4369eb gpu::GLTexturePassthroughOzoneImageRepresentation::EndAccess()
+#6 0x7fb6bf435186 gpu::SkiaGLImageRepresentation::EndWriteAccess()
+#7 0x7fb6bf2d61d9 gpu::SkiaImageRepresentation::ScopedWriteAccess::~ScopedWriteAccess()
+#8 0x7fb6bf2d6451 gpu::SkiaGaneshImageRepresentation::ScopedGaneshWriteAccess::~ScopedGaneshWriteAccess()
+#9 0x7fb6b80db52c QtWebEngineCore::NativeSkiaOutputDevice::Buffer::endWriteSkia()
+#10 0x7fb6bf7c9372 viz::SkiaOutputDevice::ScopedPaint::~ScopedPaint()
+#11 0x7fb6bf76d7a9 viz::SkiaOutputSurfaceImplOnGpu::PostSubmit()
+#12 0x7fb6bf75f8c1 base::internal::Invoker<>::RunOnce()
+#13 0x7fb6bf7c79e5 viz::SkiaOutputDevice::Submit()
+#14 0x7fb6bf763acf viz::SkiaOutputSurfaceImplOnGpu::SwapBuffersInternal()
+#15 0x7fb6bf767dfc viz::SkiaOutputSurfaceImplOnGpu::SwapBuffers()
+#16 0x7fb6bf84c249 base::internal::Invoker<>::RunOnce()
+#17 0x7fb6bf84d1e9 base::internal::Invoker<>::RunOnce()
+#18 0x7fb6bea6bd94 gpu::Scheduler::ExecuteSequence()
+#19 0x7fb6bea6c778 gpu::Scheduler::RunNextTask()
+#20 0x7fb6bcfc0425 base::TaskAnnotator::RunTaskImpl()
+#21 0x7fb6bcfe9800 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl()
+#22 0x7fb6bcfea9af base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()
+#23 0x7fb6bcf5e90c base::MessagePumpDefault::Run()
+#24 0x7fb6bcfe8a5a base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run()
+#25 0x7fb6bcf99bc9 base::RunLoop::Run()
+#26 0x7fb6bd010b9c base::Thread::ThreadMain()
+#27 0x7fb6bd02fa69 base::(anonymous namespace)::ThreadFunc()
+#28 0x7fb6ce097e63 start_thread
+#29 0x7fb6ce11bdbc __clone3
+  r8: 0000000000000000  r9: 0000000000000000 r10: 0000000000000000 r11: 0000000000000000
+ r12: 00007fb62e7fa838 r13: 00007fb62e7fa820 r14: 00007fb6b80a5330 r15: 00007fb60479b510
+  di: 00007fb62e7fa838  si: 0000000000000000  bp: 00007fb62e7fa810  bx: 00007fb62e7fa838
+  dx: 0000000000000000  ax: 0000000000000000  cx: 0000000000000000  sp: 00007fb62e7fa7a0
+  ip: 00007fb6b8c71074 efl: 0000000000010206 cgf: 002b000000000033 erf: 0000000000000004
+ trp: 000000000000000e msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]
+fish: Job 1, 'qutebrowser' terminated by signal SIGSEGV (Address boundary error)
+⏎
+~ took 14s
+```
+### Expected behaviour
+
+Normal start
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.30, NixOS, 25.11 (Xantusia), 25.11.20250529.3866ad9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/s7ga48spdagfm0j1rd740q52ih159g51-source`
+
+### Notify maintainers
+
+@jagajaga
+@rnhmjoj
+@ebzzry
+@dotlambda
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412280

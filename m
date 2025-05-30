@@ -1,23 +1,25 @@
-From: "glebdovzhenko" <glebdovzhenko@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Emscripten: node_modules fix, cache location fix.
-Date: Fri, 30 May 2025 05:38:31 +0000
-Message-ID: <411979.rc2115175510@nixpkgs.nixlore.dev>
-In-Reply-To: <411979.rc2114629487@nixpkgs.nixlore.dev>
-References: <411979@nixpkgs.nixlore.dev> <411979.rc2114629487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: configurable blocksize
+Date: Fri, 30 May 2025 05:41:12 +0000
+Message-ID: <411966.r2880230679@nixpkgs.nixlore.dev>
+In-Reply-To: <411966@nixpkgs.nixlore.dev>
+References: <411966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411979#discussion_r2115175510
-X-GitHub-Login: glebdovzhenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411966#pullrequestreview-2880230679
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/emscripten/locate_cache.sh b/pkgs/development/compilers/emscripten/locate_cache.sh
-> @@ -0,0 +1,6 @@
-> +if [ -z "${EM_CACHE}" ]
-> +then
-> +  export EM_CACHE="/tmp/$(basename $(realpath $(dirname $(which emcc))/..))_cache"
-> +  cp -r $(dirname $(which emcc))/../share/emscripten/cache $EM_CACHE
-> +  chmod +rwX -R $EM_CACHE
+Changes requested.
 
-So I tested if `cp && chmod` are needed with #411251 merged and I found that they're not. So I've updated the PR. Hope that's ok.
+As discussed, it would be good to `assert lib.warnIf` toward the start of this file with an eval warning. Make the message something like:
+
+```
+You are changing the Postgres block size from its default! Note that this will break disk compatibility with existing databases, and will disable the regression test suite.
+
+If this breaks, do not report a bug in nixpkgs.
+```
+
+Or add some other suitable creatively dire things.

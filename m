@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.15.11 -> 0.3.16.8
-Date: Fri, 30 May 2025 07:09:55 +0000
-Message-ID: <412172.c2921435026@nixpkgs.nixlore.dev>
-In-Reply-To: <412172@nixpkgs.nixlore.dev>
-References: <412172@nixpkgs.nixlore.dev>
+Subject: Re: wasistlos: keeps crashing, reloading and getting stuck on startup
+Date: Fri, 30 May 2025 07:14:26 +0000
+Message-ID: <412269.c2921443219@nixpkgs.nixlore.dev>
+In-Reply-To: <412269@nixpkgs.nixlore.dev>
+References: <412269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412172#issuecomment-2921435026
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412269#issuecomment-2921443219
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can probably backport tag this unless there's something breaking, which I did not notice in the changelog.
+Of course when i try to capture log output I suddenly can't reproduce the cashes any more, even though the last 10 times it crashed during normal use. Will append the bugreport later.

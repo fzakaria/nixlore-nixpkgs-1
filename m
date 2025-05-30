@@ -1,54 +1,175 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fetchCargoVendor: inherit pname+version, part 2
-Date: Fri, 30 May 2025 14:03:55 +0000
-Message-ID: <412358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fetchCargoVendor: inherit pname+version, part 2
+Date: Fri, 30 May 2025 14:03:56 +0000
+Message-ID: <412358.patch.5b0bb0937d22@nixpkgs.nixlore.dev>
+In-Reply-To: <412358@nixpkgs.nixlore.dev>
+References: <412358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412358/commits/5b0bb0937d229f0ea721f4523bd70735d5dd789b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part 2 for https://github.com/NixOS/nixpkgs/pull/412224/, since it didn't catch everything.
-
-This was a manually made PR by looking at files found by `rg cargo -l | xargs rg 'name = "\$\{pname\}-\$\{version\}'`
-
-I left out a file `pkgs/by-name/in/intiface-central/package.nix`, because it had
-`name = "${pname}-${version}-cargo-deps";`
-which is not the default.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ma/matrix-synapse-unwrapped/plugins/rendezvous.nix    | 8 ++++++--
+ pkgs/development/python-modules/cryptography/default.nix  | 3 +--
+ pkgs/development/python-modules/orjson/default.nix        | 3 +--
+ pkgs/development/python-modules/pendulum/default.nix      | 3 +--
+ pkgs/development/python-modules/pydantic-core/default.nix | 3 +--
+ pkgs/development/python-modules/qiskit-terra/default.nix  | 3 +--
+ pkgs/development/python-modules/rpds-py/default.nix       | 3 +--
+ pkgs/development/python-modules/sudachipy/default.nix     | 3 +--
+ pkgs/tools/filesystems/ceph/default.nix                   | 3 +--
+ .../filesystems/ceph/old-python-packages/cryptography.nix | 3 +--
+ 10 files changed, 15 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412358
-base-commit: a6a92b487aac2ad96c3ee125034edbff2398eb4d
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
+index ab4bb4aa8e78..bb872ac98920 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
+@@ -23,8 +23,12 @@ buildPythonPackage rec {
+   '';
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src postPatch;
+-    name = "${pname}-${version}";
++    inherit
++      pname
++      version
++      src
++      postPatch
++      ;
+     hash = "sha256-CDUyH08s96xUy0VhK+4ym0w9IgAq9P1UjUipVjlpl9c=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index c358750961a4..4edbfd756ee2 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -36,8 +36,7 @@ buildPythonPackage rec {
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit pname version src;
+     hash = "sha256-HbUsV+ABE89UvhCRZYXr+Q/zRDKUy+HgCVdQFHqaP4o=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 89dc39be7366..2919f30d257f 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -43,8 +43,7 @@ buildPythonPackage rec {
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit pname version src;
+     hash = "sha256-mOHOIKmcXjPwZ8uPth+yvreHG4IpiS6SFhWY+IZS69E=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
+index b74866ffd026..3a370a814313 100644
+--- a/pkgs/development/python-modules/pendulum/default.nix
++++ b/pkgs/development/python-modules/pendulum/default.nix
+@@ -44,9 +44,8 @@ buildPythonPackage rec {
+ 
+   cargoRoot = "rust";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
++    inherit pname version src;
+     sourceRoot = "${src.name}/rust";
+-    name = "${pname}-${version}";
+     hash = "sha256-6WgGIfz9I+xRJqXWhjfGDZM1umYwVlUEpLAiecZNZmI=";
+     postPatch = ''
+       substituteInPlace Cargo.lock \
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index 0463c263c4ad..2f0e1322a6d1 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -30,8 +30,7 @@ let
+     };
+ 
+     cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit src;
+-      name = "${pname}-${version}";
++      inherit pname version src;
+       hash = "sha256-bGhS36Fc7LUdpTHsIM1zn1vX2T/OX+fPewLxLGSZRrk=";
+     };
+ 
+diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
+index 1ab2a1d1f543..8f6b3ba43965 100644
+--- a/pkgs/development/python-modules/qiskit-terra/default.nix
++++ b/pkgs/development/python-modules/qiskit-terra/default.nix
+@@ -83,8 +83,7 @@ buildPythonPackage rec {
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit pname version src;
+     hash = "sha256-nTYrNH3h1kAwwPx7OMw6eI61vYy8iFhm4eWDTGhWxt4=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+index d5d21f3cf6f2..8bef6d948d34 100644
+--- a/pkgs/development/python-modules/rpds-py/default.nix
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -22,8 +22,7 @@ buildPythonPackage rec {
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit pname version src;
+     hash = "sha256-AHmnDTHuoB9wHH4CH20C+hFi9WaQBoUNMIvTIZlajVw=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/sudachipy/default.nix b/pkgs/development/python-modules/sudachipy/default.nix
+index 1aae53dafc49..3b700c0d95b9 100644
+--- a/pkgs/development/python-modules/sudachipy/default.nix
++++ b/pkgs/development/python-modules/sudachipy/default.nix
+@@ -19,8 +19,7 @@ buildPythonPackage rec {
+   inherit (sudachi-rs) src version;
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit pname version src;
+     hash = "sha256-/VKveTtB8BbWgRBEzWBjrSrW84uFcz08cz6tZTuMMeE=";
+   };
+ 
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 52e3054b6ce7..1e9b4618c1b6 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -243,9 +243,8 @@ let
+           };
+           cargoRoot = "src/_bcrypt";
+           cargoDeps = rustPlatform.fetchCargoVendor {
+-            inherit src;
++            inherit pname version src;
+             sourceRoot = "${pname}-${version}/${cargoRoot}";
+-            name = "${pname}-${version}";
+             hash = "sha256-8PyCgh/rUO8uynzGdgylAsb5k55dP9fCnf40UOTCR/M=";
+           };
+         });
+diff --git a/pkgs/tools/filesystems/ceph/old-python-packages/cryptography.nix b/pkgs/tools/filesystems/ceph/old-python-packages/cryptography.nix
+index 30ae24b57afc..0ecf97dc27b5 100644
+--- a/pkgs/tools/filesystems/ceph/old-python-packages/cryptography.nix
++++ b/pkgs/tools/filesystems/ceph/old-python-packages/cryptography.nix
+@@ -42,9 +42,8 @@ buildPythonPackage rec {
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
++    inherit pname version src;
+     sourceRoot = "${pname}-${version}/${cargoRoot}";
+-    name = "${pname}-${version}";
+     hash = "sha256-pZHu3Oo9DWRAtldU0UvrH1FIg0bEvyfizPUhj9IBL58=";
+   };
+ 

@@ -1,46 +1,27 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: use the default PostgreSQL version when the service is not enabled
-Date: Fri, 30 May 2025 16:15:14 +0000
-Message-ID: <412399.patch.299a832d82c3@nixpkgs.nixlore.dev>
-In-Reply-To: <412399@nixpkgs.nixlore.dev>
-References: <412399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recuperabit: init at 1.1.6-unstable-2025-03-02
+Date: Fri, 30 May 2025 16:15:43 +0000
+Message-ID: <412370.rc2116209073@nixpkgs.nixlore.dev>
+In-Reply-To: <412370.rc2116174772@nixpkgs.nixlore.dev>
+References: <412370@nixpkgs.nixlore.dev> <412370.rc2116174772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412399/commits/299a832d82c39e362858bda1c918972a956d6986
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412370#discussion_r2116209073
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this change, the GitLab module was at the same time:
+> diff --git a/pkgs/by-name/re/recuperabit/package.nix b/pkgs/by-name/re/recuperabit/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    cp -r $src/* $out/lib/python${python3.pythonVersion}/site-packages/
+> +    ln -s $out/lib/python${python3.pythonVersion}/site-packages/main.py $out/bin/recuperabit
+> +    chmod +x $out/bin/recuperabit
+> +  '';
+> +
+> +  meta = {
+> +    description = "A tool for forensic file system reconstruction.";
+> +    homepage = "https://github.com/Lazza/RecuperaBit";
 
-- hardcoding the PostgreSQL version to 14 when the service is not enabled
-  locally,
-- asserting that the PostgreSQL version is >= 16.
-
-This made it impossible to configure a GitLab instance with a non-local
-PostgreSQL server.
-
-This change switches the default version to the current default version in
-nixpkgs. At the time of this change, this means PostgerSQL 17, which fulfills
-the requirement from GitLab to use PostgeSQL >= 16.
----
- nixos/modules/services/misc/gitlab.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 09dafdda600a..650b06779112 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -19,10 +19,7 @@ let
-   git = cfg.packages.gitaly.git;
- 
-   postgresqlPackage =
--    if config.services.postgresql.enable then
--      config.services.postgresql.package
--    else
--      pkgs.postgresql_14;
-+    if config.services.postgresql.enable then config.services.postgresql.package else pkgs.postgresql;
- 
-   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
-   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";
+Yes, thanks. Fixed.

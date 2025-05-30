@@ -1,58 +1,57 @@
-From: "MikeHorn-git" <MikeHornProton@proton.me>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmctools: init at 3.0.4
-Date: Fri, 30 May 2025 16:13:33 +0000
-Message-ID: <412398.patch.b286e30571fc@nixpkgs.nixlore.dev>
-In-Reply-To: <412398@nixpkgs.nixlore.dev>
-References: <412398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: use the default PostgreSQL version when the service is not enabled
+Date: Fri, 30 May 2025 16:15:13 +0000
+Message-ID: <412399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412398/commits/b286e30571fc885c40da5741c8e36a0ec538a298
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412399
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bm/bmctools/package.nix | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/bm/bmctools/package.nix
+Prior to this change, the GitLab module was at the same time:
 
-diff --git a/pkgs/by-name/bm/bmctools/package.nix b/pkgs/by-name/bm/bmctools/package.nix
-new file mode 100644
-index 000000000000..c499a056381f
---- /dev/null
-+++ b/pkgs/by-name/bm/bmctools/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication {
-+  pname = "bmc-tools";
-+  version = "3.0.4";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "ANSSI-FR";
-+    repo = "bmc-tools";
-+    rev = "94037ce01ceb651a10b04e3275b53face69f9e03";
-+    hash = "sha256-4sW/vSPsx+MIpUV1/V7kseTkGJqiDlCo3G1omOxKHJk=";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp $src/bmc-tools.py $out/bin/bmc-tools
-+    chmod +x $out/bin/bmc-tools
-+  '';
-+
-+  meta = {
-+    description = "RDP Bitmap Cache parser";
-+    homepage = "https://github.com/ANSSI-FR/bmc-tools";
-+    license = lib.licenses.cecill21;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ mikehorn ];
-+    mainProgram = "bmc-tools";
-+  };
-+}
+- hardcoding the PostgreSQL version to 14 when the service is not enabled locally,
+- asserting that the PostgreSQL version is >= 16.
+
+This made it impossible to configure a GitLab instance with a non-local PostgreSQL server.
+
+This change switches the default version to the current default version in nixpkgs. At the time of this change, this means PostgerSQL 17, which fulfills the requirement from GitLab to use PostgeSQL >= 16.
+
+*This should be backported to NixOS 25.05 as well.*
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412399
+base-commit: da62d89b919610c8fb12a082879e50a82ee4e5ef

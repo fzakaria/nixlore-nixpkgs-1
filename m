@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 139.0 -> 139.0.1
-Date: Fri, 30 May 2025 20:34:22 +0000
-Message-ID: <412385.merged.1748637262@nixpkgs.nixlore.dev>
-In-Reply-To: <412385@nixpkgs.nixlore.dev>
-References: <412385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blosc2: 3.3.3 -> 3.3.4
+Date: Fri, 30 May 2025 20:34:32 +0000
+Message-ID: <412316.r2882454782@nixpkgs.nixlore.dev>
+In-Reply-To: <412316@nixpkgs.nixlore.dev>
+References: <412316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412385
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412316#pullrequestreview-2882454782
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f204e52330cafaf616672d07fbd6eb564ba8ae.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

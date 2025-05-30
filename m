@@ -1,15 +1,48 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.2.0.1 -> 7.2.0.3
-Date: Fri, 30 May 2025 21:52:13 +0000
-Message-ID: <412201.merged.1748641933@nixpkgs.nixlore.dev>
-In-Reply-To: <412201@nixpkgs.nixlore.dev>
-References: <412201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: 2.2.3 -> 2.2.7
+Date: Fri, 30 May 2025 21:54:13 +0000
+Message-ID: <412404.c2923586145@nixpkgs.nixlore.dev>
+In-Reply-To: <412404@nixpkgs.nixlore.dev>
+References: <412404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412201
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412404#issuecomment-2923586145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b69a31cbd1845f647042a4d2772bf29c99adbe10.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412404`
+Commit: `b59816ae56934b8d5df6d63c5b17d1330b249303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim

@@ -1,46 +1,80 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pimsync: 0.4.1 -> 0.4.2
-Date: Fri, 30 May 2025 20:54:42 +0000
-Message-ID: <412474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pimsync: 0.4.1 -> 0.4.2
+Date: Fri, 30 May 2025 20:54:43 +0000
+Message-ID: <412474.patch.5ecd7ff46e93@nixpkgs.nixlore.dev>
+In-Reply-To: <412474@nixpkgs.nixlore.dev>
+References: <412474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412474/commits/5ecd7ff46e93099ee85e05eb3c5bf38414a0b988
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pimsync/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412474
-base-commit: 95d71a415b2ecd4a61eb1b4d7f46bedeb8793ee5
+diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+index 0e3db37d2b31..c895512503de 100644
+--- a/pkgs/by-name/pi/pimsync/package.nix
++++ b/pkgs/by-name/pi/pimsync/package.nix
+@@ -4,31 +4,30 @@
+   fetchFromSourcehut,
+   pkg-config,
+   sqlite,
+-  scdoc,
+   installShellFiles,
+   makeWrapper,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pimsync";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromSourcehut {
+     owner = "~whynothugo";
+     repo = "pimsync";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-EHDGiyDGNr6cPj2N2cTV0f7I9vmM/WIZTsPR1f+HFIE=";
++    hash = "sha256-6oV9E6Q6FmCh24xT9+lsQ47GVs70sSujsn54dX6CPgY=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-/6YjyKB/xOCTNZlKewddEaZ1ZN2PC5dQoP0A5If67MA=";
++  cargoHash = "sha256-vnBk0uojWDM9PS8v5Qda2UflmIFZ09Qp9l25qTTWGMc=";
+ 
+   PIMSYNC_VERSION = finalAttrs.version;
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    scdoc
+     makeWrapper
+     installShellFiles
+   ];
+@@ -37,14 +36,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     sqlite
+   ];
+ 
+-  postBuild = ''
+-    make man
+-  '';
+-
+   postInstall = ''
+-    installManPage target/pimsync.1 target/pimsync.conf.5 target/pimsync-migration.7
++    installManPage pimsync.1 pimsync.conf.5 pimsync-migration.7
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "version";
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

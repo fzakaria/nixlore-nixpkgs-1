@@ -1,40 +1,82 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.tomlkit: 0.13.2 -> 0.13.3
-Date: Fri, 30 May 2025 17:27:52 +0000
-Message-ID: <412425.patch.f80b06e6d872@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] sdl3: expose installed-tests in outputs
+Date: Fri, 30 May 2025 17:27:53 +0000
+Message-ID: <412425.patch.73f255a43c87@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/f80b06e6d872f3b7f24212ef5d1773fc9d478b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/73f255a43c87f536429e24435be84b6a38ee5abe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-poetry/tomlkit/blob/0.13.3/CHANGELOG.md
-
-Signed-off-by: misilelab <misileminecord@gmail.com>
+The `installedTests` contains various test binaries,
+some of which only useful on a running system.
+Motivation for providing this output is to eventually test
+tray support in a VM test, which needs a running dbus session.
 ---
- pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index 8c47693a5829..ff676255fc59 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 96cf932d29a5..93d16187916d 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -63,11 +63,15 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+   version = "3.2.12";
  
- buildPythonPackage rec {
-   pname = "tomlkit";
--  version = "0.13.2";
-+  version = "0.13.3";
-   pyproject = true;
+-  outputs = [
+-    "lib"
+-    "dev"
+-    "out"
+-  ];
++  outputs =
++    [
++      "lib"
++      "dev"
++      "out"
++    ]
++    ++ lib.optionals testSupport [
++      "installedTests"
++    ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-//X+WahylbJ4q9Mb7JLBXZvEoGiFqxK86lLHERk5Lnk=";
-+    hash = "sha256-QwzyR+5X3yuU7j++WI5x02KpQeu1Rd7Cm1OWHWGt0qE=";
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+@@ -78,9 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch =
+     # Tests timeout on Darwin
++    # `testtray` loads assets from a relative path, which we are patching to be absolute
+     lib.optionalString testSupport ''
+       substituteInPlace test/CMakeLists.txt \
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
++
++      substituteInPlace test/testtray.c \
++        --replace-warn '../test/' '${placeholder "installedTests"}/share/assets/'
+     ''
+     + lib.optionalString waylandSupport ''
+       substituteInPlace src/video/wayland/SDL_waylandmessagebox.c \
+@@ -165,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SDL_X11" x11Support)
+ 
+     (lib.cmakeBool "SDL_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "SDL_INSTALL_TESTS" testSupport)
+   ];
+ 
+   doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+@@ -180,6 +189,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ) "-rpath ${lib.makeLibraryPath (finalAttrs.dlopenBuildInputs)}";
    };
  
-   build-system = [ poetry-core ];
++  postInstall = lib.optionalString testSupport ''
++    moveToOutput "share/installed-tests" "$installedTests"
++    moveToOutput "libexec/installed-tests" "$installedTests"
++    install -Dm 444 -t $installedTests/share/assets test/*.bmp
++  '';
++
+   passthru = {
+     # Building this in its own derivation to make sure the rpath hack above propagate to users
+     debug-text-example = stdenv.mkDerivation (finalAttrs': {

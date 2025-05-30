@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] high-tide: 0-unstable-2025-05-01 -> 0.1.5
-Date: Fri, 30 May 2025 21:44:49 +0000
-Message-ID: <410827.c2923574955@nixpkgs.nixlore.dev>
-In-Reply-To: <410827@nixpkgs.nixlore.dev>
-References: <410827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.4.23 -> 2025.5.21
+Date: Fri, 30 May 2025 22:12:26 +0000
+Message-ID: <410571.r2882683994@nixpkgs.nixlore.dev>
+In-Reply-To: <410571@nixpkgs.nixlore.dev>
+References: <410571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410827#issuecomment-2923574955
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410571#pullrequestreview-2882683994
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree
+Approved.
 
-> High Tide has now seen its first release & tag. Therefore I suggest we change the rev to the latest git tag instead of commit hash. Then we can also change the version to a proper one instead of unstable
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

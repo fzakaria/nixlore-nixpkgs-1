@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-storage: 22.2.0 -> 23.0.0
-Date: Fri, 30 May 2025 10:28:17 +0000
-Message-ID: <412300.patch.22bb251bbcf3@nixpkgs.nixlore.dev>
-In-Reply-To: <412300@nixpkgs.nixlore.dev>
-References: <412300@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic: some apps crash when connected screen is turned off and back on
+Date: Fri, 30 May 2025 10:30:34 +0000
+Message-ID: <412073.c2921954431@nixpkgs.nixlore.dev>
+In-Reply-To: <412073@nixpkgs.nixlore.dev>
+References: <412073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412300/commits/22bb251bbcf37a0747488ca823e56934d827c4a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412073#issuecomment-2921954431
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How frequent are these crashes? I don't use konsole, kate, floorp or thunderbird but do use Firefox. I haven't had Firefox crash on me yet but lets troubleshoot it.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index e13baadc1fbf..656c1ddd798d 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-storage";
--  version = "22.2.0";
-+  version = "23.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_storage";
-     inherit version;
--    hash = "sha256-f+1DPSROJ20G3fNPn6e5uHE08IX8Y0YBr1tn8qAITYY=";
-+    hash = "sha256-HFlU1Zvdy5edBbxJ5DFxam4rL3VpCblrp8QyYQcq/L8=";
-   };
- 
-   build-system = [ setuptools ];
+Can you launch Kate/Konsole from the command line (preferably from a tmux session so you don't loose your crash log) and paste the crash log here? Please also include the logs from `journalctl -b 0` (only include logs upto 1 minute before and after the crash, not more).
+
+A few more questions:
+1. Do you have XWayland enabled or disabled? That is the option `desktopManager.cosmic.xwayland.enable`. If you haven't configured it, it defaults to `true` (enabled).
+2. Do you have any other DE or WM enabled alongside COSMIC? If yes, can you share which one(s)?
+3. Are you using Nvidia GPU as primary? If yes, does your system have a non-Nvidia GPU (like an iGPU) that you can switch to? If yes, can you try reproducing the same crash when your non-Nvidia GPU is your primary?
+4. If you are not using an Nvidia GPU as primary, what kernel version is your system on? If you haven't set a kernel version, it will default to using the longterm kernel (v6.6.y on nixos-24.11 and v6.12.y on nixos-25.05). Can you try reproducing the same issue with the newly released v6.15.y kernel?
+5. Can you share the output of `journalctl -b 0 -xeu systemd-oomd.service`?

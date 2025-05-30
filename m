@@ -1,53 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htslib: 1.21 -> 1.22
-Date: Fri, 30 May 2025 14:08:05 +0000
-Message-ID: <412361.patch.e256fd4e6e36@nixpkgs.nixlore.dev>
-In-Reply-To: <412361@nixpkgs.nixlore.dev>
-References: <412361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zizmor: add shell completions
+Date: Fri, 30 May 2025 14:13:30 +0000
+Message-ID: <412362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412361/commits/e256fd4e6e36c31329e15e9867c9333964760cca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412362
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htslib/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+This feature was introduced in v1.7.0: https://github.com/zizmorcore/zizmor/blob/v1.7.0/docs/release-notes.md?plain=1#L60-L61
 
-diff --git a/pkgs/by-name/ht/htslib/package.nix b/pkgs/by-name/ht/htslib/package.nix
-index f38569688570..a750883ac0ec 100644
---- a/pkgs/by-name/ht/htslib/package.nix
-+++ b/pkgs/by-name/ht/htslib/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   zlib,
-   bzip2,
-   xz,
-@@ -11,13 +12,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "htslib";
--  version = "1.21";
-+  version = "1.22";
- 
-   src = fetchurl {
-     url = "https://github.com/samtools/htslib/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-hLUQ5zX0ljZB8m/YjIq97oH/TLYhaDEK5xZjaqwPGCM=";
-+    hash = "sha256-YlDB3yl9tHdRbmCsjfRe11plLR8lsPN/EvWxcmnq/ek=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/samtools/htslib/commit/31006e1c8edd02eb6321ed9be76b84fca5d20cb6.patch";
-+      hash = "sha256-sbnkVmXIbs/Cn/msUUrJpJZCI2DHX5kpGSka2cccZIQ=";
-+    })
-+  ];
-+
-   # perl is only used during the check phase.
-   nativeBuildInputs = [ perl ];
- 
+Output structure after this change
+```console
+> tree
+.
+├── bin
+│   └── zizmor
+└── share
+    ├── bash-completion
+    │   └── completions
+    │       └── zizmor.bash
+    ├── fish
+    │   └── vendor_completions.d
+    │       └── zizmor.fish
+    └── zsh
+        └── site-functions
+            └── _zizmor
+
+9 directories, 4 files
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412362
+base-commit: a6a92b487aac2ad96c3ee125034edbff2398eb4d

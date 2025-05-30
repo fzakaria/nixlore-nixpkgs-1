@@ -1,17 +1,22 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
-Date: Fri, 30 May 2025 22:42:52 +0000
-Message-ID: <402112.c2923668332@nixpkgs.nixlore.dev>
-In-Reply-To: <402112@nixpkgs.nixlore.dev>
-References: <402112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Fri, 30 May 2025 23:21:23 +0000
+Message-ID: <402198.rc2116856776@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2923668332
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2116856776
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does this compare to @MatthewCroughan's [derivation](https://github.com/nixified-ai/flake/tree/master/flake-modules/projects/comfyui) in https://github.com/nixified-ai/flake?
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -242,6 +242,28 @@ let
+>  
+>          installPhase = "mv $buildRoot/.config $out";
+>  
+> +        doCheck = true;
 
-I skimmed it and it looks similar except that my package uses a comfyui version that's several months newer (plus the fact I'm trying to merge into nixpkgs with all the advantages that brings over having it in a separate repo). Was there something in particular you wanted me to address with that project? I'll admit I'm rapidly running out of steam to work on this - everything seems to be in order and it's been dragged out for weeks.
+Ok, would throwing it into a `postBuild` be fine?

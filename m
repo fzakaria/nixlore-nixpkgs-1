@@ -1,71 +1,80 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/74] ardupilot-parameters: init at 0-unstable-2026-10-30
-Date: Fri, 30 May 2025 06:59:50 +0000
-Message-ID: <412266.patch.dfbc6419ca8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/74] microcdr: init at 2.0.1
+Date: Fri, 30 May 2025 06:59:51 +0000
+Message-ID: <412266.patch.6c44f39dbbfa@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/dfbc6419ca8a34caa3034600bfbc777cd7f8f020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/6c44f39dbbfab106f3a04ee20417d9b2a210115c
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Standalone package for ArduPilot's ParameterRepository, per-version
-vehicle parameter metadata (apm.pdef.json) consumed by
-QGroundControl's APM firmware plugin for offline parameter editing.
-Pure data, no build.
+Standalone package for eProsima's Micro CDR serialization library,
+built with UCDR_SUPERBUILD/UCDR_ISOLATED_INSTALL off to skip
+upstream's nested ExternalProject_Add re-invocation and install to
+the standard FHS layout find_package() consumers (such as
+micro-xrce-dds-client) expect. Needed so micro-xrce-dds-client
+doesn't have to vendor+rebuild it via its own superbuild.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../ar/ardupilot-parameters/package.nix       | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ar/ardupilot-parameters/package.nix
+ pkgs/by-name/mi/microcdr/package.nix | 47 ++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/mi/microcdr/package.nix
 
-diff --git a/pkgs/by-name/ar/ardupilot-parameters/package.nix b/pkgs/by-name/ar/ardupilot-parameters/package.nix
+diff --git a/pkgs/by-name/mi/microcdr/package.nix b/pkgs/by-name/mi/microcdr/package.nix
 new file mode 100644
-index 000000000000..4a1960e2feb1
+index 000000000000..8a6037acaa98
 --- /dev/null
-+++ b/pkgs/by-name/ar/ardupilot-parameters/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/mi/microcdr/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  stdenvNoCC,
++  stdenv,
 +  fetchFromGitHub,
-+  unstableGitUpdater,
++  cmake,
++  nix-update-script,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "ardupilot-parameters";
-+  version = "0-unstable-2026-10-30";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "microcdr";
++  version = "2.0.1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++  separateDebugInfo = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ArduPilot";
-+    repo = "ParameterRepository";
-+    rev = "124fd7ea863c34a82ac529cca6d641951097c73a";
-+    hash = "sha256-PfOj0DGdKMq6X5a56AoiloBa/1ZppQJQKeiiIf7kKI0=";
++    owner = "eProsima";
++    repo = "Micro-CDR";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X5kE8dMpwXL2hzpT6vY+BHa70Fw21z++vs8nVARpxNk=";
 +  };
 +
-+  dontBuild = true;
-+  dontConfigure = true;
++  # UCDR_SUPERBUILD defaults on and would otherwise just return() early and
++  # delegate to cmake/SuperBuild.cmake, which only re-invokes this same
++  # CMakeLists.txt (with UCDR_SUPERBUILD off) in a nested ExternalProject_Add
++  # - skip straight to the real build. UCDR_ISOLATED_INSTALL defaults on and
++  # installs under $out/microcdr-${version} instead of the standard FHS
++  # layout find_package() consumers (such as micro-xrce-dds-client) expect
++  # on CMAKE_PREFIX_PATH.
++  cmakeFlags = [
++    (lib.cmakeBool "UCDR_SUPERBUILD" false)
++    (lib.cmakeBool "UCDR_ISOLATED_INSTALL" false)
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  nativeBuildInputs = [ cmake ];
 +
-+    mkdir -p $out/share/ardupilot-parameters
-+    cp -r --no-preserve=mode -t $out/share/ardupilot-parameters -- */
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Per-version ArduPilot vehicle parameter metadata (apm.pdef.json), consumed by QGroundControl's APM firmware plugin for offline parameter editing";
-+    homepage = "https://github.com/ArduPilot/ParameterRepository";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pandapip1 ];
++    description = "Portable C library for CDR serialization aimed at embedded and constrained devices";
++    homepage = "https://github.com/eProsima/Micro-CDR";
++    license = lib.licenses.asl20;
 +    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };
 +})

@@ -1,85 +1,105 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python3Packages.rosettasciio: init at 0.9.0
-Date: Fri, 30 May 2025 21:30:08 +0000
-Message-ID: <412482.patch.910681ed0cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python3Packages.pyfftw: reinit at 0.15.0
+Date: Fri, 30 May 2025 21:30:09 +0000
+Message-ID: <412482.patch.492e057d315d@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/910681ed0cea350c7c059ab34a065d06af29c2b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/492e057d315dcc2bc20d8c955996896c054766e2
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rosettasciio/default.nix   | 46 +++++++++++++++++++
+ .../python-modules/pyfftw/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 -
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/rosettasciio/default.nix
+ 3 files changed, 55 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pyfftw/default.nix
 
-diff --git a/pkgs/development/python-modules/rosettasciio/default.nix b/pkgs/development/python-modules/rosettasciio/default.nix
+diff --git a/pkgs/development/python-modules/pyfftw/default.nix b/pkgs/development/python-modules/pyfftw/default.nix
 new file mode 100644
-index 000000000000..8bcd2f627e03
+index 000000000000..039c5832ce1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/rosettasciio/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pyfftw/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
 +  pythonOlder,
 +
-+  dask,
-+  python-dateutil,
++  fftw,
++  fftwFloat,
++  fftwLongDouble,
++  cython,
++
 +  numpy,
-+  pint,
-+  python-box,
-+  pyyaml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rosettasciio";
-+  version = "0.9.0";
++  pname = "pyfftw";
++  version = "0.15.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-USkXV4eeOv42yBLpWPLOl48sQZeUtGnU3KCcz9jhibk=";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-j9aar9n1e1Pr8NC+lDMsj2U0nFw88lX/XYQ2GdYoshw=";
 +  };
 +
 +  disabled = pythonOlder "3.9";
 +
-+  dependencies = [
-+    dask
-+    python-dateutil
-+    numpy
-+    pint
-+    python-box
-+    pyyaml
++  build-system = [ setuptools ];
++
++  buildInputs = [
++    fftw
++    fftwFloat
++    fftwLongDouble
++    cython
 +  ];
 +
-+  pythonImportsCheck = [ "rsciio" ];
++  dependencies = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "pyfftw" ];
 +
 +  meta = with lib; {
-+    description = "Python library for reading and writing a wide variety of scientific data formats";
-+    homepage = "https://hyperspy.org/rosettasciio/";
-+    license = licenses.gpl3Only;
++    description = "Pythonic wrapper around FFTW 3, the speedy FFT library";
++    homepage = "https://github.com/pyFFTW/pyFFTW";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [
-+      hcenge
 +      classic-ally
++      hcenge
 +    ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ae174ee65244..5d80797e2641 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -545,7 +545,6 @@ mapAliases ({
+   PyChromecast = pychromecast; # added 2023-02-19
+   pycryptodome-test-vectors = throw "pycryptodome-test-vectors has been removed because it is an internal package to pycryptodome"; # added 2022-05-28
+   pyfantom = throw "pyfantom has been removed because it does not work with python3 and has not been updated for 12 years"; # added 2025-03-25
+-  pyfftw = throw "pyfftw has been removed because it is unmaintained and broken."; # Added 2024-06-17
+   pyflunearyou = pyoutbreaksnearme; # added 2023-02-11
+   pyialarmxr = pyialarmxr-homeassistant; # added 2022-06-07
+   pyialarmxr-homeassistant = throw "The package was removed together with the component support in home-assistant 2022.7.0"; # added 2022-07-07
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c513e0309655..9a95a42ca9a9 100644
+index 9a95a42ca9a9..88f2ec7df597 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15368,6 +15368,8 @@ self: super: with self; {
+@@ -12401,6 +12401,8 @@ self: super: with self; {
  
-   ropper = callPackage ../development/python-modules/ropper { };
+   pyfdt = callPackage ../development/python-modules/pyfdt { };
  
-+  rosettasciio = callPackage ../development/python-modules/rosettasciio { };
++  pyfftw = callPackage ../development/python-modules/pyfftw { };
 +
-   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
+   pyfibaro = callPackage ../development/python-modules/pyfibaro { };
  
-   rouge-score = callPackage ../development/python-modules/rouge-score { };
+   pyfido = callPackage ../development/python-modules/pyfido { };

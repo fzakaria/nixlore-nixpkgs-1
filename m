@@ -1,1732 +1,226 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "dacr" <dacr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauge{,-unwrapped,Plugins}: move to by-name
-Date: Fri, 30 May 2025 08:25:57 +0000
-Message-ID: <412282.patch.6153a3da920e@nixpkgs.nixlore.dev>
-In-Reply-To: <412282@nixpkgs.nixlore.dev>
-References: <412282@nixpkgs.nixlore.dev>
+Subject: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
+Date: Fri, 30 May 2025 08:31:02 +0000
+Message-ID: <412283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412282/commits/6153a3da920e3351e08bdf17e0afb87996a22abd
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283
+X-GitHub-Login: dacr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ga/gauge-unwrapped/nix-check.patch        |  50 +++++++
- pkgs/by-name/ga/gauge-unwrapped/package.nix   |  41 ++++++
- pkgs/by-name/ga/gauge/package.nix             |  72 ++++++++++
- pkgs/by-name/ga/gauge/plugins/default.nix     |  19 +++
- .../by-name/ga/gauge/plugins/dotnet/data.json |   5 +
- .../ga/gauge/plugins/dotnet/default.nix       |  26 ++++
- pkgs/by-name/ga/gauge/plugins/go/data.json    |  15 +++
- pkgs/by-name/ga/gauge/plugins/go/default.nix  |  24 ++++
- .../ga/gauge/plugins/html-report/data.json    |  19 +++
- .../ga/gauge/plugins/html-report/default.nix  |  25 ++++
- pkgs/by-name/ga/gauge/plugins/java/data.json  |  19 +++
- .../by-name/ga/gauge/plugins/java/default.nix |  30 +++++
- pkgs/by-name/ga/gauge/plugins/js/default.nix  |  43 ++++++
- .../ga/gauge/plugins/make-gauge-plugin.nix    | 126 ++++++++++++++++++
- pkgs/by-name/ga/gauge/plugins/ruby/data.json  |  19 +++
- .../by-name/ga/gauge/plugins/ruby/default.nix |  25 ++++
- .../ga/gauge/plugins/screenshot/data.json     |  19 +++
- .../ga/gauge/plugins/screenshot/default.nix   |  25 ++++
- .../ga/gauge/plugins/test-gauge-plugins.nix   |  35 +++++
- .../ga/gauge/plugins/xml-report/data.json     |  19 +++
- .../ga/gauge/plugins/xml-report/default.nix   |  25 ++++
- pkgs/development/tools/gauge/default.nix      |  41 ------
- pkgs/development/tools/gauge/nix-check.patch  |  50 -------
- .../tools/gauge/plugins/default.nix           |  19 ---
- .../tools/gauge/plugins/dotnet/data.json      |   5 -
- .../tools/gauge/plugins/dotnet/default.nix    |  26 ----
- .../tools/gauge/plugins/go/data.json          |  15 ---
- .../tools/gauge/plugins/go/default.nix        |  24 ----
- .../tools/gauge/plugins/html-report/data.json |  19 ---
- .../gauge/plugins/html-report/default.nix     |  25 ----
- .../tools/gauge/plugins/java/data.json        |  19 ---
- .../tools/gauge/plugins/java/default.nix      |  30 -----
- .../tools/gauge/plugins/js/default.nix        |  43 ------
- .../tools/gauge/plugins/make-gauge-plugin.nix | 126 ------------------
- .../tools/gauge/plugins/ruby/data.json        |  19 ---
- .../tools/gauge/plugins/ruby/default.nix      |  25 ----
- .../tools/gauge/plugins/screenshot/data.json  |  19 ---
- .../gauge/plugins/screenshot/default.nix      |  25 ----
- .../gauge/plugins/test-gauge-plugins.nix      |  35 -----
- .../tools/gauge/plugins/xml-report/data.json  |  19 ---
- .../gauge/plugins/xml-report/default.nix      |  25 ----
- pkgs/development/tools/gauge/wrapper.nix      |  73 ----------
- pkgs/top-level/all-packages.nix               |   4 +-
- 43 files changed, 682 insertions(+), 685 deletions(-)
- create mode 100644 pkgs/by-name/ga/gauge-unwrapped/nix-check.patch
- create mode 100644 pkgs/by-name/ga/gauge-unwrapped/package.nix
- create mode 100644 pkgs/by-name/ga/gauge/package.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/dotnet/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/dotnet/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/go/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/go/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/html-report/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/html-report/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/java/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/java/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/js/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/ruby/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/ruby/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/screenshot/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/screenshot/default.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/test-gauge-plugins.nix
- create mode 100644 pkgs/by-name/ga/gauge/plugins/xml-report/data.json
- create mode 100644 pkgs/by-name/ga/gauge/plugins/xml-report/default.nix
- delete mode 100644 pkgs/development/tools/gauge/default.nix
- delete mode 100644 pkgs/development/tools/gauge/nix-check.patch
- delete mode 100644 pkgs/development/tools/gauge/plugins/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/dotnet/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/dotnet/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/go/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/go/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/html-report/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/html-report/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/java/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/java/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/js/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/ruby/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/ruby/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/screenshot/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/screenshot/default.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/test-gauge-plugins.nix
- delete mode 100644 pkgs/development/tools/gauge/plugins/xml-report/data.json
- delete mode 100644 pkgs/development/tools/gauge/plugins/xml-report/default.nix
- delete mode 100644 pkgs/development/tools/gauge/wrapper.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ga/gauge-unwrapped/nix-check.patch b/pkgs/by-name/ga/gauge-unwrapped/nix-check.patch
-new file mode 100644
-index 000000000000..37aec8a51b62
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge-unwrapped/nix-check.patch
-@@ -0,0 +1,50 @@
-+diff --git a/plugin/install/install.go b/plugin/install/install.go
-+index 60c61550..d7573c2d 100644
-+--- a/plugin/install/install.go
-++++ b/plugin/install/install.go
-+@@ -151,6 +151,7 @@ func isOSCompatible(zipfile string) bool {
-+ 
-+ // InstallPluginFromZipFile installs plugin from given zip file
-+ func InstallPluginFromZipFile(zipFile string, pluginName string) InstallResult {
-++	CheckForNixStore(fmt.Sprintf("Tried to install the plugin `%s`.", pluginName))
-+ 	if !isPlatformIndependent(zipFile) && !isOSCompatible(zipFile) {
-+ 		err := fmt.Errorf("provided plugin is not compatible with OS %s %s", runtime.GOOS, runtime.GOARCH)
-+ 		return installError(err)
-+@@ -314,6 +315,7 @@ func runPlatformCommands(commands platformSpecificCommand, workingDir string) er
-+ // UninstallPlugin uninstall the given plugin of the given uninstallVersion
-+ // If uninstallVersion is not specified, it uninstalls all the versions of given plugin
-+ func UninstallPlugin(pluginName string, uninstallVersion string) {
-++	CheckForNixStore(fmt.Sprintf("Tried to uninstall the plugin `%s`.", pluginName))
-+ 	pluginsHome, err := common.GetPrimaryPluginsInstallDir()
-+ 	if err != nil {
-+ 		logger.Fatalf(true, "Failed to uninstall plugin %s. %s", pluginName, err.Error())
-+@@ -518,6 +520,7 @@ func AllPlugins(silent, languageOnly bool) {
-+ 
-+ // UpdatePlugins updates all the currently installed plugins to its latest version
-+ func UpdatePlugins(silent bool) {
-++	CheckForNixStore("Tried to update plugins")
-+ 	var failedPlugin []string
-+ 	pluginInfos, err := pluginInfo.GetPluginsInfo()
-+ 	if err != nil {
-+@@ -673,3 +676,21 @@ func AddPluginToProject(pluginName string) error {
-+ 	logger.Infof(true, "Plugin %s was successfully added to the project\n", pluginName)
-+ 	return nil
-+ }
-++
-++func CheckForNixStore(message string) error {
-++	installDir, err := common.GetPrimaryPluginsInstallDir()
-++	if err != nil {
-++		return err
-++	}
-++	if strings.HasPrefix(installDir, "/nix/store") {
-++
-++		// check if we're installing in the sandbox
-++		if os.Getenv("NIX_GAUGE_IN_SANDBOX") == "true" {
-++			return nil
-++		}
-++		logger.Errorf(true, "%s\ngauge is installed with nix.\nPlease install plugins using nix or use the `gauge-unwrapped` package.", message)
-++		os.Exit(1)
-++
-++	}
-++	return nil
-++}
-diff --git a/pkgs/by-name/ga/gauge-unwrapped/package.nix b/pkgs/by-name/ga/gauge-unwrapped/package.nix
-new file mode 100644
-index 000000000000..814c75ee3971
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge-unwrapped/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "gauge";
-+  version = "1.6.17";
-+
-+  patches = [
-+    # adds a check which adds an error message when trying to
-+    # install plugins imperatively when using the wrapper
-+    ./nix-check.patch
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "getgauge";
-+    repo = "gauge";
-+    tag = "v${version}";
-+    hash = "sha256-2ThnmniL2YQKBBKlBPNdO/xkHTj1JFQ0xZ5mFAjwRMg=";
-+  };
-+
-+  vendorHash = "sha256-bOsuFGxYTxQ2qju4JsXFsk8/SrDxo5/PthwuLZSMfsI=";
-+
-+  excludedPackages = [
-+    "build"
-+    "man"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Light weight cross-platform test automation";
-+    mainProgram = "gauge";
-+    homepage = "https://gauge.org";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [
-+      vdemeester
-+      marie
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/package.nix b/pkgs/by-name/ga/gauge/package.nix
-new file mode 100644
-index 000000000000..cbc37f6d0a2f
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  gauge-unwrapped,
-+  gauge,
-+  makeWrapper,
-+  stdenvNoCC,
-+  lib,
-+  xorg,
-+  gaugePlugins,
-+  plugins ? [ ],
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "gauge-wrapped";
-+  inherit (gauge-unwrapped) version;
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    mkdir -p $out{bin,/share/gauge/{plugins,config}}
-+    export NIX_GAUGE_IN_SANDBOX=true
-+    export GAUGE_HOME=$(mktemp -d)
-+
-+    # run gauge to create config files
-+    cd $(mktemp -d)
-+    gauge init js || true
-+
-+    mkdir -p "$out/share/gauge/config"
-+    mv "$GAUGE_HOME"/config/{gauge,template}.properties "$out/share/gauge/config"
-+
-+    export GAUGE_HOME="$out/share/gauge"
-+
-+    ${lib.concatMapStringsSep "\n" (plugin: ''
-+      for plugin in "$(ls ${plugin}/share/gauge-plugins)"; do
-+        echo Installing gauge plugin $plugin
-+        mkdir -p "$GAUGE_HOME/plugins/$plugin"
-+        # Use lndir here
-+        # gauge checks for a directory, which fails if it's a symlink
-+        # It's easier to link this with lndir, than patching an upstream dependency
-+        lndir "${plugin}/share/gauge-plugins/$plugin" "$GAUGE_HOME/plugins/$plugin"
-+      done
-+    '') plugins}
-+
-+    makeWrapper ${gauge-unwrapped}/bin/gauge $out/bin/gauge \
-+      --set GAUGE_HOME "$GAUGE_HOME"
-+  '';
-+
-+  nativeBuildInputs = [
-+    gauge-unwrapped
-+    makeWrapper
-+    xorg.lndir
-+  ];
-+
-+  passthru = {
-+    withPlugins = f: gauge.override { plugins = f gaugePlugins; };
-+    fromManifest =
-+      path:
-+      let
-+        manifest = lib.importJSON path;
-+        requiredPlugins = with manifest; [ Language ] ++ Plugins;
-+        manifestPlugins =
-+          plugins:
-+          map (name: plugins.${name} or (throw "Gauge plugin ${name} is not available!")) requiredPlugins;
-+      in
-+      gauge.withPlugins manifestPlugins;
-+    # Builds gauge with all plugins and checks for successful installation
-+    tests.allPlugins = gaugePlugins.testGaugePlugins {
-+      plugins = lib.filter lib.isDerivation (lib.attrValues gaugePlugins);
-+    };
-+  };
-+
-+  inherit (gauge-unwrapped) meta;
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/default.nix b/pkgs/by-name/ga/gauge/plugins/default.nix
-new file mode 100644
-index 000000000000..73dfa06bd04b
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, pkgs }:
-+lib.makeScope pkgs.newScope (
-+  final:
-+  let
-+    inherit (final) callPackage;
-+  in
-+  {
-+    makeGaugePlugin = callPackage ./make-gauge-plugin.nix { };
-+    testGaugePlugins = callPackage ./test-gauge-plugins.nix { };
-+    dotnet = callPackage ./dotnet { };
-+    html-report = callPackage ./html-report { };
-+    java = callPackage ./java { };
-+    js = callPackage ./js { };
-+    ruby = callPackage ./ruby { };
-+    go = callPackage ./go { };
-+    screenshot = callPackage ./screenshot { };
-+    xml-report = callPackage ./xml-report { };
-+  }
-+)
-diff --git a/pkgs/by-name/ga/gauge/plugins/dotnet/data.json b/pkgs/by-name/ga/gauge/plugins/dotnet/data.json
-new file mode 100644
-index 000000000000..418cf48d555a
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/dotnet/data.json
-@@ -0,0 +1,5 @@
-+{
-+  "version": "0.7.5",
-+  "url": "https://github.com/getgauge/gauge-dotnet/releases/download/v0.7.5/gauge-dotnet-0.7.5.zip",
-+  "hash": "sha256-h9dBgtSZ6W6O4VdWEl0y2kOEcSOoXMiBDmEl2VYdT3E="
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/dotnet/default.nix b/pkgs/by-name/ga/gauge/plugins/dotnet/default.nix
-new file mode 100644
-index 000000000000..26e2efe38f55
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/dotnet/default.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+  gauge-unwrapped,
-+  stdenv,
-+}:
-+
-+makeGaugePlugin {
-+  pname = "dotnet";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/gauge-dotnet";
-+  releasePrefix = "gauge-dotnet-";
-+  isCrossArch = true;
-+
-+  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
-+
-+  meta = {
-+    description = "Gauge plugin that lets you write tests in C#";
-+    homepage = "https://github.com/getgauge/gauge-dotnet/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    inherit (gauge-unwrapped.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/go/data.json b/pkgs/by-name/ga/gauge/plugins/go/data.json
-new file mode 100644
-index 000000000000..b4c9904bbea4
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/go/data.json
-@@ -0,0 +1,15 @@
-+{
-+  "version": "0.4.0",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.arm64.zip",
-+    "hash": "sha256-tMo3+gQPnldCARm0WB7UYSMwaVpz90N2BiTzmvIFTg0="
-+  },
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.x86_64.zip",
-+    "hash": "sha256-zfrEDRyflvvp4Hf2+42RL+5ooY0iBU0bkO2caOAGp74="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-linux.x86_64.zip",
-+    "hash": "sha256-JEHjk51vYCFAcj9xant2vBU3BZI0krYbfZk9ALjdIs0="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/go/default.nix b/pkgs/by-name/ga/gauge/plugins/go/default.nix
-new file mode 100644
-index 000000000000..14be396ef086
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/go/default.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "go";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge-contrib/gauge-go";
-+  releasePrefix = "gauge-go-";
-+
-+  meta = {
-+    description = "Gauge plugin that lets you write tests in Go";
-+    homepage = "https://github.com/getgauge-contrib/gauge-go";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/html-report/data.json b/pkgs/by-name/ga/gauge/plugins/html-report/data.json
-new file mode 100644
-index 000000000000..c307371ca4fd
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/html-report/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "4.3.2",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-darwin.arm64.zip",
-+    "hash": "sha256-30RW9I9QTGncnwNTj0/rLlVCQ1wo8oJ2Q0gchHk+ioM="
-+  },
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-darwin.x86_64.zip",
-+    "hash": "sha256-6dC1gObS4msHr+KyKZufDpDQ9MgAIfqUPSIW7jWewtU="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.arm64.zip",
-+    "hash": "sha256-sayeQCuoJbeDWK7s/86ApMhzxHhxsyBB4D9QCMxJ/p8="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.x86_64.zip",
-+    "hash": "sha256-Dq/GubhDB1RsuK2Rp5T8L+evmImNPN/d5n29ET9n0MI="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/html-report/default.nix b/pkgs/by-name/ga/gauge/plugins/html-report/default.nix
-new file mode 100644
-index 000000000000..8083b1cbd877
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/html-report/default.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "html-report";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/html-report";
-+  releasePrefix = "html-report-";
-+
-+  meta = {
-+    description = "HTML report generation plugin for Gauge";
-+    homepage = "https://github.com/getgauge/html-report/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/java/data.json b/pkgs/by-name/ga/gauge/plugins/java/data.json
-new file mode 100644
-index 000000000000..1c0861f5cdb6
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/java/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "0.12.0",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.arm64.zip",
-+    "hash": "sha256-vN0FqYT/73+OPGIYEsPwB+eSQ6n5SrFwlHfFybBDpEo="
-+  },
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.x86_64.zip",
-+    "hash": "sha256-loKFJzvFshMY206t1z01d4q5jTxKtB0o7nmN4qFWDDQ="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.arm64.zip",
-+    "hash": "sha256-z6nclV/gUDR/jTA4DKaP1HVwuM3U3IVljbYzrlGF15A="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.x86_64.zip",
-+    "hash": "sha256-raJK4VslnzF53JsywITcBOpCN6dKgctqF3oDwNt9lsI="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/java/default.nix b/pkgs/by-name/ga/gauge/plugins/java/default.nix
-new file mode 100644
-index 000000000000..27a94cdf8aed
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/java/default.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "java";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/gauge-java";
-+  releasePrefix = "gauge-java-";
-+
-+  meta = {
-+    description = "Gauge plugin that lets you write tests in Java";
-+    homepage = "https://github.com/getgauge/gauge-java/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = with lib.sourceTypes; [
-+      # Native binary written in go
-+      binaryNativeCode
-+      # Jar files
-+      binaryBytecode
-+    ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/js/default.nix b/pkgs/by-name/ga/gauge/plugins/js/default.nix
-new file mode 100644
-index 000000000000..db759927a19c
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/js/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  nodejs,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  unzip,
-+  gauge-unwrapped,
-+}:
-+buildNpmPackage rec {
-+  pname = "gauge-plugin-js";
-+  version = "5.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "getgauge";
-+    repo = "gauge-js";
-+    rev = "v${version}";
-+    hash = "sha256-eFXWed/2NQphSPuGIdnpq77ZiYPEGx5bS7g5LAZhkME=";
-+    fetchSubmodules = true;
-+  };
-+
-+  npmDepsHash = "sha256-LUwnue1kFxtifRrV8U+IQ74A2/ari75MVyZT0xLaez4=";
-+  npmBuildScript = "package";
-+
-+  buildInputs = [ nodejs ];
-+  nativeBuildInputs = [ unzip ];
-+
-+  postPatch = ''
-+    patchShebangs index.js
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/gauge-plugins/js/${version}
-+    unzip deploy/gauge-js-${version}.zip -d $out/share/gauge-plugins/js/${version}
-+  '';
-+
-+  meta = {
-+    description = "Gauge plugin that lets you write tests in JavaScript";
-+    homepage = "https://github.com/getgauge/gauge-js/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ marie ];
-+    inherit (gauge-unwrapped.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix b/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
-new file mode 100644
-index 000000000000..1bf16e984bea
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/make-gauge-plugin.nix
-@@ -0,0 +1,126 @@
-+{
-+  stdenvNoCC,
-+  fetchzip,
-+  lib,
-+  writeScript,
-+  autoPatchelfHook,
-+  testGaugePlugins,
-+}:
-+
-+{
-+  pname,
-+  data,
-+  repo,
-+  releasePrefix,
-+  isCrossArch ? false,
-+  meta,
-+  ...
-+}@args:
-+let
-+  otherArgs = lib.attrsets.removeAttrs args [
-+    "pname"
-+    "data"
-+    "repo"
-+    "releasePrefix"
-+    "isMultiArch"
-+  ];
-+  inherit (stdenvNoCC.hostPlatform) system;
-+  inherit
-+    (
-+      if isCrossArch then
-+        data
-+      else
-+        data.${system} or (throw "gaugePlugins.${pname}: No source for system: ${system}")
-+    )
-+    url
-+    hash
-+    ;
-+  # Upstream uses a different naming scheme for platforms
-+  systemMap = {
-+    "x86_64-darwin" = "darwin.x86_64";
-+    "aarch64-darwin" = "darwin.arm64";
-+    "aarch64-linux" = "linux.arm64";
-+    "x86_64-linux" = "linux.x86_64";
-+  };
-+in
-+stdenvNoCC.mkDerivation (
-+  finalAttrs:
-+  (lib.recursiveUpdate {
-+    pname = "gauge-plugin-${pname}";
-+    inherit (data) version;
-+
-+    src = fetchzip {
-+      inherit url hash;
-+      stripRoot = false;
-+    };
-+
-+    nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
-+
-+    installPhase = ''
-+      mkdir -p "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
-+      cp -r . "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
-+    '';
-+
-+    passthru = {
-+      tests.loadPlugin = testGaugePlugins { plugins = [ finalAttrs.finalPackage ]; };
-+      updateScript = writeScript "update-${finalAttrs.pname}" ''
-+        #!/usr/bin/env nix-shell
-+        #!nix-shell -i bash -p curl nix-prefetch yq-go
-+
-+        set -e
-+
-+        dirname="pkgs/development/tools/gauge/plugins/${pname}"
-+
-+        currentVersion=$(nix eval --raw -f default.nix gaugePlugins.${pname}.version)
-+
-+        latestTag=$(curl -s ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/${repo}/releases/latest | yq ".tag_name")
-+        latestVersion="$(expr $latestTag : 'v\(.*\)')"
-+
-+        tempfile=$(mktemp)
-+
-+        if [[ "$FORCE_UPDATE" != "true" && "$currentVersion" == "$latestVersion" ]]; then
-+            echo "gauge-${pname} is up-to-date: ''${currentVersion}"
-+            exit 0
-+        fi
-+
-+        yq -iPoj "{ \"version\": \"$latestVersion\" }" "$tempfile"
-+
-+        updateSystem() {
-+            system=$1
-+            url=$2
-+
-+            echo "Fetching hash for $system"
-+            hash=$(nix-prefetch-url --type sha256 $url --unpack)
-+            sriHash="$(nix hash to-sri --type sha256 $hash)"
-+
-+            yq -iPoj ". + { \"$system\": { \"url\": \"$url\", \"hash\": \"$sriHash\" } }" "$tempfile"
-+        }
-+
-+        updateSingle() {
-+            url=$1
-+
-+            echo "Fetching hash"
-+            hash=$(nix-prefetch-url --type sha256 $url --unpack)
-+            sriHash="$(nix hash to-sri --type sha256 $hash)"
-+
-+            yq -iPoj ". + { \"url\": \"$url\", \"hash\": \"$sriHash\" }" "$tempfile"
-+        }
-+
-+        baseUrl="https://github.com/${repo}/releases/download/$latestTag/${releasePrefix}$latestVersion"
-+
-+        ${
-+          if isCrossArch then
-+            "updateSingle \${baseUrl}.zip"
-+          else
-+            lib.concatStringsSep "\n" (
-+              map (
-+                platform: ''updateSystem "${platform}" "''${baseUrl}-${systemMap.${platform}}.zip"''
-+              ) meta.platforms
-+            )
-+        }
-+
-+        mv "$tempfile" "$dirname/data.json"
-+      '';
-+    };
-+  } otherArgs)
-+)
-diff --git a/pkgs/by-name/ga/gauge/plugins/ruby/data.json b/pkgs/by-name/ga/gauge/plugins/ruby/data.json
-new file mode 100644
-index 000000000000..3fb1653b0465
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/ruby/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "0.9.3",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-darwin.arm64.zip",
-+    "hash": "sha256-s0/hTqVP4Pa1yk474TYUF1dbXy+NbrtJjwBxRXShXqQ="
-+  },
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-darwin.x86_64.zip",
-+    "hash": "sha256-NNPIR6ZueZ3coavMM9AeqC+O/I/xcfnEo8KTiQivvQs="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-linux.arm64.zip",
-+    "hash": "sha256-vd3KZ1Lc2F81xknc6+tPNxLjZWD8oCMBsCAuw2iJURw="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-linux.x86_64.zip",
-+    "hash": "sha256-Jk9lB+b8Fef+DB/HNgzzKS30wbc2tx3OJTWfGuYCSDk="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/ruby/default.nix b/pkgs/by-name/ga/gauge/plugins/ruby/default.nix
-new file mode 100644
-index 000000000000..017dbf3b6b8c
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/ruby/default.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "ruby";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/gauge-ruby";
-+  releasePrefix = "gauge-ruby-";
-+
-+  meta = {
-+    description = "Gauge plugin that lets you write tests in Ruby";
-+    homepage = "https://github.com/getgauge/gauge-ruby/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/screenshot/data.json b/pkgs/by-name/ga/gauge/plugins/screenshot/data.json
-new file mode 100644
-index 000000000000..dd06efc09a7a
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/screenshot/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "0.3.2",
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-darwin.x86_64.zip",
-+    "hash": "sha256-0qOdBQv6TCiwHizvbb47Sj0aUcMtID4qQ3v5D3XGkXg="
-+  },
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-darwin.arm64.zip",
-+    "hash": "sha256-hsFevOBgKbUIMpNcEyv/2A/agIuInIjLTdhmg0C54pQ="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.arm64.zip",
-+    "hash": "sha256-anGbQ3lMDxnPJIuyMjhHUBlcSvI8Cyi867262618AgA="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.x86_64.zip",
-+    "hash": "sha256-pWNUhCtp4QUQkWYzL+osOdwjN2gfwwXyk6qpec6GA/o="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/screenshot/default.nix b/pkgs/by-name/ga/gauge/plugins/screenshot/default.nix
-new file mode 100644
-index 000000000000..26ac34983776
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/screenshot/default.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "screenshot";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/gauge_screenshot";
-+  releasePrefix = "screenshot-";
-+
-+  meta = {
-+    description = "Gauge plugin to take screenshots";
-+    homepage = "https://github.com/getgauge/gauge_screenshot/";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/test-gauge-plugins.nix b/pkgs/by-name/ga/gauge/plugins/test-gauge-plugins.nix
-new file mode 100644
-index 000000000000..3648e87f7b91
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/test-gauge-plugins.nix
-@@ -0,0 +1,35 @@
-+{
-+  runCommand,
-+  gauge,
-+  lib,
-+}:
-+
-+/**
-+  Creates a gauge install with all given plugins and makes sure every plugin is loaded.
-+*/
-+{ plugins }:
-+
-+let
-+  gaugeWithPlugins = gauge.withPlugins (_: plugins);
-+in
-+
-+runCommand "gauge-test" { nativeBuildInputs = [ gaugeWithPlugins ]; } ''
-+  mkdir $out
-+  echo $(gauge install || true) > $out/output.txt
-+
-+  function checkPlugin() {
-+    plugin="$1"
-+    version="$2"
-+
-+    echo Checking for plugin $plugin version $version
-+    if ! grep "$plugin ($version)" $out/output.txt
-+    then
-+      echo "Couldn't find plugin $plugin version $version"
-+      exit 1
-+    fi
-+  }
-+
-+  ${lib.concatMapStringsSep "\n" (
-+    p: "checkPlugin '${lib.removePrefix "gauge-plugin-" p.pname}' '${p.version}'"
-+  ) plugins}
-+''
-diff --git a/pkgs/by-name/ga/gauge/plugins/xml-report/data.json b/pkgs/by-name/ga/gauge/plugins/xml-report/data.json
-new file mode 100644
-index 000000000000..d3b3daf86634
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/xml-report/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "0.5.2",
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-darwin.x86_64.zip",
-+    "hash": "sha256-YVH9Eh9EVDdJp8F/PXMz4egVpo8ULJmvWjWHH4iH2iI="
-+  },
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-darwin.arm64.zip",
-+    "hash": "sha256-UW3Axcti8r9dEfiupj2r+mcLGpFBwYQf/7mDNyynReE="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-linux.arm64.zip",
-+    "hash": "sha256-cJ4Pfkmw0ISczvOo/ZOE0bV00gww92S3dscBZtn0G9o="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-linux.x86_64.zip",
-+    "hash": "sha256-00F4MIN9P5QL4PApFl6UG4bU3g0G7y/qGNMqJWyelR4="
-+  }
-+}
-diff --git a/pkgs/by-name/ga/gauge/plugins/xml-report/default.nix b/pkgs/by-name/ga/gauge/plugins/xml-report/default.nix
-new file mode 100644
-index 000000000000..154c2f3de244
---- /dev/null
-+++ b/pkgs/by-name/ga/gauge/plugins/xml-report/default.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  makeGaugePlugin,
-+}:
-+makeGaugePlugin {
-+  pname = "xml-report";
-+  data = lib.importJSON ./data.json;
-+
-+  repo = "getgauge/xml-report";
-+  releasePrefix = "xml-report-";
-+
-+  meta = {
-+    description = "XML report generation plugin for Gauge";
-+    homepage = "https://github.com/getgauge/xml-report/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/tools/gauge/default.nix b/pkgs/development/tools/gauge/default.nix
-deleted file mode 100644
-index c5a45d04ce58..000000000000
---- a/pkgs/development/tools/gauge/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--}:
--
--buildGoModule rec {
--  pname = "gauge";
--  version = "1.6.17";
--
--  patches = [
--    # adds a check which adds an error message when trying to
--    # install plugins imperatively when using the wrapper
--    ./nix-check.patch
--  ];
--
--  src = fetchFromGitHub {
--    owner = "getgauge";
--    repo = "gauge";
--    rev = "v${version}";
--    hash = "sha256-2ThnmniL2YQKBBKlBPNdO/xkHTj1JFQ0xZ5mFAjwRMg=";
--  };
--
--  vendorHash = "sha256-bOsuFGxYTxQ2qju4JsXFsk8/SrDxo5/PthwuLZSMfsI=";
--
--  excludedPackages = [
--    "build"
--    "man"
--  ];
--
--  meta = with lib; {
--    description = "Light weight cross-platform test automation";
--    mainProgram = "gauge";
--    homepage = "https://gauge.org";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
--      vdemeester
--      marie
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/nix-check.patch b/pkgs/development/tools/gauge/nix-check.patch
-deleted file mode 100644
-index 37aec8a51b62..000000000000
---- a/pkgs/development/tools/gauge/nix-check.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--diff --git a/plugin/install/install.go b/plugin/install/install.go
--index 60c61550..d7573c2d 100644
----- a/plugin/install/install.go
--+++ b/plugin/install/install.go
--@@ -151,6 +151,7 @@ func isOSCompatible(zipfile string) bool {
-- 
-- // InstallPluginFromZipFile installs plugin from given zip file
-- func InstallPluginFromZipFile(zipFile string, pluginName string) InstallResult {
--+	CheckForNixStore(fmt.Sprintf("Tried to install the plugin `%s`.", pluginName))
-- 	if !isPlatformIndependent(zipFile) && !isOSCompatible(zipFile) {
-- 		err := fmt.Errorf("provided plugin is not compatible with OS %s %s", runtime.GOOS, runtime.GOARCH)
-- 		return installError(err)
--@@ -314,6 +315,7 @@ func runPlatformCommands(commands platformSpecificCommand, workingDir string) er
-- // UninstallPlugin uninstall the given plugin of the given uninstallVersion
-- // If uninstallVersion is not specified, it uninstalls all the versions of given plugin
-- func UninstallPlugin(pluginName string, uninstallVersion string) {
--+	CheckForNixStore(fmt.Sprintf("Tried to uninstall the plugin `%s`.", pluginName))
-- 	pluginsHome, err := common.GetPrimaryPluginsInstallDir()
-- 	if err != nil {
-- 		logger.Fatalf(true, "Failed to uninstall plugin %s. %s", pluginName, err.Error())
--@@ -518,6 +520,7 @@ func AllPlugins(silent, languageOnly bool) {
-- 
-- // UpdatePlugins updates all the currently installed plugins to its latest version
-- func UpdatePlugins(silent bool) {
--+	CheckForNixStore("Tried to update plugins")
-- 	var failedPlugin []string
-- 	pluginInfos, err := pluginInfo.GetPluginsInfo()
-- 	if err != nil {
--@@ -673,3 +676,21 @@ func AddPluginToProject(pluginName string) error {
-- 	logger.Infof(true, "Plugin %s was successfully added to the project\n", pluginName)
-- 	return nil
-- }
--+
--+func CheckForNixStore(message string) error {
--+	installDir, err := common.GetPrimaryPluginsInstallDir()
--+	if err != nil {
--+		return err
--+	}
--+	if strings.HasPrefix(installDir, "/nix/store") {
--+
--+		// check if we're installing in the sandbox
--+		if os.Getenv("NIX_GAUGE_IN_SANDBOX") == "true" {
--+			return nil
--+		}
--+		logger.Errorf(true, "%s\ngauge is installed with nix.\nPlease install plugins using nix or use the `gauge-unwrapped` package.", message)
--+		os.Exit(1)
--+
--+	}
--+	return nil
--+}
-diff --git a/pkgs/development/tools/gauge/plugins/default.nix b/pkgs/development/tools/gauge/plugins/default.nix
-deleted file mode 100644
-index 73dfa06bd04b..000000000000
---- a/pkgs/development/tools/gauge/plugins/default.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ lib, pkgs }:
--lib.makeScope pkgs.newScope (
--  final:
--  let
--    inherit (final) callPackage;
--  in
--  {
--    makeGaugePlugin = callPackage ./make-gauge-plugin.nix { };
--    testGaugePlugins = callPackage ./test-gauge-plugins.nix { };
--    dotnet = callPackage ./dotnet { };
--    html-report = callPackage ./html-report { };
--    java = callPackage ./java { };
--    js = callPackage ./js { };
--    ruby = callPackage ./ruby { };
--    go = callPackage ./go { };
--    screenshot = callPackage ./screenshot { };
--    xml-report = callPackage ./xml-report { };
--  }
--)
-diff --git a/pkgs/development/tools/gauge/plugins/dotnet/data.json b/pkgs/development/tools/gauge/plugins/dotnet/data.json
-deleted file mode 100644
-index 418cf48d555a..000000000000
---- a/pkgs/development/tools/gauge/plugins/dotnet/data.json
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "version": "0.7.5",
--  "url": "https://github.com/getgauge/gauge-dotnet/releases/download/v0.7.5/gauge-dotnet-0.7.5.zip",
--  "hash": "sha256-h9dBgtSZ6W6O4VdWEl0y2kOEcSOoXMiBDmEl2VYdT3E="
--}
-diff --git a/pkgs/development/tools/gauge/plugins/dotnet/default.nix b/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-deleted file mode 100644
-index 26e2efe38f55..000000000000
---- a/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--  gauge-unwrapped,
--  stdenv,
--}:
--
--makeGaugePlugin {
--  pname = "dotnet";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/gauge-dotnet";
--  releasePrefix = "gauge-dotnet-";
--  isCrossArch = true;
--
--  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
--
--  meta = {
--    description = "Gauge plugin that lets you write tests in C#";
--    homepage = "https://github.com/getgauge/gauge-dotnet/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
--    inherit (gauge-unwrapped.meta) platforms;
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/go/data.json b/pkgs/development/tools/gauge/plugins/go/data.json
-deleted file mode 100644
-index b4c9904bbea4..000000000000
---- a/pkgs/development/tools/gauge/plugins/go/data.json
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{
--  "version": "0.4.0",
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.arm64.zip",
--    "hash": "sha256-tMo3+gQPnldCARm0WB7UYSMwaVpz90N2BiTzmvIFTg0="
--  },
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.x86_64.zip",
--    "hash": "sha256-zfrEDRyflvvp4Hf2+42RL+5ooY0iBU0bkO2caOAGp74="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-linux.x86_64.zip",
--    "hash": "sha256-JEHjk51vYCFAcj9xant2vBU3BZI0krYbfZk9ALjdIs0="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/go/default.nix b/pkgs/development/tools/gauge/plugins/go/default.nix
-deleted file mode 100644
-index 14be396ef086..000000000000
---- a/pkgs/development/tools/gauge/plugins/go/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "go";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge-contrib/gauge-go";
--  releasePrefix = "gauge-go-";
--
--  meta = {
--    description = "Gauge plugin that lets you write tests in Go";
--    homepage = "https://github.com/getgauge-contrib/gauge-go";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-darwin"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/html-report/data.json b/pkgs/development/tools/gauge/plugins/html-report/data.json
-deleted file mode 100644
-index c307371ca4fd..000000000000
---- a/pkgs/development/tools/gauge/plugins/html-report/data.json
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{
--  "version": "4.3.2",
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-darwin.arm64.zip",
--    "hash": "sha256-30RW9I9QTGncnwNTj0/rLlVCQ1wo8oJ2Q0gchHk+ioM="
--  },
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-darwin.x86_64.zip",
--    "hash": "sha256-6dC1gObS4msHr+KyKZufDpDQ9MgAIfqUPSIW7jWewtU="
--  },
--  "aarch64-linux": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.arm64.zip",
--    "hash": "sha256-sayeQCuoJbeDWK7s/86ApMhzxHhxsyBB4D9QCMxJ/p8="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.x86_64.zip",
--    "hash": "sha256-Dq/GubhDB1RsuK2Rp5T8L+evmImNPN/d5n29ET9n0MI="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/html-report/default.nix b/pkgs/development/tools/gauge/plugins/html-report/default.nix
-deleted file mode 100644
-index 8083b1cbd877..000000000000
---- a/pkgs/development/tools/gauge/plugins/html-report/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "html-report";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/html-report";
--  releasePrefix = "html-report-";
--
--  meta = {
--    description = "HTML report generation plugin for Gauge";
--    homepage = "https://github.com/getgauge/html-report/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-darwin"
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/java/data.json b/pkgs/development/tools/gauge/plugins/java/data.json
-deleted file mode 100644
-index 1c0861f5cdb6..000000000000
---- a/pkgs/development/tools/gauge/plugins/java/data.json
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{
--  "version": "0.12.0",
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.arm64.zip",
--    "hash": "sha256-vN0FqYT/73+OPGIYEsPwB+eSQ6n5SrFwlHfFybBDpEo="
--  },
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-darwin.x86_64.zip",
--    "hash": "sha256-loKFJzvFshMY206t1z01d4q5jTxKtB0o7nmN4qFWDDQ="
--  },
--  "aarch64-linux": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.arm64.zip",
--    "hash": "sha256-z6nclV/gUDR/jTA4DKaP1HVwuM3U3IVljbYzrlGF15A="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge/gauge-java/releases/download/v0.12.0/gauge-java-0.12.0-linux.x86_64.zip",
--    "hash": "sha256-raJK4VslnzF53JsywITcBOpCN6dKgctqF3oDwNt9lsI="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/java/default.nix b/pkgs/development/tools/gauge/plugins/java/default.nix
-deleted file mode 100644
-index 27a94cdf8aed..000000000000
---- a/pkgs/development/tools/gauge/plugins/java/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "java";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/gauge-java";
--  releasePrefix = "gauge-java-";
--
--  meta = {
--    description = "Gauge plugin that lets you write tests in Java";
--    homepage = "https://github.com/getgauge/gauge-java/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = with lib.sourceTypes; [
--      # Native binary written in go
--      binaryNativeCode
--      # Jar files
--      binaryBytecode
--    ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-darwin"
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/js/default.nix b/pkgs/development/tools/gauge/plugins/js/default.nix
-deleted file mode 100644
-index db759927a19c..000000000000
---- a/pkgs/development/tools/gauge/plugins/js/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  nodejs,
--  buildNpmPackage,
--  fetchFromGitHub,
--  unzip,
--  gauge-unwrapped,
--}:
--buildNpmPackage rec {
--  pname = "gauge-plugin-js";
--  version = "5.0.1";
--
--  src = fetchFromGitHub {
--    owner = "getgauge";
--    repo = "gauge-js";
--    rev = "v${version}";
--    hash = "sha256-eFXWed/2NQphSPuGIdnpq77ZiYPEGx5bS7g5LAZhkME=";
--    fetchSubmodules = true;
--  };
--
--  npmDepsHash = "sha256-LUwnue1kFxtifRrV8U+IQ74A2/ari75MVyZT0xLaez4=";
--  npmBuildScript = "package";
--
--  buildInputs = [ nodejs ];
--  nativeBuildInputs = [ unzip ];
--
--  postPatch = ''
--    patchShebangs index.js
--  '';
--
--  installPhase = ''
--    mkdir -p $out/share/gauge-plugins/js/${version}
--    unzip deploy/gauge-js-${version}.zip -d $out/share/gauge-plugins/js/${version}
--  '';
--
--  meta = {
--    description = "Gauge plugin that lets you write tests in JavaScript";
--    homepage = "https://github.com/getgauge/gauge-js/";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ marie ];
--    inherit (gauge-unwrapped.meta) platforms;
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
-deleted file mode 100644
-index 1bf16e984bea..000000000000
---- a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
-+++ /dev/null
-@@ -1,126 +0,0 @@
--{
--  stdenvNoCC,
--  fetchzip,
--  lib,
--  writeScript,
--  autoPatchelfHook,
--  testGaugePlugins,
--}:
--
--{
--  pname,
--  data,
--  repo,
--  releasePrefix,
--  isCrossArch ? false,
--  meta,
--  ...
--}@args:
--let
--  otherArgs = lib.attrsets.removeAttrs args [
--    "pname"
--    "data"
--    "repo"
--    "releasePrefix"
--    "isMultiArch"
--  ];
--  inherit (stdenvNoCC.hostPlatform) system;
--  inherit
--    (
--      if isCrossArch then
--        data
--      else
--        data.${system} or (throw "gaugePlugins.${pname}: No source for system: ${system}")
--    )
--    url
--    hash
--    ;
--  # Upstream uses a different naming scheme for platforms
--  systemMap = {
--    "x86_64-darwin" = "darwin.x86_64";
--    "aarch64-darwin" = "darwin.arm64";
--    "aarch64-linux" = "linux.arm64";
--    "x86_64-linux" = "linux.x86_64";
--  };
--in
--stdenvNoCC.mkDerivation (
--  finalAttrs:
--  (lib.recursiveUpdate {
--    pname = "gauge-plugin-${pname}";
--    inherit (data) version;
--
--    src = fetchzip {
--      inherit url hash;
--      stripRoot = false;
--    };
--
--    nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
--
--    installPhase = ''
--      mkdir -p "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
--      cp -r . "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
--    '';
--
--    passthru = {
--      tests.loadPlugin = testGaugePlugins { plugins = [ finalAttrs.finalPackage ]; };
--      updateScript = writeScript "update-${finalAttrs.pname}" ''
--        #!/usr/bin/env nix-shell
--        #!nix-shell -i bash -p curl nix-prefetch yq-go
--
--        set -e
--
--        dirname="pkgs/development/tools/gauge/plugins/${pname}"
--
--        currentVersion=$(nix eval --raw -f default.nix gaugePlugins.${pname}.version)
--
--        latestTag=$(curl -s ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/${repo}/releases/latest | yq ".tag_name")
--        latestVersion="$(expr $latestTag : 'v\(.*\)')"
--
--        tempfile=$(mktemp)
--
--        if [[ "$FORCE_UPDATE" != "true" && "$currentVersion" == "$latestVersion" ]]; then
--            echo "gauge-${pname} is up-to-date: ''${currentVersion}"
--            exit 0
--        fi
--
--        yq -iPoj "{ \"version\": \"$latestVersion\" }" "$tempfile"
--
--        updateSystem() {
--            system=$1
--            url=$2
--
--            echo "Fetching hash for $system"
--            hash=$(nix-prefetch-url --type sha256 $url --unpack)
--            sriHash="$(nix hash to-sri --type sha256 $hash)"
--
--            yq -iPoj ". + { \"$system\": { \"url\": \"$url\", \"hash\": \"$sriHash\" } }" "$tempfile"
--        }
--
--        updateSingle() {
--            url=$1
--
--            echo "Fetching hash"
--            hash=$(nix-prefetch-url --type sha256 $url --unpack)
--            sriHash="$(nix hash to-sri --type sha256 $hash)"
--
--            yq -iPoj ". + { \"url\": \"$url\", \"hash\": \"$sriHash\" }" "$tempfile"
--        }
--
--        baseUrl="https://github.com/${repo}/releases/download/$latestTag/${releasePrefix}$latestVersion"
--
--        ${
--          if isCrossArch then
--            "updateSingle \${baseUrl}.zip"
--          else
--            lib.concatStringsSep "\n" (
--              map (
--                platform: ''updateSystem "${platform}" "''${baseUrl}-${systemMap.${platform}}.zip"''
--              ) meta.platforms
--            )
--        }
--
--        mv "$tempfile" "$dirname/data.json"
--      '';
--    };
--  } otherArgs)
--)
-diff --git a/pkgs/development/tools/gauge/plugins/ruby/data.json b/pkgs/development/tools/gauge/plugins/ruby/data.json
-deleted file mode 100644
-index 3fb1653b0465..000000000000
---- a/pkgs/development/tools/gauge/plugins/ruby/data.json
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{
--  "version": "0.9.3",
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-darwin.arm64.zip",
--    "hash": "sha256-s0/hTqVP4Pa1yk474TYUF1dbXy+NbrtJjwBxRXShXqQ="
--  },
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-darwin.x86_64.zip",
--    "hash": "sha256-NNPIR6ZueZ3coavMM9AeqC+O/I/xcfnEo8KTiQivvQs="
--  },
--  "aarch64-linux": {
--    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-linux.arm64.zip",
--    "hash": "sha256-vd3KZ1Lc2F81xknc6+tPNxLjZWD8oCMBsCAuw2iJURw="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.9.3/gauge-ruby-0.9.3-linux.x86_64.zip",
--    "hash": "sha256-Jk9lB+b8Fef+DB/HNgzzKS30wbc2tx3OJTWfGuYCSDk="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/ruby/default.nix b/pkgs/development/tools/gauge/plugins/ruby/default.nix
-deleted file mode 100644
-index 017dbf3b6b8c..000000000000
---- a/pkgs/development/tools/gauge/plugins/ruby/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "ruby";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/gauge-ruby";
--  releasePrefix = "gauge-ruby-";
--
--  meta = {
--    description = "Gauge plugin that lets you write tests in Ruby";
--    homepage = "https://github.com/getgauge/gauge-ruby/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-darwin"
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/screenshot/data.json b/pkgs/development/tools/gauge/plugins/screenshot/data.json
-deleted file mode 100644
-index dd06efc09a7a..000000000000
---- a/pkgs/development/tools/gauge/plugins/screenshot/data.json
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{
--  "version": "0.3.2",
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-darwin.x86_64.zip",
--    "hash": "sha256-0qOdBQv6TCiwHizvbb47Sj0aUcMtID4qQ3v5D3XGkXg="
--  },
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-darwin.arm64.zip",
--    "hash": "sha256-hsFevOBgKbUIMpNcEyv/2A/agIuInIjLTdhmg0C54pQ="
--  },
--  "aarch64-linux": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.arm64.zip",
--    "hash": "sha256-anGbQ3lMDxnPJIuyMjhHUBlcSvI8Cyi867262618AgA="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.x86_64.zip",
--    "hash": "sha256-pWNUhCtp4QUQkWYzL+osOdwjN2gfwwXyk6qpec6GA/o="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/screenshot/default.nix b/pkgs/development/tools/gauge/plugins/screenshot/default.nix
-deleted file mode 100644
-index 26ac34983776..000000000000
---- a/pkgs/development/tools/gauge/plugins/screenshot/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "screenshot";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/gauge_screenshot";
--  releasePrefix = "screenshot-";
--
--  meta = {
--    description = "Gauge plugin to take screenshots";
--    homepage = "https://github.com/getgauge/gauge_screenshot/";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = [
--      "x86_64-darwin"
--      "aarch64-darwin"
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/plugins/test-gauge-plugins.nix b/pkgs/development/tools/gauge/plugins/test-gauge-plugins.nix
-deleted file mode 100644
-index 3648e87f7b91..000000000000
---- a/pkgs/development/tools/gauge/plugins/test-gauge-plugins.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  runCommand,
--  gauge,
--  lib,
--}:
--
--/**
--  Creates a gauge install with all given plugins and makes sure every plugin is loaded.
--*/
--{ plugins }:
--
--let
--  gaugeWithPlugins = gauge.withPlugins (_: plugins);
--in
--
--runCommand "gauge-test" { nativeBuildInputs = [ gaugeWithPlugins ]; } ''
--  mkdir $out
--  echo $(gauge install || true) > $out/output.txt
--
--  function checkPlugin() {
--    plugin="$1"
--    version="$2"
--
--    echo Checking for plugin $plugin version $version
--    if ! grep "$plugin ($version)" $out/output.txt
--    then
--      echo "Couldn't find plugin $plugin version $version"
--      exit 1
--    fi
--  }
--
--  ${lib.concatMapStringsSep "\n" (
--    p: "checkPlugin '${lib.removePrefix "gauge-plugin-" p.pname}' '${p.version}'"
--  ) plugins}
--''
-diff --git a/pkgs/development/tools/gauge/plugins/xml-report/data.json b/pkgs/development/tools/gauge/plugins/xml-report/data.json
-deleted file mode 100644
-index d3b3daf86634..000000000000
---- a/pkgs/development/tools/gauge/plugins/xml-report/data.json
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{
--  "version": "0.5.2",
--  "x86_64-darwin": {
--    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-darwin.x86_64.zip",
--    "hash": "sha256-YVH9Eh9EVDdJp8F/PXMz4egVpo8ULJmvWjWHH4iH2iI="
--  },
--  "aarch64-darwin": {
--    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-darwin.arm64.zip",
--    "hash": "sha256-UW3Axcti8r9dEfiupj2r+mcLGpFBwYQf/7mDNyynReE="
--  },
--  "aarch64-linux": {
--    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-linux.arm64.zip",
--    "hash": "sha256-cJ4Pfkmw0ISczvOo/ZOE0bV00gww92S3dscBZtn0G9o="
--  },
--  "x86_64-linux": {
--    "url": "https://github.com/getgauge/xml-report/releases/download/v0.5.2/xml-report-0.5.2-linux.x86_64.zip",
--    "hash": "sha256-00F4MIN9P5QL4PApFl6UG4bU3g0G7y/qGNMqJWyelR4="
--  }
--}
-diff --git a/pkgs/development/tools/gauge/plugins/xml-report/default.nix b/pkgs/development/tools/gauge/plugins/xml-report/default.nix
-deleted file mode 100644
-index 154c2f3de244..000000000000
---- a/pkgs/development/tools/gauge/plugins/xml-report/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{
--  lib,
--  makeGaugePlugin,
--}:
--makeGaugePlugin {
--  pname = "xml-report";
--  data = lib.importJSON ./data.json;
--
--  repo = "getgauge/xml-report";
--  releasePrefix = "xml-report-";
--
--  meta = {
--    description = "XML report generation plugin for Gauge";
--    homepage = "https://github.com/getgauge/xml-report/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ marie ];
--    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
--    platforms = [
--      "x86_64-darwin"
--      "aarch64-darwin"
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
--  };
--}
-diff --git a/pkgs/development/tools/gauge/wrapper.nix b/pkgs/development/tools/gauge/wrapper.nix
-deleted file mode 100644
-index fcdfcaacb277..000000000000
---- a/pkgs/development/tools/gauge/wrapper.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{
--  gauge-unwrapped,
--  gauge,
--  makeWrapper,
--  stdenvNoCC,
--  lib,
--  xorg,
--  gaugePlugins,
--  plugins ? [ ],
--  runCommand,
--}:
--
--stdenvNoCC.mkDerivation {
--  pname = "gauge-wrapped";
--  inherit (gauge-unwrapped) version;
--
--  dontUnpack = true;
--
--  installPhase = ''
--    mkdir -p $out{bin,/share/gauge/{plugins,config}}
--    export NIX_GAUGE_IN_SANDBOX=true
--    export GAUGE_HOME=$(mktemp -d)
--
--    # run gauge to create config files
--    cd $(mktemp -d)
--    gauge init js || true
--
--    mkdir -p "$out/share/gauge/config"
--    mv "$GAUGE_HOME"/config/{gauge,template}.properties "$out/share/gauge/config"
--
--    export GAUGE_HOME="$out/share/gauge"
--
--    ${lib.concatMapStringsSep "\n" (plugin: ''
--      for plugin in "$(ls ${plugin}/share/gauge-plugins)"; do
--        echo Installing gauge plugin $plugin
--        mkdir -p "$GAUGE_HOME/plugins/$plugin"
--        # Use lndir here
--        # gauge checks for a directory, which fails if it's a symlink
--        # It's easier to link this with lndir, than patching an upstream dependency
--        lndir "${plugin}/share/gauge-plugins/$plugin" "$GAUGE_HOME/plugins/$plugin"
--      done
--    '') plugins}
--
--    makeWrapper ${gauge-unwrapped}/bin/gauge $out/bin/gauge \
--      --set GAUGE_HOME "$GAUGE_HOME"
--  '';
--
--  nativeBuildInputs = [
--    gauge-unwrapped
--    makeWrapper
--    xorg.lndir
--  ];
--
--  passthru = {
--    withPlugins = f: gauge.override { plugins = f gaugePlugins; };
--    fromManifest =
--      path:
--      let
--        manifest = lib.importJSON path;
--        requiredPlugins = with manifest; [ Language ] ++ Plugins;
--        manifestPlugins =
--          plugins:
--          map (name: plugins.${name} or (throw "Gauge plugin ${name} is not available!")) requiredPlugins;
--      in
--      gauge.withPlugins manifestPlugins;
--    # Builds gauge with all plugins and checks for successful installation
--    tests.allPlugins = gaugePlugins.testGaugePlugins {
--      plugins = lib.filter lib.isDerivation (lib.attrValues gaugePlugins);
--    };
--  };
--
--  inherit (gauge-unwrapped) meta;
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f588d01d107..62de1823af7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3050,9 +3050,7 @@ with pkgs;
-     garage_1_x
-     ;
- 
--  gauge-unwrapped = callPackage ../development/tools/gauge { };
--  gauge = callPackage ../development/tools/gauge/wrapper.nix { };
--  gaugePlugins = recurseIntoAttrs (callPackage ../development/tools/gauge/plugins { });
-+  gaugePlugins = recurseIntoAttrs (callPackage ../by-name/ga/gauge/plugins { });
- 
-   gawd = python3Packages.toPythonApplication python3Packages.gawd;
- 
+- Stable (25.05)
+
+### Describe the bug
+
+If jdk24 is recompiled to enable javaFX I get the following error : 
+```
+error: builder for '/nix/store/d2sy00kgjax5ihpj81r4k5lvswia3wcd-openjdk-24.0.1+9.drv' failed with exit code 2;
+       last 25 log lines:
+       > Error occurred during initialization of boot layer
+       > java.lang.ExceptionInInitializerError
+       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
+       > make[3]: *** [Gendata.gmk:64: /build/source/build/linux-x86_64-server-release/buildtools/create_symbols_javac/_the.COMPILE_CREATE_SYMBOLS_batch] Error 1
+       > make[2]: *** [make/Main.gmk:139: jdk.compiler-gendata] Error 2
+       > make[2]: *** Waiting for unfinished jobs....
+```
+
+
+
+### Steps to reproduce
+
+Can be reproduced by overriding jdk24 package definition (the first one) : 
+```nix
+
+  jdk24fx = stable.jdk24.override {
+    enableJavaFX = true;
+  };
+
+
+  sbt24fx = stable.sbt.override {
+    jre = jdk24fx;
+  };
+  scl24fx = unstable.scala-cli.override {
+    jre = jdk24fx;
+  };
+  mvn24fx = stable.maven.override {
+    jdk_headless = jdk24fx;
+  };
+  mill24fx = stable.mill.override {
+    jre = jdk24fx;
+  };
+```
+
+
+### Expected behaviour
+
+no compilation error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+sudo nixos-rebuild \
+	--impure \
+	--flake ".#lanfeust" \
+	switch
+warning: Git tree '/home/dcr/nixoses' is dirty
+building the system configuration...
+warning: Git tree '/home/dcr/nixoses' is dirty
+error: builder for '/nix/store/d2sy00kgjax5ihpj81r4k5lvswia3wcd-openjdk-24.0.1+9.drv' failed with exit code 2;
+       last 25 log lines:
+       > Error occurred during initialization of boot layer
+       > java.lang.ExceptionInInitializerError
+       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
+       > make[3]: *** [Gendata.gmk:64: /build/source/build/linux-x86_64-server-release/buildtools/create_symbols_javac/_the.COMPILE_CREATE_SYMBOLS_batch] Error 1
+       > make[2]: *** [make/Main.gmk:139: jdk.compiler-gendata] Error 2
+       > make[2]: *** Waiting for unfinished jobs....
+       >
+       > ERROR: Build failed for target 'images' in configuration 'linux-x86_64-server-release' (exit code 2)
+       > Stopping javac server
+       >
+       > === Output from failing command(s) repeated here ===
+       > * For target buildtools_create_symbols_javac__the.COMPILE_CREATE_SYMBOLS_batch:
+       > Error occurred during initialization of boot layer
+       > java.lang.ExceptionInInitializerError
+       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
+       >
+       > * All command lines available in /build/source/build/linux-x86_64-server-release/make-support/failure-logs.
+       > === End of repeated output ===
+       >
+       > No indication of failed target found.
+       > HELP: Try searching the build log for '] Error'.
+       > HELP: Run 'make doctor' to diagnose build problems.
+       >
+       > make[1]: *** [/build/source/make/Init.gmk:329: main] Error 2
+       > make: *** [/build/source/make/Init.gmk:195: images] Error 2
+       For full logs, run:
+         nix log /nix/store/d2sy00kgjax5ihpj81r4k5lvswia3wcd-openjdk-24.0.1+9.drv
+error: 1 dependencies of derivation '/nix/store/f1hk5lvp382g5v7v6f8m8x497k04pbql-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/lyz9bmmjc3j5sbhxlcn4wr07p8a06yb2-nixos-system-lanfeust-25.05.20250528.7282cb5.drv' failed to build
+
+
+
+nix log /nix/store/d2sy00kgjax5ihpj81r4k5lvswia3wcd-openjdk-24.0.1+9.drv
+
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/nmw2j5zqdkcqjci0b647gsijfvrhxj7j-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/test/micro/org/openjdk/bench/vm/runtime/NMTBenchmark_wb.java"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/3va4i4spgv3rqlixkrypwr3zvkkbnmsl-fix-java-home-jdk24.patch
+patching file src/hotspot/os/linux/os_linux.cpp
+applying patch /nix/store/9fkmqkfvlbqb7z79wmbn5drxhn8rn437-read-truststore-from-env-jdk24.patch
+patching file src/java.base/share/classes/sun/security/ssl/TrustStoreManager.java
+Hunk #1 succeeded at 68 (offset -3 lines).
+Hunk #2 succeeded at 126 with fuzz 1.
+applying patch /nix/store/5kqw0l5s940vbp7gxz59vk9fad25v3wr-increase-javadoc-heap-jdk13.patch
+patching file make/Docs.gmk
+Hunk #1 succeeded at 300 with fuzz 1 (offset 23 lines).
+applying patch /nix/store/jh67fs50c9fyzps7cc1n858gh0hlsp4f-ignore-LegalNoticeFilePlugin-jdk18.patch
+patching file src/jdk.jlink/share/classes/jdk/tools/jlink/internal/plugins/LegalNoticeFilePlugin.java
+applying patch /nix/store/7wg0iflfgfgx79aafqz7kd6maxc8nhgk-gnumake-4.4.1
+patching file make/Init.gmk
+applying patch /nix/store/4192g9ynrbv0w4pchg1n1wn51zirhsji-swing-use-gtk-jdk13.patch
+patching file src/java.desktop/share/classes/javax/swing/UIManager.java
+Hunk #1 succeeded at 656 (offset -4 lines).
+Hunk #2 succeeded at 1379 (offset -17 lines).
+patching script interpreter paths in configure
+configure: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+patching script interpreter paths in make/scripts
+make/scripts/shell-profiler.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/logger.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/addNotices.sh: interpreter directive changed from "#! /bin/sh" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh"
+make/scripts/pandoc-troff-manpage-filter.sh.template: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/compare.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/genExceptions.sh: interpreter directive changed from "#! /bin/sh" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh"
+make/scripts/lic_check.sh: interpreter directive changed from "#! /bin/sh -f" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh -f"
+make/scripts/generate-symbol-data.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh"
+make/scripts/update_copyright_year.sh: interpreter directive changed from "#!/bin/bash -f" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash -f"
+make/scripts/fixpath.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/hotspot.sh.template: interpreter directive changed from "#!/bin/sh" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh"
+make/scripts/pandoc-html-manpage-filter.sh.template: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+make/scripts/hide_important_warnings_from_javac.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/bash"
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Updating Autotools / GNU config script to a newer upstream version: ./make/autoconf/build-aux/config.sub
+Updating Autotools / GNU config script to a newer upstream version: ./make/autoconf/build-aux/config.guess
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+patching script interpreter paths in ./configure
+configure flags: --prefix=/nix/store/mb5y6nl1qbjjymfmv0hb51g4f59msazb-openjdk-24.0.1+9 --bindir=/nix/store/mb5y6nl1qbjjymfmv0hb51g4f59msazb-openjdk-24.0.1+9/bin --sbindir=/nix/store/mb5y6nl1qbjj>
+Runnable configure script is not present
+Generating runnable configure script at /build/source/build/.configure-support/generated-configure.sh
+Using autoconf at /nix/store/rppb57q1ssi4pb9y60bs7h7bf3kf0h7p-autoconf-2.72/bin/autoconf [autoconf (GNU Autoconf) 2.72]
+Warning: You are using misleading autoconf cross-compilation flag(s).
+This is not encouraged as use of such flags during building can
+quickly become confusing.
+It is highly recommended that you use --openjdk-target instead.
+
+configure: Configuration created at Fri May 30 08:01:37 UTC 2025.
+checking for basename... /nix/store/87fck6hm17chxjq7badb11mq036zbyv9-coreutils-9.7/bin/basename
+checking for dirname... /nix/store/87fck6hm17chxjq7badb11mq036zbyv9-coreutils-9.7/bin/dirname
+checking for file... /nix/store/imhzyxqr7swq08ip81az5kfa07r07kg0-file-5.46/bin/file
+checking for ldd... /nix/store/303islqk386z1w2g1ngvxnkl4glfpgrs-glibc-2.40-66-bin/bin/ldd
+checking for echo... echo [builtin]
+checking for tr... /nix/store/87fck6hm17chxjq7badb11mq036zbyv9-coreutils-9.7/bin/tr
+checking for uname... /nix/store/87fck6hm17chxjq7badb11mq036zbyv9-coreutils-9.7/bin/uname
+checking for wc... /nix/store/87fck6hm17chxjq7badb11mq036zbyv9-coreutils-9.7/bin/wc
+checking for grep that handles long lines and -e... /nix/store/gqmr3gixlddz3667ba1iyqck3c0dkpvd-gnugrep-3.11/bin/grep
+checking for egrep... /nix/store/gqmr3gixlddz3667ba1iyqck3c0dkpvd-gnugrep-3.11/bin/grep -E
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Everything is not relevant here, as I'm using the flake way to update my system (I've just switched to 25.05) :
+```
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.30, NixOS, 25.05 (Warbler), 25.05.20250528.7282cb5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(dcr): `""`
+ - channels(root): `"home-manager, nixos, nixpkgs-stable-24.05, nixpkgs-unstable"`
+ - nixpkgs: `/nix/store/01635adignbizr4nyz5lpawkrxn4n4g8-source`
+```
+
+
+### Notify maintainers
+
+@edwtjo @Infinidoge @chayleaf @FliegendeWurst @Infinidoge @tomodachi94
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412283

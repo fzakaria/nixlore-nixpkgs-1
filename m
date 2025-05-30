@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.104.0 -> 0.104.1
-Date: Fri, 30 May 2025 19:11:58 +0000
-Message-ID: <410184.merged.1748632318@nixpkgs.nixlore.dev>
-In-Reply-To: <410184@nixpkgs.nixlore.dev>
-References: <410184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon-qldb-shell: drop
+Date: Fri, 30 May 2025 19:33:56 +0000
+Message-ID: <410413.r2882337515@nixpkgs.nixlore.dev>
+In-Reply-To: <410413@nixpkgs.nixlore.dev>
+References: <410413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410413#pullrequestreview-2882337515
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46a7ef7597e7207ce5bbd71383d2753e6412c2b9.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

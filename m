@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
-Date: Fri, 30 May 2025 21:07:55 +0000
-Message-ID: <412433.rc2116653607@nixpkgs.nixlore.dev>
-In-Reply-To: <412433.rc2116426358@nixpkgs.nixlore.dev>
-References: <412433@nixpkgs.nixlore.dev> <412433.rc2116426358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird3: downgrade 3.1.2 -> 3.0.4
+Date: Fri, 30 May 2025 21:08:25 +0000
+Message-ID: <412339.c2923498075@nixpkgs.nixlore.dev>
+In-Reply-To: <412339@nixpkgs.nixlore.dev>
+References: <412339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433#discussion_r2116653607
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412339#issuecomment-2923498075
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nj/njq/package.nix b/pkgs/by-name/nj/njq/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  '';
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "snix-eval-0.1.0" = "sha256-ciBpaYvwcjJ1YN2dc6xyQVebsERIKZ+p2q+xs6sO+CE=";
-> +    };
-> +  };
+:/
 
-Yeah. I understand. We just prefer the in repo ones because we are trying to remove bloated and disk-heavy lock files from Nixpkgs.
+Perhaps friendly poking on the Mailing List would make sense at this point? Reason being that it was planend for that bug to be resolved with 3.1.1 according to the linked message and we're now at 3.1.2. Therefore it might make sense to verify that this is still on the backlog and wasn't dealt with an incomplete way, accidentally forgotten about or whatever.

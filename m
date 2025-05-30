@@ -1,15 +1,40 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandsifter: init at 1.0.0-unstable-2024-12-13
-Date: Fri, 30 May 2025 13:14:01 +0000
-Message-ID: <412335.reopened.1748610841@nixpkgs.nixlore.dev>
-In-Reply-To: <412335@nixpkgs.nixlore.dev>
-References: <412335@nixpkgs.nixlore.dev>
+Subject: lib/modules: mergeDefaultOption and similar are badly named
+Date: Fri, 30 May 2025 13:14:08 +0000
+Message-ID: <412340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412335
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412340
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The function `mergeDefaultOption` is badly named. It wasn't really touched since 12 years it appears.
+There are functions in options.nix that i think would belong to the same family. All of them should be renamed, to match the module systems structure of today. Using option in the name is misleading, especially as the module system has grown more structured over time.
+
+My concerns about the current function: 
+
+- "Default" might be read as referring to the option's default value, not the strategy
+- Could imply merging the "default" field of multiple definitions
+- Doesn't take an option as function argument, nor does it return one.
+- Might confuse readers unfamiliar with module system internals.
+
+Family:
+
+- mergeOneOption (alias of mergeUniqueOption)
+- mergeUniqueOption 
+- mergeEqualOption
+- mergeDefaultOption
+
+None of them take or return a value where `isOption` would return `true` thus these shouldn't have `option` in their name. All of them operate on `definitions` they don't perform `option`-merging which is completely different from `definition`-merging. 
+
+Renaming suggestions:
+
+- mergeOneOption -> mergeSingleDef / mergeOneDef 
+- mergeUniqueOption -> mergeUniqueDefs 
+- mergeEqualOption -> mergeEqualValueDefs 
+- mergeDefaultOption -> mergeAutoDefs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412340

@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Fri, 30 May 2025 14:02:54 +0000
-Message-ID: <401159.rc2115992497@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 14:22:16 +0000
+Message-ID: <401159.rc2116025834@nixpkgs.nixlore.dev>
 In-Reply-To: <401159.rc2067414030@nixpkgs.nixlore.dev>
 References: <401159@nixpkgs.nixlore.dev> <401159.rc2067414030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2115992497
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2116025834
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      )
 > +    ) config.environment.cosmic.excludePackages;
 
-Addressed in the latest force push.
+Should probably actually mention that option in the warning messaeg.

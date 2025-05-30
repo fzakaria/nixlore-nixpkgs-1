@@ -1,58 +1,39 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] tests/taler: update merchant instance's endpoint
-Date: Fri, 30 May 2025 10:07:35 +0000
-Message-ID: <412297.patch.c9110cdefccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] tests/taler: change bank admin password
+Date: Fri, 30 May 2025 10:07:36 +0000
+Message-ID: <412297.patch.e9242254676d@nixpkgs.nixlore.dev>
 In-Reply-To: <412297@nixpkgs.nixlore.dev>
 References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/c9110cdefccd6f9f37eac733036edda9030bbd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/e9242254676de14f73c279aadf5f17dfe218d0c3
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+which is now required to be at least 8 chars long.
 ---
- nixos/tests/taler/tests/basic.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/taler/tests/basic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/taler/tests/basic.nix b/nixos/tests/taler/tests/basic.nix
-index 4dc750adc45a..64d35ed2ecc3 100644
+index 64d35ed2ecc3..28932f20a8e2 100644
 --- a/nixos/tests/taler/tests/basic.nix
 +++ b/nixos/tests/taler/tests/basic.nix
-@@ -139,7 +139,7 @@ import ../../make-test-python.nix (
-                   "credit_facade_credentials":{"type":"basic","username":"merchant","password":"merchant"}
-                 }'
-                 """,
--                "-sSfL 'http://merchant:8083/private/accounts'"
-+                "-sSfL 'http://merchant:8083/instances/default/private/accounts'"
-             ])
-             # Register a new product to be ordered
-             succeed(merchant, [
-@@ -155,7 +155,7 @@ import ../../make-test-python.nix (
-                   "next_restock": { "t_s": "never" }
-                 }'
-                 """,
--                "-sSfL 'http://merchant:8083/private/products'"
-+                "-sSfL 'http://merchant:8083/instances/default/private/products'"
-             ])
+@@ -35,13 +35,13 @@ import ../../make-test-python.nix (
+         inherit (cfgNodes) CURRENCY FIAT_CURRENCY;
+         inherit (cfgScripts) commonScripts;
  
+-        bankConfig = nodes.bank.config.environment.etc."libeufin/libeufin.conf".source;
++        bankConfig = nodes.bank.environment.etc."libeufin/libeufin.conf".source;
+         bankSettings = nodes.bank.services.libeufin.settings.libeufin-bank;
+         nexusSettings = nodes.bank.services.libeufin.nexus.settings;
  
-@@ -214,7 +214,7 @@ import ../../make-test-python.nix (
-                       "inventory_products": [{ "product_id": "1", "quantity": 1 }]
-                     }'
-                     """,
--                    "-sSfL 'http://merchant:8083/private/orders'"
-+                    "-sSfL 'http://merchant:8083/instances/default/private/orders'"
-                 ])
-             )
-             order_id = response["order_id"]
-@@ -224,7 +224,7 @@ import ../../make-test-python.nix (
-             response = json.loads(
-                 succeed(merchant, [
-                     "curl -sSfL",
--                    f"http://merchant:8083/private/orders/{order_id}"
-+                    f"http://merchant:8083/instances/default/private/orders/{order_id}"
-                 ])
-             )
-             wallet_cli("run-until-done")
+         # Bank admin account credentials
+         AUSER = "admin";
+-        APASS = "admin";
++        APASS = "testAdmin";
+ 
+         TUSER = "testUser";
+         TPASS = "testUser";

@@ -1,33 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.171.0 -> 3.173.0
-Date: Fri, 30 May 2025 12:10:38 +0000
-Message-ID: <412278.c2922223286@nixpkgs.nixlore.dev>
-In-Reply-To: <412278@nixpkgs.nixlore.dev>
-References: <412278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbabel: remove dependency on pcre, move swig to nativeBuildInputs
+Date: Fri, 30 May 2025 12:10:50 +0000
+Message-ID: <412134.merged.1748607050@nixpkgs.nixlore.dev>
+In-Reply-To: <412134@nixpkgs.nixlore.dev>
+References: <412134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412278#issuecomment-2922223286
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412134
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412278`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pulumi-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pulumi-bin
+Merged into master as 7ccdbfe1a4bc766ae51e6c7738ea80083df15dca.

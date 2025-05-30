@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-who: 1.0 -> 1.1
-Date: Fri, 30 May 2025 14:13:47 +0000
-Message-ID: <412363.patch.b7dfde1457c1@nixpkgs.nixlore.dev>
-In-Reply-To: <412363@nixpkgs.nixlore.dev>
-References: <412363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: initialize COSMIC session properly with autologin
+Date: Fri, 30 May 2025 14:18:17 +0000
+Message-ID: <412238.rc2116018960@nixpkgs.nixlore.dev>
+In-Reply-To: <412238.patch.3a9ba93a8634@nixpkgs.nixlore.dev>
+References: <412238@nixpkgs.nixlore.dev> <412238.patch.3a9ba93a8634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412363/commits/b7dfde1457c1e3c68ed71187b25c5250289e2792
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412238#discussion_r2116018960
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-who/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
+> @@ -33,7 +33,7 @@ in
+>          };
+>          initial_session = lib.mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
+>            user = cfgAutoLogin.user;
+> -          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${lib.getExe pkgs.cosmic-session}'';
+> +          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${pkgs.cosmic-session}/bin/start-cosmic'';
 
-diff --git a/pkgs/by-name/gi/git-who/package.nix b/pkgs/by-name/gi/git-who/package.nix
-index 2d56258c1bc6..1fe280c70267 100644
---- a/pkgs/by-name/gi/git-who/package.nix
-+++ b/pkgs/by-name/gi/git-who/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "git-who";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sinclairtarget";
-     repo = "git-who";
-     rev = "v${version}";
--    hash = "sha256-xJHFPf3w+6jh6vPTg4ggq652lANZkBBkKsmkvWx48ZU=";
-+    hash = "sha256-J+Rl1zmNo4MmCwtpKpNKRNXmzzCKYztA6xvoJjHPEOI=";
-   };
- 
-   vendorHash = "sha256-e2P7szjtAn4EFTy+eGi/9cYf/Raw/7O+PbYEOD8i3Hs=";
+```suggestion
+          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-session ${lib.getExe' pkgs.cosmic-session "start-cosmic"}'';
+```

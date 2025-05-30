@@ -1,60 +1,49 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymupdf: propagate mupdf better
-Date: Fri, 30 May 2025 23:27:44 +0000
-Message-ID: <412508.c2923710898@nixpkgs.nixlore.dev>
-In-Reply-To: <412508@nixpkgs.nixlore.dev>
-References: <412508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
+Date: Fri, 30 May 2025 23:38:30 +0000
+Message-ID: <412512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412508#issuecomment-2923710898
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- changed license to  `eupl12`
+- updated to `2.7.4`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 412508`
-Commit: `36354c7702e0a3436d024f4cc5ef1bfb07661526`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- browsr
-- browsr.dist
-- cardimpose (python312Packages.cardimpose)
-- cardimpose.dist (python312Packages.cardimpose.dist)
-- mcomix
-- mcomix.dist
-- plakativ
-- plakativ.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.pymupdf
-- python312Packages.pymupdf.dist
-- python312Packages.pytikz-allefeld
-- python312Packages.pytikz-allefeld.dist
-- python313Packages.cardimpose
-- python313Packages.cardimpose.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.pymupdf
-- python313Packages.pymupdf.dist
-- python313Packages.pytikz-allefeld
-- python313Packages.pytikz-allefeld.dist
-- termpdfpy
-- termpdfpy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412512
+base-commit: 16f9d53623f5ac6f73e814fdd89f09590a03b6c2

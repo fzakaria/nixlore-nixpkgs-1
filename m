@@ -1,123 +1,106 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/74] metis: add CMake package-config (upstream ships none)
-Date: Fri, 30 May 2025 06:59:46 +0000
-Message-ID: <412266.patch.817d5fe6255c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/74] valijson: fix QtJsonAdapter int64 truncation, add standard metadata
+Date: Fri, 30 May 2025 06:59:47 +0000
+Message-ID: <412266.patch.65d3f89e9f94@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/817d5fe6255ceebdf3bd041a6d51a9990f2c2bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/65d3f89e9f942c31fa0acd3eaa0a0642c232e82c
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream METIS only does a bare install(TARGETS metis ...) with no
-install(EXPORT ...) and no Config.cmake of any kind, so
-find_package(METIS) can't locate it from any consumer. Add a
-hand-written metis-config.cmake/metis-config-version.cmake exporting a
-METIS::METIS imported target, including the -lm link requirement that
-upstream's own programs/CMakeLists.txt relies on callers to supply.
+QtJsonAdapter's isInteger()/getInteger() used QJsonValue::toInt(),
+which is 32-bit, so integral values outside int32 range (e.g. a
+uint32 CRC) either failed "type": "integer" schema checks or got
+silently truncated; switch to toInteger() (64-bit).
+
+Also add strictDeps/__structuredAttrs/separateDebugInfo, a
+nix-update-script, and a maintainer.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../me/metis/cmake/MetisConfig.cmake.in       | 24 +++++++++++++++
- .../metis/cmake/MetisConfigVersion.cmake.in   | 10 +++++++
- pkgs/by-name/me/metis/package.nix             | 29 +++++++++++++++++++
- 3 files changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
- create mode 100644 pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
+ pkgs/by-name/va/valijson/package.nix          | 16 +++++++++++++
+ .../va/valijson/qtjson-adapter-int64.patch    | 23 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/va/valijson/qtjson-adapter-int64.patch
 
-diff --git a/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in b/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
-new file mode 100644
-index 000000000000..c264f932d4da
---- /dev/null
-+++ b/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
-@@ -0,0 +1,24 @@
-+# METIS does not export any CMake package-config file on its own (its
-+# CMakeLists.txt only does a bare `install(TARGETS metis ...)`, with no
-+# `install(EXPORT ...)` and no generated/hand-written Config file at all), so
-+# this is hand-written here to describe the library/headers this derivation
-+# already installs, as an IMPORTED target consumers can `find_package(METIS)`
-+# against. The paths below are substituted (by `substitute`, at build time)
-+# with this derivation's own install prefix and the actual suffix of the
-+# library that was built (shared vs. static), so this isn't relocatable, but
-+# it doesn't need to be: it only ever describes this exact build's own
-+# outputs.
-+
-+if(NOT TARGET METIS::METIS)
-+  add_library(METIS::METIS UNKNOWN IMPORTED)
-+  set_target_properties(METIS::METIS PROPERTIES
-+    IMPORTED_LOCATION "@out@/lib/libmetis@libSuffix@"
-+    INTERFACE_INCLUDE_DIRECTORIES "@out@/include"
-+    # METIS' own programs/CMakeLists.txt links its executables against
-+    # `metis GKlib m`, i.e. libmetis itself relies on its caller to also
-+    # supply libm (it doesn't record that dependency on itself, e.g. via its
-+    # own DT_NEEDED when built shared), so this exported target needs to
-+    # carry that same transitive requirement for consumers to link cleanly.
-+    INTERFACE_LINK_LIBRARIES "m"
-+  )
-+endif()
-diff --git a/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in b/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
-new file mode 100644
-index 000000000000..be882b6ebe26
---- /dev/null
-+++ b/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
-@@ -0,0 +1,10 @@
-+set(PACKAGE_VERSION "@version@")
-+
-+if(PACKAGE_VERSION VERSION_LESS PACKAGE_FIND_VERSION)
-+  set(PACKAGE_VERSION_COMPATIBLE FALSE)
-+else()
-+  set(PACKAGE_VERSION_COMPATIBLE TRUE)
-+  if(PACKAGE_VERSION STREQUAL PACKAGE_FIND_VERSION)
-+    set(PACKAGE_VERSION_EXACT TRUE)
-+  endif()
-+endif()
-diff --git a/pkgs/by-name/me/metis/package.nix b/pkgs/by-name/me/metis/package.nix
-index eb9896e4f71d..dd301cd6d479 100644
---- a/pkgs/by-name/me/metis/package.nix
-+++ b/pkgs/by-name/me/metis/package.nix
-@@ -12,6 +12,10 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "metis";
-   version = "5.2.1";
+diff --git a/pkgs/by-name/va/valijson/package.nix b/pkgs/by-name/va/valijson/package.nix
+index a08d7cc64ff6..029700436519 100644
+--- a/pkgs/by-name/va/valijson/package.nix
++++ b/pkgs/by-name/va/valijson/package.nix
+@@ -3,12 +3,17 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valijson";
+   version = "1.1.3";
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +  separateDebugInfo = true;
 +
    src = fetchFromGitHub {
-     owner = "KarypisLab";
-     repo = "METIS";
-@@ -46,6 +50,31 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SHARED" (!stdenv.hostPlatform.isStatic))
+     owner = "tristanpenman";
+     repo = "valijson";
+@@ -16,14 +21,25 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-1bZPc+oSaKy7OuHqXDbswbVhNPm6273IeCh/Q48STZI=";
+   };
+ 
++  # QtJsonAdapter's isInteger()/getInteger() use QJsonValue::toInt() (32-bit),
++  # so integral values outside int32 range (e.g. a uint32 CRC) either fail
++  # "type": "integer" schema checks or get silently truncated. Still present
++  # upstream as of this release. TODO: Upstream.
++  patches = [
++    ./qtjson-adapter-int64.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
    ];
  
-+  # Upstream's own CMakeLists.txt never exports a CMake package-config file
-+  # (just a bare `install(TARGETS metis ...)`, no `install(EXPORT ...)` and
-+  # no Config.cmake of any kind), so `find_package(METIS)` can't find this
-+  # package from any consumer. Write one by hand describing the library and
-+  # headers this derivation already installs, as a `METIS::METIS` imported
-+  # target (the name/case consumers like symforce look for).
-+  postInstall =
-+    let
-+      libSuffix =
-+        if !stdenv.hostPlatform.isStatic then
-+          stdenv.hostPlatform.extensions.sharedLibrary
-+        else
-+          stdenv.hostPlatform.extensions.staticLibrary;
-+    in
-+    ''
-+      mkdir -p $out/lib/cmake/metis
-+
-+      substitute ${./cmake/MetisConfig.cmake.in} $out/lib/cmake/metis/metis-config.cmake \
-+        --subst-var out \
-+        --subst-var-by libSuffix "${libSuffix}"
-+
-+      substitute ${./cmake/MetisConfigVersion.cmake.in} $out/lib/cmake/metis/metis-config-version.cmake \
-+        --subst-var-by version "${finalAttrs.version}"
-+    '';
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Serial graph partitioning and fill-reducing matrix ordering";
-     homepage = "https://github.com/KarypisLab/METIS";
+     description = "Header-only C++ library for JSON Schema validation, with support for many popular parsers";
+     homepage = "https://github.com/tristanpenman/valijson";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pandapip1 ];
+   };
+ })
+diff --git a/pkgs/by-name/va/valijson/qtjson-adapter-int64.patch b/pkgs/by-name/va/valijson/qtjson-adapter-int64.patch
+new file mode 100644
+index 000000000000..32d8d352dd36
+--- /dev/null
++++ b/pkgs/by-name/va/valijson/qtjson-adapter-int64.patch
+@@ -0,0 +1,23 @@
++diff --git a/include/valijson/adapters/qtjson_adapter.hpp b/include/valijson/adapters/qtjson_adapter.hpp
++--- a/include/valijson/adapters/qtjson_adapter.hpp
+++++ b/include/valijson/adapters/qtjson_adapter.hpp
++@@ -338,7 +338,7 @@
++     bool getInteger(int64_t &result) const
++     {
++         if (m_value.isDouble()) {
++-            result = m_value.toInt();
+++            result = m_value.toInteger();
++             return true;
++         }
++ 
++@@ -417,8 +417,8 @@
++ 
++     bool isInteger() const
++     {
++-        //toInt returns the default value (0, 1) if the value is not a whole number
++-        return m_value.isDouble() && (m_value.toInt(0) == m_value.toInt(1));
+++        //toInteger returns the default value (0, 1) if the value is not a whole number representable as qint64
+++        return m_value.isDouble() && (m_value.toInteger(0) == m_value.toInteger(1));
++     }
++ 
++     bool isNull() const

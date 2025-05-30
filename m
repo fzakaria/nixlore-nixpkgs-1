@@ -1,15 +1,45 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swww: init at 0.10.0-unstable-2025-05-27
-Date: Fri, 30 May 2025 12:37:13 +0000
-Message-ID: <408429.c2922285888@nixpkgs.nixlore.dev>
-In-Reply-To: <408429@nixpkgs.nixlore.dev>
-References: <408429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
+Date: Fri, 30 May 2025 13:31:20 +0000
+Message-ID: <408461.rc2115937395@nixpkgs.nixlore.dev>
+In-Reply-To: <408461.r2881376794@nixpkgs.nixlore.dev>
+References: <408461@nixpkgs.nixlore.dev> <408461.r2881376794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408429#issuecomment-2922285888
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2115937395
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is 0:10 version now
+> diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    hash = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 y-cruncher -t "$out"/lib/y-cruncher/
+> +    find Binaries/ -name "*~*" -printf '"Binaries/%f"\n' | xargs install -Dm755 -t "$out"/lib/y-cruncher/Binaries/
+
+Although meant to be used by the main binaries, I believe theses shouldn't be hidden within `lib/Binaries` because it create a really weird output:
+```
+result
+├── bin
+│   └── y-cruncher
+├── lib
+│   └── y-cruncher
+│       ├── Binaries
+│       │   ├── 05-A64 ~ Kasumi
+│       │   ├── 08-NHM ~ Ushio
+│       │   ...
+```
+Why not putting them into `bin`, and apply the following:
+```nix
+preBuild = ''
+  substituteInPlace Source/Launcher/Launch_Linux.ipp \
+    --replace-fail 'Environment::get_process_directory() + "Binaries/"' \
+      '"${placeholder "$out"}/bin"'
+```

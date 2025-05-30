@@ -1,50 +1,32 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python312Packages.numpy: 2.2.6 -> 2.3.0
-Date: Fri, 30 May 2025 17:28:50 +0000
-Message-ID: <412425.patch.12eec2b53da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] uefi-firmware-parser: drop future dependency
+Date: Fri, 30 May 2025 17:28:51 +0000
+Message-ID: <412425.patch.92c99b7513ce@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/12eec2b53da8d36ec6b2194b7172d118c05f8fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/92c99b7513cee771e022359f6c133f81428dd821
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/numpy/numpy/releases/tag/v2.3.0
+Not actually used, broken on 3.13
 ---
- pkgs/development/python-modules/numpy/2.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ue/uefi-firmware-parser/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index e2326dd23642..e0856c05ca5c 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -59,7 +59,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "numpy";
--  version = "2.2.6";
-+  version = "2.3.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ue/uefi-firmware-parser/package.nix b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+index 3f8e4cfc193d..2e89ab5bd478 100644
+--- a/pkgs/by-name/ue/uefi-firmware-parser/package.nix
++++ b/pkgs/by-name/ue/uefi-firmware-parser/package.nix
+@@ -22,7 +22,7 @@ python3.pkgs.buildPythonApplication rec {
+     python3.pkgs.wheel
+   ];
  
-   disabled = pythonOlder "3.10";
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-4pVU4r71SpCqXMB9ps6VWsy4PyGrXeAaYshHiJeyZP0=";
-+    hash = "sha256-WB+H+enp2yy6IUFADhYOndZE7iSHiNb5BjbuuP2SYKY=";
-   };
+-  dependencies = [ python3.pkgs.future ];
++  pythonRemoveDeps = [ "future" ];
  
-   patches = lib.optionals python.hasDistutilsCxxPatch [
-@@ -122,6 +122,8 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "uefi_firmware" ];
  
-   preCheck = ''
-     pushd $out
-+    # For numpy-config executable to be available during tests
-+    export PATH=$PATH:$out/bin
-   '';
- 
-   postCheck = ''

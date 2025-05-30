@@ -1,39 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2025-05-26 -> 2025-05-30
-Date: Fri, 30 May 2025 06:51:12 +0000
-Message-ID: <412264.patch.e94577ca4af5@nixpkgs.nixlore.dev>
-In-Reply-To: <412264@nixpkgs.nixlore.dev>
-References: <412264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] burpsuite: add updateScript, burpsuite: 2025.4.2 -> 2025.5.1
+Date: Fri, 30 May 2025 06:55:39 +0000
+Message-ID: <412127.r2880352851@nixpkgs.nixlore.dev>
+In-Reply-To: <412127@nixpkgs.nixlore.dev>
+References: <412127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412264/commits/e94577ca4af5a566a07a394224f33827a8a4c904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412127#pullrequestreview-2880352851
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2025-05-26...2025-05-30
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The update script seems to have a small issue:
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 42ba290d79e4..67585f1d7c39 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2025-05-26";
-+  version = "2025-05-30";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-e9a0bzlyqI3lR87X+S9XIVTpEv1a9RxlfKqyk6CsDGU=";
-+    hash = "sha256-X90stp4BiHOHoh030eqGeUGiWytF5ryY08/VYEsbnIw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```bash
+$ nix-shell maintainers/scripts/update.nix --argstr path burpsuite
+[...]
+Going to be running update for following packages:
+ - burpsuite-2025.4.2
+
+Press Enter key to continue...
+
+Running update for:
+Enqueuing group of 1 packages
+ - burpsuite-2025.4.2: UPDATING ...
+ - burpsuite-2025.4.2: ERROR
+
+--- SHOWING ERROR LOG FOR burpsuite-2025.4.2 ----------------------
+
+sed: can't read package.nix: No such file or directory
+
+
+--- SHOWING ERROR LOG FOR burpsuite-2025.4.2 ----------------------
+The update script for burpsuite-2025.4.2 failed with exit code 2
+``

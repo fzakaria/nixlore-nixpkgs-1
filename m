@@ -1,26 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tor-browser: 14.5.2 -> 14.5.3
-Date: Fri, 30 May 2025 20:09:03 +0000
-Message-ID: <412454.c2923381132@nixpkgs.nixlore.dev>
-In-Reply-To: <412454@nixpkgs.nixlore.dev>
-References: <412454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdist: 1.9.9 -> 1.9.10
+Date: Fri, 30 May 2025 20:09:25 +0000
+Message-ID: <412089.r2882407686@nixpkgs.nixlore.dev>
+In-Reply-To: <412089@nixpkgs.nixlore.dev>
+References: <412089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412454#issuecomment-2923381132
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412089#pullrequestreview-2882407686
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412454`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tor-browser
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

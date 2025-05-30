@@ -1,38 +1,15 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] burpsuite: add updateScript, burpsuite: 2025.4.2 -> 2025.5.1
-Date: Fri, 30 May 2025 14:38:40 +0000
-Message-ID: <412127.c2922579817@nixpkgs.nixlore.dev>
-In-Reply-To: <412127@nixpkgs.nixlore.dev>
-References: <412127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: initialize COSMIC session properly with autologin
+Date: Fri, 30 May 2025 14:40:38 +0000
+Message-ID: <412238.merged.1748616038@nixpkgs.nixlore.dev>
+In-Reply-To: <412238@nixpkgs.nixlore.dev>
+References: <412238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412127#issuecomment-2922579817
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412238
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Iv'e set the script directory 
-```bash
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-...
-sed ... $SCRIPT_DIR/package.nix
-```
-
-And I think it's now fixed
-
-```text
- nix-shell maintainers/scripts/update.nix --argstr path burpsuite
-
-Going to be running update for following packages:
- - burpsuite-2025.5.1
-
-Press Enter key to continue...
-
-Running update for:
-Enqueuing group of 1 packages
- - burpsuite-2025.5.1: UPDATING ...
- - burpsuite-2025.5.1: DONE.
-
-Packages updated!
-```
+Merged into master as e3f752e29d07ad0255ae4c3c8e548bc393cc33b0.

@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch: 2.7.6 -> 2.8
-Date: Fri, 30 May 2025 20:40:24 +0000
-Message-ID: <406766.c2923437784@nixpkgs.nixlore.dev>
-In-Reply-To: <406766@nixpkgs.nixlore.dev>
-References: <406766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk17: 17.0.14+7 -> 17.0.15+6
+Date: Fri, 30 May 2025 22:08:39 +0000
+Message-ID: <407000.merged.1748642919@nixpkgs.nixlore.dev>
+In-Reply-To: <407000@nixpkgs.nixlore.dev>
+References: <407000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406766#issuecomment-2923437784
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407000
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already addressed by https://github.com/NixOS/nixpkgs/pull/398071?
+Merged into master as 8197d21fea1293961e04abe9016f660faa1a050a.

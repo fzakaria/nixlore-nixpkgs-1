@@ -1,31 +1,16 @@
-From: "Defelo" <mail@defelo.de>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] smtp4dev: add defelo as maintainer
-Date: Fri, 30 May 2025 05:22:40 +0000
-Message-ID: <412250.patch.8e1a7a58a245@nixpkgs.nixlore.dev>
-In-Reply-To: <412250@nixpkgs.nixlore.dev>
-References: <412250@nixpkgs.nixlore.dev>
+Subject: Re: evillimiter: fails to run on x86_64-linux
+Date: Fri, 30 May 2025 05:23:34 +0000
+Message-ID: <412239.c2921266773@nixpkgs.nixlore.dev>
+In-Reply-To: <412239@nixpkgs.nixlore.dev>
+References: <412239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412250/commits/8e1a7a58a245d92d262bccc3eb48171baf7d1736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412239#issuecomment-2921266773
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44b108efca5e7f7daa855ce7c92f8e97a9732590)
----
- pkgs/by-name/sm/smtp4dev/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-index 9bf28dcf869e..7a4abeaa4a71 100644
---- a/pkgs/by-name/sm/smtp4dev/package.nix
-+++ b/pkgs/by-name/sm/smtp4dev/package.nix
-@@ -57,6 +57,7 @@ buildDotnetModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       rucadi
-       jchw
-+      defelo
-     ];
-     platforms = lib.platforms.unix;
-   };
+Evillimiter is a mess after it has been abandoned.
+if you are trying to get some cyber security software nixpkgs isn't the best place for this unfortunately.

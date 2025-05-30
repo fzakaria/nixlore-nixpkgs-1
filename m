@@ -1,25 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_15.virtualbox
-Date: Fri, 30 May 2025 02:19:57 +0000
-Message-ID: <412144.c2921051838@nixpkgs.nixlore.dev>
-In-Reply-To: <412144@nixpkgs.nixlore.dev>
-References: <412144@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: netbsd-headers
+Date: Fri, 30 May 2025 02:22:32 +0000
+Message-ID: <412190.c2921054790@nixpkgs.nixlore.dev>
+In-Reply-To: <412190@nixpkgs.nixlore.dev>
+References: <412190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412144#issuecomment-2921051838
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412190#issuecomment-2921054790
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my investigation, this is most likely being caused by the removal of the following lines from `lib/modules/6.14.8/source/scripts/Makefile.lib` in the kbuild build system.
-
-```make
-# Backward compatibility
-asflags-y  += $(EXTRA_AFLAGS)
-ccflags-y  += $(EXTRA_CFLAGS)
-cppflags-y += $(EXTRA_CPPFLAGS)
-ldflags-y  += $(EXTRA_LDFLAGS)
-```
-
-Therefore, this is most likely a VirtualBox problem, as they are relying on `EXTRA_CFLAGS` to define include directories.
+@xokdvium I think we can either remove the symlink it doesn't like, or adjust the source code filtering to have the target.

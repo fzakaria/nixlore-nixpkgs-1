@@ -1,47 +1,53 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] sdl3: make tray support optional
-Date: Fri, 30 May 2025 17:27:54 +0000
-Message-ID: <412425.patch.d83ebe17f28e@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] sdl2-compat: don't request tray support from sdl3
+Date: Fri, 30 May 2025 17:27:55 +0000
+Message-ID: <412425.patch.3f9410ebf999@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/d83ebe17f28e51c06e1cb4d72323e17d289b6de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/3f9410ebf99932d4ded15673960961ae6237b931
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdl3/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/sd/sdl2-compat/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 93d16187916d..7e2ac8507c83 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -51,6 +51,7 @@
-   libudevSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-   sndioSupport ? false,
-   testSupport ? true,
-+  traySupport ? true,
-   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index 03f76b78e462..20783cab0638 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -21,7 +21,11 @@
+   ffmpeg,
+   qemu,
  }:
-@@ -121,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-       libusb1
-     ]
-     ++ lib.optional (
--      stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin
-+      stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin && traySupport
-     ) libayatana-appindicator
-     ++ lib.optional alsaSupport alsa-lib
-     ++ lib.optional dbusSupport dbus
-@@ -168,6 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SDL_PULSEAUDIO" pulseaudioSupport)
-     (lib.cmakeBool "SDL_SNDIO" sndioSupport)
-     (lib.cmakeBool "SDL_TEST_LIBRARY" testSupport)
-+    (lib.cmakeBool "SDL_TRAY_DUMMY" (!traySupport))
-     (lib.cmakeBool "SDL_WAYLAND" waylandSupport)
-     (lib.cmakeBool "SDL_WAYLAND_LIBDECOR" libdecorSupport)
-     (lib.cmakeBool "SDL_X11" x11Support)
+-
++let
++  # tray support on sdl3 pulls in gtk3, which is quite an expensive dependency.
++  # sdl2 does not support the tray, so we can just disable that requirement.
++  sdl3' = sdl3.override { traySupport = false; };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl2-compat";
+   version = "2.32.56";
+@@ -39,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    sdl3
++    sdl3'
+     libX11
+   ];
+ 
+@@ -57,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "SDL2COMPAT_TESTS" finalAttrs.finalPackage.doCheck)
+-    (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ sdl3 ]))
++    (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ sdl3' ]))
+   ];
+ 
+   # skip timing-based tests as those are flaky

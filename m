@@ -1,64 +1,60 @@
-From: "MikeHorn-git" <MikeHornProton@proton.me>
+From: "jeLee6gi" <jeLee6gi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recuperabit: init at 1.1.6-unstable-2025-03-02
-Date: Fri, 30 May 2025 15:05:24 +0000
-Message-ID: <412370.patch.009821d6b2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <412370@nixpkgs.nixlore.dev>
-References: <412370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_hackneyed_0.9.1_=E2=86=92_0.9.3?=
+Date: Fri, 30 May 2025 15:08:24 +0000
+Message-ID: <412371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412370/commits/009821d6b2d043a4373482c4674a0d20c41f5e7b
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412371
+X-GitHub-Login: jeLee6gi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/recuperabit/package.nix | 39 +++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/re/recuperabit/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/recuperabit/package.nix b/pkgs/by-name/re/recuperabit/package.nix
-new file mode 100644
-index 000000000000..d9818e8ff1ad
---- /dev/null
-+++ b/pkgs/by-name/re/recuperabit/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication {
-+  pname = "recuperabit";
-+  version = "1.1.6-unstable-2025-03-02";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "Lazza";
-+    repo = "RecuperaBit";
-+    rev = "f762099345ba8a6c7388253ee8c0c6b2284d30b9";
-+    hash = "sha256-1johhRBvFA3PszoEAulwnhV1ApsedzIC0aJSgUrgUX4=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/share
-+    cp -r . $out/share/recuperabit
-+    chmod +x $out/share/recuperabit/main.py
-+    ln -s $out/share/recuperabit/main.py $out/bin/recuperabit
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Tool for forensic file system reconstruction";
-+    homepage = "https://github.com/Lazza/RecuperaBit";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ mikehorn ];
-+    mainProgram = "recuperabit";
-+  };
-+}
+- Unstable (25.11)
+
+### Package name
+
+hackneyed
+
+### Upstream version
+
+0.9.3
+
+### Nixpkgs version
+
+0.9.1
+
+### Changelog
+
+https://gitlab.com/Enthymeme/hackneyed-x11-cursors/-/blob/master/CHANGELOG?ref_type=heads
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@somasis 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412371

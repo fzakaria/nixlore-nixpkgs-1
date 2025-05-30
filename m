@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
-Date: Fri, 30 May 2025 10:32:48 +0000
-Message-ID: <412283.c2921960326@nixpkgs.nixlore.dev>
-In-Reply-To: <412283@nixpkgs.nixlore.dev>
-References: <412283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-panel: 2.2.0 -> 2.2.1
+Date: Fri, 30 May 2025 10:33:21 +0000
+Message-ID: <412059.merged.1748601201@nixpkgs.nixlore.dev>
+In-Reply-To: <412059@nixpkgs.nixlore.dev>
+References: <412059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283#issuecomment-2921960326
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412059
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce the issue on unstable too.
+Merged into master as e1b6174d153f577a19c2716d72ef48092ce950c0.

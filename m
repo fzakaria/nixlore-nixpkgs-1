@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: fix CVE-2025-5278
-Date: Fri, 30 May 2025 09:04:22 +0000
-Message-ID: <412276.rc2115463701@nixpkgs.nixlore.dev>
-In-Reply-To: <412276.rc2115369790@nixpkgs.nixlore.dev>
-References: <412276@nixpkgs.nixlore.dev> <412276.rc2115369790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ale-py: 0.11.0 -> 0.11.1
+Date: Fri, 30 May 2025 09:09:58 +0000
+Message-ID: <412185.r2880676160@nixpkgs.nixlore.dev>
+In-Reply-To: <412185@nixpkgs.nixlore.dev>
+References: <412185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412276#discussion_r2115463701
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412185#pullrequestreview-2880676160
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -124,6 +132,8 @@ stdenv.mkDerivation rec {
->      [
->        perl
->        xz.bin
-> +      autoconf
-> +      automake
+Approved.
 
-Maybe just simplify it like this?  893c8092f912
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

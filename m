@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.11.1 -> 0.11.2
-Date: Fri, 30 May 2025 20:24:27 +0000
-Message-ID: <412338.c2923409314@nixpkgs.nixlore.dev>
-In-Reply-To: <412338@nixpkgs.nixlore.dev>
-References: <412338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: 2.5.7 -> 2.6.0
+Date: Fri, 30 May 2025 20:24:35 +0000
+Message-ID: <412230.r2882436915@nixpkgs.nixlore.dev>
+In-Reply-To: <412230@nixpkgs.nixlore.dev>
+References: <412230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412338#issuecomment-2923409314
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412230#pullrequestreview-2882436915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should we backport?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

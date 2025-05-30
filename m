@@ -1,48 +1,60 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHornProton@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bmc-tools: init at 3.0.4
-Date: Fri, 30 May 2025 17:06:42 +0000
-Message-ID: <412421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bmc-tools: init at 3.0.4
+Date: Fri, 30 May 2025 17:06:43 +0000
+Message-ID: <412421.patch.b96cbfe0e8f8@nixpkgs.nixlore.dev>
+In-Reply-To: <412421@nixpkgs.nixlore.dev>
+References: <412421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412421/commits/b96cbfe0e8f8b23ba156aeb801c9370382444c66
 X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [bmc-tools](https://github.com/ANSSI-FR/bmc-tools/). A RDP Bitmap Cache parser.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bm/bmc-tools/package.nix | 35 +++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/bm/bmc-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412421
-base-commit: 039f90ea4cf2b7f4d55a70a8feb74eb8c8f178d9
+diff --git a/pkgs/by-name/bm/bmc-tools/package.nix b/pkgs/by-name/bm/bmc-tools/package.nix
+new file mode 100644
+index 000000000000..063d5a589c81
+--- /dev/null
++++ b/pkgs/by-name/bm/bmc-tools/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication {
++  pname = "bmc-tools";
++  version = "3.0.4-unstable-2025-01-21";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "ANSSI-FR";
++    repo = "bmc-tools";
++    rev = "94037ce01ceb651a10b04e3275b53face69f9e03";
++    hash = "sha256-4sW/vSPsx+MIpUV1/V7kseTkGJqiDlCo3G1omOxKHJk=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 bmc-tools.py $out/bin/bmc-tools
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "RDP Bitmap Cache parser";
++    homepage = "https://github.com/ANSSI-FR/bmc-tools";
++    license = lib.licenses.cecill21;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ mikehorn ];
++    mainProgram = "bmc-tools";
++  };
++}

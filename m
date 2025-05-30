@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] yaziPlugins.projects: 0-unstable-2025-05-17 -> 0-unstable-2025-05-29
-Date: Fri, 30 May 2025 16:43:35 +0000
-Message-ID: <412410.patch.5d86d170004b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] yaziPlugins.restore: 25.2.7-unstable-2025-04-24 -> 25.5.28-unstable-2025-05-30
+Date: Fri, 30 May 2025 16:43:36 +0000
+Message-ID: <412410.patch.d237bf664f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <412410@nixpkgs.nixlore.dev>
 References: <412410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412410/commits/5d86d170004bda855f780443edc51da5ad7da248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412410/commits/d237bf664f0c4f27721fc1d6c61c56ce3f583a86
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/by-name/ya/yazi/plugins/projects/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/restore/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/projects/default.nix b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
-index 0246c5cb5fc4..9421f0543958 100644
---- a/pkgs/by-name/ya/yazi/plugins/projects/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/projects/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/restore/default.nix b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
+index 47800a8ac54d..f5ed65cfde5b 100644
+--- a/pkgs/by-name/ya/yazi/plugins/restore/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "projects.yazi";
--  version = "0-unstable-2025-05-17";
-+  version = "0-unstable-2025-05-29";
+   pname = "restore.yazi";
+-  version = "25.2.7-unstable-2025-04-24";
++  version = "25.5.28-unstable-2025-05-30";
  
    src = fetchFromGitHub {
-     owner = "MasouShizuka";
-     repo = "projects.yazi";
--    rev = "df44165610faa66f623a3e2085e05085cba23d66";
--    hash = "sha256-XVN605TujmA4f1gCjJRnBBrCjmfoTdtNwhRBEqTBnLM=";
-+    rev = "96af237d2255d5dab5493c020f55561f63c28777";
-+    hash = "sha256-N8XH6adXPk/iU173fXEViv0NPwFZ0WYiyEJGBs4c6ec=";
+     owner = "boydaihungst";
+     repo = "restore.yazi";
+-    rev = "539aad5077dc8b342a580036e416f2b949b6590e";
+-    hash = "sha256-ngwbweKF7pSEpzy1TNzbKz8cFIWaDison5vCiGxkHFk=";
++    rev = "86dff4319ace07da83c235ccab7a14bc0853a03a";
++    hash = "sha256-7hMFTeNghXIf3Db2AtguIzLkWbXYtJNwGkFdymDr35s=";
    };
  
    meta = {

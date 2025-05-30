@@ -1,54 +1,56 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg: add patch for libxi dependencies
-Date: Fri, 30 May 2025 11:51:48 +0000
-Message-ID: <412319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg: add patch for libxi dependencies
+Date: Fri, 30 May 2025 11:51:49 +0000
+Message-ID: <412319.patch.b0bb6e048e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <412319@nixpkgs.nixlore.dev>
+References: <412319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412319/commits/b0bb6e048e1ab819e52161a75ddaad450eee22b6
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/172748
-
-libXi had libXext and libXfixes as propagatedBuildInputs which would add them as includes via `NIX_CFLAGS_COMPILE`
-This worked for most cases but would fail if the env is ever cleared which is what godot does.
-This sets libXext and libXfixes as public requirements of libXi which allows compiling with libXi as a dependency with pkg-config even when the env is cleared.
-
-This is really a patch that should be submitted to upstream libxi but we are one of the only distros who this change affects so I added it as a patch here (I am not on the xorg mailing list either)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/overrides.nix            |  5 ++---
+ pkgs/servers/x11/xorg/xi-public-requires.patch | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/servers/x11/xorg/xi-public-requires.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412319
-base-commit: 01bffe22851c9a425ac6a314d303e168ee8b6367
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7d1a21ad6026..c89dea1050a4 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -467,9 +467,8 @@ self: super:
+       "man"
+       "doc"
+     ];
+-    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
+-      xorg.libXfixes
+-      xorg.libXext
++    patches = [
++      ./xi-public-requires.patch
+     ];
+     configureFlags =
+       lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+diff --git a/pkgs/servers/x11/xorg/xi-public-requires.patch b/pkgs/servers/x11/xorg/xi-public-requires.patch
+new file mode 100644
+index 000000000000..bcfac7e369dc
+--- /dev/null
++++ b/pkgs/servers/x11/xorg/xi-public-requires.patch
+@@ -0,0 +1,14 @@
++diff --git a/xi.pc.in b/xi.pc.in
++index d97db20..e152d92 100644
++--- a/xi.pc.in
+++++ b/xi.pc.in
++@@ -6,7 +6,7 @@ includedir=@includedir@
++ Name: Xi
++ Description: X Input Extension Library
++ Version: @VERSION@
++-Requires: inputproto
++-Requires.private: x11 xext xfixes
+++Requires: inputproto xext xfixes
+++Requires.private: x11
++ Cflags: -I${includedir}
++ Libs: -L${libdir} -lXi

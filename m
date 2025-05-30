@@ -1,22 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: fix symlink
-Date: Fri, 30 May 2025 11:38:26 +0000
-Message-ID: <407382.c2922154663@nixpkgs.nixlore.dev>
-In-Reply-To: <407382@nixpkgs.nixlore.dev>
-References: <407382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: enable tests
+Date: Fri, 30 May 2025 14:13:15 +0000
+Message-ID: <407315.r2881493504@nixpkgs.nixlore.dev>
+In-Reply-To: <407315@nixpkgs.nixlore.dev>
+References: <407315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407382#issuecomment-2922154663
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407315#pullrequestreview-2881493504
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @h7x4 
+Approved.
 
-Yes, I'm using this software and this module.
-Sorry, I didn't express myself clearly.
-what I meant is simple: before, there was a pre-start in the module with `ln -sf`, which meant it would recreate a symbolic link even if it was already present.
-So have fix that with `L+` because is supported and is only for files.
+Great, thanks!
 
-Best Regards
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>

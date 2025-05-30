@@ -1,64 +1,54 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/74] symforce: more dependencies yayyyyy
-Date: Fri, 30 May 2025 06:59:33 +0000
-Message-ID: <412266.patch.c4b8509764b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/74] cpm-cmake: add setup hook enabling CPM_LOCAL_PACKAGES_ONLY
+Date: Fri, 30 May 2025 06:59:34 +0000
+Message-ID: <412266.patch.b3d9f8f7513f@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/c4b8509764b52203f4e84fe26a52d92971cb3c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/b3d9f8f7513f77bd4d392ab25c709938fba426bf
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/symforce/default.nix        | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+CPM.cmake defaults to fetching every CPMAddPackage dependency from the
+network, which never works in the Nix sandbox. Any package that already
+provides the dependency (via a normal nixpkgs package on
+CMAKE_PREFIX_PATH, wired up automatically for buildInputs) should be
+found instead of downloaded; anything CPM can't resolve that way should
+fail the configure step loudly rather than attempt a network fetch.
 
-diff --git a/pkgs/development/python-modules/symforce/default.nix b/pkgs/development/python-modules/symforce/default.nix
-index 770cdd916d8d..9248a809d44d 100644
---- a/pkgs/development/python-modules/symforce/default.nix
-+++ b/pkgs/development/python-modules/symforce/default.nix
-@@ -14,6 +14,8 @@
-   numpy,
-   fmt_9,
-   spdlog,
-+  tl-optional,
-+  metis,
- }:
+Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
+---
+ pkgs/by-name/cp/cpm-cmake/package.nix   | 2 ++
+ pkgs/by-name/cp/cpm-cmake/setup-hook.sh | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cpm-cmake/setup-hook.sh
+
+diff --git a/pkgs/by-name/cp/cpm-cmake/package.nix b/pkgs/by-name/cp/cpm-cmake/package.nix
+index 1b3f036c3643..7b755ee16a86 100644
+--- a/pkgs/by-name/cp/cpm-cmake/package.nix
++++ b/pkgs/by-name/cp/cpm-cmake/package.nix
+@@ -27,6 +27,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   dontConfigure = true;
+   dontBuild = true;
  
- # TODO: This is WIP
-@@ -33,6 +35,16 @@ buildPythonPackage rec {
-     hash = "sha256-mEIszv14bHY/kCafIcXmG1h4sXQXTwVf5HhObDtm/SI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace symforce/opt/CMakeLists.txt \
-+      --replace-fail 'function(add_metis)' \
-+      'function(add_metis)
-+        find_package(METIS REQUIRED)
-+        target_link_libraries(''${TARGET} PRIVATE METIS::METIS)
-+      endfunction()
-+      function(hacky_mchackface)'
-+  '';
++  setupHook = ./setup-hook.sh;
 +
-   patches = [
-     ./latest-cmake.patch
-     ./fix-pythonpath.patch
-@@ -59,9 +71,15 @@ buildPythonPackage rec {
-     numpy
-     fmt
-     spdlog
-+    tl-optional
-+    metis
-   ];
+   installPhase = ''
+     runHook preInstall
  
-   meta = {
-+    description = "Fast symbolic computation, code generation, and nonlinear optimization for robotics";
-+    homepage = "https://github.com/symforce-org/symforce";
-+    changelog = "https://github.com/symforce-org/symforce/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ pandapip1 ];
-   };
- }
+diff --git a/pkgs/by-name/cp/cpm-cmake/setup-hook.sh b/pkgs/by-name/cp/cpm-cmake/setup-hook.sh
+new file mode 100644
+index 000000000000..59fe2662e4c9
+--- /dev/null
++++ b/pkgs/by-name/cp/cpm-cmake/setup-hook.sh
+@@ -0,0 +1,7 @@
++# CPM.cmake defaults to fetching every CPMAddPackage dependency from the
++# network, which never works in the Nix sandbox. Any package that already
++# provides the dependency (via a normal nixpkgs package on CMAKE_PREFIX_PATH,
++# wired up automatically for buildInputs) should be found instead of
++# downloaded; anything CPM can't resolve that way should fail the configure
++# step loudly rather than attempt a network fetch.
++export CPM_LOCAL_PACKAGES_ONLY=1

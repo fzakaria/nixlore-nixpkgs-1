@@ -1,42 +1,45 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librewolf-unwrapped: 139.0-1 -> 139.0.1-1
-Date: Fri, 30 May 2025 13:19:37 +0000
-Message-ID: <412343.patch.606afc277267@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] librewolf-unwrapped: add owners
+Date: Fri, 30 May 2025 13:19:38 +0000
+Message-ID: <412343.patch.fa7b5cc939db@nixpkgs.nixlore.dev>
 In-Reply-To: <412343@nixpkgs.nixlore.dev>
 References: <412343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412343/commits/606afc277267ec9b4b926bec6ca1c8d04fb7c6d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412343/commits/fa7b5cc939db0aae1cf99bb49cea4f0b43d1c910
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/librewolf/source/compare/139.0-1...139.0.1-1
-
-Changelog: https://codeberg.org/librewolf/source/releases/tag/139.0.1-1
+Since the bot does not seem to pick up maintainers for changes to e.g.
+`src.json` and so manual review is needed. This should resolve that.
 ---
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ ci/OWNERS                                                   | 1 +
+ pkgs/applications/networking/browsers/librewolf/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 91f4e6e1e690..7c53666455cd 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "139.0-1",
-+  "packageVersion": "139.0.1-1",
-   "source": {
--    "rev": "139.0-1",
--    "hash": "sha256-dhi9hUgEoOFQj7IixFKz1J81zo43h4MkAMpr2OIgass="
-+    "rev": "139.0.1-1",
-+    "hash": "sha256-3qMMu33y4MCPSUsFCMNd7CDEJjZJsfLdjPSFRC/obQg="
-   },
-   "firefox": {
--    "version": "139.0",
--    "hash": "sha512-hKK0fy/3GqwiandKsKyauNmhb1YgoG96u2ZIcyIJ0CKu81qdSHPpHr1npPxJT8I4Uk4lw4+tgEbbJq/aBub5cA=="
-+    "version": "139.0.1",
-+    "hash": "sha512-eK4Q/BSQDrEnO3/3mKFZUE9oFmw5sfEu+eoEJD3rx4RywkSZ2gFkFZD+tdKyhHUTHS7JTW8o/U8vZEpyH39Aug=="
-   }
- }
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 716dfd2df5b7..4706aa7cdd28 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -230,6 +230,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /nixos/tests/snapcast.nix @mweinelt
+ 
+ # Browsers
++/pkgs/applications/networking/browsers/librewolf @squalus @DominicWrege @fpletz @LordGrimmauld
+ /pkgs/applications/networking/browsers/firefox @mweinelt
+ /pkgs/applications/networking/browsers/chromium @emilylange @networkException
+ /nixos/tests/chromium.nix @emilylange @networkException
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+index 047af6d1bb6a..0afe9f91657a 100644
+--- a/pkgs/applications/networking/browsers/librewolf/default.nix
++++ b/pkgs/applications/networking/browsers/librewolf/default.nix
+@@ -29,6 +29,7 @@ in
+     description = "Fork of Firefox, focused on privacy, security and freedom";
+     homepage = "https://librewolf.net/";
+     maintainers = with lib.maintainers; [
++      # Also update ci/OWNERS entry when changing maintainers
+       squalus
+       dwrege
+       fpletz

@@ -1,31 +1,24 @@
-From: "Ophestra" <contrib@gensokyo.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amf-headers: fix hash
-Date: Fri, 30 May 2025 09:14:49 +0000
-Message-ID: <412287.patch.4ab03b70bd4a@nixpkgs.nixlore.dev>
-In-Reply-To: <412287@nixpkgs.nixlore.dev>
-References: <412287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-128-unwrapped: 128.10.1esr -> 128.11.0esr
+Date: Fri, 30 May 2025 09:14:57 +0000
+Message-ID: <412256.c2921741597@nixpkgs.nixlore.dev>
+In-Reply-To: <412256@nixpkgs.nixlore.dev>
+References: <412256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412287/commits/4ab03b70bd4a319677e64cf9a6fb279a2002ae25
-X-GitHub-Login: ophestra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412256#issuecomment-2921741597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amf-headers/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/am/amf-headers/package.nix b/pkgs/by-name/am/amf-headers/package.nix
-index 45ed5afaaedb..8be4e1a66cce 100644
---- a/pkgs/by-name/am/amf-headers/package.nix
-+++ b/pkgs/by-name/am/amf-headers/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     owner = "GPUOpen-LibrariesAndSDKs";
-     repo = "AMF";
-     rev = "v${version}";
--    sha256 = "sha256-u6gvdc1acemd01TO5EbuF3H7HkEJX4GUx73xCo71yPY=";
-+    sha256 = "sha256-0PgWEq+329/EhI0/CgPsCkJ4CiTsFe56w2O+AcjVUdc=";
-   };
- 
-   installPhase = ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-412256-to-release-24.11 origin/release-24.11
+cd .worktree/backport-412256-to-release-24.11
+git switch --create backport-412256-to-release-24.11
+git cherry-pick -x 5cac806da667f87cb00f334e080bf8eb353af877
+```

@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.9.3 -> 1.9.4
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.11.1 -> 0.11.2
 Date: Fri, 30 May 2025 20:26:25 +0000
-Message-ID: <412217.merged.1748636785@nixpkgs.nixlore.dev>
-In-Reply-To: <412217@nixpkgs.nixlore.dev>
-References: <412217@nixpkgs.nixlore.dev>
+Message-ID: <412338.c2923412974@nixpkgs.nixlore.dev>
+In-Reply-To: <412338@nixpkgs.nixlore.dev>
+References: <412338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412217
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412338#issuecomment-2923412974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3989aa48f40b8f6f9c4f56e7217315abc645d50.
+Successfully created backport PR for `release-25.05`:
+- #412463

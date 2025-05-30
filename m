@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
-Date: Fri, 30 May 2025 21:21:21 +0000
-Message-ID: <412102.c2923525501@nixpkgs.nixlore.dev>
-In-Reply-To: <412102@nixpkgs.nixlore.dev>
-References: <412102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge{,-unwrapped,Plugins}: move to by-name
+Date: Fri, 30 May 2025 21:24:20 +0000
+Message-ID: <412282.r2882588032@nixpkgs.nixlore.dev>
+In-Reply-To: <412282@nixpkgs.nixlore.dev>
+References: <412282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412102#issuecomment-2923525501
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412282#pullrequestreview-2882588032
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess we need to consider _why_ the docs has its own CI job, beyond the usual eval + build jobs that run for _other_ packages piked up by the eval "comparison" artifact.
+Approved.
 
-This makes a lot of sense to me. If this triggers a rebuild, the rebuild needs to be tested, just like every other package. We'll need to confirm that it actually does, though. I can't see anything in the package file or the way it is referenced in all-packages, that suggests otherwise, so that seems to be OK.
+Nothing to say, the small cleanup is welcome!
 
-However, this will not hold for the nixos-manual, which I'll want to deal with in a similar way. But afaict, the nixos manual doesn't have a nixpkgs top-level attribute, so won't show as a rebuild (?).
-
-> Is it to prevent breakage to the core of the docs? Or is it primarily to ensure _content_ changes are valid?
-
-And yes, I think we run a test for the docs to ensure that content changes are valid. One thing that always fails for me is the redirects stuff. So it's good to have early feedback for that, not when somebody ultimately decides to run nixpkgs-review.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

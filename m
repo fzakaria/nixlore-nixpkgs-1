@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vntsuyo" <vntsuyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.tornado: 6.4.2 -> 6.5.1
-Date: Fri, 30 May 2025 09:17:50 +0000
-Message-ID: <407877.c2921749973@nixpkgs.nixlore.dev>
-In-Reply-To: <407877@nixpkgs.nixlore.dev>
-References: <407877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixivfe: init at 3.0.1
+Date: Fri, 30 May 2025 10:14:55 +0000
+Message-ID: <407928.c2921914206@nixpkgs.nixlore.dev>
+In-Reply-To: <407928@nixpkgs.nixlore.dev>
+References: <407928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407877#issuecomment-2921749973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407928#issuecomment-2921914206
+X-GitHub-Login: vntsuyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #412290
+I think that new packages need to be tested locally before they can get merged?
+This package requires some configuration to run though, tell me if help is needed for the tests.

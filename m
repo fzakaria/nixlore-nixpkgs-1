@@ -1,15 +1,15 @@
 From: "leonardrua" <leonardrua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_apx-gui:_Failed_to_execute_child_process_=E2=80=9Capx?= =?utf-8?q?=E2=80=9D:_Failed_to_execve:_No_such_file_or_directory_(1)?=
-Date: Fri, 30 May 2025 11:39:28 +0000
-Message-ID: <412294.c2922157325@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 11:39:47 +0000
+Message-ID: <412294.c2922158165@nixpkgs.nixlore.dev>
 In-Reply-To: <412294@nixpkgs.nixlore.dev>
 References: <412294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412294#issuecomment-2922157325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412294#issuecomment-2922158165
 X-GitHub-Login: leonardrua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apt
+the stack is from a yaml file

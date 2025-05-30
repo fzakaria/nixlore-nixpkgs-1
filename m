@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] ci/check-cherry-picks: add staging-next as pickable branches
-Date: Fri, 30 May 2025 11:16:37 +0000
-Message-ID: <412313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/check-cherry-picks: add staging as pickable branch again
+Date: Fri, 30 May 2025 11:16:38 +0000
+Message-ID: <412313.patch.f27dd9be81e8@nixpkgs.nixlore.dev>
+In-Reply-To: <412313@nixpkgs.nixlore.dev>
+References: <412313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412313/commits/f27dd9be81e8464f7b119368719ffec0740ac11a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #412306.
+This was accidentally removed in
+ea636d1728f25328511401c4919eec96e7426de0, left-over from debugging.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6847270de2df51637ec2d3b1d382d8cb89163585)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412313
-base-commit: a9ed95436ad0168fbecb5f9a860adba987f04817
+ ci/check-cherry-picks.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
+index 612174925f57..427f28a237ab 100755
+--- a/ci/check-cherry-picks.sh
++++ b/ci/check-cherry-picks.sh
+@@ -11,7 +11,7 @@ fi
+ # Make sure we are inside the nixpkgs repo, even when called from outside
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+ 
+-PICKABLE_BRANCHES="master release-??.?? staging-??.?? haskell-updates python-updates"
++PICKABLE_BRANCHES="master staging release-??.?? staging-??.?? haskell-updates python-updates"
+ problem=0
+ 
+ # Not everyone calls their remote "origin"

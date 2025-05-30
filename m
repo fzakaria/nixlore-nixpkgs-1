@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scom: init at 1.0
-Date: Fri, 30 May 2025 13:34:51 +0000
-Message-ID: <412311.r2881385806@nixpkgs.nixlore.dev>
-In-Reply-To: <412311@nixpkgs.nixlore.dev>
-References: <412311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: enable the GeoClue 2 service without the demo agent
+Date: Fri, 30 May 2025 13:34:56 +0000
+Message-ID: <412260.merged.1748612096@nixpkgs.nixlore.dev>
+In-Reply-To: <412260@nixpkgs.nixlore.dev>
+References: <412260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412311#pullrequestreview-2881385806
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412260
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 22db1bb83f84f71799070a0a29f9253f7cc11dfd.

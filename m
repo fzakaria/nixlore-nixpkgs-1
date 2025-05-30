@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-headers: 1.615.0 -> 1.616.0
-Date: Fri, 30 May 2025 21:49:30 +0000
-Message-ID: <412486.patch.6ae7d9b3c525@nixpkgs.nixlore.dev>
-In-Reply-To: <412486@nixpkgs.nixlore.dev>
-References: <412486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pokemon-colorscripts: init at 2024-10-19-8fab453
+Date: Fri, 30 May 2025 21:49:41 +0000
+Message-ID: <412473.rc2116708333@nixpkgs.nixlore.dev>
+In-Reply-To: <412473.rc2116670110@nixpkgs.nixlore.dev>
+References: <412473@nixpkgs.nixlore.dev> <412473.rc2116670110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412486/commits/6ae7d9b3c525334edd34f7c7d6e81f5f881e23e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412473#discussion_r2116708333
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/directx-headers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/pokemon-colorscripts/package.nix b/pkgs/by-name/po/pokemon-colorscripts/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    substituteInPlace install.sh --replace /usr/local $out
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/opt
+> +    mkdir -p $out/bin
+> +    ./install.sh
+> +  '';
 
-diff --git a/pkgs/by-name/di/directx-headers/package.nix b/pkgs/by-name/di/directx-headers/package.nix
-index 2c8773045ab5..ff4841c868f4 100644
---- a/pkgs/by-name/di/directx-headers/package.nix
-+++ b/pkgs/by-name/di/directx-headers/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "directx-headers";
--  version = "1.615.0";
-+  version = "1.616.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "DirectX-Headers";
-     rev = "v${version}";
--    hash = "sha256-1s/lrvUUOBGVAtfyAG2b/9raQVj2Hcjw9/RtqBO7ENA=";
-+    hash = "sha256-bPFeaNCxECKnecvt9jDIvxiQE6VaT7qD8Tyqm8L3u3M=";
-   };
- 
-   nativeBuildInputs = [
+Whoops! Well can you add the `runHook`?

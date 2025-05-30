@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] yaziPlugins.chmod: 25.2.26-unstable-2025-03-02 -> 25.5.28-unstable-2025-05-28
-Date: Fri, 30 May 2025 16:43:23 +0000
-Message-ID: <412410.patch.c3770951798d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] yaziPlugins.duckdb: 25.4.8-unstable-2025-04-28 -> 25.4.8-unstable-2025-05-29
+Date: Fri, 30 May 2025 16:43:24 +0000
+Message-ID: <412410.patch.8d44a81a02bd@nixpkgs.nixlore.dev>
 In-Reply-To: <412410@nixpkgs.nixlore.dev>
 References: <412410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412410/commits/c3770951798d845c6883476d9d8dcc6f317fe016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412410/commits/8d44a81a02bdc44c603503af5390b8617fe27987
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/by-name/ya/yazi/plugins/chmod/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/duckdb/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/chmod/default.nix b/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
-index 925e7d5cc1c8..2bada46600a8 100644
---- a/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/duckdb/default.nix b/pkgs/by-name/ya/yazi/plugins/duckdb/default.nix
+index a6bf89025d60..e0fbcdc8b6ce 100644
+--- a/pkgs/by-name/ya/yazi/plugins/duckdb/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/duckdb/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "chmod.yazi";
--  version = "25.2.26-unstable-2025-03-02";
-+  version = "25.5.28-unstable-2025-05-28";
+   pname = "duckdb.yazi";
+-  version = "25.4.8-unstable-2025-04-28";
++  version = "25.4.8-unstable-2025-05-29";
  
    src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "b44c245500b34e713732a9130bf436b13b4777e9";
--    hash = "sha256-nZ8yfnKvNLM5aA+mmQ3PkfM5lwSKwWnkQewcg9GwseI=";
-+    rev = "d642bfb0822eb0c3c5c891ab0f4b6f897a2083cb";
-+    hash = "sha256-WF2b9t0VPGNP3QXgr/GMDFcSh5bsXC7KKd2ICL4WDHo=";
+     owner = "wylie102";
+     repo = "duckdb.yazi";
+-    rev = "02f902dfaf22f20c121da49bfcf5500f4fb11d7d";
+-    hash = "sha256-fESxJDU7befG2aDxm79M9Eq71RH1UwA4hi0OgK9vPbM=";
++    rev = "3f8c8633d4b02d3099cddf9e892ca5469694ba22";
++    hash = "sha256-XQM459V3HbPgXKgd9LnAIKRQOAaJPdZA/Tp91TSGHqY=";
    };
  
    meta = {

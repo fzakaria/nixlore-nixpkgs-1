@@ -1,10 +1,12 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: use the default PostgreSQL version when the service is not enabled
-Date: Fri, 30 May 2025 16:15:13 +0000
-Message-ID: <412399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: use the default PostgreSQL version when the service is not enabled
+Date: Fri, 30 May 2025 16:15:14 +0000
+Message-ID: <412399.patch.299a832d82c3@nixpkgs.nixlore.dev>
+In-Reply-To: <412399@nixpkgs.nixlore.dev>
+References: <412399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412399/commits/299a832d82c39e362858bda1c918972a956d6986
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Prior to this change, the GitLab module was at the same time:
 
-- hardcoding the PostgreSQL version to 14 when the service is not enabled locally,
+- hardcoding the PostgreSQL version to 14 when the service is not enabled
+  locally,
 - asserting that the PostgreSQL version is >= 16.
 
-This made it impossible to configure a GitLab instance with a non-local PostgreSQL server.
+This made it impossible to configure a GitLab instance with a non-local
+PostgreSQL server.
 
-This change switches the default version to the current default version in nixpkgs. At the time of this change, this means PostgerSQL 17, which fulfills the requirement from GitLab to use PostgeSQL >= 16.
-
-*This should be backported to NixOS 25.05 as well.*
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change switches the default version to the current default version in
+nixpkgs. At the time of this change, this means PostgerSQL 17, which fulfills
+the requirement from GitLab to use PostgeSQL >= 16.
 ---
+ nixos/modules/services/misc/gitlab.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412399
-base-commit: da62d89b919610c8fb12a082879e50a82ee4e5ef
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 09dafdda600a..650b06779112 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -19,10 +19,7 @@ let
+   git = cfg.packages.gitaly.git;
+ 
+   postgresqlPackage =
+-    if config.services.postgresql.enable then
+-      config.services.postgresql.package
+-    else
+-      pkgs.postgresql_14;
++    if config.services.postgresql.enable then config.services.postgresql.package else pkgs.postgresql;
+ 
+   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
+   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";

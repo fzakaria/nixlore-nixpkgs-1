@@ -1,36 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport 25.05] awsebcli: 2.23.3 -> 2.24.1
-Date: Fri, 30 May 2025 21:12:15 +0000
-Message-ID: <412467.c2923509294@nixpkgs.nixlore.dev>
-In-Reply-To: <412467@nixpkgs.nixlore.dev>
-References: <412467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvfb-run: fix and enable strictDeps
+Date: Fri, 30 May 2025 21:13:08 +0000
+Message-ID: <412449.r2882563040@nixpkgs.nixlore.dev>
+In-Reply-To: <412449@nixpkgs.nixlore.dev>
+References: <412449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412467#issuecomment-2923509294
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412449#pullrequestreview-2882563040
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412467`
-Commit: `b354e1cd33538260a0be64093599fcc26fc7670c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- awsebcli
-- awsebcli.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- awsebcli
-- awsebcli.dist
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

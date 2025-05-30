@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "crasm" <crasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postgres service module blocks WAL restoration
-Date: Tue, 29 Apr 2025 14:05:00 +0000
-Message-ID: <346886.c2839062089@nixpkgs.nixlore.dev>
-In-Reply-To: <346886@nixpkgs.nixlore.dev>
-References: <346886@nixpkgs.nixlore.dev>
+Subject: Re: umask from `/etc/login.defs` is not applied
+Date: Fri, 30 May 2025 06:41:22 +0000
+Message-ID: <346922.c2921382557@nixpkgs.nixlore.dev>
+In-Reply-To: <346922@nixpkgs.nixlore.dev>
+References: <346922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346886#issuecomment-2839062089
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346922#issuecomment-2921382557
+X-GitHub-Login: crasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To solve this, I think we should do:
-- https://github.com/NixOS/nixpkgs/pull/400018#issuecomment-2839020540
-- and then implement a "wait until read-write" loop (this can be done with `SELECT pg_is_in_recovery()`)
-
-The timeout concern should be solved that way, because it's a separate unit.
-
-Edit: I'm currently working on a pgBackRest module and the test hits the same issue, so I also have a reproducer.
+Considering it's been the de-facto default, I think the default value of `security.loginDefs.settings.UMASK` should be changed to 022. Then as long as `pam_umask.so` is added to `/etc/pam.d/login`, any explicit setting would be honored (if I'm not mistaken). I can see a umask of 077 being set in the hardened profile, for example.

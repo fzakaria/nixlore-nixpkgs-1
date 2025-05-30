@@ -1,53 +1,30 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] sdl2-compat: don't request tray support from sdl3
-Date: Fri, 30 May 2025 17:27:55 +0000
-Message-ID: <412425.patch.3f9410ebf999@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] sdl3: assert ibusSupport -> dbusSupport
+Date: Fri, 30 May 2025 17:27:56 +0000
+Message-ID: <412425.patch.9539fbd23544@nixpkgs.nixlore.dev>
 In-Reply-To: <412425@nixpkgs.nixlore.dev>
 References: <412425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/3f9410ebf99932d4ded15673960961ae6237b931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425/commits/9539fbd235440b724db22776ad1449fdd7e4ecf9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdl2-compat/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-index 03f76b78e462..20783cab0638 100644
---- a/pkgs/by-name/sd/sdl2-compat/package.nix
-+++ b/pkgs/by-name/sd/sdl2-compat/package.nix
-@@ -21,7 +21,11 @@
-   ffmpeg,
-   qemu,
- }:
--
-+let
-+  # tray support on sdl3 pulls in gtk3, which is quite an expensive dependency.
-+  # sdl2 does not support the tray, so we can just disable that requirement.
-+  sdl3' = sdl3.override { traySupport = false; };
-+in
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 7e2ac8507c83..226490327b5a 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -59,6 +59,7 @@
+ assert lib.assertMsg (
+   waylandSupport -> openglSupport
+ ) "SDL3 requires OpenGL support to enable Wayland";
++assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to enable ibus";
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl2-compat";
-   version = "2.32.56";
-@@ -39,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    sdl3
-+    sdl3'
-     libX11
-   ];
- 
-@@ -57,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "SDL2COMPAT_TESTS" finalAttrs.finalPackage.doCheck)
--    (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ sdl3 ]))
-+    (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ sdl3' ]))
-   ];
- 
-   # skip timing-based tests as those are flaky
+   pname = "sdl3";

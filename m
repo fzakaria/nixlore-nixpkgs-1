@@ -1,80 +1,71 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] python3Packages.diffsims: init at 0.6.1
-Date: Fri, 30 May 2025 21:30:14 +0000
-Message-ID: <412482.patch.1fba13acbe7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] python3Packages.emdfile: init at 0.0.16
+Date: Fri, 30 May 2025 21:30:15 +0000
+Message-ID: <412482.patch.f5c32eb150ce@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/1fba13acbe7d9222c96941541b35f918193f2818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/f5c32eb150cef02048173041e161dba0d98bf052
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/diffsims/default.nix       | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/diffsims/default.nix
+ .../python-modules/emdfile/default.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/emdfile/default.nix
 
-diff --git a/pkgs/development/python-modules/diffsims/default.nix b/pkgs/development/python-modules/diffsims/default.nix
+diff --git a/pkgs/development/python-modules/emdfile/default.nix b/pkgs/development/python-modules/emdfile/default.nix
 new file mode 100644
-index 000000000000..533fa0c43959
+index 000000000000..12a93395ea67
 --- /dev/null
-+++ b/pkgs/development/python-modules/diffsims/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/emdfile/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  pythonOlder,
 +
-+  diffpy-structure,
-+  matplotlib,
-+  numba,
++  hatchling,
++
++  h5py,
 +  numpy,
-+  orix,
-+  psutil,
-+  scipy,
 +  tqdm,
-+  transforms3d,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "diffsims";
-+  version = "0.6.1";
++  pname = "emdfile";
++  version = "0.0.16";
 +
-+  src = fetchFromGitHub {
-+    owner = "pyxem";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-xrhqLVipZbRxk1g/XIvDIb0e/M0RlOYMBBTOh374XVk=";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-9HcEftAMXHHMfuLGUBuK49UR5fcZzOw8OkbjIDhC1u8=";
 +  };
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
 +
-+  dependencies = [
-+    diffpy-structure
-+    matplotlib
-+    numba
-+    numpy
-+    orix
-+    psutil
-+    scipy
-+    tqdm
-+    (transforms3d.overrideAttrs (oldAttrs: {
-+      doCheck = false;
-+      doInstallCheck = false;
-+    })) # Issue with transforms3d package tests, will evaluate if this override is still needed with updates
++  build-system = [
++    hatchling
 +  ];
 +
-+  pythonImportsCheck = [ "diffsims" ];
++  dependencies = [
++    h5py
++    numpy
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "emdfile" ];
 +
 +  meta = with lib; {
-+    description = "An open-source Python library providing utilities for simulating diffraction";
-+    homepage = "https://github.com/pyxem/diffsims";
-+    license = licenses.gpl3Only;
++    description = "An interface for moving data between Python and EMD 1.0 formatted HDF5 files. EMD (Electron Microscopy Dataset) 1.0 is a file specification designed to carry arbitrary data and metadata in tree-like hierarchies.";
++    homepage = "https://github.com/py4dstem/emdfile";
++    license = licenses.mit;
 +    maintainers = with maintainers; [
 +      classic-ally
 +      hcenge
@@ -82,14 +73,15 @@ index 000000000000..533fa0c43959
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0f1d84cd94a3..fe4b440e1fab 100644
+index fe4b440e1fab..0ee9d0581129 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3501,6 +3501,7 @@ self: super: with self; {
+@@ -4484,6 +4484,8 @@ self: super: with self; {
  
-   diffpy-structure = callPackage ../development/python-modules/diffpy-structure { };
+   emcee = callPackage ../development/python-modules/emcee { };
  
-+  diffsims = callPackage ../development/python-modules/diffsims { };
++  emdfile = callPackage ../development/python-modules/emdfile { };
++
+   emoji = callPackage ../development/python-modules/emoji { };
  
-   diffsync = callPackage ../development/python-modules/diffsync { };
- 
+   emojis = callPackage ../development/python-modules/emojis { };

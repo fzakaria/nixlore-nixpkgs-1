@@ -1,32 +1,20 @@
-From: "MikeHorn-git" <123373126+MikeHorn-git@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/by-name/us/usnparser/package.nix
-Date: Fri, 30 May 2025 15:29:32 +0000
-Message-ID: <412378.patch.a1ae7205c736@nixpkgs.nixlore.dev>
-In-Reply-To: <412378@nixpkgs.nixlore.dev>
-References: <412378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rcu: 2025.001s -> 4.0.24
+Date: Fri, 30 May 2025 15:30:03 +0000
+Message-ID: <412379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412378/commits/a1ae7205c7367f32ec71e6d8ad1add5c81e69fa2
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
----
- pkgs/by-name/us/usnparser/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #410770.
 
-diff --git a/pkgs/by-name/us/usnparser/package.nix b/pkgs/by-name/us/usnparser/package.nix
-index f913afa120ca..7c2e2a04c790 100644
---- a/pkgs/by-name/us/usnparser/package.nix
-+++ b/pkgs/by-name/us/usnparser/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "usnparser";
--  version = "4.1.6";
-+  version = "4.1.6-unstable-2021-04-27";
- 
-   src = fetchFromGitHub {
-     owner = "PoorBillionaire";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412379
+base-commit: ad06b96e3bf30030a8b1901e3140fda7a31b53ac

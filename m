@@ -1,32 +1,29 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tor-browser: 14.5.2 -> 14.5.3
-Date: Fri, 30 May 2025 21:00:00 +0000
-Message-ID: <412455.r2882500991@nixpkgs.nixlore.dev>
-In-Reply-To: <412455@nixpkgs.nixlore.dev>
-References: <412455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regrippy: init at 2.0.1
+Date: Fri, 30 May 2025 21:01:53 +0000
+Message-ID: <412366.rc2116634948@nixpkgs.nixlore.dev>
+In-Reply-To: <412366.patch.f76e058136cc@nixpkgs.nixlore.dev>
+References: <412366@nixpkgs.nixlore.dev> <412366.patch.f76e058136cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412455#pullrequestreview-2882500991
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412366#discussion_r2116634948
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/regrippy/package.nix b/pkgs/by-name/re/regrippy/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication {
+> +  pname = "regippy";
 
-Tested some web browsing, video and audio playback.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412455`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tor-browser
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Maybe?
+```suggestion
+  pname = "regrippy";
+```

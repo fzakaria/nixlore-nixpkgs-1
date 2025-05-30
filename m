@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
-Date: Fri, 30 May 2025 16:30:48 +0000
-Message-ID: <408461.rc2116230711@nixpkgs.nixlore.dev>
-In-Reply-To: <408461.rc2115938563@nixpkgs.nixlore.dev>
-References: <408461@nixpkgs.nixlore.dev> <408461.rc2115938563@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 16:31:19 +0000
+Message-ID: <408461.rc2116231504@nixpkgs.nixlore.dev>
+In-Reply-To: <408461.rc2115937395@nixpkgs.nixlore.dev>
+References: <408461@nixpkgs.nixlore.dev> <408461.rc2115937395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2116230711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2116231504
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
 > @@ -0,0 +1,73 @@
 > [...]
-> +    install -Dm644 Binaries/Digits/*.txt -t "$out"/lib/y-cruncher/Binaries/Digits/
-> +    install -Dm644 Custom\ Formulas/*.cfg -t "$out"/lib/y-cruncher/Custom\ Formulas/
+> +    hash = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
+> +  };
 > +
-> +    mkdir -p "$out"/bin/
-> +    echo "#!/bin/bash" > "$out"/bin/y-cruncher
-> +    echo "exec ${placeholder "out"}/lib/y-cruncher/y-cruncher \$@" >> "$out"/bin/y-cruncher
-> +    chmod 755 "$out"/bin/y-cruncher
-> +    patchShebangs "$out"/bin/y-cruncher
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 y-cruncher -t "$out"/lib/y-cruncher/
+> +    find Binaries/ -name "*~*" -printf '"Binaries/%f"\n' | xargs install -Dm755 -t "$out"/lib/y-cruncher/Binaries/
 
-```patch
-diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
-index 5a42536fb441..c0962ca1dd1f 100644
---- a/pkgs/by-name/y-/y-cruncher/package.nix
-+++ b/pkgs/by-name/y-/y-cruncher/package.nix
-@@ -22,10 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     install -Dm644 Custom\ Formulas/*.cfg -t "$out"/lib/y-cruncher/Custom\ Formulas/
- 
-     mkdir -p "$out"/bin/
--    echo "#!/bin/bash" > "$out"/bin/y-cruncher
--    echo "exec ${placeholder "out"}/lib/y-cruncher/y-cruncher \$@" >> "$out"/bin/y-cruncher
--    chmod 755 "$out"/bin/y-cruncher
--    patchShebangs "$out"/bin/y-cruncher
-+    ln -s "$out"/lib/y-cruncher/y-cruncher "$out"/bin/y-cruncher
- 
-     install -Dm644 "Command Lines.txt" -t "$out"/share/doc/y-cruncher/
-     install -Dm644 "Read Me.txt" -t "$out"/share/doc/y-cruncher/
-```
+> `Source/Launcher/Launch_Linux.ipp`
 
-I looked at the other PR for `y-cruncher` linked here and this works better, but there's probably still room for improvement regarding the handling for the blobs under `Binaries/`
+I can't seem to find this file in the source files. Can you create a diff with this implemented? I'm all for not having to hide things in `/lib` as a workaround.

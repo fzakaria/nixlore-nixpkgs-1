@@ -1,48 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.clangd_extensions-nvim: unstable-2025-10-05 -> 0-unstable-2025-01-27
-Date: Fri, 30 May 2025 16:19:04 +0000
-Message-ID: <412402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.clangd_extensions-nvim: unstable-2025-10-05 -> 0-unstable-2025-01-27
+Date: Fri, 30 May 2025 16:19:05 +0000
+Message-ID: <412402.patch.849d9e13df8a@nixpkgs.nixlore.dev>
+In-Reply-To: <412402@nixpkgs.nixlore.dev>
+References: <412402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412402/commits/849d9e13df8a3af5fe3cdbb2df5d71673a30d62a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/p00f/clangd_extensions.nvim/commit/db28f29be928d18cbfb86fbfb9f83f584f658feb
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ .../non-generated/clangd_extensions-nvim/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412402
-base-commit: da62d89b919610c8fb12a082879e50a82ee4e5ef
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
+index 8a7712cd36c9..5f998af8c27e 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
+@@ -6,13 +6,13 @@
+ }:
+ vimUtils.buildVimPlugin {
+   pname = "clangd_extensions.nvim";
+-  version = "unstable-2024-10-05";
++  version = "0-unstable-2025-01-27";
+ 
+   src = fetchFromSourcehut {
+     owner = "~p00f";
+     repo = "clangd_extensions.nvim";
+-    rev = "8f7b72100883e0e34400d9518d40a03f21e4d0a6";
+-    hash = "sha256-N2YPu2Oa5KBkL8GSp9Al+rxhtNgu7YtxtMuy5BIcnOY=";
++    rev = "db28f29be928d18cbfb86fbfb9f83f584f658feb";
++    hash = "sha256-XdA638W0Zb85v5uAUNpvUiiQXGKOM2xykD2ClLk8Qpo=";
+   };
+ 
+   passthru.updateScript = nix-update-script { };

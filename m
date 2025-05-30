@@ -1,15 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/zeronsd: fix acl permissions
-Date: Fri, 30 May 2025 05:53:25 +0000
-Message-ID: <411010.merged.1748584405@nixpkgs.nixlore.dev>
-In-Reply-To: <411010@nixpkgs.nixlore.dev>
-References: <411010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 30 May 2025 11:00:17 +0000
+Message-ID: <410869.r2880985433@nixpkgs.nixlore.dev>
+In-Reply-To: <410869@nixpkgs.nixlore.dev>
+References: <410869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411010
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410869#pullrequestreview-2880985433
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5ea9b9f74349cdb6b4bf123a695bf659ab645c59.
+Approved.
+
+LGTM
+
+Hashes are correct, will merge soon after doing some testing (using `-bin`).
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

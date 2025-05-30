@@ -1,24 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 257.5 -> 257.6
-Date: Fri, 30 May 2025 17:22:24 +0000
-Message-ID: <412147.c2922944704@nixpkgs.nixlore.dev>
-In-Reply-To: <412147@nixpkgs.nixlore.dev>
-References: <412147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] systemd: 257.5 -> 257.6
+Date: Fri, 30 May 2025 17:22:41 +0000
+Message-ID: <412424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412147#issuecomment-2922944704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412424
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `staging-25.05`, triggered by a label in #412147.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.11
-git worktree add -d .worktree/backport-412147-to-staging-24.11 origin/staging-24.11
-cd .worktree/backport-412147-to-staging-24.11
-git switch --create backport-412147-to-staging-24.11
-git cherry-pick -x a68c049d03b830083fba28feac95d02c1e139f47
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412424
+base-commit: f66fd52e9732a8bb5f73ee41f159f40a339c8c9b

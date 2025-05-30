@@ -1,15 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tfsort: init at 0.6.0
-Date: Fri, 30 May 2025 15:02:01 +0000
-Message-ID: <412346.r2881509246@nixpkgs.nixlore.dev>
-In-Reply-To: <412346@nixpkgs.nixlore.dev>
-References: <412346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.11.0 -> 2.12.0
+Date: Fri, 30 May 2025 15:02:31 +0000
+Message-ID: <412365.r2881632487@nixpkgs.nixlore.dev>
+In-Reply-To: <412365@nixpkgs.nixlore.dev>
+References: <412365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412346#pullrequestreview-2881509246
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412365#pullrequestreview-2881632487
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

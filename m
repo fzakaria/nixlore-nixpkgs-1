@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ruff: reuse already built ruff binary
-Date: Fri, 30 May 2025 07:08:28 +0000
-Message-ID: <412112.r2880379449@nixpkgs.nixlore.dev>
-In-Reply-To: <412112@nixpkgs.nixlore.dev>
-References: <412112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.38.2 -> 0.38.3
+Date: Fri, 30 May 2025 07:08:42 +0000
+Message-ID: <412247.c2921432793@nixpkgs.nixlore.dev>
+In-Reply-To: <412247@nixpkgs.nixlore.dev>
+References: <412247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412112#pullrequestreview-2880379449
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412247#issuecomment-2921432793
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

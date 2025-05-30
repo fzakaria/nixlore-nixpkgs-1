@@ -1,16 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 139.0-1 -> 139.0.1-1
-Date: Fri, 30 May 2025 20:37:24 +0000
-Message-ID: <412411.c2923432200@nixpkgs.nixlore.dev>
-In-Reply-To: <412411@nixpkgs.nixlore.dev>
-References: <412411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ants: 2.6.0 -> 2.6.1
+Date: Fri, 30 May 2025 20:37:33 +0000
+Message-ID: <412368.merged.1748637453@nixpkgs.nixlore.dev>
+In-Reply-To: <412368@nixpkgs.nixlore.dev>
+References: <412368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412411#issuecomment-2923432200
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412368
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/17c6e452-0f3f-4b40-b41b-94b15c51d7e7)
-built and runs
+Merged into master as b05e01b91b713e9dc56e9f54d3968e0f02e6dca5.

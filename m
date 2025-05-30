@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] anki: add withAddons
-Date: Fri, 30 May 2025 04:09:08 +0000
-Message-ID: <404045.r2880127212@nixpkgs.nixlore.dev>
-In-Reply-To: <404045@nixpkgs.nixlore.dev>
-References: <404045@nixpkgs.nixlore.dev>
+Subject: Re: dotnetCorePackages: ICU issues in several versions of NixOS
+Date: Fri, 30 May 2025 19:32:12 +0000
+Message-ID: <403945.c2923310016@nixpkgs.nixlore.dev>
+In-Reply-To: <403945@nixpkgs.nixlore.dev>
+References: <403945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#pullrequestreview-2880127212
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403945#issuecomment-2923310016
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM. Thanks for your great work and welcome to Nixpkgs!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+https://discourse.nixos.org/t/nix-channel-forcing-an-update/64940/3

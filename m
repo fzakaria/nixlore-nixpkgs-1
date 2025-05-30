@@ -1,71 +1,103 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] python3Packages.emdfile: init at 0.0.16
-Date: Fri, 30 May 2025 21:30:15 +0000
-Message-ID: <412482.patch.f5c32eb150ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] python3Packages.hyperspy: init at 2.3.0
+Date: Fri, 30 May 2025 21:30:16 +0000
+Message-ID: <412482.patch.09ddb2066ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/f5c32eb150cef02048173041e161dba0d98bf052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/09ddb2066ac335087778d61365c657843957a75a
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/emdfile/default.nix        | 48 +++++++++++++++++++
+ .../python-modules/hyperspy/default.nix       | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/emdfile/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hyperspy/default.nix
 
-diff --git a/pkgs/development/python-modules/emdfile/default.nix b/pkgs/development/python-modules/emdfile/default.nix
+diff --git a/pkgs/development/python-modules/hyperspy/default.nix b/pkgs/development/python-modules/hyperspy/default.nix
 new file mode 100644
-index 000000000000..12a93395ea67
+index 000000000000..079496e4960d
 --- /dev/null
-+++ b/pkgs/development/python-modules/emdfile/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/hyperspy/default.nix
+@@ -0,0 +1,80 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  pythonOlder,
 +
-+  hatchling,
++  setuptools,
++  setuptools-scm,
 +
-+  h5py,
++  cloudpickle,
++  dask,
++  importlib-metadata,
++  jinja2,
++  matplotlib,
++  natsort,
 +  numpy,
++  packaging,
++  pint,
++  prettytable,
++  pyyaml,
++  rosettasciio,
++  scikit-image,
++  scipy,
++  sympy,
 +  tqdm,
++  traits,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "emdfile";
-+  version = "0.0.16";
++  pname = "hyperspy";
++  version = "2.3.0";
 +
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-9HcEftAMXHHMfuLGUBuK49UR5fcZzOw8OkbjIDhC1u8=";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-s2HJu+Wtfhj1rQX0FhfaH0yMqpIecjtNwAEVJETIzUQ=";
 +  };
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
 +
-+  build-system = [
-+    hatchling
++  buildInputs = [
++    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    h5py
++    cloudpickle
++    dask
++    importlib-metadata
++    jinja2
++    matplotlib
++    natsort
 +    numpy
++    packaging
++    pint
++    prettytable
++    pyyaml
++    rosettasciio
++    scikit-image
++    scipy
++    sympy
 +    tqdm
++    traits
 +  ];
 +
-+  pythonImportsCheck = [ "emdfile" ];
++  pythonImportsCheck = [ "hyperspy" ];
 +
 +  meta = with lib; {
-+    description = "An interface for moving data between Python and EMD 1.0 formatted HDF5 files. EMD (Electron Microscopy Dataset) 1.0 is a file specification designed to carry arbitrary data and metadata in tree-like hierarchies.";
-+    homepage = "https://github.com/py4dstem/emdfile";
-+    license = licenses.mit;
++    description = "Open source Python framework for exploring, visualizing and analyzing multi-dimensional data";
++    homepage = "https://hyperspy.org";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [
 +      classic-ally
 +      hcenge
@@ -73,15 +105,15 @@ index 000000000000..12a93395ea67
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe4b440e1fab..0ee9d0581129 100644
+index 0ee9d0581129..f49827b44a45 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4484,6 +4484,8 @@ self: super: with self; {
+@@ -6604,6 +6604,8 @@ self: super: with self; {
  
-   emcee = callPackage ../development/python-modules/emcee { };
+   hyperscan = callPackage ../development/python-modules/hyperscan { };
  
-+  emdfile = callPackage ../development/python-modules/emdfile { };
++  hyperspy = callPackage ../development/python-modules/hyperspy { };
 +
-   emoji = callPackage ../development/python-modules/emoji { };
+   hypothesis = callPackage ../development/python-modules/hypothesis { };
  
-   emojis = callPackage ../development/python-modules/emojis { };
+   hypothesis-auto = callPackage ../development/python-modules/hypothesis-auto { };

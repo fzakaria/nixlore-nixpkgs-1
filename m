@@ -1,86 +1,96 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/74] pyros-genmsg: init at 0.5.8
-Date: Fri, 30 May 2025 07:00:09 +0000
-Message-ID: <412266.patch.ac85c46a811f@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/74] symforce-sym: init at 0.12.0
+Date: Fri, 30 May 2025 07:00:10 +0000
+Message-ID: <412266.patch.fd3b0aeeb48c@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/ac85c46a811f2c300dd3ea62d38bb5051ac40d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/fd3b0aeeb48c6213bac672d8633ec9aa316abc44
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PX4-Autopilot's uORB header generator (Tools/msg/px_generate_uorb_topic_files.py)
-imports genmsg, pinned in its own requirements.txt as "pyros-genmsg" - the
-real upstream ros/genmsg project's own PyPI distribution channel (same
-authors/license/source, just a PyPI-specific setup.py that avoids an extra
-catkin_pkg build dependency).
+python3Packages.symforce's own setup.py declares a local-path dependency on
+gen/python (a pre-generated numerical package checked into the symforce
+monorepo itself, separate from the main symforce package) - package it as
+its own standalone derivation from the same tag instead.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../python-modules/pyros-genmsg/default.nix   | 40 +++++++++++++++++++
+ .../python-modules/symforce-sym/default.nix   | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyros-genmsg/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/symforce-sym/default.nix
 
-diff --git a/pkgs/development/python-modules/pyros-genmsg/default.nix b/pkgs/development/python-modules/pyros-genmsg/default.nix
+diff --git a/pkgs/development/python-modules/symforce-sym/default.nix b/pkgs/development/python-modules/symforce-sym/default.nix
 new file mode 100644
-index 000000000000..c43e71b01b1b
+index 000000000000..50606c333cc9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyros-genmsg/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/symforce-sym/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
-+  empy,
++  setuptools-scm,
++  numpy,
 +  nix-update-script,
 +}:
 +
++# gen/python is symforce's own pre-generated numerical Python package
++# (checked into the symforce-org/symforce monorepo, not built fresh by
++# consumers), declared as a separate "symforce-sym" distribution that the
++# main symforce package depends on - packaged from the exact same pinned
++# tag symforce itself uses, so the two never drift apart.
 +buildPythonPackage rec {
-+  pname = "pyros-genmsg";
-+  version = "0.5.8";
++  pname = "symforce-sym";
++  version = "0.12.0";
 +  pyproject = true;
 +
-+  # Only ever released to PyPI at this version; the GitHub tags of the real
-+  # upstream (ros/genmsg) require catkin_pkg (a much larger ROS buildtool
-+  # dependency chain) just to run its setup.py, whereas this PyPI sdist's
-+  # setup.py reads the same upstream package.xml directly via stdlib xml,
-+  # with no extra build dependency.
-+  src = fetchPypi {
-+    pname = "pyros_genmsg";
-+    inherit version;
-+    hash = "sha256-PBywfZxA+eYIcph+7Jg6rFvbWSDqd5gDA/scRsMI9Hg=";
++  src = fetchFromGitHub {
++    owner = "symforce-org";
++    repo = "symforce";
++    tag = "v${version}";
++    hash = "sha256-mEIszv14bHY/kCafIcXmG1h4sXQXTwVf5HhObDtm/SI=";
 +  };
 +
-+  build-system = [ setuptools ];
++  sourceRoot = "${src.name}/gen/python";
 +
-+  dependencies = [ empy ];
++  # setuptools_scm's `root = "../.."` (relative to this subdirectory) expects
++  # the whole symforce checkout, which we didn't fetch here.
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
-+  pythonImportsCheck = [ "genmsg" ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
++  dependencies = [ numpy ];
++
++  # Bump in lockstep with python3Packages.symforce's own version - both are
++  # built from the same tag.
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Standalone Python library for generating ROS message and service data structures";
-+    homepage = "https://github.com/ros/genmsg";
-+    license = lib.licenses.bsd3;
++    description = "Generated numerical Python package installed by SymForce";
++    homepage = "https://github.com/symforce-org/symforce/tree/main/gen/python";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f7868df7182..e9061a667777 100644
+index e9061a667777..54eab69778c0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16222,6 +16222,8 @@ self: super: with self; {
+@@ -20504,6 +20504,8 @@ self: super: with self; {
  
-   pyroma = callPackage ../development/python-modules/pyroma { };
+   symforce = callPackage ../development/python-modules/symforce { };
  
-+  pyros-genmsg = callPackage ../development/python-modules/pyros-genmsg { };
++  symforce-sym = callPackage ../development/python-modules/symforce-sym { };
 +
-   pyroute2 = callPackage ../development/python-modules/pyroute2 { };
+   sympy = callPackage ../development/python-modules/sympy { };
  
-   pyrsistent = callPackage ../development/python-modules/pyrsistent { };
+   symspellpy = callPackage ../development/python-modules/symspellpy { };

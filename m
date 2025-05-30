@@ -1,15 +1,20 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ly: services cannot find WAYLAND_DISPLAY or related variables after log in
-Date: Fri, 30 May 2025 20:40:39 +0000
-Message-ID: <407700.closed.1748637639@nixpkgs.nixlore.dev>
-In-Reply-To: <407700@nixpkgs.nixlore.dev>
-References: <407700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.25.1 -> 0.26.0, update nixos module and test accordingly
+Date: Fri, 30 May 2025 21:05:54 +0000
+Message-ID: <407644.r2882530711@nixpkgs.nixlore.dev>
+In-Reply-To: <407644@nixpkgs.nixlore.dev>
+References: <407644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407700
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407644#pullrequestreview-2882530711
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+aarch64-linux tests passed locally
+/nix/store/fa7062wyjs3zrhwi9pv8rgjm17dmh29l-vm-test-run-headscale
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

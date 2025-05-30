@@ -1,15 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/jenkins: Introduce javaPackage option; Bump Java version to 21
-Date: Fri, 30 May 2025 22:35:50 +0000
-Message-ID: <412480.c2923661136@nixpkgs.nixlore.dev>
-In-Reply-To: <412480@nixpkgs.nixlore.dev>
-References: <412480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.etc.overlay: build erofs also locally
+Date: Fri, 30 May 2025 22:38:28 +0000
+Message-ID: <412416.r2882819263@nixpkgs.nixlore.dev>
+In-Reply-To: <412416@nixpkgs.nixlore.dev>
+References: <412416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412480#issuecomment-2923661136
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412416#pullrequestreview-2882819263
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test jenkins
+Approved.
+
+I've had the exact same patch applied to my nixpkgs for several months now, so LGTM!
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

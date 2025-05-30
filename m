@@ -1,68 +1,146 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] nixos/libeufin: update BASE_URL
-Date: Fri, 30 May 2025 10:07:32 +0000
-Message-ID: <412297.patch.fd1f2aa72b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] tests/taler: authenticate users with tokens
+Date: Fri, 30 May 2025 10:07:33 +0000
+Message-ID: <412297.patch.a6db9673e7da@nixpkgs.nixlore.dev>
 In-Reply-To: <412297@nixpkgs.nixlore.dev>
 References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/fd1f2aa72b161f8c44bd3e23742aea0516afbc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297/commits/a6db9673e7daf30dc19354df7af5cbd5ffbed656
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which is now required to have a valid protocol.
 ---
- nixos/modules/services/finance/libeufin/common.nix | 3 ++-
- nixos/tests/taler/common/nodes.nix                 | 2 +-
- nixos/tests/taler/common/scripts.nix               | 2 +-
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ nixos/tests/taler/common/scripts.nix | 18 ++++++++++++++++--
+ nixos/tests/taler/tests/basic.nix    | 20 +++++++++++++++-----
+ 2 files changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/finance/libeufin/common.nix b/nixos/modules/services/finance/libeufin/common.nix
-index d5e72b8ad0c5..4e0a6bffe02f 100644
---- a/nixos/modules/services/finance/libeufin/common.nix
-+++ b/nixos/modules/services/finance/libeufin/common.nix
-@@ -35,6 +35,7 @@ libeufinComponent:
-           cfg.settings."libeufin-${libeufinComponent}db-postgres".CONFIG;
- 
-       bankPort = cfg.settings."${if isNexus then "nexus-httpd" else "libeufin-bank"}".PORT;
-+      bankHost = lib.elemAt (lib.splitString "/" cfg.settings.libeufin-bank.BASE_URL) 2;
-     in
-     lib.mkIf cfg.enable {
-       services.libeufin.settings = cfg.settings;
-@@ -82,7 +83,7 @@ libeufinComponent:
-                 args = lib.cli.toGNUCommandLineShell { } {
-                   c = configFile;
-                   inherit (account) username password name;
--                  payto_uri = "payto://x-taler-bank/bank:${toString bankPort}/${account.username}?receiver-name=${account.name}";
-+                  payto_uri = "payto://x-taler-bank/${bankHost}/${account.username}?receiver-name=${account.name}";
-                   exchange = lib.toLower account.username == "exchange";
-                 };
-               in
-diff --git a/nixos/tests/taler/common/nodes.nix b/nixos/tests/taler/common/nodes.nix
-index 3e8b81ed5179..fcfcb6d6648f 100644
---- a/nixos/tests/taler/common/nodes.nix
-+++ b/nixos/tests/taler/common/nodes.nix
-@@ -103,7 +103,7 @@ rec {
-                 # WIRE_TYPE = "iban";
-                 X_TALER_BANK_PAYTO_HOSTNAME = "bank:8082";
-                 # IBAN_PAYTO_BIC = "SANDBOXX";
--                BASE_URL = "bank:8082";
-+                BASE_URL = "http://bank:8082/";
- 
-                 # Allow creating new accounts
-                 ALLOW_REGISTRATION = "yes";
 diff --git a/nixos/tests/taler/common/scripts.nix b/nixos/tests/taler/common/scripts.nix
-index 3860ae229070..98487c76ccf6 100644
+index 98487c76ccf6..c074e9b03c6c 100644
 --- a/nixos/tests/taler/common/scripts.nix
 +++ b/nixos/tests/taler/common/scripts.nix
-@@ -7,7 +7,7 @@
+@@ -68,6 +68,20 @@ in
+               + command
+           )
  
- let
-   cfgNodes = pkgs.callPackage ./nodes.nix { inherit lib; };
--  bankConfig = nodes.bank.config.environment.etc."libeufin/libeufin.conf".source;
-+  bankConfig = nodes.bank.environment.etc."libeufin/libeufin.conf".source;
++      # https://docs.taler.net/core/api-corebank.html#authentication
++      def create_token(machine, username, password):
++          """Create a read-write bank access token for a user"""
++          response = succeed(machine, [
++              "curl -X POST",
++              f"-u {username}:{password}",
++              "-H 'Content-Type: application/json'",
++              """
++              --data '{ "scope": "readwrite" }'
++              """,
++              f"-sSfL 'http://bank:8082/accounts/{username}/token'"
++          ])
++          return json.loads(response)["access_token"]
++
  
-   inherit (cfgNodes) CURRENCY FIAT_CURRENCY;
- in
+       def verify_balance(balanceWanted: str):
+           """Compare Taler CLI wallet balance with expected amount"""
+@@ -84,14 +98,14 @@ in
+               client.succeed(f"echo Withdraw successfully made. New balance: {balanceWanted}")
+ 
+ 
+-      def verify_conversion(regionalWanted: str):
++      def verify_conversion(regionalWanted: str, accessToken: str):
+           """Compare converted Libeufin Nexus funds with expected regional currency"""
+           # Get transaction details
+           response = json.loads(
+               succeed(bank, [
+                   "curl -sSfL",
++                  f"-H 'Authorization: Bearer {accessToken}'",
+                   # TODO: get exchange from config?
+-                  "-u exchange:exchange",
+                   "http://bank:8082/accounts/exchange/transactions"
+               ])
+           )
+diff --git a/nixos/tests/taler/tests/basic.nix b/nixos/tests/taler/tests/basic.nix
+index 3eeb50b04fa9..83c9e90cffe5 100644
+--- a/nixos/tests/taler/tests/basic.nix
++++ b/nixos/tests/taler/tests/basic.nix
+@@ -78,6 +78,9 @@ import ../../make-test-python.nix (
+         exchange.start()
+         exchange.wait_for_open_port(8081)
+ 
++        # Create access token for exchange
++        accessTokenExchange = create_token(exchange, "exchange", "exchange")
++
+ 
+         with subtest("Set up exchange"):
+             exchange.wait_until_succeeds("taler-exchange-offline download sign upload")
+@@ -96,12 +99,14 @@ import ../../make-test-python.nix (
+         merchant.start()
+         merchant.wait_for_open_port(8083)
+ 
++        # Create access token for merchant
++        accessTokenMerchant = create_token(client, "merchant", "merchant")
+ 
+         with subtest("Set up merchant"):
+             # Create default instance (similar to admin)
+             succeed(merchant, [
+                 "curl -X POST",
+-                "-H 'Authorization: Bearer secret-token:super_secret'",
++                f"-H 'Authorization: Bearer {accessTokenMerchant}'",
+                 """
+                 --data '{
+                   "auth": { "method": "external" },
+@@ -150,6 +155,8 @@ import ../../make-test-python.nix (
+ 
+         client.succeed("curl -s http://exchange:8081/")
+ 
++        # Create access token for user
++        accessTokenUser = create_token(client, "${TUSER}", "${TPASS}")
+ 
+         # Make a withdrawal from the CLI wallet
+         with subtest("Make a withdrawal from the CLI wallet"):
+@@ -164,7 +171,7 @@ import ../../make-test-python.nix (
+             withdrawal = json.loads(
+                 succeed(client, [
+                     "curl -X POST",
+-                    "-u ${TUSER}:${TPASS}",
++                    f"-H 'Authorization: Bearer {accessTokenUser}'",
+                     "-H 'Content-Type: application/json'",
+                     f"""--data '{{"amount": "{balanceWanted}"}}'""", # double brackets escapes them
+                     "-sSfL 'http://bank:8082/accounts/${TUSER}/withdrawals'"
+@@ -176,7 +183,7 @@ import ../../make-test-python.nix (
+                 wallet_cli(f"withdraw accept-uri {withdrawal["taler_withdraw_uri"]} --exchange http://exchange:8081/")
+                 succeed(client, [
+                     "curl -X POST",
+-                    "-u ${TUSER}:${TPASS}",
++                    f"-H 'Authorization: Bearer {accessTokenUser}'",
+                     "-H 'Content-Type: application/json'",
+                     f"-sSfL 'http://bank:8082/accounts/${TUSER}/withdrawals/{withdrawal["withdrawal_id"]}/confirm'"
+                 ])
+@@ -231,14 +238,17 @@ import ../../make-test-python.nix (
+             with subtest("Libeufin Nexus currency conversion"):
+                 regionalWanted = "20"
+ 
++                # Create access token
++                accessTokenAdmin = create_token(bank, "${AUSER}", "${APASS}")
++
+                 # Setup Nexus ebics keys
+                 systemd_run(bank, "libeufin-nexus ebics-setup -L debug -c /etc/libeufin/libeufin.conf", "libeufin-nexus")
+ 
+                 # Set currency conversion rates (1:1)
+                 succeed(bank, [
+                     "curl -X POST",
++                    f"-H 'Authorization: Bearer {accessTokenAdmin}'",
+                     "-H 'Content-Type: application/json'",
+-                    "-u ${AUSER}:${APASS}",
+                     """
+                     --data '{
+                       "cashin_ratio": "1",
+@@ -264,7 +274,7 @@ import ../../make-test-python.nix (
+                 systemd_run(bank, f"""libeufin-nexus testing fake-incoming -c ${bankConfig} --amount="${FIAT_CURRENCY}:{regionalWanted}" --subject="{reservePub}" "payto://iban/CH4740123RW4167362694" """, "libeufin-nexus")
+                 wallet_cli("run-until-done")
+ 
+-                verify_conversion(regionalWanted)
++                verify_conversion(regionalWanted, accessTokenExchange)
+       '';
+   }
+ )

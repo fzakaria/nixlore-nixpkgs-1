@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] perl: apply patch for CVE-2025-40909
-Date: Fri, 30 May 2025 11:23:31 +0000
-Message-ID: <412295.c2922106057@nixpkgs.nixlore.dev>
-In-Reply-To: <412295@nixpkgs.nixlore.dev>
-References: <412295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] satty: 0.18.0 -> 0.18.1
+Date: Fri, 30 May 2025 11:25:19 +0000
+Message-ID: <412315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412295#issuecomment-2922106057
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412315
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased after fixing the pickable branches, the cherry-picks job should now pass.
+Bot-based backport to `release-25.05`, triggered by a label in #408687.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412315
+base-commit: 4f992ca40503578342726bebca5ebda5b0a01387

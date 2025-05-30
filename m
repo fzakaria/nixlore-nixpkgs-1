@@ -1,102 +1,103 @@
 From: "Allison Bentley" <allison@bentley.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python3Packages.hyperspy: init at 2.3.0
-Date: Fri, 30 May 2025 21:30:16 +0000
-Message-ID: <412482.patch.09ddb2066ac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python3Packages.pyxem: init at 0.20.0
+Date: Fri, 30 May 2025 21:30:17 +0000
+Message-ID: <412482.patch.97ae8a31b881@nixpkgs.nixlore.dev>
 In-Reply-To: <412482@nixpkgs.nixlore.dev>
 References: <412482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/09ddb2066ac335087778d61365c657843957a75a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412482/commits/97ae8a31b881eb8b7adabbfe7cb18665e5676762
 X-GitHub-Login: hcenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hyperspy/default.nix       | 80 +++++++++++++++++++
+ .../python-modules/pyxem/default.nix          | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/hyperspy/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxem/default.nix
 
-diff --git a/pkgs/development/python-modules/hyperspy/default.nix b/pkgs/development/python-modules/hyperspy/default.nix
+diff --git a/pkgs/development/python-modules/pyxem/default.nix b/pkgs/development/python-modules/pyxem/default.nix
 new file mode 100644
-index 000000000000..079496e4960d
+index 000000000000..90d96e0bf8bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/hyperspy/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/pyxem/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  pythonOlder,
 +
-+  setuptools,
-+  setuptools-scm,
-+
-+  cloudpickle,
 +  dask,
-+  importlib-metadata,
-+  jinja2,
++  diffsims,
++  hyperspy,
++  h5py,
++  lmfit,
 +  matplotlib,
-+  natsort,
++  numba,
 +  numpy,
-+  packaging,
-+  pint,
-+  prettytable,
-+  pyyaml,
-+  rosettasciio,
++  orix,
++  pooch,
++  psutil,
 +  scikit-image,
++  scikit-learn,
++  shapely,
 +  scipy,
-+  sympy,
 +  tqdm,
 +  traits,
++  transforms3d,
++  zarr,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hyperspy";
-+  version = "2.3.0";
-+
-+  pyproject = true;
++  pname = "pyxem";
++  version = "0.20.0";
 +
 +  src = fetchFromGitHub {
 +    owner = pname;
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-s2HJu+Wtfhj1rQX0FhfaH0yMqpIecjtNwAEVJETIzUQ=";
++    hash = "sha256-QslpK528yH+loqtkuxF9jk5e0E3WnMKjLKNjMBMoXwU=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
-+
-+  buildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  disabled = pythonOlder "3.7";
 +
 +  dependencies = [
-+    cloudpickle
 +    dask
-+    importlib-metadata
-+    jinja2
++    diffsims
++    hyperspy
++    h5py
++    lmfit
 +    matplotlib
-+    natsort
++    numba
 +    numpy
-+    packaging
-+    pint
-+    prettytable
-+    pyyaml
-+    rosettasciio
++    orix
++    pooch
++    psutil
 +    scikit-image
++    scikit-learn
++    shapely
 +    scipy
-+    sympy
 +    tqdm
 +    traits
++    (transforms3d.overrideAttrs (oldAttrs: {
++      doCheck = false;
++      doInstallCheck = false;
++    })) # Issue with transforms3d package tests, will evaluate if this override is still needed with updates
++    zarr
 +  ];
 +
-+  pythonImportsCheck = [ "hyperspy" ];
++  preInstallCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  pythonImportsCheck = [ "pyxem" ];
 +
 +  meta = with lib; {
-+    description = "Open source Python framework for exploring, visualizing and analyzing multi-dimensional data";
-+    homepage = "https://hyperspy.org";
++    description = "Python library for multi-dimensional diffraction microscopy";
++    homepage = "https://pyxem.readthedocs.io";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [
 +      classic-ally
@@ -105,15 +106,15 @@ index 000000000000..079496e4960d
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ee9d0581129..f49827b44a45 100644
+index f49827b44a45..2e844bdeff86 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6604,6 +6604,8 @@ self: super: with self; {
+@@ -14704,6 +14704,8 @@ self: super: with self; {
  
-   hyperscan = callPackage ../development/python-modules/hyperscan { };
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
  
-+  hyperspy = callPackage ../development/python-modules/hyperspy { };
++  pyxem = callPackage ../development/python-modules/pyxem { };
 +
-   hypothesis = callPackage ../development/python-modules/hypothesis { };
+   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
  
-   hypothesis-auto = callPackage ../development/python-modules/hypothesis-auto { };
+   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };

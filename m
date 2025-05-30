@@ -1,87 +1,123 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/74] cpm-cmake: fix <NAME>_FOUND not propagating from find_package resolution
-Date: Fri, 30 May 2025 06:59:45 +0000
-Message-ID: <412266.patch.3bead2af21f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/74] metis: add CMake package-config (upstream ships none)
+Date: Fri, 30 May 2025 06:59:46 +0000
+Message-ID: <412266.patch.817d5fe6255c@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/3bead2af21f7d761f0ef85299b8f00c2f2f0cdfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/817d5fe6255ceebdf3bd041a6d51a9990f2c2bb6
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When CPM_USE_LOCAL_PACKAGES/CPM_LOCAL_PACKAGES_ONLY resolves a
-CPMAddPackage call via find_package instead of fetching, it never
-forwarded <name>_FOUND back to the calling scope (only
-_SOURCE_DIR/_BINARY_DIR/_ADDED were forwarded), so projects that check
-<name>_FOUND after CPMAddPackage to distinguish "found on the system"
-from "built by CPM" would see it unset even though CPM did find and
-use the real package.
+Upstream METIS only does a bare install(TARGETS metis ...) with no
+install(EXPORT ...) and no Config.cmake of any kind, so
+find_package(METIS) can't locate it from any consumer. Add a
+hand-written metis-config.cmake/metis-config-version.cmake exporting a
+METIS::METIS imported target, including the -lm link requirement that
+upstream's own programs/CMakeLists.txt relies on callers to supply.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../cp/cpm-cmake/forward-found-variable.patch | 28 +++++++++++++++++++
- pkgs/by-name/cp/cpm-cmake/package.nix         | 13 +++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/cp/cpm-cmake/forward-found-variable.patch
+ .../me/metis/cmake/MetisConfig.cmake.in       | 24 +++++++++++++++
+ .../metis/cmake/MetisConfigVersion.cmake.in   | 10 +++++++
+ pkgs/by-name/me/metis/package.nix             | 29 +++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
+ create mode 100644 pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
 
-diff --git a/pkgs/by-name/cp/cpm-cmake/forward-found-variable.patch b/pkgs/by-name/cp/cpm-cmake/forward-found-variable.patch
+diff --git a/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in b/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
 new file mode 100644
-index 000000000000..315dbcad5b50
+index 000000000000..c264f932d4da
 --- /dev/null
-+++ b/pkgs/by-name/cp/cpm-cmake/forward-found-variable.patch
-@@ -0,0 +1,28 @@
-+diff --git a/cmake/CPM.cmake b/cmake/CPM.cmake
-+index 1111111..2222222 100644
-+--- a/cmake/CPM.cmake
-++++ b/cmake/CPM.cmake
-+@@ -313,6 +313,10 @@
-+     endif()
-+     cpm_message(STATUS "${CPM_INDENT} Using local package ${CPM_ARGS_NAME}@${VERSION}")
-+     CPMRegisterPackage(${CPM_ARGS_NAME} "${VERSION}")
-++    set(${CPM_ARGS_NAME}_FOUND
-++        YES
-++        PARENT_SCOPE
-++    )
-+     set(CPM_PACKAGE_FOUND
-+         YES
-+         PARENT_SCOPE
-+@@ -1041,6 +1045,12 @@
-+ 
-+ # export variables available to the caller to the parent scope expects ${CPM_ARGS_NAME} to be set
-+ macro(cpm_export_variables name)
-++  if(DEFINED ${name}_FOUND)
-++    set(${name}_FOUND
-++        "${${name}_FOUND}"
-++        PARENT_SCOPE
-++    )
-++  endif()
-+   set(${name}_SOURCE_DIR
-+       "${${name}_SOURCE_DIR}"
-+       PARENT_SCOPE
-diff --git a/pkgs/by-name/cp/cpm-cmake/package.nix b/pkgs/by-name/cp/cpm-cmake/package.nix
-index 7b755ee16a86..302435434380 100644
---- a/pkgs/by-name/cp/cpm-cmake/package.nix
-+++ b/pkgs/by-name/cp/cpm-cmake/package.nix
-@@ -19,6 +19,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-ZmGM2UziK3zB4uszfJYhYvJGSDD7aF+F32yi+1ETebU=";
-   };
- 
-+  patches = [
-+    # When CPM_USE_LOCAL_PACKAGES/CPM_LOCAL_PACKAGES_ONLY resolves a
-+    # CPMAddPackage call via find_package instead of fetching, it never
-+    # forwards <name>_FOUND back to the calling scope (only
-+    # _SOURCE_DIR/_BINARY_DIR/_ADDED) - so any project that itself checks
-+    # <name>_FOUND after CPMAddPackage (a common, documented idiom for
-+    # distinguishing "found on the system" from "built by CPM") sees it as
-+    # unset even though CPM did find and use the real package. Confirmed
-+    # against upstream's latest release (v0.43.2); not specific to this
-+    # nixpkgs packaging. TODO: Upstream.
-+    ./forward-found-variable.patch
-+  ];
++++ b/pkgs/by-name/me/metis/cmake/MetisConfig.cmake.in
+@@ -0,0 +1,24 @@
++# METIS does not export any CMake package-config file on its own (its
++# CMakeLists.txt only does a bare `install(TARGETS metis ...)`, with no
++# `install(EXPORT ...)` and no generated/hand-written Config file at all), so
++# this is hand-written here to describe the library/headers this derivation
++# already installs, as an IMPORTED target consumers can `find_package(METIS)`
++# against. The paths below are substituted (by `substitute`, at build time)
++# with this derivation's own install prefix and the actual suffix of the
++# library that was built (shared vs. static), so this isn't relocatable, but
++# it doesn't need to be: it only ever describes this exact build's own
++# outputs.
 +
-   postPatch = ''
-     substituteInPlace cmake/CPM.cmake \
-       --replace-fail "set(CURRENT_CPM_VERSION 1.0.0-development-version)" "set(CURRENT_CPM_VERSION ${finalAttrs.version})"
++if(NOT TARGET METIS::METIS)
++  add_library(METIS::METIS UNKNOWN IMPORTED)
++  set_target_properties(METIS::METIS PROPERTIES
++    IMPORTED_LOCATION "@out@/lib/libmetis@libSuffix@"
++    INTERFACE_INCLUDE_DIRECTORIES "@out@/include"
++    # METIS' own programs/CMakeLists.txt links its executables against
++    # `metis GKlib m`, i.e. libmetis itself relies on its caller to also
++    # supply libm (it doesn't record that dependency on itself, e.g. via its
++    # own DT_NEEDED when built shared), so this exported target needs to
++    # carry that same transitive requirement for consumers to link cleanly.
++    INTERFACE_LINK_LIBRARIES "m"
++  )
++endif()
+diff --git a/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in b/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
+new file mode 100644
+index 000000000000..be882b6ebe26
+--- /dev/null
++++ b/pkgs/by-name/me/metis/cmake/MetisConfigVersion.cmake.in
+@@ -0,0 +1,10 @@
++set(PACKAGE_VERSION "@version@")
++
++if(PACKAGE_VERSION VERSION_LESS PACKAGE_FIND_VERSION)
++  set(PACKAGE_VERSION_COMPATIBLE FALSE)
++else()
++  set(PACKAGE_VERSION_COMPATIBLE TRUE)
++  if(PACKAGE_VERSION STREQUAL PACKAGE_FIND_VERSION)
++    set(PACKAGE_VERSION_EXACT TRUE)
++  endif()
++endif()
+diff --git a/pkgs/by-name/me/metis/package.nix b/pkgs/by-name/me/metis/package.nix
+index eb9896e4f71d..dd301cd6d479 100644
+--- a/pkgs/by-name/me/metis/package.nix
++++ b/pkgs/by-name/me/metis/package.nix
+@@ -12,6 +12,10 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "metis";
+   version = "5.2.1";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++  separateDebugInfo = true;
++
+   src = fetchFromGitHub {
+     owner = "KarypisLab";
+     repo = "METIS";
+@@ -46,6 +50,31 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SHARED" (!stdenv.hostPlatform.isStatic))
+   ];
+ 
++  # Upstream's own CMakeLists.txt never exports a CMake package-config file
++  # (just a bare `install(TARGETS metis ...)`, no `install(EXPORT ...)` and
++  # no Config.cmake of any kind), so `find_package(METIS)` can't find this
++  # package from any consumer. Write one by hand describing the library and
++  # headers this derivation already installs, as a `METIS::METIS` imported
++  # target (the name/case consumers like symforce look for).
++  postInstall =
++    let
++      libSuffix =
++        if !stdenv.hostPlatform.isStatic then
++          stdenv.hostPlatform.extensions.sharedLibrary
++        else
++          stdenv.hostPlatform.extensions.staticLibrary;
++    in
++    ''
++      mkdir -p $out/lib/cmake/metis
++
++      substitute ${./cmake/MetisConfig.cmake.in} $out/lib/cmake/metis/metis-config.cmake \
++        --subst-var out \
++        --subst-var-by libSuffix "${libSuffix}"
++
++      substitute ${./cmake/MetisConfigVersion.cmake.in} $out/lib/cmake/metis/metis-config-version.cmake \
++        --subst-var-by version "${finalAttrs.version}"
++    '';
++
+   meta = {
+     description = "Serial graph partitioning and fill-reducing matrix ordering";
+     homepage = "https://github.com/KarypisLab/METIS";

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 30 May 2025 11:20:10 +0000
-Message-ID: <410869.c2922096301@nixpkgs.nixlore.dev>
-In-Reply-To: <410869@nixpkgs.nixlore.dev>
-References: <410869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chromadb: 0.5.20 -> 0.6.3
+Date: Fri, 30 May 2025 14:13:35 +0000
+Message-ID: <410882.c2922516365@nixpkgs.nixlore.dev>
+In-Reply-To: <410882@nixpkgs.nixlore.dev>
+References: <410882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410869#issuecomment-2922096301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410882#issuecomment-2922516365
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412314
+@GaetanLepage I hope you do not mind the ping, I added you as a reviewer, since you are a maintainer of the vectorcode package, maybe you have an interest to see this PR merged

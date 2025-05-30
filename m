@@ -1,50 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.55.2 -> 0.56.1
-Date: Fri, 30 May 2025 22:48:59 +0000
-Message-ID: <412502.patch.ea722c21ddea@nixpkgs.nixlore.dev>
-In-Reply-To: <412502@nixpkgs.nixlore.dev>
-References: <412502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tart: 2.24.0 -> 2.27.2
+Date: Fri, 30 May 2025 22:49:27 +0000
+Message-ID: <412406.r2882830718@nixpkgs.nixlore.dev>
+In-Reply-To: <412406@nixpkgs.nixlore.dev>
+References: <412406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412502/commits/ea722c21ddea9a1ba2f221d560fc1022aa215ba3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412406#pullrequestreview-2882830718
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/navidrome/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index 39d1396f83bd..67292a0d7738 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -18,23 +18,23 @@
- 
- buildGo124Module rec {
-   pname = "navidrome";
--  version = "0.55.2";
-+  version = "0.56.1";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${version}";
--    hash = "sha256-RJDWpaB0rdrwLSEjwLIZ7ymvYvFSX4/fIT3xFki3278=";
-+    hash = "sha256-Vq8qfBqxF/PVRtYYTsFydnJ7z/IuoNUWRWTLy/RM6xg=";
-   };
- 
--  vendorHash = "sha256-stdYTvYwsu00l5sAW86nBlwnACOfyLbKi7Xn5gdM/7Y=";
-+  vendorHash = "sha256-E7Q3wxUd5JAwERBKD2NZaVyj1kszOxvxeDY0s/fEDfY=";
- 
-   npmRoot = "ui";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
-     sourceRoot = "${src.name}/ui";
--    hash = "sha256-lM8637tcKc9iSPjXJPDZXFCGj7pShOXTC6X2iketg90=";
-+    hash = "sha256-tl6unHz0E0v0ObrfTiE0vZwVSyVFmrLggNM5QsUGsvI=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>

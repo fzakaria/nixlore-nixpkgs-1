@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpredict-unstable: 2.4.0-unstable-2024-09-17 -> 2.2.1-unstable-2024-09-17
-Date: Fri, 30 May 2025 03:56:45 +0000
-Message-ID: <411868.c2921157713@nixpkgs.nixlore.dev>
-In-Reply-To: <411868@nixpkgs.nixlore.dev>
-References: <411868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-22
+Date: Fri, 30 May 2025 04:11:53 +0000
+Message-ID: <411623.c2921173965@nixpkgs.nixlore.dev>
+In-Reply-To: <411623@nixpkgs.nixlore.dev>
+References: <411623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411868#issuecomment-2921157713
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411623#issuecomment-2921173965
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the pings; I'm doing some testing w/ the auto rebase feature I'm adding
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2405

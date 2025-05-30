@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotrue-supabase: 2.173.0 -> 2.174.0
-Date: Fri, 30 May 2025 00:04:53 +0000
-Message-ID: <412203.patch.389f468d118a@nixpkgs.nixlore.dev>
-In-Reply-To: <412203@nixpkgs.nixlore.dev>
-References: <412203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ale-py: 0.11.0 -> 0.11.1
+Date: Fri, 30 May 2025 00:05:00 +0000
+Message-ID: <412185.c2920848981@nixpkgs.nixlore.dev>
+In-Reply-To: <412185@nixpkgs.nixlore.dev>
+References: <412185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412203/commits/389f468d118a95bbf730ab4e45bedc9f3a11633a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412185#issuecomment-2920848981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gotrue/supabase.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
-index e396893e38e4..3174181526aa 100644
---- a/pkgs/tools/security/gotrue/supabase.nix
-+++ b/pkgs/tools/security/gotrue/supabase.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "auth";
--  version = "2.173.0";
-+  version = "2.174.0";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "auth";
-     rev = "v${version}";
--    hash = "sha256-9c7BFcI/eMUVwLhKdyIbM+DXrm9m3WdIaR87ps8aBro=";
-+    hash = "sha256-NgZt3XAUmbP+kJK4tkyRDQXuGYkW+fnH5zoWYvQ+Fl4=";
-   };
- 
--  vendorHash = "sha256-QBQUUFWT3H3L7ajFV8cgi0QREXnm0ReIisD+4ACfLZQ=";
-+  vendorHash = "sha256-AU14lvEQQx9JCb1awSo+h63QY0k2v7QibYP8kidfJ8A=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412185`
+Commit: `541e967d0ed14b7ae2d632dfa71accc98756ee8c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

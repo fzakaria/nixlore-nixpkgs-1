@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetryPlugins.poetry-plugin-lambda-build: init at 2.1.0
-Date: Fri, 30 May 2025 19:39:43 +0000
-Message-ID: <412192.rc2116528321@nixpkgs.nixlore.dev>
-In-Reply-To: <412192.rc2114867951@nixpkgs.nixlore.dev>
-References: <412192@nixpkgs.nixlore.dev> <412192.rc2114867951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Fri, 30 May 2025 19:40:35 +0000
+Message-ID: <412068.rc2116529454@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2116513675@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2116513675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412192#discussion_r2116528321
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2116529454
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-lambda-build.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-lambda-build.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
+> @@ -75,23 +101,27 @@ while read -r new_commit_sha ; do
 > [...]
-> +buildPythonPackage rec {
-> +  pname = "poetry-plugin-lambda-build";
-> +  version = "2.1.0";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "micmurawski";
-> +    repo = pname;
+> -          echo "Difference between $new_commit_sha and original $original_commit_sha may warrant inspection:"
+> +          log success "$original_commit_sha present in branch $picked_branch"
+> +          endgroup
+> +          log warning "Difference between $new_commit_sha and original $original_commit_sha may warrant inspection."
+>  
+> -          $range_diff_common --color
+> +          # First line contains commit SHAs, which we already printed.
+> +          $range_diff_common --color | tail -n +2
 
-https://github.com/NixOS/nixpkgs/issues/277994
+For normal code changes I don't expect that we would hit the limit. However we also have sometimes large lock file changes that may fall into this category.

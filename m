@@ -1,415 +1,480 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/74] qgroundcontrol: rewrite GStreamer discovery patch, drop obsolete gstqml6gl un-vendoring, skip SDK bundling
-Date: Fri, 30 May 2025 06:59:59 +0000
-Message-ID: <412266.patch.70a82b021672@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/74] qgroundcontrol: trim small patches for v5.1.5, drop five no-longer-needed ones
+Date: Fri, 30 May 2025 07:00:00 +0000
+Message-ID: <412266.patch.970764eaf2c1@nixpkgs.nixlore.dev>
 In-Reply-To: <412266@nixpkgs.nixlore.dev>
 References: <412266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/70a82b021672512cec2e76193eb9487e2e35391e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412266/commits/970764eaf2c1bd82453a57c00a9db21612ceabff
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rewrite use-nixpkgs-gstreamer-root.patch for v5.1.5's new cmake/GStreamer/
-subsystem: patches cmake/GStreamer/platform/Linux.cmake's
-_qgc_discover_linux_sdk() to derive paths via pkg_check_modules/
-pkg_get_variable of gstreamer-1.0 instead of FHS-root guessing, since
-nixpkgs splits gstreamer/gst-plugins-*/gst-libav into separate store
-paths with no single root to guess.
+Upstream has independently fixed several of the small forward-compat gaps
+our old patches worked around, so drop them entirely:
+- find-qt-location-private.patch: the top-level find_package(Qt6
+  COMPONENTS ...) list now includes LocationPrivate.
+- missing-unistd-include.patch: getuid() moved into
+  Platform::isRunningAsRoot() (src/Utilities/Platform/Platform.cc), which
+  already guards its own <unistd.h> include.
+- qflags-arg-overload.patch: ADSBVehicle::update() already calls .toInt()
+  on the QFlags value before QString::arg().
+- qbytearray-char-arg-overload.patch: Bootloader::_burnMulti()'s error
+  string already casts the QByteArray-indexed char through quint8/
+  qulonglong before QString::arg().
+- mavlink-control-status-field-rename.patch: Vehicle::_handleControlStatus()
+  already uses controlStatus.gcs_main/_gcsMain throughout, matching the
+  pinned mavlink-c-library-v2's CONTROL_STATUS definition.
 
-gstqml6gl - the vendored Qt6 GL video sink plugin use-nixpkgs-gst-qt6-
-sources.patch and no-static-qml6-plugin.patch dealt with - has been
-removed entirely upstream as of v5.1.5 (gst-plugins-good's own meson
-build already produces the real plugin), so both patches (and the
-prePatch rm -rf that un-vendored it) are dropped.
-
-Also add skip-gstreamer-sdk-install.patch: gstreamer_install_platform_sdk()
-bundles the discovered GStreamer's plugins into the install prefix and
-verifies the bundle is complete, a model built for upstream's own
-self-contained packaging that can't work against nixpkgs' split gst_all_1
-outputs. Guard it behind a new QGC_GST_SKIP_SDK_INSTALL option;
-GST_PLUGIN_SYSTEM_PATH_1_0 already makes every plugin discoverable at
-runtime without copying anything into $out.
+The remaining four still apply but needed rewriting for new paths/content:
+missing-qelapsedtimer-includes.patch (now only 3 of the original 5 files
+still need it), no-appimage-in-install.patch (now patches
+cmake/install/Install.cmake; the AppImage step itself is now cleanly
+conditional on QGC_CREATE_APPIMAGE upstream, so handled via a cmakeFlag
+instead), no-git-info-crash.patch (now patches cmake/modules/Git.cmake,
+guarding its unconditional QGC_APP_VERSION/_STR set()s so a pre-set cache
+variable wins), and libevents-wide-target-system.patch (the callback
+implementation moved to src/MAVLink/LibEvents/MAVLinkEventManager.cc).
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../no-static-qml6-plugin.patch               |  23 ---
- .../skip-gstreamer-sdk-install.patch          |  27 +++
- .../use-nixpkgs-gst-qt6-sources.patch         | 174 ------------------
- .../use-nixpkgs-gstreamer-root.patch          | 117 +++++++++---
- 4 files changed, 115 insertions(+), 226 deletions(-)
- delete mode 100644 pkgs/by-name/qg/qgroundcontrol/no-static-qml6-plugin.patch
- create mode 100644 pkgs/by-name/qg/qgroundcontrol/skip-gstreamer-sdk-install.patch
- delete mode 100644 pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gst-qt6-sources.patch
+ .../find-qt-location-private.patch            |  12 --
+ .../libevents-wide-target-system.patch        |  64 ++++-----
+ .../mavlink-control-status-field-rename.patch |  15 ---
+ .../missing-qelapsedtimer-includes.patch      |  48 ++-----
+ .../missing-unistd-include.patch              |  15 ---
+ .../no-appimage-in-install.patch              |  30 ++---
+ .../qg/qgroundcontrol/no-git-info-crash.patch | 126 ++++--------------
+ .../qbytearray-char-arg-overload.patch        |  13 --
+ .../qgroundcontrol/qflags-arg-overload.patch  |  13 --
+ 9 files changed, 77 insertions(+), 259 deletions(-)
+ delete mode 100644 pkgs/by-name/qg/qgroundcontrol/find-qt-location-private.patch
+ delete mode 100644 pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
+ delete mode 100644 pkgs/by-name/qg/qgroundcontrol/missing-unistd-include.patch
+ delete mode 100644 pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
+ delete mode 100644 pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
 
-diff --git a/pkgs/by-name/qg/qgroundcontrol/no-static-qml6-plugin.patch b/pkgs/by-name/qg/qgroundcontrol/no-static-qml6-plugin.patch
+diff --git a/pkgs/by-name/qg/qgroundcontrol/find-qt-location-private.patch b/pkgs/by-name/qg/qgroundcontrol/find-qt-location-private.patch
 deleted file mode 100644
-index 5843a9202043..000000000000
---- a/pkgs/by-name/qg/qgroundcontrol/no-static-qml6-plugin.patch
+index 75993d5e7be5..000000000000
+--- a/pkgs/by-name/qg/qgroundcontrol/find-qt-location-private.patch
 +++ /dev/null
-@@ -1,23 +0,0 @@
--diff --git a/src/VideoManager/VideoReceiver/GStreamer/GStreamer.cc b/src/VideoManager/VideoReceiver/GStreamer/GStreamer.cc
+@@ -1,12 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
 -index 1111111..2222222 100644
----- a/src/VideoManager/VideoReceiver/GStreamer/GStreamer.cc
--+++ b/src/VideoManager/VideoReceiver/GStreamer/GStreamer.cc
--@@ -42,7 +42,6 @@
-- GST_PLUGIN_STATIC_DECLARE(opengl);
-- GST_PLUGIN_STATIC_DECLARE(openh264);
-- GST_PLUGIN_STATIC_DECLARE(playback);
---GST_PLUGIN_STATIC_DECLARE(qml6);
-- GST_PLUGIN_STATIC_DECLARE(qsv);
-- GST_PLUGIN_STATIC_DECLARE(rtp);
-- GST_PLUGIN_STATIC_DECLARE(rtpmanager);
--@@ -120,10 +119,6 @@
--     #endif
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -190,6 +190,7 @@
+-         Gui
+-         LinguistTools
+-         Location
+-+        LocationPrivate
+-         Multimedia
+-         Network
+-         OpenGL
+diff --git a/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch b/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
+index 7aeb64dc306f..d89bf5a2b28f 100644
+--- a/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
++++ b/pkgs/by-name/qg/qgroundcontrol/libevents-wide-target-system.patch
+@@ -2,38 +2,40 @@ diff --git a/src/MAVLink/LibEvents/EventHandler.h b/src/MAVLink/LibEvents/EventH
+ index 1111111..2222222 100644
+ --- a/src/MAVLink/LibEvents/EventHandler.h
+ +++ b/src/MAVLink/LibEvents/EventHandler.h
+-@@ -21,7 +21,7 @@
+- {
++@@ -23,7 +23,7 @@ class EventHandler : public QObject
+      Q_OBJECT
++
+  public:
+--    using send_request_event_message_f = std::function<void(const mavlink_request_event_t& msg)>;
+-+    using send_request_event_message_f = std::function<void(const mavlink_request_event_t& msg, uint32_t targetSystemId)>;
++-    using send_request_event_message_f = std::function<void(const mavlink_request_event_t &msg)>;
+++    using send_request_event_message_f = std::function<void(const mavlink_request_event_t &msg, uint32_t targetSystemId)>;
+      using handle_event_f = std::function<void(std::unique_ptr<events::parser::ParsedEvent>)>;
+- 
+-     EventHandler(QObject* parent, const QString& profile, handle_event_f handleEventCB,
+-diff --git a/src/Vehicle/Vehicle.cc b/src/Vehicle/Vehicle.cc
++
++     EventHandler(QObject *parent,
++diff --git a/src/MAVLink/LibEvents/MAVLinkEventManager.cc b/src/MAVLink/LibEvents/MAVLinkEventManager.cc
+ index 1111111..2222222 100644
+---- a/src/Vehicle/Vehicle.cc
+-+++ b/src/Vehicle/Vehicle.cc
+-@@ -1230,15 +1230,18 @@
+-     if (eventData == _events.end()) {
+-         // add new component
+- 
+--        auto sendRequestEventMessageCB = [this](const mavlink_request_event_t& msg) {
+-+        auto sendRequestEventMessageCB = [this](const mavlink_request_event_t& msg, uint32_t targetSystemId) {
+-             SharedLinkInterfacePtr sharedLink = vehicleLinkManager()->primaryLink().lock();
+-             if (sharedLink) {
+-                 mavlink_message_t message;
+--                mavlink_msg_request_event_encode_chan(MAVLinkProtocol::instance()->getSystemId(),
+-+                // Use pack_chan (rather than encode_chan, which would just copy the
+-+                // already-narrowed/sentineled msg.target_system back out) so a wide
+-+                // target_system_id still ends up correctly in the extended header.
+-+                mavlink_msg_request_event_pack_chan(MAVLinkProtocol::instance()->getSystemId(),
+-                         MAVLinkProtocol::getComponentId(),
+-                         sharedLink->mavlinkChannel(),
+-                         &message,
+--                        &msg);
+-+                        targetSystemId, msg.target_component, msg.first_sequence, msg.last_sequence);
+-                 sendMessageOnLinkThreadSafe(sharedLink.get(), message);
+-             }
+-         };
++--- a/src/MAVLink/LibEvents/MAVLinkEventManager.cc
+++++ b/src/MAVLink/LibEvents/MAVLinkEventManager.cc
++@@ -85,16 +85,19 @@ EventHandler &MAVLinkEventManager::_eventHandlerForCompId(uint8_t compid)
++     }
++
++     // Send mavlink REQUEST_EVENT on behalf of the protocol state machine.
++-    auto sendRequestEventMessageCB = [this](const mavlink_request_event_t &msg) {
+++    auto sendRequestEventMessageCB = [this](const mavlink_request_event_t &msg, uint32_t targetSystemId) {
++         SharedLinkInterfacePtr sharedLink = _vehicle->vehicleLinkManager()->primaryLink().lock();
++         if (!sharedLink) {
++             return;
++         }
++         mavlink_message_t message;
++-        mavlink_msg_request_event_encode_chan(MAVLinkProtocol::instance()->getSystemId(),
+++        // Use pack_chan (rather than encode_chan, which would just copy the
+++        // already-narrowed/sentineled msg.target_system back out) so a wide
+++        // target_system_id still ends up correctly in the extended header.
+++        mavlink_msg_request_event_pack_chan(MAVLinkProtocol::instance()->getSystemId(),
++                                               MAVLinkProtocol::getComponentId(),
++                                               sharedLink->mavlinkChannel(),
++                                               &message,
++-                                              &msg);
+++                                              targetSystemId, msg.target_component, msg.first_sequence, msg.last_sequence);
++         _vehicle->sendMessageOnLinkThreadSafe(sharedLink.get(), message);
++     };
++
+diff --git a/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch b/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
+deleted file mode 100644
+index c110b2cca1c8..000000000000
+--- a/pkgs/by-name/qg/qgroundcontrol/mavlink-control-status-field-rename.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/Vehicle/Vehicle.cc b/src/Vehicle/Vehicle.cc
+-index 1111111..2222222 100644
+---- a/src/Vehicle/Vehicle.cc
+-+++ b/src/Vehicle/Vehicle.cc
+-@@ -4094,8 +4094,8 @@
+-         updateControlStatusSignals = true;
+-     }
+- 
+--    if (_sysid_in_control != controlStatus.sysid_in_control) {
+--        _sysid_in_control = controlStatus.sysid_in_control;
+-+    if (_sysid_in_control != controlStatus.gcs_main) {
+-+        _sysid_in_control = controlStatus.gcs_main;
+-         updateControlStatusSignals = true;
+-     }
+- 
+diff --git a/pkgs/by-name/qg/qgroundcontrol/missing-qelapsedtimer-includes.patch b/pkgs/by-name/qg/qgroundcontrol/missing-qelapsedtimer-includes.patch
+index df3d1fdd60bd..63a8195b7eea 100644
+--- a/pkgs/by-name/qg/qgroundcontrol/missing-qelapsedtimer-includes.patch
++++ b/pkgs/by-name/qg/qgroundcontrol/missing-qelapsedtimer-includes.patch
+@@ -2,58 +2,34 @@ diff --git a/src/Comms/UDPLink.cc b/src/Comms/UDPLink.cc
+ index 1111111..2222222 100644
+ --- a/src/Comms/UDPLink.cc
+ +++ b/src/Comms/UDPLink.cc
+-@@ -13,6 +13,7 @@
+- #include "QGCLoggingCategory.h"
++@@ -4,6 +4,7 @@
++ #include "QGCNetworkHelper.h"
+  #include "SettingsManager.h"
+- 
++
+ +#include <QtCore/QElapsedTimer>
+  #include <QtCore/QMutexLocker>
+  #include <QtCore/QThread>
+  #include <QtNetwork/QHostInfo>
+-diff --git a/src/VideoManager/VideoReceiver/GStreamer/GstVideoReceiver.cc b/src/VideoManager/VideoReceiver/GStreamer/GstVideoReceiver.cc
+-index 1111111..2222222 100644
+---- a/src/VideoManager/VideoReceiver/GStreamer/GstVideoReceiver.cc
+-+++ b/src/VideoManager/VideoReceiver/GStreamer/GstVideoReceiver.cc
+-@@ -22,6 +22,7 @@
+- #include "QGCLoggingCategory.h"
+- 
+- #include <QtCore/QDateTime>
+-+#include <QtCore/QElapsedTimer>
+- #include <QtCore/QUrl>
+- #include <QtQuick/QQuickItem>
+- 
+ diff --git a/src/Joystick/Joystick.h b/src/Joystick/Joystick.h
+ index 1111111..2222222 100644
+ --- a/src/Joystick/Joystick.h
+ +++ b/src/Joystick/Joystick.h
+-@@ -11,6 +11,7 @@
+- 
+- #include "MAVLinkLib.h"
+- 
++@@ -2,6 +2,7 @@
++
++ #include "QGCMAVLink.h"
++
+ +#include <QtCore/QElapsedTimer>
+- #include <QtCore/QLoggingCategory>
+  #include <QtCore/QObject>
+  #include <QtCore/QThread>
+-diff --git a/src/QtLocationPlugin/QGCTileCacheWorker.h b/src/QtLocationPlugin/QGCTileCacheWorker.h
+-index 1111111..2222222 100644
+---- a/src/QtLocationPlugin/QGCTileCacheWorker.h
+-+++ b/src/QtLocationPlugin/QGCTileCacheWorker.h
+-@@ -18,6 +18,7 @@
+- 
+- #pragma once
+- 
+-+#include <QtCore/QElapsedTimer>
+- #include <QtCore/QLoggingCategory>
+- #include <QtCore/QMutex>
+- #include <QtCore/QQueue>
++ #include <QtCore/QVariantMap>
+ diff --git a/src/Vehicle/Actuators/ActuatorTesting.h b/src/Vehicle/Actuators/ActuatorTesting.h
+ index 1111111..2222222 100644
+ --- a/src/Vehicle/Actuators/ActuatorTesting.h
+ +++ b/src/Vehicle/Actuators/ActuatorTesting.h
+-@@ -13,6 +13,7 @@
+- #include "QmlObjectListModel.h"
+- #include "Vehicle.h"
+- #include "MAVLinkLib.h"
++@@ -7,6 +7,7 @@
++ #include "MAVLinkEnums.h"
++ #include "QGCMAVLinkTypes.h"
++
+ +#include <QtCore/QElapsedTimer>
+  #include <QtCore/QObject>
+  #include <QtCore/QString>
+diff --git a/pkgs/by-name/qg/qgroundcontrol/missing-unistd-include.patch b/pkgs/by-name/qg/qgroundcontrol/missing-unistd-include.patch
+deleted file mode 100644
+index f13c2f9f4450..000000000000
+--- a/pkgs/by-name/qg/qgroundcontrol/missing-unistd-include.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/main.cc b/src/main.cc
+-index 1111111..2222222 100644
+---- a/src/main.cc
+-+++ b/src/main.cc
+-@@ -14,6 +14,10 @@
+-     #include <QtCore/QProcessEnvironment>
 - #endif
 - 
---// #if !defined(GST_PLUGIN_qml6_FOUND) && defined(QGC_GST_STATIC_BUILD)
---    GST_PLUGIN_STATIC_REGISTER(qml6);
---// #endif
---
--     GST_PLUGIN_STATIC_REGISTER(qgc);
-- }
-- 
-diff --git a/pkgs/by-name/qg/qgroundcontrol/skip-gstreamer-sdk-install.patch b/pkgs/by-name/qg/qgroundcontrol/skip-gstreamer-sdk-install.patch
-new file mode 100644
-index 000000000000..994560c45db3
---- /dev/null
-+++ b/pkgs/by-name/qg/qgroundcontrol/skip-gstreamer-sdk-install.patch
-@@ -0,0 +1,27 @@
-+diff --git a/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt b/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt
-+index 1111111..2222222 100644
-+--- a/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt
-++++ b/src/VideoManager/VideoReceiver/GStreamer/CMakeLists.txt
-+@@ -193,4 +193,21 @@
-+         BUILD_RPATH "${GSTREAMER_LIB_PATH}")
-+ endif()
-+ 
-+-gstreamer_install_platform_sdk(${CMAKE_PROJECT_NAME})
-++# This bundles the discovered GStreamer's plugins into the install prefix and
-++# then verifies that bundle is complete enough to run any pipeline - a model
-++# built for upstream's own self-contained AppImage packaging (see
-++# no-appimage-in-install.patch for the same reasoning applied to
-++# cmake/Install.cmake's Qt QML vendoring/AppImage steps). It assumes a single
-++# GSTREAMER_PLUGIN_PATH directory holds every plugin QGC needs; nixpkgs splits
-++# gstreamer/gst-plugins-base/gst-plugins-good/gst-plugins-bad/gst-libav into
-++# separate store paths, so our discovery macro (platform/Linux.cmake) can only
-++# point that variable at gstreamer core's own plugin dir, and this verifier
-++# would then fail the build over plugins (isomp4, playback, rtp, ...) that are
-++# real and loadable at runtime - just from a different buildInput's store
-++# path, found via GST_PLUGIN_SYSTEM_PATH_1_0 (wired up in postInstall via
-++# qtWrapperArgs), not this one directory. Nothing needs to be copied into
-++# $out at all: that env var already makes every plugin in every gst_all_1
-++# buildInput discoverable at runtime.
-++if(NOT QGC_GST_SKIP_SDK_INSTALL)
-++    gstreamer_install_platform_sdk(${CMAKE_PROJECT_NAME})
-++endif()
-diff --git a/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gst-qt6-sources.patch b/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gst-qt6-sources.patch
-deleted file mode 100644
-index da2e6e4b3033..000000000000
---- a/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gst-qt6-sources.patch
-+++ /dev/null
-@@ -1,174 +0,0 @@
--diff --git a/src/VideoManager/VideoReceiver/GStreamer/gstqml6gl/CMakeLists.txt b/src/VideoManager/VideoReceiver/GStreamer/gstqml6gl/CMakeLists.txt
--index 1111111..2222222 100644
----- a/src/VideoManager/VideoReceiver/GStreamer/gstqml6gl/CMakeLists.txt
--+++ b/src/VideoManager/VideoReceiver/GStreamer/gstqml6gl/CMakeLists.txt
--@@ -1,159 +1,10 @@
---qt_add_library(gstqml6gl STATIC)
---
---if(MACOS)
---    # Using FindGStreamer.cmake is currently bypassed on MACOS since it doesn't work
---    # So for now we hack in a simple hardwired setup which does work
---    find_library(GSTREAMER_FRAMEWORK GStreamer)
---    set(GST_PLUGINS_VERSION 1.24.12)
---    set(GSTREAMER_FRAMEWORK_PATH "/Library/Frameworks/GStreamer.framework")
---    if(NOT EXISTS "${GSTREAMER_FRAMEWORK_PATH}")
---        message(FATAL_ERROR "GStreamer.framework not found at ${GSTREAMER_FRAMEWORK_PATH}. Install GStreamer using tools/setup/install-dependencies-osx.sh script")
---    endif()
---    target_link_libraries(gstqml6gl PUBLIC "$<LINK_LIBRARY:FRAMEWORK,${GSTREAMER_FRAMEWORK_PATH}>")
---    target_include_directories(gstqml6gl PUBLIC "${GSTREAMER_FRAMEWORK_PATH}/Headers")
---else()
---    target_link_libraries(gstqml6gl PUBLIC GStreamer::GStreamer)
---endif()
---
---# if(GST_PLUGIN_qml6_FOUND)
---#     # Don't Download & Build if gstreamer1.0-qt6 gstqml6 was found
---#     return()
---# endif()
---
---################################################################################
---
---if(GStreamer_VERSION VERSION_GREATER_EQUAL 1.22)
---    # Use Latest Revisions for each minor version: 1.20.7, 1.22.12, 1.24.12, 1.26.1
---    string(REPLACE "." ";" GST_VERSION_LIST ${GStreamer_VERSION})
---    list(GET GST_VERSION_LIST 0 GST_VERSION_MAJOR)
---    list(GET GST_VERSION_LIST 1 GST_VERSION_MINOR)
---    list(GET GST_VERSION_LIST 2 GST_VERSION_PATCH)
---
---    if(GST_VERSION_MINOR EQUAL 20)
---        set(GST_VERSION_PATCH 7)
---    elseif(GST_VERSION_MINOR EQUAL 22)
---        set(GST_VERSION_PATCH 12)
---    elseif(GST_VERSION_MINOR EQUAL 24)
---        set(GST_VERSION_PATCH 12)
---    elseif(GST_VERSION_MINOR EQUAL 26)
---        set(GST_VERSION_PATCH 1)
---    endif()
---
---    set(GST_PLUGINS_VERSION ${GST_VERSION_MAJOR}.${GST_VERSION_MINOR}.${GST_VERSION_PATCH})
---
---    # URL_HASH https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-${GST_PLUGINS_VERSION}.tar.xz.sha256sum
---    CPMAddPackage(
---        NAME gstreamer_good_plugins
---        VERSION ${GST_PLUGINS_VERSION}
---        # URL https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/${GST_PLUGINS_VERSION}/gstreamer-${GST_PLUGINS_VERSION}.zip?path=subprojects/gst-plugins-good/ext/qt6
---        URL https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-${GST_PLUGINS_VERSION}.tar.xz
---    )
---    set(QGC_GST_QT6_PLUGIN_PATH "${gstreamer_good_plugins_SOURCE_DIR}/ext/qt6")
---else()
---    set(QGC_GST_QT6_PLUGIN_PATH "${CMAKE_CURRENT_SOURCE_DIR}/qt6")
---endif()
---
---################################################################################
---
---file(READ ${QGC_GST_QT6_PLUGIN_PATH}/qt6glitem.h FILE_CONTENTS)
---string(FIND "${FILE_CONTENTS}" "#include <QtQuick/QQuickWindow>" GST_FIX_INCLUDES)
---if(GST_FIX_INCLUDES EQUAL -1)
---    string(REPLACE "#include <QtGui/QOpenGLFunctions>" "#include <QtGui/QOpenGLFunctions>\n#include <QtQuick/QQuickWindow>" FILE_CONTENTS "${FILE_CONTENTS}")
---    file(WRITE ${QGC_GST_QT6_PLUGIN_PATH}/qt6glitem.h "${FILE_CONTENTS}")
---endif()
---
---################################################################################
---
---file(GLOB gstqml6gl_SRCS
---    ${QGC_GST_QT6_PLUGIN_PATH}/*.cc
---    ${QGC_GST_QT6_PLUGIN_PATH}/*.h
---)
---target_sources(gstqml6gl PRIVATE ${gstqml6gl_SRCS})
---
---target_link_libraries(gstqml6gl
---    PRIVATE
---        Qt6::Core
---        Qt6::Gui
---        Qt6::GuiPrivate
---        Qt6::Qml
---        Qt6::Quick
---)
---
---target_include_directories(gstqml6gl PUBLIC ${QGC_GST_QT6_PLUGIN_PATH})
---
---################################################################################
---
---if(EXISTS "${QGC_GST_QT6_PLUGIN_PATH}/resources.qrc")
---    find_package(Qt6 REQUIRED COMPONENTS ShaderTools)
---
---    set(SHADERS
---        "${QGC_GST_QT6_PLUGIN_PATH}/vertex.vert"
---        "${QGC_GST_QT6_PLUGIN_PATH}/YUV_TRIPLANAR.frag"
---        "${QGC_GST_QT6_PLUGIN_PATH}/RGBA.frag"
---    )
---
---    set(OUTPUTS
---        vertex.vert.qsb
---        YUV_TRIPLANAR.frag.qsb
---        RGBA.frag.qsb
---    )
---
---    if(EXISTS "${QGC_GST_QT6_PLUGIN_PATH}/YUV_BIPLANAR.frag")
---        LIST(APPEND SHADERS "${QGC_GST_QT6_PLUGIN_PATH}/YUV_BIPLANAR.frag")
---        LIST(APPEND OUTPUTS "YUV_BIPLANAR.frag.qsb")
---    endif()
---
---    qt6_add_shaders(gstqml6gl "gstqml6gl_shaders"
---        PREFIX "/org/freedesktop/gstreamer/qml6"
---        GLSL "100 es,120,330"
---        OUTPUT_TARGETS gstqml6gl_shaders
---        FILES ${SHADERS}
---        OUTPUTS ${OUTPUTS}
---        BATCHABLE
---    )
---
---    # if(EXISTS "${QGC_GST_QT6_PLUGIN_PATH}/RGBA_gles.frag")
---    #     set(RGBA_SHADER_EXTERNAL "${CMAKE_CURRENT_BINARY_DIR}/.qsb/_RGBA.frag.qsb")
---    #     file(COPY_FILE "${CMAKE_CURRENT_BINARY_DIR}/.qsb/RGBA.frag.qsb" "${RGBA_SHADER_EXTERNAL}")
---    #     qt6_add_shaders(gstqml6gl "gstqml6gl_shaders1"
---    #         PREFIX "/org/freedesktop/gstreamer/qml6"
---    #         OUTPUT_TARGETS gstqml6gl_shaders1
---    #         FILES "${RGBA_SHADER_EXTERNAL}@glsl,100es,${QGC_GST_QT6_PLUGIN_PATH}/RGBA_gles.frag"
---    #         OUTPUTS "RGBA.frag.qsb.external"
---    #     )
---    # endif()
---endif()
---
---################################################################################
---
---if(GStreamer_GlX11_FOUND)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_X11)
---endif()
---
---if(GStreamer_GlEgl_FOUND)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_EGLFS)
---endif()
---
---if(GStreamer_GlWayland_FOUND)
---    find_package(Qt6 COMPONENTS WaylandClient)
---    if(TARGET Qt6::WaylandClient)
---        target_link_libraries(gstqml6gl PUBLIC Qt6::WaylandClient)
---    endif()
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_WAYLAND)
---endif()
---
---if(ANDROID)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_ANDROID)
---elseif(WIN32)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_WIN32)
---elseif(MACOS)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_MAC)
---elseif(IOS)
---    target_compile_definitions(gstqml6gl PRIVATE HAVE_QT_IOS)
---endif()
---
---target_compile_definitions(gstqml6gl
---    PRIVATE
---        HAVE_QT_QPA_HEADER
---        QT_QPA_HEADER=<QtGui/qpa/qplatformnativeinterface.h>
---)
--+# Upstream vendors ext/qt6 from a gst-plugins-good release (or a local copy
--+# of the same sources, removed by our prePatch) and statically links+
--+# registers it as the qml6 GStreamer plugin. We build gst-plugins-good with
--+# Qt6 support instead, which already produces and installs the real
--+# libgstqml6.so; GStreamer's own plugin scanner finds it dynamically via
--+# GST_PLUGIN_SYSTEM_PATH (wired up for every gst_all_1 buildInput) at
--+# runtime, so nothing needs to be compiled here - this target only needs to
--+# exist for `if(TARGET gstqml6gl)` in the parent CMakeLists.txt.
--+qt_add_library(gstqml6gl INTERFACE)
--+target_link_libraries(gstqml6gl INTERFACE GStreamer::GStreamer)
-diff --git a/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gstreamer-root.patch b/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gstreamer-root.patch
-index a257238dc4d9..8f8159329b59 100644
---- a/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gstreamer-root.patch
-+++ b/pkgs/by-name/qg/qgroundcontrol/use-nixpkgs-gstreamer-root.patch
-@@ -1,34 +1,93 @@
--diff --git a/cmake/find-modules/FindGStreamer.cmake b/cmake/find-modules/FindGStreamer.cmake
-+diff --git a/cmake/GStreamer/platform/Linux.cmake b/cmake/GStreamer/platform/Linux.cmake
- index 1111111..2222222 100644
----- a/cmake/find-modules/FindGStreamer.cmake
--+++ b/cmake/find-modules/FindGStreamer.cmake
--@@ -36,9 +36,28 @@
-+--- a/cmake/GStreamer/platform/Linux.cmake
-++++ b/cmake/GStreamer/platform/Linux.cmake
-+@@ -1,59 +1,41 @@
-+ # Linux GStreamer SDK discovery — invoked by Orchestrator.cmake.
-  
-- ################################################################################
-+ macro(_qgc_discover_linux_sdk)
-+-    if(NOT DEFINED GStreamer_ROOT_DIR)
-+-        if(CMAKE_SYSROOT)
-+-            set(GStreamer_ROOT_DIR "${CMAKE_SYSROOT}/usr")
-+-        else()
-+-            set(GStreamer_ROOT_DIR "/usr")
-+-        endif()
-+-    endif()
-+-
-+-    # Candidate multiarch triplets: explicit CMAKE_LIBRARY_ARCHITECTURE first, then
-+-    # any lib/<triplet> that actually contains gstreamer-1.0 (handles musl,
-+-    # arm-linux-gnueabihf, and non-Debian layouts where the triplet is unset).
-+-    set(_gst_linux_triplet_candidates)
-+-    if(CMAKE_LIBRARY_ARCHITECTURE)
-+-        list(APPEND _gst_linux_triplet_candidates "${CMAKE_LIBRARY_ARCHITECTURE}")
-+-    endif()
-+-    list(APPEND _gst_linux_triplet_candidates "${CMAKE_SYSTEM_PROCESSOR}-linux-gnu")
-+-    # musl sysroots use a -linux-musl triplet and often leave CMAKE_LIBRARY_ARCHITECTURE unset.
-+-    list(APPEND _gst_linux_triplet_candidates "${CMAKE_SYSTEM_PROCESSOR}-linux-musl")
-+-    file(GLOB _gst_linux_multiarch_dirs LIST_DIRECTORIES true "${GStreamer_ROOT_DIR}/lib/*-linux-*")
-+-    foreach(_d IN LISTS _gst_linux_multiarch_dirs)
-+-        cmake_path(GET _d FILENAME _d_name)
-+-        list(APPEND _gst_linux_triplet_candidates "${_d_name}")
-+-    endforeach()
-+-    list(REMOVE_DUPLICATES _gst_linux_triplet_candidates)
-++    # Nix (and most distro package managers) installs GStreamer's core,
-++    # gst-plugins-*, gst-libav, etc. each into their own separate prefix, with
-++    # no single /usr-style root containing a unified lib/<triplet>/gstreamer-1.0
-++    # tree - so don't guess at a filesystem root at all. Ask pkg-config (already
-++    # pointed at every installed component via PKG_CONFIG_PATH - that's how the
-++    # per-component pkg_check_modules calls in FindGStreamer.cmake resolve
-++    # gst-plugins-base/good/bad/libav et al. later) where the core module
-++    # itself actually lives, and derive the root/lib/include paths from that.
-++    find_package(PkgConfig REQUIRED QUIET)
-++    pkg_check_modules(_qgc_gst_core_probe REQUIRED QUIET "gstreamer-1.0>=${GStreamer_FIND_VERSION}")
-  
--+# Prefer plain pkg-config discovery - what GStreamer itself ships .pc files
--+# for - over guessing a platform-specific installation root. This is how any
--+# system with GStreamer's pkg-config files already on PKG_CONFIG_PATH (as
--+# nixpkgs, and most Linux package managers, ensure for their dependencies)
--+# actually finds it; the per-platform root-dir guessing below only runs as a
--+# fallback for setups where that isn't the case (e.g. Windows, or the
--+# prebuilt SDKs fetched for Android/iOS).
--+find_package(PkgConfig QUIET)
--+if(PKG_CONFIG_FOUND)
--+    pkg_check_modules(QGC_GSTREAMER_PROBE QUIET gstreamer-1.0>=${GStreamer_FIND_VERSION})
--+endif()
+-+#ifdef Q_OS_LINUX
+-+    #include <unistd.h>
+-+#endif
 -+
-- set(PKG_CONFIG_ARGN)
+- #include "QGCApplication.h"
+- #include "QGCLogging.h"
+- #include "CmdLineOptParser.h"
+diff --git a/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch b/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
+index a44682b9b0e0..423af3182d63 100644
+--- a/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
++++ b/pkgs/by-name/qg/qgroundcontrol/no-appimage-in-install.patch
+@@ -1,27 +1,15 @@
+-diff --git a/cmake/Install.cmake b/cmake/Install.cmake
++diff --git a/cmake/install/Install.cmake b/cmake/install/Install.cmake
+ index 1111111..2222222 100644
+---- a/cmake/Install.cmake
+-+++ b/cmake/Install.cmake
+-@@ -31,7 +31,9 @@
+-     NO_UNSUPPORTED_PLATFORM_ERROR
+-     DEPLOY_USER_QML_MODULES_ON_UNSUPPORTED_PLATFORM
++--- a/cmake/install/Install.cmake
+++++ b/cmake/install/Install.cmake
++@@ -64,7 +64,9 @@ qt_generate_deploy_qml_app_script(
++     ${deploy_exclude_plugins}
+  )
++
+ -install(SCRIPT ${deploy_script})
+ +if(NOT LINUX)
+ +    install(SCRIPT ${deploy_script})
+ +endif()
 - 
---if(WIN32)
--+if(QGC_GSTREAMER_PROBE_FOUND)
-+-    set(_gst_linux_lib "")
-+-    foreach(_triplet IN LISTS _gst_linux_triplet_candidates)
-+-        if(EXISTS "${GStreamer_ROOT_DIR}/lib/${_triplet}/gstreamer-1.0")
-+-            set(_gst_linux_lib "${GStreamer_ROOT_DIR}/lib/${_triplet}")
-+-            break()
-+-        endif()
-+-    endforeach()
-+-    if(NOT _gst_linux_lib)
-+-        if(EXISTS "${GStreamer_ROOT_DIR}/lib64/gstreamer-1.0")
-+-            set(_gst_linux_lib "${GStreamer_ROOT_DIR}/lib64")
-+-        elseif(EXISTS "${GStreamer_ROOT_DIR}/lib/gstreamer-1.0")
-+-            set(_gst_linux_lib "${GStreamer_ROOT_DIR}/lib")
-+-        else()
-+-            message(FATAL_ERROR "Could not locate GStreamer libraries - check installation or set environment/cmake variables")
-+-        endif()
- +    if(NOT DEFINED GStreamer_ROOT_DIR)
--+        set(GStreamer_ROOT_DIR "${QGC_GSTREAMER_PROBE_PREFIX}")
-++        set(GStreamer_ROOT_DIR "${_qgc_gst_core_probe_PREFIX}")
-+     endif()
-+ 
-+     gstreamer_create_layout_target(
-+-        SDK_ROOT "${GStreamer_ROOT_DIR}"
-+-        TYPE     FLAT
-+-        LIB_PATH "${_gst_linux_lib}"
-++        SDK_ROOT     "${GStreamer_ROOT_DIR}"
-++        TYPE         FLAT
-++        LIB_PATH     "${_qgc_gst_core_probe_LIBDIR}"
-++        INCLUDE_PATH "${_qgc_gst_core_probe_INCLUDEDIR}"
-+     )
-+ 
-+-    # Prepend SDK pkgconfig dir so system glib/gobject .pc files remain discoverable.
-+-    gstreamer_apply_pkgconfig_env(
-+-        MODE SYSTEM_AUGMENT
-+-        LIBDIR "${GSTREAMER_LIB_PATH}/pkgconfig"
-+-    )
-++    # Prepend the core .pc file's own directory (not necessarily under
-++    # GSTREAMER_LIB_PATH - e.g. nixpkgs ships .pc files in a separate "dev"
-++    # output from the one holding the real .so's) so it - and any glib/gobject
-++    # .pc files installed alongside it - stays discoverable even if a caller's
-++    # environment later narrows PKG_CONFIG_PATH.
-++    pkg_get_variable(_qgc_gst_core_pcdir gstreamer-1.0 pcfiledir)
-++    if(_qgc_gst_core_pcdir)
-++        gstreamer_apply_pkgconfig_env(
-++            MODE SYSTEM_AUGMENT
-++            LIBDIR "${_qgc_gst_core_pcdir}"
-++        )
- +    endif()
--+    set(GSTREAMER_LIB_PATH "${QGC_GSTREAMER_PROBE_LIBDIR}")
--+    set(GSTREAMER_PLUGIN_PATH "${GSTREAMER_LIB_PATH}/gstreamer-1.0")
--+    set(GSTREAMER_INCLUDE_PATH "${QGC_GSTREAMER_PROBE_INCLUDEDIR}")
--+elseif(WIN32)
--     if(NOT DEFINED GStreamer_ROOT_DIR)
--         if(DEFINED ENV{GSTREAMER_1_0_ROOT_X86_64} AND EXISTS "$ENV{GSTREAMER_1_0_ROOT_X86_64}")
--             set(GStreamer_ROOT_DIR "$ENV{GSTREAMER_1_0_ROOT_X86_64}")
-++    unset(_qgc_gst_core_pcdir)
-+ endmacro()
-+ 
-+ # Zero-copy DMABuf GPU path probe. Sets QGC_GST_HAS_DMABUF; consumed by
+- if(ANDROID)
+-     # get_target_property(QGC_ANDROID_DEPLOY_FILE ${CMAKE_PROJECT_NAME} QT_ANDROID_DEPLOYMENT_SETTINGS_FILE)
+-@@ -60,11 +62,6 @@
+-         FILES ${CMAKE_BINARY_DIR}/metainfo/org.mavlink.qgroundcontrol.metainfo.xml
+-         DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo/
+-     )
+--    install(
+--        FILES ${CMAKE_SOURCE_DIR}/deploy/linux/AppRun
+--        DESTINATION ${CMAKE_BINARY_DIR}
+--    )
+--    install(SCRIPT "${CMAKE_SOURCE_DIR}/cmake/CreateAppImage.cmake")
+- elseif(WIN32)
+-     install(CODE "set(CMAKE_PROJECT_NAME ${CMAKE_PROJECT_NAME})")
+-     install(CODE "set(QGC_ORG_NAME ${QGC_ORG_NAME})")
++ message(STATUS "QGC: Qt deployment script: ${deploy_script}")
++
++ # Strip unused SQL-driver/TIFF plugins whose missing backing libs would abort
+diff --git a/pkgs/by-name/qg/qgroundcontrol/no-git-info-crash.patch b/pkgs/by-name/qg/qgroundcontrol/no-git-info-crash.patch
+index 5021349f7de4..6d810abf7440 100644
+--- a/pkgs/by-name/qg/qgroundcontrol/no-git-info-crash.patch
++++ b/pkgs/by-name/qg/qgroundcontrol/no-git-info-crash.patch
+@@ -1,104 +1,24 @@
+-diff --git a/cmake/Git.cmake b/cmake/Git.cmake
++diff --git a/cmake/modules/Git.cmake b/cmake/modules/Git.cmake
+ index 1111111..2222222 100644
+---- a/cmake/Git.cmake
+-+++ b/cmake/Git.cmake
+-@@ -21,50 +21,66 @@
+- 
+- include(CMakePrintHelpers)
+- 
+--execute_process(
+--    COMMAND ${GIT_EXECUTABLE} rev-parse --abbrev-ref @
+--    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+--    OUTPUT_VARIABLE QGC_GIT_BRANCH
+--    OUTPUT_STRIP_TRAILING_WHITESPACE
+--)
+-+# Building from a source tarball/export rather than a git checkout (no
+-+# .git directory) is a normal case upstream didn't handle: every git
+-+# command below would otherwise fail silently (empty OUTPUT_VARIABLE),
+-+# which then crashes the string(FIND) call just below. Guard each lookup,
+-+# and let any of these be pre-set (e.g. by a packager that already knows
+-+# the version) via a cache variable instead.
+-+if(NOT DEFINED QGC_GIT_BRANCH AND GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+-+    execute_process(
+-+        COMMAND ${GIT_EXECUTABLE} rev-parse --abbrev-ref @
+-+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-+        OUTPUT_VARIABLE QGC_GIT_BRANCH
+-+        OUTPUT_STRIP_TRAILING_WHITESPACE
+-+    )
+-+endif()
+- # cmake_print_variables(QGC_GIT_BRANCH)
+- 
+--execute_process(
+--    COMMAND ${GIT_EXECUTABLE} rev-parse --short @
+--    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+--    OUTPUT_VARIABLE QGC_GIT_HASH
+--    OUTPUT_STRIP_TRAILING_WHITESPACE
+--)
+-+if(NOT DEFINED QGC_GIT_HASH AND GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+-+    execute_process(
+-+        COMMAND ${GIT_EXECUTABLE} rev-parse --short @
+-+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-+        OUTPUT_VARIABLE QGC_GIT_HASH
+-+        OUTPUT_STRIP_TRAILING_WHITESPACE
+-+    )
+-+endif()
+- # cmake_print_variables(QGC_GIT_HASH)
+- 
+--execute_process(
+--    COMMAND ${GIT_EXECUTABLE} describe --always --tags
+--    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+--    OUTPUT_VARIABLE QGC_APP_VERSION_STR
+--    OUTPUT_STRIP_TRAILING_WHITESPACE
+--)
+-+if(NOT DEFINED QGC_APP_VERSION_STR AND GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+-+    execute_process(
+-+        COMMAND ${GIT_EXECUTABLE} describe --always --tags
+-+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-+        OUTPUT_VARIABLE QGC_APP_VERSION_STR
+-+        OUTPUT_STRIP_TRAILING_WHITESPACE
+-+    )
+-+endif()
+- # cmake_print_variables(QGC_APP_VERSION_STR)
+- 
+--execute_process(
+--    COMMAND ${GIT_EXECUTABLE} describe --always --abbrev=0
+--    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+--    OUTPUT_VARIABLE QGC_APP_VERSION
+--    OUTPUT_STRIP_TRAILING_WHITESPACE
+--)
+-+if(NOT DEFINED QGC_APP_VERSION AND GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+-+    execute_process(
+-+        COMMAND ${GIT_EXECUTABLE} describe --always --abbrev=0
+-+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-+        OUTPUT_VARIABLE QGC_APP_VERSION
+-+        OUTPUT_STRIP_TRAILING_WHITESPACE
+-+    )
+-+endif()
+- # cmake_print_variables(QGC_APP_VERSION)
+- 
+--execute_process(
+--    COMMAND ${GIT_EXECUTABLE} log -1 --format=%aI ${QGC_APP_VERSION}
+--    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+--    OUTPUT_VARIABLE QGC_APP_DATE
+--    OUTPUT_STRIP_TRAILING_WHITESPACE
+--)
+-+if(NOT DEFINED QGC_APP_DATE AND GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+-+    execute_process(
+-+        COMMAND ${GIT_EXECUTABLE} log -1 --format=%aI ${QGC_APP_VERSION}
+-+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-+        OUTPUT_VARIABLE QGC_APP_DATE
+-+        OUTPUT_STRIP_TRAILING_WHITESPACE
+-+    )
+-+endif()
+- # cmake_print_variables(QGC_APP_DATE)
+- 
+--string(FIND ${QGC_APP_VERSION} "v" QGC_APP_VERSION_VALID)
+-+string(FIND "${QGC_APP_VERSION}" "v" QGC_APP_VERSION_VALID)
+- if(QGC_APP_VERSION_VALID GREATER -1)
+--    string(REPLACE "v" "" QGC_APP_VERSION ${QGC_APP_VERSION})
+--else()
+-+    string(REPLACE "v" "" QGC_APP_VERSION "${QGC_APP_VERSION}")
+-+elseif(NOT QGC_APP_VERSION)
+-     set(QGC_APP_VERSION "0.0.0")
+- endif()
+- string(REGEX MATCH "([0-9]+)\\.([0-9]+)\\.([0-9]+)" QGC_APP_VERSION_MATCH ${QGC_APP_VERSION})
++--- a/cmake/modules/Git.cmake
+++++ b/cmake/modules/Git.cmake
++@@ -12,8 +12,17 @@
++     set(QGC_GIT_BRANCH "unknown")
++     set(QGC_GIT_HASH "0000000")
++     set(QGC_GIT_DIRTY FALSE)
++-    set(QGC_APP_VERSION_STR "v0.0.0")
++-    set(QGC_APP_VERSION "0.0.0")
+++    # Let a packager-provided cache variable (e.g. our QGC_APP_VERSION/
+++    # QGC_APP_VERSION_STR cmakeFlags) win over this fallback instead of being
+++    # silently shadowed by it: a plain set() here would otherwise shadow the
+++    # cache value with "0.0.0" for the rest of configure, since this file is
+++    # include()d into the top-level scope.
+++    if(NOT DEFINED QGC_APP_VERSION_STR)
+++        set(QGC_APP_VERSION_STR "v0.0.0")
+++    endif()
+++    if(NOT DEFINED QGC_APP_VERSION)
+++        set(QGC_APP_VERSION "0.0.0")
+++    endif()
++     set(QGC_APP_VERSION_MAJOR "0")
++     set(QGC_APP_VERSION_MINOR "0")
++     set(QGC_APP_VERSION_PATCH "0")
+diff --git a/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch b/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
+deleted file mode 100644
+index d875e87a762d..000000000000
+--- a/pkgs/by-name/qg/qgroundcontrol/qbytearray-char-arg-overload.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/Vehicle/VehicleSetup/Bootloader.cc b/src/Vehicle/VehicleSetup/Bootloader.cc
+-index 1111111..2222222 100644
+---- a/src/Vehicle/VehicleSetup/Bootloader.cc
+-+++ b/src/Vehicle/VehicleSetup/Bootloader.cc
+-@@ -651,7 +651,7 @@
+-             
+-             for (int i=0; i<bytesToRead; i++) {
+-                 if ((uint8_t)imageBytes[bytesIndex + i] != readBuf[i]) {
+--                    _errorString = tr("Compare failed: expected(0x%1) actual(0x%2) at address: 0x%3").arg(imageBytes[bytesIndex + i], 2, 16, QLatin1Char('0')).arg(readBuf[i], 2, 16, QLatin1Char('0')).arg(readAddress + i, 8, 16, QLatin1Char('0'));
+-+                    _errorString = tr("Compare failed: expected(0x%1) actual(0x%2) at address: 0x%3").arg((uint8_t)imageBytes[bytesIndex + i], 2, 16, QLatin1Char('0')).arg(readBuf[i], 2, 16, QLatin1Char('0')).arg(readAddress + i, 8, 16, QLatin1Char('0'));
+-                     return false;
+-                 }
+-             }
+diff --git a/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch b/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
+deleted file mode 100644
+index 02de81f8bed0..000000000000
+--- a/pkgs/by-name/qg/qgroundcontrol/qflags-arg-overload.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/ADSB/ADSBVehicle.cc b/src/ADSB/ADSBVehicle.cc
+-index 1111111..2222222 100644
+---- a/src/ADSB/ADSBVehicle.cc
+-+++ b/src/ADSB/ADSBVehicle.cc
+-@@ -36,7 +36,7 @@
+-         return;
+-     }
+- 
+--    qCDebug(ADSBVehicleLog) << "Updating" << QStringLiteral("%1 Flags: %2").arg(vehicleInfo.icaoAddress, 0, 16).arg(vehicleInfo.availableFlags, 0, 2);
+-+    qCDebug(ADSBVehicleLog) << "Updating" << QStringLiteral("%1 Flags: %2").arg(vehicleInfo.icaoAddress, 0, 16).arg(vehicleInfo.availableFlags.toInt(), 0, 2);
+- 
+-     if (vehicleInfo.availableFlags & ADSB::LocationAvailable) {
+-         if (!QGC::fuzzyCompare(vehicleInfo.location.latitude(), coordinate().latitude()) || !QGC::fuzzyCompare(vehicleInfo.location.longitude(), coordinate().longitude())) {

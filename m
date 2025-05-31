@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/restic: refactor for rfc42
-Date: Sat, 31 May 2025 18:54:53 +0000
-Message-ID: <349314.closed.1748717693@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 18:54:54 +0000
+Message-ID: <349314.reopened.1748717694@nixpkgs.nixlore.dev>
 In-Reply-To: <349314@nixpkgs.nixlore.dev>
 References: <349314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

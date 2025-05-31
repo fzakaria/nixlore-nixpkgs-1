@@ -1,15 +1,49 @@
-From: "snrubthinks" <snrubthinks@users.noreply.github.com>
+From: "powwu" <powwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libplacebo: fails to compile shader on vulkan
-Date: Sat, 31 May 2025 05:52:48 +0000
-Message-ID: <412382.c2924409015@nixpkgs.nixlore.dev>
-In-Reply-To: <412382@nixpkgs.nixlore.dev>
-References: <412382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] njq: init at 0.0.3.1
+Date: Sat, 31 May 2025 06:06:29 +0000
+Message-ID: <412433.c2924432242@nixpkgs.nixlore.dev>
+In-Reply-To: <412433@nixpkgs.nixlore.dev>
+References: <412433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2924409015
-X-GitHub-Login: snrubthinks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412433#issuecomment-2924432242
+X-GitHub-Login: powwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting commit 19b0dd56a138b62be1c406ad7031ce8852af40eb worked around the issue for me, so looks to be a regression caused by libplacebo 7.351.0
+## `nixpkgs-review` result for [#412433](https://github.com/NixOS/nixpkgs/pull/412433)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412433`
+
+Logs: https://github.com/powwu/nixpkgs-review-gha/actions/runs/15360790345
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- njq
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- njq
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- njq
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- njq

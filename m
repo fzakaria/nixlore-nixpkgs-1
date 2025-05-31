@@ -1,51 +1,59 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "Puck Meerburg" <puck@puckipedia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lasuite-docs: fix media proxying
-Date: Sat, 31 May 2025 18:05:36 +0000
-Message-ID: <412732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lasuite-docs: fix media proxying
+Date: Sat, 31 May 2025 18:05:37 +0000
+Message-ID: <412732.patch.39fe05dec00a@nixpkgs.nixlore.dev>
+In-Reply-To: <412732@nixpkgs.nixlore.dev>
+References: <412732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412732/commits/39fe05dec00a81a87b5826e0f82421909d9038eb
 X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two issues:
-
-- the `rewrite` rule was incorrect and never functioned properly (`$` before `^`), replaced with `proxyPass` with the proper logic for UNIX domain sockets
-- using the recommended proxy settings on `/media` caused the `Host` header to be passed through from the client's request, which is not what you want for S3-likes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/lasuite-docs.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412732
-base-commit: b94166b8b6c33ebebebef463a244308817cb823a
+diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
+index eb1c44c2e87b..b18ba8a1abf6 100644
+--- a/nixos/modules/services/web-apps/lasuite-docs.nix
++++ b/nixos/modules/services/web-apps/lasuite-docs.nix
+@@ -9,6 +9,7 @@ let
+   inherit (lib)
+     getExe
+     mapAttrs
++    match
+     mkEnableOption
+     mkIf
+     mkPackageOption
+@@ -32,6 +33,8 @@ let
+       toString value
+   ) cfg.settings;
+ 
++  proxySuffix = if match "unix:.*" cfg.bind != null then ":" else "";
++
+   commonServiceConfig = {
+     RuntimeDirectory = "lasuite-docs";
+     StateDirectory = "lasuite-docs";
+@@ -476,10 +479,9 @@ in
+         };
+ 
+         locations."/media-auth" = {
+-          proxyPass = "http://${cfg.bind}";
++          proxyPass = "http://${cfg.bind}${proxySuffix}/api/v1.0/documents/media-auth/";
+           recommendedProxySettings = true;
+           extraConfig = ''
+-            rewrite $/(.*)^ /api/v1.0/documents/$1 break;
+             proxy_set_header X-Original-URL $request_uri;
+             proxy_pass_request_body off;
+             proxy_set_header Content-Length "";
+@@ -489,7 +491,6 @@ in
+ 
+         locations."/media/" = {
+           proxyPass = cfg.s3Url;
+-          recommendedProxySettings = true;
+           extraConfig = ''
+             auth_request /media-auth;
+             auth_request_set $authHeader $upstream_http_authorization;

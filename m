@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: regenerate package set based on current config
-Date: Sat, 31 May 2025 07:44:37 +0000
-Message-ID: <412513.merged.1748677477@nixpkgs.nixlore.dev>
-In-Reply-To: <412513@nixpkgs.nixlore.dev>
-References: <412513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bmc-tools: init at 3.0.4
+Date: Sat, 31 May 2025 07:54:46 +0000
+Message-ID: <412421.rc2117506604@nixpkgs.nixlore.dev>
+In-Reply-To: <412421.patch.50de51ffa70d@nixpkgs.nixlore.dev>
+References: <412421@nixpkgs.nixlore.dev> <412421.patch.50de51ffa70d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412513
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412421#discussion_r2117506604
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4ca7a6141413c8e3d923235893e8d4c5dedba9a.
+> diff --git a/pkgs/by-name/bm/bmc-tools/package.nix b/pkgs/by-name/bm/bmc-tools/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication {
+> +  pname = "bmc-tools";
+> +  version = "3.0.4";
+
+Thanks for your help, why the unstable tag in version ?

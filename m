@@ -1,76 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ldap3: refactor, use git src, run tests
-Date: Sat, 31 May 2025 12:13:48 +0000
-Message-ID: <412654.patch.7c1bb0169914@nixpkgs.nixlore.dev>
-In-Reply-To: <412654@nixpkgs.nixlore.dev>
-References: <412654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filebrowser: add user and group options
+Date: Sat, 31 May 2025 12:14:59 +0000
+Message-ID: <412653.rc2117773593@nixpkgs.nixlore.dev>
+In-Reply-To: <412653.patch.c7ddf0b314ca@nixpkgs.nixlore.dev>
+References: <412653@nixpkgs.nixlore.dev> <412653.patch.c7ddf0b314ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412654/commits/7c1bb016991421a76ef103d27aaa089433bea4be
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412653#discussion_r2117773593
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ldap3/default.nix          | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/filebrowser.nix b/nixos/modules/services/web-apps/filebrowser.nix
+> @@ -117,15 +131,27 @@ in
+> [...]
+> +      filebrowser = {
+> +        inherit (cfg) group;
+> +        isSystemUser = true;
+> +      };
+> +    };
+> +
+> +    users.groups = lib.mkIf (cfg.group == "filebrowser") {
+> +      jellyfin = { };
 
-diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
-index 518f879c916d..92870e2fbc6e 100644
---- a/pkgs/development/python-modules/ldap3/default.nix
-+++ b/pkgs/development/python-modules/ldap3/default.nix
-@@ -1,20 +1,24 @@
- {
-   lib,
--  fetchPypi,
-+  fetchFromGitHub,
-   fetchpatch,
-   buildPythonPackage,
-   dos2unix,
-+  setuptools,
-   pyasn1,
-+  unittestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "ldap3";
-   version = "2.9.1";
--  format = "setuptools";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f3e7fc4718e3f09dda568b57100095e0ce58633bcabbed8667ce3f8fbaa4229f";
-+  src = fetchFromGitHub {
-+    owner = "cannatag";
-+    repo = "ldap3";
-+    tag = "v${version}";
-+    hash = "sha256-B+Sb6zMifkSKfaPYrXML5ugHGanbH5CPKeVdHshe3R4=";
-   };
- 
-   prePatch = ''
-@@ -33,12 +37,20 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ dos2unix ];
- 
--  propagatedBuildInputs = [ pyasn1 ];
-+  build-system = [ setuptools ];
- 
--  doCheck = false; # requires network
-+  dependencies = [ pyasn1 ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  pytestFlagsArray = [ "test/" ];
-+
-+  preCheck = ''
-+    export SERVER=NONE
-+  '';
- 
-   meta = with lib; {
--    homepage = "https://pypi.python.org/pypi/ldap3";
-+    homepage = "https://github.com/cannatag/ldap3";
-     description = "Strictly RFC 4510 conforming LDAP V3 pure Python client library";
-     license = licenses.lgpl3;
-     maintainers = [ ];
+jellyfin?

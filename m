@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_mountns: init at 0.1.1
-Date: Sat, 31 May 2025 23:31:58 +0000
-Message-ID: <412779.r2884739047@nixpkgs.nixlore.dev>
-In-Reply-To: <412779@nixpkgs.nixlore.dev>
-References: <412779@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.yatline:_0-unstable-2025-04-22_?= =?utf-8?q?=E2=86=92_0-unstable-2025-05-31?=
+Date: Sat, 31 May 2025 23:38:34 +0000
+Message-ID: <412628.merged.1748734714@nixpkgs.nixlore.dev>
+In-Reply-To: <412628@nixpkgs.nixlore.dev>
+References: <412628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412779#pullrequestreview-2884739047
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412628
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as af3281057b2031038a913eb5710d3407653a8c99.

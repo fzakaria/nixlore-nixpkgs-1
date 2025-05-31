@@ -1,22 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Fri, 30 May 2025 23:21:23 +0000
-Message-ID: <402198.rc2116856776@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs 20.19.0
+Date: Sat, 31 May 2025 01:00:25 +0000
+Message-ID: <402079.c2923855143@nixpkgs.nixlore.dev>
+In-Reply-To: <402079@nixpkgs.nixlore.dev>
+References: <402079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2116856776
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2923855143
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -242,6 +242,28 @@ let
->  
->          installPhase = "mv $buildRoot/.config $out";
->  
-> +        doCheck = true;
-
-Ok, would throwing it into a `postBuild` be fine?
+It back ported to 24.11 but not nixpkgs-darwin24.11.

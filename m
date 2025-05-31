@@ -1,51 +1,23 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
-Date: Sat, 31 May 2025 06:23:28 +0000
-Message-ID: <409244.c2924461397@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 06:31:21 +0000
+Message-ID: <409244.r2883518493@nixpkgs.nixlore.dev>
 In-Reply-To: <409244@nixpkgs.nixlore.dev>
 References: <409244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#issuecomment-2924461397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#pullrequestreview-2883518493
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sorry for the late reply.
 
-Command: `nixpkgs-review pr 409244`
+The mupdf update has been merged into the staging branch, so it will take at least 1-2 weeks to land on the master branch. However, we can adopt this package now without waiting for that.
 
----
-### `x86_64-linux`
+Thanks for your contribution! Welcome to nixpkgs!
 
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pymupdf4llm
-- python313Packages.pymupdf4llm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pymupdf4llm
-- python313Packages.pymupdf4llm
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pymupdf4llm
-- python313Packages.pymupdf4llm
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pymupdf4llm
-- python313Packages.pymupdf4llm
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

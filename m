@@ -1,28 +1,24 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildOctavePackage: add passthru tests
-Date: Sat, 31 May 2025 20:13:09 +0000
-Message-ID: <411718.c2925685684@nixpkgs.nixlore.dev>
-In-Reply-To: <411718@nixpkgs.nixlore.dev>
-References: <411718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: add `versionCheckKeepEnvironment` parameter
+Date: Sat, 31 May 2025 20:40:35 +0000
+Message-ID: <411609.rc2118237253@nixpkgs.nixlore.dev>
+In-Reply-To: <411609.rc2115937291@nixpkgs.nixlore.dev>
+References: <411609@nixpkgs.nixlore.dev> <411609.rc2115937291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411718#issuecomment-2925685684
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411609#discussion_r2118237253
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds, this is a good addition, but won't really catch much. From my experience, Octave packages usually fail either when they are compiled (if they are compiled) and repackaged into the `octavePackage`'s tarball output or during use. This install test is a good first smoke test, but will not capture breaking issues in the final environment itself. I think we should add another `passthru` test that runs the package's unit tests.
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -33,6 +33,8 @@ The variables that this phase control are:
+>  - `dontVersionCheck`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase). Useful if you do want to load the bash functions of the hook, but run them differently.
+>  - `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults roughly to `${placeholder "out"}/bin/${pname}`. Using `$out` in the value of this variable won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder` is unavoidable.
+>  - `versionCheckProgramArg`: The argument that needs to be passed to `versionCheckProgram`. If undefined the hook tries first `--help` and then `--version`. Examples: `version`, `-V`, `-v`.
+> +- `versionCheckKeepEnvironment`: A list of environment variables to keep and pass to the command.
+> +- `versionCheckDontIgnoreEnvironment`: Don't use `--ignore-environment` and pass all environment variables to the command. Prefer `versionCheckKeepEnvironment` if possible.
 
-We can only run the unit test in an Octave environment (`octave.withPackages`) because the tests must be run through Octave after the package is loaded. 
-
-During my maintenance of the `octavePackages` set, I have put together a little Bash script to pull a r-ryantm auto-update and run the package's unit test, which builds the updated package (`buildOctavePackage`), makes an Octave environment (`octave.withPackages`), and runs the package's unit tests, putting the results in a log file for inspection.
-
-```bash
-nix-shell -I "nixpkgs=$(pwd)" -p "octave.withPackages (os: with os; [ ${pkg} ])" \
-          --command "octave-cli --eval 'pkg test ${pkg}'" > "./test-logs/${pkg}-test.log"
-```
-
-The `--command` portion starts Octave, loads the requested package, then runs its unit tests.
-
-Do you think you could add the above `--command` stuff to your PR too?
+What I mean is that it is perhaps better to describe what those attributes are doing without mentioning to not use one or another.
+If at some point we need to deprecate one of them, we will have to add a warning or a throw at the right place.

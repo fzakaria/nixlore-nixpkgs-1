@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efibooteditor: init at 1.5.3
-Date: Sat, 31 May 2025 17:38:02 +0000
-Message-ID: <411030.merged.1748713082@nixpkgs.nixlore.dev>
-In-Reply-To: <411030@nixpkgs.nixlore.dev>
-References: <411030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cfclient: init at 2025.2
+Date: Sat, 31 May 2025 18:23:57 +0000
+Message-ID: <410846.rc2118148471@nixpkgs.nixlore.dev>
+In-Reply-To: <410846.patch.0b95d24dabdd@nixpkgs.nixlore.dev>
+References: <410846@nixpkgs.nixlore.dev> <410846.patch.0b95d24dabdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411030
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846#discussion_r2118148471
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a11780e071b1a1d9a8f01b97dc8f3cdc1019b1.
+> diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  pythonImportsCheck = [ "cflib" ];
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pyyaml
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
+
+I think that this is not needed.

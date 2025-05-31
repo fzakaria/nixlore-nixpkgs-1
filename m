@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jq: *actually* fix CVE-2025-48060
-Date: Sat, 31 May 2025 08:14:05 +0000
-Message-ID: <412590.c2924657243@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 08:14:15 +0000
+Message-ID: <412590.c2924657311@nixpkgs.nixlore.dev>
 In-Reply-To: <412590@nixpkgs.nixlore.dev>
 References: <412590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412590#issuecomment-2924657243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412590#issuecomment-2924657311
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

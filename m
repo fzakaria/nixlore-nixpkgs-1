@@ -1,79 +1,60 @@
 From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.glue-vispy-viewers: init at 1.2.3
-Date: Sat, 31 May 2025 18:26:05 +0000
-Message-ID: <412734.patch.52635d15d570@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.glueviz: init at 1.4.0
+Date: Sat, 31 May 2025 18:26:06 +0000
+Message-ID: <412734.patch.ccc200192606@nixpkgs.nixlore.dev>
 In-Reply-To: <412734@nixpkgs.nixlore.dev>
 References: <412734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734/commits/52635d15d5707c3bd0e0f00b250eca42f3a0519e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734/commits/ccc20019260697ac39f01b5b73f4484cbf385c86
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../glue-vispy-viewers/default.nix            | 78 +++++++++++++++++++
+ .../python-modules/glueviz/default.nix        | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/glue-vispy-viewers/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glueviz/default.nix
 
-diff --git a/pkgs/development/python-modules/glue-vispy-viewers/default.nix b/pkgs/development/python-modules/glue-vispy-viewers/default.nix
+diff --git a/pkgs/development/python-modules/glueviz/default.nix b/pkgs/development/python-modules/glueviz/default.nix
 new file mode 100644
-index 000000000000..031ece3d72c1
+index 000000000000..4aded521ba60
 --- /dev/null
-+++ b/pkgs/development/python-modules/glue-vispy-viewers/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/glueviz/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pythonOlder,
-+  glue-core,
-+  matplotlib,
-+  numpy,
-+  pytestCheckHook,
-+  echo,
-+  scipy,
-+  glfw,
-+  imageio,
-+  vispy,
-+  pyopengl,
-+  pytest-cov,
-+  setuptools,
-+  setuptools-scm,
++  python,
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "glue-vispy-viewers";
-+  version = "1.2.3";
++  pname = "glueviz";
++  version = "1.4.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "glue-viz";
-+    repo = "glue-vispy-viewers";
++    repo = "glueviz";
 +    tag = "v${version}";
-+    hash = "sha256-rmfi0hyNhpI0mYCFX2AYboSGGbe70a9KBonlyMK6EIM=";
++    hash = "sha256-R2yzeq/+VV7TAl/kAwJyTI6o5PfdM5jBFR9IV48cqlU=";
 +  };
 +
-+  build-system = [
++  build-system = with python.pkgs; [
 +    setuptools
 +    setuptools-scm
 +  ];
 +
-+  dependencies = [
-+    glue-core
-+    echo
++  dependencies = with python.pkgs; [
++    ipython
 +    matplotlib
-+    glfw
-+    imageio
-+    vispy
++    mpl-scatter-density
 +    numpy
-+    setuptools
-+    scipy
-+    pyopengl
++    glue-core
++    glue-qt
++    glue-vispy-viewers
 +  ];
 +
 +  dontConfigure = true;
@@ -82,35 +63,27 @@ index 000000000000..031ece3d72c1
 +  # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
 +  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+  ];
-+
-+  pythonImportsCheck = [ "glue_vispy_viewers" ];
-+
 +  dontWrapQtApps = true;
 +
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
++  # it just a meta package
++  pythonImportsCheck = [ "glue" ];
 +
 +  meta = with lib; {
 +    homepage = "https://glueviz.org";
-+    description = "Vispy-based viewers for Glue";
-+    license = licenses.bsd2; # https://github.com/glue-viz/glue-vispy-viewers/blob/main/LICENSE
++    description = "The glueviz meta-package";
++    license = licenses.bsd3; # https://github.com/glue-viz/glueviz/blob/main/LICENSE
 +    maintainers = with maintainers; [ ifurther ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4458746b208a..05e29dc1580b 100644
+index 05e29dc1580b..9bbda760ec6e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5726,6 +5726,8 @@ self: super: with self; {
+@@ -5728,6 +5728,8 @@ self: super: with self; {
  
-   glue-qt = callPackage ../development/python-modules/glue-qt { };
+   glue-vispy-viewers = callPackage ../development/python-modules/glue-vispy-viewers { };
  
-+  glue-vispy-viewers = callPackage ../development/python-modules/glue-vispy-viewers { };
++  glueviz = callPackage ../development/python-modules/glueviz { };
 +
    gluonts = callPackage ../development/python-modules/gluonts { };
  

@@ -1,15 +1,17 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] squid: add missing binaries to libexec
-Date: Sat, 31 May 2025 20:55:04 +0000
-Message-ID: <412745.c2925719127@nixpkgs.nixlore.dev>
-In-Reply-To: <412745@nixpkgs.nixlore.dev>
-References: <412745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 33.2.3 -> 33.2.4
+Date: Sat, 31 May 2025 20:55:54 +0000
+Message-ID: <412754.r2884549488@nixpkgs.nixlore.dev>
+In-Reply-To: <412754@nixpkgs.nixlore.dev>
+References: <412754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412745#issuecomment-2925719127
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412754#pullrequestreview-2884549488
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears the requested binary, among some other stuff, is missing because we call `make build` instead of `make all`. As the `INSTALL` file advises `make all` we should follow upstreams advice.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

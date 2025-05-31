@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lug-helper: 3.9 -> 3.10
-Date: Sat, 31 May 2025 08:18:52 +0000
-Message-ID: <412615.patch.bcef3fb133c4@nixpkgs.nixlore.dev>
-In-Reply-To: <412615@nixpkgs.nixlore.dev>
-References: <412615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mechanicalsoup: 1.3.0 -> 1.4.0
+Date: Sat, 31 May 2025 08:18:55 +0000
+Message-ID: <412597.c2924661884@nixpkgs.nixlore.dev>
+In-Reply-To: <412597@nixpkgs.nixlore.dev>
+References: <412597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412615/commits/bcef3fb133c427aa5448fa8528052cb5fa6a20bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412597#issuecomment-2924661884
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lug-helper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
-index 92ca76d081d6..0c2b4551b0a7 100644
---- a/pkgs/by-name/lu/lug-helper/package.nix
-+++ b/pkgs/by-name/lu/lug-helper/package.nix
-@@ -15,12 +15,12 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   name = "lug-helper";
--  version = "3.9";
-+  version = "3.10";
-   src = fetchFromGitHub {
-     owner = "starcitizen-lug";
-     repo = "lug-helper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Fne0esV/1o+f4Fnn8oeUL+gc29d0ndGpYG21YQvZDvM=";
-+    hash = "sha256-AEHFyKoxIdckir/S96hwR3h9PuzlB5EMWF7PPbeVPYg=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412597`
+Commit: `e98d4dfc22e51fd3d431ec49cb6dcff4c368558c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mechanicalsoup
+- python312Packages.mechanicalsoup.dist
+- python313Packages.mechanicalsoup
+- python313Packages.mechanicalsoup.dist

@@ -1,25 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
-Date: Sat, 31 May 2025 21:06:18 +0000
-Message-ID: <412746.rc2118252126@nixpkgs.nixlore.dev>
-In-Reply-To: <412746.patch.70019aea0625@nixpkgs.nixlore.dev>
-References: <412746@nixpkgs.nixlore.dev> <412746.patch.70019aea0625@nixpkgs.nixlore.dev>
+Subject: stdenv support for compiling Rust packages and crates with architecture extensions
+Date: Sat, 31 May 2025 21:06:25 +0000
+Message-ID: <412763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2118252126
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412763
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10236,6 +10236,21 @@ with pkgs;
->    apacheHttpd_2_4 = callPackage ../servers/http/apache-httpd/2.4.nix { };
->    apacheHttpd = apacheHttpd_2_4;
->  
-> +  /**
-> +    Create an attributeset of packages built for the specified apache-httpd package.
+## Problem
+Currently it is possible to specify CPU architecture vector extensions that will be used when compiling using stdenv and gcc by setting `nixpkgs.hostPlatform.gcc.arch` and `nixpkgs.hostPlatform.gcc.tune`. This makes compiling all of nixpkgs optimized for a specific architecture easy. Rust also has support for compiling with vector extensions using `-C target-feature=...` flag for `rustc`, but is currently not possible to globally configure nixpkgs to apply these options when compiling rust crates.
 
-```suggestion
-    Create an attribute set of packages built for the specified apache-httpd package.
-```
+## Solution
+A additional configuration option could be added to `nixpkgs.hostPlatform.rust.platform` which mirror the options for `gcc.arch` and configure all rust packages and crates to be compiled using the correct `target-feature` configuration.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412763

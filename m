@@ -1,26 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/monero: add an option to use ip ban-list
-Date: Sat, 31 May 2025 10:14:28 +0000
-Message-ID: <412522.rc2117678435@nixpkgs.nixlore.dev>
-In-Reply-To: <412522.rc2117627031@nixpkgs.nixlore.dev>
-References: <412522@nixpkgs.nixlore.dev> <412522.rc2117627031@nixpkgs.nixlore.dev>
+Subject: Re: libplacebo: fails to compile shader on vulkan
+Date: Sat, 31 May 2025 10:31:23 +0000
+Message-ID: <412382.c2924903019@nixpkgs.nixlore.dev>
+In-Reply-To: <412382@nixpkgs.nixlore.dev>
+References: <412382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412522#discussion_r2117678435
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2924903019
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -64,6 +68,23 @@ in
->          '';
->        };
->  
-> +      banlist.enable = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = true;
+In case anyone is looking for an easy overlay, you can use this:
 
-I don't quite agree with the recommendation itself[^1], but regardless, If this is really necessary why should NixOS configure this and not upstream? The url you proposed also doesn't look official, and this is more problematic.
+      mpv-unwrapped = prev.mpv-unwrapped.override {
+        libplacebo = final.libplacebo-mpv;
+      };
+      libplacebo-mpv =
+        let
+          version = "7.349.0";
+        in
+        prev.libplacebo.overrideAttrs (old: {
+          inherit version;
+          src = prev.fetchFromGitLab {
+            domain = "code.videolan.org";
+            owner = "videolan";
+            repo = "libplacebo";
+            rev = "v${version}";
+            hash = "sha256-mIjQvc7SRjE1Orb2BkHK+K1TcRQvzj2oUOCUT4DzIuA=";
+          };
+        });
 
-[^1]: A motivated and well-funded actor can obtain practically unlimited IP addresses and circumvent a banlist faster than it can be maintained through this rather primitive mechanism.
+This will keep the new version of libplacebo for other programs like VLC.

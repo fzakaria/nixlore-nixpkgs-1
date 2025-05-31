@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.gnu64.perl538Packages.IOTty
-Date: Mon, 26 May 2025 21:21:08 +0000
-Message-ID: <315990.reopened.1748294468@nixpkgs.nixlore.dev>
-In-Reply-To: <315990@nixpkgs.nixlore.dev>
-References: <315990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: Use valkey package by default
+Date: Sat, 31 May 2025 04:46:21 +0000
+Message-ID: <315557.c2924263980@nixpkgs.nixlore.dev>
+In-Reply-To: <315557@nixpkgs.nixlore.dev>
+References: <315557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315990
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315557#issuecomment-2924263980
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://www.gomomento.com/blog/valkey-turns-one-how-the-community-fork-left-redis-in-the-dust/

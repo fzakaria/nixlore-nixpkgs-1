@@ -1,20 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.plugins: Why was pycharm-community removed from all the plugins in plugins.json?
-Date: Sat, 31 May 2025 21:05:01 +0000
-Message-ID: <412715.c2925727013@nixpkgs.nixlore.dev>
-In-Reply-To: <412715@nixpkgs.nixlore.dev>
-References: <412715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
+Date: Sat, 31 May 2025 21:05:34 +0000
+Message-ID: <412746.rc2118250568@nixpkgs.nixlore.dev>
+In-Reply-To: <412746.patch.dce0fe45585a@nixpkgs.nixlore.dev>
+References: <412746@nixpkgs.nixlore.dev> <412746.patch.dce0fe45585a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412715#issuecomment-2925727013
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2118250568
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should 
-> - rename `pycharm-professional` to `pycharm`, but keeping `pycharm-professional` as a deprecated alias for `pycharm`.
-> - deprecate `pycharm-community`
-> - rename `pycharm-community-src` to `pycharm-src`, keeping the deprecated alias.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1167,6 +1167,40 @@ let
+> [...]
+> +          only when modules *don't* set the `config` or `options`
+> +          keys, all keys are interpreted as option definitions in the
+> +          `config` section. Enabling this option implicitly puts all
+> +          attributes in the `config` section.
+> +
+> +          With this option enabled, defining a non-`config` section
+> +          requires using a function:
+> +          `the-submodule = { ... }: { options = { ... }; }`.
 
-I think that is the solution.
+Let's not arbitrarily duplicate documentation. It will go out of sync.
+
+I'd like the docs to be _moved_ here with `nixdoc` to put it back in the manual instead.
+Until then:
+
+```suggestion
+        See https://nixos.org/manual/nixos/unstable/#sec-option-types-submodule
+```

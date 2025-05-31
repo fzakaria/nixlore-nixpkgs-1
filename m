@@ -1,16 +1,27 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evillimiter: fails to run on x86_64-linux
-Date: Sat, 31 May 2025 10:39:35 +0000
-Message-ID: <412239.c2924917603@nixpkgs.nixlore.dev>
-In-Reply-To: <412239@nixpkgs.nixlore.dev>
-References: <412239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.ossapi: init at 5.2.1
+Date: Sat, 31 May 2025 10:56:17 +0000
+Message-ID: <412122.rc2117703473@nixpkgs.nixlore.dev>
+In-Reply-To: <412122.rc2117068913@nixpkgs.nixlore.dev>
+References: <412122@nixpkgs.nixlore.dev> <412122.rc2117068913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412239#issuecomment-2924917603
-X-GitHub-Login: Masrkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412122#discussion_r2117703473
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Nix` only packages your software
-if the  `program / software`  itself is faulty then `Nix` can't do anything except maybe patching a fault in that preventing us from `building / packaging` a `program / software`
+> diff --git a/pkgs/development/python-modules/osrparse/default.nix b/pkgs/development/python-modules/osrparse/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  optional-dependencies = {
+> +    dev = [ hypothesis ];
+> +  };
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.dev;
+> +
+> +  pythonImportsCheck = [ "osrparse" ];
+> +
+
+Oh yes, sorry, missed that

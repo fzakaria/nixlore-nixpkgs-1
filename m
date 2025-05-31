@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 17.1.0 -> 17.1.1
-Date: Sat, 31 May 2025 19:15:03 +0000
-Message-ID: <412390.merged.1748718903@nixpkgs.nixlore.dev>
-In-Reply-To: <412390@nixpkgs.nixlore.dev>
-References: <412390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: 1.28 -> 1.29
+Date: Sat, 31 May 2025 19:15:14 +0000
+Message-ID: <412392.rc2118176546@nixpkgs.nixlore.dev>
+In-Reply-To: <412392.rc2118168250@nixpkgs.nixlore.dev>
+References: <412392@nixpkgs.nixlore.dev> <412392.rc2118168250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412390
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412392#discussion_r2118176546
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a697a854a63954af0f39915730b4b28097a2fe8.
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -30,6 +30,15 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  # Multiqc cannot remove temporary directories in some case.
+> +  # Default is 10 retries, lower it to 2
+> +  postPatch = ''
+> +    substituteInPlace multiqc/utils/util_functions.py \
+> +      --replace-fail \
+> +        max_retries: int = 10, \
+> +        max_retries: int = 2,
+
+The quotes are still missing :)

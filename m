@@ -1,121 +1,107 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grav: security issues < 1.7.53.7
-Date: Fri, 11 Dec 2026 13:56:22 +0000
-Message-ID: <600810@nixpkgs.nixlore.dev>
+Subject: [staging-next] Build failure: `python3Packages.beautifulsoup4` on `staging` and `staging-next`
+Date: Sat, 31 May 2025 02:33:22 +0000
+Message-ID: <412556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600810
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412556
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3939)
+### Nixpkgs version
 
-## [CVE-2026-130747](https://tracker.security.nixos.org/suggestions/by-id/75191) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130747))
+- `staging`
+- `staging-next`
 
-**9.2 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Steps to reproduce
 
-**Grav before 1.7.53.7 and 2.x before 2.2.18 Authentication Bypass via First-Run Setup**
-Grav before 1.7.53.7 and 2.x before 2.2.18 contains an authentication bypass vulnerability that allows anonymous visitors to create super-admin accounts because UserCollection::count() uses an unescaped glob() pattern. On installs whose path contains brackets or a backslash, the account count returns zero, so attackers can send requests to POST /api/v1/auth/setup or the classic admin registration form to create or overwrite administrator accounts.
 
-### References
 
-- [GitHub Security Advisory (GHSA-gjx7-95hg-x969)](https://github.com/getgrav/grav/security/advisories/GHSA-gjx7-95hg-x969) (`vendor-advisory`)
+```
+nix build nixpkgs/staging#python3Packages.beautifulsoup4
+```
+or
+```
+nix build nixpkgs/staging-next#python3Packages.beautifulsoup4
+```
 
-## [CVE-2026-145033](https://tracker.security.nixos.org/suggestions/by-id/85818) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145033))
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Grav 1.7.0 before 1.7.53.11 Privilege Escalation via Flex Objects Account Save**
-Grav from 1.7.0 before 1.7.53.11 contains a privilege escalation vulnerability that allows non-super-admin user managers with admin.users permission to take over super-admin accounts because Flex user saves skip target authorization checks. Attackers can submit a new password or injected hashed_password via task=save on the Accounts page, read leaked hashes and reset tokens, or delete accounts to gain full site control.
 
-### References
+### Can Hydra reproduce this build failure?
 
-- [GitHub Security Advisory (GHSA-qgmc-p8w7-7x5p)](https://github.com/getgrav/grav/security/advisories/GHSA-qgmc-p8w7-7x5p) (`vendor-advisory`)
-- [VulnCheck Advisory: Grav 1.7.0 before 1.7.53.11 Privilege Escalation via Flex Objects Account Save](https://www.vulncheck.com/advisories/grav-1.7.0-before-1.7.53.11-privilege-escalation-via-flex-objects-account-save) (`third-party-advisory`)
+Please select the Hydra Status.
 
-## Affected packages
+### Link to Hydra build job
 
-- `grav` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+grav+in%3Atitle))
-  - 1.7.53.5@master
-  - 1.7.53.5@release-26.05
-  - 1.7.53.5@release-26.11
+_No response_
 
-## Affected package maintainers
+### Relevant log output
 
-@rycee
+```console
+result:
 
-# Next steps
+error: builder for '/nix/store/xwayf8wqkcdxfma8apqhprgih1khk2d5-python3.13-beautifulsoup4-4.13.4.drv' failed with exit code 1;
+       last 10 log lines:
+       >         # Verify that the documents come out the same.
+       > >       assert obj.decode() == self.document_for(compare_parsed_to)
+       > E       AssertionError
+       >
+       > bs4/tests/__init__.py:131: AssertionError
+       > =========================== short test summary info ============================
+       > FAILED bs4/tests/test_lxml.py::TestLXMLTreeBuilder::test_real_xhtml_document - AssertionError
+       > FAILED bs4/tests/test_lxml.py::TestLXMLTreeBuilder::test_processing_instruction - AssertionError
+       > FAILED bs4/tests/test_lxml.py::TestLXMLTreeBuilder::test_out_of_range_entity - AssertionError
+       > =================== 3 failed, 841 passed, 7 skipped in 3.09s ===================
+       For full logs, run 'nix-store -l /nix/store/xwayf8wqkcdxfma8apqhprgih1khk2d5-python3.13-beautifulsoup4-4.13.4.drv'.
+```
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+### Additional context
+
+_No response_
+
+### System metadata
+
+Linux
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"               
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/zlgykw2cwbyh9g5axsr11l1qfm3azwsp-nix-info
+copying path '/nix/store/zlgykw2cwbyh9g5axsr11l1qfm3azwsp-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.22+bpo-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/cwy7b8lcbfskclw84mk7lc88fc7259nm-nixpkgs/nixpkgs`
+
+```
+
+### Notify maintainers
+
+
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/600810
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412556

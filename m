@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] workflows/eval: split tag into compare and reviews jobs
-Date: Sat, 31 May 2025 07:51:33 +0000
-Message-ID: <412604.merged.1748677893@nixpkgs.nixlore.dev>
-In-Reply-To: <412604@nixpkgs.nixlore.dev>
-References: <412604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
+Date: Sat, 31 May 2025 07:53:24 +0000
+Message-ID: <412584.merged.1748678004@nixpkgs.nixlore.dev>
+In-Reply-To: <412584@nixpkgs.nixlore.dev>
+References: <412584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412584
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 82663823c038ce6a7c2c7bab9d2531f42c8b3e13.
+Merged into release-25.05 as 3d2ee8194feeb5f488d5f57e2a8d17daea85150d.

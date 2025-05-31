@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.8 -> 2.14.3
-Date: Fri, 30 May 2025 16:35:22 +0000
-Message-ID: <396195.c2922853059@nixpkgs.nixlore.dev>
-In-Reply-To: <396195@nixpkgs.nixlore.dev>
-References: <396195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: 4.12.3 -> 4.13.3
+Date: Sat, 31 May 2025 19:21:37 +0000
+Message-ID: <396420.c2925620262@nixpkgs.nixlore.dev>
+In-Reply-To: <396420@nixpkgs.nixlore.dev>
+References: <396420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-2922853059
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396420#issuecomment-2925620262
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also xmlstarlet: https://github.com/NixOS/nixpkgs/pull/412407
+Already upgraded #410371

@@ -1,40 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python313Packages.llama-index-embeddings-huggingface: 0.5.4 -> 0.5.5
-Date: Sat, 31 May 2025 08:52:03 +0000
-Message-ID: <412620.patch.e90359756b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] python313Packages.llama-index-indices-managed-llama-cloud: 0.7.2 -> 0.7.7
+Date: Sat, 31 May 2025 08:52:04 +0000
+Message-ID: <412620.patch.bf16efe84935@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/e90359756b889818289540fa36c42d99acf1c0ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/bf16efe84935a6ce5cfec54d671cba5b3d7f76c0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-embeddings-huggingface/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-indices-managed-llama-cloud/default.nix     | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
-index e72790208bb2..39c334ced50f 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
+index 952be6998039..e5052ea8a0a4 100644
+--- a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
 @@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-embeddings-huggingface";
--  version = "0.5.4";
-+  version = "0.5.5";
+   pname = "llama-index-indices-managed-llama-cloud";
+-  version = "0.7.2";
++  version = "0.7.7";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -18,9 +18,11 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_embeddings_huggingface";
+     pname = "llama_index_indices_managed_llama_cloud";
      inherit version;
--    hash = "sha256-nFjFrPt38Heo5DZgsbA3RgEmqNGAwXVwP/MeidqxnT4=";
-+    hash = "sha256-f26aAx2RRvI131l8DM1igM3pa5tDf5kFLOebty5frF4=";
+-    hash = "sha256-nIb7uYVwR6WTHHGqvQsP5vOSAykTx2I1waL0vWTWOdE=";
++    hash = "sha256-f9cwopZ9wg60Iq4vpAKLTPcCMRSlz621IyNVE3dUGG8=";
    };
  
++  pythonRelaxDeps = [ "llama-cloud" ];
++
    build-system = [ hatchling ];
+ 
+   dependencies = [

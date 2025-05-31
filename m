@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yolink-api: 0.5.2 -> 0.5.4
-Date: Sat, 31 May 2025 08:23:25 +0000
-Message-ID: <412603.c2924664739@nixpkgs.nixlore.dev>
-In-Reply-To: <412603@nixpkgs.nixlore.dev>
-References: <412603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] yubioath-flutter: 7.1.1 -> 7.2.2
+Date: Sat, 31 May 2025 08:23:51 +0000
+Message-ID: <412610.c2924665476@nixpkgs.nixlore.dev>
+In-Reply-To: <412610@nixpkgs.nixlore.dev>
+References: <412610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412603#issuecomment-2924664739
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412610#issuecomment-2924665476
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 412603`
-Commit: `fbdb19c32ffd8b7294860a7e51631e9c3482d94d`
+Command: `nixpkgs-review pr 412610`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 3 packages failed to build:
 
-- home-assistant-component-tests.yolink
-- python312Packages.yolink-api
-- python312Packages.yolink-api.dist
-- python313Packages.yolink-api
-- python313Packages.yolink-api.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

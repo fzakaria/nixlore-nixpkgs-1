@@ -1,24 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "TRPB" <TRPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x32edit,m32edit: 4.1 -> 4.3
-Date: Fri, 30 May 2025 10:00:30 +0000
-Message-ID: <368081.rc2115564895@nixpkgs.nixlore.dev>
-In-Reply-To: <368081.rc2109844697@nixpkgs.nixlore.dev>
-References: <368081@nixpkgs.nixlore.dev> <368081.rc2109844697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xboxdrv: drop
+Date: Sat, 31 May 2025 11:57:06 +0000
+Message-ID: <368175.c2925060986@nixpkgs.nixlore.dev>
+In-Reply-To: <368175@nixpkgs.nixlore.dev>
+References: <368175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368081#discussion_r2115564895
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368175#issuecomment-2925060986
+X-GitHub-Login: TRPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-> @@ -744,6 +744,7 @@ rec {
->  
->        perl -w ${deb/deb-closure.pl} \
->          ./Packages ${urlPrefix} ${toString packages} > $out
-> +      nixfmt $out
+Well this is annoying. Update to 25.05 and it's gone :(
 
-why was this added in the PR? The PR title does not say why, neither does the commit of that change.
+The xboxdrv driver is more configurable. It allows mapping an arbitrary gamepad onto a virtual device that games see as an xbox controller. I was using it for a joystick in the GTA trilogy games
 
-After all, it broke downstream!
+Any chance this could be restored? It offers functionality that I don't believe is otherwise available

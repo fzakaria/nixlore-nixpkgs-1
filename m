@@ -1,48 +1,66 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasdotsh" <git@matthias.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kaldi: fix build
-Date: Sat, 31 May 2025 12:57:40 +0000
-Message-ID: <412663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kaldi: add openfst patch for building with gcc14
+Date: Sat, 31 May 2025 12:57:41 +0000
+Message-ID: <412663.patch.3b26e40c5cf5@nixpkgs.nixlore.dev>
+In-Reply-To: <412663@nixpkgs.nixlore.dev>
+References: <412663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412663/commits/3b26e40c5cf5d2847691807f2be8f2c8821768d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #410123
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+vcunat kept the git authorship to the author of the openfst patch
 ---
+ pkgs/by-name/ka/kaldi/gcc14.patch | 24 ++++++++++++++++++++++++
+ pkgs/by-name/ka/kaldi/package.nix |  4 +++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ka/kaldi/gcc14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412663
-base-commit: c28426c4ef5f014dacf353d9f4ffb6a18ecdab04
+diff --git a/pkgs/by-name/ka/kaldi/gcc14.patch b/pkgs/by-name/ka/kaldi/gcc14.patch
+new file mode 100644
+index 000000000000..0798f7d17c93
+--- /dev/null
++++ b/pkgs/by-name/ka/kaldi/gcc14.patch
+@@ -0,0 +1,24 @@
++From 580bd3f0fea7ddc913329537070ab08fd3bf6033 Mon Sep 17 00:00:00 2001
++From: matthiasdotsh <git@matthias.sh>
++Date: Mon, 26 May 2025 11:22:01 +0200
++Subject: [PATCH] Fix build for gcc >=14
++
++---
++ src/include/fst/fst.h | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/include/fst/fst.h b/src/include/fst/fst.h
++index 20e6bb3..2cb1364 100644
++--- a/src/include/fst/fst.h
+++++ b/src/include/fst/fst.h
++@@ -652,8 +652,8 @@ class FstImpl {
++   FstImpl &operator=(const FstImpl<Arc> &impl) {
++     properties_ = impl.properties_;
++     type_ = impl.type_;
++-    isymbols_ = impl.isymbols_ ? impl.isymbols_->Copy() : nullptr;
++-    osymbols_ = impl.osymbols_ ? impl.osymbols_->Copy() : nullptr;
+++    isymbols_ = impl.isymbols_ ? std::unique_ptr<fst::SymbolTable>(impl.isymbols_->Copy()) : nullptr;
+++    osymbols_ = impl.osymbols_ ? std::unique_ptr<fst::SymbolTable>(impl.osymbols_->Copy()) : nullptr;
++     return *this;
++   }
++
+diff --git a/pkgs/by-name/ka/kaldi/package.nix b/pkgs/by-name/ka/kaldi/package.nix
+index a689696c3b6a..235a84dd5338 100644
+--- a/pkgs/by-name/ka/kaldi/package.nix
++++ b/pkgs/by-name/ka/kaldi/package.nix
+@@ -69,7 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
+         owner = "kkm000";
+         repo = "openfst";
+         rev = "338225416178ac36b8002d70387f5556e44c8d05";
+-        hash = "sha256-MGEUuw7ex+WcujVdxpO2Bf5sB6Z0edcAeLGqW/Lo1Hs=";
++        hash = "sha256-y1E6bQgBfYt1Co02UutOyEM2FnETuUl144tHwypiX+M=";
++        # https://github.com/kkm000/openfst/issues/59
++        postFetch = ''(cd "$out"; patch -p1 < '${./gcc14.patch}')'';
+       };
+     };
+ 

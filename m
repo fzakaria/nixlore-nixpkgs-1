@@ -1,98 +1,89 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xfce.xfce4-taskmanager: 1.5.8 -> 1.6.0
-Date: Sat, 31 May 2025 16:02:06 +0000
-Message-ID: <412702.patch.53cfda6c6447@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xfce.xfce4-volumed-pulse: 0.2.5 -> 0.3.0
+Date: Sat, 31 May 2025 16:02:07 +0000
+Message-ID: <412702.patch.eed59a53436d@nixpkgs.nixlore.dev>
 In-Reply-To: <412702@nixpkgs.nixlore.dev>
 References: <412702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/53cfda6c64474cfa6390b6f1de6b831cd30ce361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/eed59a53436d7956a8a7bf6468875ea1a9003655
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-taskmanager/-/compare/xfce4-taskmanager-1.5.8...xfce4-taskmanager-1.6.0
+https://gitlab.xfce.org/apps/xfce4-volumed-pulse/-/compare/xfce4-volumed-pulse-0.2.5...xfce4-volumed-pulse-0.3.0
 ---
- .../xfce4-taskmanager/default.nix             | 46 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 11 deletions(-)
+ .../xfce4-volumed-pulse/default.nix           | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-index 8c2f33e687be..f6e5273c7282 100644
---- a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-@@ -1,41 +1,65 @@
+diff --git a/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix b/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
+index e661ab07edb6..425a3b73a68a 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
+@@ -1,19 +1,41 @@
  {
 +  stdenv,
    lib,
 -  mkXfceDerivation,
--  exo,
 +  fetchFromGitLab,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
 +  wrapGAppsHook3,
-   glib,
    gtk3,
-   libxfce4ui,
-+  libxfce4util,
+   libnotify,
+   libpulseaudio,
+   keybinder3,
    xfconf,
-   libwnck,
-   libX11,
-   libXmu,
 +  gitUpdater,
  }:
  
 -mkXfceDerivation {
 -  category = "apps";
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-taskmanager";
--  version = "1.5.8";
--  odd-unstable = false;
-+  version = "1.6.0";
+   pname = "xfce4-volumed-pulse";
+-  version = "0.2.5";
++  version = "0.3.0";
  
--  sha256 = "sha256-A2L41YdIpFnbAjQOp+/sJu1oUX9V7jxLsWY7b21frjY=";
+-  sha256 = "sha256-A7PM4zHL4hkhsZjYEPuEiujP1ofP7V/QVqDNgGoGIm8=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "xfce4-taskmanager";
-+    tag = "xfce4-taskmanager-${finalAttrs.version}";
-+    hash = "sha256-HQsZ7SmOX8Z5yuQUe+AvQFx+HVWNRRHEO7dE5DnfT/8=";
++    repo = "xfce4-volumed-pulse";
++    tag = "xfce4-volumed-pulse-${finalAttrs.version}";
++    hash = "sha256-TdvqvlpNDs9i7IzegqGYTdvy2OVMdQUFvuENNmpkqAY=";
 +  };
 +
 +  strictDeps = true;
- 
-   nativeBuildInputs = [
--    exo
++
++  nativeBuildInputs = [
 +    gettext
-+    glib # glib-compile-resources
 +    meson
 +    ninja
 +    pkg-config
 +    wrapGAppsHook3
-   ];
++  ];
  
    buildInputs = [
-     glib
      gtk3
-     libxfce4ui
-+    libxfce4util
+@@ -23,11 +45,15 @@ mkXfceDerivation {
      xfconf
-     libwnck
-     libX11
-     libXmu
    ];
  
 -  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-taskmanager-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-volumed-pulse-"; };
 +
 +  meta = {
-     description = "Easy to use task manager for Xfce";
-+    homepage = "https://gitlab.xfce.org/apps/xfce4-taskmanager";
-+    license = lib.licenses.gpl2Plus;
-     mainProgram = "xfce4-taskmanager";
+     description = "Volume keys control daemon for Xfce using pulseaudio";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-volumed-pulse";
+     mainProgram = "xfce4-volumed-pulse";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ abbradar ];
 -    teams = [ teams.xfce ];
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ abbradar ];
 +    teams = [ lib.teams.xfce ];
 +    platforms = lib.platforms.linux;
    };

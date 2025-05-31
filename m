@@ -1,17 +1,26 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-24.11] systemd: 256.10 -> 256.16
-Date: Sat, 31 May 2025 10:15:29 +0000
-Message-ID: <412578.r2883849925@nixpkgs.nixlore.dev>
-In-Reply-To: <412578@nixpkgs.nixlore.dev>
-References: <412578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node: disable flaky test
+Date: Sat, 31 May 2025 10:17:01 +0000
+Message-ID: <412622.c2924871793@nixpkgs.nixlore.dev>
+In-Reply-To: <412622@nixpkgs.nixlore.dev>
+References: <412622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412578#pullrequestreview-2883849925
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412622#issuecomment-2924871793
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412622`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-node

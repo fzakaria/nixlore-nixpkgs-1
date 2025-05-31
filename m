@@ -1,61 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.rebar3: 3.24.0 -> 3.25.0
-Date: Sat, 31 May 2025 13:50:23 +0000
-Message-ID: <412671.patch.ba3f75ca014c@nixpkgs.nixlore.dev>
-In-Reply-To: <412671@nixpkgs.nixlore.dev>
-References: <412671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: cancel running jobs on pull request updates
+Date: Sat, 31 May 2025 13:51:41 +0000
+Message-ID: <412608.rc2117872004@nixpkgs.nixlore.dev>
+In-Reply-To: <412608.rc2117854240@nixpkgs.nixlore.dev>
+References: <412608@nixpkgs.nixlore.dev> <412608.rc2117854240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412671/commits/ba3f75ca014ceac3183766f60fe33e431647f102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412608#discussion_r2117872004
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/rebar3/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+> @@ -10,6 +10,15 @@ on:
+>    pull_request_target:
+>      types: [ready_for_review]
+>    workflow_call:
+> +    inputs:
+> +      caller:
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index a84a7ef6dac7..6cfedadca7d8 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -12,11 +12,12 @@
-   git,
-   gnused,
-   nix,
-+  nixfmt-rfc-style,
-   rebar3-nix,
- }:
- 
- let
--  version = "3.24.0";
-+  version = "3.25.0";
-   owner = "erlang";
-   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchgit fetchHex; };
-   rebar3 = stdenv.mkDerivation rec {
-@@ -29,7 +30,7 @@ let
-       inherit owner;
-       repo = pname;
-       rev = version;
--      sha256 = "OhzgDipFhscHtRGlfc33ZewBgHgQLa9Zhjby/r1m49A=";
-+      sha256 = "uiKgB+YuqKnfs9TZbnudp6TZd6ZGXfpF9c8jJffCs/U=";
-     };
- 
-     buildInputs = [ erlang ];
-@@ -94,6 +95,7 @@ let
-           git
-           gnused
-           nix
-+          nixfmt-rfc-style
-           (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
-         ]
-       }
-@@ -105,6 +107,7 @@ let
-         tmpdir=$(mktemp -d)
-         cp -R $(nix-build $nixpkgs --no-out-link -A rebar3.src)/* "$tmpdir"
-         (cd "$tmpdir" && rebar3 as test nix lock -o "$nix_path/rebar-deps.nix")
-+        nixfmt "$nix_path/rebar-deps.nix"
-       else
-         echo "rebar3 is already up-to-date"
-       fi
+Nope, I added a line for it in `.github/workflows/eval.yml`.
+
+We need the caller here, otherwise we'd cancel the the job that runs after undrafting when starting the one after main eval finishes. The latter still thinks the PR is in draft, though, so would run in dry mode and not request reviewers. Thus we need to make sure that **both** reviewer jobs run for sure.

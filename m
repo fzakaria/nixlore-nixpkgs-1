@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-lsp: Use system jemalloc
-Date: Sat, 31 May 2025 07:41:58 +0000
-Message-ID: <412403.merged.1748677318@nixpkgs.nixlore.dev>
-In-Reply-To: <412403@nixpkgs.nixlore.dev>
-References: <412403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
+Date: Sat, 31 May 2025 07:43:55 +0000
+Message-ID: <412301.rc2117498002@nixpkgs.nixlore.dev>
+In-Reply-To: <412301.rc2117481498@nixpkgs.nixlore.dev>
+References: <412301@nixpkgs.nixlore.dev> <412301.rc2117481498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412403
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#discussion_r2117498002
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb19c37400c3ccbe83d5cfb197e15a73b44a190c.
+> diff --git a/pkgs/by-name/iw/iwmenu/package.nix b/pkgs/by-name/iw/iwmenu/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "iwmenu";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "e-tho";
+> +    repo = pname;
+
+Ah, ok I found this: https://github.com/nix-community/nixpkgs-lint/issues/21

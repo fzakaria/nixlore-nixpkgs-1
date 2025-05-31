@@ -1,30 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] python313Packages.llama-index-multi-modal-llms-openai: 0.5.0 -> 0.5.1
-Date: Sat, 31 May 2025 08:51:58 +0000
-Message-ID: <412620.patch.dde312ee2877@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] python313Packages.llama-index-program-openai: 0.3.1 -> 0.3.2
+Date: Sat, 31 May 2025 08:51:59 +0000
+Message-ID: <412620.patch.e9415672dfd5@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/dde312ee28771213f2a66e9321b1cd8921569012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/e9415672dfd510c72feddb52817a1761a0fe4278
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-multi-modal-llms-openai/default.nix   | 11 ++++-------
+ .../llama-index-program-openai/default.nix            | 11 ++++-------
  1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-index 41b0172b4bdf..63bac0367ff0 100644
---- a/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-@@ -2,26 +2,23 @@
+diff --git a/pkgs/development/python-modules/llama-index-program-openai/default.nix b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+index 6f8fea48c093..7c1a0b2a59dd 100644
+--- a/pkgs/development/python-modules/llama-index-program-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+@@ -2,29 +2,26 @@
    lib,
    buildPythonPackage,
    fetchPypi,
 +  hatchling,
+   llama-index-agent-openai,
    llama-index-core,
    llama-index-llms-openai,
 -  poetry-core,
@@ -32,22 +33,24 @@ index 41b0172b4bdf..63bac0367ff0 100644
  }:
  
  buildPythonPackage rec {
-   pname = "llama-index-multi-modal-llms-openai";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "llama-index-program-openai";
+-  version = "0.3.1";
++  version = "0.3.2";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
    src = fetchPypi {
-     pname = "llama_index_multi_modal_llms_openai";
+     pname = "llama_index_program_openai";
      inherit version;
--    hash = "sha256-tv0SaEKrjDQobWtkENK2lfuZbOa/htUA2SS12kTfC0E=";
-+    hash = "sha256-3zr/AMNgI8X4xJ+XKjJfcYI+0PTdnNR5lV12r8FGV18=";
+-    hash = "sha256-YDmmzb/2LGOIwH6CoVf+Lt07vvDFrfKSrYVGv07HW4I=";
++    hash = "sha256-BMlZouYWSJiUvS7uu5lQDW8cF9WIw9oN3HXr0+t0Ue4=";
    };
+ 
+   pythonRelaxDeps = [ "llama-index-agent-openai" ];
  
 -  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
  
    dependencies = [
-     llama-index-core
+     llama-index-agent-openai

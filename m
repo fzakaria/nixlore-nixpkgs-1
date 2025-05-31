@@ -1,15 +1,22 @@
-From: "serpent213" <serpent213@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pushlog: init at 0.3.1 (pkg+module)
-Date: Sat, 31 May 2025 14:21:59 +0000
-Message-ID: <402143.closed.1748701319@nixpkgs.nixlore.dev>
-In-Reply-To: <402143@nixpkgs.nixlore.dev>
-References: <402143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Sat, 31 May 2025 14:38:51 +0000
+Message-ID: <402198.rc2117914944@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402143
-X-GitHub-Login: serpent213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2117914944
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -242,6 +242,28 @@ let
+>  
+>          installPhase = "mv $buildRoot/.config $out";
+>  
+> +        doCheck = true;
+
+Gotcha, done

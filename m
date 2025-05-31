@@ -1,38 +1,91 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.beautifulsoup4: disable failing tests
-Date: Sat, 31 May 2025 19:11:45 +0000
-Message-ID: <412740.patch.822d1000d521@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] `regenerate-hackage-packages` on `haskell-updates`
+Date: Sat, 31 May 2025 19:11:46 +0000
+Message-ID: <412740.patch.51adf1afbf43@nixpkgs.nixlore.dev>
 In-Reply-To: <412740@nixpkgs.nixlore.dev>
 References: <412740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412740/commits/822d1000d521d140056d931cba80783aa2946c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412740/commits/51adf1afbf43f0196e354ba1fd5160ac25ea7f13
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken in #396195, no new upstream release that is fixing these issues yet.
+The result of:
+```
+./maintainers/scripts/haskell/regenerate-hackage-packages.sh
+```
 ---
- .../development/python-modules/beautifulsoup4/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../configuration-hackage2nix/transitive-broken.yaml        | 3 ---
+ pkgs/development/haskell-modules/hackage-packages.nix       | 6 ++----
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-index 9c6875178742..26e61ac2257f 100644
---- a/pkgs/development/python-modules/beautifulsoup4/default.nix
-+++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
-@@ -68,6 +68,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index e50a2361a3db..09c757cb5472 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -267,7 +267,6 @@ dont-distribute-packages:
+  - birch-beer
+  - bird
+  - BirdPP
+- - bisc
+  - biscuit-servant
+  - bishbosh
+  - bit-array
+@@ -339,9 +338,7 @@ dont-distribute-packages:
+  - bytestring-read
+  - bytetrie
+  - ca
+- - cabal-bounds
+  - cabal-cache
+- - cabal-cargs
+  - cabal-query
+  - cabal-test
+  - cabal2arch
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ca52685adb4b..a62bff294a63 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -106475,7 +106475,6 @@ self: {
+       ];
+       description = "A small tool that clears cookies (and more)";
+       license = lib.licenses.gpl3Only;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "bisc";
+     }
+   ) { };
+@@ -122426,7 +122425,6 @@ self: {
+       ];
+       description = "A command line program for managing the dependency versions in a cabal file";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "cabal-bounds";
+     }
+   ) { };
+@@ -122686,7 +122684,6 @@ self: {
+       ];
+       description = "A command line program for extracting compiler arguments from a cabal file";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "cabal-cargs";
+     }
+   ) { };
+@@ -124354,7 +124351,6 @@ self: {
+       ];
+       description = "Lenses and traversals for the Cabal library";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
  
-+  disabledTests = [
-+    # these tests fail with libxml 2.14.3
-+    # https://bugs.launchpad.net/beautifulsoup/+bug/2112242
-+    "test_real_xhtml_document"
-+    "test_processing_instruction"
-+    "test_out_of_range_entity"
-+  ];
-+
-   pythonImportsCheck = [ "bs4" ];
+@@ -643218,7 +643214,9 @@ self: {
+       ];
+       description = "SystemVerilog to Verilog conversion";
+       license = lib.licenses.bsd3;
++      hydraPlatforms = lib.platforms.none;
+       mainProgram = "sv2v";
++      broken = true;
+     }
+   ) { };
  
-   passthru.tests = {

@@ -1,27 +1,27 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xfce.xfce4-volumed-pulse: 0.2.5 -> 0.3.0
-Date: Sat, 31 May 2025 16:02:07 +0000
-Message-ID: <412702.patch.eed59a53436d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xfce.xfmpc: 0.3.2 -> 0.4.0
+Date: Sat, 31 May 2025 16:02:08 +0000
+Message-ID: <412702.patch.9e6bd241b241@nixpkgs.nixlore.dev>
 In-Reply-To: <412702@nixpkgs.nixlore.dev>
 References: <412702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/eed59a53436d7956a8a7bf6468875ea1a9003655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/9e6bd241b241ab0b7f4ccaa61293588d51311a0c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-volumed-pulse/-/compare/xfce4-volumed-pulse-0.2.5...xfce4-volumed-pulse-0.3.0
+https://gitlab.xfce.org/apps/xfmpc/-/compare/xfmpc-0.3.2...xfmpc-0.4.0
 ---
- .../xfce4-volumed-pulse/default.nix           | 46 +++++++++++++++----
- 1 file changed, 36 insertions(+), 10 deletions(-)
+ .../xfce/applications/xfmpc/default.nix       | 42 +++++++++++++++----
+ 1 file changed, 35 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix b/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
-index e661ab07edb6..425a3b73a68a 100644
---- a/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
-@@ -1,19 +1,41 @@
+diff --git a/pkgs/desktops/xfce/applications/xfmpc/default.nix b/pkgs/desktops/xfce/applications/xfmpc/default.nix
+index 4d8bf6bee25d..697ae6453a50 100644
+--- a/pkgs/desktops/xfce/applications/xfmpc/default.nix
++++ b/pkgs/desktops/xfce/applications/xfmpc/default.nix
+@@ -1,39 +1,67 @@
  {
 +  stdenv,
    lib,
@@ -31,61 +31,68 @@ index e661ab07edb6..425a3b73a68a 100644
 +  meson,
 +  ninja,
 +  pkg-config,
+   vala,
 +  wrapGAppsHook3,
+   libxfce4util,
+   libxfce4ui,
    gtk3,
-   libnotify,
-   libpulseaudio,
-   keybinder3,
-   xfconf,
+   glib,
+   libmpd,
 +  gitUpdater,
  }:
  
--mkXfceDerivation {
+-mkXfceDerivation rec {
 -  category = "apps";
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-volumed-pulse";
--  version = "0.2.5";
-+  version = "0.3.0";
- 
--  sha256 = "sha256-A7PM4zHL4hkhsZjYEPuEiujP1ofP7V/QVqDNgGoGIm8=";
+   pname = "xfmpc";
+-  version = "0.3.2";
+-  sha256 = "sha256-V5YHvhcWv6IUPe8W1VtuPagj3uU3s+ikgu3ZnRF48O4=";
++  version = "0.4.0";
++
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "xfce4-volumed-pulse";
-+    tag = "xfce4-volumed-pulse-${finalAttrs.version}";
-+    hash = "sha256-TdvqvlpNDs9i7IzegqGYTdvy2OVMdQUFvuENNmpkqAY=";
++    repo = "xfmpc";
++    tag = "xfmpc-${finalAttrs.version}";
++    hash = "sha256-fYK8JbWFnkzFpgfmSHa6usnlke4G7pxmdSm7kEQsL5M=";
 +  };
 +
 +  strictDeps = true;
-+
-+  nativeBuildInputs = [
+ 
+   nativeBuildInputs = [
 +    gettext
 +    meson
 +    ninja
 +    pkg-config
+     vala
+-    libxfce4util
 +    wrapGAppsHook3
-+  ];
- 
+     # Needed both here and in buildInputs for cross compilation to work
++    # as they failed to find native vapigen and thus not building the
++    # *.vapi files (this should be fixed when these libraries are built
++    # with meson).
+     libxfce4ui
++    libxfce4util
+   ];
++
    buildInputs = [
      gtk3
-@@ -23,11 +45,15 @@ mkXfceDerivation {
-     xfconf
+     glib
+     libxfce4ui
++    libxfce4util
+     libmpd
    ];
  
--  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-volumed-pulse-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfmpc-"; };
 +
-+  meta = {
-     description = "Volume keys control daemon for Xfce using pulseaudio";
-+    homepage = "https://gitlab.xfce.org/apps/xfce4-volumed-pulse";
-     mainProgram = "xfce4-volumed-pulse";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ abbradar ];
--    teams = [ teams.xfce ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ abbradar ];
-+    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
+   meta = with lib; {
+     description = "MPD client written in GTK";
+     homepage = "https://docs.xfce.org/apps/xfmpc/start";
+     changelog = "https://gitlab.xfce.org/apps/xfmpc/-/blob/xfmpc-${version}/NEWS";
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ doronbehar ];
+     teams = [ teams.xfce ];
+     mainProgram = "xfmpc";
    };
 -}
 +})

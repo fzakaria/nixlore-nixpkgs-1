@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.13.0 -> 8.14.0
-Date: Sat, 31 May 2025 13:21:18 +0000
-Message-ID: <412667.c2925177753@nixpkgs.nixlore.dev>
-In-Reply-To: <412667@nixpkgs.nixlore.dev>
-References: <412667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: replace API calls from bash with github-script
+Date: Sat, 31 May 2025 13:21:19 +0000
+Message-ID: <412659.rc2117830811@nixpkgs.nixlore.dev>
+In-Reply-To: <412659.patch.e344fdcc2676@nixpkgs.nixlore.dev>
+References: <412659@nixpkgs.nixlore.dev> <412659.patch.e344fdcc2676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412667#issuecomment-2925177753
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412659#discussion_r2117830811
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump has been merged to staging in https://github.com/NixOS/nixpkgs/pull/411836
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+
+I wonder if `actions/github-script` could obviate [`korthout/backport-action`](https://github.com/korthout/backport-action), shown here in this file above the changed area. As a matter of dependency reduction (low priority) having almost all the GitHub machinations go through one GitHub-authored script mechanism strikes me as a good thing.

@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] workflows/eval: split tag into compare and reviews jobs
-Date: Sat, 31 May 2025 07:51:10 +0000
-Message-ID: <412604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] workflows/eval: split tag into compare and reviews jobs
+Date: Sat, 31 May 2025 07:51:11 +0000
+Message-ID: <412583.c2924615471@nixpkgs.nixlore.dev>
+In-Reply-To: <412583@nixpkgs.nixlore.dev>
+References: <412583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412583#issuecomment-2924615471
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #412583.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412604
-base-commit: 18fc9aec5a9fb6a72a9017ae00676ec851d12560
+Successfully created backport PR for `release-24.11`:
+- #412604

@@ -1,29 +1,23 @@
-From: "Martin-Joe" <Martin-Joe@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filebrowser: add user and group options
-Date: Sat, 31 May 2025 13:44:41 +0000
-Message-ID: <412653.rc2117867091@nixpkgs.nixlore.dev>
-In-Reply-To: <412653.rc2117791953@nixpkgs.nixlore.dev>
-References: <412653@nixpkgs.nixlore.dev> <412653.rc2117791953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows: replace API calls from bash with github-script
+Date: Sat, 31 May 2025 13:46:11 +0000
+Message-ID: <412659.rc2117868711@nixpkgs.nixlore.dev>
+In-Reply-To: <412659.rc2117830811@nixpkgs.nixlore.dev>
+References: <412659@nixpkgs.nixlore.dev> <412659.rc2117830811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412653#discussion_r2117867091
-X-GitHub-Login: Martin-Joe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412659#discussion_r2117868711
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/filebrowser.nix b/nixos/modules/services/web-apps/filebrowser.nix
-> @@ -96,7 +108,9 @@ in
->            CacheDirectory = "filebrowser";
->            WorkingDirectory = cfg.settings.root;
->  
-> -          DynamicUser = true;
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +          UMask = "0077";
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
 
-According to the [docs](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=) it seems like systemd will give the correct permissions.
+> As a matter of dependency reduction (low priority) having almost all the GitHub machinations go through one GitHub-authored script mechanism strikes me as a good thing.
 
-> ... If the specified directories already exist and their owning user or group do not match the configured ones, all files and directories below the specified directories as well as the directories themselves will have their file ownership recursively changed to match what is configured. ...
+Yes, I have thought about that as well, but pushed it out to the future for now.
 
-But maybe i should add the cache to the tmpfiles rules anyway?
+> I wonder if `actions/github-script` could obviate [`korthout/backport-action`](https://github.com/korthout/backport-action), shown here in this file above the changed area.
+
+Ah lower-hanging fruit would be "Comment on failure" in `periodic-merge.yml`, which seems to be purely a simple API request.

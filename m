@@ -1,42 +1,146 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacectl: 1.13.0 -> 1.14.1
-Date: Sat, 31 May 2025 17:28:10 +0000
-Message-ID: <412724.patch.185bc0e715f9@nixpkgs.nixlore.dev>
-In-Reply-To: <412724@nixpkgs.nixlore.dev>
-References: <412724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.80.1 -> 0.80.2
+Date: Sat, 31 May 2025 17:33:42 +0000
+Message-ID: <412572.c2925488397@nixpkgs.nixlore.dev>
+In-Reply-To: <412572@nixpkgs.nixlore.dev>
+References: <412572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412724/commits/185bc0e715f95a99dddd8ee34ad47d8b336c85a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412572#issuecomment-2925488397
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
-index 570f7da08da7..622d7aa7e3d3 100644
---- a/pkgs/by-name/sp/spacectl/package.nix
-+++ b/pkgs/by-name/sp/spacectl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "spacectl";
--  version = "1.13.0";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "spacelift-io";
-     repo = "spacectl";
-     rev = "v${version}";
--    hash = "sha256-UNucwxFafGiMimbOeYVbz1+udW8faJ+Y8/QDW7HRFtc=";
-+    hash = "sha256-53c/FCLYTlqZGJEEcsQXeoFqU/+aEDNyVwb82OpbfNQ=";
-   };
- 
--  vendorHash = "sha256-L0Dm9LymnXLMj6Yv+K4x85VsH+QKfSnVsOPLXHZ/Knc=";
-+  vendorHash = "sha256-3ejwdzSA/MOR7Mosvl+Hyqty+0pIpkHdXUD7zPQ9/Bk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412572`
+Commit: `e894c5eae53d01f42aa48e7e9182f8a8867f94d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 120 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- alpaca
+- appvm
+- apx-gui
+- blackbox-terminal
+- budgie-control-center
+- budgie-control-center.debug
+- cherrytree
+- cinnamon-gsettings-overrides
+- colima
+- cot (python312Packages.cot)
+- cot.dist (python312Packages.cot.dist)
+- debos
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- envision
+- envision-unwrapped
+- gamt
+- geany-with-vte
+- germinal
+- gnome-boxes
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-color-manager
+- gnome-console
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-terminal
+- gnomeExtensions.ddterm
+- gnomeExtensions.drop-down-terminal
+- goldboot
+- gtkd
+- gtkterm
+- guake
+- guestfs-tools
+- ivyterm
+- kata-runtime
+- kermit-terminal
+- kermit-terminal.man
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- lima
+- lxd-lts
+- lxterminal
+- mate.mate-terminal
+- mlterm
+- mlterm-wayland
+- multipass
+- nemiver
+- nemu
+- neovim-gtk
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- orbiton
+- out-of-tree
+- pantheon-tweaks
+- pantheon.elementary-code
+- pantheon.elementary-terminal
+- phosh
+- phosh-mobile-settings
+- pods
+- ptyxis
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python313Packages.cot
+- python313Packages.cot.dist
+- qemu
+- qemu.debug
+- qemu.doc
+- qemu.ga
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.debug
+- qemu_kvm.doc
+- qemu_kvm.ga
+- qtemu
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- remmina
+- roxterm
+- sakura
+- seabird
+- stupidterm
+- terminator
+- terminator.dist
+- termite (termite-unwrapped)
+- termite.terminfo (termite-unwrapped.terminfo)
+- termonad
+- themechanger
+- tilda
+- tilix
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- tym
+- vagrant
+- vala-language-server
+- virt-manager
+- virt-v2v
+- virt-viewer
+- vmctl
+- vte
+- vte-gtk4
+- vte-gtk4.dev
+- vte-gtk4.devdoc
+- vte.dev
+- vte.devdoc
+- xemu
+- xemu.debug
+- xfce.xfce4-terminal
+- zepp-simulator

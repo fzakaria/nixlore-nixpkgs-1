@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Wed, 28 May 2025 21:38:06 +0000
-Message-ID: <380249.c2917677229@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-occ: work with sudo disabled
+Date: Sat, 31 May 2025 22:13:47 +0000
+Message-ID: <380211.c2925844997@nixpkgs.nixlore.dev>
+In-Reply-To: <380211@nixpkgs.nixlore.dev>
+References: <380211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2917677229
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380211#issuecomment-2925844997
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Also fixed merge conflicts and moved the entry from the 25.05 release notes to 25.11.
+I didn't know about `runuser`, is there any user to use `sudo` here at all? I'd be happy to simplify the conditionals

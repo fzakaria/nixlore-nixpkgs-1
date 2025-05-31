@@ -1,31 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wokkel: init at 18.0.0
-Date: Sat, 31 May 2025 00:05:15 +0000
-Message-ID: <412509.rc2116882723@nixpkgs.nixlore.dev>
-In-Reply-To: <412509.patch.87649e7018e7@nixpkgs.nixlore.dev>
-References: <412509@nixpkgs.nixlore.dev> <412509.patch.87649e7018e7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bt-migrate:_0-unstable-2023-08-17_=E2=86=92_0-u?= =?utf-8?q?nstable-2025-05-31?=
+Date: Sat, 31 May 2025 00:06:04 +0000
+Message-ID: <412511.r2882906992@nixpkgs.nixlore.dev>
+In-Reply-To: <412511@nixpkgs.nixlore.dev>
+References: <412511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412509#discussion_r2116882723
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412511#pullrequestreview-2882906992
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wokkel/default.nix b/pkgs/development/python-modules/wokkel/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace wokkel/muc.py \
-> +      --replace-fail "twisted.python.constants" "constantly"
-> +  '';
-> +
-> +  nativeBuildInputs = [ setuptools ];
+Approved.
 
-According to [the docs](https://github.com/NixOS/nixpkgs/blob/c936d57413b770679543a3aa85791f299b931a7b/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters), `nativeBuildInputs` is mainly used for executables.
-
-```suggestion
-  build-system = [ setuptools ];
-```
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

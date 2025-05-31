@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-05-22
-Date: Sat, 31 May 2025 06:22:58 +0000
-Message-ID: <411624.c2924460625@nixpkgs.nixlore.dev>
-In-Reply-To: <411624@nixpkgs.nixlore.dev>
-References: <411624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] scotty: 0.5.2 -> 0.6.0
+Date: Sat, 31 May 2025 06:57:26 +0000
+Message-ID: <412048.r2883566454@nixpkgs.nixlore.dev>
+In-Reply-To: <412048@nixpkgs.nixlore.dev>
+References: <412048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411624#issuecomment-2924460625
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412048#pullrequestreview-2883566454
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be good. Could you please merge it, @FliegendeWurst?
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

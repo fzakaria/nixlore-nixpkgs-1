@@ -1,33 +1,24 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.14.8 -> 6.14.9
-Date: Sat, 31 May 2025 06:20:16 +0000
-Message-ID: <412573.patch.b797894ce8af@nixpkgs.nixlore.dev>
-In-Reply-To: <412573@nixpkgs.nixlore.dev>
-References: <412573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: bump elisp packages
+Date: Sat, 31 May 2025 06:23:33 +0000
+Message-ID: <412569.c2924461614@nixpkgs.nixlore.dev>
+In-Reply-To: <412569@nixpkgs.nixlore.dev>
+References: <412569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412573/commits/b797894ce8afb18b2482b63b78e73ca18d3b0d3c
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412569#issuecomment-2924461614
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Such doc is always on my TODO list but is not ranked high.  The good (bad?) news is that we do not have many newcomers here. 😅  I think it is [better][2] for such doc to live in a markdown file near the update script.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index f55a45a6d7c5..5182373a8dd4 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-       hash = "sha256-qYbwHt6j2Sh7V1PDjp1oEIKo+k2T5PcRz5MzZgYwbqg=";
-     };
-     main = {
--      version = "6.14.8";
--      hash = "sha256-ap3NaM/pk+TWg3RBRxFJPwnfv2n042r47bo66jhj3ck=";
-+      version = "6.14.9";
-+      hash = "sha256-kwMvXdqr1i3UZ3+N/qsQDjU1TvnymS54tCdOLNxL0nc=";
-     };
-   };
- 
+The general idea is that:
+- Anyone is welcome to open an elisp bump PR by running `update-from-overlay` script.
+- Reviewers are encouraged to verify that the diff is not tampered by reproducing the diff locally using the same emacs-overlay commit.  Currently, specifying an emacs-overlay commit needs to manually [edit][1] the update script first.
+- Reviewers are encouraged to test the bumped elisp packages by using those bumped packages in their own Emacs config.
+- Anyone is encouraged to fix build failures or report them to upstream, ideally with a minimal reproducing example not using nix.
+
+[1]: https://github.com/NixOS/nixpkgs/blob/55f4e5a13688888bf2f46e68c7feba7d967ab9c3/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay#L13
+[2]: https://github.com/NixOS/nixpkgs/blob/be97ad3f91f7222faa395ebb98b67b5bd4bf7499/doc/README.md?plain=1#L14

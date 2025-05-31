@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kagen: init at 1.1.0
-Date: Sat, 31 May 2025 02:28:22 +0000
-Message-ID: <411249.rc2117066577@nixpkgs.nixlore.dev>
-In-Reply-To: <411249.patch.2d5f476a03e7@nixpkgs.nixlore.dev>
-References: <411249@nixpkgs.nixlore.dev> <411249.patch.2d5f476a03e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pencil2d: add ffmpeg dependency; fix build id
+Date: Sat, 31 May 2025 06:00:50 +0000
+Message-ID: <411080.c2924422661@nixpkgs.nixlore.dev>
+In-Reply-To: <411080@nixpkgs.nixlore.dev>
+References: <411080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411249#discussion_r2117066577
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411080#issuecomment-2924422661
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kagen/package.nix b/pkgs/by-name/ka/kagen/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    hash = "sha256-FSlTNOQgwPGOn4mIVIgFejvU0dpyydomHYJOKPz1UjU=";
-> +  };
-> +
-> +  patches = [
-> +    # replace asm by builtin function to ensure compatibility with arm64
-> +    (fetchpatch2 {
-> +      url = "https://github.com/KarlsruheGraphGeneration/KaGen/commit/cab9d5dc6cc256972e52675ad9c385524d40ecd9.patch?index=full";
-> +      hash = "sha256-iwmHoZy5CNFiOF9P2IPMIkw5cK4ywOtI3K28g8rGK/w=";
+@pbsds I have a feeling that hacking in the *actual* build time would hurt reproducibility. Would it be a good idea to hard-code in the packaging time, and leave a comment detailing that this value is the last time of changes introduced to the package? Would there be any way of automating that via the nixpkgs infrastructure?
 
-i get `sha256-WZ/4GL8BUlchTIydPGOUzuQaK8DOdmjyY3UPZPL/Zno=` here
+I looked around for a while, but my google-fu is failing me, surely this is not the only package with build dates that need to be handled...

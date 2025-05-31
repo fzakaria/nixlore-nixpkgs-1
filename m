@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.5.28 -> 25.5.31
-Date: Sat, 31 May 2025 05:48:18 +0000
-Message-ID: <412422.r2883459596@nixpkgs.nixlore.dev>
-In-Reply-To: <412422@nixpkgs.nixlore.dev>
-References: <412422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.etc.overlay: build erofs also locally
+Date: Sat, 31 May 2025 05:49:08 +0000
+Message-ID: <412416.merged.1748670548@nixpkgs.nixlore.dev>
+In-Reply-To: <412416@nixpkgs.nixlore.dev>
+References: <412416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412422#pullrequestreview-2883459596
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Bugfix release.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 7c075153590008c4905a7ffa4e7df0360797608b.

@@ -1,20 +1,15 @@
-From: "Dev380" <Dev380@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nohang: init at 0.2.0, nixos/nohang: init
-Date: Fri, 30 May 2025 23:12:35 +0000
-Message-ID: <409254.rc2116850568@nixpkgs.nixlore.dev>
-In-Reply-To: <409254.rc2116622078@nixpkgs.nixlore.dev>
-References: <409254@nixpkgs.nixlore.dev> <409254.rc2116622078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] featherpad: 1.6.1 -> 1.6.2
+Date: Sat, 31 May 2025 03:30:21 +0000
+Message-ID: <409150.merged.1748662221@nixpkgs.nixlore.dev>
+In-Reply-To: <409150@nixpkgs.nixlore.dev>
+References: <409150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409254#discussion_r2116850568
-X-GitHub-Login: Dev380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409150
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nohang.nix b/nixos/tests/nohang.nix
-> @@ -0,0 +1,58 @@
-> +# The following was modified from ./earlyoom.nix
-> +import ./make-test-python.nix (
-
-Done in [06b5667](https://github.com/NixOS/nixpkgs/commit/06b5667e0d34408f2a00bf7a43d637d2b354a861)
+Merged into master as 59138c7667b7970d205d6a05a8bfa2d78caa3643.

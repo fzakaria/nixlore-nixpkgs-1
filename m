@@ -1,23 +1,20 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emacs: bump elisp packages
-Date: Sat, 31 May 2025 06:26:57 +0000
-Message-ID: <412569.c2924471472@nixpkgs.nixlore.dev>
-In-Reply-To: <412569@nixpkgs.nixlore.dev>
-References: <412569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lomiri.mediascanner2: 0.117 -> 0.118
+Date: Sat, 31 May 2025 06:29:56 +0000
+Message-ID: <412574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412569#issuecomment-2924471472
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Such doc is always on my TODO list but is not ranked high. The good (bad?) news is that we do not have many newcomers here. 😅 I think it is [better](https://github.com/NixOS/nixpkgs/blob/be97ad3f91f7222faa395ebb98b67b5bd4bf7499/doc/README.md?plain=1#L14) for such doc to live in a markdown file near the update script.
-> 
-> The general idea is that:
-> 
-> * Anyone is welcome to open an elisp bump PR by running `update-from-overlay` script.
-> * Reviewers are encouraged to verify that the diff is not tampered by reproducing the diff locally using the same emacs-overlay commit.  Currently, specifying an emacs-overlay commit needs to manually [edit](https://github.com/NixOS/nixpkgs/blob/55f4e5a13688888bf2f46e68c7feba7d967ab9c3/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay#L13) the update script first.
-> * Reviewers are encouraged to test the bumped elisp packages.
+Bot-based backport to `release-25.05`, triggered by a label in #407630.
 
-This will serve as the docs for now. Glad we had this talk!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412574
+base-commit: added258d119000b81af2a56b000555eff2709f3

@@ -1,103 +1,46 @@
-From: "Martin J. Andersen" <69694841+Martin-Joe@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/filebrowser: add user and group options
-Date: Sat, 31 May 2025 12:10:21 +0000
-Message-ID: <412653.patch.c7ddf0b314ca@nixpkgs.nixlore.dev>
-In-Reply-To: <412653@nixpkgs.nixlore.dev>
-References: <412653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ldap3: refactor, use git src, run tests
+Date: Sat, 31 May 2025 12:13:47 +0000
+Message-ID: <412654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412653/commits/c7ddf0b314ca1139015cef4cfea5d8b36477675c
-X-GitHub-Login: Martin-Joe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412654
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-apps/filebrowser.nix | 52 +++++++++++++++----
- 1 file changed, 41 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/filebrowser.nix b/nixos/modules/services/web-apps/filebrowser.nix
-index 2556f1af9b32..749bdfc21227 100644
---- a/nixos/modules/services/web-apps/filebrowser.nix
-+++ b/nixos/modules/services/web-apps/filebrowser.nix
-@@ -7,8 +7,8 @@
- }:
- let
-   cfg = config.services.filebrowser;
--  inherit (lib) types;
-   format = pkgs.formats.json { };
-+  inherit (lib) types;
- in
- {
-   options = {
-@@ -17,6 +17,18 @@ in
- 
-       package = lib.mkPackageOption pkgs "filebrowser" { };
- 
-+      user = lib.mkOption {
-+        type = types.str;
-+        default = "filebrowser";
-+        description = "User account under which FileBrowser runs.";
-+      };
-+
-+      group = lib.mkOption {
-+        type = types.str;
-+        default = "filebrowser";
-+        description = "Group under which FileBrowser runs.";
-+      };
-+
-       openFirewall = lib.mkEnableOption "opening firewall ports for FileBrowser";
- 
-       settings = lib.mkOption {
-@@ -96,7 +108,9 @@ in
-           CacheDirectory = "filebrowser";
-           WorkingDirectory = cfg.settings.root;
- 
--          DynamicUser = true;
-+          User = cfg.user;
-+          Group = cfg.group;
-+          UMask = "0077";
- 
-           NoNewPrivileges = true;
-           PrivateDevices = true;
-@@ -117,15 +131,31 @@ in
-         };
-       };
- 
--      tmpfiles.settings.filebrowser =
--        lib.genAttrs
--          [
--            cfg.settings.root
--            (builtins.dirOf cfg.settings.database)
--          ]
--          (_: {
--            d.mode = "0700";
--          });
-+      tmpfiles.settings.filebrowser = {
-+        "${cfg.settings.root}".d = {
-+          inherit (cfg) user group;
-+          mode = "0700";
-+        };
-+        "${cfg.settings.cache-dir}".d = {
-+          inherit (cfg) user group;
-+          mode = "0700";
-+        };
-+        "${builtins.dirOf cfg.settings.database}".d = {
-+          inherit (cfg) user group;
-+          mode = "0700";
-+        };
-+      };
-+    };
-+
-+    users.users = lib.mkIf (cfg.user == "filebrowser") {
-+      filebrowser = {
-+        inherit (cfg) group;
-+        isSystemUser = true;
-+      };
-+    };
-+
-+    users.groups = lib.mkIf (cfg.group == "filebrowser") {
-+      filebrowser = { };
-     };
- 
-     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.port ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412654
+base-commit: 910796cabe436259a29a72e8d3f5e180fc6dfacc

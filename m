@@ -1,20 +1,51 @@
-From: "HackingPheasant" <HackingPheasant@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: increase tests timeout to 300 seconds
-Date: Sat, 31 May 2025 05:22:30 +0000
-Message-ID: <409346.c2924325972@nixpkgs.nixlore.dev>
-In-Reply-To: <409346@nixpkgs.nixlore.dev>
-References: <409346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf4llm: init at 0.0.17
+Date: Sat, 31 May 2025 06:23:28 +0000
+Message-ID: <409244.c2924461397@nixpkgs.nixlore.dev>
+In-Reply-To: <409244@nixpkgs.nixlore.dev>
+References: <409244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409346#issuecomment-2924325972
-X-GitHub-Login: HackingPheasant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409244#issuecomment-2924461397
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Git push to origin failed for staging-25.05 with exitcode 1
+## `nixpkgs-review` result
 
-Does this mean this pull request hasn't been backported? 
-As I'm currently running into this issue on my end when I'm trying to ` nixos-rebuild switch --upgrade` after changing from  NixOS 24.11 -> 25.05
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also looked at the CI logs for this and seems like the same issue is still present there, visible on the only build Job that didn't error out because the nix daemon crashed (?).
+Command: `nixpkgs-review pr 409244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pymupdf4llm
+- python313Packages.pymupdf4llm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pymupdf4llm
+- python313Packages.pymupdf4llm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pymupdf4llm
+- python313Packages.pymupdf4llm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pymupdf4llm
+- python313Packages.pymupdf4llm

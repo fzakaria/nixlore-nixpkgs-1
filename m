@@ -1,22 +1,15 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/documentation: add option to disable redirects
-Date: Sat, 31 May 2025 18:34:36 +0000
-Message-ID: <412731.rc2118156480@nixpkgs.nixlore.dev>
-In-Reply-To: <412731.patch.e955658e1e9b@nixpkgs.nixlore.dev>
-References: <412731@nixpkgs.nixlore.dev> <412731.patch.e955658e1e9b@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 18:35:03 +0000
+Message-ID: <412731.r2884446806@nixpkgs.nixlore.dev>
+In-Reply-To: <412731@nixpkgs.nixlore.dev>
+References: <412731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412731#discussion_r2118156480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412731#pullrequestreview-2884446806
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -353,6 +354,14 @@ in
->          '';
->        };
->  
-> +      nixos.disableRedirects = mkOption {
-
-Out of curiousity, why is this nested within `nixos`?
+Fine by me as a simple fix until there's a better solution.

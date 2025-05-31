@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wpsoffice(-cn)_11.1.0.11723_=E2=86=92_12.1.?= =?utf-8?q?0.17885?=
-Date: Thu, 15 May 2025 05:46:27 +0000
-Message-ID: <349441.closed.1747287987@nixpkgs.nixlore.dev>
-In-Reply-To: <349441@nixpkgs.nixlore.dev>
-References: <349441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: refactor for rfc42
+Date: Sat, 31 May 2025 16:50:27 +0000
+Message-ID: <349314.closed.1748710227@nixpkgs.nixlore.dev>
+In-Reply-To: <349314@nixpkgs.nixlore.dev>
+References: <349314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349441
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

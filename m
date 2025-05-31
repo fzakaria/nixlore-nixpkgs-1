@@ -1,19 +1,19 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `watershot`: thread 'main' panicked at src/runtime_data.rs:116:14: called `Option::unwrap()` on a `None` value
-Date: Sat, 31 May 2025 21:31:02 +0000
-Message-ID: <412752.c2925760548@nixpkgs.nixlore.dev>
-In-Reply-To: <412752@nixpkgs.nixlore.dev>
-References: <412752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yetris: fix compilation on aarch64-linux
+Date: Sat, 31 May 2025 21:32:03 +0000
+Message-ID: <412563.r2884590632@nixpkgs.nixlore.dev>
+In-Reply-To: <412563@nixpkgs.nixlore.dev>
+References: <412563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412752#issuecomment-2925760548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412563#pullrequestreview-2884590632
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it's good that you opened an issue here. Usually we try to package working software. If `watershot` is unmaintained, we'll probably remove it.
+Approved.
 
-Running Plasma Wayland, I get this error: `Failed to parse grim image!: IoError(Error { kind: UnexpectedEof, message: "failed to fill whole buffer" })`
+Works for cross-compiling to aarch64-linux too
 
-Which desktop do you run?
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

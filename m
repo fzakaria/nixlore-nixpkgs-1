@@ -1,58 +1,32 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: add OpenGL, OpusFile and LZO as dependencies
-Date: Sat, 31 May 2025 20:25:02 +0000
-Message-ID: <412757.patch.72159abfb412@nixpkgs.nixlore.dev>
-In-Reply-To: <412757@nixpkgs.nixlore.dev>
-References: <412757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ci: update pinned nixpkgs & treefmt-nix and manage via npins
+Date: Sat, 31 May 2025 20:26:55 +0000
+Message-ID: <412758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412757/commits/72159abfb41255783934b10348045ff1b61e8e35
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412758
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I realized that we are relying on a basically unmaintained treefmt-nix pin in `default.nix`. Instead of adding another update script, I figured we could just use `npins` in `--lock-file` mode, which just gives us a json lock file. We don't need any of npins' nix code, we can just consume that json file in the same way as before. But updating both pins is considerably easier. I still kept the wrapper script around it, so nobody needs to look up how to call it.
 
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 1f797e5fbc7a..096118c54836 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -6,7 +6,9 @@
-   cmake,
-   pkg-config,
-   SDL2,
-+  libglvnd,
-   libpng,
-+  lzo,
-   zlib,
-   xz,
-   freetype,
-@@ -31,6 +33,7 @@
-   libvorbis,
-   libopus,
-   libmpg123,
-+  opusfile,
-   pulseaudio,
-   alsa-lib,
-   libjack2,
-@@ -80,7 +83,9 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [
-       SDL2
-+      libglvnd
-       libpng
-+      lzo
-       xz
-       zlib
-       freetype
-@@ -102,6 +107,7 @@ stdenv.mkDerivation rec {
-       libvorbis
-       libopus
-       libmpg123
-+      opusfile
-       pulseaudio
-       alsa-lib
-       libjack2
+Also realized that we still have old nixpkgs-vet pin stuff, I forgot to remove that when moving to the nixpkgs-provided package.
+
+## Things done
+
+- [x] Tested update script to update pin.
+- [x] Tested all `ci/` with new pin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412758
+base-commit: a9e89393355c9f2f6b674c09dbec91bfc9d94977

@@ -1,21 +1,23 @@
 From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.*: Don't remove shell scripts, they are invoked by JetBrains Gateway
-Date: Sat, 31 May 2025 12:05:15 +0000
-Message-ID: <409655.c2925092228@nixpkgs.nixlore.dev>
-In-Reply-To: <409655@nixpkgs.nixlore.dev>
-References: <409655@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 12:07:40 +0000
+Message-ID: <409655.rc2117763603@nixpkgs.nixlore.dev>
+In-Reply-To: <409655.patch.6aedf3f62bbd@nixpkgs.nixlore.dev>
+References: <409655@nixpkgs.nixlore.dev> <409655.patch.6aedf3f62bbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409655#issuecomment-2925092228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409655#discussion_r2117763603
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That change was authored by @hacker1024: [5ed7d4c](https://github.com/NixOS/nixpkgs/commit/5ed7d4c9a3fefad046e3e6fda2b2c8098d1e9639)
-> 
-> I'm not sure of the motivation as it was part of a larger change.
+> diff --git a/pkgs/applications/editors/jetbrains/bin/linux.nix b/pkgs/applications/editors/jetbrains/bin/linux.nix
+> @@ -119,7 +119,7 @@ lib.makeOverridable mkDerivation (
+>  
+>        launcher="$out/$pname/bin/${loName}"
+>        if [ -e "$launcher" ]; then
+> -        rm "$launcher".sh # We do not wrap the old script-style launcher anymore.
+> +        echo 'Normal launcher exists'
 
-JetBrains deprecated the launch scripts, and you get a warning in the IDE if you use them. https://github.com/NixOS/nixpkgs/pull/334777/commits/5780c70ee27b511f49140dbcb3b2739de4ca27ef switched to linking the executable to `$out/bin` directly in place of the script, but it was not being wrapped properly - hence https://github.com/NixOS/nixpkgs/pull/334777/commits/5ed7d4c9a3fefad046e3e6fda2b2c8098d1e9639.
-
-IIRC, I just chose to delete the launcher scripts rather than wrap both entrypoints. We only install one of the two entrypoints in `$out/bin` anyway, and this should be the path used to launch the IDEs regardless of what is actually backing it.
+The scripts need to be wrapped if they are to remain.

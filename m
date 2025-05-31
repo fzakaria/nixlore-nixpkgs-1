@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "brandishcode" <brandishcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-05-18_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
-Date: Fri, 30 May 2025 23:16:03 +0000
-Message-ID: <411015.c2923701537@nixpkgs.nixlore.dev>
-In-Reply-To: <411015@nixpkgs.nixlore.dev>
-References: <411015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Sat, 31 May 2025 00:29:54 +0000
+Message-ID: <410796.c2923802419@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411015#issuecomment-2923701537
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2923802419
+X-GitHub-Login: brandishcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #412510
+I think we should keep option to use `stable` and `unstable`. Eventually maintainers will provide a fix for in a `stable` version. We leave `unstable` for people who wants to test out latest.

@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: add themeDevMode feature
-Date: Tue, 27 May 2025 07:38:29 +0000
-Message-ID: <321835.closed.1748331509@nixpkgs.nixlore.dev>
-In-Reply-To: <321835@nixpkgs.nixlore.dev>
-References: <321835@nixpkgs.nixlore.dev>
+Subject: Re: Plasma6 plasmashell: task manager icons break with nixos rebuild
+Date: Sat, 31 May 2025 15:34:10 +0000
+Message-ID: <322023.c2925335585@nixpkgs.nixlore.dev>
+In-Reply-To: <322023@nixpkgs.nixlore.dev>
+References: <322023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321835
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322023#issuecomment-2925335585
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+My guess is that this would have to be addressed within Plasma and there is little NixOS can do (apart from applying a custom patch).  I submitted a bug report to KDE Plasma: https://bugs.kde.org/show_bug.cgi?id=505066

@@ -1,99 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python313Packages.msldap-bad: init at 0.5.10
-Date: Sat, 31 May 2025 21:19:15 +0000
-Message-ID: <412764.patch.f53370b15be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python313Packages.bloodyad: 2.1.9 -> 2.1.18
+Date: Sat, 31 May 2025 21:19:16 +0000
+Message-ID: <412764.patch.a0dcf1f7a6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <412764@nixpkgs.nixlore.dev>
 References: <412764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412764/commits/f53370b15be630a6d1d3d440ce2b94512f2bff83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412764/commits/a0dcf1f7a6e76f61a28a2417717e5343bf6912e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LDAP library for auditing MS AD
-
-https://github.com/CravateRouge/msldap-bAD
+https://github.com/CravateRouge/bloodyAD/releases/tag/v2.1.18
 ---
- .../python-modules/msldap-bad/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/msldap-bad/default.nix
+ .../python-modules/bloodyad/default.nix       | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msldap-bad/default.nix b/pkgs/development/python-modules/msldap-bad/default.nix
-new file mode 100644
-index 000000000000..f1d2ac94660c
---- /dev/null
-+++ b/pkgs/development/python-modules/msldap-bad/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  asn1crypto,
-+  asyauth-bad,
-+  asysocks,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
+index 2c148cc8fd54..bd548735441d 100644
+--- a/pkgs/development/python-modules/bloodyad/default.nix
++++ b/pkgs/development/python-modules/bloodyad/default.nix
+@@ -2,12 +2,13 @@
+   lib,
+   asn1crypto,
+   buildPythonPackage,
++  certipy,
+   cryptography,
+   dnspython,
+   fetchFromGitHub,
+   hatchling,
+-  minikerberos,
+-  msldap,
 +  minikerberos-bad,
-+  prompt-toolkit,
-+  setuptools,
-+  tabulate,
-+  tqdm,
-+  unicrypto,
-+  wcwidth,
-+  winacl,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "msldap-bad";
-+  version = "0.5.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "CravateRouge";
-+    repo = "msldap-bAD";
-+    tag = version;
-+    hash = "sha256-CnHXEE1tdIXv+Qb3pS+cNxVtcTOVaq6mrQxu3wr1Xxo=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    asyauth-bad
-+    asn1crypto
-+    asysocks
-+    minikerberos-bad
-+    prompt-toolkit
-+    tabulate
-+    tqdm
-+    unicrypto
-+    wcwidth
-+    winacl
++  msldap-bad,
+   pyasn1,
+   pytestCheckHook,
+   pythonOlder,
+@@ -16,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bloodyad";
+-  version = "2.1.9";
++  version = "2.1.18";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -25,33 +26,43 @@ buildPythonPackage rec {
+     owner = "CravateRouge";
+     repo = "bloodyAD";
+     tag = "v${version}";
+-    hash = "sha256-XqCP2GfS8hxlFU4Mndeh+7Ll2kXJ3Dei+AGp/oy0PUg=";
++    hash = "sha256-4/5cAYt3IhRxbd8bSXlyvCOCMLIJjWxWnke0vslyD2Y=";
+   };
+ 
+   pythonRelaxDeps = [ "cryptography" ];
+ 
++  pythonRemoveDeps = [
++    "minikerberos-bad"
++    "msldap-bad"
 +  ];
 +
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "msldap" ];
-+
-+  meta = {
-+    description = "LDAP library for auditing MS AD";
-+    homepage = "https://github.com/CravateRouge/msldap-bAD";
-+    changelog = "https://github.com/CravateRouge/asyauth-bAD/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36ae8b1b416e..6b9fe50d7f18 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9276,6 +9276,8 @@ self: super: with self; {
+   build-system = [ hatchling ];
  
-   msldap = callPackage ../development/python-modules/msldap { };
+   dependencies = [
+     asn1crypto
+     cryptography
+     dnspython
+-    minikerberos
+-    msldap
++    minikerberos-bad
++    msldap-bad
+     winacl
+   ];
  
-+  msldap-bad = callPackage ../development/python-modules/msldap-bad { };
-+
-   mslex = callPackage ../development/python-modules/mslex { };
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    certipy
++    pytestCheckHook
++  ];
  
-   msmart-ng = callPackage ../development/python-modules/msmart-ng { };
+   pythonImportsCheck = [ "bloodyAD" ];
+ 
+   disabledTests = [
+     # Tests require network access
++    "test_kerberos_authentications"
+     "test_01AuthCreateUser"
+     "test_02SearchAndGetChildAndGetWritable"
+     "test_03UacOwnerGenericShadowGroupPasswordDCSync"
+     "test_04ComputerRbcdGetSetAttribute"
+     "test_06AddRemoveGetDnsRecord"
++    "test_certificate_authentications"
+   ];
+ 
+   meta = with lib; {

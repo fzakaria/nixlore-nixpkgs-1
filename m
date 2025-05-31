@@ -1,22 +1,20 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/documentation: add option to disable redirects
-Date: Sat, 31 May 2025 21:04:45 +0000
-Message-ID: <412731.rc2118250252@nixpkgs.nixlore.dev>
-In-Reply-To: <412731.rc2118156480@nixpkgs.nixlore.dev>
-References: <412731@nixpkgs.nixlore.dev> <412731.rc2118156480@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.plugins: Why was pycharm-community removed from all the plugins in plugins.json?
+Date: Sat, 31 May 2025 21:05:01 +0000
+Message-ID: <412715.c2925727013@nixpkgs.nixlore.dev>
+In-Reply-To: <412715@nixpkgs.nixlore.dev>
+References: <412715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412731#discussion_r2118250252
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412715#issuecomment-2925727013
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -353,6 +354,14 @@ in
->          '';
->        };
->  
-> +      nixos.disableRedirects = mkOption {
+> We should 
+> - rename `pycharm-professional` to `pycharm`, but keeping `pycharm-professional` as a deprecated alias for `pycharm`.
+> - deprecate `pycharm-community`
+> - rename `pycharm-community-src` to `pycharm-src`, keeping the deprecated alias.
 
-I guess to match the other global-to-nixos options?
+I think that is the solution.

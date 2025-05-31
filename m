@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluemail: Can't launch without `--disable-gpu-sandbox` command line argument
-Date: Sat, 31 May 2025 22:00:45 +0000
-Message-ID: <410999.c2925799389@nixpkgs.nixlore.dev>
-In-Reply-To: <410999@nixpkgs.nixlore.dev>
-References: <410999@nixpkgs.nixlore.dev>
+Subject: Re: Bluemail: Redirect of OAuth flow fails
+Date: Sat, 31 May 2025 22:00:46 +0000
+Message-ID: <411000.c2925799398@nixpkgs.nixlore.dev>
+In-Reply-To: <411000@nixpkgs.nixlore.dev>
+References: <411000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410999#issuecomment-2925799389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411000#issuecomment-2925799398
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

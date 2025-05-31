@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksndiamonds: 4.4.0.4 -> 4.4.0.5
-Date: Sat, 31 May 2025 00:39:25 +0000
-Message-ID: <412530.patch.073fa25c9db2@nixpkgs.nixlore.dev>
-In-Reply-To: <412530@nixpkgs.nixlore.dev>
-References: <412530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2121.1 -> 2121.2
+Date: Sat, 31 May 2025 00:43:18 +0000
+Message-ID: <412527.c2923832547@nixpkgs.nixlore.dev>
+In-Reply-To: <412527@nixpkgs.nixlore.dev>
+References: <412527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412530/commits/073fa25c9db2b3629f1e8854d846c34ebeebc306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412527#issuecomment-2923832547
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rocksndiamonds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/rocksndiamonds/package.nix b/pkgs/by-name/ro/rocksndiamonds/package.nix
-index b321bafa1db5..503c9819db46 100644
---- a/pkgs/by-name/ro/rocksndiamonds/package.nix
-+++ b/pkgs/by-name/ro/rocksndiamonds/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocksndiamonds";
--  version = "4.4.0.4";
-+  version = "4.4.0.5";
- 
-   src = fetchurl {
-     url = "https://www.artsoft.org/RELEASES/linux/${pname}/${pname}-${version}-linux.tar.gz";
--    hash = "sha256-/vm449Hg05AfPHRJx42mB6jQ48+MqOp9G+mFnJcD9k4=";
-+    hash = "sha256-8e6ZYpFoUQ4+ykHDLlKWWyUANPq1lXv7IRHYWfBOU/U=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412527`
+Commit: `1907ea56d3a4419cbeb13f13b5221dfac6d152cf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar

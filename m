@@ -1,48 +1,98 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Xfce updates 2025-06-01
-Date: Sat, 31 May 2025 16:02:04 +0000
-Message-ID: <412702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xfce.xfce4-screenshooter: 1.11.1 -> 1.11.2
+Date: Sat, 31 May 2025 16:02:05 +0000
+Message-ID: <412702.patch.6f390b241226@nixpkgs.nixlore.dev>
+In-Reply-To: <412702@nixpkgs.nixlore.dev>
+References: <412702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/6f390b2412263d48a6fed1e70632bb19925331c2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 7th PR for the mass autotools -> meson transition, previous:
-
-- https://github.com/NixOS/nixpkgs/pull/409074
-- https://github.com/NixOS/nixpkgs/pull/409413
-- https://github.com/NixOS/nixpkgs/pull/409803
-- https://github.com/NixOS/nixpkgs/pull/410534
-- https://github.com/NixOS/nixpkgs/pull/411149
-- https://github.com/NixOS/nixpkgs/pull/411782
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/apps/xfce4-screenshooter/-/compare/xfce4-screenshooter-1.11.1...xfce4-screenshooter-1.11.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412702
-base-commit: d313d94049160c64296f8e92162a4242cdd05b1a
+ .../xfce4-screenshooter/default.nix           | 47 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+index f5391fbfaf5e..ac6d913e2590 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+@@ -1,7 +1,14 @@
+ {
++  stdenv,
+   lib,
+-  mkXfceDerivation,
++  fetchFromGitLab,
++  gettext,
++  glib,
++  meson,
++  ninja,
++  pkg-config,
+   wayland-scanner,
++  wrapGAppsHook3,
+   exo,
+   gtk3,
+   libX11,
+@@ -18,18 +25,35 @@
+   zenity,
+   jq,
+   xclip,
++  gitUpdater,
+ }:
+ 
+-mkXfceDerivation {
+-  category = "apps";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-screenshooter";
+-  version = "1.11.1";
+-  odd-unstable = false;
++  version = "1.11.2";
+ 
+-  sha256 = "sha256-/N79YK233k9rVg5fGr27b8AZD9bCXllNQvrN4ghir/M=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "apps";
++    repo = "xfce4-screenshooter";
++    tag = "xfce4-screenshooter-${finalAttrs.version}";
++    hash = "sha256-LELPY3SU25e3Dk9/OljWMLIbZYrDiQD1h6dMq+jRaH8=";
++  };
++
++  strictDeps = true;
++
++  depsBuildBuild = [
++    pkg-config
++  ];
+ 
+   nativeBuildInputs = [
++    gettext
++    glib # glib-compile-resources
++    meson
++    ninja
++    pkg-config
+     wayland-scanner
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -62,9 +86,14 @@ mkXfceDerivation {
+     )
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screenshooter-"; };
++
++  meta = {
+     description = "Screenshot utility for the Xfce desktop";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-screenshooter";
++    license = lib.licenses.gpl2Plus;
+     mainProgram = "xfce4-screenshooter";
+-    teams = [ teams.xfce ];
++    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

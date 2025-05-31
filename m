@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] memos: 0.24.2 -> 0.24.3, fix update script
-Date: Sat, 31 May 2025 09:31:53 +0000
-Message-ID: <412452.merged.1748683913@nixpkgs.nixlore.dev>
-In-Reply-To: <412452@nixpkgs.nixlore.dev>
-References: <412452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monero: add an option to use ip ban-list
+Date: Sat, 31 May 2025 09:32:28 +0000
+Message-ID: <412522.rc2117627031@nixpkgs.nixlore.dev>
+In-Reply-To: <412522.patch.1ffc90428447@nixpkgs.nixlore.dev>
+References: <412522@nixpkgs.nixlore.dev> <412522.patch.1ffc90428447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412452
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412522#discussion_r2117627031
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 86650f366ff046b4453ba425532fa9044470a8da.
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -64,6 +68,23 @@ in
+>          '';
+>        };
+>  
+> +      banlist.enable = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
+
+This should definitely not be enabled by default.

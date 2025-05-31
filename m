@@ -1,46 +1,76 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ldap3: refactor, use git src, run tests
-Date: Sat, 31 May 2025 12:13:47 +0000
-Message-ID: <412654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ldap3: refactor, use git src, run tests
+Date: Sat, 31 May 2025 12:13:48 +0000
+Message-ID: <412654.patch.7c1bb0169914@nixpkgs.nixlore.dev>
+In-Reply-To: <412654@nixpkgs.nixlore.dev>
+References: <412654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412654/commits/7c1bb016991421a76ef103d27aaa089433bea4be
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ldap3/default.nix          | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412654
-base-commit: 910796cabe436259a29a72e8d3f5e180fc6dfacc
+diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
+index 518f879c916d..92870e2fbc6e 100644
+--- a/pkgs/development/python-modules/ldap3/default.nix
++++ b/pkgs/development/python-modules/ldap3/default.nix
+@@ -1,20 +1,24 @@
+ {
+   lib,
+-  fetchPypi,
++  fetchFromGitHub,
+   fetchpatch,
+   buildPythonPackage,
+   dos2unix,
++  setuptools,
+   pyasn1,
++  unittestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ldap3";
+   version = "2.9.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f3e7fc4718e3f09dda568b57100095e0ce58633bcabbed8667ce3f8fbaa4229f";
++  src = fetchFromGitHub {
++    owner = "cannatag";
++    repo = "ldap3";
++    tag = "v${version}";
++    hash = "sha256-B+Sb6zMifkSKfaPYrXML5ugHGanbH5CPKeVdHshe3R4=";
+   };
+ 
+   prePatch = ''
+@@ -33,12 +37,20 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ dos2unix ];
+ 
+-  propagatedBuildInputs = [ pyasn1 ];
++  build-system = [ setuptools ];
+ 
+-  doCheck = false; # requires network
++  dependencies = [ pyasn1 ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  pytestFlagsArray = [ "test/" ];
++
++  preCheck = ''
++    export SERVER=NONE
++  '';
+ 
+   meta = with lib; {
+-    homepage = "https://pypi.python.org/pypi/ldap3";
++    homepage = "https://github.com/cannatag/ldap3";
+     description = "Strictly RFC 4510 conforming LDAP V3 pure Python client library";
+     license = licenses.lgpl3;
+     maintainers = [ ];

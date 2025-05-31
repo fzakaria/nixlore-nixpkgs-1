@@ -1,10 +1,12 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: 8.13.0 -> 8.14.0
-Date: Sat, 31 May 2025 13:02:04 +0000
-Message-ID: <412667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: 8.13.0 -> 8.14.0
+Date: Sat, 31 May 2025 13:02:05 +0000
+Message-ID: <412667.patch.6d2491d53e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <412667@nixpkgs.nixlore.dev>
+References: <412667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412667/commits/6d2491d53e9eceae7b34d5b60f28ef79c29e234f
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,407 @@ Content-Transfer-Encoding: 8bit
 https://github.com/curl/curl/releases/tag/curl-8_14_0
 https://daniel.haxx.se/blog/2025/05/28/curl-8-14-0/
 https://curl.se/ch/8.14.0.html
-
-might also fix #411684 (and does fix https://github.com/Nheko-Reborn/nheko/issues/1905 )
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/curlMinimal/package.nix | 316 +++++++++++++++---------
+ 1 file changed, 196 insertions(+), 120 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412667
-base-commit: fea1ab34b7c410f65ca5448bb2bc5813ac6f504a
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 6854bb476d81..a2a539711dbe 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -1,43 +1,74 @@
+-{ lib, stdenv, fetchurl, darwin, pkg-config, perl, nixosTests, autoreconfHook
+-, brotliSupport ? false, brotli
+-, c-aresSupport ? false, c-aresMinimal
+-, gnutlsSupport ? false, gnutls
+-, gsaslSupport ? false, gsasl
+-, gssSupport ? with stdenv.hostPlatform; (
+-    !isWindows &&
+-    # disable gss because of: undefined reference to `k5_bcmp'
+-    # a very sad story re static: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
+-    !isStatic &&
+-    # the "mig" tool does not configure its compiler correctly. This could be
+-    # fixed in mig, but losing gss support on cross compilation to darwin is
+-    # not worth the effort.
+-    !(isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform))
+-  ), libkrb5
+-, http2Support ? true, nghttp2
+-, http3Support ? false, nghttp3, ngtcp2, quictls
+-, websocketSupport ? false
+-, idnSupport ? false, libidn2
+-, ldapSupport ? false, openldap
+-, opensslSupport ? zlibSupport, openssl
+-, pslSupport ? false, libpsl
+-, rtmpSupport ? false, rtmpdump
+-, scpSupport ? zlibSupport && !stdenv.hostPlatform.isSunOS && !stdenv.hostPlatform.isCygwin, libssh2
+-, wolfsslSupport ? false, wolfssl
+-, rustlsSupport ? false, rustls-ffi
+-, zlibSupport ? true, zlib
+-, zstdSupport ? false, zstd
+-
+-# for passthru.tests
+-, coeurl
+-, curlpp
+-, haskellPackages
+-, ocamlPackages
+-, phpExtensions
+-, pkgsStatic
+-, python3
+-, tests
+-, testers
+-, fetchpatch
++{
++  lib,
++  stdenv,
++  fetchurl,
++  darwin,
++  pkg-config,
++  perl,
++  nixosTests,
++  autoreconfHook,
++  brotliSupport ? false,
++  brotli,
++  c-aresSupport ? false,
++  c-aresMinimal,
++  gnutlsSupport ? false,
++  gnutls,
++  gsaslSupport ? false,
++  gsasl,
++  gssSupport ?
++    with stdenv.hostPlatform;
++    (
++      !isWindows
++      &&
++        # disable gss because of: undefined reference to `k5_bcmp'
++        # a very sad story re static: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
++        !isStatic
++      &&
++        # the "mig" tool does not configure its compiler correctly. This could be
++        # fixed in mig, but losing gss support on cross compilation to darwin is
++        # not worth the effort.
++        !(isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform))
++    ),
++  libkrb5,
++  http2Support ? true,
++  nghttp2,
++  http3Support ? false,
++  nghttp3,
++  ngtcp2,
++  quictls,
++  websocketSupport ? false,
++  idnSupport ? false,
++  libidn2,
++  ldapSupport ? false,
++  openldap,
++  opensslSupport ? zlibSupport,
++  openssl,
++  pslSupport ? false,
++  libpsl,
++  rtmpSupport ? false,
++  rtmpdump,
++  scpSupport ? zlibSupport && !stdenv.hostPlatform.isSunOS && !stdenv.hostPlatform.isCygwin,
++  libssh2,
++  wolfsslSupport ? false,
++  wolfssl,
++  rustlsSupport ? false,
++  rustls-ffi,
++  zlibSupport ? true,
++  zlib,
++  zstdSupport ? false,
++  zstd,
++
++  # for passthru.tests
++  coeurl,
++  curlpp,
++  haskellPackages,
++  ocamlPackages,
++  phpExtensions,
++  pkgsStatic,
++  python3,
++  tests,
++  testers,
++  fetchpatch,
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -45,7 +76,15 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+ 
+-assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsSupport ]) > 1);
++assert
++  !(
++    (lib.count (x: x) [
++      gnutlsSupport
++      opensslSupport
++      wolfsslSupport
++      rustlsSupport
++    ]) > 1
++  );
+ 
+ let
+   openssl' = if http3Support then quictls else openssl;
+@@ -53,14 +92,16 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.12.1";
++  version = "8.14.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
+-      "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
++      "https://github.com/curl/curl/releases/download/curl-${
++        builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
++      }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-A0Hx7ZeibIEauuvTfWK4M5VnkrdgfqPxXQAWE8dt4gI=";
++    hash = "sha256-s2NM/FOMcsnGynlO9Mc9f9vRceje4tuDfYOl5FIxACo=";
+   };
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+@@ -70,7 +111,13 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs scripts
+   '';
+ 
+-  outputs = [ "bin" "dev" "out" "man" "devdoc" ];
++  outputs = [
++    "bin"
++    "dev"
++    "out"
++    "man"
++    "devdoc"
++  ];
+   separateDebugInfo = stdenv.hostPlatform.isLinux;
+ 
+   enableParallelBuilding = true;
+@@ -83,34 +130,43 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_LDFLAGS = "-liconv";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config perl ] ++ lib.optionals stdenv.hostPlatform.isOpenBSD [ autoreconfHook ];
++  nativeBuildInputs = [
++    pkg-config
++    perl
++  ] ++ lib.optionals stdenv.hostPlatform.isOpenBSD [ autoreconfHook ];
+ 
+   # Zlib and OpenSSL must be propagated because `libcurl.la' contains
+   # "-lz -lssl", which aren't necessary direct build inputs of
+   # applications that use Curl.
+   propagatedBuildInputs =
+-    lib.optional brotliSupport brotli ++
+-    lib.optional c-aresSupport c-aresMinimal ++
+-    lib.optional gnutlsSupport gnutls ++
+-    lib.optional gsaslSupport gsasl ++
+-    lib.optional gssSupport libkrb5 ++
+-    lib.optional http2Support nghttp2 ++
+-    lib.optionals http3Support [ nghttp3 ngtcp2 ] ++
+-    lib.optional idnSupport libidn2 ++
+-    lib.optional ldapSupport openldap ++
+-    lib.optional opensslSupport openssl' ++
+-    lib.optional pslSupport libpsl ++
+-    lib.optional rtmpSupport rtmpdump ++
+-    lib.optional scpSupport libssh2 ++
+-    lib.optional wolfsslSupport wolfssl ++
+-    lib.optional rustlsSupport rustls-ffi ++
+-    lib.optional zlibSupport zlib ++
+-    lib.optional zstdSupport zstd ++
+-    lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
+-      CoreFoundation
+-      CoreServices
+-      SystemConfiguration
+-    ]);
++    lib.optional brotliSupport brotli
++    ++ lib.optional c-aresSupport c-aresMinimal
++    ++ lib.optional gnutlsSupport gnutls
++    ++ lib.optional gsaslSupport gsasl
++    ++ lib.optional gssSupport libkrb5
++    ++ lib.optional http2Support nghttp2
++    ++ lib.optionals http3Support [
++      nghttp3
++      ngtcp2
++    ]
++    ++ lib.optional idnSupport libidn2
++    ++ lib.optional ldapSupport openldap
++    ++ lib.optional opensslSupport openssl'
++    ++ lib.optional pslSupport libpsl
++    ++ lib.optional rtmpSupport rtmpdump
++    ++ lib.optional scpSupport libssh2
++    ++ lib.optional wolfsslSupport wolfssl
++    ++ lib.optional rustlsSupport rustls-ffi
++    ++ lib.optional zlibSupport zlib
++    ++ lib.optional zstdSupport zstd
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        CoreFoundation
++        CoreServices
++        SystemConfiguration
++      ]
++    );
+ 
+   # for the second line see https://curl.haxx.se/mail/tracker-2014-03/0087.html
+   preConfigure = ''
+@@ -118,7 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
+     rm src/tool_hugehelp.c
+   '';
+ 
+-  configureFlags = [
++  configureFlags =
++    [
+       "--enable-versioned-symbols"
+       # Build without manual
+       "--disable-manual"
+@@ -142,19 +199,21 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.withFeatureAs wolfsslSupport "wolfssl" (lib.getDev wolfssl))
+     ]
+     ++ lib.optional gssSupport "--with-gssapi=${lib.getDev libkrb5}"
+-       # For the 'urandom', maybe it should be a cross-system option
+-    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+-       "--with-random=/dev/urandom"
++    # For the 'urandom', maybe it should be a cross-system option
++    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-random=/dev/urandom"
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback to nss-cacert from the default profile.
+       # Without this curl might detect /etc/ssl/cert.pem at build time on macOS, causing curl to ignore NIX_SSL_CERT_FILE.
+       "--without-ca-bundle"
+       "--without-ca-path"
+-    ] ++ lib.optionals (!gnutlsSupport && !opensslSupport && !wolfsslSupport && !rustlsSupport) [
++    ]
++    ++ lib.optionals (!gnutlsSupport && !opensslSupport && !wolfsslSupport && !rustlsSupport) [
+       "--without-ssl"
+-    ] ++ lib.optionals (rustlsSupport && !stdenv.hostPlatform.isDarwin) [
++    ]
++    ++ lib.optionals (rustlsSupport && !stdenv.hostPlatform.isDarwin) [
+       "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt"
+-    ] ++ lib.optionals (gnutlsSupport && !stdenv.hostPlatform.isDarwin) [
++    ]
++    ++ lib.optionals (gnutlsSupport && !stdenv.hostPlatform.isDarwin) [
+       "--with-ca-path=/etc/ssl/certs"
+     ];
+ 
+@@ -165,61 +224,78 @@ stdenv.mkDerivation (finalAttrs: {
+   # they cannot be run concurrently and are a bottleneck
+   # tests are available in passthru.tests.withCheck
+   doCheck = false;
+-  preCheck = ''
+-    patchShebangs tests/
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # bad interaction with sandbox if enabled?
+-    rm tests/data/test1453
+-    rm tests/data/test1086
+-  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+-    # different resolving behaviour?
+-    rm tests/data/test1592
+-  '';
++  preCheck =
++    ''
++      patchShebangs tests/
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # bad interaction with sandbox if enabled?
++      rm tests/data/test1453
++      rm tests/data/test1086
++    ''
++    + lib.optionalString stdenv.hostPlatform.isMusl ''
++      # different resolving behaviour?
++      rm tests/data/test1592
++    '';
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  postInstall = ''
+-    moveToOutput bin/curl-config "$dev"
+-
+-    # Install completions
+-    make -C scripts install
+-  '' + lib.optionalString scpSupport ''
+-    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getLib libssh2}|' -i "$out"/lib/*.la
+-  '' + lib.optionalString gnutlsSupport ''
+-    ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}
+-    ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4
+-    ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4.4.0
+-  '';
++  postInstall =
++    ''
++      moveToOutput bin/curl-config "$dev"
++
++      # Install completions
++      make -C scripts install
++    ''
++    + lib.optionalString scpSupport ''
++      sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getLib libssh2}|' -i "$out"/lib/*.la
++    ''
++    + lib.optionalString gnutlsSupport ''
++      ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}
++      ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4
++      ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4.4.0
++    '';
+ 
+-  passthru = let
+-    useThisCurl = attr: attr.override { curl = finalAttrs.finalPackage; };
+-  in {
+-    inherit opensslSupport;
+-    openssl = openssl';
+-    tests = {
+-      withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+-      fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+-      curlpp = useThisCurl curlpp;
+-      coeurl = useThisCurl coeurl;
+-      haskell-curl = useThisCurl haskellPackages.curl;
+-      ocaml-curly = useThisCurl ocamlPackages.curly;
+-      pycurl = useThisCurl python3.pkgs.pycurl;
+-      php-curl = useThisCurl phpExtensions.curl;
+-      # error: attribute 'override' missing
+-      # Additional checking with support http3 protocol.
+-      # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+-      nginx-http3 = nixosTests.nginx-http3;
+-      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      static = pkgsStatic.curl;
++  passthru =
++    let
++      useThisCurl = attr: attr.override { curl = finalAttrs.finalPackage; };
++    in
++    {
++      inherit opensslSupport;
++      openssl = openssl';
++      tests = {
++        withCheck = finalAttrs.finalPackage.overrideAttrs (_: {
++          doCheck = true;
++        });
++        fetchpatch = tests.fetchpatch.simple.override {
++          fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // {
++            version = 1;
++          };
++        };
++        curlpp = useThisCurl curlpp;
++        coeurl = useThisCurl coeurl;
++        haskell-curl = useThisCurl haskellPackages.curl;
++        ocaml-curly = useThisCurl ocamlPackages.curly;
++        pycurl = useThisCurl python3.pkgs.pycurl;
++        php-curl = useThisCurl phpExtensions.curl;
++        # error: attribute 'override' missing
++        # Additional checking with support http3 protocol.
++        # nginx-http3 = useThisCurl nixosTests.nginx-http3;
++        nginx-http3 = nixosTests.nginx-http3;
++        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++        static = pkgsStatic.curl;
++      };
+     };
+-  };
+ 
+   meta = {
+     changelog = "https://curl.se/ch/${finalAttrs.version}.html";
+     description = "Command line tool for transferring files with URL syntax";
+-    homepage    = "https://curl.se/";
++    homepage = "https://curl.se/";
+     license = lib.licenses.curl;
+-    maintainers = with lib.maintainers; [ lovek323 Scrumplex ];
++    maintainers = with lib.maintainers; [
++      lovek323
++      Scrumplex
++    ];
+     platforms = lib.platforms.all;
+     # Fails to link against static brotli or gss
+     broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);

@@ -1,19 +1,21 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] readest: 0.9.43 -> 0.9.51; disable telemetry
-Date: Sat, 31 May 2025 18:04:14 +0000
-Message-ID: <411465.r2884416552@nixpkgs.nixlore.dev>
-In-Reply-To: <411465@nixpkgs.nixlore.dev>
-References: <411465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: build against system jemalloc [second try]
+Date: Sat, 31 May 2025 19:09:47 +0000
+Message-ID: <411265.r2884464804@nixpkgs.nixlore.dev>
+In-Reply-To: <411265@nixpkgs.nixlore.dev>
+References: <411265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411465#pullrequestreview-2884416552
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265#pullrequestreview-2884464804
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Re-tested briefly and it seems to be working fine.
+This is much simpler.
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Let me know when its good to merge, i see you are pushing new commits.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>

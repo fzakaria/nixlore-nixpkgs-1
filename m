@@ -1,34 +1,35 @@
-From: "Mica" <paperdigits@users.noreply.github.com>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/by-name/ar/art/package.nix
-Date: Sat, 31 May 2025 16:17:08 +0000
-Message-ID: <412709.patch.d5a24c8ead3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update meta.
+Date: Sat, 31 May 2025 16:17:09 +0000
+Message-ID: <412709.patch.3c8f47ddc157@nixpkgs.nixlore.dev>
 In-Reply-To: <412709@nixpkgs.nixlore.dev>
 References: <412709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412709/commits/d5a24c8ead3f4a981fd4131731a490e39de5420b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412709/commits/3c8f47ddc157ac797fd302225038fc4607877b44
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 ---
- pkgs/by-name/ar/art/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ar/art/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-index 11f74632f651..6854015e9d81 100644
+index 6854015e9d81..c759e8c713ea 100644
 --- a/pkgs/by-name/ar/art/package.nix
 +++ b/pkgs/by-name/ar/art/package.nix
-@@ -44,8 +44,8 @@ stdenv.mkDerivation rec {
+@@ -105,9 +105,9 @@ stdenv.mkDerivation rec {
+   env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
  
-   src = fetchFromGitHub {
-     owner = "artpixls";
--    repo = "art";
--    rev = version;
-+    repo = "ART";
-+    tag = version;
-     hash = "sha256-lKjYSKjZSJ9HtbmGWFR0bVv6hLnRzpklq2ueWirJ+Nw=";
-   };
- 
+   meta = {
+-    description = "A raw converter based on RawTherapee";
+-    homepage = "https://bitbucket.org/agriggio/art/";
+-    license = lib.licenses.gpl3Only;
++    description = "Raw converter based on RawTherapee";
++    homepage = "https://art.pixls.us";
++    license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ paperdigits ];
+     mainProgram = "art";
+     platforms = lib.platforms.linux;

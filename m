@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Sat, 31 May 2025 14:47:20 +0000
-Message-ID: <412068.rc2117918274@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.rc2117824318@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.rc2117824318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] usnparser: init at 4.1.6
+Date: Sat, 31 May 2025 14:59:16 +0000
+Message-ID: <412378.c2925300988@nixpkgs.nixlore.dev>
+In-Reply-To: <412378@nixpkgs.nixlore.dev>
+References: <412378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2117918274
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412378#issuecomment-2925300988
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-> @@ -24,8 +25,98 @@ jobs:
-> [...]
-> +            const { readFile } = require('node:fs/promises')
-> +            const body = await readFile('review.md', 'utf-8')
-> +
-> +            const pendingReview = (await github.rest.pulls.listReviews({
-> +              owner: context.repo.owner,
-> +              repo: context.repo.repo,
-> +              pull_number: context.payload.pull_request.number,
-> +              per_page: 100
+> It has not been updated for too long, and upstream has no energy to maintain it
 
-Turns out.. using proper pagination is not hard and not more complex. It.. just works. Thanks for making me try :D
+You think that I need to closed this one ? You right, this tool is quite old.

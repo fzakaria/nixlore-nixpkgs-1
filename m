@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bt-migrate:_0-unstable-2023-08-17_=E2=86=92_0-u?= =?utf-8?q?nstable-2025-05-31?=
-Date: Sat, 31 May 2025 00:06:17 +0000
-Message-ID: <412511.merged.1748649977@nixpkgs.nixlore.dev>
-In-Reply-To: <412511@nixpkgs.nixlore.dev>
-References: <412511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpi-agent: add edid support
+Date: Sat, 31 May 2025 00:06:34 +0000
+Message-ID: <412302.r2882908063@nixpkgs.nixlore.dev>
+In-Reply-To: <412302@nixpkgs.nixlore.dev>
+References: <412302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412511
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412302#pullrequestreview-2882908063
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a8c0c8ddb8719ff81a68ca1bb5515fe47dab2e.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

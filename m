@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.taglib: 2.0.2 -> 2.1
-Date: Sat, 31 May 2025 07:19:15 +0000
-Message-ID: <412580.patch.884f87ec2c25@nixpkgs.nixlore.dev>
-In-Reply-To: <412580@nixpkgs.nixlore.dev>
-References: <412580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python314: add zstd dependency
+Date: Sat, 31 May 2025 07:19:32 +0000
+Message-ID: <412581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412580/commits/884f87ec2c25184589a490628a65c57d79cbef64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taglib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #409307.
 
-diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
-index 1f93bf749102..fc9ad9d6f58a 100644
---- a/pkgs/by-name/ta/taglib/package.nix
-+++ b/pkgs/by-name/ta/taglib/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taglib";
--  version = "2.0.2";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "taglib";
-     repo = "taglib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3cJwCo2nUSRYkk8H8dzyg7UswNPhjfhyQ704Fn9yNV8=";
-+    hash = "sha256-1eIx4Lp/GZEBdHJcMN1zvctxJK2OAywuPzBwgtZgbmE=";
-   };
- 
-   strictDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412581
+base-commit: e49abd2ca328029a426df370843b129ee401e297

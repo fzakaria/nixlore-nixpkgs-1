@@ -1,31 +1,39 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] readability-cli: add JuliusFreudenberger as maintainer
-Date: Sat, 31 May 2025 20:56:20 +0000
-Message-ID: <412761.patch.273ef38f3b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] readability-cli: add update script
+Date: Sat, 31 May 2025 20:56:21 +0000
+Message-ID: <412761.patch.7dbe012677b7@nixpkgs.nixlore.dev>
 In-Reply-To: <412761@nixpkgs.nixlore.dev>
 References: <412761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412761/commits/273ef38f3b191f7e3a15201e4d2de164f8c2f48e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412761/commits/7dbe012677b72301af0b16e1ac8ba9f869b136b6
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/readability-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/re/readability-cli/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/re/readability-cli/package.nix b/pkgs/by-name/re/readability-cli/package.nix
-index a7bc5a158b1f..ad6085c13a48 100644
+index ad6085c13a48..3db319640057 100644
 --- a/pkgs/by-name/re/readability-cli/package.nix
 +++ b/pkgs/by-name/re/readability-cli/package.nix
-@@ -39,7 +39,7 @@ buildNpmPackage (finalAttrs: {
+@@ -3,6 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitLab,
+   installShellFiles,
++  nix-update-script,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -35,6 +36,8 @@ buildNpmPackage (finalAttrs: {
+       --zsh <(SHELL=zsh $out/bin/readable --completion)
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
      description = "Firefox Reader Mode in your terminal - get useful text from a web page using Mozilla's Readability library";
      homepage = "https://gitlab.com/gardenappl/readability-cli";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ juliusfreudenberger ];
-     mainProgram = "readable";
-   };
- })

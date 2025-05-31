@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix `beautifulsoup` error in `regenerate-hackage-packages.sh` on `haskell-updates` branch
-Date: Sat, 31 May 2025 18:22:45 +0000
-Message-ID: <412733.closed.1748715765@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 18:22:46 +0000
+Message-ID: <412733.reopened.1748715766@nixpkgs.nixlore.dev>
 In-Reply-To: <412733@nixpkgs.nixlore.dev>
 References: <412733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

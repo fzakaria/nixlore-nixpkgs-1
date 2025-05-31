@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: 1.28 -> 1.29
-Date: Sat, 31 May 2025 19:15:14 +0000
-Message-ID: <412392.rc2118176546@nixpkgs.nixlore.dev>
-In-Reply-To: <412392.rc2118168250@nixpkgs.nixlore.dev>
-References: <412392@nixpkgs.nixlore.dev> <412392.rc2118168250@nixpkgs.nixlore.dev>
+Subject: Re: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
+Date: Sat, 31 May 2025 19:17:13 +0000
+Message-ID: <412283.c2925610172@nixpkgs.nixlore.dev>
+In-Reply-To: <412283@nixpkgs.nixlore.dev>
+References: <412283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412392#discussion_r2118176546
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283#issuecomment-2925610172
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
-> @@ -30,6 +30,15 @@ python3Packages.buildPythonApplication rec {
-> [...]
->  
-> +  # Multiqc cannot remove temporary directories in some case.
-> +  # Default is 10 retries, lower it to 2
-> +  postPatch = ''
-> +    substituteInPlace multiqc/utils/util_functions.py \
-> +      --replace-fail \
-> +        max_retries: int = 10, \
-> +        max_retries: int = 2,
-
-The quotes are still missing :)
+Is this a problem since r-ryantm updated the package or did I miss something in testing when I innited it at 24+36? Could you try maybe at https://github.com/NixOS/nixpkgs/pull/397129 ?

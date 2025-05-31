@@ -1,19 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove `with lib` usage affecting changelog version
-Date: Sat, 31 May 2025 03:42:33 +0000
-Message-ID: <412535.c2924134431@nixpkgs.nixlore.dev>
-In-Reply-To: <412535@nixpkgs.nixlore.dev>
-References: <412535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-24.11] Firefox (beta, devedition): update to 140.b2
+Date: Sat, 31 May 2025 04:12:35 +0000
+Message-ID: <412533.c2924213015@nixpkgs.nixlore.dev>
+In-Reply-To: <412533@nixpkgs.nixlore.dev>
+References: <412533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412535#issuecomment-2924134431
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412533#issuecomment-2924213015
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@garbas @zimbatm @booxter @colemickens @Scrumplex @jopejoe1 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm in favor of removing `firefox-beta-bin` and `firefox-devedition-bin`. What do you think?
 
-Command: `nixpkgs-review pr 412535`
+We used to need the Dev Edition to develop extensions, but that's not necessary anymore. edolstra was also opposed to introducing unstable packages to nixpkgs. https://github.com/NixOS/nixpkgs/pull/16860

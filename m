@@ -1,17 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.31.7 -> 4.0.2
-Date: Sat, 31 May 2025 05:31:19 +0000
-Message-ID: <411837.c2924357191@nixpkgs.nixlore.dev>
-In-Reply-To: <411837@nixpkgs.nixlore.dev>
-References: <411837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-22
+Date: Sat, 31 May 2025 06:22:40 +0000
+Message-ID: <411623.c2924460465@nixpkgs.nixlore.dev>
+In-Reply-To: <411623@nixpkgs.nixlore.dev>
+References: <411623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411837#issuecomment-2924357191
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411623#issuecomment-2924460465
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think some packages will fail to build with cmake4 for now, e.g. openscad and lib3mf (https://github.com/openscad/openscad/issues/5940)
-
-Maybe it makes more sense to make it a separate package, e.g. cmake4?
+This should be good. Could you please merge it, @FliegendeWurst?

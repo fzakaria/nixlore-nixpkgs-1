@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubioath-flutter: 7.1.1 -> 7.2.2
-Date: Sat, 31 May 2025 08:12:59 +0000
-Message-ID: <412231.c2924655337@nixpkgs.nixlore.dev>
-In-Reply-To: <412231@nixpkgs.nixlore.dev>
-References: <412231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: 1.6.9 -> 1.7.0.0
+Date: Sat, 31 May 2025 08:22:07 +0000
+Message-ID: <412554.c2924664190@nixpkgs.nixlore.dev>
+In-Reply-To: <412554@nixpkgs.nixlore.dev>
+References: <412554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412231#issuecomment-2924655337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412554#issuecomment-2924664190
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412610
+Fixed PR in https://github.com/NixOS/nixpkgs/pull/412616

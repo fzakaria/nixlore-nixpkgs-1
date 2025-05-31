@@ -1,43 +1,32 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: fix update script
-Date: Sat, 31 May 2025 07:39:25 +0000
-Message-ID: <412592.patch.8c3921de646c@nixpkgs.nixlore.dev>
-In-Reply-To: <412592@nixpkgs.nixlore.dev>
-References: <412592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/manual-nixos: run on stable branches
+Date: Sat, 31 May 2025 07:39:37 +0000
+Message-ID: <412593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412592/commits/8c3921de646c8bba5b64e35d19fbd3aa35fb680f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412593
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d031f9457062759ad8f70fae01f4b6187f73a20)
----
- pkgs/by-name/go/google-chrome/update.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There is no reason not to build the NixOS manual on stable branches as well.
 
-diff --git a/pkgs/by-name/go/google-chrome/update.sh b/pkgs/by-name/go/google-chrome/update.sh
-index f31a67b4b700..c65b8ae4dfec 100755
---- a/pkgs/by-name/go/google-chrome/update.sh
-+++ b/pkgs/by-name/go/google-chrome/update.sh
-@@ -30,7 +30,7 @@ update_linux() {
-     local new_hash
-     local new_sri_hash
- 
--    read -ra version_info <<< "$(get_version_info "linux" "linux = stdenv.mkDerivation" "});")"
-+    read -ra version_info <<< "$(get_version_info "linux" "linux = stdenvNoCC.mkDerivation" "});")"
-     version="${version_info[0]}"
-     current_version="${version_info[1]}"
- 
-@@ -43,8 +43,8 @@ update_linux() {
-     new_hash="$(nix-prefetch-url "$download_url" 2>/dev/null)"
-     new_sri_hash="$(nix hash to-sri --type sha256 "$new_hash")"
- 
--    sed -i "/^  linux = stdenv.mkDerivation/,/^  });/s/version = \".*\"/version = \"$version\"/" "$DEFAULT_NIX"
--    sed -i "/^  linux = stdenv.mkDerivation/,/^  });/s|hash = \".*\"|hash = \"$new_sri_hash\"|" "$DEFAULT_NIX"
-+    sed -i "/^  linux = stdenvNoCC.mkDerivation/,/^  });/s/version = \".*\"/version = \"$version\"/" "$DEFAULT_NIX"
-+    sed -i "/^  linux = stdenvNoCC.mkDerivation/,/^  });/s|hash = \".*\"|hash = \"$new_sri_hash\"|" "$DEFAULT_NIX"
- 
-     echo "[Nix] Linux google-chrome: $current_version -> $version with hash $new_hash"
- }
+Also removing the restricted-eval, because it turned out not to be necessary for the nixpkgs-manual either.
+
+Addresses https://github.com/NixOS/nixpkgs/pull/412102#issuecomment-2924574738.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412593
+base-commit: 2d031f9457062759ad8f70fae01f4b6187f73a20

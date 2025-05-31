@@ -1,32 +1,27 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
-Date: Sat, 31 May 2025 10:16:51 +0000
-Message-ID: <408333.c2924871715@nixpkgs.nixlore.dev>
-In-Reply-To: <408333@nixpkgs.nixlore.dev>
-References: <408333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
+Date: Sat, 31 May 2025 11:32:19 +0000
+Message-ID: <408461.rc2117735026@nixpkgs.nixlore.dev>
+In-Reply-To: <408461.rc2115938563@nixpkgs.nixlore.dev>
+References: <408461@nixpkgs.nixlore.dev> <408461.rc2115938563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#issuecomment-2924871715
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2117735026
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Submitted two patches to upstream: https://github.com/tytso/e2fsprogs/pull/230. We can drop them here when they get merged in later versions.
+> diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    install -Dm644 Binaries/Digits/*.txt -t "$out"/lib/y-cruncher/Binaries/Digits/
+> +    install -Dm644 Custom\ Formulas/*.cfg -t "$out"/lib/y-cruncher/Custom\ Formulas/
+> +
+> +    mkdir -p "$out"/bin/
+> +    echo "#!/bin/bash" > "$out"/bin/y-cruncher
+> +    echo "exec ${placeholder "out"}/lib/y-cruncher/y-cruncher \$@" >> "$out"/bin/y-cruncher
+> +    chmod 755 "$out"/bin/y-cruncher
+> +    patchShebangs "$out"/bin/y-cruncher
 
-Originally I was doing hacky things (below) with `patchelf` so the `dlopen` will pick up `libarchive` in the `RPATH`, but in the end I decided to simply link it directly, instead of upstream's way using `dlopen`.
-
-```nix
-# Add libarchive to RPATH; also to DT_NEEDED to not have it shrunk later in patchelf hook.
-# As long as "libarchive.so" exists in the RPATH, the RPATH will be kept.
-postBuild =
-  lib.optionalString (withLibarchive && !stdenv.isDarwin) ''
-    patchelf ./misc/mke2fs \
-      --add-rpath "${lib.makeLibraryPath [ libarchive' ]}" \
-      --add-needed "libarchive.so"
-  ''
-  + lib.optionalString (withLibarchive && stdenv.isDarwin) ''
-    install_name_tool ./misc/mke2fs \
-      -add_rpath "${lib.makeLibraryPath [ libarchive' ]}"
-  '';
-```
+yeah i believe it would be more consistent with other derivations

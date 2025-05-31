@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.packages.v4l2loopback: 0.13.2 -> 0.15.0
-Date: Sat, 31 May 2025 04:13:51 +0000
-Message-ID: <412564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.packages.v4l2loopback: 0.13.2 -> 0.15.0
+Date: Sat, 31 May 2025 04:13:52 +0000
+Message-ID: <412564.patch.36e51d32b079@nixpkgs.nixlore.dev>
+In-Reply-To: <412564@nixpkgs.nixlore.dev>
+References: <412564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412564/commits/36e51d32b0799b0b4405f19f472c9a83b6171615
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #411777.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ff9508371c3311b64e3774089214c72ff5a83f33)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412564
-base-commit: added258d119000b81af2a56b000555eff2709f3
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index f119c5c1ad24..f1b0d4ba1a53 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.13.2";
++  version = "0.15.0";
+ 
+ in
+ stdenv.mkDerivation {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+     rev = "v${version}";
+-    hash = "sha256-rcwgOXnhRPTmNKUppupfe/2qNUBDUqVb3TeDbrP5pnU=";
++    hash = "sha256-fa3f8GDoQTkPppAysrkA7kHuU5z2P2pqI8dKhuKYh04=";
+   };
+ 
+   hardeningDisable = [

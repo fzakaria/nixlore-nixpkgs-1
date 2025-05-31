@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluemail: Redirect of OAuth flow fails
-Date: Sat, 31 May 2025 22:00:46 +0000
-Message-ID: <411000.c2925799398@nixpkgs.nixlore.dev>
-In-Reply-To: <411000@nixpkgs.nixlore.dev>
-References: <411000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.11.18 -> 3.12.10
+Date: Sat, 31 May 2025 22:33:21 +0000
+Message-ID: <410940.closed.1748730801@nixpkgs.nixlore.dev>
+In-Reply-To: <410940@nixpkgs.nixlore.dev>
+References: <410940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411000#issuecomment-2925799398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/bluemail-core-dumped-nixos-25-05-with-nvidia-gpu/65029/2
+Closed without merging.

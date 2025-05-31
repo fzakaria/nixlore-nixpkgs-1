@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.8 -> 0.7.9
-Date: Sat, 31 May 2025 17:32:08 +0000
-Message-ID: <412492.merged.1748712728@nixpkgs.nixlore.dev>
-In-Reply-To: <412492@nixpkgs.nixlore.dev>
-References: <412492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: fix 'hasNoMaintainers'
+Date: Sat, 31 May 2025 17:34:00 +0000
+Message-ID: <412184.rc2118100275@nixpkgs.nixlore.dev>
+In-Reply-To: <412184.rc2114841793@nixpkgs.nixlore.dev>
+References: <412184@nixpkgs.nixlore.dev> <412184.rc2114841793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412184#discussion_r2118100275
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f5b5fcccb27f1e783e3b5a2d25b16b7d8ce990.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -110,9 +110,7 @@ let
+>    hasUnfreeLicense = attrs: hasLicense attrs && isUnfree attrs.meta.license;
+>  
+>    hasNoMaintainers =
+> -    attrs:
+> -    (attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0)
+> -    && (attrs ? meta.teams && (length attrs.meta.teams) == 0);
+> +    attrs: (attrs.meta.maintainers or [ ] == [ ]) && (attrs.meta.teams or [ ] == [ ]);
+
+Haskell packages are auto generated, so almost none have maintainers set.

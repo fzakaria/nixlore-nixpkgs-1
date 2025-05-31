@@ -1,15 +1,18 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jq: CVE-2024-53427 & CVE-2025-48060
-Date: Sat, 31 May 2025 14:02:11 +0000
-Message-ID: <411881.closed.1748700131@nixpkgs.nixlore.dev>
-In-Reply-To: <411881@nixpkgs.nixlore.dev>
-References: <411881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.31.7 -> 4.0.2
+Date: Sat, 31 May 2025 14:18:20 +0000
+Message-ID: <411837.c2925234223@nixpkgs.nixlore.dev>
+In-Reply-To: <411837@nixpkgs.nixlore.dev>
+References: <411837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411881
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411837#issuecomment-2925234223
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll do that when I get back to my PC:
+- cmake -> cmake3
+- cmake3
+- cmake4

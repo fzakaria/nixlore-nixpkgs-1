@@ -1,36 +1,85 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: 1.28 -> 1.29
-Date: Sat, 31 May 2025 18:09:32 +0000
-Message-ID: <412392.rc2118136909@nixpkgs.nixlore.dev>
-In-Reply-To: <412392.patch.fd230b25b24d@nixpkgs.nixlore.dev>
-References: <412392@nixpkgs.nixlore.dev> <412392.patch.fd230b25b24d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv: reuse already built uv binary
+Date: Sat, 31 May 2025 18:25:58 +0000
+Message-ID: <412206.c2925541712@nixpkgs.nixlore.dev>
+In-Reply-To: <412206@nixpkgs.nixlore.dev>
+References: <412206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412392#discussion_r2118136909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412206#issuecomment-2925541712
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
-> @@ -30,6 +30,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->    ];
->  
-> +  patches = [
-> +    # Multiqc cannot remove temporary directories in some case.
-> +    # Default is 10 retries, lower it to 2
-> +    ./multiqc-maxretries.patch
-> +  ];
-> +
+## `nixpkgs-review` result
 
-I would recommend using:
-```nix
-postPatch = ''
-  substituteInPlace multiqc/utils/util_functions.py \
-    --replace-fail \
-      max_retries: int = 10, \
-      max_retries: int = 2,
-'';
-```
-instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412206 --skip-package-regex home-assistant.*`
+Commit: `0b12c690c53b5d98d8fc75e2469eff1c4f08a7e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist

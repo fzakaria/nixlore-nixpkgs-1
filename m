@@ -1,35 +1,27 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update meta.
-Date: Sat, 31 May 2025 16:17:09 +0000
-Message-ID: <412709.patch.3c8f47ddc157@nixpkgs.nixlore.dev>
-In-Reply-To: <412709@nixpkgs.nixlore.dev>
-References: <412709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Date: Sat, 31 May 2025 16:17:30 +0000
+Message-ID: <412589.rc2118029905@nixpkgs.nixlore.dev>
+In-Reply-To: <412589.patch.0e0ac8143c0a@nixpkgs.nixlore.dev>
+References: <412589@nixpkgs.nixlore.dev> <412589.patch.0e0ac8143c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412709/commits/3c8f47ddc157ac797fd302225038fc4607877b44
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#discussion_r2118029905
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/art/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  meta = {
+> +    changelog = "https://github.com/prettier/prettier/blob/${finalAttrs.version}/CHANGELOG.md#${
+> +      lib.strings.replaceString "." "" finalAttrs.version
+> +    }";
 
-diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-index 6854015e9d81..c759e8c713ea 100644
---- a/pkgs/by-name/ar/art/package.nix
-+++ b/pkgs/by-name/ar/art/package.nix
-@@ -105,9 +105,9 @@ stdenv.mkDerivation rec {
-   env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
- 
-   meta = {
--    description = "A raw converter based on RawTherapee";
--    homepage = "https://bitbucket.org/agriggio/art/";
--    license = lib.licenses.gpl3Only;
-+    description = "Raw converter based on RawTherapee";
-+    homepage = "https://art.pixls.us";
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ paperdigits ];
-     mainProgram = "art";
-     platforms = lib.platforms.linux;
+The `#` anchor seems unnecessary, since the version it would refer to should always be at the top of the changelog.

@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.45.1 -> 0.45.2
-Date: Sat, 31 May 2025 21:09:13 +0000
-Message-ID: <412673.merged.1748725753@nixpkgs.nixlore.dev>
-In-Reply-To: <412673@nixpkgs.nixlore.dev>
-References: <412673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
+Date: Sat, 31 May 2025 21:09:15 +0000
+Message-ID: <412746.rc2118255973@nixpkgs.nixlore.dev>
+In-Reply-To: <412746.patch.0a7e3cfa0e75@nixpkgs.nixlore.dev>
+References: <412746@nixpkgs.nixlore.dev> <412746.patch.0a7e3cfa0e75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412673
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2118255973
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cfaa51a9b453f2eda97d3f367cc8e9a3cfb8619.
+> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+> @@ -164,9 +164,54 @@ in
+> [...]
+> +  /**
+> +    We use `callPackage' to be able to omit function arguments that can be
+> +    obtained `pkgs` or `buildPackages` and their `xorg` package sets. Use
+> +    `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
+> +
+> +    # Inputs (positional)
+> +
+> +    - `funcOrPath` - `((AttrSet -> a) | Path)`
+
+```suggestion
+    - `funcOrPath` - `(AttrSet -> a) | Path`
+```

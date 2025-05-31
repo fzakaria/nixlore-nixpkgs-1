@@ -1,76 +1,216 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.chromadb: 0.5.20 -> 0.6.3
-Date: Sat, 31 May 2025 00:37:40 +0000
-Message-ID: <412528.patch.249fd9d0d783@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.chromadb_0: init at 0.6.3
+Date: Sat, 31 May 2025 00:37:41 +0000
+Message-ID: <412528.patch.23d0f1537ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <412528@nixpkgs.nixlore.dev>
 References: <412528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528/commits/249fd9d0d7839b5c48a7235d74a59b1ecb5467cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528/commits/23d0f1537ac33e32a1ea8b7105d304f3a65e107a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last of the pre-1.0.0 releases. Required by some legacy AI packages.
-
-changelog: https://github.com/chroma-core/chroma/releases/tag/0.6.3
+Pins old version to support legacy AI packages.
 ---
- .../python-modules/chromadb/default.nix       | 46 ++++++++++++-------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+ .../development/python-modules/chromadb/0.nix | 220 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 222 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chromadb/0.nix
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 0ed23ba17596..f9f226405f7e 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -63,25 +63,26 @@
- 
- buildPythonPackage rec {
-   pname = "chromadb";
--  version = "0.5.20";
+diff --git a/pkgs/development/python-modules/chromadb/0.nix b/pkgs/development/python-modules/chromadb/0.nix
+new file mode 100644
+index 000000000000..87b3c66fee5a
+--- /dev/null
++++ b/pkgs/development/python-modules/chromadb/0.nix
+@@ -0,0 +1,220 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools-scm,
++  setuptools,
++
++  # build inputs
++  cargo,
++  pkg-config,
++  protobuf,
++  rustc,
++  rustPlatform,
++  openssl,
++
++  # dependencies
++  bcrypt,
++  build,
++  fastapi,
++  grpcio,
++  httpx,
++  importlib-resources,
++  kubernetes,
++  mmh3,
++  numpy,
++  onnxruntime,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-grpc,
++  opentelemetry-instrumentation-fastapi,
++  opentelemetry-sdk,
++  orjson,
++  overrides,
++  posthog,
++  pulsar-client,
++  pydantic,
++  pypika,
++  pyyaml,
++  requests,
++  tenacity,
++  tokenizers,
++  tqdm,
++  typer,
++  typing-extensions,
++  uvicorn,
++  zstd,
++
++  # optional dependencies
++  chroma-hnswlib,
++
++  # tests
++  hypothesis,
++  psutil,
++  pytest-asyncio,
++  pytestCheckHook,
++
++  # passthru
++  nixosTests,
++  nix-update-script,
++}:
++
++buildPythonPackage rec {
++  pname = "chromadb_0";
 +  version = "0.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chroma-core";
-     repo = "chroma";
-     tag = version;
--    hash = "sha256-DQHkgCHtrn9xi7Kp7TZ5NP1EtFtTH5QOvne9PUvxsWc=";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chroma-core";
++    repo = "chroma";
++    tag = version;
 +    hash = "sha256-yvAX8buETsdPvMQmRK5+WFz4fVaGIdNlfhSadtHwU5U=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    name = "${pname}-${version}-vendor";
--    hash = "sha256-ZtCTg8qNCiqlH7RsZxaWUNAoazdgmXP2GtpjDpRdvbk=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
 +    name = "${pname}-${version}";
 +    hash = "sha256-lHRBXJa/OFNf4x7afEJw9XcuDveTBIy3XpQ3+19JXn4=";
-   };
- 
-   pythonRelaxDeps = [
-     "chroma-hnswlib"
-     "orjson"
-+    "tokenizers"
-   ];
- 
-   build-system = [
-@@ -166,9 +167,11 @@ buildPythonPackage rec {
-     # Tests are flaky / timing sensitive
-     "test_fastapi_server_token_authn_allows_when_it_should_allow"
-     "test_fastapi_server_token_authn_rejects_when_it_should_reject"
++  };
 +
-     # Issue with event loop
-     "test_http_client_bw_compatibility"
--    # Issue with httpx
++  pythonRelaxDeps = [
++    "chroma-hnswlib"
++    "orjson"
++    "tokenizers"
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeBuildInputs = [
++    cargo
++    pkg-config
++    protobuf
++    rustc
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    openssl
++    zstd
++  ];
++
++  dependencies = [
++    bcrypt
++    build
++    chroma-hnswlib
++    fastapi
++    grpcio
++    httpx
++    importlib-resources
++    kubernetes
++    mmh3
++    numpy
++    onnxruntime
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-grpc
++    opentelemetry-instrumentation-fastapi
++    opentelemetry-sdk
++    orjson
++    overrides
++    posthog
++    pulsar-client
++    pydantic
++    pypika
++    pyyaml
++    requests
++    tenacity
++    tokenizers
++    tqdm
++    typer
++    typing-extensions
++    uvicorn
++  ];
++
++  nativeCheckInputs = [
++    hypothesis
++    psutil
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # Disable on aarch64-linux due to broken onnxruntime
++  # https://github.com/microsoft/onnxruntime/issues/10038
++  pythonImportsCheck = lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ "chromadb" ];
++
++  # Test collection breaks on aarch64-linux
++  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
++
++  env = {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  pytestFlagsArray = [
++    "-x" # these are slow tests, so stop on the first failure
++    "-v"
++  ];
++
++  preCheck = ''
++    (($(ulimit -n) < 1024)) && ulimit -n 1024
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTests = [
++    # Tests are flaky / timing sensitive
++    "test_fastapi_server_token_authn_allows_when_it_should_allow"
++    "test_fastapi_server_token_authn_rejects_when_it_should_reject"
++
++    # Issue with event loop
++    "test_http_client_bw_compatibility"
 +
 +    # httpx ReadError
-     "test_not_existing_collection_delete"
-   ];
- 
-@@ -181,6 +184,17 @@ buildPythonPackage rec {
-     "chromadb/test/property/test_cross_version_persist.py"
-     "chromadb/test/stress/"
-     "chromadb/test/test_api.py"
++    "test_not_existing_collection_delete"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "chromadb/test/auth/test_simple_rbac_authz.py"
++    "chromadb/test/db/test_system.py"
++    "chromadb/test/ef/test_default_ef.py"
++    "chromadb/test/property/"
++    "chromadb/test/property/test_cross_version_persist.py"
++    "chromadb/test/stress/"
++    "chromadb/test/test_api.py"
 +
 +    # httpx failures
 +    "chromadb/test/api/test_delete_database.py"
@@ -82,35 +222,39 @@ index 0ed23ba17596..f9f226405f7e 100644
 +
 +    # Hypothesis FailedHealthCheck due to nested @given tests
 +    "chromadb/test/cache/test_cache.py"
-   ];
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru.tests = {
++    inherit (nixosTests) chromadb;
++  };
++
++  # nixpkgs-update: no auto update
++  # 0.6.3 is the last of the 0.x series
++
++  meta = {
++    description = "AI-native open-source embedding database";
++    homepage = "https://github.com/chroma-core/chroma";
++    changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      fab
++      sarahec
++    ];
++    mainProgram = "chroma";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index db966ff2b84e..844d11d26302 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2458,6 +2458,8 @@ self: super: with self; {
  
-   __darwinAllowLocalNetworking = true;
-@@ -198,17 +212,17 @@ buildPythonPackage rec {
-         "([0-9].+)"
-       ];
-     };
--  };
+   chromadb = callPackage ../development/python-modules/chromadb { };
  
--  meta = {
--    description = "AI-native open-source embedding database";
--    homepage = "https://github.com/chroma-core/chroma";
--    changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      fab
--      sarahec
--    ];
--    mainProgram = "chroma";
-+    meta = {
-+      description = "AI-native open-source embedding database";
-+      homepage = "https://github.com/chroma-core/chroma";
-+      changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
-+      license = lib.licenses.asl20;
-+      maintainers = with lib.maintainers; [
-+        fab
-+        sarahec
-+      ];
-+      mainProgram = "chroma";
-+    };
-   };
- }
++  chromadb_0 = callPackage ../development/python-modules/chromadb/0.nix { };
++
+   chromaprint = callPackage ../development/python-modules/chromaprint { };
+ 
+   ci-info = callPackage ../development/python-modules/ci-info { };

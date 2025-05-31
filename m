@@ -1,31 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s.tests: fix eval
-Date: Sat, 31 May 2025 20:24:19 +0000
-Message-ID: <412756.patch.24134e86b7ef@nixpkgs.nixlore.dev>
-In-Reply-To: <412756@nixpkgs.nixlore.dev>
-References: <412756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `regenerate-hackage-packages.sh` on `haskell-updates`
+Date: Sat, 31 May 2025 20:24:41 +0000
+Message-ID: <412740.closed.1748723081@nixpkgs.nixlore.dev>
+In-Reply-To: <412740@nixpkgs.nixlore.dev>
+References: <412740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412756/commits/24134e86b7efc45f8dc9a4445d4c7ff55748731e
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412740
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/k3s/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-index 5240f029139f..8d4203c1fb79 100644
---- a/nixos/tests/k3s/default.nix
-+++ b/nixos/tests/k3s/default.nix
-@@ -8,7 +8,7 @@ let
-     n: _: lib.strings.hasPrefix "k3s_" n && (builtins.tryEval pkgs.${n}).success
-   ) pkgs;
- in
--lib.recurseIntoAttrs {
-+{
-   airgap-images = lib.mapAttrs (
-     _: k3s: import ./airgap-images.nix { inherit system pkgs k3s; }
-   ) allK3s;
+Closed without merging.

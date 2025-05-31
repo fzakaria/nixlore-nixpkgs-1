@@ -1,21 +1,15 @@
-From: "foldfree" <foldfree@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shipwright: add aarch64-linux support
-Date: Sat, 31 May 2025 10:17:30 +0000
-Message-ID: <412639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.6.12 -> 0.6.13
+Date: Sat, 31 May 2025 10:21:03 +0000
+Message-ID: <412617.merged.1748686863@nixpkgs.nixlore.dev>
+In-Reply-To: <412617@nixpkgs.nixlore.dev>
+References: <412617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412639
-X-GitHub-Login: foldfree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412617
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried running the program on Asahi Linux (arm Linux on Apple Silicon) with `export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` and it just worked.
-
-I think it is safe to add aarch64-linux support in the package definition.
-
-@j0lol
-@matteo-pacini
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/412639
+Merged into master as dd4dabbd75dbad84c5022d3bcb9f47e0a08f6cf8.

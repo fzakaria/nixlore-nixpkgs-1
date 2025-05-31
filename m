@@ -1,54 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python313Packages.llama-index-question-gen-openai: 0.3.0 -> 0.3.1
-Date: Sat, 31 May 2025 08:52:00 +0000
-Message-ID: <412620.patch.05572e0f97be@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python313Packages.llama-cloud: 0.1.26 -> 0.1.29
+Date: Sat, 31 May 2025 08:52:01 +0000
+Message-ID: <412620.patch.6e1d3b314f92@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/05572e0f97be50dea2bb3ecbaaf25a7e4c1d6e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/6e1d3b314f92afb3d7691fbcf80b39f65d3aa0ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-question-gen-openai/default.nix       | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix b/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
-index 38b6e5dc8568..bea21efd68fa 100644
---- a/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
-@@ -2,27 +2,24 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  hatchling,
-   llama-index-core,
-   llama-index-llms-openai,
-   llama-index-program-openai,
--  poetry-core,
--  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
+index e070b10cd373..c0468d9d5979 100644
+--- a/pkgs/development/python-modules/llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-cloud/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-question-gen-openai";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "llama-cloud";
+-  version = "0.1.26";
++  version = "0.1.29";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_question_gen_openai";
+     pname = "llama_cloud";
      inherit version;
--    hash = "sha256-79O0aCMoCOnTR0ZwquqwDkG5D3X1LQyb+/ESB+CWPWI=";
-+    hash = "sha256-XpMRtDPMJYH/ilMfoZ+zqiGBW6/3WqrN7xF2CslSKqk=";
+-    hash = "sha256-swf5GxrZcYm1J4EZrErWZZMbZfJA+2Q7PjhNCh/IH1Y=";
++    hash = "sha256-aZWUPtTx0f5lT36l0BlwYRxdxwYC3q+TeGt/lUXnDx4=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     llama-index-core
+   build-system = [ poetry-core ];

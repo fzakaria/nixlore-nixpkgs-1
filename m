@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_apx-gui:_Failed_to_execute_child_process_=E2=80=9Capx?= =?utf-8?q?=E2=80=9D:_Failed_to_execve:_No_such_file_or_directory_(1)?=
-Date: Sat, 31 May 2025 19:13:31 +0000
-Message-ID: <412294.c2925605303@nixpkgs.nixlore.dev>
-In-Reply-To: <412294@nixpkgs.nixlore.dev>
-References: <412294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 17.1.0 -> 17.1.1
+Date: Sat, 31 May 2025 19:15:03 +0000
+Message-ID: <412390.merged.1748718903@nixpkgs.nixlore.dev>
+In-Reply-To: <412390@nixpkgs.nixlore.dev>
+References: <412390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412294#issuecomment-2925605303
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412390
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dit7ya @chewblacka just in case for apx itself.
+Merged into master as 8a697a854a63954af0f39915730b4b28097a2fe8.

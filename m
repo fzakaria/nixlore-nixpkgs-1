@@ -1,15 +1,42 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: 9.5.0 -> 9.5.1
-Date: Sat, 31 May 2025 21:58:13 +0000
-Message-ID: <412611.merged.1748728693@nixpkgs.nixlore.dev>
-In-Reply-To: <412611@nixpkgs.nixlore.dev>
-References: <412611@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.plugins: Why was pycharm-community removed from all the plugins in plugins.json?
+Date: Sat, 31 May 2025 22:00:04 +0000
+Message-ID: <412715.c2925798386@nixpkgs.nixlore.dev>
+In-Reply-To: <412715@nixpkgs.nixlore.dev>
+References: <412715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412611
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412715#issuecomment-2925798386
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9270558242e1a488d5ee8989fa39b55c1748c054.
+> This is probably also a solution to your problem for now: Try switching to `pycharm-professional`.
+
+Yep that build for
+```nix
+pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.pycharm-professional ["nixidea"]
+```
+but sadly not for
+```nix
+pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.pycharm-professional ["nixidea" "github-copilot"]
+```
+
+I get this error log, just not quite sure what it means 🤷‍♂️
+```text
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/6dzh58vcnbgp8qssvrcwv7vpal2a82cn-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+expr: syntax error: unexpected argument '41911289'
+```

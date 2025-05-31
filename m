@@ -1,27 +1,20 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: re-init at 7.4.3684.43
-Date: Sat, 31 May 2025 06:47:03 +0000
-Message-ID: <412571.c2924515670@nixpkgs.nixlore.dev>
-In-Reply-To: <412571@nixpkgs.nixlore.dev>
-References: <412571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] kernel updates for 2025-04-30
+Date: Sat, 31 May 2025 06:53:13 +0000
+Message-ID: <412575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412571#issuecomment-2924515670
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #412526.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412571`
-Commit: `2ec0d6d69157d88756226b24f439f9b480beb041`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vivaldi
+GitHub: https://github.com/NixOS/nixpkgs/pull/412575
+base-commit: ddbbc1cc36cce1089bd6a3c4ff92599326767fad

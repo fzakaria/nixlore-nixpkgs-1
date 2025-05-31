@@ -1,76 +1,42 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux: add extra passthru
-Date: Sat, 31 May 2025 04:40:40 +0000
-Message-ID: <412568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux: add extraPassthru
+Date: Sat, 31 May 2025 04:40:41 +0000
+Message-ID: <412568.patch.d19f6eaf6f46@nixpkgs.nixlore.dev>
+In-Reply-To: <412568@nixpkgs.nixlore.dev>
+References: <412568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412568/commits/d19f6eaf6f463c1c425d7bf6e1cca1b687053126
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-Currently, kernel update scripts can't be triggered, given that `passthru` doesn't propagate to the [final passthru](https://github.com/NixOS/nixpkgs/blob/59138c7667b7970d205d6a05a8bfa2d78caa3643/pkgs/os-specific/linux/kernel/generic.nix#L300).
-This PR introduces `extraPassthru` (similar to [extraMeta](https://github.com/NixOS/nixpkgs/blob/59138c7667b7970d205d6a05a8bfa2d78caa3643/pkgs/os-specific/linux/kernel/generic.nix#L71)) for properly propagating the attribute.
-
-Also, this PR switches the Zen and Libre kernels to use `extraPassthru.updateScript`, since they're the only ones that have update scripts, at the moment.
-
-## Test
-
-### Before
-```shellSession
-$ nix-shell maintainers/scripts/update.nix --argstr package linux_zen
-error:
-       … while evaluating 'strict' to select 'drvPath' on it
-         at /builtin/derivation.nix:1:552:
-       … while calling the 'derivationStrict' builtin
-         at /builtin/derivation.nix:1:208:
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package with an attribute name `linux_zen` does not have a `passthru.updateScript` attribute defined.
-```
-### After
-```shellSession
-$ nix-shell maintainers/scripts/update.nix --argstr package linux_zen
-
-Going to be running update for following packages:
- - linux-zen-6.14.7
-
-Press Enter key to continue...
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently, kernel update scripts can't be triggered, given that
+`passthru` doesn't propagate to the [final
+passthru](https://github.com/NixOS/nixpkgs/blob/59138c7667b7970d205d6a05a8bfa2d78caa3643/pkgs/os-specific/linux/kernel/generic.nix#L300).
+This change introduces `extraPassthru` for properly propagating it.
 ---
+ pkgs/os-specific/linux/kernel/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412568
-base-commit: 59138c7667b7970d205d6a05a8bfa2d78caa3643
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 6c8ae502731e..f8ad1f892962 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -69,6 +69,7 @@ let
+           "pc"
+         ],
+       extraMeta ? { },
++      extraPassthru ? { },
+ 
+       isZen ? false,
+       isLibre ? false,
+@@ -299,6 +300,7 @@ let
+ 
+         passthru =
+           previousAttrs.passthru or { }
++          // extraPassthru
+           // basicArgs
+           // {
+             features = kernelFeatures;

@@ -1,19 +1,51 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-24.11] Firefox (beta, devedition): update to 140.b2
-Date: Sat, 31 May 2025 04:12:35 +0000
-Message-ID: <412533.c2924213015@nixpkgs.nixlore.dev>
-In-Reply-To: <412533@nixpkgs.nixlore.dev>
-References: <412533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat-full: 0.83.2 -> 0.84.0
+Date: Sat, 31 May 2025 04:34:00 +0000
+Message-ID: <412546.c2924248026@nixpkgs.nixlore.dev>
+In-Reply-To: <412546@nixpkgs.nixlore.dev>
+References: <412546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412533#issuecomment-2924213015
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412546#issuecomment-2924248026
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas @zimbatm @booxter @colemickens @Scrumplex @jopejoe1 
+I'm trying to remove the update script from the passthru attribute for variants:
 
-I'm in favor of removing `firefox-beta-bin` and `firefox-devedition-bin`. What do you think?
+```patch
+diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+index c320215ef204..fa5d3ae07551 100644
+--- a/pkgs/development/python-modules/aider-chat/default.nix
++++ b/pkgs/development/python-modules/aider-chat/default.nix
+@@ -339,6 +339,7 @@ let
+             dependencies,
+             makeWrapperArgs,
+             propagatedBuildInputs ? [ ],
++            passthru ? { },
+             ...
+           }:
+ 
+@@ -369,6 +370,9 @@ let
+                 "NLTK_DATA"
+                 "${aider-nltk-data}"
+               ];
++
++            # Remove update script for variants
++            passthru = lib.removeAttrs passthru [ "updateScript" ];
+           }
+         );
+```
 
-We used to need the Dev Edition to develop extensions, but that's not necessary anymore. edolstra was also opposed to introducing unstable packages to nixpkgs. https://github.com/NixOS/nixpkgs/pull/16860
+However, it doesn't seem to be working:
+
+```sh
+› nix eval .#aider-chat.passthru.updateScript
+[ "/nix/store/znaachv9rcq8xrzqypdmp06hm4p2vll7-nix-update-1.11.0/bin/nix-update" "--version-regex" "^v([0-9.]+)$" ]
+
+› nix eval .#aider-chat-full.passthru.updateScript
+[ «derivation /nix/store/5k7070hycma41rfv05zg5mxn7z8hj633-update-python-libraries.drv» "/nix/store/0y17zc131i81h4dxqb0lcab0cjpaiw3b-source/pkgs/development/python-modules/aider-chat/default.nix" ]
+```
+
+Any ideas on what might be going wrong?

@@ -1,91 +1,50 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "aschleck" <aschleck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcs50: remove dangling symlink
-Date: Sat, 31 May 2025 03:25:02 +0000
-Message-ID: <412561.c2924120111@nixpkgs.nixlore.dev>
-In-Reply-To: <412561@nixpkgs.nixlore.dev>
-References: <412561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] anystyle-cli: 1.3.1 -> 1.5.0
+Date: Sat, 31 May 2025 03:51:20 +0000
+Message-ID: <412562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412561#issuecomment-2924120111
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412562
+X-GitHub-Login: aschleck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also unbreaks the package. The updated Gemfile and gemspec were pulled from https://github.com/inukshuk/anystyle-cli
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog of the underlying library (note that anystyle-cli 1.5.0 pulls in anystyle 1.6.0): https://github.com/inukshuk/anystyle/blob/main/HISTORY.md
 
-Command: `nixpkgs-review pr 412561`
+## Things done
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/15359600362
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-412561-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/wj5f8pya1lf7sz2i5rg20hiy9s7y7mp4-libcs50-11.0.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-412561-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/xnc9qg2h5n0k49s9dyz7zn9j3sljk54g-libcs50-11.0.3
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-412561-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/wcwfr87gb09pbcrliyzd6b06wsy1ac7r-libcs50-11.0.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-412561-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/d7wswrrzk5glzrkgyaxlpaa76fa83s2w-libcs50-11.0.3
-```
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- libcs50
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- libcs50
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- libcs50
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- libcs50
+GitHub: https://github.com/NixOS/nixpkgs/pull/412562
+base-commit: c793c51b88374446e08937fa7b6eec78c0b0af01

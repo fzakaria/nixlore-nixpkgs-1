@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-02-03 -> 0-unstable-2025-05-31
-Date: Sat, 31 May 2025 11:12:51 +0000
-Message-ID: <410411.rc2117717595@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 11:15:21 +0000
+Message-ID: <410411.rc2117722669@nixpkgs.nixlore.dev>
 In-Reply-To: <410411.rc2117690648@nixpkgs.nixlore.dev>
 References: <410411@nixpkgs.nixlore.dev> <410411.rc2117690648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117717595
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117722669
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > ++
 > ++exit(0);
 
-I built it outside the sandbox for the above diff, not via nix-build but running phases one by one using a helper script https://github.com/phanirithvij/system/blob/main/scripts/nix-develop-interactive.bash
+Alright it seems the error is not relevant.
+```
+total 9948
+-rw-r--r-- 1 arne users  149708 2025-05-31 13:14 maintainers.json
+-rw-r--r-- 1 arne users  802250 2025-05-31 13:14 radar-rules.js
+-rw-r--r-- 1 arne users 1010221 2025-05-31 13:14 radar-rules.json
+-rw-r--r-- 1 arne users 4104476 2025-05-31 13:14 routes.js
+-rw-r--r-- 1 arne users 4110235 2025-05-31 13:14 routes.json
+```

@@ -1,34 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.containerapp: 1.1.0b5 -> 1.2.0b1
-Date: Sat, 31 May 2025 15:23:11 +0000
-Message-ID: <412691.patch.957f0e34974d@nixpkgs.nixlore.dev>
-In-Reply-To: <412691@nixpkgs.nixlore.dev>
-References: <412691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS: simplify workflow/ci owners
+Date: Sat, 31 May 2025 15:25:52 +0000
+Message-ID: <412688.r2884218440@nixpkgs.nixlore.dev>
+In-Reply-To: <412688@nixpkgs.nixlore.dev>
+References: <412688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412691/commits/957f0e34974dd42855a351977402d2db5e1b4836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412688#pullrequestreview-2884218440
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 609acd44a90e..ba242b0a5594 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -83,9 +83,9 @@
- 
-   containerapp = mkAzExtension rec {
-     pname = "containerapp";
--    version = "1.1.0b5";
-+    version = "1.2.0b1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/containerapp-${version}-py2.py3-none-any.whl";
--    hash = "sha256-gC75NiDDRw4DVIDGiyfdCcFSAzdUgVNjyTfrgGgRd90=";
-+    hash = "sha256-tayDzAbvPjCRjJMdV6BOSd9Sgcj8bnEuZI9khKGCyrM=";
-     description = "Microsoft Azure Command-Line Tools Containerapp Extension";
-     propagatedBuildInputs = with python3Packages; [
-       docker
+Might be time to found a team for Nixpkgs CI. There's definitely an ad-hoc one right now. I think that means opening an issue on https://github.com/nixos/org?
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

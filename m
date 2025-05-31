@@ -1,22 +1,17 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: Use correct commons-clause license attribution
-Date: Sat, 31 May 2025 08:20:08 +0000
-Message-ID: <409342.c2924662670@nixpkgs.nixlore.dev>
-In-Reply-To: <409342@nixpkgs.nixlore.dev>
-References: <409342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: increase tests timeout to 300 seconds
+Date: Sat, 31 May 2025 08:37:18 +0000
+Message-ID: <409346.c2924696062@nixpkgs.nixlore.dev>
+In-Reply-To: <409346@nixpkgs.nixlore.dev>
+References: <409346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409342#issuecomment-2924662670
-X-GitHub-Login: oynqr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409346#issuecomment-2924696062
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not a lawyer and this is not legal advice.
+> Does this mean this pull request hasn't been backported?
 
-The AGPL 3 license voids the further restrictions put forth by Commons Clause:
-```
-If the Program as you received it, or any part of it, contains a notice stating that it is governed by this License along with a term that is a further restriction, you may remove that term.
-```
-
-See https://github.com/NixOS/nixpkgs/issues/371050
+The CI bot posted two comments, you can see the successful backport in the first one. (The bot responds to merge events and label events, so adding the label right after merging triggered two runs, of which only one succeeded.)

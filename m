@@ -1,15 +1,27 @@
-From: "emonadeo" <emonadeo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.3.3 -> 2.3.5
-Date: Sat, 31 May 2025 14:15:45 +0000
-Message-ID: <412519.c2925231969@nixpkgs.nixlore.dev>
-In-Reply-To: <412519@nixpkgs.nixlore.dev>
-References: <412519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Sat, 31 May 2025 14:18:04 +0000
+Message-ID: <412068.rc2117891949@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2117823175@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2117823175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412519#issuecomment-2925231969
-X-GitHub-Login: emonadeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2117891949
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC `librusty_v8` used by the `deno` package is already on 137.1.0: https://github.com/MisileLab/nixpkgs/blob/46c27ef458a27c48e5c4c7ac607f25fc5360101f/pkgs/by-name/de/deno/librusty_v8.nix#L5
+> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
+> @@ -24,8 +25,98 @@ jobs:
+> [...]
+> +          API_URL: /repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs
+> +          GH_TOKEN: ${{ github.token }}
+> +          PR_NUMBER: ${{ github.event.number }}
+> +        run: |
+> +          JOB_URL="$(gh api "$API_URL" --jq '.jobs[0].html_url')?pr=$PR_NUMBER"
+> +          {
+> +            cat trusted/ci/check-cherry-picks.md checked-cherry-picks.md
+> +            echo -e "\n_Hint: The full diffs are also available in the [runner logs]($JOB_URL) with slightly better highlighting._"
+
+Took me a few force pushes and a lot of uncancelled jobs (soon to change!), but now it's a github-script :)

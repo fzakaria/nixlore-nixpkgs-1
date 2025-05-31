@@ -1,25 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anarch: fix and enable strictDeps build
-Date: Sat, 31 May 2025 18:49:58 +0000
-Message-ID: <412487.rc2118166154@nixpkgs.nixlore.dev>
-In-Reply-To: <412487.patch.0c31ef891f79@nixpkgs.nixlore.dev>
-References: <412487@nixpkgs.nixlore.dev> <412487.patch.0c31ef891f79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyan: enable and fix strictDeps build
+Date: Sat, 31 May 2025 18:52:44 +0000
+Message-ID: <412485.r2884459242@nixpkgs.nixlore.dev>
+In-Reply-To: <412485@nixpkgs.nixlore.dev>
+References: <412485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412487#discussion_r2118166154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412485#pullrequestreview-2884459242
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anarch/package.nix b/pkgs/by-name/an/anarch/package.nix
-> @@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-KmuJruzQRFunhwUGz3bHhXgtD2m4+5Vk0n7xhzVBMWs=";
->    };
->  
-> +  strictDeps = true;
-> +
-> +  nativeBuildInputs = [
-> +    SDL2
+Approved.
 
-This wouldn't work for cross compilation, the proper fix is to use `lib.getExe' (lib.getDev SDL2) "sdl2-config"` in the build phase below.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

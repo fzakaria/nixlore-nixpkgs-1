@@ -1,35 +1,44 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-04-14 -> 0-unstable-2025-05-30
-Date: Sat, 31 May 2025 09:04:54 +0000
-Message-ID: <412566.c2924727803@nixpkgs.nixlore.dev>
-In-Reply-To: <412566@nixpkgs.nixlore.dev>
-References: <412566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 0.17.3 -> 0.18.0
+Date: Sat, 31 May 2025 09:08:20 +0000
+Message-ID: <412614.r2883746894@nixpkgs.nixlore.dev>
+In-Reply-To: <412614@nixpkgs.nixlore.dev>
+References: <412614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412566#issuecomment-2924727803
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412614#pullrequestreview-2883746894
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 412566`
-
-Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/15362158684
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ieda
+Command: `nixpkgs-review pr 412614`
+Commit: `6d0f53825ae32e70ece63e80e69795c9d385ffdd`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- ieda
+- skim
+- skim.man
+- skim.vim
+- vimPlugins.skim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- skim
+- skim.man
+- skim.vim
+- vimPlugins.skim
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,15 +1,16 @@
-From: "tesarect" <tesarect@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: feishin
-Date: Sat, 31 May 2025 06:12:39 +0000
-Message-ID: <404494.c2924446021@nixpkgs.nixlore.dev>
-In-Reply-To: <404494@nixpkgs.nixlore.dev>
-References: <404494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.2.5
+Date: Sat, 31 May 2025 09:52:47 +0000
+Message-ID: <404433.c2924815548@nixpkgs.nixlore.dev>
+In-Reply-To: <404433@nixpkgs.nixlore.dev>
+References: <404433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404494#issuecomment-2924446021
-X-GitHub-Login: tesarect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404433#issuecomment-2924815548
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-im using nixos-unstable(24.11) and I tried to install `pulseview/sigrok` (for logic analyzer), ended up with the same error.
+hey @nipeharefa I don't think it is needed to squash the commits in this case, specially for review times, refer to this section
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

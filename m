@@ -1,17 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.65.2 -> 0.65.3
-Date: Sat, 31 May 2025 19:46:35 +0000
-Message-ID: <411378.r2884493984@nixpkgs.nixlore.dev>
-In-Reply-To: <411378@nixpkgs.nixlore.dev>
-References: <411378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: build against system jemalloc [second try]
+Date: Sat, 31 May 2025 22:07:16 +0000
+Message-ID: <411265.merged.1748729236@nixpkgs.nixlore.dev>
+In-Reply-To: <411265@nixpkgs.nixlore.dev>
+References: <411265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411378#pullrequestreview-2884493984
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411265
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Moredread <Moredread@users.noreply.github.com>
+Merged into master as 24b70d6579989dbb642f20285fde10636aa8b86a.

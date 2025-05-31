@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Tenshou170" <Tenshou170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: drop
-Date: Sat, 31 May 2025 05:17:09 +0000
-Message-ID: <412025.c2924322545@nixpkgs.nixlore.dev>
-In-Reply-To: <412025@nixpkgs.nixlore.dev>
-References: <412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] waydroid-helper: fix dependencies and `WrapperArgs` issues
+Date: Sat, 31 May 2025 05:21:00 +0000
+Message-ID: <412027.c2924324857@nixpkgs.nixlore.dev>
+In-Reply-To: <412027@nixpkgs.nixlore.dev>
+References: <412027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412025#issuecomment-2924322545
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412027#issuecomment-2924324857
+X-GitHub-Login: Tenshou170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using Vivaldi on NixOS for 2 years, and I still need this software. I hope to reintroduce the Vivaldi packaging： https://github.com/NixOS/nixpkgs/pull/412571
+> unixutils.xxd should also be added as a dependency. I'm not sure what others are needed as tinybox seems to cover a lot of the dependency issues.
+
+Having vim or vim-full installed in the system _should_ solve the xxd error, but I'll try to look into it to whether it needs to be added or not.

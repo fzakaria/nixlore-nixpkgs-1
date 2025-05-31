@@ -1,35 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpi-agent: add edid support
-Date: Sat, 31 May 2025 00:04:58 +0000
-Message-ID: <412302.c2923759024@nixpkgs.nixlore.dev>
-In-Reply-To: <412302@nixpkgs.nixlore.dev>
-References: <412302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wokkel: init at 18.0.0
+Date: Sat, 31 May 2025 00:05:15 +0000
+Message-ID: <412509.rc2116882723@nixpkgs.nixlore.dev>
+In-Reply-To: <412509.patch.87649e7018e7@nixpkgs.nixlore.dev>
+References: <412509@nixpkgs.nixlore.dev> <412509.patch.87649e7018e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412302#issuecomment-2923759024
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412509#discussion_r2116882723
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/wokkel/default.nix b/pkgs/development/python-modules/wokkel/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace wokkel/muc.py \
+> +      --replace-fail "twisted.python.constants" "constantly"
+> +  '';
+> +
+> +  nativeBuildInputs = [ setuptools ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+According to [the docs](https://github.com/NixOS/nixpkgs/blob/c936d57413b770679543a3aa85791f299b931a7b/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters), `nativeBuildInputs` is mainly used for executables.
 
-Command: `nixpkgs-review pr 412302`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15357666904
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glpi-agent
+```suggestion
+  build-system = [ setuptools ];
+```

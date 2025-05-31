@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udevCheckHook: guard platform
-Date: Sat, 31 May 2025 13:47:27 +0000
-Message-ID: <409385.rc2117869985@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 14:16:22 +0000
+Message-ID: <409385.rc2117890446@nixpkgs.nixlore.dev>
 In-Reply-To: <409385.rc2117624467@nixpkgs.nixlore.dev>
 References: <409385@nixpkgs.nixlore.dev> <409385.rc2117624467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385#discussion_r2117869985
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385#discussion_r2117890446
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  applyHook =
 > +    lib.meta.availableOn stdenv.hostPlatform udev
 
-Yes, my point is that I don’t see why we care about `udev` being available on X’s host platform. There’s no harm in checking the files even if they won’t be used. If they’re included at all, they should be correct; if they shouldn’t be included because they won’t be used, then that’s a separate issue.
+in that case that condition should then be dropped completely, only leaving the buildPlatform check to test whether the hook can actually run

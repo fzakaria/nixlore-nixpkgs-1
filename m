@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i-pi: 3.1.4 -> 3.1.5
-Date: Sat, 31 May 2025 11:23:15 +0000
-Message-ID: <412647.patch.ccb18520b6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <412647@nixpkgs.nixlore.dev>
-References: <412647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia: PRIME offloading: Explain how to run Xorg on Intel
+Date: Sat, 31 May 2025 11:45:07 +0000
+Message-ID: <412648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412647/commits/ccb18520b6d8c9096b33bf853a2623d04cb2f5d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412648
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/i-pi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes accidentally running Xorg on nvidia, defeating offload mode.
 
-diff --git a/pkgs/development/python-modules/i-pi/default.nix b/pkgs/development/python-modules/i-pi/default.nix
-index 325dfebbbd41..b61271d6e37d 100644
---- a/pkgs/development/python-modules/i-pi/default.nix
-+++ b/pkgs/development/python-modules/i-pi/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "i-pi";
--  version = "3.1.4";
-+  version = "3.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "i-pi";
-     repo = "i-pi";
-     tag = "v${version}";
--    hash = "sha256-qM1DQNHTliYGWtVeYo0KEAg88cdt9GPB9w0pep0erj8=";
-+    hash = "sha256-jXryhWC8IGdj33rM50KHxX9WONyJlqpUXbzi33VQdPA=";
-   };
- 
-   build-system = [
+Based on the findings at:
+https://discourse.nixos.org/t/how-to-use-nvidia-prime-offload-to-run-the-x-server-on-the-integrated-board/9091/31
+
+Reviewers from past nvidia-offload contributions: @eadwu @Gerg-L @SuperSandro2000 @GaetanLepage
+
+## Things done
+
+- [x] Docs/manual only change
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412648
+base-commit: a9bfec975f201932bd21a84c52cf2a72e5d74d0d

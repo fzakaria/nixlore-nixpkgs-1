@@ -1,15 +1,15 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix `beautifulsoup` error in `regenerate-hackage-packages.sh` on `haskell-updates` branch
-Date: Sat, 31 May 2025 18:49:24 +0000
-Message-ID: <412733.c2925573063@nixpkgs.nixlore.dev>
-In-Reply-To: <412733@nixpkgs.nixlore.dev>
-References: <412733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: allow not disabling updates
+Date: Sat, 31 May 2025 18:57:35 +0000
+Message-ID: <412737.r2884460740@nixpkgs.nixlore.dev>
+In-Reply-To: <412737@nixpkgs.nixlore.dev>
+References: <412737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412733#issuecomment-2925573063
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412737#pullrequestreview-2884460740
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann please review; this fixes the first error (https://github.com/NixOS/nixpkgs/issues/412556) in `regenerate-hackage-packages.sh` on `haskell-updates` branch. ~Any other errors t.b.d.~ All errors are solved.
+Perhaps we can mention that this setting is useful, or that this is an intended use case, if you already have `"SKIP_HOST_UPDATE": true` set through "other means" _(e.g., home-manager, the NixOS module system, nix-darwin, etc)_?

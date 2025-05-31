@@ -1,15 +1,27 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.2.3 -> 2025.4.1
-Date: Fri, 30 May 2025 21:45:20 +0000
-Message-ID: <403694.c2923575562@nixpkgs.nixlore.dev>
-In-Reply-To: <403694@nixpkgs.nixlore.dev>
-References: <403694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: package build-time tools separately
+Date: Sat, 31 May 2025 00:28:25 +0000
+Message-ID: <404040.rc2116904993@nixpkgs.nixlore.dev>
+In-Reply-To: <404040.rc2115002794@nixpkgs.nixlore.dev>
+References: <404040@nixpkgs.nixlore.dev> <404040.rc2115002794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403694#issuecomment-2923575562
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404040#discussion_r2116904993
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -186,294 +186,343 @@ let
+> [...]
+> -})
+> +      wrapProgram $out/bin/kodi-send \
+> +        --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}
+> +
+> +      substituteInPlace $out/share/xsessions/kodi.desktop \
+> +        --replace kodi-standalone $out/bin/kodi-standalone
+> +
+> +      ${buildPackages.file}/bin/file $(find | grep TexturePacker)
+
+Ah thanks, just for debugging! It is removed now

@@ -1,18 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: increase tests timeout to 300 seconds
-Date: Sat, 31 May 2025 07:11:33 +0000
-Message-ID: <409346.c2924557383@nixpkgs.nixlore.dev>
-In-Reply-To: <409346@nixpkgs.nixlore.dev>
-References: <409346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python314: add zstd dependency
+Date: Sat, 31 May 2025 07:18:03 +0000
+Message-ID: <409307.r2883586357@nixpkgs.nixlore.dev>
+In-Reply-To: <409307@nixpkgs.nixlore.dev>
+References: <409307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409346#issuecomment-2924557383
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409307#pullrequestreview-2883586357
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this mean this pull request hasn't been backported?
+Approved.
 
-It was, but you'll have to wait a bit
-https://nixpk.gs/pr-tracker.html?pr=411685
+LGTM, thank you!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

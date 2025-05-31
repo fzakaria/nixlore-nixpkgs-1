@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Unable to initialise group call
-Date: Sat, 31 May 2025 20:43:24 +0000
-Message-ID: <412646.c2925709413@nixpkgs.nixlore.dev>
-In-Reply-To: <412646@nixpkgs.nixlore.dev>
-References: <412646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.msmart-ng: 2025.3.3 -> 2025.5.1, home-assistant-custom-components.midea_ac: 2025.4.0 -> 2025.5.1
+Date: Sat, 31 May 2025 20:49:49 +0000
+Message-ID: <412711.merged.1748724589@nixpkgs.nixlore.dev>
+In-Reply-To: <412711@nixpkgs.nixlore.dev>
+References: <412711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412646#issuecomment-2925709413
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412711
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce on `aarch64-linux`, I can't test x86_64 at the moment but I doubt it's arch specific. Could you check if the problem also occurs when using `signal-desktop-bin`?
+Merged into master as e78d2387b77974cc0741433b9fad31bf7f7daf6b.

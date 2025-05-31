@@ -1,43 +1,42 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.msmart-ng: 2025.3.3 -> 2025.5.1
-Date: Sat, 31 May 2025 20:50:34 +0000
-Message-ID: <412760.patch.80bb6d9bc12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant-custom-components.midea_ac: 2025.4.0 -> 2025.5.1
+Date: Sat, 31 May 2025 20:50:35 +0000
+Message-ID: <412760.patch.bcad96537f5f@nixpkgs.nixlore.dev>
 In-Reply-To: <412760@nixpkgs.nixlore.dev>
 References: <412760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412760/commits/80bb6d9bc12d7134e46fcaae1e9e8e4f60cc5e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412760/commits/bcad96537f5fd4f9bdc9a76963270a39ad9068ad
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mill1000/midea-msmart/releases/tag/2025.5.0
+https://github.com/mill1000/midea-ac-py/releases/tag/2025.5.0
 
-https://github.com/mill1000/midea-msmart/releases/tag/2025.5.1
-(cherry picked from commit 77cd83bb002a7863e0ce72e456228e96548a4734)
+https://github.com/mill1000/midea-ac-py/releases/tag/2025.5.1
+(cherry picked from commit c3c817012463aca5a60a3cbe6e63494dac3ffab5)
 ---
- pkgs/development/python-modules/msmart-ng/default.nix | 4 ++--
+ .../home-assistant/custom-components/midea_ac/package.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msmart-ng/default.nix b/pkgs/development/python-modules/msmart-ng/default.nix
-index 8d1983474e18..d1564047c06b 100644
---- a/pkgs/development/python-modules/msmart-ng/default.nix
-+++ b/pkgs/development/python-modules/msmart-ng/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "msmart-ng";
--  version = "2025.3.3";
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+index 848ff9370fc6..683abdf36d8d 100644
+--- a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "mill1000";
+   domain = "midea_ac";
+-  version = "2025.4.0";
 +  version = "2025.5.1";
-   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "mill1000";
-     repo = "midea-msmart";
+     repo = "midea-ac-py";
      tag = version;
--    hash = "sha256-M8Gl6QXj0tRN7VFDhop47vINk8MeWSyCJ9bboo3j8Go=";
-+    hash = "sha256-dZD93ZZiQLmWuMAR/nnYB7oGBBYr4YPEi+LdpSzweVc=";
+-    hash = "sha256-ZkLC0GhfN+jp1DWv30LNVCP+NEZywt9Pxycs2RWBzrM=";
++    hash = "sha256-6CNxhgygAyzpy3idj3RkVvI8WMHCfar9v0GG21Y7YKE=";
    };
  
-   patches = [
+   dependencies = [ msmart-ng ];

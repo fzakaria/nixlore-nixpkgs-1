@@ -1,15 +1,17 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: nixos container with private networking no longer start
-Date: Fri, 30 May 2025 13:32:30 +0000
-Message-ID: <389104.c2922413040@nixpkgs.nixlore.dev>
-In-Reply-To: <389104@nixpkgs.nixlore.dev>
-References: <389104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lkl: 2022-08-08 -> 2025-03-20 (+ by-name move and maintainer update)
+Date: Sat, 31 May 2025 05:53:21 +0000
+Message-ID: <389211.c2924409499@nixpkgs.nixlore.dev>
+In-Reply-To: <389211@nixpkgs.nixlore.dev>
+References: <389211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389104#issuecomment-2922413040
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389211#issuecomment-2924409499
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m just hitting this bug as well when updating to NixOS 25.05, as well as a similar bug with GitLab trying to update the database when the database is actually in another host (hence needing network as well).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5524

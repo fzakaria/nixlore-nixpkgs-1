@@ -1,21 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove `with lib` usage affecting changelog version
-Date: Sat, 31 May 2025 19:22:05 +0000
-Message-ID: <412535.r2884473356@nixpkgs.nixlore.dev>
-In-Reply-To: <412535@nixpkgs.nixlore.dev>
-References: <412535@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: Steam; Add XDG Background Portal
+Date: Sat, 31 May 2025 19:22:59 +0000
+Message-ID: <412212.c2925624053@nixpkgs.nixlore.dev>
+In-Reply-To: <412212@nixpkgs.nixlore.dev>
+References: <412212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412535#pullrequestreview-2884473356
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412212#issuecomment-2925624053
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Steam is currently at [1.0.0.82](https://search.nixos.org/packages?channel=unstable&show=steam-unwrapped) and upstream their repo only shows [the same version](https://repo.steampowered.com/steam/archive/stable/) as the newest...
 
-@drupol it looked fine for me during my initial review 
-
-But I am not near a computer right now, if you want to run a script for nix-instantanite and then merge, it's fine with me
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Is this just the feature request to add the portal support or do I not understand correctly?

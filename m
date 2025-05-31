@@ -1,46 +1,57 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Version check hook private
-Date: Sat, 31 May 2025 21:53:37 +0000
-Message-ID: <412771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stdenv: pass `mainProgram` to build environment
+Date: Sat, 31 May 2025 21:53:38 +0000
+Message-ID: <412771.patch.13c24dacf15c@nixpkgs.nixlore.dev>
+In-Reply-To: <412771@nixpkgs.nixlore.dev>
+References: <412771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412771/commits/13c24dacf15cdcfe0efb6ff4ee2367ebb3664b1e
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Value is determined by the first non-null value out of `env.mainProgram`, `meta.mainProgram` and `attrs.pname`, in that order.
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412771
-base-commit: 203d8464d8ca112efdfae7e67d95edb378fcf88a
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 7bd3301169c9..2a8ea83fe45d 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -709,7 +709,9 @@ let
+       );
+ 
+     let
+-      envIsExportable = isAttrs env && !isDerivation env;
++      mainProgram = attrs.env.mainProgram or attrs.meta.mainProgram or attrs.pname or null;
++      env' = env // lib.optionalAttrs (mainProgram != null) { inherit mainProgram; };
++      envIsExportable = isAttrs env' && !isDerivation env';
+ 
+       derivationArg = makeDerivationArgument (
+         removeAttrs attrs (
+@@ -739,11 +741,11 @@ let
+ 
+       checkedEnv =
+         let
+-          overlappingNames = attrNames (builtins.intersectAttrs env derivationArg);
++          overlappingNames = attrNames (builtins.intersectAttrs env' derivationArg);
+           prettyPrint = lib.generators.toPretty { };
+           makeError =
+             name:
+-            "  - ${name}: in `env`: ${prettyPrint env.${name}}; in derivation arguments: ${
++            "  - ${name}: in `env`: ${prettyPrint env'.${name}}; in derivation arguments: ${
+                 prettyPrint derivationArg.${name}
+               }";
+           errors = lib.concatMapStringsSep "\n" makeError overlappingNames;
+@@ -757,7 +759,7 @@ let
+           assert assertMsg (isString v || isBool v || isInt v || isDerivation v)
+             "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
+           v
+-        ) env;
++        ) env';
+ 
+       # Fixed-output derivations may not reference other paths, which means that
+       # for a fixed-output derivation, the corresponding inputDerivation should

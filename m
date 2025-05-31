@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Sat, 31 May 2025 21:58:55 +0000
-Message-ID: <412068.rc2118299157@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.patch.856792f93ef4@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 22:04:50 +0000
+Message-ID: <412068.rc2118301410@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2118299157@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2118299157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2118299157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2118301410
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              )
 > +            )
 
-As `find` returns the first match, could it happen that an old review is dismissed, and new changes come along that update the review, but it incorrectly stays dismissed?
-
-Also, is it possible to get into a state where there are multiple review comments (e.g. one is dismissed, then another different one is posted)? In that scenario I think this `find` might find the wrong one.
-
-Just trying to wrap my head around whether there are any weird states we could get into, where our assumptions are broken regarding which review comments should be updated.
-
-Maybe I'm just looking at it too hard; it looked fine the last three times I read it 😅
+Dismissed reviews no longer count as "requesting changes", so I think that rules out some of the weird states I was imagining.

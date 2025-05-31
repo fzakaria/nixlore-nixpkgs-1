@@ -1,31 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] python312Packages.llama-index-core: update disabled
-Date: Sat, 31 May 2025 08:51:47 +0000
-Message-ID: <412620.patch.db3e7a425288@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] python312Packages.llama-index-indices-managed-llama-cloud: 0.7.1 -> 0.7.2
+Date: Sat, 31 May 2025 08:51:48 +0000
+Message-ID: <412620.patch.8bc371766b16@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/db3e7a4252888222d038e306269e746e7fd22212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/8bc371766b16fe100a179feff5e786087bb4545f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../llama-index-indices-managed-llama-cloud/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 66e24a32f94c..a4d4dd13816e 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   version = "0.12.39";
+diff --git a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
+index 4f225c8abf44..952be6998039 100644
+--- a/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-index-indices-managed-llama-cloud/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "llama-index-indices-managed-llama-cloud";
+-  version = "0.7.1";
++  version = "0.7.2";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_indices_managed_llama_cloud";
+     inherit version;
+-    hash = "sha256-+GtifVEN1PvlFEdzTxmBG9ipVcQtUx8jeoVpi50eQUA=";
++    hash = "sha256-nIb7uYVwR6WTHHGqvQsP5vOSAykTx2I1waL0vWTWOdE=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "run-llama";
+   build-system = [ hatchling ];

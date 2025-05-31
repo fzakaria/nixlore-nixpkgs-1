@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] yetris: fix compilation on aarch64-linux
-Date: Sat, 31 May 2025 21:43:48 +0000
-Message-ID: <412767.r2884603449@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 21:45:22 +0000
+Message-ID: <412767.merged.1748727922@nixpkgs.nixlore.dev>
 In-Reply-To: <412767@nixpkgs.nixlore.dev>
 References: <412767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412767#pullrequestreview-2884603449
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412767
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into release-25.05 as d9a44b76e0bc19dd843f756d34467172723e9506.

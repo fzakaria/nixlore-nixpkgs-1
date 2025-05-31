@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.05]_llvmPackages=5Fgit:_21?= =?utf-8?q?.0.0-unstable-2025-05-18_->_21.0.0-unstable-2025-=E2=80=A6?=
-Date: Sat, 31 May 2025 14:38:26 +0000
-Message-ID: <412510.c2925277231@nixpkgs.nixlore.dev>
-In-Reply-To: <412510@nixpkgs.nixlore.dev>
-References: <412510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Sat, 31 May 2025 14:47:20 +0000
+Message-ID: <412068.rc2117918274@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2117824318@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2117824318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412510#issuecomment-2925277231
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2117918274
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
+> @@ -24,8 +25,98 @@ jobs:
+> [...]
+> +            const { readFile } = require('node:fs/promises')
+> +            const body = await readFile('review.md', 'utf-8')
+> +
+> +            const pendingReview = (await github.rest.pulls.listReviews({
+> +              owner: context.repo.owner,
+> +              repo: context.repo.repo,
+> +              pull_number: context.payload.pull_request.number,
+> +              per_page: 100
+
+Turns out.. using proper pagination is not hard and not more complex. It.. just works. Thanks for making me try :D

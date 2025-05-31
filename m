@@ -1,52 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python313Packages.llama-index-vector-stores-chroma: 0.4.1 -> 0.4.2
-Date: Sat, 31 May 2025 08:51:51 +0000
-Message-ID: <412620.patch.b30bd2af8968@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] python313Packages.llama-index-llms-ollama: 0.5.6 -> 0.6.2
+Date: Sat, 31 May 2025 08:51:52 +0000
+Message-ID: <412620.patch.20124414045a@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/b30bd2af89680132c5ba70fa0054b743fe26f0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/20124414045aa94f47207f945b8c461aafe7b4df
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-chroma/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/llama-index-llms-ollama/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
-index 8584919c8c48..1fb8eaf7c126 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
-@@ -3,14 +3,14 @@
-   buildPythonPackage,
-   chromadb,
-   fetchPypi,
-+  hatchling,
-   llama-index-core,
-   pythonOlder,
--  poetry-core,
- }:
+diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+index afd8c6e45f44..85be869d1e2d 100644
+--- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
++++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-vector-stores-chroma";
--  version = "0.4.1";
-+  version = "0.4.2";
+   pname = "llama-index-llms-ollama";
+-  version = "0.5.6";
++  version = "0.6.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,10 +18,10 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_vector_stores_chroma";
+     pname = "llama_index_llms_ollama";
      inherit version;
--    hash = "sha256-cO50zPMErdoEFx0BTkg3WcaKHJL2eeosoua29Ftv7wg=";
-+    hash = "sha256-F0YzgV4KiDiutiiBbiz10djG+PaEf0J+ADLTUHHq0ME=";
+-    hash = "sha256-RDiMv6riuVcvbqZzTAcBXHcoI/vm0ssmx9/jT65R3cU=";
++    hash = "sha256-G+QIHwupyd07XScMLoAJwlaztqExLLOKDHJNuousEwQ=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     chromadb
+   build-system = [ hatchling ];

@@ -1,26 +1,19 @@
 From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radicle-node: disable flaky test
-Date: Sat, 31 May 2025 10:17:01 +0000
-Message-ID: <412622.c2924871793@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 10:17:02 +0000
+Message-ID: <412622.r2883851209@nixpkgs.nixlore.dev>
 In-Reply-To: <412622@nixpkgs.nixlore.dev>
 References: <412622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412622#issuecomment-2924871793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412622#pullrequestreview-2883851209
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 412622`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- radicle-node
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

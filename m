@@ -1,15 +1,39 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs 20.19.0
-Date: Sat, 31 May 2025 01:00:25 +0000
-Message-ID: <402079.c2923855143@nixpkgs.nixlore.dev>
-In-Reply-To: <402079@nixpkgs.nixlore.dev>
-References: <402079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] galene-*: init
+Date: Sat, 31 May 2025 04:09:56 +0000
+Message-ID: <402267.c2924207125@nixpkgs.nixlore.dev>
+In-Reply-To: <402267@nixpkgs.nixlore.dev>
+References: <402267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2923855143
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267#issuecomment-2924207125
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It back ported to 24.11 but not nixpkgs-darwin24.11.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402267`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15358611684
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- galene-file-transfer
+- galene-ldap
+- galene-stt
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- galene-file-transfer
+- galene-ldap
+- galene-stt

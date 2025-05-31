@@ -1,50 +1,42 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "diniamo" <diniamo53@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: allow not disabling updates
-Date: Sat, 31 May 2025 18:46:51 +0000
-Message-ID: <412737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: allow not disabling updates
+Date: Sat, 31 May 2025 18:46:52 +0000
+Message-ID: <412737.patch.2605d3a9dbf9@nixpkgs.nixlore.dev>
+In-Reply-To: <412737@nixpkgs.nixlore.dev>
+References: <412737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412737/commits/2605d3a9dbf9ac92632bbfb1e7dd41187ada2f48
 X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an argument that allows disabling the disabling of automatic updates.
-
-This is useful for not pulling Python and running unnecessary code, if the option is already disabled declaratively.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/discord/linux.nix         | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412737
-base-commit: cd7701d3484f9b365c82a529225b07fb80cbb9fb
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index bf94609409a8..be1542797e95 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -66,6 +66,10 @@
+   moonlight,
+   withTTS ? true,
+   enableAutoscroll ? false,
++  # Disabling this would normally break Discord.
++  # The intended use-case for this is when SKIP_HOST_UPDATE is enabled via other means,
++  # for example if a settings.json is linked declaratively (e.g., with home-manager).
++  disableUpdates ? true,
+ }:
+ assert lib.assertMsg (
+   !(withMoonlight && withVencord)
+@@ -180,7 +184,7 @@ stdenv.mkDerivation rec {
+         ${lib.strings.optionalString enableAutoscroll "--add-flags \"--enable-blink-features=MiddleClickAutoscroll\""} \
+         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+         --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
+-        --run "${lib.getExe disableBreakingUpdates}"
++        ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"}
+ 
+     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
+     # Without || true the install would fail on case-insensitive filesystems

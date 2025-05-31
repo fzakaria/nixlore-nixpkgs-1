@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
-Date: Sat, 31 May 2025 14:17:08 +0000
-Message-ID: <408333.c2925232809@nixpkgs.nixlore.dev>
-In-Reply-To: <408333@nixpkgs.nixlore.dev>
-References: <408333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-parsers.norg: remove
+Date: Sat, 31 May 2025 15:51:26 +0000
+Message-ID: <408464.c2925357481@nixpkgs.nixlore.dev>
+In-Reply-To: <408464@nixpkgs.nixlore.dev>
+References: <408464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#issuecomment-2925232809
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408464#issuecomment-2925357481
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Let's wait a bit and see what they say.
+> What's the recommended way to get this functionality back? I now get `No parser for language "norg"` whenever I open Neorg files.
 
-(Also, we shouldn't use fetchpatch for unmerged patches — see pkgs/README.md)
+I have no idea, we are just following what downstream is doing. Please let us know what is the recommended approach to install norg grammar on non-NixOS if you figure this out

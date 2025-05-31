@@ -1,95 +1,97 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xfce.xfce4-screenshooter: 1.11.1 -> 1.11.2
-Date: Sat, 31 May 2025 16:02:05 +0000
-Message-ID: <412702.patch.6f390b241226@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xfce.xfce4-taskmanager: 1.5.8 -> 1.6.0
+Date: Sat, 31 May 2025 16:02:06 +0000
+Message-ID: <412702.patch.53cfda6c6447@nixpkgs.nixlore.dev>
 In-Reply-To: <412702@nixpkgs.nixlore.dev>
 References: <412702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/6f390b2412263d48a6fed1e70632bb19925331c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702/commits/53cfda6c64474cfa6390b6f1de6b831cd30ce361
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-screenshooter/-/compare/xfce4-screenshooter-1.11.1...xfce4-screenshooter-1.11.2
+https://gitlab.xfce.org/apps/xfce4-taskmanager/-/compare/xfce4-taskmanager-1.5.8...xfce4-taskmanager-1.6.0
 ---
- .../xfce4-screenshooter/default.nix           | 47 +++++++++++++++----
- 1 file changed, 38 insertions(+), 9 deletions(-)
+ .../xfce4-taskmanager/default.nix             | 46 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-index f5391fbfaf5e..ac6d913e2590 100644
---- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-@@ -1,7 +1,14 @@
+diff --git a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
+index 8c2f33e687be..f6e5273c7282 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
+@@ -1,41 +1,65 @@
  {
 +  stdenv,
    lib,
 -  mkXfceDerivation,
+-  exo,
 +  fetchFromGitLab,
 +  gettext,
-+  glib,
 +  meson,
 +  ninja,
 +  pkg-config,
-   wayland-scanner,
 +  wrapGAppsHook3,
-   exo,
+   glib,
    gtk3,
+   libxfce4ui,
++  libxfce4util,
+   xfconf,
+   libwnck,
    libX11,
-@@ -18,18 +25,35 @@
-   zenity,
-   jq,
-   xclip,
+   libXmu,
 +  gitUpdater,
  }:
  
 -mkXfceDerivation {
 -  category = "apps";
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-screenshooter";
--  version = "1.11.1";
+   pname = "xfce4-taskmanager";
+-  version = "1.5.8";
 -  odd-unstable = false;
-+  version = "1.11.2";
++  version = "1.6.0";
  
--  sha256 = "sha256-/N79YK233k9rVg5fGr27b8AZD9bCXllNQvrN4ghir/M=";
+-  sha256 = "sha256-A2L41YdIpFnbAjQOp+/sJu1oUX9V7jxLsWY7b21frjY=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "xfce4-screenshooter";
-+    tag = "xfce4-screenshooter-${finalAttrs.version}";
-+    hash = "sha256-LELPY3SU25e3Dk9/OljWMLIbZYrDiQD1h6dMq+jRaH8=";
++    repo = "xfce4-taskmanager";
++    tag = "xfce4-taskmanager-${finalAttrs.version}";
++    hash = "sha256-HQsZ7SmOX8Z5yuQUe+AvQFx+HVWNRRHEO7dE5DnfT/8=";
 +  };
 +
 +  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
  
    nativeBuildInputs = [
+-    exo
 +    gettext
 +    glib # glib-compile-resources
 +    meson
 +    ninja
 +    pkg-config
-     wayland-scanner
 +    wrapGAppsHook3
    ];
  
    buildInputs = [
-@@ -62,9 +86,14 @@ mkXfceDerivation {
-     )
-   '';
+     glib
+     gtk3
+     libxfce4ui
++    libxfce4util
+     xfconf
+     libwnck
+     libX11
+     libXmu
+   ];
  
 -  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screenshooter-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-taskmanager-"; };
 +
 +  meta = {
-     description = "Screenshot utility for the Xfce desktop";
-+    homepage = "https://gitlab.xfce.org/apps/xfce4-screenshooter";
+     description = "Easy to use task manager for Xfce";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-taskmanager";
 +    license = lib.licenses.gpl2Plus;
-     mainProgram = "xfce4-screenshooter";
+     mainProgram = "xfce4-taskmanager";
 -    teams = [ teams.xfce ];
 +    teams = [ lib.teams.xfce ];
 +    platforms = lib.platforms.linux;

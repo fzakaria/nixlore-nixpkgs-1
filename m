@@ -1,15 +1,18 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] coreutils: fix CVE-2025-5278
-Date: Sat, 31 May 2025 20:19:32 +0000
-Message-ID: <412413.merged.1748722772@nixpkgs.nixlore.dev>
-In-Reply-To: <412413@nixpkgs.nixlore.dev>
-References: <412413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openseachest: 24.08.1 -> 25.05
+Date: Sat, 31 May 2025 20:25:26 +0000
+Message-ID: <412552.c2925696257@nixpkgs.nixlore.dev>
+In-Reply-To: <412552@nixpkgs.nixlore.dev>
+References: <412552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412413
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412552#issuecomment-2925696257
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as ca433ec3ae6d598826f88c29e7500a4557c1deab.
+```
+# ./result/bin/openSeaChest_Basics -i -d /dev/sda | grep Current\ Temperature
+                Current Temperature (C): 37
+```

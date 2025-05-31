@@ -1,17 +1,49 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: don't break code signing on macOS
-Date: Sat, 31 May 2025 05:51:09 +0000
-Message-ID: <410404.c2924406014@nixpkgs.nixlore.dev>
-In-Reply-To: <410404@nixpkgs.nixlore.dev>
-References: <410404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 36.0.0 -> 36.0.3
+Date: Sat, 31 May 2025 09:20:36 +0000
+Message-ID: <410458.c2924754529@nixpkgs.nixlore.dev>
+In-Reply-To: <410458@nixpkgs.nixlore.dev>
+References: <410458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410404#issuecomment-2924406014
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410458#issuecomment-2924754529
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might be because you're using the wrapped variant rather than the unwrapped variant
+## `nixpkgs-review` result
 
-Yes, looks like the `-unwrapped` opens.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410458`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15362222088
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx

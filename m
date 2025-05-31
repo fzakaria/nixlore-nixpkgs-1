@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse.discourseAllPlugins.tests: fix the eval
-Date: Sat, 31 May 2025 05:09:17 +0000
-Message-ID: <412479.closed.1748668157@nixpkgs.nixlore.dev>
-In-Reply-To: <412479@nixpkgs.nixlore.dev>
-References: <412479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] zenoh*: 1.2.1 -> 1.4.0
+Date: Sat, 31 May 2025 05:10:45 +0000
+Message-ID: <412477.r2883393482@nixpkgs.nixlore.dev>
+In-Reply-To: <412477@nixpkgs.nixlore.dev>
+References: <412477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412479
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412477#pullrequestreview-2883393482
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

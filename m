@@ -1,19 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wokkel: init at 18.0.0
-Date: Sat, 31 May 2025 01:05:06 +0000
-Message-ID: <412509.r2882991521@nixpkgs.nixlore.dev>
-In-Reply-To: <412509@nixpkgs.nixlore.dev>
-References: <412509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xosd-xft: init at 1.1.0
+Date: Sat, 31 May 2025 01:08:11 +0000
+Message-ID: <412244.r2882998916@nixpkgs.nixlore.dev>
+In-Reply-To: <412244@nixpkgs.nixlore.dev>
+References: <412244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412509#pullrequestreview-2882991521
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412244#pullrequestreview-2882998916
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks!
+LGTM
+You may also use xorg libs directly (eg. importing `libXft` instead of using `xorg.libXft`)
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

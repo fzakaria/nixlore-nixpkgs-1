@@ -1,51 +1,50 @@
-From: "fossdd" <fossdd@pwned.life>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmbootstrap: 3.4.0 -> 3.4.2
-Date: Sat, 31 May 2025 15:02:33 +0000
-Message-ID: <412686.patch.74be6ce921c1@nixpkgs.nixlore.dev>
-In-Reply-To: <412686@nixpkgs.nixlore.dev>
-References: <412686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninja_1_11: fix build with Python 3.13
+Date: Sat, 31 May 2025 15:03:33 +0000
+Message-ID: <412687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412686/commits/74be6ce921c16b52aac0460b0735bbb9f948c4ed
-X-GitHub-Login: fossdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412687
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/tags/3.4.1
+Python 3.13 removed the "pipes" module, which Ninja used through v1.12.0.
 
-https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/tags/3.4.2
+Current staging-next iteration PR: #412425
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/pm/pmbootstrap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
-index 42230293293d..0b71d0e307e9 100644
---- a/pkgs/by-name/pm/pmbootstrap/package.nix
-+++ b/pkgs/by-name/pm/pmbootstrap/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pmbootstrap";
--  version = "3.4.0";
-+  version = "3.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "postmarketOS";
-     repo = "pmbootstrap";
-     tag = version;
--    hash = "sha256-vNa0MMU5NHO8RjgfKxNjhQDKQ2Rd/ZGU0HndOD2Sypo=";
-+    hash = "sha256-5N8yAd/1gSzHP2wXpqZb+LpylQ/LYspJ+YaY2YaWCSs=";
-     domain = "gitlab.postmarketos.org";
-   };
- 
-@@ -80,7 +80,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = {
-     description = "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
--    homepage = "https://gitlab.com/postmarketOS/pmbootstrap";
-+    homepage = "https://gitlab.postmarketos.org/postmarketOS/pmbootstrap";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       onny
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412687
+base-commit: d7ff9aa6add308e64fa07ff37d384dd31ce6abfd

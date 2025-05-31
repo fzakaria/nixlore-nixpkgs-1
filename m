@@ -1,58 +1,193 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.chromadb: fixes
-Date: Sat, 31 May 2025 00:37:38 +0000
-Message-ID: <412528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.chromadb: refactor
+Date: Sat, 31 May 2025 00:37:39 +0000
+Message-ID: <412528.patch.e54888cf51f6@nixpkgs.nixlore.dev>
+In-Reply-To: <412528@nixpkgs.nixlore.dev>
+References: <412528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528/commits/e54888cf51f66852e94a0a29df2ae6edc0a625bb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### chromadb: updates and backwards compatibility
-
-1. Cleanup: Organize imports, fix `with lib` in meta block
-2. Add self as maintainer
-3. Update chromadb to 0.6.3 and package as `python3Packages.chromadb_0`. Many packages in the AI ecosystem aren't ready for 1.0 and can use `chromadb_0`.
-5. Update to version 1.0.12. release notes: https://github.com/chroma-core/chroma/releases/tag/1.0.12
-
-### Dependents
-
-1. Update `python3Packages.langchain-chroma` to 0.2.4 which needs chromadb >= 1.0.9
-2. Update `vectorcode` to use `chroma_0`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/chromadb/default.nix       | 90 +++++++++++++------
+ 1 file changed, 61 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412528
-base-commit: 4e83c8182d6e1cb025ac859ec33f27d343f5dad5
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+index e2f9faf49b38..0ed23ba17596 100644
+--- a/pkgs/development/python-modules/chromadb/default.nix
++++ b/pkgs/development/python-modules/chromadb/default.nix
+@@ -1,45 +1,44 @@
+ {
+   lib,
+   stdenv,
+-  bcrypt,
+-  build,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools-scm,
++  setuptools,
++
++  # build inputs
+   cargo,
+-  chroma-hnswlib,
++  pkg-config,
++  protobuf,
++  rustc,
++  rustPlatform,
++  openssl,
++
++  # dependencies
++  bcrypt,
++  build,
+   fastapi,
+-  fetchFromGitHub,
+   grpcio,
+   httpx,
+-  hypothesis,
+   importlib-resources,
+   kubernetes,
+   mmh3,
+-  nixosTests,
+   numpy,
+   onnxruntime,
+-  openssl,
+   opentelemetry-api,
+   opentelemetry-exporter-otlp-proto-grpc,
+   opentelemetry-instrumentation-fastapi,
+   opentelemetry-sdk,
+   orjson,
+   overrides,
+-  pkg-config,
+   posthog,
+-  protobuf,
+-  psutil,
+   pulsar-client,
+   pydantic,
+   pypika,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   requests,
+-  rustc,
+-  rustPlatform,
+-  setuptools-scm,
+-  setuptools,
+   tenacity,
+   tokenizers,
+   tqdm,
+@@ -47,6 +46,19 @@
+   typing-extensions,
+   uvicorn,
+   zstd,
++
++  # optional dependencies
++  chroma-hnswlib,
++
++  # tests
++  hypothesis,
++  psutil,
++  pytest-asyncio,
++  pytestCheckHook,
++
++  # passthru
++  nixosTests,
++  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -54,8 +66,6 @@ buildPythonPackage rec {
+   version = "0.5.20";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "chroma-core";
+     repo = "chroma";
+@@ -64,7 +74,8 @@ buildPythonPackage rec {
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
++    inherit src;
++    name = "${pname}-${version}-vendor";
+     hash = "sha256-ZtCTg8qNCiqlH7RsZxaWUNAoazdgmXP2GtpjDpRdvbk=";
+   };
+ 
+@@ -130,13 +141,21 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "chromadb" ];
++  # Disable on aarch64-linux due to broken onnxruntime
++  # https://github.com/microsoft/onnxruntime/issues/10038
++  pythonImportsCheck = lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ "chromadb" ];
++
++  # Test collection breaks on aarch64-linux
++  doCheck = stdenv.hostPlatform.system != "aarch64-linux";
+ 
+   env = {
+     ZSTD_SYS_USE_PKG_CONFIG = true;
+   };
+ 
+-  pytestFlagsArray = [ "-x" ];
++  pytestFlagsArray = [
++    "-x" # these are slow tests, so stop on the first failure
++    "-v"
++  ];
+ 
+   preCheck = ''
+     (($(ulimit -n) < 1024)) && ulimit -n 1024
+@@ -144,7 +163,7 @@ buildPythonPackage rec {
+   '';
+ 
+   disabledTests = [
+-    # Tests are laky / timing sensitive
++    # Tests are flaky / timing sensitive
+     "test_fastapi_server_token_authn_allows_when_it_should_allow"
+     "test_fastapi_server_token_authn_rejects_when_it_should_reject"
+     # Issue with event loop
+@@ -166,17 +185,30 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) chromadb;
++  passthru = {
++    tests = {
++      inherit (nixosTests) chromadb;
++    };
++
++    updateScript = nix-update-script {
++      # we have to update both the python hash and the cargo one,
++      # so use nix-update-script
++      extraArgs = [
++        "--versionRegex"
++        "([0-9].+)"
++      ];
++    };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "AI-native open-source embedding database";
+     homepage = "https://github.com/chroma-core/chroma";
+     changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      fab
++      sarahec
++    ];
+     mainProgram = "chroma";
+-    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+   };
+ }

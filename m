@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emonadeo" <emonadeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_{12,13,14,15}: fix build with Python 3.13
-Date: Sat, 31 May 2025 14:13:15 +0000
-Message-ID: <412548.c2925230863@nixpkgs.nixlore.dev>
-In-Reply-To: <412548@nixpkgs.nixlore.dev>
-References: <412548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.3.3 -> 2.3.5
+Date: Sat, 31 May 2025 14:15:45 +0000
+Message-ID: <412519.c2925231969@nixpkgs.nixlore.dev>
+In-Reply-To: <412519@nixpkgs.nixlore.dev>
+References: <412519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412548#issuecomment-2925230863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412519#issuecomment-2925231969
+X-GitHub-Login: emonadeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine. An alternative might be just disabling the tests for older LLVM versions and not needing a patch. Interested in the thoughts of my co-maintainers.
+IIRC `librusty_v8` used by the `deno` package is already on 137.1.0: https://github.com/MisileLab/nixpkgs/blob/46c27ef458a27c48e5c4c7ac607f25fc5360101f/pkgs/by-name/de/deno/librusty_v8.nix#L5

@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Sat, 31 May 2025 14:18:20 +0000
-Message-ID: <412068.rc2117892383@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.rc2117824318@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.rc2117824318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.5 -> 20.1.6
+Date: Sat, 31 May 2025 14:18:26 +0000
+Message-ID: <412518.r2884144392@nixpkgs.nixlore.dev>
+In-Reply-To: <412518@nixpkgs.nixlore.dev>
+References: <412518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2117892383
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412518#pullrequestreview-2884144392
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-> @@ -24,8 +25,98 @@ jobs:
-> [...]
-> +            const { readFile } = require('node:fs/promises')
-> +            const body = await readFile('review.md', 'utf-8')
-> +
-> +            const pendingReview = (await github.rest.pulls.listReviews({
-> +              owner: context.repo.owner,
-> +              repo: context.repo.repo,
-> +              pull_number: context.payload.pull_request.number,
-> +              per_page: 100
+Approved.
 
-Added a comment there.
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

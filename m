@@ -1,18 +1,29 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: re-init at 7.4.3684.43
-Date: Sat, 31 May 2025 09:33:02 +0000
-Message-ID: <412571.c2924780686@nixpkgs.nixlore.dev>
-In-Reply-To: <412571@nixpkgs.nixlore.dev>
-References: <412571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Date: Sat, 31 May 2025 09:37:41 +0000
+Message-ID: <412589.rc2117630530@nixpkgs.nixlore.dev>
+In-Reply-To: <412589.patch.0e0ac8143c0a@nixpkgs.nixlore.dev>
+References: <412589@nixpkgs.nixlore.dev> <412589.patch.0e0ac8143c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412571#issuecomment-2924780686
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#discussion_r2117630530
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are two update scripts added in this PR, I think one of them can be removed?
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  offlineCache = yarn-berry.fetchYarnBerryDeps {
+> +    inherit (finalAttrs) src missingHashes;
+> +    hash = "sha256-Yd1rHcPxKjGe8P1OuGrFjKgBnGTD+bSJP1iA0yHM6uM=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    yarn
 
-https://github.com/NixOS/nixpkgs/pull/220917
-Not sure why update.sh was not removed before, this file doesn't seem necessary, so I tried deleted it.
+```suggestion
+    yarn-berry
+```

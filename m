@@ -1,17 +1,49 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "powwu" <powwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pencil2d: add ffmpeg dependency; fix build id
-Date: Sat, 31 May 2025 06:12:02 +0000
-Message-ID: <411080.c2924445775@nixpkgs.nixlore.dev>
-In-Reply-To: <411080@nixpkgs.nixlore.dev>
-References: <411080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc64fast-nvme: init at 1.2.0
+Date: Sat, 31 May 2025 06:18:14 +0000
+Message-ID: <411239.c2924456251@nixpkgs.nixlore.dev>
+In-Reply-To: <411239@nixpkgs.nixlore.dev>
+References: <411239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411080#issuecomment-2924445775
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411239#issuecomment-2924456251
+X-GitHub-Login: powwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For releases, the only date Pencil2D needs is for the `<git_commit_timestamp>` value I mentioned previously, and that's the date/time when the last commit of the release was created, not when the program is built. That should be be reproducible as long as the version does not change.
+## `nixpkgs-review` result for [#411239](https://github.com/NixOS/nixpkgs/pull/411239)
 
-Thanks, I'll use that then
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 411239`
+
+Logs: https://github.com/powwu/nixpkgs-review-gha/actions/runs/15360886376
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crc64fast-nvme
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crc64fast-nvme
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crc64fast-nvme
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crc64fast-nvme

@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-05-30
-Date: Sat, 31 May 2025 12:06:38 +0000
-Message-ID: <412425.c2925095407@nixpkgs.nixlore.dev>
-In-Reply-To: <412425@nixpkgs.nixlore.dev>
-References: <412425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxigraph: add tnias to maintainers, cleanup
+Date: Sat, 31 May 2025 12:27:44 +0000
+Message-ID: <412464.r2884025247@nixpkgs.nixlore.dev>
+In-Reply-To: <412464@nixpkgs.nixlore.dev>
+References: <412464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425#issuecomment-2925095407
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412464#pullrequestreview-2884025247
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] beautifulsoup4 fails: https://github.com/NixOS/nixpkgs/issues/412556
+Approved.
 
-Looks like libxml2/lxml changes affected some test cases.
+Reviewed-by: astro <astro@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
-Date: Sat, 31 May 2025 11:32:19 +0000
-Message-ID: <408461.rc2117735026@nixpkgs.nixlore.dev>
-In-Reply-To: <408461.rc2115938563@nixpkgs.nixlore.dev>
-References: <408461@nixpkgs.nixlore.dev> <408461.rc2115938563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: support mkfs.ext4 -d with libarchive
+Date: Sat, 31 May 2025 14:17:08 +0000
+Message-ID: <408333.c2925232809@nixpkgs.nixlore.dev>
+In-Reply-To: <408333@nixpkgs.nixlore.dev>
+References: <408333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2117735026
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408333#issuecomment-2925232809
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    install -Dm644 Binaries/Digits/*.txt -t "$out"/lib/y-cruncher/Binaries/Digits/
-> +    install -Dm644 Custom\ Formulas/*.cfg -t "$out"/lib/y-cruncher/Custom\ Formulas/
-> +
-> +    mkdir -p "$out"/bin/
-> +    echo "#!/bin/bash" > "$out"/bin/y-cruncher
-> +    echo "exec ${placeholder "out"}/lib/y-cruncher/y-cruncher \$@" >> "$out"/bin/y-cruncher
-> +    chmod 755 "$out"/bin/y-cruncher
-> +    patchShebangs "$out"/bin/y-cruncher
+Thanks! Let's wait a bit and see what they say.
 
-yeah i believe it would be more consistent with other derivations
+(Also, we shouldn't use fetchpatch for unmerged patches — see pkgs/README.md)

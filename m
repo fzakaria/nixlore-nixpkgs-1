@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl: 8.13.0 -> 8.14.0
-Date: Sat, 31 May 2025 13:14:24 +0000
-Message-ID: <412667.closed.1748697264@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 13:14:25 +0000
+Message-ID: <412667.reopened.1748697265@nixpkgs.nixlore.dev>
 In-Reply-To: <412667@nixpkgs.nixlore.dev>
 References: <412667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

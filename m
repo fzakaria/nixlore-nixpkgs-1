@@ -1,64 +1,20 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
-Date: Sat, 31 May 2025 15:34:32 +0000
-Message-ID: <411491.c2925336014@nixpkgs.nixlore.dev>
-In-Reply-To: <411491@nixpkgs.nixlore.dev>
-References: <411491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] readest: 0.9.43 -> 0.9.51; disable telemetry
+Date: Sat, 31 May 2025 16:00:41 +0000
+Message-ID: <411465.c2925369388@nixpkgs.nixlore.dev>
+In-Reply-To: <411465@nixpkgs.nixlore.dev>
+References: <411465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-2925336014
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411465#issuecomment-2925369388
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> AFAICT `optOutTelemetry()` only gets ran when toggling telemetry in the UI so [`TELEMETRY_OPT_OUT_KEY`](https://github.com/readest/readest/commit/68c3c45da37d3d31e05bfe37613235d6b86977cd#diff-57e7b1f54041418743762e4822ef9db6b345a860900ff8ea55df09b2d0b0b115R3) would also have to be set to `'true'`.
 
-## `nixpkgs-review` result
+"Help improve Readest" is not ticked in the menu, so I assume it's off.
+I get your point though. I thought it might also be set [here](https://github.com/readest/readest/commit/68c3c45da37d3d31e05bfe37613235d6b86977cd#diff-7db106f56eee20dee4e5117d66241f38ff0355b820268f6096e622f33fa04086R44). I don't know enough about it though, so I would love a second opinion on that.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 411491`
-
-Logs: https://github.com/donovanglover/nixpkgs-review-gha/actions/runs/15365014463
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- anytype
-- anytype-heart
-- tantivy-go
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- anytype
-- anytype-heart
-- tantivy-go
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- anytype
-- anytype-heart
-
-  :white_check_mark: 1 package built:
-
-- tantivy-go
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- anytype
-- anytype-heart
-
-  :white_check_mark: 1 package built:
-
-- tantivy-go
+Else we could just set `TELEMETRY_OPT_OUT_KEY` additionally, doesn't hurt to double opt-out, right?

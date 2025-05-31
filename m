@@ -1,282 +1,94 @@
-From: "leguteape" <45424904+leguteape@users.noreply.github.com>
+From: "Ilya-JBR" <Ilya-JBR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add `wuimg` w1.3 and `flif` v0.4 packages
-Date: Sat, 31 May 2025 12:20:28 +0000
-Message-ID: <412656.patch.04cf583ae2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <412656@nixpkgs.nixlore.dev>
-References: <412656@nixpkgs.nixlore.dev>
+Subject: nixos/Virtualbox: rtldrNativeLoad: dlopen('libGL.so.1', RTLD_NOW | RTLD_LOCAL) failed: libGL.so.1: cannot open shared object file: No such file or directory
+Date: Sat, 31 May 2025 12:23:47 +0000
+Message-ID: <412657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412656/commits/04cf583ae2a040849622ceaf9c5d837cf47a8f8a
-X-GitHub-Login: leguteape
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412657
+X-GitHub-Login: Ilya-JBR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   |   6 ++
- pkgs/by-name/fl/flif/package.nix  |  58 ++++++++++
- pkgs/by-name/wu/wuimg/package.nix | 173 ++++++++++++++++++++++++++++++
- 3 files changed, 237 insertions(+)
- create mode 100644 pkgs/by-name/fl/flif/package.nix
- create mode 100644 pkgs/by-name/wu/wuimg/package.nix
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1535d786f51d..6d8880818c10 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14542,6 +14542,12 @@
-     githubId = 4701504;
-     name = "James Robinson";
-   };
-+  leguteape = {
-+    email = "workerap@protonmail.com";
-+    github = "leguteape";
-+    githubId = 45424904;
-+    name = "Aashish P";
-+  };
-   leha44581 = {
-     email = "leha55481@gmail.com";
-     github = "Leha44581";
-diff --git a/pkgs/by-name/fl/flif/package.nix b/pkgs/by-name/fl/flif/package.nix
-new file mode 100644
-index 000000000000..fc77712e1743
---- /dev/null
-+++ b/pkgs/by-name/fl/flif/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libpng,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "flif";
-+  version = "0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "FLIF-hub";
-+    repo = "FLIF";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-S2RYno5u50jCgu412yMeXxUoyQzeaCqr8U13XC43y8o=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libpng ];
-+
-+  # Enable lto with parallel compilation
-+  env.CXXFLAGS = "-flto=auto";
-+
-+  postUnpack = ''
-+    sourceRoot=''${sourceRoot}/src
-+    echo Source root reset to ''${sourceRoot}
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    make install PREFIX=$out
-+    make install-dev PREFIX=$out
-+
-+    runHook postInstall
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+
-+  meta = {
-+    description = "Free Lossless Image Format";
-+    homepage = "https://flif.info";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ leguteape ];
-+    mainProgram = "flif";
-+    platforms = lib.platforms.unix;
-+    longDescription = ''
-+      A novel lossless image format which outperforms PNG,
-+      lossless WebP, lossless BPG, lossless JPEG2000,
-+      and lossless JPEG XR in terms of compression ratio.
-+    '';
-+  };
-+})
-diff --git a/pkgs/by-name/wu/wuimg/package.nix b/pkgs/by-name/wu/wuimg/package.nix
-new file mode 100644
-index 000000000000..ea6fee4656d2
---- /dev/null
-+++ b/pkgs/by-name/wu/wuimg/package.nix
-@@ -0,0 +1,173 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  python3,
-+  wayland-scanner,
-+  libarchive,
-+  libepoxy,
-+  exiv2,
-+  icu,
-+  lcms,
-+  libuchardet,
-+  wayland,
-+  libGL,
-+  libxkbcommon,
-+  wayland-protocols,
-+  libdrm,
-+  libgbm,
-+  glfw,
-+  zlib,
-+  libavif,
-+  flif,
-+  giflib,
-+  libheif,
-+  jbigkit,
-+  jbig2dec,
-+  libjpeg,
-+  openjpeg,
-+  charls,
-+  libjxl,
-+  lerc,
-+  libpng,
-+  libraw,
-+  librsvg,
-+  libtiff,
-+  libwebp,
-+  withX11 ? false,
-+  exoticImageFormats ? true,
-+}:
-+let
-+  # Use `ar` with lto support
-+  ar =
-+    stdenv.cc.bintools.targetPrefix
-+    + (
-+      if stdenv.cc.isClang then
-+        "llvm-ar"
-+      else if stdenv.cc.isGNU then
-+        "gcc-ar"
-+      else
-+        "ar"
-+    );
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wuimg";
-+  version = "1.3";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "kaleido";
-+    repo = "wuimg";
-+    tag = "w${finalAttrs.version}";
-+    hash = "sha256-TT3dGFKuWPyNiGxBDLoVswXcpB1vNaAMTMdMMLL1BO0=";
-+  };
-+
-+  mesonFlags = [
-+    # Enable lto
-+    "-Db_lto=true"
-+  ]
-+  ++ lib.optionals (!withX11) [
-+    # Configure X11 support
-+    "-Dwindow_glfw=disabled"
-+  ]
-+  ++ lib.optionals (!exoticImageFormats) [
-+    # Disable all external formats
-+    "-Dauto_features=disabled"
-+    "-Ddisable_external=true"
-+    # Except jpeg, png, svg, webp
-+    "-Djpeg=enabled"
-+    "-Dpng=enabled"
-+    "-Dsvg=enabled"
-+    "-Dwebp=enabled"
-+    # Also, enable wayland and drm backends
-+    "-Dwindow_wayland=enabled"
-+    "-Dwindow_drm=enabled"
-+  ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    # Minimum
-+    libarchive
-+    libepoxy
-+    exiv2
-+    icu
-+    lcms
-+    libuchardet
-+
-+    # Wayland
-+    wayland
-+    libGL
-+    libxkbcommon
-+    wayland-protocols
-+
-+    # DRM/KMS
-+    libdrm
-+    libgbm
-+
-+    # Minimal external formats
-+    libjpeg
-+    libpng
-+    librsvg
-+    libwebp
-+  ]
-+  ++ lib.optionals withX11 [ glfw ]
-+  ++ lib.optionals exoticImageFormats [
-+    # More exotic external formats
-+    zlib
-+    libavif
-+    flif
-+    giflib
-+    libheif
-+    jbigkit
-+    jbig2dec
-+    openjpeg
-+    charls
-+    libjxl
-+    lerc
-+    libraw
-+    libtiff
-+  ];
-+
-+  preConfigure = ''
-+    export AR="${ar}"
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    meson compile
-+    meson compile wuconv
-+
-+    runHook postBuild
-+  '';
-+
-+  postInstall = ''
-+    install -Dm755 src/wuconv $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Minimalistic but not barebones image viewer";
-+    homepage = "https://codeberg.org/kaleido/wuimg";
-+    license = lib.licenses.bsd0;
-+    maintainers = with lib.maintainers; [ leguteape ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "wu";
-+    longDescription = ''
-+      wu is a minimalistic but not barebones image viewer. It aims for comfort,
-+      speed, accurate color rendering, and format documentation/preservation.
-+      wu is meant as a terminal companion, so launching from one is recommended.
-+    '';
-+  };
-+})
+- Unstable (25.11)
+
+### Describe the bug
+
+Running virtualbox windows guest with 3d acceleration and guest additions produce black screen.
+I confirmed that the windows machine boots but only outputs black screen.
+
+I couldn't find any similar bug reports while searching the internet so i suspected the logs, and found an error about not finding a file so i thought it's probably nixos related.
+
+I also tested this on both plasma x11 and plasma wayland sessions just in case.
+And installed the latest guest additions.
+
+This problem doesn't happen when guest additions are not installed
+
+### Steps to reproduce
+
+virtualisation.virtualbox.host.enable = true;                                                                                                                                                                                   
+users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
+
+install a windows guest machine
+
+enable 3d acceleration
+
+install guest additions
+
+
+
+### Expected behaviour
+
+to see the windows operating system correctly
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/f9e4e6f0-70be-4bdd-810f-141ee0a6a637)
+
+
+
+### Relevant log output
+
+[Text File.txt](https://github.com/user-attachments/files/20533527/Text.File.txt)
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.30, NixOS, 25.11 (Xantusia), 25.11.20250527.4faa5f5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos, stable-24.11"`
+ - nixpkgs: `/nix/store/7z0c39jdpwfp86vbibi8q2l0pa22y77s-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412657

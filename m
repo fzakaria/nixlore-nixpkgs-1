@@ -1,17 +1,17 @@
-From: "Tenshou170" <Tenshou170@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] waydroid-helper: fix dependencies and `WrapperArgs` issues
-Date: Sat, 31 May 2025 05:21:00 +0000
-Message-ID: <412027.c2924324857@nixpkgs.nixlore.dev>
-In-Reply-To: <412027@nixpkgs.nixlore.dev>
-References: <412027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.31.7 -> 4.0.2
+Date: Sat, 31 May 2025 05:31:19 +0000
+Message-ID: <411837.c2924357191@nixpkgs.nixlore.dev>
+In-Reply-To: <411837@nixpkgs.nixlore.dev>
+References: <411837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412027#issuecomment-2924324857
-X-GitHub-Login: Tenshou170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411837#issuecomment-2924357191
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unixutils.xxd should also be added as a dependency. I'm not sure what others are needed as tinybox seems to cover a lot of the dependency issues.
+I think some packages will fail to build with cmake4 for now, e.g. openscad and lib3mf (https://github.com/openscad/openscad/issues/5940)
 
-Having vim or vim-full installed in the system _should_ solve the xxd error, but I'll try to look into it to whether it needs to be added or not.
+Maybe it makes more sense to make it a separate package, e.g. cmake4?

@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] y-cruncher: init at 0.8.6.9545
-Date: Fri, 30 May 2025 20:34:18 +0000
-Message-ID: <408461.rc2116600051@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 04:30:53 +0000
+Message-ID: <408461.rc2117235587@nixpkgs.nixlore.dev>
 In-Reply-To: <408461.rc2115938563@nixpkgs.nixlore.dev>
 References: <408461@nixpkgs.nixlore.dev> <408461.rc2115938563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2116600051
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408461#discussion_r2117235587
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    chmod 755 "$out"/bin/y-cruncher
 > +    patchShebangs "$out"/bin/y-cruncher
 
-Any reason for the quotes around `$out`?
+[Shellcheck double quoting](https://www.shellcheck.net/wiki/SC2086)
+
+In this specific case `$out` is not going to be problematic though since it won't have spaces or other characters, so I'm open to just removing it in that case.

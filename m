@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: 0-unstable-2025-05-02 -> 0-unstable-2025-05-31
-Date: Sat, 31 May 2025 20:53:16 +0000
-Message-ID: <412744.c2925717172@nixpkgs.nixlore.dev>
-In-Reply-To: <412744@nixpkgs.nixlore.dev>
-References: <412744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] squid: add missing binaries to libexec
+Date: Sat, 31 May 2025 20:55:04 +0000
+Message-ID: <412745.c2925719127@nixpkgs.nixlore.dev>
+In-Reply-To: <412745@nixpkgs.nixlore.dev>
+References: <412745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412744#issuecomment-2925717172
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412745#issuecomment-2925719127
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build linuxPackages_6_12.rtl8821ce
+It appears the requested binary, among some other stuff, is missing because we call `make build` instead of `make all`. As the `INSTALL` file advises `make all` we should follow upstreams advice.

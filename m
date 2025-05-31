@@ -1,19 +1,21 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "foldfree" <foldfree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-node: disable flaky test
-Date: Sat, 31 May 2025 10:17:02 +0000
-Message-ID: <412622.r2883851209@nixpkgs.nixlore.dev>
-In-Reply-To: <412622@nixpkgs.nixlore.dev>
-References: <412622@nixpkgs.nixlore.dev>
+Subject: shipwright: add aarch64-linux support
+Date: Sat, 31 May 2025 10:17:30 +0000
+Message-ID: <412639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412622#pullrequestreview-2883851209
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412639
+X-GitHub-Login: foldfree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just tried running the program on Asahi Linux (arm Linux on Apple Silicon) with `export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` and it just worked.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+I think it is safe to add aarch64-linux support in the package definition.
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+@j0lol
+@matteo-pacini
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412639

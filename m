@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
-Date: Sat, 31 May 2025 07:54:38 +0000
-Message-ID: <412605.merged.1748678078@nixpkgs.nixlore.dev>
-In-Reply-To: <412605@nixpkgs.nixlore.dev>
-References: <412605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: *actually* fix CVE-2025-48060
+Date: Sat, 31 May 2025 07:56:46 +0000
+Message-ID: <412590.r2883650901@nixpkgs.nixlore.dev>
+In-Reply-To: <412590@nixpkgs.nixlore.dev>
+References: <412590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412605
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412590#pullrequestreview-2883650901
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1359b46f233c6efa20e143d2defd009eac2a1a99.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

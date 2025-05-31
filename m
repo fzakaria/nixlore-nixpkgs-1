@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-02-03 -> 0-unstable-2025-05-31
-Date: Sat, 31 May 2025 11:09:07 +0000
-Message-ID: <410411.rc2117713511@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 11:12:51 +0000
+Message-ID: <410411.rc2117717595@nixpkgs.nixlore.dev>
 In-Reply-To: <410411.rc2117690648@nixpkgs.nixlore.dev>
 References: <410411@nixpkgs.nixlore.dev> <410411.rc2117690648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117713511
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117717595
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++
 > ++exit(0);
 
-Without the patch, you still get the error, right? It would be good to know if the error influences the output in some way. I'll run the script outside the sandbox to test.
+I built it outside the sandbox for the above diff, not via nix-build but running phases one by one using a helper script https://github.com/phanirithvij/system/blob/main/scripts/nix-develop-interactive.bash

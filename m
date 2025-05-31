@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2025-02-03 -> 0-unstable-2025-05-31
-Date: Sat, 31 May 2025 11:06:32 +0000
-Message-ID: <410411.rc2117710561@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 11:09:07 +0000
+Message-ID: <410411.rc2117713511@nixpkgs.nixlore.dev>
 In-Reply-To: <410411.rc2117690648@nixpkgs.nixlore.dev>
 References: <410411@nixpkgs.nixlore.dev> <410411.rc2117690648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117710561
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410411#discussion_r2117713511
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,34 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++
 > ++exit(0);
 
-yes, built with and without this patch enabled
-
-Expand/collapse
-to be exact
-- with this patch
-- without this patch and sandbox disabled
-```console
-$ diff -r build build-prev
-
-$ command ls -Rl --time-style=long-iso
-.:
-total 0
-drwxr-xr-x 1 rithvij users 148 2025-05-31 16:15 build
-drwxr-xr-x 1 rithvij users 148 2025-05-31 16:12 build-prev
-
-./build:
-total 9948
--rw-r--r-- 1 rithvij users  149708 2025-05-31 16:15 maintainers.json
--rw-r--r-- 1 rithvij users  802250 2025-05-31 16:15 radar-rules.js
--rw-r--r-- 1 rithvij users 1010221 2025-05-31 16:15 radar-rules.json
--rw-r--r-- 1 rithvij users 4104476 2025-05-31 16:15 routes.js
--rw-r--r-- 1 rithvij users 4110235 2025-05-31 16:15 routes.json
-
-./build-prev:
-total 9948
--rw-r--r-- 1 rithvij users  149708 2025-05-31 16:12 maintainers.json
--rw-r--r-- 1 rithvij users  802250 2025-05-31 16:12 radar-rules.js
--rw-r--r-- 1 rithvij users 1010221 2025-05-31 16:12 radar-rules.json
--rw-r--r-- 1 rithvij users 4104476 2025-05-31 16:12 routes.js
--rw-r--r-- 1 rithvij users 4110235 2025-05-31 16:12 routes.json
-```
+Without the patch, you still get the error, right? It would be good to know if the error influences the output in some way. I'll run the script outside the sandbox to test.

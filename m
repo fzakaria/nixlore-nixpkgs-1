@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
-Date: Sat, 31 May 2025 13:22:04 +0000
-Message-ID: <412589.rc2117831284@nixpkgs.nixlore.dev>
-In-Reply-To: <412589@nixpkgs.nixlore.dev>
-References: <412589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 8.13.0 -> 8.14.0
+Date: Sat, 31 May 2025 13:23:20 +0000
+Message-ID: <412667.closed.1748697800@nixpkgs.nixlore.dev>
+In-Reply-To: <412667@nixpkgs.nixlore.dev>
+References: <412667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#discussion_r2117831284
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412667
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/package.json b/pkgs/by-name/pr/prettier/package.json
-
-Remove this file.
+Closed without merging.

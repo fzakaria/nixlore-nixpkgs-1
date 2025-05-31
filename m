@@ -1,50 +1,62 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ninja_1_11: fix build with Python 3.13
-Date: Sat, 31 May 2025 15:03:33 +0000
-Message-ID: <412687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ninja_1_11: fix build with Python 3.13
+Date: Sat, 31 May 2025 15:03:34 +0000
+Message-ID: <412687.patch.e82be51d8ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <412687@nixpkgs.nixlore.dev>
+References: <412687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412687/commits/e82be51d8ccc20305e867212f252a6923e9f621a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Python 3.13 removed the "pipes" module, which Ninja used through v1.12.0.
-
-Current staging-next iteration PR: #412425
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/ninja/no-pipes.patch | 22 ++++++++++++++++++++++
+ pkgs/by-name/ni/ninja/package.nix    |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/ni/ninja/no-pipes.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412687
-base-commit: d7ff9aa6add308e64fa07ff37d384dd31ce6abfd
+diff --git a/pkgs/by-name/ni/ninja/no-pipes.patch b/pkgs/by-name/ni/ninja/no-pipes.patch
+new file mode 100644
+index 000000000000..bfd35ed9bb61
+--- /dev/null
++++ b/pkgs/by-name/ni/ninja/no-pipes.patch
+@@ -0,0 +1,22 @@
++diff --git a/configure.py b/configure.py
++index 4390434..c80a43b 100755
++--- a/configure.py
+++++ b/configure.py
++@@ -23,7 +23,7 @@ from __future__ import print_function
++ 
++ from optparse import OptionParser
++ import os
++-import pipes
+++import shlex
++ import string
++ import subprocess
++ import sys
++@@ -264,7 +264,7 @@ n.variable('configure_args', ' '.join(configure_args))
++ env_keys = set(['CXX', 'AR', 'CFLAGS', 'CXXFLAGS', 'LDFLAGS'])
++ configure_env = dict((k, os.environ[k]) for k in os.environ if k in env_keys)
++ if configure_env:
++-    config_str = ' '.join([k + '=' + pipes.quote(configure_env[k])
+++    config_str = ' '.join([k + '=' + shlex.quote(configure_env[k])
++                            for k in configure_env])
++     n.variable('configure_env', config_str + '$ ')
++ n.newline()
+diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
+index fe89a9c1e670..ba3e53dad819 100644
+--- a/pkgs/by-name/ni/ninja/package.nix
++++ b/pkgs/by-name/ni/ninja/package.nix
+@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
+       libxslt.bin
+     ];
+ 
++  patches = lib.optional (ninjaRelease == "1.11") ./no-pipes.patch;
++
+   postPatch = ''
+     # write rebuild args to file after bootstrap
+     substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"

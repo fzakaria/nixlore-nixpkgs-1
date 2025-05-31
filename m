@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udevCheckHook: guard platform
-Date: Sat, 31 May 2025 10:16:37 +0000
-Message-ID: <409385.rc2117680118@nixpkgs.nixlore.dev>
+Date: Sat, 31 May 2025 10:17:23 +0000
+Message-ID: <409385.rc2117680492@nixpkgs.nixlore.dev>
 In-Reply-To: <409385.rc2117624467@nixpkgs.nixlore.dev>
 References: <409385@nixpkgs.nixlore.dev> <409385.rc2117624467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385#discussion_r2117680118
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409385#discussion_r2117680492
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  applyHook =
 > +    lib.meta.availableOn stdenv.hostPlatform udev
 
-I suppose the easiest test would be Linux → BSD variant. I'll see if there is a setup that has a cached cross stdenv.
+huh. Interesting. Then i suppose it does need target? I (or you, if you want) can fix that. But all this causes is udev check hook to be executed on linux -> non-linux cross, and even then it will only actually fail if there are invalid udev rules.

@@ -1,88 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests: avoid full rebuild when only maintainers change
-Date: Sat, 31 May 2025 12:57:51 +0000
-Message-ID: <412664.patch.a7f4e0f9ae31@nixpkgs.nixlore.dev>
-In-Reply-To: <412664@nixpkgs.nixlore.dev>
-References: <412664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
+Date: Sat, 31 May 2025 12:58:32 +0000
+Message-ID: <412665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412664/commits/a7f4e0f9ae31e5ec90dd6ca7d5465d4ed97ee099
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vast majority of CI jobs to build the lib tests are caused by
-changes in the maintainer list. In this case, we currently run the full
-test-suite which takes 3-4 minutes. By moving the maintainers and teams
-tests out of the test-with-nix file, we save almost all of that.
-Building only those two tests on a change is almost instant. This only
-works, because we previously enabled cachix for the workflow.
+In order to make the diff of the original Gemfile and this one a bit smaller, use Gemfile.local for optional gems like webrick.
 
-Note, that these tests are not actually run with both nix versions, even
-though they were listed in the "test with specific nix version" file.
-That's because we only differ in the nix version run *inside* the
-sandbox, but not doing the outer build.
+## Things done
 
-Since this file seems to be re-used by NixOS/nix' CI, this is
-technically a small loss in coverage for that repo, but nixpkgs CI
-considerations outweigh that. But because of this, I left the other
-non-nix-version-specific tests in that file.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/tests/maintainers.nix   |  2 +-
- lib/tests/release.nix       | 11 ++++++++++-
- lib/tests/test-with-nix.nix |  8 --------
- 3 files changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
-index 1d3fd5630c26..600d42054113 100644
---- a/lib/tests/maintainers.nix
-+++ b/lib/tests/maintainers.nix
-@@ -54,7 +54,7 @@ let
- 
-   missingGithubIds = lib.concatLists (lib.mapAttrsToList checkMaintainer lib.maintainers);
- 
--  success = pkgs.runCommand "checked-maintainers-success" { } ">$out";
-+  success = pkgs.runCommand "checked-maintainers-success" { } "mkdir $out";
- 
-   failure =
-     pkgs.runCommand "checked-maintainers-failure"
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index 7ab6c24e38e6..51260ea0300b 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -28,5 +28,14 @@ let
- in
- pkgsBB.symlinkJoin {
-   name = "nixpkgs-lib-tests";
--  paths = map testWithNix nixVersions;
-+  paths = map testWithNix nixVersions ++ [
-+    (import ./maintainers.nix {
-+      inherit pkgs;
-+      lib = import ../.;
-+    })
-+    (import ./teams.nix {
-+      inherit pkgs;
-+      lib = import ../.;
-+    })
-+  ];
- }
-diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-index 0be65a743f00..4f9aa53f83dd 100644
---- a/lib/tests/test-with-nix.nix
-+++ b/lib/tests/test-with-nix.nix
-@@ -19,14 +19,6 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
-     buildInputs = [
-       (import ./check-eval.nix)
-       (import ./fetchers.nix)
--      (import ./maintainers.nix {
--        inherit pkgs;
--        lib = import ../.;
--      })
--      (import ./teams.nix {
--        inherit pkgs;
--        lib = import ../.;
--      })
-       (import ../path/tests {
-         inherit pkgs;
-       })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412665
+base-commit: fd357652745c63453e6c2ec8ef71d913ac5567db

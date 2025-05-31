@@ -1,57 +1,31 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] stdenv: pass `mainProgram` to build environment
-Date: Sat, 31 May 2025 21:53:38 +0000
-Message-ID: <412771.patch.13c24dacf15c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc/rl-25.11: Changing `meta.mainProgram` may lead to a package rebuild
+Date: Sat, 31 May 2025 21:53:39 +0000
+Message-ID: <412771.patch.1c8eb8084364@nixpkgs.nixlore.dev>
 In-Reply-To: <412771@nixpkgs.nixlore.dev>
 References: <412771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412771/commits/13c24dacf15cdcfe0efb6ff4ee2367ebb3664b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412771/commits/1c8eb8084364becc717c842e46ec4a5065d5a948
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Value is determined by the first non-null value out of `env.mainProgram`, `meta.mainProgram` and `attrs.pname`, in that order.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ doc/release-notes/rl-2511.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 7bd3301169c9..2a8ea83fe45d 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -709,7 +709,9 @@ let
-       );
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index dc12ad11a466..00060c7bc69f 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -19,7 +19,7 @@
  
-     let
--      envIsExportable = isAttrs env && !isDerivation env;
-+      mainProgram = attrs.env.mainProgram or attrs.meta.mainProgram or attrs.pname or null;
-+      env' = env // lib.optionalAttrs (mainProgram != null) { inherit mainProgram; };
-+      envIsExportable = isAttrs env' && !isDerivation env';
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-       derivationArg = makeDerivationArgument (
-         removeAttrs attrs (
-@@ -739,11 +741,11 @@ let
+-- Create the first release note entry in this section!
++- `meta.mainProgram`: Changing this `meta` entry can lead to a package rebuild due to being used to determine the `mainProgram` environment variable.
  
-       checkedEnv =
-         let
--          overlappingNames = attrNames (builtins.intersectAttrs env derivationArg);
-+          overlappingNames = attrNames (builtins.intersectAttrs env' derivationArg);
-           prettyPrint = lib.generators.toPretty { };
-           makeError =
-             name:
--            "  - ${name}: in `env`: ${prettyPrint env.${name}}; in derivation arguments: ${
-+            "  - ${name}: in `env`: ${prettyPrint env'.${name}}; in derivation arguments: ${
-                 prettyPrint derivationArg.${name}
-               }";
-           errors = lib.concatMapStringsSep "\n" makeError overlappingNames;
-@@ -757,7 +759,7 @@ let
-           assert assertMsg (isString v || isBool v || isInt v || isDerivation v)
-             "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
-           v
--        ) env;
-+        ) env';
+ ## Nixpkgs Library {#sec-nixpkgs-release-25.11-lib}
  
-       # Fixed-output derivations may not reference other paths, which means that
-       # for a fixed-output derivation, the corresponding inputDerivation should

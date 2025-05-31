@@ -1,15 +1,23 @@
-From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nautilus: can't open trash:///
-Date: Sat, 31 May 2025 09:51:46 +0000
-Message-ID: <412131.c2924815083@nixpkgs.nixlore.dev>
-In-Reply-To: <412131@nixpkgs.nixlore.dev>
-References: <412131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monero: add an option to use ip ban-list
+Date: Sat, 31 May 2025 09:55:05 +0000
+Message-ID: <412522.rc2117648612@nixpkgs.nixlore.dev>
+In-Reply-To: <412522.rc2117626518@nixpkgs.nixlore.dev>
+References: <412522@nixpkgs.nixlore.dev> <412522.rc2117626518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412131#issuecomment-2924815083
-X-GitHub-Login: michelealbrigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412522#discussion_r2117648612
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the problem is solved for me, on all machines. Thank you!
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -222,10 +243,14 @@ in
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+>  
+> +      preStart = lib.optionalString cfg.banlist.enable ''
+> +        ${lib.getExe pkgs.curl} -fSL ${cfg.banlist.url} -o ${cfg.dataDir}/banlist.txt
+
+The fetchurl thing could be put in the `example` field.

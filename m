@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "EliteAMDGamer" <EliteAMDGamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.angular.ng-template: 20.0.0 -> 20.0.1
-Date: Sat, 31 May 2025 19:14:21 +0000
-Message-ID: <412730.merged.1748718861@nixpkgs.nixlore.dev>
-In-Reply-To: <412730@nixpkgs.nixlore.dev>
-References: <412730@nixpkgs.nixlore.dev>
+Subject: [Request] libratbag add: G502X Plus (Wired) Support#1693 patch
+Date: Sat, 31 May 2025 19:18:13 +0000
+Message-ID: <412741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412730
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412741
+X-GitHub-Login: EliteAMDGamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c039d33e6be14dad19b66e5996182f55b9fb40c5.
+Would it be possible to add the G502x plus patch to libratbag that was merged 3 weeks ago for accessibility.
+https://github.com/libratbag/libratbag/pull/1693/commits
+
+Apologies if its is the incorrect way to request something like this I didn't see a template that would fit the request.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412741

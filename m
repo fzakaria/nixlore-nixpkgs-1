@@ -1,30 +1,15 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ne: modernize
-Date: Sat, 31 May 2025 22:11:59 +0000
-Message-ID: <412500.rc2118303284@nixpkgs.nixlore.dev>
-In-Reply-To: <412500.patch.2ee0f9a8b209@nixpkgs.nixlore.dev>
-References: <412500@nixpkgs.nixlore.dev> <412500.patch.2ee0f9a8b209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamrs-pro: 2.37.1 -> 2.38.0
+Date: Sat, 31 May 2025 22:16:25 +0000
+Message-ID: <412412.merged.1748729785@nixpkgs.nixlore.dev>
+In-Reply-To: <412412@nixpkgs.nixlore.dev>
+References: <412412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412500#discussion_r2118303284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412412
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/ne/package.nix b/pkgs/by-name/ne/ne/package.nix
-> @@ -9,22 +9,24 @@
-> [...]
-> -    sha256 = "sha256-n8PERQD9G4jmW4avQjbFofrSapyRoSbQ2k1LzVt0i1o=";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-n8PERQD9G4jmW4avQjbFofrSapyRoSbQ2k1LzVt0i1o=";
->    };
->  
->    postPatch = ''
->      substituteInPlace makefile --replace "./version.pl" "perl version.pl"
->      substituteInPlace src/makefile --replace "-lcurses" "-lncurses"
-
-```suggestion
-    substituteInPlace makefile --replace-fail "./version.pl" "perl version.pl"
-    substituteInPlace src/makefile --replace-fail "-lcurses" "-lncurses"
-```
+Merged into master as 4548e6971a9832af9077c9758e580361082d76cd.

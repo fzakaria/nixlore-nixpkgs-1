@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Sat, 31 May 2025 18:57:42 +0000
-Message-ID: <374771.c2925585978@nixpkgs.nixlore.dev>
-In-Reply-To: <374771@nixpkgs.nixlore.dev>
-References: <374771@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.gfortran
+Date: Sat, 31 May 2025 20:42:40 +0000
+Message-ID: <374950.c2925708757@nixpkgs.nixlore.dev>
+In-Reply-To: <374950@nixpkgs.nixlore.dev>
+References: <374950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2925585978
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374950#issuecomment-2925708757
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for posterity, the issue I had with an earlier version of this PR (https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2887586278) is gone with the changes merged to `master`.
+@Ericson2314 roped me into redoing GCC, that redesigned GCC (known as GCC NG) has gfortran and it builds fine. Once we have GCC NG in nixpkgs and we're using it for gfortran, we can close this issue.

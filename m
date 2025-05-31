@@ -1,17 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Sat, 31 May 2025 12:47:53 +0000
-Message-ID: <410606.rc2117800523@nixpkgs.nixlore.dev>
-In-Reply-To: <410606.rc2117792418@nixpkgs.nixlore.dev>
-References: <410606@nixpkgs.nixlore.dev> <410606.rc2117792418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Sat, 31 May 2025 14:26:52 +0000
+Message-ID: <410796.c2925251675@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2117800523
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2925251675
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/honey-home/honey-home-logo.png b/pkgs/by-name/ho/honey-home/honey-home-logo.png
+> Eventually maintainers will provide a fix for in a `stable` version.
 
-I created an issue upstream about the license and this, once I get a response I will update and rebase. or maybe do the thing you suggested if it takes too long, nice idea.
+In that case, we can update to that stable version.
+
+> We leave `unstable` for people who wants to test out latest.
+
+I think there should be a much stronger justification for having multiple versions of a package than "people might want to test it out". Nixpkgs isn't the best fit for that sort of thing, because package updates can take days or even more than a week to reach channels, so users will rarely actually be testing out the latest version, instead they'll be a bit behind. For that sort of thing it would probably work better to have a flake or something where updates can be rolled out more quickly.

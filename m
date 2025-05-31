@@ -1,60 +1,26 @@
-From: "james-conn" <james-conn@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gvisor_20240401.0_=E2=86=92_20250512.0?=
-Date: Sat, 31 May 2025 20:59:01 +0000
-Message-ID: <412762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: add option to disable redirects
+Date: Sat, 31 May 2025 21:02:21 +0000
+Message-ID: <412731.rc2118249780@nixpkgs.nixlore.dev>
+In-Reply-To: <412731.patch.e955658e1e9b@nixpkgs.nixlore.dev>
+References: <412731@nixpkgs.nixlore.dev> <412731.patch.e955658e1e9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412762
-X-GitHub-Login: james-conn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412731#discussion_r2118249780
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+> @@ -8,6 +8,7 @@
+>    baseOptionsJSON ? null,
+>    warningsAreErrors ? true,
+>    prefix ? ../../..,
+> +  disableRedirects ? false,
 
-- Stable (25.05)
+Don't not uninvert boolean values, it's needlessly confusing and easy to get wrong.
 
-### Package name
-
-gvisor
-
-### Upstream version
-
-20250512.0
-
-### Nixpkgs version
-
-20240401.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-This update request is primarily motivated by https://github.com/google/gvisor/issues/10704.  This issue occurs on Linux kernel versions greater than or equal to 6.11 (which is now the case by default for NixOS 25.05).  Downgrading the kernel to 6.6 seems to be sufficient as a temporary workaround.  Bumping gvisor to include the fix would allow it to run on newer kernel versions.
-
-### Notify maintainers
-
-@gpl
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/412762
+```suggestion
+  checkRedirects ? true,
+```

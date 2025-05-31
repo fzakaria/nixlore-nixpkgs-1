@@ -1,32 +1,102 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ci: update pinned nixpkgs & treefmt-nix and manage via npins
-Date: Sat, 31 May 2025 20:26:55 +0000
-Message-ID: <412758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/nixpkgs-vet: remove left-over pin
+Date: Sat, 31 May 2025 20:26:56 +0000
+Message-ID: <412758.patch.f2479721e4d1@nixpkgs.nixlore.dev>
+In-Reply-To: <412758@nixpkgs.nixlore.dev>
+References: <412758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412758/commits/f2479721e4d19357bbe5c2a9287cc74ed6dd6475
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realized that we are relying on a basically unmaintained treefmt-nix pin in `default.nix`. Instead of adding another update script, I figured we could just use `npins` in `--lock-file` mode, which just gives us a json lock file. We don't need any of npins' nix code, we can just consume that json file in the same way as before. But updating both pins is considerably easier. I still kept the wrapper script around it, so nobody needs to look up how to call it.
-
-Also realized that we still have old nixpkgs-vet pin stuff, I forgot to remove that when moving to the nixpkgs-provided package.
-
-## Things done
-
-- [x] Tested update script to update pin.
-- [x] Tested all `ci/` with new pin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We're now consuming nixpkgs-vet from the pinned-nixpkgs, but apparently
+forgot to remove all of this.
 ---
+ ci/README.md                         | 20 --------------------
+ ci/nixpkgs-vet.sh                    |  3 ---
+ ci/nixpkgs-vet/pinned-version.txt    |  1 -
+ ci/nixpkgs-vet/update-pinned-tool.sh | 22 ----------------------
+ 4 files changed, 46 deletions(-)
+ delete mode 100644 ci/nixpkgs-vet/pinned-version.txt
+ delete mode 100755 ci/nixpkgs-vet/update-pinned-tool.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412758
-base-commit: a9e89393355c9f2f6b674c09dbec91bfc9d94977
+diff --git a/ci/README.md b/ci/README.md
+index 7fcda96e3480..67f55d15e548 100644
+--- a/ci/README.md
++++ b/ci/README.md
+@@ -20,23 +20,3 @@ Arguments:
+ 
+ - `BASE_BRANCH`: The base branch to use, e.g. master or release-24.05
+ - `REPOSITORY`: The repository from which to fetch the base branch. Defaults to <https://github.com/NixOS/nixpkgs.git>.
+-
+-## `ci/nixpkgs-vet`
+-
+-This directory contains scripts and files used and related to [`nixpkgs-vet`](https://github.com/NixOS/nixpkgs-vet/), which the CI uses to implement `pkgs/by-name` checks, along with many other Nixpkgs architecture rules.
+-See also the [CI GitHub Action](../.github/workflows/nixpkgs-vet.yml).
+-
+-## `ci/nixpkgs-vet/update-pinned-tool.sh`
+-
+-Updates the pinned [`nixpkgs-vet` tool](https://github.com/NixOS/nixpkgs-vet) in [`ci/nixpkgs-vet/pinned-version.txt`](./nixpkgs-vet/pinned-version.txt) to the latest [release](https://github.com/NixOS/nixpkgs-vet/releases).
+-
+-Each release contains a pre-built `x86_64-linux` version of the tool which is used by CI.
+-
+-This script currently needs to be called manually when the CI tooling needs to be updated.
+-
+-Why not just build the tooling right from the PRs Nixpkgs version?
+-
+-- Because it allows CI to check all PRs, even if they would break the CI tooling.
+-- Because it makes the CI check very fast, since no Nix builds need to be done, even for mass rebuilds.
+-- Because it improves security, since we don't have to build potentially untrusted code from PRs.
+-  The tool only needs a very minimal Nix evaluation at runtime, which can work with [readonly-mode](https://nixos.org/manual/nix/stable/command-ref/opt-common.html#opt-readonly-mode) and [restrict-eval](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-restrict-eval).
+diff --git a/ci/nixpkgs-vet.sh b/ci/nixpkgs-vet.sh
+index b62e04fe0177..8ad2a35adfa0 100755
+--- a/ci/nixpkgs-vet.sh
++++ b/ci/nixpkgs-vet.sh
+@@ -61,9 +61,6 @@ trace "Done"
+ trace -n "Merging base branch into the HEAD commit in $tmp/merged.. "
+ git -C "$tmp/merged" merge -q --no-edit "$baseSha"
+ trace -e "\e[34m$(git -C "$tmp/merged" rev-parse HEAD)\e[0m"
+-trace -n "Reading pinned nixpkgs-vet version from pinned-version.txt.. "
+-toolVersion=$(<"$tmp/merged/ci/nixpkgs-vet/pinned-version.txt")
+-trace -e "\e[34m$toolVersion\e[0m"
+ 
+ trace "Running nixpkgs-vet.."
+ nix-build ci -A nixpkgs-vet --argstr base "$tmp/base" --argstr head "$tmp/merged"
+diff --git a/ci/nixpkgs-vet/pinned-version.txt b/ci/nixpkgs-vet/pinned-version.txt
+deleted file mode 100644
+index 845639eef26c..000000000000
+--- a/ci/nixpkgs-vet/pinned-version.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-0.1.4
+diff --git a/ci/nixpkgs-vet/update-pinned-tool.sh b/ci/nixpkgs-vet/update-pinned-tool.sh
+deleted file mode 100755
+index 78a9ae2411b8..000000000000
+--- a/ci/nixpkgs-vet/update-pinned-tool.sh
++++ /dev/null
+@@ -1,22 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p jq curl
+-
+-set -o pipefail -o errexit -o nounset
+-
+-trace() { echo >&2 "$@"; }
+-
+-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+-
+-repository=NixOS/nixpkgs-vet
+-pin_file=$SCRIPT_DIR/pinned-version.txt
+-
+-trace -n "Fetching latest release of $repository.. "
+-latestRelease=$(curl -sSfL \
+-  -H "Accept: application/vnd.github+json" \
+-  -H "X-GitHub-Api-Version: 2022-11-28" \
+-  https://api.github.com/repos/"$repository"/releases/latest)
+-latestVersion=$(jq .tag_name -r <<< "$latestRelease")
+-trace "$latestVersion"
+-
+-trace "Updating $pin_file"
+-echo "$latestVersion" > "$pin_file"

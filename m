@@ -1,40 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat-with-playwright: 0.83.2 -> 0.84.0
-Date: Sat, 31 May 2025 01:20:58 +0000
-Message-ID: <412543.patch.b4c9474e9fef@nixpkgs.nixlore.dev>
-In-Reply-To: <412543@nixpkgs.nixlore.dev>
-References: <412543@nixpkgs.nixlore.dev>
+Subject: Build failure: pythonPackages312.xformers
+Date: Sat, 31 May 2025 01:21:12 +0000
+Message-ID: <412544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412543/commits/b4c9474e9fef81faf398d8895b17ff7dd8e8772e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412544
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aider-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
-index 4e7fcc9a01a9..54953304559a 100644
---- a/pkgs/development/python-modules/aider-chat/default.nix
-+++ b/pkgs/development/python-modules/aider-chat/default.nix
-@@ -126,7 +126,7 @@ let
-     d.stopwords
-   ]);
- 
--  version = "0.83.2";
-+  version = "0.84.0";
-   aider-chat = buildPythonPackage {
-     pname = "aider-chat";
-     inherit version;
-@@ -139,7 +139,7 @@ let
-       owner = "Aider-AI";
-       repo = "aider";
-       tag = "v${version}";
--      hash = "sha256-fVysmaB2jGS2XJlxyFIdJmQShzxz2q4TQf8zNuCT2GE=";
-+      hash = "sha256-TOlqwJM9wIAURSimuh9mysYDwgH9AfFev8jY9elLNk8=";
-     };
- 
-     pythonRelaxDeps = true;
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Build with cuda support on nixpkgs master
+```sh
+nix-build --arg config "{ allowUnfree = true; cudaSupport = true; }" -A python312Packages.xformers --cores 8 .
+```
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+ptxas info    : Compiling entry function '_Z24flash_fwd_splitkv_kernelI23Flash_fwd_kernel_traitsILi96ELi64ELi128ELi4ELb0ELb0EN7cutlass6half_tE19Flash_kernel_traitsILi96ELi64ELi128ELi4ES2_EELb0ELb1ELb0ELb0ELb1ELb1ELb1ELb1EEv16Flash_fwd_params' for 'sm_100'
+ptxas info    : Function properties for _Z24flash_fwd_splitkv_kernelI23Flash_fwd_kernel_traitsILi96ELi64ELi128ELi4ELb0ELb0EN7cutlass6half_tE19Flash_kernel_traitsILi96ELi64ELi128ELi4ES2_EELb0ELb1ELb0ELb0ELb1ELb1ELb1ELb1EEv16Flash_fwd_params
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 220 registers, used 1 barriers
+ptxas info    : Compile time = 473.990 ms
+g++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -I/nix/store/qizipyz9y17nr4w4gmxvwd3x4k0bp2rh-libxcrypt-4.4.38/include -shared -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.7.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-3.4.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-minimal-2.41-lib/lib -L/nix/store/qizipyz9y17nr4w4gmxvwd3x4k0bp2rh-libxcrypt-4.4.38/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-4.0.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.5/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-3.4.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.48.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib -L/nix/store/qyihkwbhd70ynz380whj3bsxk1d2lyc4-tzdata-2025b/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.7.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-3.4.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-minimal-2.41-lib/lib -L/nix/store/qizipyz9y17nr4w4gmxvwd3x4k0bp2rh-libxcrypt-4.4.38/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-4.0.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.5/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-3.4.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.48.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.8.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.3.1/lib -L/nix/store/qyihkwbhd70ynz380whj3bsxk1d2lyc4-tzdata-2025b/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.25-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-8.2p13/lib /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim128_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim128_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim128_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim128_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim160_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim160_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim160_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim160_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim192_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim192_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim192_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim192_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim256_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim256_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim256_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim256_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim32_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim32_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim32_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim32_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim64_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim64_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim64_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim64_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim96_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim96_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim96_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_bwd_hdim96_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim160_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim160_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim160_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim160_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim192_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim192_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim192_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim192_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim256_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim256_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim256_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim256_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim32_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim32_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim32_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim32_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim64_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim64_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim64_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim64_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim96_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim96_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim96_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_hdim96_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim128_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim128_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim128_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim128_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim160_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim160_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim160_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim160_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim192_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim192_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim192_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim192_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim256_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim256_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim256_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim256_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim32_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim32_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim32_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim32_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim64_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim64_fp16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim96_bf16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim96_bf16_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim96_fp16_causal_sm80.o /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/src/flash_fwd_split_hdim96_fp16_sm80.o -L/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib -L/nix/store/9ppcnarvmha6920vwpdw6i2gbknw0c58-cuda_nvcc-12.8.93/lib64 -L/nix/store/8w718rm43x7z73xhw9d6vh8s4snrq67h-python3-3.12.10/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/xformers/_C_flashattention.so
+/nix/store/cg9s562sa33k78m63njfn1rw47dp9z0i-glibc-2.40-66/lib/crti.o: in function `_init':
+(.init+0xb): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against undefined symbol `__gmon_start__'
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::intrusive_ptr(c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>&&)':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:348:(.text+0xb29): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::UndefinedTensorImpl::_singleton' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libc10.so
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::retain_()':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:271:(.text+0xba9): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::UndefinedTensorImpl::_singleton' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libc10.so
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `c10::intrusive_ptr<c10::SymNodeImpl, c10::detail::intrusive_target_default_null_type<c10::SymNodeImpl> >::reset_()':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:292:(.text+0xc7b): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::intrusive_ptr_target::release_resources()' defined in .text._ZN3c1020intrusive_ptr_target17release_resourcesEv[_ZN3c1020intrusive_ptr_target17release_resourcesEv] section in /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:297:(.text+0xca2): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::SymNodeImpl::~SymNodeImpl()' defined in .text._ZN3c1011SymNodeImplD0Ev[_ZN3c1011SymNodeImplD5Ev] section in /build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `pybind11::detail::optional_caster<std::optional<at::Generator>, at::Generator>::load(pybind11::handle, bool)':
+/nix/store/csxa2mxxalv24kqn4x60ih3hbwv0fj5k-python3.12-pybind11-2.13.6/include/pybind11/stl.h:327:(.text+0x1f92): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against undefined symbol `_Py_NoneStruct'
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `pybind11::detail::type_caster<at::Generator, void>::load(pybind11::handle, bool)':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/torch/csrc/utils/pybind.h:81:(.text+0x1f9e): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `THPGeneratorClass' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::retain_()':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:271:(.text+0x20fd): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::UndefinedTensorImpl::_singleton' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libc10.so
+/build/source/build/temp.linux-x86_64-cpython-312/build/source/third_party/flash-attention/csrc/flash_attn/flash_api.o: in function `c10::intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>::reset_()':
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:281:(.text+0x21ab): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::UndefinedTensorImpl::_singleton' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libc10.so
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:296:(.text+0x2572): relocation truncated to fit: R_X86_64_REX_GOTPCRELX against symbol `c10::UndefinedTensorImpl::_singleton' defined in .bss section in /nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/lib/libc10.so
+/nix/store/qq12v0fbx1jlfx85fzcs274la34layxd-python3.12-torch-2.7.0/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:297:(.text+0x2592): additional relocation overflows omitted from the output
+build/lib.linux-x86_64-cpython-312/xformers/_C_flashattention.so: PC-relative offset overflow in PLT entry for `_ZNK3c1010TensorImpl4sizeEl'
+collect2: error: ld returned 1 exit status
+error: command '/nix/store/9vp3qs9kflfy2mpaji3f1yx9a58dcifq-gcc-wrapper-14.2.1.20250322/bin/g++' failed with exit code 1
+
+[91mERROR[0m Backend subprocess exited when trying to invoke build_wheel
+```
+### Additional context
+
+Breaks building `vllm` because it depends on xformers.
+
+Updating source to point at `0.0.30` that `vllm` uses in their `requirements/cuda.txt` does not fix the problem, but has a different error.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.26, NixOS, 25.05 (Warbler), 25.05.20250505.3730d8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/9rc9abg9f664bjfhzfp4cb8mrwh7b5y4-source`
+
+### Notify maintainers
+
+@happysalada
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/412544

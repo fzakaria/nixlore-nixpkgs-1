@@ -1,98 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.weasyprint: cleanup, mark as broken on darwin
-Date: Sat, 31 May 2025 18:37:46 +0000
-Message-ID: <412183.c2925552243@nixpkgs.nixlore.dev>
-In-Reply-To: <412183@nixpkgs.nixlore.dev>
-References: <412183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch: fix and enable strictDeps build
+Date: Sat, 31 May 2025 18:49:58 +0000
+Message-ID: <412487.rc2118166154@nixpkgs.nixlore.dev>
+In-Reply-To: <412487.patch.0c31ef891f79@nixpkgs.nixlore.dev>
+References: <412487@nixpkgs.nixlore.dev> <412487.patch.0c31ef891f79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412183#issuecomment-2925552243
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412487#discussion_r2118166154
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/anarch/package.nix b/pkgs/by-name/an/anarch/package.nix
+> @@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-KmuJruzQRFunhwUGz3bHhXgtD2m4+5Vk0n7xhzVBMWs=";
+>    };
+>  
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    SDL2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412183`
-Commit: `1f3967f132dd023cfb17b008dbbcb8d693bd72b9`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- froide
-- froide-govplan
-- froide-govplan.dist
-- froide.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-
-  :white_check_mark: 24 packages built:
-
-- md2pdf (python312Packages.md2pdf)
-- md2pdf.dist (python312Packages.md2pdf.dist)
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- trytond (python312Packages.trytond)
-- trytond.dist (python312Packages.trytond.dist)
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.md2pdf
-- python313Packages.md2pdf.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- froide
-- froide-govplan
-- froide-govplan.dist
-- froide.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-
-  :white_check_mark: 24 packages built:
-
-- md2pdf (python312Packages.md2pdf)
-- md2pdf.dist (python312Packages.md2pdf.dist)
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- trytond (python312Packages.trytond)
-- trytond.dist (python312Packages.trytond.dist)
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.md2pdf
-- python313Packages.md2pdf.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
+This wouldn't work for cross compilation, the proper fix is to use `lib.getExe' (lib.getDev SDL2) "sdl2-config"` in the build phase below.

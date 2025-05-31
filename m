@@ -1,38 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Mon, 12 May 2025 03:00:36 +0000
-Message-ID: <367552.r2831682591@nixpkgs.nixlore.dev>
-In-Reply-To: <367552@nixpkgs.nixlore.dev>
-References: <367552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
+Date: Sat, 31 May 2025 12:01:05 +0000
+Message-ID: <367433.c2925079360@nixpkgs.nixlore.dev>
+In-Reply-To: <367433@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#pullrequestreview-2831682591
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#issuecomment-2925079360
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This PR breaks the following use-case [here](https://git.fricloud.dk/fricloud/server-configs/src/commit/eb034b35d9d28c576f367f1d0ef62f707f8d26b9/machines/gerd/services/nextcloud.nix#L93-L97), where I utilize `nextcloud-setup` to reset the admin users password. I can't even do it by hand anymore, as the `OC_PASS` is no longer being preserved.
 
-Still functioning great. I'm hoping this can finally be merged along with https://github.com/NixOS/nixpkgs/pull/369574
+Are there any good ways to mitigate this?
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367552`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+EDIT: I've made a issue here https://github.com/NixOS/nixpkgs/issues/412675

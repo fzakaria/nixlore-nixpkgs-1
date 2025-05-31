@@ -1,47 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] python313Packages.llama-index-instrumentation: init at 0.2.0
-Date: Sat, 31 May 2025 08:52:06 +0000
-Message-ID: <412620.patch.aa2428466ee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] python313Packages.llama-index-workflows: init at 1.0.1
+Date: Sat, 31 May 2025 08:52:07 +0000
+Message-ID: <412620.patch.3addb08d1614@nixpkgs.nixlore.dev>
 In-Reply-To: <412620@nixpkgs.nixlore.dev>
 References: <412620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/aa2428466ee34d842d4aef72e5bec9511dad7763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412620/commits/3addb08d161420925d25369f8bbea8582b066ef9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+An event-driven, async-first, step-based way to control the
+execution flow of AI applications like Agents
 ---
- .../llama-index-instrumentation/default.nix   | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
+ .../llama-index-workflows/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/llama-index-instrumentation/default.nix
+ create mode 100644 pkgs/development/python-modules/llama-index-workflows/default.nix
 
-diff --git a/pkgs/development/python-modules/llama-index-instrumentation/default.nix b/pkgs/development/python-modules/llama-index-instrumentation/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
 new file mode 100644
-index 000000000000..d521e38c2726
+index 000000000000..78d738d83a71
 --- /dev/null
-+++ b/pkgs/development/python-modules/llama-index-instrumentation/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  deprecated,
++  eval-type-backport,
 +  fetchPypi,
 +  hatchling,
++  llama-index-instrumentation,
 +  pydantic,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llama-index-instrumentation";
-+  version = "0.2.0";
++  pname = "llama-index-workflows";
++  version = "1.0.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "llama_index_instrumentation";
++    pname = "llama_index_workflows";
 +    inherit version;
-+    hash = "sha256-roMzUiSH4iozcykkqaCN+0VvVJk8XJfYNA2zxiC3bxM=";
++    hash = "sha256-B6aM9YBA1GmvjQX1YhdBiuZARVfwJUv/IqdIGYeBjj8=";
 +  };
 +
 +  pythonRelaxDeps = [ "pydantic" ];
@@ -49,31 +52,30 @@ index 000000000000..d521e38c2726
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    deprecated
++    eval-type-backport
++    llama-index-instrumentation
 +    pydantic
 +  ];
 +
-+  pythonImportsCheck = [ "llama_index_instrumentation" ];
++  pythonImportsCheck = [ "workflows" ];
 +
 +  meta = {
-+    description = "Support for instrumentation in LlamaIndex applications";
-+    homepage = "https://pypi.org/project/llama-index-instrumentation/";
++    description = "An event-driven, async-first, step-based way to control the execution flow of AI applications like Agents";
++    homepage = "https://pypi.org/project/llama-index-workflows/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84bcd5c4a20b..9c1343e9e387 100644
+index 9c1343e9e387..8bf8b075bc19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8323,6 +8323,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/llama-index-indices-managed-llama-cloud
+@@ -8389,6 +8389,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/llama-index-vector-stores-qdrant
        { };
  
-+  llama-index-instrumentation =
-+    callPackage ../development/python-modules/llama-index-instrumentation
-+      { };
++  llama-index-workflows = callPackage ../development/python-modules/llama-index-workflows { };
 +
-   llama-index-legacy = callPackage ../development/python-modules/llama-index-legacy { };
+   llama-parse = callPackage ../development/python-modules/llama-parse { };
  
-   llama-index-llms-ollama = callPackage ../development/python-modules/llama-index-llms-ollama { };
+   llamaindex-py-client = callPackage ../development/python-modules/llamaindex-py-client { };

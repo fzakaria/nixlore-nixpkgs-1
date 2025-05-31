@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
-Date: Sat, 31 May 2025 10:41:51 +0000
-Message-ID: <398813.c2924921142@nixpkgs.nixlore.dev>
-In-Reply-To: <398813@nixpkgs.nixlore.dev>
-References: <398813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-tauri: init at 2.25.3
+Date: Sat, 31 May 2025 13:26:12 +0000
+Message-ID: <398998.rc2117839262@nixpkgs.nixlore.dev>
+In-Reply-To: <398998.rc2117100896@nixpkgs.nixlore.dev>
+References: <398998@nixpkgs.nixlore.dev> <398998.rc2117100896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#issuecomment-2924921142
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398998#discussion_r2117839262
+X-GitHub-Login: Simon-Laux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412643
+> diff --git a/pkgs/by-name/de/deltachat-tauri/package.nix b/pkgs/by-name/de/deltachat-tauri/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      python3
+> +      wrapGAppsHook4
+> +    ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+> +    libayatana-appindicator
+> +    openssl
+> +    webkitgtk_4_1
+
+no images are loaded and the thing freezes. the console shows errors that say that gstreamer and some of it's plugins were not found.

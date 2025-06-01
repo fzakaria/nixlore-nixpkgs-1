@@ -1,20 +1,16 @@
-From: "kwinz" <kwinz@users.noreply.github.com>
+From: "MartyDog1" <MartyDog1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wasistlos: keeps crashing, reloading and getting stuck on startup
-Date: Sun, 01 Jun 2025 20:37:41 +0000
-Message-ID: <412269.c2927860272@nixpkgs.nixlore.dev>
-In-Reply-To: <412269@nixpkgs.nixlore.dev>
-References: <412269@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11-570.144-6.15.drv: fatal error: nv-dmabuf.h: No such file or directory
+Date: Sun, 01 Jun 2025 20:40:56 +0000
+Message-ID: <412299.c2927864870@nixpkgs.nixlore.dev>
+In-Reply-To: <412299@nixpkgs.nixlore.dev>
+References: <412299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412269#issuecomment-2927860272
-X-GitHub-Login: kwinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412299#issuecomment-2927864870
+X-GitHub-Login: MartyDog1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be an issue with `libwebkit2gtk-4.1.so.0.17.7`.
-I am getting `trap invalid opcode ip:7f95a648f999 sp:7ffefde3b500 error:0`.
-
-But also `Failed to create shared memory: Too many open files` and `Failed to load plugin '/nix/store/zrqxjyaiyasamsa7dmbfdj63kj15xrya-gst-libav-1.26.0/lib/gstreamer-1.0/libgstlibav.so':`
-
-See logs: https://gist.github.com/kwinz/5101d5e0b0ff5749b2a6d2aa949c86a8
+NixOS noob here, just installed NixOS today and ran into this issue-- kernel 6.15 with an RTX 5070 video card. 
+It was necessary to roll back to the 6.14 kernel and use the NVIDIA open kernel modules to get the drivers functioning.

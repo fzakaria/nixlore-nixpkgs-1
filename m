@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Sun, 01 Jun 2025 09:35:20 +0000
-Message-ID: <412863.r2885378094@nixpkgs.nixlore.dev>
-In-Reply-To: <412863@nixpkgs.nixlore.dev>
-References: <412863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonInterpreters.pypy310_prebuilt: set `mainProgram`
+Date: Sun, 01 Jun 2025 09:35:53 +0000
+Message-ID: <412881.r2885383402@nixpkgs.nixlore.dev>
+In-Reply-To: <412881@nixpkgs.nixlore.dev>
+References: <412881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#pullrequestreview-2885378094
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412881#pullrequestreview-2885383402
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Welcome to Nixpkgs 💜 Here are some suggestions for your addition:
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

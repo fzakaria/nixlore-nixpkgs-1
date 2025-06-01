@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-05-30
-Date: Sun, 01 Jun 2025 11:06:34 +0000
-Message-ID: <412425.c2927030210@nixpkgs.nixlore.dev>
-In-Reply-To: <412425@nixpkgs.nixlore.dev>
-References: <412425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/taler: update modules; fix tests
+Date: Sun, 01 Jun 2025 11:36:59 +0000
+Message-ID: <412297.c2927081203@nixpkgs.nixlore.dev>
+In-Reply-To: <412297@nixpkgs.nixlore.dev>
+References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425#issuecomment-2927030210
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297#issuecomment-2927081203
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I can consistently reproduce the failure (albeit only on a single machine). Everything timing relevant looks to be mocked in that test, so it should not fail.
+Should the history be squashed or preserved?

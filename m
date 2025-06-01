@@ -1,26 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
-Date: Sun, 01 Jun 2025 18:14:04 +0000
-Message-ID: <412746.rc2119391684@nixpkgs.nixlore.dev>
-In-Reply-To: <412746.patch.84c4dbc7652d@nixpkgs.nixlore.dev>
-References: <412746@nixpkgs.nixlore.dev> <412746.patch.84c4dbc7652d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-metrics: init at 0.2.6
+Date: Sun, 01 Jun 2025 18:14:37 +0000
+Message-ID: <412961.rc2119391770@nixpkgs.nixlore.dev>
+In-Reply-To: <412961.rc2119248441@nixpkgs.nixlore.dev>
+References: <412961@nixpkgs.nixlore.dev> <412961.rc2119248441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2119391684
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412961#discussion_r2119391770
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1377,6 +1377,41 @@ let
->    */
->    mkDefinition = args@{ file, value, ... }: args // { _type = "definition"; };
->  
-> +  /**
-> +    Overrides the previous value of a NixOS option by changing its priority to a default value.
+> diff --git a/pkgs/by-name/gi/git-metrics/package.nix b/pkgs/by-name/gi/git-metrics/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
 > +
-> +    type: function
+> +  nativeCheckInputs = [
+> +    pkg-config
+> +    gitMinimal
+> +  ];
+> +
+> +  checkFlags = [
+> +    # requires git author information to be detectable
 
-```suggestion
+That fails with
+
 ```
+       > error: could not lock config file /homeless-shelter/.gitconfig: No such file or directory
+
+```
+
+or I just don't know how to do this, feel free to provide a patch I can `git-cherry-pick` :wink: !

@@ -1,12 +1,12 @@
 From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.modularcalculator: init at 1.5.0
-Date: Sun, 01 Jun 2025 09:54:25 +0000
-Message-ID: <412879.rc2118956053@nixpkgs.nixlore.dev>
-In-Reply-To: <412879.rc2118936198@nixpkgs.nixlore.dev>
-References: <412879@nixpkgs.nixlore.dev> <412879.rc2118936198@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 09:54:37 +0000
+Message-ID: <412879.rc2118956795@nixpkgs.nixlore.dev>
+In-Reply-To: <412879.rc2118936127@nixpkgs.nixlore.dev>
+References: <412879@nixpkgs.nixlore.dev> <412879.rc2118936127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412879#discussion_r2118956053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412879#discussion_r2118956795
 X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/modularcalculator/default.nix b/pkgs/development/python-modules/modularcalculator/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +  pname = "modularcalculator";
-> +  version = "1.4.3";
-> +  pyproject = true;
+> +    pyyaml
+> +    scipy
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "JordanL2";
-> +    repo = "ModularCalculator";
-> +    rev = "refs/tags/${version}";
+> +  dependencies = [ strct ];
+> +
+> +  meta = {
+> +    description = "Powerful modular calculator engine.";
 
 Done

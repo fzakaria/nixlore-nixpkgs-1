@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird-lg: disable frontend checks on darwin
-Date: Sun, 01 Jun 2025 09:48:56 +0000
-Message-ID: <408384.rc2118951330@nixpkgs.nixlore.dev>
-In-Reply-To: <408384.patch.dda7ef90729c@nixpkgs.nixlore.dev>
-References: <408384@nixpkgs.nixlore.dev> <408384.patch.dda7ef90729c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: tweak update scripts
+Date: Sun, 01 Jun 2025 09:53:01 +0000
+Message-ID: <408313.c2926919757@nixpkgs.nixlore.dev>
+In-Reply-To: <408313@nixpkgs.nixlore.dev>
+References: <408313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408384#discussion_r2118951330
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408313#issuecomment-2926919757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bird-lg/package.nix b/pkgs/by-name/bi/bird-lg/package.nix
-> @@ -1,47 +1,50 @@
-> [...]
-> +      }
-> +      // attrs
-> +    );
->  
->    bird-lg-frontend = generic {
->      modRoot = "frontend";
->      vendorHash = "sha256-luJuIZ0xN8mdtWwTlfEDnAwMgt+Tzxlk2ZIDPIwHpcY=";
-> +    doCheck = !stdenv.isDarwin;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    __darwinAllowLocalNetworking = true;
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5529

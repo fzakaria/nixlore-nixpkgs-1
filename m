@@ -1,33 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vscodevim.vim: 1.29.2 -> 1.30.1
-Date: Sun, 01 Jun 2025 08:09:30 +0000
-Message-ID: <412862.patch.2cbb6b7416e5@nixpkgs.nixlore.dev>
-In-Reply-To: <412862@nixpkgs.nixlore.dev>
-References: <412862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] readability-cli: 2.4.4 -> 2.4.5, modernize, adopt
+Date: Sun, 01 Jun 2025 08:12:58 +0000
+Message-ID: <412761.c2926787588@nixpkgs.nixlore.dev>
+In-Reply-To: <412761@nixpkgs.nixlore.dev>
+References: <412761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412862/commits/2cbb6b7416e50dd3d231630927bb3dcd17bb241c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412761#issuecomment-2926787588
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 655a7ec80105..b7fb23904f74 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5316,8 +5316,8 @@ let
-         mktplcRef = {
-           name = "vim";
-           publisher = "vscodevim";
--          version = "1.29.2";
--          hash = "sha256-RBh4yQxOoUpwNKedFjEeu6hO0tU9AAPlDrt2LhgZT50=";
-+          version = "1.30.1";
-+          hash = "sha256-cKdVQTGj7R37YefQAaTspF1RVul/9wv7u9b5TpGZN5k=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412761`
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15372786090
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readability-cli
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readability-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readability-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readability-cli

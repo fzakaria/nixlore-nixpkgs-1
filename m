@@ -1,34 +1,48 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-metrics: init at 0.2.6
-Date: Sun, 01 Jun 2025 18:14:37 +0000
-Message-ID: <412961.rc2119391770@nixpkgs.nixlore.dev>
-In-Reply-To: <412961.rc2119248441@nixpkgs.nixlore.dev>
-References: <412961@nixpkgs.nixlore.dev> <412961.rc2119248441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticker: 5.0.0 -> 5.0.5
+Date: Sun, 01 Jun 2025 18:17:42 +0000
+Message-ID: <412718.c2927648145@nixpkgs.nixlore.dev>
+In-Reply-To: <412718@nixpkgs.nixlore.dev>
+References: <412718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412961#discussion_r2119391770
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412718#issuecomment-2927648145
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-metrics/package.nix b/pkgs/by-name/gi/git-metrics/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pkg-config
-> +    gitMinimal
-> +  ];
-> +
-> +  checkFlags = [
-> +    # requires git author information to be detectable
+## `nixpkgs-review` result
 
-That fails with
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-       > error: could not lock config file /homeless-shelter/.gitconfig: No such file or directory
+Command: `nixpkgs-review pr 412718`
+Commit: `ec1361ca1208f5223f44e5005ef2853ff0f29314`
 
-```
+---
+### `x86_64-linux`
 
-or I just don't know how to do this, feel free to provide a patch I can `git-cherry-pick` :wink: !
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ticker

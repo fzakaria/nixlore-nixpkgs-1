@@ -1,18 +1,15 @@
-From: "mayjs" <mayjs@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
-Date: Sat, 31 May 2025 13:47:55 +0000
-Message-ID: <403954.c2925213265@nixpkgs.nixlore.dev>
-In-Reply-To: <403954@nixpkgs.nixlore.dev>
-References: <403954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2024.4.1 -> 2025.0.2
+Date: Sun, 01 Jun 2025 09:57:14 +0000
+Message-ID: <403570.merged.1748771834@nixpkgs.nixlore.dev>
+In-Reply-To: <403570@nixpkgs.nixlore.dev>
+References: <403570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-2925213265
-X-GitHub-Login: mayjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403570
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, it turns out this is initialized to 1 by OpenCV:
-https://github.com/darktable-org/darktable/issues/18127#issuecomment-2925210094
-
-I still have no idea why this is different on NixOS though, but I think we can at least close this issues or maybe close this once a new darktable version is released?
+Merged into master as d1b8ed550fbb05e72b8eca23315cbf9f918a022e.

@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge-dev: 2105 -> 2108
-Date: Sun, 01 Jun 2025 16:24:26 +0000
-Message-ID: <407655.merged.1748795066@nixpkgs.nixlore.dev>
-In-Reply-To: <407655@nixpkgs.nixlore.dev>
-References: <407655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.25.1 -> 0.26.0, update nixos module and test accordingly
+Date: Sun, 01 Jun 2025 22:33:52 +0000
+Message-ID: <407644.c2928027272@nixpkgs.nixlore.dev>
+In-Reply-To: <407644@nixpkgs.nixlore.dev>
+References: <407644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407655
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407644#issuecomment-2928027272
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9235a71742b5a2c5e916cd65e759073ecd496e0d.
+Why didn't we `dns.override_local_dns = false` by default so this isn't a breaking change?
+See https://github.com/juanfont/headscale/blob/b8044c29ddc59d9c6346337d589b73a7e5b0511e/CHANGELOG.md#other-breaking-changes

@@ -1,28 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/limine: switch to UKI from bzImage
-Date: Sun, 01 Jun 2025 21:16:40 +0000
-Message-ID: <413039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add max06
+Date: Sun, 01 Jun 2025 21:16:44 +0000
+Message-ID: <413015.c2927915006@nixpkgs.nixlore.dev>
+In-Reply-To: <413015@nixpkgs.nixlore.dev>
+References: <413015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413039
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2927915006
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently Limine packs the kernel into bzImage format, which means they can not be directly invoked by bootloaders like systemd-boot or rEFInd. 
+What a nightmare scenario - other people in my branches 😨 
 
-There is a much better way of shipping a kernel image, which is to say, by using UKIs (Unified Kernel Image).[^1] In addition, UKIs can even be individually signed by `sbctl`, so there's no issue launching them independently, in a Secureboot system.[^2]
-
-Note that on Nixpkgs, we already have mechanisms to generate an UKI[^3], ~and boot loaders like systemd-boot default to that~.
-
-Pinging maintainers:
-
-@programmerlexi @lzcunt @phip1611 @surfaceflinger @prince213
-
-[^1]: https://wiki.archlinux.org/title/UKI
-[^2]: https://wiki.archlinux.org/title/Limine
-[^3]: https://github.com/NixOS/nixpkgs/blob/6a51e9eec9a08bd5e5430cffcfc027a910067bc4/nixos/modules/system/boot/uki.nix#L10
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/413039
+I always treat my own PRs as squashable. If not I should have created separated PRs. But yeah, that might be too much to ask for from others.

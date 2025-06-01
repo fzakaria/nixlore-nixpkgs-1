@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxkit: 1.5.3 -> 1.6.0
-Date: Sun, 01 Jun 2025 09:57:58 +0000
-Message-ID: <403661.merged.1748771878@nixpkgs.nixlore.dev>
-In-Reply-To: <403661@nixpkgs.nixlore.dev>
-References: <403661@nixpkgs.nixlore.dev>
+Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
+Date: Sun, 01 Jun 2025 22:47:47 +0000
+Message-ID: <403954.c2928048523@nixpkgs.nixlore.dev>
+In-Reply-To: <403954@nixpkgs.nixlore.dev>
+References: <403954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403661
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-2928048523
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc97a3219df4e815c5616b752db61c4d2a4355b.
+@mayjs this is an impressive bit of work, thank you so much for digging into it. 
+
+I'll close this issue for now, feel free to reopen if needed.

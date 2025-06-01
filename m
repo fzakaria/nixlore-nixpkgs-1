@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] flake-checker: 0.2.5 -> 0.2.6
-Date: Sun, 01 Jun 2025 12:04:27 +0000
-Message-ID: <412920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake-checker: 0.2.5 -> 0.2.6
+Date: Sun, 01 Jun 2025 12:04:28 +0000
+Message-ID: <412920.patch.2c4d8936f57a@nixpkgs.nixlore.dev>
+In-Reply-To: <412920@nixpkgs.nixlore.dev>
+References: <412920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412920/commits/2c4d8936f57a43d38d695495ecbf743f1a4638dd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410399.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit cc59786aeb63a54a67ff0cf72f8ad6969d222055)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412920
-base-commit: a9e09f94f8d21163ef85381475fdde1a3445a544
+ pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
+index a67fe84df8bc..51b6b98b2ac2 100644
+--- a/pkgs/by-name/fl/flake-checker/package.nix
++++ b/pkgs/by-name/fl/flake-checker/package.nix
+@@ -6,17 +6,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "flake-checker";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "DeterminateSystems";
+     repo = "flake-checker";
+     rev = "v${version}";
+-    hash = "sha256-Q1nC7U4SG3VHlqbJDs5NDNmsvnYN+MGpMkOH952WaKg=";
++    hash = "sha256-qEdwtyk5IaYCx67BFnLp4iUN+ewfPMl/wjs9K4hKqGc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-M+Ftovr1Czk9W904B2Cf9FjItKhxALZj6mT+Yewdf8U=";
++  cargoHash = "sha256-5eaVjrAPxBQdG+LQ6mQ/ZYAdslpdK3mrZ5Vbuwe3iQw=";
+ 
+   meta = with lib; {
+     description = "Health checks for your Nix flakes";

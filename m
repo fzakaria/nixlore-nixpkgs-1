@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.13.4 -> 3.14.0
-Date: Sun, 01 Jun 2025 09:12:40 +0000
-Message-ID: <412431.c2926872848@nixpkgs.nixlore.dev>
-In-Reply-To: <412431@nixpkgs.nixlore.dev>
-References: <412431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 1.6.9 -> 1.7.2
+Date: Sun, 01 Jun 2025 09:29:12 +0000
+Message-ID: <412173.merged.1748770152@nixpkgs.nixlore.dev>
+In-Reply-To: <412173@nixpkgs.nixlore.dev>
+References: <412173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412431#issuecomment-2926872848
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412173
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 039f90ea4cf2b7f4d55a70a8feb74eb8c8f178d9.

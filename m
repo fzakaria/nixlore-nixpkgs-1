@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] librewolf-bin: 138.0.4-1 -> 139.0-1
-Date: Sun, 01 Jun 2025 20:45:46 +0000
-Message-ID: <413023.merged.1748810746@nixpkgs.nixlore.dev>
-In-Reply-To: <413023@nixpkgs.nixlore.dev>
-References: <413023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add max06
+Date: Sun, 01 Jun 2025 20:46:21 +0000
+Message-ID: <413015.c2927872218@nixpkgs.nixlore.dev>
+In-Reply-To: <413015@nixpkgs.nixlore.dev>
+References: <413015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413023
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2927872218
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 78d9f40fd6941a1543ffc3ed358e19c69961d3c1.
+please do an interactive rebase 
+(`git rebase -i HEAD~2`)
+and select squish for your second commit. After this you force push to rewrite the history.
+
+ You want to have as concise commits as possible :)

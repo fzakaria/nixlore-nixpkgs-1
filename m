@@ -1,19 +1,22 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
-Date: Sun, 01 Jun 2025 19:30:21 +0000
-Message-ID: <402237.c2927745666@nixpkgs.nixlore.dev>
-In-Reply-To: <402237@nixpkgs.nixlore.dev>
-References: <402237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Sun, 01 Jun 2025 19:53:34 +0000
+Message-ID: <402198.rc2119508641@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237#issuecomment-2927745666
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2119508641
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using `master` and `unstable` always returns the hash that was committed with this PR for me when installing keymapp, @jvmncs.
-> 
-> I've used `nix build .#keymapp` on the aforementioned branches. Please help me understand how that differs from you setup, so we can hopefully pinpoint where the issue on your side is coming from.
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -242,6 +242,28 @@ let
+>  
+>          installPhase = "mv $buildRoot/.config $out";
+>  
+> +        doCheck = true;
 
-Not 100% sure how you tried to reproduce from the text (so not sure if returning the same hash implies the following text), but be aware that if you have a source matching your hash, that it will pick it up again. So for me the easiest for similar errors was to clear the hash to empty string and rebuild afterwards. If it's returning the same hash it shouldbe fine. That could be interpreted by the text, but I thought mentioning it might be still worth.
+Done, I just threw it into the end of `buildPhase`.

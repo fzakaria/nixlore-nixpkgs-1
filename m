@@ -1,35 +1,19 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spectrwm: use `sourceRoot`
-Date: Sun, 01 Jun 2025 08:02:40 +0000
-Message-ID: <412860.patch.3900ae5556cd@nixpkgs.nixlore.dev>
-In-Reply-To: <412860@nixpkgs.nixlore.dev>
-References: <412860@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rpcs3
+Date: Sun, 01 Jun 2025 08:03:21 +0000
+Message-ID: <412567.c2926773847@nixpkgs.nixlore.dev>
+In-Reply-To: <412567@nixpkgs.nixlore.dev>
+References: <412567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412860/commits/3900ae5556cd7dd4e9bf6f864847b7fa1208093b
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412567#issuecomment-2926773847
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spectrwm/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> I'm also not sure how much help I can be because I have no nvidia systems available to me.
 
-diff --git a/pkgs/by-name/sp/spectrwm/package.nix b/pkgs/by-name/sp/spectrwm/package.nix
-index 2c3754216d4b..88129f8bb349 100644
---- a/pkgs/by-name/sp/spectrwm/package.nix
-+++ b/pkgs/by-name/sp/spectrwm/package.nix
-@@ -36,11 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libbsd
-   ];
- 
--  prePatch =
--    let
--      subdir = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
--    in
--    "cd ${subdir}";
-+  sourceRoot = finalAttrs.src.name + (if stdenv.hostPlatform.isDarwin then "/osx" else "/linux");
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
+Unfortunately I don't have the knowledge to make a meaningful contribution here, but I am happy to do any testing needed
+
+This is low priority for me because it does work with that workaround I mentioned, but I thought it would be good to file an issue

@@ -1,29 +1,15 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: earlyooom: Fails with "unrecognized option ..."
-Date: Sun, 01 Jun 2025 12:07:23 +0000
-Message-ID: <412443.c2927122591@nixpkgs.nixlore.dev>
-In-Reply-To: <412443@nixpkgs.nixlore.dev>
-References: <412443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.30.1 -> 0.30.2
+Date: Sun, 01 Jun 2025 12:20:06 +0000
+Message-ID: <412221.merged.1748780406@nixpkgs.nixlore.dev>
+In-Reply-To: <412221@nixpkgs.nixlore.dev>
+References: <412221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412443#issuecomment-2927122591
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412221
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each argument needs specifying separately:
-```nix
-services.earlyoom = {
-  enable = true;
-  extraArgs = [
-    "--prefer"
-    "(.firefox-wrappe|Web Content|Isolated Web Co)"
-    "--avoid"
-    ".*"
-  ];
-  freeMemKillThreshold = 5;
-  reportInterval = 60;
-};
-```
-Example: https://github.com/NixOS/nixpkgs/blob/fc3deaa0811756c2adc1ca85caaa1fd91fc7f8b3/nixos/modules/services/system/earlyoom.nix#L141-L143
+Merged into master as 62056355d699550b23d4c1657e722dbbb7377e8a.

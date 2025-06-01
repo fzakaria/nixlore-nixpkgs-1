@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-05-22 -> 0-nightly-2025-06-01
-Date: Sun, 01 Jun 2025 20:39:47 +0000
-Message-ID: <412962.c2927863248@nixpkgs.nixlore.dev>
-In-Reply-To: <412962@nixpkgs.nixlore.dev>
-References: <412962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] adguardhome: 0.107.61 -> 0.107.62
+Date: Sun, 01 Jun 2025 20:41:02 +0000
+Message-ID: <413027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412962#issuecomment-2927863248
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #411467.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413027
+base-commit: 0fbefa38bbea251da5ca216ea995483f27ec9505

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ncdu: move to by-name, add updateScript, adopt
-Date: Sun, 01 Jun 2025 00:55:34 +0000
-Message-ID: <411372.c2926182469@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 01:12:36 +0000
+Message-ID: <411372.c2926237966@nixpkgs.nixlore.dev>
 In-Reply-To: <411372@nixpkgs.nixlore.dev>
 References: <411372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411372#issuecomment-2926182469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411372#issuecomment-2926237966
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

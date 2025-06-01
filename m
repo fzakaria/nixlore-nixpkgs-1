@@ -1,67 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] spectrwm: use top-level X11 libs instead of `xorg` namespace
-Date: Sun, 01 Jun 2025 08:02:37 +0000
-Message-ID: <412860.patch.93db879a757d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] spectrwm: replace `rev` with `tag`
+Date: Sun, 01 Jun 2025 08:02:38 +0000
+Message-ID: <412860.patch.8191b310b506@nixpkgs.nixlore.dev>
 In-Reply-To: <412860@nixpkgs.nixlore.dev>
 References: <412860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412860/commits/93db879a757dd6d90e8bcb396f15ec3baa13ad4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412860/commits/8191b310b506935e61a1bf60ca01acafb4f45f51
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spectrwm/package.nix | 31 +++++++++++++++-------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ pkgs/by-name/sp/spectrwm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sp/spectrwm/package.nix b/pkgs/by-name/sp/spectrwm/package.nix
-index 09c5b19b7ced..0d10ca3db84a 100644
+index 0d10ca3db84a..4ee09f1b713c 100644
 --- a/pkgs/by-name/sp/spectrwm/package.nix
 +++ b/pkgs/by-name/sp/spectrwm/package.nix
-@@ -4,7 +4,13 @@
-   fetchFromGitHub,
-   libbsd,
-   pkg-config,
--  xorg,
-+  libXrandr,
-+  libXcursor,
-+  libXft,
-+  libXt,
-+  xcbutil,
-+  xcbutilkeysyms,
-+  xcbutilwm,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,19 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "conformal";
+     repo = "spectrwm";
+-    rev = "SPECTRWM_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
++    tag = "SPECTRWM_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+     hash = "sha256-Dnn/iIrceiAVuMR8iMGcc7LqNhWC496eT5gNrYOInRU=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = (
--    with xorg;
--    [
--      libXrandr
--      libXcursor
--      libXft
--      libXt
--      xcbutil
--      xcbutilkeysyms
--      xcbutilwm
--    ]
--    ++ [ libbsd ]
--  );
-+  buildInputs = [
-+    libXrandr
-+    libXcursor
-+    libXft
-+    libXt
-+    xcbutil
-+    xcbutilkeysyms
-+    xcbutilwm
-+    libbsd
-+  ];
- 
-   prePatch =
-     let

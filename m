@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*: Don't remove shell scripts, they are invoked by JetBrains Gateway
-Date: Sat, 31 May 2025 12:07:45 +0000
-Message-ID: <409655.r2883999394@nixpkgs.nixlore.dev>
-In-Reply-To: <409655@nixpkgs.nixlore.dev>
-References: <409655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-iam: 2.18.3 -> 2.19.0
+Date: Sun, 01 Jun 2025 01:31:29 +0000
+Message-ID: <409586.merged.1748741489@nixpkgs.nixlore.dev>
+In-Reply-To: <409586@nixpkgs.nixlore.dev>
+References: <409586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409655#pullrequestreview-2883999394
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409586
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as f7631fd7b939ec778a1e7b7b1db4eecafa8bfcfe.

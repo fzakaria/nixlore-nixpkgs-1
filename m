@@ -1,17 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfsort: init at 0.6.0
-Date: Sun, 01 Jun 2025 10:36:06 +0000
-Message-ID: <412669.r2885458578@nixpkgs.nixlore.dev>
-In-Reply-To: <412669@nixpkgs.nixlore.dev>
-References: <412669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] workflows/manual-nixos: run on stable branches
+Date: Sun, 01 Jun 2025 10:39:15 +0000
+Message-ID: <412900.merged.1748774355@nixpkgs.nixlore.dev>
+In-Reply-To: <412900@nixpkgs.nixlore.dev>
+References: <412900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412669#pullrequestreview-2885458578
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412900
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+Merged into release-24.11 as 1eca7bd9f0e26a21c36cea9e39f84d15ed804685.

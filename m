@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.61 -> 0.107.62
-Date: Sun, 01 Jun 2025 20:41:03 +0000
-Message-ID: <411467.c2927864954@nixpkgs.nixlore.dev>
-In-Reply-To: <411467@nixpkgs.nixlore.dev>
-References: <411467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
+Date: Sun, 01 Jun 2025 20:53:25 +0000
+Message-ID: <411459.r2885359497@nixpkgs.nixlore.dev>
+In-Reply-To: <411459@nixpkgs.nixlore.dev>
+References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411467#issuecomment-2927864954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#pullrequestreview-2885359497
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413027
+I haven't checked the whole diff (it's quite a big one).
+Here are a few remarks that apply to every file obviously.
+
+Also, how mature would you say these packages are? Do you plan to regularly maintain/update all of them?

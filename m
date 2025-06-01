@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpnc-scripts: fix static
-Date: Sun, 01 Jun 2025 17:37:22 +0000
-Message-ID: <412936.c2927595263@nixpkgs.nixlore.dev>
-In-Reply-To: <412936@nixpkgs.nixlore.dev>
-References: <412936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.78.102 -> 1.79.118
+Date: Sun, 01 Jun 2025 17:37:32 +0000
+Message-ID: <412987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412936#issuecomment-2927595263
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can, but usually don't because I'd have to copy and paste the thing into so many commit messages.  If you look at the systemd expression, you'll see that it has static in badPlatforms, with a comment explaining why.
+Bot-based backport to `release-25.05`, triggered by a label in #412765.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412987
+base-commit: dc6b3e434bff169ea3195b216bf18b65a7ee9912

@@ -1,15 +1,52 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.33.1 -> 0.34.0
-Date: Sun, 01 Jun 2025 16:30:45 +0000
-Message-ID: <412450.merged.1748795445@nixpkgs.nixlore.dev>
-In-Reply-To: <412450@nixpkgs.nixlore.dev>
-References: <412450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] haskellPackages.selda-sqlite: unbreak
+Date: Sun, 01 Jun 2025 16:31:09 +0000
+Message-ID: <412515.c2927497401@nixpkgs.nixlore.dev>
+In-Reply-To: <412515@nixpkgs.nixlore.dev>
+References: <412515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412515#issuecomment-2927497401
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac56fd4ce768512be3c69214cb7283c2aab49934.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412515`
+Commit: `a98936ab27a547bd78007ba6c7024740374c72e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.selda-sqlite
+- haskellPackages.selda-sqlite.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.selda-sqlite
+- haskellPackages.selda-sqlite.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.selda-sqlite
+- haskellPackages.selda-sqlite.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.selda-sqlite
+- haskellPackages.selda-sqlite.doc

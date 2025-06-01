@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] mongodb-6_0: 6.0.17 -> 6.0.23
-Date: Sun, 01 Jun 2025 11:54:43 +0000
-Message-ID: <412014.merged.1748778883@nixpkgs.nixlore.dev>
-In-Reply-To: <412014@nixpkgs.nixlore.dev>
-References: <412014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 25.3 -> 25.4
+Date: Sun, 01 Jun 2025 12:16:41 +0000
+Message-ID: <411582.merged.1748780201@nixpkgs.nixlore.dev>
+In-Reply-To: <411582@nixpkgs.nixlore.dev>
+References: <411582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411582
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a20664125d1f526fa66f5df96014c93344d754da.
+Merged into master as 56872f850b7080c5bf68482aa3d337a97989e75d.

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.91.3 -> 1.93.0
-Date: Sun, 01 Jun 2025 16:24:52 +0000
-Message-ID: <410407.merged.1748795092@nixpkgs.nixlore.dev>
-In-Reply-To: <410407@nixpkgs.nixlore.dev>
-References: <410407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.15 -> 1.6.16
+Date: Sun, 01 Jun 2025 17:18:50 +0000
+Message-ID: <410373.merged.1748798330@nixpkgs.nixlore.dev>
+In-Reply-To: <410373@nixpkgs.nixlore.dev>
+References: <410373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410407
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410373
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c381df49a58d81badcdb05a18fab0420cf1de619.
+Merged into master as 62019c8e35ecaaa3334d02ab9ce5f436ceea1161.

@@ -1,56 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplacebo: revert `mpv`-breaking change
-Date: Sun, 01 Jun 2025 09:39:46 +0000
-Message-ID: <412889.patch.8d6042b1b48a@nixpkgs.nixlore.dev>
-In-Reply-To: <412889@nixpkgs.nixlore.dev>
-References: <412889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: 1.7.1 -> 1.8.0, modernize
+Date: Sun, 01 Jun 2025 09:40:39 +0000
+Message-ID: <412888.c2926904700@nixpkgs.nixlore.dev>
+In-Reply-To: <412888@nixpkgs.nixlore.dev>
+References: <412888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412889/commits/8d6042b1b48a5b643495563e7ea482acdbacfa77
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412888#issuecomment-2926904700
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `mpv` fails to output any video with
-errors like:
+@marcin-serwin the `strflocaltime`check is giving me trouble:
+```
++ TZ=Asia/Tokyo /build/jq-1.8.0/jq -b -rn '1731627341 | strflocaltime("%F %T %z %Z")'
++ r='2024-11-14 23:35:41 +0000 Asia'
++ '[' '2024-11-14 23:35:41 +0000 Asia' '!=' '2024-11-15 08:35:41 +0900 JST' ]
++ echo 'Incorrectly formatted local time'
+Incorrectly formatted local time
+```
 
-    $ nix run -f. mpv /tmp/img.jpg
-    ...
-    [vo/gpu/libplacebo] vk_compile_glsl(gpu, tmp, GLSL_SHADER_VERTEX, params->vertex_shader, &vert): VK_ERROR_INITIALIZATION_FAILED (../src/vulkan/gpu_pass.c:460)
-
-Let's revert it for now until upstream provides more details.
----
- pkgs/by-name/li/libplacebo/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/by-name/li/libplacebo/package.nix b/pkgs/by-name/li/libplacebo/package.nix
-index b959f62574b9..23fd2f5878c3 100644
---- a/pkgs/by-name/li/libplacebo/package.nix
-+++ b/pkgs/by-name/li/libplacebo/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
-+  fetchpatch,
-   meson,
-   ninja,
-   pkg-config,
-@@ -31,6 +32,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-ccoEFpp6tOFdrfMyE0JNKKMAdN4Q95tP7j7vzUj+lSQ=";
-   };
- 
-+  patches = [
-+    # Breaks mpv vulkan shaders:
-+    #   https://code.videolan.org/videolan/libplacebo/-/issues/335
-+    (fetchpatch {
-+      name = "fix-shaders.patch";
-+      url = "https://github.com/haasn/libplacebo/commit/4c6d99edee23284f93b07f0f045cd660327465eb.patch";
-+      revert = true;
-+      hash = "sha256-zoCgd9POlhFTEOzQmSHFZmJXgO8Zg/f9LtSTSQq5nUA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+You touched this upstream in https://github.com/jqlang/jq/pull/3203, and i know you are active in nixpkgs. Do you know why this explodes in the build environment and do you have an idea about a fix?

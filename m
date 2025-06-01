@@ -1,17 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.2.5
-Date: Sun, 01 Jun 2025 01:03:45 +0000
-Message-ID: <404433.r2884906857@nixpkgs.nixlore.dev>
-In-Reply-To: <404433@nixpkgs.nixlore.dev>
-References: <404433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 2.8 -> 2.8.2
+Date: Sun, 01 Jun 2025 01:14:42 +0000
+Message-ID: <404105.c2926239556@nixpkgs.nixlore.dev>
+In-Reply-To: <404105@nixpkgs.nixlore.dev>
+References: <404105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404433#pullrequestreview-2884906857
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404105#issuecomment-2926239556
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #412793

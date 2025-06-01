@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.23.2 -> 3.23.3
-Date: Sun, 01 Jun 2025 01:41:15 +0000
-Message-ID: <412801.patch.f134697b8417@nixpkgs.nixlore.dev>
-In-Reply-To: <412801@nixpkgs.nixlore.dev>
-References: <412801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podofo: adopt, clean up version names, change default version, init 1.0, 0.10.4 -> 0.10.5, etc
+Date: Sun, 01 Jun 2025 01:43:59 +0000
+Message-ID: <412792.c2926260901@nixpkgs.nixlore.dev>
+In-Reply-To: <412792@nixpkgs.nixlore.dev>
+References: <412792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412801/commits/f134697b8417b4fc5318f0a7c6eb7ed6c10c3973
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792#issuecomment-2926260901
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/petsc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index 7d067f7566fa..450d7abff32e 100644
---- a/pkgs/by-name/pe/petsc/package.nix
-+++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -111,11 +111,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "petsc";
--  version = "3.23.2";
-+  version = "3.23.3";
- 
-   src = fetchzip {
-     url = "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-${finalAttrs.version}.tar.gz";
--    hash = "sha256-I/vxSo0CVvkcEPmbSahPog1MiyyG4IyNorrZUAPSTYw=";
-+    hash = "sha256-1ycMyER09PIN5JyT5nQxUe3GnaVC6WFUUiuug9aXyKc=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412792 --skip-package-regex python31\dPackages\.horizon-eda`
+Commit: `a1f2fd9eba8e0ad06c4483ef3ed156eea1c7c32b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- calibre
+- cie-middleware-linux
+- gImageReader
+- horizon-eda
+- krename
+- nixpkgs-manual
+- offrss
+- pdfmixtool
+- podofo
+- podofo.dev
+- podofo_0_10
+- podofo_0_10.dev
+- podofo_0_9
+- podofo_0_9.dev
+- podofo_0_9.lib
+- scribus
+- sla2pdf
+- sla2pdf.dist
+- unbook

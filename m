@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `watershot`: thread 'main' panicked at src/runtime_data.rs:116:14: called `Option::unwrap()` on a `None` value
-Date: Sun, 01 Jun 2025 14:09:03 +0000
-Message-ID: <412752.closed.1748786943@nixpkgs.nixlore.dev>
-In-Reply-To: <412752@nixpkgs.nixlore.dev>
-References: <412752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reddit-tui: 0.3.8 -> 0.3.9
+Date: Sun, 01 Jun 2025 14:09:33 +0000
+Message-ID: <412837.r2885664580@nixpkgs.nixlore.dev>
+In-Reply-To: <412837@nixpkgs.nixlore.dev>
+References: <412837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412837#pullrequestreview-2885664580
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

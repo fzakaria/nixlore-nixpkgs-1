@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ftxui: 6.0.2 -> 6.1.9
-Date: Sun, 01 Jun 2025 09:55:57 +0000
-Message-ID: <403190.merged.1748771757@nixpkgs.nixlore.dev>
-In-Reply-To: <403190@nixpkgs.nixlore.dev>
-References: <403190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.3.0 -> 0.4.0
+Date: Sun, 01 Jun 2025 09:56:12 +0000
+Message-ID: <403328.merged.1748771772@nixpkgs.nixlore.dev>
+In-Reply-To: <403328@nixpkgs.nixlore.dev>
+References: <403328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403328
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e8556cdd9d98fbea98f99e591418e31b93af0c.
+Merged into master as 43fefb2ae9e6b7625b3433d448b2bce29c1c4666.

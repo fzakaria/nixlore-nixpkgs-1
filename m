@@ -1,19 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Sun, 01 Jun 2025 07:48:23 +0000
-Message-ID: <412068.r2885270201@nixpkgs.nixlore.dev>
-In-Reply-To: <412068@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: fix and enable strictDeps build
+Date: Sun, 01 Jun 2025 08:02:07 +0000
+Message-ID: <412489.c2926771867@nixpkgs.nixlore.dev>
+In-Reply-To: <412489@nixpkgs.nixlore.dev>
+References: <412489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#pullrequestreview-2885270201
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412489#issuecomment-2926771867
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~Weird, I can build the package with `strictDeps = true;` and no further modifications. Did you get an error when doing that?~~
 
-Nice job! 👏
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Nevermind, I wasn't testing this properly.

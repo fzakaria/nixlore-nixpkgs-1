@@ -1,91 +1,170 @@
 From: "DaniD3v" <sch220233@spengergasse.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] sddm-astronaut: migrate to buildSddmThemePackage
-Date: Sun, 01 Jun 2025 10:45:37 +0000
-Message-ID: <412905.patch.b612b6b83c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] catppuccin-sddm: migrate to buildSddmThemePackage
+Date: Sun, 01 Jun 2025 10:45:38 +0000
+Message-ID: <412905.patch.d5bb0276e382@nixpkgs.nixlore.dev>
 In-Reply-To: <412905@nixpkgs.nixlore.dev>
 References: <412905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/b612b6b83c9501ed2537ea554bb73672914d1598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/d5bb0276e3828f53d29a9cd89f1a0df3cd80c4e8
 X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sddm-astronaut/package.nix | 44 ++++++----------------
- 1 file changed, 11 insertions(+), 33 deletions(-)
+ pkgs/by-name/ca/catppuccin-sddm/package.nix | 120 ++++++++++----------
+ 1 file changed, 57 insertions(+), 63 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
-index 6e25e8650ed2..0003d968ad34 100644
---- a/pkgs/by-name/sd/sddm-astronaut/package.nix
-+++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
-@@ -1,20 +1,16 @@
+diff --git a/pkgs/by-name/ca/catppuccin-sddm/package.nix b/pkgs/by-name/ca/catppuccin-sddm/package.nix
+index 798eba7457b8..f6b010bba82e 100644
+--- a/pkgs/by-name/ca/catppuccin-sddm/package.nix
++++ b/pkgs/by-name/ca/catppuccin-sddm/package.nix
+@@ -1,5 +1,6 @@
  {
    lib,
--  stdenvNoCC,
 +  buildSddmThemePackage,
+   stdenvNoCC,
    fetchFromGitHub,
-   installFonts,
-   kdePackages,
--  formats,
-   nix-update-script,
--  themeConfig ? null,
-   embeddedTheme ? "astronaut",
+   bash,
+@@ -7,84 +8,77 @@
+   catppuccin-whiskers,
+   flavor ? "mocha",
+   accent ? "mauve",
+-  font ? "Noto Sans",
+-  fontSize ? "9",
 +
 +  # deprecated in favor of `.withConfig`
-+  themeConfig ? null,
++  font ? null,
++  fontSize ? null,
+   background ? null,
+-  disableBackground ? false,
+-  loginBackground ? false,
+-  userIcon ? false,
+-  clockEnabled ? true,
++  disableBackground ? null,
++  loginBackground ? null,
++  userIcon ? null,
++  clockEnabled ? null,
  }:
--let
--  configFile = (formats.ini { }).generate "" { General = themeConfig; };
--  basePath = "$out/share/sddm/themes/sddm-astronaut-theme";
--  sedString = "ConfigFile=Themes/";
--in
--stdenvNoCC.mkDerivation {
-+buildSddmThemePackage {
-   pname = "sddm-astronaut";
-   version = "0-unstable-2026-09-18";
+-stdenvNoCC.mkDerivation (finalAttrs: {
++buildSddmThemePackage (finalAttrs: {
+   pname = "catppuccin-sddm";
+   version = "1.1.2";
  
-@@ -25,36 +21,18 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-BujSjoQlMH6PZIfn3Ox7hp6JFb2aRGtALOnpAGqqyNE=";
-   };
- 
+-  src = fetchFromGitHub {
+-    owner = "catppuccin";
+-    repo = "sddm";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-7S0DKyb+4lP+5HCPAJRw/KDls2ZO9kksdlwYSz2uQC8=";
+-  };
+-
 -  dontWrapQtApps = true;
 -
-   nativeBuildInputs = [ installFonts ];
+-  nativeBuildInputs = [
+-    just
+-    catppuccin-whiskers
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace justfile \
+-      --replace-fail '#!/usr/bin/env bash' '#!${lib.getExe bash}'
+-  '';
++  src = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-src";
++    inherit (finalAttrs) version;
  
--  propagatedBuildInputs = with kdePackages; [
--    # avoid .dev outputs propagation
--    qtsvg.out
-+  sddmBuildInputs = with kdePackages; [
-     qtmultimedia.out
-     qtvirtualkeyboard.out
-   ];
+-  buildPhase = ''
+-    runHook preBuild
++    src = fetchFromGitHub {
++      owner = "catppuccin";
++      repo = "sddm";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-7S0DKyb+4lP+5HCPAJRw/KDls2ZO9kksdlwYSz2uQC8=";
++    };
+ 
+-    just build
++    nativeBuildInputs = [
++      just
++      catppuccin-whiskers
++    ];
+ 
+-    runHook postBuild
+-  '';
++    postPatch = ''
++      substituteInPlace justfile \
++        --replace-fail '#!/usr/bin/env bash' '#!${lib.getExe bash}'
++    '';
  
 -  installPhase = ''
 -    runHook preInstall
++    buildPhase = ''
++      runHook preBuild
+ 
+-    mkdir -p "$out/share/sddm/themes/"
+-    cp -r themes/catppuccin-${flavor}-${accent} "$out/share/sddm/themes/catppuccin-${flavor}-${accent}"
++      just build
+ 
+-    configFile=$out/share/sddm/themes/catppuccin-${flavor}-${accent}/theme.conf
++      runHook postBuild
++    '';
+ 
+-    substituteInPlace $configFile \
+-      --replace-fail 'Font="Noto Sans"' 'Font="${font}"' \
+-      --replace-fail 'FontSize=9' 'FontSize=${fontSize}'
++    installPhase = ''
++      runHook preInstall
+ 
+-    ${lib.optionalString (background != null) ''
+-      substituteInPlace $configFile \
+-        --replace-fail 'Background="backgrounds/wall.png"' 'Background="${background}"'
+-    ''}
++      mkdir -p "$out"
++      cp -r themes "$out"
+ 
+-    ${lib.optionalString disableBackground ''
+-      substituteInPlace $configFile \
+-        --replace-fail 'CustomBackground="true"' 'CustomBackground="false"'
+-    ''}
 -
--    mkdir -p ${basePath}
--    cp -r $src/* ${basePath}
--  ''
--  + lib.optionalString (embeddedTheme != "astronaut") ''
+-    ${lib.optionalString loginBackground ''
+-      substituteInPlace $configFile \
+-        --replace-fail 'LoginBackground="false"' 'LoginBackground="true"'
+-    ''}
 -
--    # Replaces astronaut.conf with embedded theme in metadata.desktop on line 9.
--    # ConfigFile=Themes/astronaut.conf.
--    sed -i "s|^${sedString}.*\\.conf$|${sedString}${embeddedTheme}.conf|" ${basePath}/metadata.desktop
--  ''
--  + lib.optionalString (themeConfig != null) ''
--    chmod u+w ${basePath}/Themes/
--    ln -sf ${configFile} ${basePath}/Themes/${embeddedTheme}.conf.user
--  ''
--  + ''
+-    ${lib.optionalString userIcon ''
+-      substituteInPlace $configFile \
+-        --replace-fail 'UserIcon="false"' 'UserIcon="true"'
+-    ''}
+-
+-    ${lib.optionalString (!clockEnabled) ''
+-      substituteInPlace $configFile \
+-        --replace-fail 'ClockEnabled="true"' 'ClockEnabled="false"'
+-    ''}
++      runHook postInstall
++    '';
++  };
+ 
 -    runHook postInstall
 -  '';
-+  configPath = "Themes/${embeddedTheme}.conf";
++  srcThemeDir = "themes/catppuccin-${flavor}-${accent}";
++
++  configPath = "theme.conf";
 +  configOverrides =
-+    lib.warnIf (themeConfig != null)
-+      "sddm-astronaut: `themeConfig` is deprecated, use `sddm-astronaut.withConfig { ... }` instead"
-+      (if themeConfig != null then themeConfig else { });
++    let
++      legacyConfig = lib.filterAttrs (_: value: value != null) {
++        Font = font;
++        FontSize = fontSize;
++        Background = background;
++        CustomBackground = lib.mapNullable (disable: !disable) disableBackground;
++        LoginBackground = loginBackground;
++        UserIcon = userIcon;
++        ClockEnabled = clockEnabled;
++      };
++    in
++    lib.warnIf (legacyConfig != { })
++      "catppuccin-sddm: `font`, `fontSize`, `background`, `disableBackground`, `loginBackground`, `userIcon` and `clockEnabled` are deprecated, use `catppuccin-sddm.withConfig { ... }` instead"
++      legacyConfig;
  
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+   meta = {
+     description = "Soothing pastel theme for SDDM";

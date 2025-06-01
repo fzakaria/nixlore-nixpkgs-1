@@ -1,30 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rcu: 2025.001s -> 4.0.24
-Date: Sun, 01 Jun 2025 13:47:03 +0000
-Message-ID: <412379.c2927253057@nixpkgs.nixlore.dev>
-In-Reply-To: <412379@nixpkgs.nixlore.dev>
-References: <412379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/manual-nixpkgs: build nixpkgs on staging and stable branches
+Date: Sun, 01 Jun 2025 13:47:30 +0000
+Message-ID: <412102.c2927253370@nixpkgs.nixlore.dev>
+In-Reply-To: <412102@nixpkgs.nixlore.dev>
+References: <412102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412379#issuecomment-2927253057
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412102#issuecomment-2927253370
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think this has broken the nixpkgs manual (CI workflow only!) on release-24.11: https://github.com/NixOS/nixpkgs/actions/runs/15375658157/job/43260060038?pr=412946
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412379`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rcu
-
----
-
-Launches fine.
+I found this related PR #371901. A backport of that should fix it.

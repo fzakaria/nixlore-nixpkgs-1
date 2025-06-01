@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.14.0 -> 2.14.1
-Date: Sun, 01 Jun 2025 14:06:22 +0000
-Message-ID: <412268.merged.1748786782@nixpkgs.nixlore.dev>
-In-Reply-To: <412268@nixpkgs.nixlore.dev>
-References: <412268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] rcu: 2025.001s -> 4.0.24
+Date: Sun, 01 Jun 2025 14:11:51 +0000
+Message-ID: <412380.c2927281927@nixpkgs.nixlore.dev>
+In-Reply-To: <412380@nixpkgs.nixlore.dev>
+References: <412380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412268
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412380#issuecomment-2927281927
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa9e38527e5e5a5917b188bddfbfaad7e5160fcc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412380`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rcu
+
+---
+
+Launches fine.

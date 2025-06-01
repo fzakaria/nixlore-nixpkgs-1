@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] python313Packages.pkginfo2: refactor
-Date: Sun, 01 Jun 2025 14:20:19 +0000
-Message-ID: <412799.merged.1748787619@nixpkgs.nixlore.dev>
-In-Reply-To: <412799@nixpkgs.nixlore.dev>
-References: <412799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meowpdf: 1.0.0 -> 1.2.0
+Date: Sun, 01 Jun 2025 14:20:35 +0000
+Message-ID: <412815.c2927299892@nixpkgs.nixlore.dev>
+In-Reply-To: <412815@nixpkgs.nixlore.dev>
+References: <412815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412799
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412815#issuecomment-2927299892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e09bd0c1b52198f89d4ad00b8bd96bcf61c387c0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2408

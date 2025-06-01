@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangojuice: 0.8.4 -> 0.8.5
-Date: Sun, 01 Jun 2025 09:34:12 +0000
-Message-ID: <412035.c2926898647@nixpkgs.nixlore.dev>
-In-Reply-To: <412035@nixpkgs.nixlore.dev>
-References: <412035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gencfsm: fix build error
+Date: Sun, 01 Jun 2025 09:44:37 +0000
+Message-ID: <411789.merged.1748771077@nixpkgs.nixlore.dev>
+In-Reply-To: <411789@nixpkgs.nixlore.dev>
+References: <411789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412035#issuecomment-2926898647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411789
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412886
+Merged into master as 0d5892c2270c9d3f6053798df5c126101dd3bbcc.

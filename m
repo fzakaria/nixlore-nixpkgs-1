@@ -1,15 +1,15 @@
-From: "Anseryde" <Anseryde@users.noreply.github.com>
+From: "johngalt" <johngalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: broken for podman start [container] and distrobox with both docker and podman backends
-Date: Sun, 01 Jun 2025 01:18:03 +0000
-Message-ID: <412324.c2926243498@nixpkgs.nixlore.dev>
-In-Reply-To: <412324@nixpkgs.nixlore.dev>
-References: <412324@nixpkgs.nixlore.dev>
+Subject: Re: libplacebo: fails to compile shader on vulkan
+Date: Sun, 01 Jun 2025 01:31:40 +0000
+Message-ID: <412382.c2926255477@nixpkgs.nixlore.dev>
+In-Reply-To: <412382@nixpkgs.nixlore.dev>
+References: <412382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-2926243498
-X-GitHub-Login: Anseryde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2926255477
+X-GitHub-Login: johngalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan I'm unsure because the laptop I use has a rtx 4060, so I added in "recent", I think it might still be present on an older card?
+Can confirm this breaks moonlight-qt, which also relies on libplacebo to render video. Using an overlay to revert back to 7.349.0 fixes the issue as well.

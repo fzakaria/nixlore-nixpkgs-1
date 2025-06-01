@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Sun, 01 Jun 2025 07:35:11 +0000
-Message-ID: <412068.rc2118836114@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.rc2118296221@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.rc2118296221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: 1.28 -> 1.29
+Date: Sun, 01 Jun 2025 07:39:38 +0000
+Message-ID: <412392.rc2118838537@nixpkgs.nixlore.dev>
+In-Reply-To: <412392.rc2118236390@nixpkgs.nixlore.dev>
+References: <412392@nixpkgs.nixlore.dev> <412392.rc2118236390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2118836114
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412392#discussion_r2118838537
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/check-cherry-picks.sh b/ci/check-cherry-picks.sh
-> @@ -75,23 +101,37 @@ while read -r new_commit_sha ; do
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -30,6 +30,15 @@ python3Packages.buildPythonApplication rec {
 > [...]
-> \n>" >> $markdown_file
-> +          echo '> ```diff' >> $markdown_file
-> +          # The output of `git range-diff` is indented with 4 spaces, which we need to match with the
-> +          # code blocks indent to get proper syntax highlighting on GitHub.
-> +          # Also limit the output to 10k bytes (and remove the last, potentially incomplete line), because
-> +          # GitHub comments are limited in length. The value of 10k is arbitrary with the assumption, that
-> +          # after the range-diff becomes a certain size, a reviewer is better off reviewing the regular diff
-> +          # in GitHub's UI anyway, thus treating the commit as "new" and not cherry-picked.
+>  
+> +  # Multiqc cannot remove temporary directories in some case.
+> +  # Default is 10 retries, lower it to 2
+> +  postPatch = ''
+> +    substituteInPlace multiqc/utils/util_functions.py \
+> +      --replace-fail \
+> +        "max_retries: int = 10", \
+> +        "max_retries: int = 2",
 
-I added comments in both the script where the truncation happens, as well as the workflow where the comment is posted. Thus if anybody every hits this, they are likely to read the comment next to where the request was made, with the suggestion to split up those commits.
+Good catch, that's what happens when you do it too quickly...

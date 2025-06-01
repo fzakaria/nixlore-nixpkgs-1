@@ -1,27 +1,18 @@
-From: "Sylonin" <Sylonin@users.noreply.github.com>
+From: "julian1" <julian1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
-Date: Sun, 01 Jun 2025 20:12:26 +0000
-Message-ID: <412998.rc2119542856@nixpkgs.nixlore.dev>
-In-Reply-To: <412998.rc2119531556@nixpkgs.nixlore.dev>
-References: <412998@nixpkgs.nixlore.dev> <412998.rc2119531556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Freecad: fix cursor.pcf font load crash
+Date: Sun, 01 Jun 2025 20:14:13 +0000
+Message-ID: <412903.c2927819789@nixpkgs.nixlore.dev>
+In-Reply-To: <412903@nixpkgs.nixlore.dev>
+References: <412903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#discussion_r2119542856
-X-GitHub-Login: Sylonin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412903#issuecomment-2927819789
+X-GitHub-Login: julian1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "tldx";
-> +  version = "1.0.0";
-> +  commit = "9085db6bf292b243e22ee13442a8759acebbfcfd";
-
-Okay
+cursor.pcf  is used for X11's mouse cursor. 
+It should not be loaded by the app as a general purpose monospace font. 
+Depending on the set of installed system fonts, other fonts may be loaded in priority and according to QTs font enumeration, and in the loop code of DlgSettingsEditor.cpp.
+So the OS/windowing system/set of installed fonts will all factor in whether the bad behavior is triggered.

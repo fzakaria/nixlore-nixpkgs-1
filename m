@@ -1,15 +1,56 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {,nixos/}pocket-id: 0.53.0 -> 1.1.0
-Date: Sun, 01 Jun 2025 07:10:53 +0000
-Message-ID: <411229.c2926709047@nixpkgs.nixlore.dev>
-In-Reply-To: <411229@nixpkgs.nixlore.dev>
-References: <411229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] veilid: 0.4.4 -> 0.4.6
+Date: Sun, 01 Jun 2025 08:14:11 +0000
+Message-ID: <411152.c2926789459@nixpkgs.nixlore.dev>
+In-Reply-To: <411152@nixpkgs.nixlore.dev>
+References: <411152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229#issuecomment-2926709047
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411152#issuecomment-2926789459
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmoggr Now the example env file (and looks like the installation-instruction docs that you linked) contains https instead of http  from https://github.com/pocket-id/pocket-id/commit/c24a5546a5254d56f58658a2d3d74b5431508b67. If this was your issue, it's fixed in the docs. I haven't checked the setup process
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411152`
+Commit: `657183220d6d54fcff78e14a930ccad193ce8cf3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib

@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/monero: add an option to use ip ban-list
-Date: Sun, 01 Jun 2025 08:26:30 +0000
-Message-ID: <412522.r2885310516@nixpkgs.nixlore.dev>
-In-Reply-To: <412522@nixpkgs.nixlore.dev>
-References: <412522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: drop lovesegfault from maintainers
+Date: Sun, 01 Jun 2025 08:42:12 +0000
+Message-ID: <412536.r2885324904@nixpkgs.nixlore.dev>
+In-Reply-To: <412536@nixpkgs.nixlore.dev>
+References: <412536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412522#pullrequestreview-2885310516
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412536#pullrequestreview-2885324904
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

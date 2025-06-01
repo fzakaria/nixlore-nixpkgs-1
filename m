@@ -1,41 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.py-nextbusnext: 2.1.2 -> 2.2.0
-Date: Sun, 01 Jun 2025 06:34:11 +0000
-Message-ID: <412843.patch.aaa535c9dafd@nixpkgs.nixlore.dev>
-In-Reply-To: <412843@nixpkgs.nixlore.dev>
-References: <412843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Date: Sun, 01 Jun 2025 06:35:31 +0000
+Message-ID: <412589.rc2118803216@nixpkgs.nixlore.dev>
+In-Reply-To: <412589.rc2118017861@nixpkgs.nixlore.dev>
+References: <412589@nixpkgs.nixlore.dev> <412589.rc2118017861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412843/commits/aaa535c9dafd4fb3f524d29b4578edfec09ab377
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#discussion_r2118803216
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ViViDboarder/py_nextbus/compare/refs/tags/v2.1.2...refs/tags/v2.2.0
----
- pkgs/development/python-modules/py-nextbusnext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -174,6 +174,7 @@ mapAliases {
+>    inherit (pkgs) pm2; # added 2024-01-22
+>    inherit (pkgs) pnpm; # added 2024-06-26
+>    postcss-cli = throw "postcss-cli has been removed because it was broken"; # added 2025-03-24
+> +  inherit (pkgs) prettier; # added 2025-05-31
 
-diff --git a/pkgs/development/python-modules/py-nextbusnext/default.nix b/pkgs/development/python-modules/py-nextbusnext/default.nix
-index aaa8bb344e04..f5a792367aa3 100644
---- a/pkgs/development/python-modules/py-nextbusnext/default.nix
-+++ b/pkgs/development/python-modules/py-nextbusnext/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "py-nextbusnext";
--  version = "2.1.2";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "ViViDboarder";
-     repo = "py_nextbus";
-     tag = "v${version}";
--    hash = "sha256-vHIjuTDsdEKnTAKgSgdDV0kKxO2ZeSsqo+AsTppzcg4=";
-+    hash = "sha256-UA5/OjmgWU9vd9NGjH2qUUELsOpFayEVaO7hB91yQ74=";
-   };
- 
-   build-system = [ setuptools ];
+Thanks for the tip! I think I'll skip this for now, to follow the rest of the packages.

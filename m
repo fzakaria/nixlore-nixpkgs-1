@@ -1,18 +1,27 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ferdium: 7.0.1 -> 7.1.0
-Date: Sun, 01 Jun 2025 22:23:59 +0000
-Message-ID: <413052.r2886191840@nixpkgs.nixlore.dev>
-In-Reply-To: <413052@nixpkgs.nixlore.dev>
-References: <413052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
+Date: Sun, 01 Jun 2025 22:24:51 +0000
+Message-ID: <412863.rc2119659772@nixpkgs.nixlore.dev>
+In-Reply-To: <412863.rc2119658247@nixpkgs.nixlore.dev>
+References: <412863@nixpkgs.nixlore.dev> <412863.rc2119658247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413052#pullrequestreview-2886191840
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2119659772
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs and thank you for your contribution!
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  maturin,
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "pyrefly";
+> +  version = "0.17.1";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
 
-Code-wise everything looks fine. I could also build succesfully on `x86_64-linux`.
-One request: Please change the PR title and commit message to `ferdium: 7.0.1 -> 7.1.0` to match [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
+It's fiiiiiine ;)

@@ -1,43 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2025.05.14.08.11.stable_03 -> 0.2025.05.28.08.11.stable_02
-Date: Sun, 01 Jun 2025 17:46:14 +0000
-Message-ID: <412988.patch.308b7a6c69a7@nixpkgs.nixlore.dev>
-In-Reply-To: <412988@nixpkgs.nixlore.dev>
-References: <412988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.78.102 -> 1.79.118
+Date: Sun, 01 Jun 2025 17:46:57 +0000
+Message-ID: <412987.r2885882557@nixpkgs.nixlore.dev>
+In-Reply-To: <412987@nixpkgs.nixlore.dev>
+References: <412987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412988/commits/308b7a6c69a73984f75ed43f11643c9f4c9ded7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412987#pullrequestreview-2885882557
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index ba80b7978426..05b3ef823722 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-AxPUNdZbvc6T4sFFTkQnOAg26vmzf86oaGbtzapybFc=",
--    "version": "0.2025.05.14.08.11.stable_03"
-+    "hash": "sha256-II8VDM6qBkep+v017+hhOfx+wfHoMo5lR22IvvXmiy8=",
-+    "version": "0.2025.05.28.08.11.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-vdBTwn3ElyOIIyPXNbScvymq6P5d15b41NKAg7QSigk=",
--    "version": "0.2025.05.14.08.11.stable_03"
-+    "hash": "sha256-7/U/ZPJLNbBpk0fNAh0OHr68+x5zhYsbJn+vc09/h4w=",
-+    "version": "0.2025.05.28.08.11.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-jpTVEvZUmLlsiYTJtECT2G899PyFTXZz5qa9+RPWzaI=",
--    "version": "0.2025.05.14.08.11.stable_03"
-+    "hash": "sha256-TX1OYadvUdOp9R3eDdw1ONtN/wn7K8m1IH1IwIdSuJQ=",
-+    "version": "0.2025.05.28.08.11.stable_02"
-   }
- }
+Browsed a few pages, no difference with the initial backported PR (it is a binary package anyway).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412987`
+Commit: `dd45cb40b39fb6d4314dbe4e7fd38c4e62041d36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

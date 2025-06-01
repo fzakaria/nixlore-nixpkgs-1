@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.11] librewolf-bin: 136.0-2 -> 138.0.4-1
-Date: Sun, 01 Jun 2025 09:45:25 +0000
-Message-ID: <412008.merged.1748771125@nixpkgs.nixlore.dev>
-In-Reply-To: <412008@nixpkgs.nixlore.dev>
-References: <412008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gencfsm: fix build error
+Date: Sun, 01 Jun 2025 09:54:20 +0000
+Message-ID: <411789.c2926921802@nixpkgs.nixlore.dev>
+In-Reply-To: <411789@nixpkgs.nixlore.dev>
+References: <411789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412008
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411789#issuecomment-2926921802
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as deea005fd7fca70189dd73ff38adc0211beefdd3.
+@Aleksanaa thanks for merging, can you take care of the backport error? not really sure what to do here..

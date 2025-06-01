@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Freelens
-Date: Sun, 01 Jun 2025 00:44:48 +0000
-Message-ID: <411420.c2926150442@nixpkgs.nixlore.dev>
-In-Reply-To: <411420@nixpkgs.nixlore.dev>
-References: <411420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ncdu: move to by-name, add updateScript, adopt
+Date: Sun, 01 Jun 2025 00:55:01 +0000
+Message-ID: <411372.merged.1748739301@nixpkgs.nixlore.dev>
+In-Reply-To: <411372@nixpkgs.nixlore.dev>
+References: <411372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411420#issuecomment-2926150442
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411372
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend finding the time.
+Merged into master as e1223687f8c41922f384760c87d0e6c0a2fc5c86.

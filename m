@@ -1,39 +1,34 @@
 From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] marge-bot: add updateScript
-Date: Sun, 01 Jun 2025 06:53:27 +0000
-Message-ID: <412847.patch.4db34059a341@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] marge-bot: add lelgenio as maintainer
+Date: Sun, 01 Jun 2025 06:53:28 +0000
+Message-ID: <412847.patch.3133e081629e@nixpkgs.nixlore.dev>
 In-Reply-To: <412847@nixpkgs.nixlore.dev>
 References: <412847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412847/commits/4db34059a341493677ed3e73154d7b6a70c04380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412847/commits/3133e081629ee6c3604479fa5d2b6e43969a8d45
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marge-bot/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ma/marge-bot/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ma/marge-bot/package.nix b/pkgs/by-name/ma/marge-bot/package.nix
-index a05005622895..bb2b13f01457 100644
+index bb2b13f01457..c914bd8a2ffa 100644
 --- a/pkgs/by-name/ma/marge-bot/package.nix
 +++ b/pkgs/by-name/ma/marge-bot/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   git,
-   openssh,
-+  nix-update-script,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -48,6 +49,8 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "marge" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Merge bot for GitLab";
+@@ -56,7 +56,10 @@ python3.pkgs.buildPythonApplication rec {
      homepage = "https://gitlab.com/marge-org/marge-bot";
+     changelog = "https://gitlab.com/marge-org/marge-bot/-/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ bcdarwin ];
++    maintainers = with maintainers; [
++      bcdarwin
++      lelgenio
++    ];
+     mainProgram = "marge.app";
+   };
+ }

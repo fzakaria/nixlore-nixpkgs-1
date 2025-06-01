@@ -1,17 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] libcs50: remove dangling symlink
-Date: Sun, 01 Jun 2025 21:05:05 +0000
-Message-ID: <413021.r2886113623@nixpkgs.nixlore.dev>
-In-Reply-To: <413021@nixpkgs.nixlore.dev>
-References: <413021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.2.23 -> 0.2.27
+Date: Sun, 01 Jun 2025 21:06:06 +0000
+Message-ID: <413035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413021#pullrequestreview-2886113623
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #411822.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413035
+base-commit: 3c6925f6aedba60721a6d1737870eb1e4209e43c

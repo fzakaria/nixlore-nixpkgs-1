@@ -1,21 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfsort: init at 0.6.0
-Date: Sun, 01 Jun 2025 08:13:12 +0000
-Message-ID: <412669.r2885298222@nixpkgs.nixlore.dev>
-In-Reply-To: <412669@nixpkgs.nixlore.dev>
-References: <412669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: enable video thumbnails by default
+Date: Sun, 01 Jun 2025 08:18:23 +0000
+Message-ID: <412683.r2885305104@nixpkgs.nixlore.dev>
+In-Reply-To: <412683@nixpkgs.nixlore.dev>
+References: <412683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412669#pullrequestreview-2885298222
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412683#pullrequestreview-2885305104
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-However, the formatting check is currently failing. There is a whitespace missing in the declaration of the update script.
-
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+Please check the commit conventions in CONTRIBUTING.md.  The --replace-fail changes should be a separate commit, and both should be prefixed "ranger:".

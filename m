@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] centrifugo: 6.2.0 -> 6.2.1
-Date: Sun, 01 Jun 2025 16:23:10 +0000
-Message-ID: <411575.merged.1748794990@nixpkgs.nixlore.dev>
-In-Reply-To: <411575@nixpkgs.nixlore.dev>
-References: <411575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stalwart-mail: fix incorrect config for webadmin and spam-filter
+Date: Sun, 01 Jun 2025 16:28:16 +0000
+Message-ID: <412054.c2927493337@nixpkgs.nixlore.dev>
+In-Reply-To: <412054@nixpkgs.nixlore.dev>
+References: <412054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411575
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412054#issuecomment-2927493337
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84d5eac64d71f2c4b51c2b0985a489bd16429987.
+Skipped the 24.11 backport because it is not affected by this bug: it still has stalwart 0.10.7 while the bug was introduced in the 0.11.0 update.

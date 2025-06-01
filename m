@@ -1,40 +1,68 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.SubHandlesVia: 0.050000 -> 0.050002
-Date: Sun, 01 Jun 2025 08:40:51 +0000
-Message-ID: <412868.patch.567fc69097b7@nixpkgs.nixlore.dev>
-In-Reply-To: <412868@nixpkgs.nixlore.dev>
-References: <412868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spsdk-mcu-link: 0.6.0 -> 0.6.4
+Date: Sun, 01 Jun 2025 08:41:57 +0000
+Message-ID: <412821.c2926830183@nixpkgs.nixlore.dev>
+In-Reply-To: <412821@nixpkgs.nixlore.dev>
+References: <412821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412868/commits/567fc69097b79b4668b49e562ab29312b34eb41e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412821#issuecomment-2926830183
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-30673.
+## `nixpkgs-review` result
 
-https://metacpan.org/release/TOBYINK/Sub-HandlesVia-0.050002/source/Changes
-(cherry picked from commit ef4115bd06d7dc7d796a5055fdf34339408baa8e)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412821`
+Commit: `bec98930c2482a47df52f9e190a8159aa9fb65c6`
+
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d01571ed3d46..c100df508e7e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -31838,10 +31838,10 @@ with self;
- 
-   SubHandlesVia = buildPerlPackage {
-     pname = "Sub-HandlesVia";
--    version = "0.050000";
-+    version = "0.050002";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Sub-HandlesVia-0.050000.tar.gz";
--      hash = "sha256-Lfk0k+L56VvleblQtuGf9ST5TIBhOq3AOohhHf91eU8=";
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Sub-HandlesVia-0.050002.tar.gz";
-+      hash = "sha256-PMWPrjBcCOEZziwz44SHBD5odSE4JkRBw1oxATTrUDg=";
-     };
-     propagatedBuildInputs = [
-       ClassMethodModifiers
+  :white_check_mark: 8 packages built:
+
+- python312Packages.spsdk
+- python312Packages.spsdk-mcu-link
+- python312Packages.spsdk-mcu-link.dist
+- python312Packages.spsdk.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-mcu-link
+- python313Packages.spsdk-mcu-link.dist
+- python313Packages.spsdk.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.spsdk-mcu-link
+- python312Packages.spsdk-mcu-link.dist
+- python313Packages.spsdk-mcu-link
+- python313Packages.spsdk-mcu-link.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.spsdk-mcu-link
+- python312Packages.spsdk-mcu-link.dist
+- python313Packages.spsdk-mcu-link
+- python313Packages.spsdk-mcu-link.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.spsdk
+- python312Packages.spsdk-mcu-link
+- python312Packages.spsdk-mcu-link.dist
+- python312Packages.spsdk.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-mcu-link
+- python313Packages.spsdk-mcu-link.dist
+- python313Packages.spsdk.dist

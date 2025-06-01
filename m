@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remmina: fix Python 3 not available on `PATH`
-Date: Sun, 01 Jun 2025 14:18:28 +0000
-Message-ID: <410017.c2927296776@nixpkgs.nixlore.dev>
-In-Reply-To: <410017@nixpkgs.nixlore.dev>
-References: <410017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.28 -> 0.2.35
+Date: Sun, 01 Jun 2025 14:26:56 +0000
+Message-ID: <409736.rc2119200206@nixpkgs.nixlore.dev>
+In-Reply-To: <409736.patch.20b282da75d8@nixpkgs.nixlore.dev>
+References: <409736@nixpkgs.nixlore.dev> <409736.patch.20b282da75d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410017#issuecomment-2927296776
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409736#discussion_r2119200206
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #412957
+> diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
+> @@ -1,26 +1,35 @@
+> [...]
+> -  cargoHash = "sha256-Da9ei4yAOfhSQmQgrUDZCmMeJXTfGnYhI1+L0JT/ECs=";
+> +  cargoHash = "sha256-O/JyB47UP6rLeAG1rt1dXhaKfZ71QPg7qAeciHAvrAk=";
+>  
+>    # https://github.com/leptos-rs/cargo-leptos#dependencies
+>    buildFeatures = [ "no_downloads" ]; # cargo-leptos will try to install missing dependencies on its own otherwise
+>    doCheck = false; # Check phase tries to query crates.io
+>  
+> +  nativeBuildInputs = [ perl ]; # Compile vendored-openssl
+
+Please use the nixpkgs provided openssl instead.

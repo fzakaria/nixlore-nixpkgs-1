@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Sun, 01 Jun 2025 13:11:35 +0000
-Message-ID: <379731.rc2119138136@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 20:10:43 +0000
+Message-ID: <379731.rc2119535024@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2118247417@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2118247417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2119138136
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2119535024
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,8 @@ Content-Transfer-Encoding: 8bit
 > -    # switch to using gcr https://github.com/NixOS/nixpkgs/issues/140824
 > -    "-Dssh-agent=true"
 
-Also opened an advance notice issue in home-manager https://github.com/nix-community/home-manager/issues/7185
+> I don’t think it is necessary. The ssh agent in GCR is equivalent, and there is no good way to provide it in both without it conflicting.
+> 
+> As long as the change is documented in release notes and perhaps posted in https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574, we should be fine.
+
+So should we just default the `startAgent` value to `gcr-ssh-agent.enable`'s value, or the opposite, or perhaps remove one of them? Let me know what you think the best course of action is.

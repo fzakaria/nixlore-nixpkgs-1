@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: fix description of `openFirewall`
-Date: Sun, 01 Jun 2025 08:59:55 +0000
-Message-ID: <412873.merged.1748768395@nixpkgs.nixlore.dev>
-In-Reply-To: <412873@nixpkgs.nixlore.dev>
-References: <412873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] perlPackages.SubHandlesVia: 0.050000 -> 0.050002
+Date: Sun, 01 Jun 2025 09:00:02 +0000
+Message-ID: <412868.merged.1748768402@nixpkgs.nixlore.dev>
+In-Reply-To: <412868@nixpkgs.nixlore.dev>
+References: <412868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412873
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412868
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7263b31db163ee9dbee04a42df0e166980266aae.
+Merged into release-25.05 as e72736fdb1e5b436dd633377ba54f215013830da.

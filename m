@@ -1,31 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Sun, 01 Jun 2025 09:32:51 +0000
-Message-ID: <412863.rc2118941205@nixpkgs.nixlore.dev>
-In-Reply-To: <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
-References: <412863@nixpkgs.nixlore.dev> <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mangojuice: 0.8.4 -> 0.8.5
+Date: Sun, 01 Jun 2025 09:34:11 +0000
+Message-ID: <412886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2118941205
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  # requires unstable rust features
-> +  RUSTC_BOOTSTRAP = 1;
-> +
-> +  nativeBuildInputs = [ rustPlatform.cargoSetupHook ];
-> +
-> +  meta = with lib; {
-> +    description = "A fast type checker and IDE for Python";
+Bot-based backport to `release-25.05`, triggered by a label in #412035.
 
-Descriptions shouldn't start with an article (see pkgs/README.md)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-    description = "Fast type checker and IDE for Python";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412886
+base-commit: 49a030eade7bc005dad6ba58805008fac434c978

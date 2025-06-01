@@ -1,23 +1,42 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Sun, 01 Jun 2025 09:28:10 +0000
-Message-ID: <411803.r2885378213@nixpkgs.nixlore.dev>
-In-Reply-To: <411803@nixpkgs.nixlore.dev>
-References: <411803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] haskellPackages.gi-vte: add missing depencency on gdkpixbuf
+Date: Sun, 01 Jun 2025 09:30:55 +0000
+Message-ID: <411988.c2926896606@nixpkgs.nixlore.dev>
+In-Reply-To: <411988@nixpkgs.nixlore.dev>
+References: <411988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#pullrequestreview-2885378213
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411988#issuecomment-2926896606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for also fixing the bottom of the sidebar, I can confirm it works!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-![image](https://github.com/user-attachments/assets/5eb323ca-e26f-4e49-9c38-c202f49c10f5)
+Command: `nixpkgs-review pr 411988`
+Commit: `a8672039b8134611102f22e8ae6050e407672949`
 
-Other than the pending review comment, this should be good to go
+---
+### `x86_64-linux`
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+  :white_check_mark: 5 packages built:
+
+- haskellPackages.gi-vte
+- haskellPackages.gi-vte.doc
+- haskellPackages.termonad
+- haskellPackages.termonad.doc
+- termonad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- haskellPackages.gi-vte
+- haskellPackages.gi-vte.doc
+- haskellPackages.termonad
+- haskellPackages.termonad.doc
+- termonad

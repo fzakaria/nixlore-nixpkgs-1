@@ -1,32 +1,81 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test/stash: fix eval
-Date: Sun, 01 Jun 2025 01:17:36 +0000
-Message-ID: <412794.patch.dd3cbbe9d7fc@nixpkgs.nixlore.dev>
-In-Reply-To: <412794@nixpkgs.nixlore.dev>
-References: <412794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ncdu: 2.8 -> 2.8.2
+Date: Sun, 01 Jun 2025 01:21:30 +0000
+Message-ID: <412793.c2926245029@nixpkgs.nixlore.dev>
+In-Reply-To: <412793@nixpkgs.nixlore.dev>
+References: <412793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412794/commits/dd3cbbe9d7fc904fb3191ae0978c108d21232cf5
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412793#issuecomment-2926245029
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixosTests.stash fails eval when trying to convert cfg.settings to json due to a lambda sneaking its way in there. Bisected the issue to 0de1d18795089b381d72a35fc4c3b178e26f7c06. This fixes the issue.
----
- nixos/modules/services/web-apps/stash.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index 47f66edb7ddb..7cf5404874ce 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -167,7 +167,7 @@ let
-             presets.recentlyAddedImages
-           ]
-         '';
--        apply = type: if builtins.isFunction type then (type uiPresets) else type;
-+        apply = type: if lib.isFunction type then (type uiPresets) else type;
-       };
-       blobs_path = mkOption {
-         type = types.path;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 412793`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15369399039
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-412793-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/kdz1lswaw2w33ljkpk8ngznqp7ial6ay-ncdu-2.8.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-412793-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/qa3srhn68pqpam4110ak7rq3lwcwlc0a-ncdu-2.8.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-412793-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/bzxps4f9aq6nafcgx411gz5qgszfb0as-ncdu-2.8.2
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ncdu
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ncdu
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ncdu
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ncdu

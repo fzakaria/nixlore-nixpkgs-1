@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geteduroam-cli: 0.10 -> 0.11
+Subject: Re: [PATCH 0/1] [Backport release-25.05] media-downloader: 5.3.3 -> 5.4.0
 Date: Sun, 01 Jun 2025 14:19:25 +0000
-Message-ID: <412891.merged.1748787565@nixpkgs.nixlore.dev>
-In-Reply-To: <412891@nixpkgs.nixlore.dev>
-References: <412891@nixpkgs.nixlore.dev>
+Message-ID: <412894.merged.1748787565@nixpkgs.nixlore.dev>
+In-Reply-To: <412894@nixpkgs.nixlore.dev>
+References: <412894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412891
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412894
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0e8a5e9c17fdc571c975f8f29a887621a42f05d.
+Merged into release-25.05 as 3ad1e368337b08753586c808521611c269da8800.

@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2025-05-14 -> 0-unstable-2025-05-24
-Date: Sun, 01 Jun 2025 04:37:10 +0000
-Message-ID: <412808.merged.1748752630@nixpkgs.nixlore.dev>
-In-Reply-To: <412808@nixpkgs.nixlore.dev>
-References: <412808@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-resolved Detected conflict on hostname
+Date: Sun, 01 Jun 2025 04:40:17 +0000
+Message-ID: <412777.c2926491368@nixpkgs.nixlore.dev>
+In-Reply-To: <412777@nixpkgs.nixlore.dev>
+References: <412777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412808
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2926491368
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b4e774a359cad3f0f3f031fbb4f4d579e96b36b.
+I think I got the magic combination that seems to work:
+
+```
+services.resolved.enable = true;
+services.resolved.llmnr = "false";
+services.avahi.enable = true;
+```
+
+My understanding is resolved doesn't conflict with avahi, but the llmnr service which is enabled by default does.

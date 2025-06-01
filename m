@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerpipe: 1.2.5 -> 1.2.7
-Date: Sun, 01 Jun 2025 10:31:25 +0000
-Message-ID: <406014.merged.1748773885@nixpkgs.nixlore.dev>
-In-Reply-To: <406014@nixpkgs.nixlore.dev>
-References: <406014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.73 -> 1.75
+Date: Sun, 01 Jun 2025 11:33:25 +0000
+Message-ID: <405834.c2927075813@nixpkgs.nixlore.dev>
+In-Reply-To: <405834@nixpkgs.nixlore.dev>
+References: <405834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406014
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405834#issuecomment-2927075813
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c5b49c48294998e12df9399f3805a15b0b8ae1f.
+It's a known failure due to audio updates. I'll fix it _someday_™️

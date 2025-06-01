@@ -1,15 +1,20 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: FontAsset.cs and Liberation Sans Do Not Exist
-Date: Sun, 01 Jun 2025 04:59:31 +0000
-Message-ID: <412803.c2926514200@nixpkgs.nixlore.dev>
-In-Reply-To: <412803@nixpkgs.nixlore.dev>
-References: <412803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linuxPackages.rtl8852au: fix build
+Date: Sun, 01 Jun 2025 05:03:37 +0000
+Message-ID: <412828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412803#issuecomment-2926514200
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is because the current Unity Editor UI font is Inter, which seems to be what the editor is bundled with right now; maybe at some point in the past it was Liberation Sans and that was hard-coded into these tools? I wonder if this is reproducible on other Linux systems or on Windows.
+Bot-based backport to `release-24.11`, triggered by a label in #410672.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412828
+base-commit: f7ae65486211d1bd6a2091a57851a6627aff4b43

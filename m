@@ -1,15 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] lomiri.mediascanner2: 0.117 -> 0.118
-Date: Sun, 01 Jun 2025 14:31:13 +0000
-Message-ID: <412574.merged.1748788273@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 14:31:28 +0000
+Message-ID: <412574.c2927315543@nixpkgs.nixlore.dev>
 In-Reply-To: <412574@nixpkgs.nixlore.dev>
 References: <412574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412574#issuecomment-2927315543
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d865d9c4153f4f3fd9c2cb31378526cb21182f8b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412574 --package lomiri.mediascanner2.tests`
+Commit: `7a696170739f25b97062088aaaec0a26f995e16e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lomiri.mediascanner2.tests.music-app
+- lomiri.mediascanner2.tests.pkg-config

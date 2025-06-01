@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Subject: Re: [PATCH 0/1] pam_mountns: init at 0.1.1
 Date: Sun, 01 Jun 2025 09:25:31 +0000
-Message-ID: <412589.merged.1748769931@nixpkgs.nixlore.dev>
-In-Reply-To: <412589@nixpkgs.nixlore.dev>
-References: <412589@nixpkgs.nixlore.dev>
+Message-ID: <412779.rc2118935678@nixpkgs.nixlore.dev>
+In-Reply-To: <412779.patch.5a212a94417c@nixpkgs.nixlore.dev>
+References: <412779@nixpkgs.nixlore.dev> <412779.patch.5a212a94417c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412779#discussion_r2118935678
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4734231b6ae85701ffdb8a1609c87da740791a3.
+> diff --git a/pkgs/by-name/pa/pam_mountns/package.nix b/pkgs/by-name/pa/pam_mountns/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    pam
+> +  ];
+> +
+> +  meta = {
+> +    description = "PAM module to unconditionally create a mount namespace.";
+
+Done, thanks.

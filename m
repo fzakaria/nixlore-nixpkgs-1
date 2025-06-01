@@ -1,25 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-review: 2.4.0 -> 2.5.0
-Date: Sun, 01 Jun 2025 20:42:17 +0000
-Message-ID: <410328.c2927865864@nixpkgs.nixlore.dev>
-In-Reply-To: <410328@nixpkgs.nixlore.dev>
-References: <410328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastlane: 2.227.1 -> 2.227.2
+Date: Sun, 01 Jun 2025 21:16:10 +0000
+Message-ID: <410163.rc2119595302@nixpkgs.nixlore.dev>
+In-Reply-To: <410163.r2886117186@nixpkgs.nixlore.dev>
+References: <410163@nixpkgs.nixlore.dev> <410163.r2886117186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410328#issuecomment-2927865864
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410163#discussion_r2119595302
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The URL can't be downloaded:
+> diff --git a/pkgs/by-name/fa/fastlane/package.nix b/pkgs/by-name/fa/fastlane/package.nix
+> @@ -16,7 +16,7 @@ bundlerApp {
+>      wrapProgram $out/bin/fastlane --set FASTLANE_SKIP_UPDATE_CHECK 1
+>    '';
+>  
+> -  passthru.updateScript = bundlerUpdateScript "fastlane";
+> +  passthru.updateScript = bundlerUpdateScript pname;
 
+```suggestion
+  passthru.updateScript = bundlerUpdateScript "fastlane";
 ```
-       > trying https://opendev.org/opendev/git-review/archive/2.5.0.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 500
-```
-
-Odd...
+See #277994

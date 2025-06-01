@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] mangojuice: 0.8.4 -> 0.8.5
-Date: Sun, 01 Jun 2025 09:34:11 +0000
-Message-ID: <412886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangojuice: 0.8.4 -> 0.8.5
+Date: Sun, 01 Jun 2025 09:34:12 +0000
+Message-ID: <412886.patch.f2a36c4cd05b@nixpkgs.nixlore.dev>
+In-Reply-To: <412886@nixpkgs.nixlore.dev>
+References: <412886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412886/commits/f2a36c4cd05bc94ef8aa59391933e06400aced4c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #412035.
+Diff: https://github.com/radiolamp/mangojuice/compare/0.8.4...0.8.5
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/radiolamp/mangojuice/releases/tag/0.8.5
+(cherry picked from commit 1a8b7d8e1a8dec6947495b593fb4bf0a8756bfdf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412886
-base-commit: 49a030eade7bc005dad6ba58805008fac434c978
+ pkgs/by-name/ma/mangojuice/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
+index 24e11a5329f2..f11a268a7a99 100644
+--- a/pkgs/by-name/ma/mangojuice/package.nix
++++ b/pkgs/by-name/ma/mangojuice/package.nix
+@@ -25,13 +25,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mangojuice";
+-  version = "0.8.4";
++  version = "0.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "radiolamp";
+     repo = "mangojuice";
+     tag = finalAttrs.version;
+-    hash = "sha256-LsXTzPSDELw1SKTDtgOMQe1FOPwdVft7VFacE4WezNQ=";
++    hash = "sha256-pqtzNJBMoKbF48JoIrbcJX78S+e3tb+otiG85YbBKYk=";
+   };
+ 
+   patches = [

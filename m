@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcrq: 0.2.3 -> 0.2.4
-Date: Sun, 01 Jun 2025 13:59:59 +0000
-Message-ID: <404795.merged.1748786399@nixpkgs.nixlore.dev>
-In-Reply-To: <404795@nixpkgs.nixlore.dev>
-References: <404795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2025.3.0 -> 2025.4.0
+Date: Sun, 01 Jun 2025 14:28:10 +0000
+Message-ID: <404843.c2927309626@nixpkgs.nixlore.dev>
+In-Reply-To: <404843@nixpkgs.nixlore.dev>
+References: <404843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404795
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404843#issuecomment-2927309626
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9446a9a0ed4cf16eb45101f6929ab7f31cf6dbe.
+> passthru tests fail
+
+That's not this update's fault.

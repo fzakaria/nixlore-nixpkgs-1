@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Sun, 01 Jun 2025 09:27:34 +0000
-Message-ID: <412863.rc2118937047@nixpkgs.nixlore.dev>
-In-Reply-To: <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
-References: <412863@nixpkgs.nixlore.dev> <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_mountns: init at 0.1.1
+Date: Sun, 01 Jun 2025 09:28:45 +0000
+Message-ID: <412779.rc2118937305@nixpkgs.nixlore.dev>
+In-Reply-To: <412779.rc2118392720@nixpkgs.nixlore.dev>
+References: <412779@nixpkgs.nixlore.dev> <412779.rc2118392720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2118937047
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412779#discussion_r2118937305
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/pa/pam_mountns/package.nix b/pkgs/by-name/pa/pam_mountns/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  meson,
+> +  ninja,
+> +  pkg-config,
+> +  pam,
 > +}:
-> +let
-> +  pname = "pyrefly";
-> +  version = "0.17.1";
-> +in
-> +rustPlatform.buildRustPackage {
-> +  inherit pname version;
+> +
+> +stdenv.mkDerivation rec {
 
-buildRustPackage now supports the `finalAttrs` pattern too, so using a let-in here shouldn't be necessary
+Done but do you have a reference? A quick search came up with https://github.com/NixOS/nixpkgs/issues/315337 and the preference is not quite obvious to me.

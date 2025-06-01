@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test/stash: fix eval
-Date: Sun, 01 Jun 2025 01:45:59 +0000
-Message-ID: <412794.merged.1748742359@nixpkgs.nixlore.dev>
-In-Reply-To: <412794@nixpkgs.nixlore.dev>
-References: <412794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/stash: fix empty immutable plugins
+Date: Sun, 01 Jun 2025 01:47:01 +0000
+Message-ID: <412802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412794
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c60b31f87667d3e71189faa5eb84e1d29e4d8c.
+Bot-based backport to `release-25.05`, triggered by a label in #402574.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412802
+base-commit: aa4344b852ae11279a113c863616bfeecf80bf08

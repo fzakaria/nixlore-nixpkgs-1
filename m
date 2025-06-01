@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Sun, 01 Jun 2025 19:53:34 +0000
-Message-ID: <402198.rc2119508641@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {xorgproto,lndir,bcdtopcf,imake,sessreg}: refactor and move to pkgs/by-name from xorg namespace
+Date: Sun, 01 Jun 2025 20:02:38 +0000
+Message-ID: <402102.c2927803670@nixpkgs.nixlore.dev>
+In-Reply-To: <402102@nixpkgs.nixlore.dev>
+References: <402102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2119508641
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402102#issuecomment-2927803670
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -242,6 +242,28 @@ let
->  
->          installPhase = "mv $buildRoot/.config $out";
->  
-> +        doCheck = true;
-
-Done, I just threw it into the end of `buildPhase`.
+sheesh the check-running on anything other than x86_64-linux takes ages
+Is there any way i can run the aarch64-darwin checks on x86_64-linux?
+I tried `nix build .#pkgsCross.aarch64-darwin.lndir` but `cctools` is apparantly required but not available on linux.

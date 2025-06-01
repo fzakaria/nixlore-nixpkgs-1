@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.50.0 -> 0.51.0
-Date: Sun, 01 Jun 2025 11:46:47 +0000
-Message-ID: <410365.merged.1748778407@nixpkgs.nixlore.dev>
-In-Reply-To: <410365@nixpkgs.nixlore.dev>
-References: <410365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibmcloud-cli: 2.34.0 -> 2.34.1
+Date: Sun, 01 Jun 2025 11:47:19 +0000
+Message-ID: <410368.merged.1748778439@nixpkgs.nixlore.dev>
+In-Reply-To: <410368@nixpkgs.nixlore.dev>
+References: <410368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410368
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccef92a5186829cebf85834d715608c23125fe76.
+Merged into master as 725c4df89e44b209216a119f740c428ff662d90b.

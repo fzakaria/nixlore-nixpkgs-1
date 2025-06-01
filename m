@@ -1,19 +1,27 @@
-From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Sat, 31 May 2025 23:57:26 +0000
-Message-ID: <379731.c2926039344@nixpkgs.nixlore.dev>
-In-Reply-To: <379731@nixpkgs.nixlore.dev>
-References: <379731@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 00:05:16 +0000
+Message-ID: <379731.rc2118435920@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.rc2118246811@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.rc2118246811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2926039344
-X-GitHub-Login: deviantsemicolon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2118435920
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to mention #387072 here - a lot of this review has been on very small stylistic changes. The point of a formatter is to _prevent_ reviews on stuff like whitespace. No PR is perfect, but the requested changes are increasingly becoming minor nitpicks, which I think worsens the contributor experience. Much of this review has also been done in multiple stages, which unnecessarily draws out the process for the contributor. I recommend this article on [review antipatterns](https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/code-review-antipatterns) - it helps me a lot when I'm reviewing something.
-> 
-> No ill will to the reviewers - code review is hard. I just don't think 82 comments should be the norm on every single nixpkgs PR - it scares off new contributors and gives nixpkgs a reputation for bikeshedding.
+> diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
+> @@ -80,11 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-Dssh_agent=false"
+>      "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
+>      (lib.mesonEnable "systemd" systemdSupport)
+> +    "--cross-file=${
+> +      ini.generate "cross-file.conf" {
+> +        binaries =
+> +          {
+> +            ssh-add = "'${lib.getExe' openssh "ssh-add"}'";
 
-Seconding this opinion. It's part of why I don't contribute myself. Contributing should not be a Sisyphean task
+Ah I see. Sorry, I didn't realize this wasn't a "normal" ini file when I suggested using an ini writer. This is fine, as is the prior impl using `writeText`. Whichever you prefer!

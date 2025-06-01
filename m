@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.11.18 -> 3.12.10
-Date: Sun, 01 Jun 2025 00:28:23 +0000
-Message-ID: <410940.c2926108231@nixpkgs.nixlore.dev>
-In-Reply-To: <410940@nixpkgs.nixlore.dev>
-References: <410940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nextcloud31Packages.apps.recognize: fix compilation
+Date: Sun, 01 Jun 2025 02:56:16 +0000
+Message-ID: <410985.merged.1748746576@nixpkgs.nixlore.dev>
+In-Reply-To: <410985@nixpkgs.nixlore.dev>
+References: <410985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410940#issuecomment-2926108231
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410985
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/aiohttp-fast-zlib/issues/53
+Merged into release-25.05 as 49fc8fb87a4f220c5964c25d461d03457d1e6bf1.

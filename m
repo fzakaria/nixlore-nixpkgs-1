@@ -1,24 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.uv-nvim: init at 2025-05-31
+Subject: Re: [PATCH 0/1] [Backport release-24.11] doc: fix pypy39 removal
 Date: Sun, 01 Jun 2025 13:55:30 +0000
-Message-ID: <412945.rc2119169022@nixpkgs.nixlore.dev>
-In-Reply-To: <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
-References: <412945@nixpkgs.nixlore.dev> <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
+Message-ID: <412950.merged.1748786130@nixpkgs.nixlore.dev>
+In-Reply-To: <412950@nixpkgs.nixlore.dev>
+References: <412950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412945#discussion_r2119169022
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412950
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3528,6 +3528,12 @@ in
->      postPatch = "cd editor-support/vim";
->    };
->  
-> +  uv-vim = super.uv-nim.overrideAttrs{
-
-```suggestion
-  uv-vim = super.uv-vim.overrideAttrs{
-```
+Merged into release-24.11 as 5daea968b37bbbf3ae95e99cd624fbb05e636ab0.

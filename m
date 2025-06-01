@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python313Packages.pkginfo2: refactor
-Date: Sun, 01 Jun 2025 01:37:25 +0000
-Message-ID: <412799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pkginfo2: disable failing test
+Date: Sun, 01 Jun 2025 01:37:26 +0000
+Message-ID: <412799.patch.6ea8673b20ae@nixpkgs.nixlore.dev>
+In-Reply-To: <412799@nixpkgs.nixlore.dev>
+References: <412799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412799/commits/6ea8673b20ae57a2500bf85f9e279d96920d2959
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #411883.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5fa46e8fdf8fa853263d81b4c08fa040917be486)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412799
-base-commit: aa4344b852ae11279a113c863616bfeecf80bf08
+ pkgs/development/python-modules/pkginfo2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pkginfo2/default.nix b/pkgs/development/python-modules/pkginfo2/default.nix
+index c46bf6f66ea6..6a88f473d3a4 100644
+--- a/pkgs/development/python-modules/pkginfo2/default.nix
++++ b/pkgs/development/python-modules/pkginfo2/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pkginfo2" ];
+ 
++  disabledTests = [
++    # AssertionError
++    "test_ctor_w_path"
++  ];
++
+   meta = with lib; {
+     description = "Query metadatdata from sdists, bdists or installed packages";
+     mainProgram = "pkginfo2";

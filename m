@@ -1,48 +1,69 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] haskellPackages.feedback: drop override
-Date: Sun, 01 Jun 2025 21:38:14 +0000
-Message-ID: <413046.patch.85d97632cf6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] haskellPackages.gogol: remove source override
+Date: Sun, 01 Jun 2025 21:38:15 +0000
+Message-ID: <413046.patch.1ffb8b4af1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <413046@nixpkgs.nixlore.dev>
 References: <413046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046/commits/85d97632cf6dac91378d277c8cccb8a64410feb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046/commits/1ffb8b4af1f21fa56633e737d194efb10c7e59aa
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been updated to 0.2.0.0, but it's still marked as broken (and
-rightly so).
-
-Clearing the assert.
+1.0.0.0 has now been released on hackage.
 ---
- .../haskell-modules/configuration-common.nix      | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 39 -------------------
+ 1 file changed, 39 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3028c0406f84..cefe96b3258a 100644
+index cefe96b3258a..b62122a4c420 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2979,21 +2979,6 @@ self: super:
-     doJailbreak
-   ];
+@@ -3291,45 +3291,6 @@ self: super:
+ }
+ // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
  
--  # 2024-08-09: Apply optparse-applicative compat fix from master branch
--  # https://github.com/NorfairKing/feedback/commit/9368468934a4d8bd94709bdcb1116210b162bab8
--  feedback = overrideCabal (
--    drv:
--    assert drv.version == "0.1.0.5";
--    {
--      postPatch =
--        drv.postPatch or ""
--        + ''
--          substituteInPlace src/Feedback/Loop/OptParse.hs \
--            --replace-fail '(uncurry loopConfigLine)' '(pure . uncurry loopConfigLine)'
--        '';
--    }
--  ) super.feedback;
+-# Gogol Packages
+-# 2024-12-27: use latest source files from github, as the hackage release is outdated
+-// (
+-  let
+-    gogolSrc = pkgs.fetchFromGitHub {
+-      owner = "brendanhay";
+-      repo = "gogol";
+-      rev = "a9d50bbd73d2cb9675bd9bff0f50fcd108f95608";
+-      sha256 = "sha256-8ilQe/Z5MLFIDY8T68azFpYW5KkSyhy3c6pgWtsje9w=";
+-    };
+-    setGogolSourceRoot =
+-      dir: drv:
+-      (overrideCabal (drv: { src = gogolSrc; }) drv).overrideAttrs (_oldAttrs: {
+-        sourceRoot = "${gogolSrc.name}/${dir}";
+-      });
+-    isGogolService = name: lib.hasPrefix "gogol-" name && name != "gogol-core";
+-    gogolServices = lib.filter isGogolService (lib.attrNames super);
+-    gogolServiceOverrides = (
+-      lib.genAttrs gogolServices (name: setGogolSourceRoot "lib/services/${name}" super.${name})
+-    );
+-  in
+-  {
+-    gogol-core =
+-      assert super.gogol-core.version == "0.5.0";
+-      lib.pipe super.gogol-core [
+-        (setGogolSourceRoot "lib/gogol-core")
+-        (addBuildDepend self.base64)
+-        (overrideCabal (drv: {
+-          editedCabalFile = null;
+-          revision = null;
+-        }))
+-      ];
+-    gogol =
+-      assert super.gogol.version == "0.5.0";
+-      setGogolSourceRoot "lib/gogol" super.gogol;
+-  }
+-  // gogolServiceOverrides
+-)
 -
-   testcontainers = lib.pipe super.testcontainers [
-     dontCheck # Tests require docker
-     doJailbreak # https://github.com/testcontainers/testcontainers-hs/pull/58
+ # Amazonka Packages
+ # 2025-01-24: use latest source files from github, as the hackage release is outdated, https://github.com/brendanhay/amazonka/issues/1001
+ // (

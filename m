@@ -1,27 +1,29 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_mountns: init at 0.1.1
-Date: Sun, 01 Jun 2025 09:25:31 +0000
-Message-ID: <412779.rc2118935678@nixpkgs.nixlore.dev>
-In-Reply-To: <412779.patch.5a212a94417c@nixpkgs.nixlore.dev>
-References: <412779@nixpkgs.nixlore.dev> <412779.patch.5a212a94417c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.modularcalculator: init at 1.5.0
+Date: Sun, 01 Jun 2025 09:26:02 +0000
+Message-ID: <412879.rc2118936127@nixpkgs.nixlore.dev>
+In-Reply-To: <412879.patch.b231dda38dec@nixpkgs.nixlore.dev>
+References: <412879@nixpkgs.nixlore.dev> <412879.patch.b231dda38dec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412779#discussion_r2118935678
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412879#discussion_r2118936127
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pam_mountns/package.nix b/pkgs/by-name/pa/pam_mountns/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/python-modules/modularcalculator/default.nix b/pkgs/development/python-modules/modularcalculator/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
+> +    pyyaml
+> +    scipy
 > +  ];
 > +
-> +  buildInputs = [
-> +    pam
-> +  ];
+> +  dependencies = [ strct ];
 > +
 > +  meta = {
-> +    description = "PAM module to unconditionally create a mount namespace.";
+> +    description = "Powerful modular calculator engine.";
 
-Done, thanks.
+```suggestion
+    description = "Powerful modular calculator engine";
+```

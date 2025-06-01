@@ -1,17 +1,32 @@
-From: "Moon-Clip" <Moon-Clip@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: FontAsset.cs and Liberation Sans Do Not Exist
-Date: Sun, 01 Jun 2025 03:29:57 +0000
-Message-ID: <412803.c2926378904@nixpkgs.nixlore.dev>
-In-Reply-To: <412803@nixpkgs.nixlore.dev>
-References: <412803@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-resolved Detected conflict on hostname
+Date: Sun, 01 Jun 2025 03:32:06 +0000
+Message-ID: <412777.c2926381369@nixpkgs.nixlore.dev>
+In-Reply-To: <412777@nixpkgs.nixlore.dev>
+References: <412777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412803#issuecomment-2926378904
-X-GitHub-Login: Moon-Clip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2926381369
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For fun I additionally tried this on version 6000.0.50f, but the problem is made somewhat irrelevant by the browser-based Asset Store in that version. However, if you force the Asset Store window to open into the "Asset Store has moved" page (by having the asset store open in a different version, then opening 6000.0.50f), the issue will persist in a similar form.
+My avahi config is:
 
-![Image](https://github.com/user-attachments/assets/b3718427-0c4c-40bf-b5d5-7d5c9c3759d0)
+```nix
+  services.avahi = {
+    enable = true;
+    publish = {
+      enable = true;
+      addresses = true;
+      workstation = true;
+    };
+
+    # see https://nixos.wiki/wiki/Printing
+    # see https://github.com/NixOS/nixpkgs/issues/118628
+    nssmdns4 = true;
+  };
+```
+
+If this is somehow giving me multiple mDNS bugs, then I think that is a nix bug?

@@ -1,19 +1,43 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Sun, 01 Jun 2025 23:39:20 +0000
-Message-ID: <412863.r2886274944@nixpkgs.nixlore.dev>
-In-Reply-To: <412863@nixpkgs.nixlore.dev>
-References: <412863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: rename pname to trigger rebuild
+Date: Sun, 01 Jun 2025 23:39:26 +0000
+Message-ID: <413040.c2928123045@nixpkgs.nixlore.dev>
+In-Reply-To: <413040@nixpkgs.nixlore.dev>
+References: <413040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#pullrequestreview-2886274944
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413040#issuecomment-2928123045
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Excellent. Thank you so much!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Command: `nixpkgs-review pr 413040`
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/15379621776
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- otb
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- otb
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist

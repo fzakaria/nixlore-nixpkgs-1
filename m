@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_legcord_1.1.4_=E2=86=92_1.1.5?=
-Date: Sun, 01 Jun 2025 14:11:08 +0000
-Message-ID: <411284.closed.1748787068@nixpkgs.nixlore.dev>
-In-Reply-To: <411284@nixpkgs.nixlore.dev>
-References: <411284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkeysnail: remove with lib
+Date: Sun, 01 Jun 2025 14:23:09 +0000
+Message-ID: <411387.rc2119198645@nixpkgs.nixlore.dev>
+In-Reply-To: <411387.patch.7dce3b358f6d@nixpkgs.nixlore.dev>
+References: <411387@nixpkgs.nixlore.dev> <411387.patch.7dce3b358f6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411284
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411387#discussion_r2119198645
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/xk/xkeysnail/emacs.py b/pkgs/by-name/xk/xkeysnail/emacs.py
+
+Why are these removed?

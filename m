@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.31.0 -> 0.32.0
-Date: Sun, 01 Jun 2025 14:10:02 +0000
-Message-ID: <412834.merged.1748787002@nixpkgs.nixlore.dev>
-In-Reply-To: <412834@nixpkgs.nixlore.dev>
-References: <412834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.uv-nvim: init at 2025-05-31
+Date: Sun, 01 Jun 2025 14:10:14 +0000
+Message-ID: <412945.rc2119178857@nixpkgs.nixlore.dev>
+In-Reply-To: <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
+References: <412945@nixpkgs.nixlore.dev> <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412834
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412945#discussion_r2119178857
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a8c54b89cb87a162a4cfd4b75ac17727f946f7.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3528,6 +3528,12 @@ in
+>      postPatch = "cd editor-support/vim";
+>    };
+>  
+> +  uv-vim = super.uv-vim.overrideAttrs{
+> +    dependencies = with self; [
+> +      telescope-nvim
+> +    ];
+
+```suggestion
+    ];
+    runtimeDeps = [ uv ];
+```

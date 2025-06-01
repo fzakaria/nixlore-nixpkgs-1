@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2fmzq: 0.4.29 -> 0.4.30
-Date: Sun, 01 Jun 2025 21:08:15 +0000
-Message-ID: <409195.merged.1748812095@nixpkgs.nixlore.dev>
-In-Reply-To: <409195@nixpkgs.nixlore.dev>
-References: <409195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: Add GHC deprecation policy
+Date: Sun, 01 Jun 2025 22:03:49 +0000
+Message-ID: <409512.c2927976987@nixpkgs.nixlore.dev>
+In-Reply-To: <409512@nixpkgs.nixlore.dev>
+References: <409512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409195
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409512#issuecomment-2927976987
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a51e9eec9a08bd5e5430cffcfc027a910067bc4.
+I’ll let it sit for another day.

@@ -1,24 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Sun, 01 Jun 2025 20:20:53 +0000
-Message-ID: <379731.rc2119556986@nixpkgs.nixlore.dev>
-In-Reply-To: <379731.rc2118247417@nixpkgs.nixlore.dev>
-References: <379731@nixpkgs.nixlore.dev> <379731.rc2118247417@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 20:38:19 +0000
+Message-ID: <379731.c2927860848@nixpkgs.nixlore.dev>
+In-Reply-To: <379731@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2119556986
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2927860848
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-keyring/package.nix b/pkgs/by-name/gn/gnome-keyring/package.nix
-> @@ -71,16 +67,8 @@ stdenv.mkDerivation rec {
->      # installation directories
->      "-Dpkcs11-config=${placeholder "out"}/etc/pkcs11" # todo: this should probably be /share/p11-kit/modules
->      "-Dpkcs11-modules=${placeholder "out"}/lib/pkcs11"
-> -    # gnome-keyring doesn't build with ssh-agent by default anymore, we need to
-> -    # switch to using gcr https://github.com/NixOS/nixpkgs/issues/140824
-> -    "-Dssh-agent=true"
+Actually, I have been silly and assumed `startAgent` used `gnome-keyring` under the hood. That is not the case, as it uses openssh's native agent and is not related to `gnome-keyring` in any way.
 
-https://github.com/NixOS/nixpkgs/pull/379731/files#r2119556374
+~What this means is, the process of deprecating `gnome-keyring`'s ssh agent will be trivial and simply involve defaulting `gcr-ssh-agent.enable` to `gnome-keyring.enable`. This will essentially guarantee a smooth transition for people who aren't aware of the upstream changes.~
+
+I do want to apologize for my misleading comments on the matter, as I mixed up the two options.
+
+I will update the documentation accordingly, and ensure the sane default is set.
+
+Now my question is, what happens if one were to enable both `gcr-ssh-agent.enable` and `ssh.startAgent` at the same time? This will surely lead to conflicts and I'd like your inputs as to how we would handle this. Perhaps throw a warning?
+
+EDIT: Forget the part I added on defaulting to a config value, I forgot this was not possible.

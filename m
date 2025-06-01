@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apkinspector: 1.3.4 -> 1.3.5
-Date: Sun, 01 Jun 2025 06:39:25 +0000
-Message-ID: <412825.merged.1748759965@nixpkgs.nixlore.dev>
-In-Reply-To: <412825@nixpkgs.nixlore.dev>
-References: <412825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Date: Sun, 01 Jun 2025 06:41:59 +0000
+Message-ID: <412589.r2885223383@nixpkgs.nixlore.dev>
+In-Reply-To: <412589@nixpkgs.nixlore.dev>
+References: <412589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412825
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#pullrequestreview-2885223383
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86b21117411a1010c7ba3a8b851c75f704df1a82.
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

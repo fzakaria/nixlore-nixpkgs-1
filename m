@@ -1,15 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Sun, 01 Jun 2025 20:33:21 +0000
-Message-ID: <411663.c2927855178@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.2.23 -> 0.2.27
+Date: Sun, 01 Jun 2025 21:05:30 +0000
+Message-ID: <411822.merged.1748811930@nixpkgs.nixlore.dev>
+In-Reply-To: <411822@nixpkgs.nixlore.dev>
+References: <411822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2927855178
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411822
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've bumped the version to latest stable while this is still on hold
+Merged into master as e35f8416a53f13493dffd6783722c2e492d3e114.

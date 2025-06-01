@@ -1,19 +1,20 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add max06
-Date: Sun, 01 Jun 2025 20:46:21 +0000
-Message-ID: <413015.c2927872218@nixpkgs.nixlore.dev>
-In-Reply-To: <413015@nixpkgs.nixlore.dev>
-References: <413015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] winbox4: 4.0beta20 -> 4.0beta21
+Date: Sun, 01 Jun 2025 20:46:23 +0000
+Message-ID: <413032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2927872218
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please do an interactive rebase 
-(`git rebase -i HEAD~2`)
-and select squish for your second commit. After this you force push to rewrite the history.
+Bot-based backport to `release-25.05`, triggered by a label in #409501.
 
- You want to have as concise commits as possible :)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413032
+base-commit: 0fbefa38bbea251da5ca216ea995483f27ec9505

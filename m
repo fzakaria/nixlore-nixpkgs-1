@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
-Date: Sun, 01 Jun 2025 11:42:27 +0000
-Message-ID: <412913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfaketime: 0.9.10 -> 0.9.11
+Date: Sun, 01 Jun 2025 11:42:28 +0000
+Message-ID: <412913.patch.45ba45f79a75@nixpkgs.nixlore.dev>
+In-Reply-To: <412913@nixpkgs.nixlore.dev>
+References: <412913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913/commits/45ba45f79a75b5dcb9bedc0487346ef5edce7cae
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Things done
 
 https://github.com/wolfcw/libfaketime/releases/tag/v0.9.11
 
@@ -18,38 +18,73 @@ Drop the 3 patches, as they're included in this release.
 
 (Detail: The local clang patch also removed "-Werror" from CFLAGS,
 compared to upstream, but that seems irrelevant -- the clang build fails
-now before and after this change. But at least the patchPhase succeeds
-by removing the patch.)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+before and after this change. But at least the patchPhase succeeds by
+removing the patch.)
 ---
+ .../0001-Remove-unsupported-clang-flags.patch | 13 ----------
+ pkgs/by-name/li/libfaketime/package.nix       | 25 ++++---------------
+ 2 files changed, 5 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412913
-base-commit: 0df1e7d33ae24ea220e435d9d4f091c9c512799c
+diff --git a/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch b/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
+deleted file mode 100644
+index 7dfad4978005..000000000000
+--- a/pkgs/by-name/li/libfaketime/0001-Remove-unsupported-clang-flags.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/Makefile b/src/Makefile
+-index 2af4804..bcff809 100644
+---- a/src/Makefile
+-+++ b/src/Makefile
+-@@ -80,7 +80,7 @@ PREFIX ?= /usr/local
+- LIBDIRNAME ?= /lib/faketime
+- PLATFORM ?=$(shell uname)
+- 
+--CFLAGS += -std=gnu99 -Wall -Wextra -Werror -Wno-nonnull-compare -DFAKE_PTHREAD -DFAKE_STAT -DFAKE_UTIME -DFAKE_SLEEP -DFAKE_TIMERS -DFAKE_INTERNAL_CALLS -fPIC -DPREFIX='"'$(PREFIX)'"' -DLIBDIRNAME='"'$(LIBDIRNAME)'"' $(FAKETIME_COMPILE_CFLAGS)
+-+CFLAGS += -std=gnu99 -Wall -Wextra -DFAKE_PTHREAD -DFAKE_STAT -DFAKE_UTIME -DFAKE_SLEEP -DFAKE_TIMERS -DFAKE_INTERNAL_CALLS -fPIC -DPREFIX='"'$(PREFIX)'"' -DLIBDIRNAME='"'$(LIBDIRNAME)'"' $(FAKETIME_COMPILE_CFLAGS)
+- ifeq ($(PLATFORM),SunOS)
+- CFLAGS += -D__EXTENSIONS__ -D_XOPEN_SOURCE=600
+- endif
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+index 6feb112f8074..faa01d3ae8c3 100644
+--- a/pkgs/by-name/li/libfaketime/package.nix
++++ b/pkgs/by-name/li/libfaketime/package.nix
+@@ -9,33 +9,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfaketime";
+-  version = "0.9.10";
++  version = "0.9.11";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfcw";
+     repo = "libfaketime";
+     rev = "v${version}";
+-    sha256 = "sha256-DYRuQmIhQu0CNEboBAtHOr/NnWxoXecuPMSR/UQ/VIQ=";
++    sha256 = "sha256-a0TjHYzwbkRQyvr9Sj/DqjgLBnE1Z8kjsTQxTfGqLjE=";
+   };
+ 
+-  patches =
+-    [
+-      ./nix-store-date.patch
+-      (fetchpatch {
+-        name = "0001-libfaketime.c-wrap-timespec_get-in-TIME_UTC-macro.patch";
+-        url = "https://github.com/wolfcw/libfaketime/commit/e0e6b79568d36a8fd2b3c41f7214769221182128.patch";
+-        sha256 = "sha256-KwwP76v0DXNW73p/YBvwUOPdKMAcVdbQSKexD/uFOYo=";
+-      })
+-      (fetchpatch {
+-        name = "LFS64.patch";
+-        url = "https://github.com/wolfcw/libfaketime/commit/f32986867addc9d22b0fab29c1c927f079d44ac1.patch";
+-        hash = "sha256-fIXuxxcV9J2IcgwcwSrMo4maObkH9WYv1DC/wdtbq/g=";
+-      })
+-    ]
+-    ++ (lib.optionals stdenv.cc.isClang [
+-      # https://github.com/wolfcw/libfaketime/issues/277
+-      ./0001-Remove-unsupported-clang-flags.patch
+-    ]);
++  patches = [
++    ./nix-store-date.patch
++  ];
+ 
+   postPatch = ''
+     patchShebangs test src

@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sort: 1.0.9 -> 2.0.1
-Date: Fri, 30 May 2025 06:14:48 +0000
-Message-ID: <386083.merged.1748585688@nixpkgs.nixlore.dev>
-In-Reply-To: <386083@nixpkgs.nixlore.dev>
-References: <386083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsarctl: 4.1.0-SNAPSHOT -> 4.0.4.3
+Date: Sun, 01 Jun 2025 09:52:39 +0000
+Message-ID: <386353.merged.1748771559@nixpkgs.nixlore.dev>
+In-Reply-To: <386353@nixpkgs.nixlore.dev>
+References: <386353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386083
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386353
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c889246d375421b55e2e581ae5d924b1fc16a557.
+Merged into master as 4986d526090400a9bc7a694c239d6b93bfc1303a.

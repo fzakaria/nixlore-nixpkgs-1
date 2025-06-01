@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nidaqmx: 1.0.2 -> 1.1.0
-Date: Sun, 01 Jun 2025 21:16:36 +0000
-Message-ID: <411536.merged.1748812596@nixpkgs.nixlore.dev>
-In-Reply-To: <411536@nixpkgs.nixlore.dev>
-References: <411536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f2: 2.1.1 -> 2.1.2
+Date: Sun, 01 Jun 2025 22:48:37 +0000
+Message-ID: <411330.c2928048919@nixpkgs.nixlore.dev>
+In-Reply-To: <411330@nixpkgs.nixlore.dev>
+References: <411330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411536
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411330#issuecomment-2928048919
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25a1f383fa2b938d6b08e72b18290a708a64b409.
+Thanks!

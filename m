@@ -1,42 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] haskellPackages.gi-vte: add missing depencency on gdkpixbuf
+Subject: Re: [PATCH 0/1] paper-clip: 5.5.1 -> 5.5.2
 Date: Sun, 01 Jun 2025 09:30:55 +0000
-Message-ID: <411988.c2926896606@nixpkgs.nixlore.dev>
-In-Reply-To: <411988@nixpkgs.nixlore.dev>
-References: <411988@nixpkgs.nixlore.dev>
+Message-ID: <412036.merged.1748770255@nixpkgs.nixlore.dev>
+In-Reply-To: <412036@nixpkgs.nixlore.dev>
+References: <412036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411988#issuecomment-2926896606
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412036
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411988`
-Commit: `a8672039b8134611102f22e8ae6050e407672949`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- haskellPackages.gi-vte
-- haskellPackages.gi-vte.doc
-- haskellPackages.termonad
-- haskellPackages.termonad.doc
-- termonad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- haskellPackages.gi-vte
-- haskellPackages.gi-vte.doc
-- haskellPackages.termonad
-- haskellPackages.termonad.doc
-- termonad
+Merged into master as 8bff24f56f0bac43803106eb67f355ab970cb150.

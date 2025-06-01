@@ -2,11 +2,11 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake-checker: 0.2.5 -> 0.2.6
 Date: Sun, 01 Jun 2025 12:04:11 +0000
-Message-ID: <410399.c2927115278@nixpkgs.nixlore.dev>
+Message-ID: <410399.c2927115279@nixpkgs.nixlore.dev>
 In-Reply-To: <410399@nixpkgs.nixlore.dev>
 References: <410399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410399#issuecomment-2927115278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410399#issuecomment-2927115279
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

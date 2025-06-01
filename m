@@ -1,28 +1,19 @@
-From: "lukasaa050" <lukasaa050@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc-overlay: broken with Linux 6.15 on bcachefs systems
-Date: Sun, 01 Jun 2025 19:29:13 +0000
-Message-ID: <411910.c2927744656@nixpkgs.nixlore.dev>
-In-Reply-To: <411910@nixpkgs.nixlore.dev>
-References: <411910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
+Date: Sun, 01 Jun 2025 19:46:04 +0000
+Message-ID: <411663.c2927770358@nixpkgs.nixlore.dev>
+In-Reply-To: <411663@nixpkgs.nixlore.dev>
+References: <411663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411910#issuecomment-2927744656
-X-GitHub-Login: lukasaa050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2927770358
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bcachefs author commented here that the best way to bypass this, is to disable unicode until at least 6.16: [https://www.reddit.com/r/bcachefs/comments/1kqxc08/comment/mttj162/](https://www.reddit.com/r/bcachefs/comments/1kqxc08/comment/mttj162/)
+Please also note the bot can lag a bit behind for such fast moving package. There is a new release on a ~ weekly basis https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security and backports also need to be merged.
 
-so possibly this would work:
-```
-boot.kernelPatches = [
-      {
-        name = "bcachefs-fix-6_15";
-        patch = null;
-        extraConfig = ''
-          UNICODE n
-        '';
-      }
-    ];
-```
+> That makes sense. So, do the package that have already been added but don't meet the requirements need to be removed?
+
+`microsoft-edge` is not an exception yes, see also #412025, #408759, #408869

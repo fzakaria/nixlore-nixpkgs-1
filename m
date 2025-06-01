@@ -1,15 +1,27 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 3.1.0 -> 3.4.1
-Date: Sun, 01 Jun 2025 08:29:24 +0000
-Message-ID: <412782.c2926809414@nixpkgs.nixlore.dev>
-In-Reply-To: <412782@nixpkgs.nixlore.dev>
-References: <412782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
+Date: Sun, 01 Jun 2025 08:32:30 +0000
+Message-ID: <412746.rc2118881338@nixpkgs.nixlore.dev>
+In-Reply-To: <412746.rc2118250568@nixpkgs.nixlore.dev>
+References: <412746@nixpkgs.nixlore.dev> <412746.rc2118250568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412782#issuecomment-2926809414
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2118881338
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz They only added a test case for *this* issue. Personally, I think waiting three hours in CI to look for any errors on startup is cheap/better as end-to-end coverage compared to suddenly having to run around reverting changes to stop users' deployments breaking.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1167,6 +1167,40 @@ let
+> [...]
+> +          only when modules *don't* set the `config` or `options`
+> +          keys, all keys are interpreted as option definitions in the
+> +          `config` section. Enabling this option implicitly puts all
+> +          attributes in the `config` section.
+> +
+> +          With this option enabled, defining a non-`config` section
+> +          requires using a function:
+> +          `the-submodule = { ... }: { options = { ... }; }`.
+
+Fixed.

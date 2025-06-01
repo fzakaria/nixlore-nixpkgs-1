@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ticker: 5.0.0 -> 5.0.5
-Date: Sun, 01 Jun 2025 18:19:39 +0000
-Message-ID: <412718.merged.1748801979@nixpkgs.nixlore.dev>
-In-Reply-To: <412718@nixpkgs.nixlore.dev>
-References: <412718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add documentation for `mkOverride`
+Date: Sun, 01 Jun 2025 18:20:02 +0000
+Message-ID: <412746.rc2119395548@nixpkgs.nixlore.dev>
+In-Reply-To: <412746.patch.84c4dbc7652d@nixpkgs.nixlore.dev>
+References: <412746@nixpkgs.nixlore.dev> <412746.patch.84c4dbc7652d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412718
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412746#discussion_r2119395548
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ff2edbd1da172269d9dd58bcb482676d89b6d5b.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1377,6 +1377,41 @@ let
+> [...]
+> +    }
+> +    ```
+> +
+> +    # How it works
+> +
+> +    Values have metadata attached to them. One of these fields is a number called "priority".
+> +    When evaluating the inputs assigned to an option, the value with the highest priority wins.
+> +    (Again, remember the lower the number, the higher the priority!)
+
+```suggestion
+```
+
+Covered in earlier suggestions

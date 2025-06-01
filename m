@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.41-9782-beta -> 4.44-9807-rtm
-Date: Sun, 01 Jun 2025 12:57:47 +0000
-Message-ID: <409940.merged.1748782667@nixpkgs.nixlore.dev>
-In-Reply-To: <409940@nixpkgs.nixlore.dev>
-References: <409940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
+Date: Sun, 01 Jun 2025 13:02:36 +0000
+Message-ID: <409698.c2927199788@nixpkgs.nixlore.dev>
+In-Reply-To: <409698@nixpkgs.nixlore.dev>
+References: <409698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409940
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#issuecomment-2927199788
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0830518b6d34b7abaa3f68fbbf8a8fdba4c011.
+@GaetanLepage I was able to get the Python DuckDB module's tests to pass. Just needed a couple flags changes to reflect updated flags in the upstream CI.

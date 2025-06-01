@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: fix on darwin
-Date: Sun, 01 Jun 2025 07:40:28 +0000
-Message-ID: <411408.merged.1748763628@nixpkgs.nixlore.dev>
-In-Reply-To: <411408@nixpkgs.nixlore.dev>
-References: <411408@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matrix-appservice-discord-modules
+Date: Sun, 01 Jun 2025 08:11:31 +0000
+Message-ID: <411466.closed.1748765491@nixpkgs.nixlore.dev>
+In-Reply-To: <411466@nixpkgs.nixlore.dev>
+References: <411466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411408
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411466
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21bfb6cd3f2164d775dab02884cebc91989a9580.
+Closed.

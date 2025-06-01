@@ -1,35 +1,40 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] workflows/backport: improve testability in forks
-Date: Sun, 01 Jun 2025 10:06:33 +0000
-Message-ID: <412898.patch.ea4fd8859a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] workflows/eval: add header for packages in summary
+Date: Sun, 01 Jun 2025 10:06:34 +0000
+Message-ID: <412898.patch.06b905d4daad@nixpkgs.nixlore.dev>
 In-Reply-To: <412898@nixpkgs.nixlore.dev>
 References: <412898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412898/commits/ea4fd8859a2df84312a347634d5f05862d780fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412898/commits/06b905d4daadeffc00f880d6740f6feea1997b81
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Granting the "issues: write" permission allows creating the "port to
-stable" label, if it doesn't exist, yet. This avoids failing the
-workflow when testing in a fork without that label.
+After the stats were added with a header, the list of packages now
+appeared directly below it, without any separation.
 
-(cherry picked from commit e8906ae26c18e0ecb7c7969834adebf282e058a4)
+(cherry picked from commit 4b31cabd6cebf7d3d1ea032fa32f347371e9d59e)
 ---
- .github/workflows/backport.yml | 1 +
- 1 file changed, 1 insertion(+)
+ ci/eval/compare/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 840382d99726..69d6d701aa73 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -11,6 +11,7 @@ on:
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index f6cf1ebe7856..8b609cc8f2c4 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -173,7 +173,12 @@ runCommand "compare"
+       } >> $out/step-summary.md
+     fi
  
- permissions:
-   contents: read
-+  issues: write
-   pull-requests: write
+-    jq -r -f ${./generate-step-summary.jq} < ${changed-paths} >> $out/step-summary.md
++    {
++      echo
++      echo "# Packages"
++      echo
++      jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
++    } >> $out/step-summary.md
  
- jobs:
+     cp "$maintainersPath" "$out/maintainers.json"
+   ''

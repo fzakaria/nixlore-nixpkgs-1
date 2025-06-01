@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-stubs: 5.1.3 -> 5.2.0
-Date: Sun, 01 Jun 2025 13:33:55 +0000
-Message-ID: <412947.patch.dbd610155a96@nixpkgs.nixlore.dev>
-In-Reply-To: <412947@nixpkgs.nixlore.dev>
-References: <412947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] workflows: cancel running jobs on pull request updates
+Date: Sun, 01 Jun 2025 13:36:06 +0000
+Message-ID: <412946.c2927242549@nixpkgs.nixlore.dev>
+In-Reply-To: <412946@nixpkgs.nixlore.dev>
+References: <412946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412947/commits/dbd610155a9604e9c67978b6a241aac5230a4f06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412946#issuecomment-2927242549
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The nixpkgs manual job fails with:
 
-diff --git a/pkgs/development/python-modules/django-stubs/default.nix b/pkgs/development/python-modules/django-stubs/default.nix
-index cc36722e3867..4ea355d8d7e5 100644
---- a/pkgs/development/python-modules/django-stubs/default.nix
-+++ b/pkgs/development/python-modules/django-stubs/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-stubs";
--  version = "5.1.3";
-+  version = "5.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "django_stubs";
-     inherit version;
--    hash = "sha256-jCMLxb6+5tooK6iietFQPISgxM0vRuY9FJ520qY+Y5o=";
-+    hash = "sha256-B+JcLTy/9b5UAif/N3GcyJ8hXfqqpesDinWwG7+7JyI=";
-   };
- 
-   build-system = [ setuptools ];
+```
+error: pypy 3.9 has been removed, use pypy 3.10 instead
+```
+
+Certainly unrelated to this PR, but I wonder when that broke on 24.11.
+
+Edit: Seems to have happened before on master, too: https://github.com/NixOS/nixpkgs/pull/370527#issuecomment-2576098675
+
+Edit: Fix in #412950

@@ -1,13 +1,13 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Sun, 01 Jun 2025 21:19:42 +0000
-Message-ID: <412863.rc2119597291@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 21:19:56 +0000
+Message-ID: <412863.rc2119597461@nixpkgs.nixlore.dev>
 In-Reply-To: <412863.rc2118941503@nixpkgs.nixlore.dev>
 References: <412863@nixpkgs.nixlore.dev> <412863.rc2118941503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2119597291
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2119597461
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-A kind person on Discord helped fix it: https://github.com/NixOS/nixpkgs/pull/412863/commits/dba25c9d670d68872bb3d467984cbca1e499d69e
-
-Just had to add the patch to `fetchCargoVendor` as well, since it runs _before_ the patch phase.
+Ah, that works too. Nice!

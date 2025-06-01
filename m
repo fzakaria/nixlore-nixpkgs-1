@@ -1,94 +1,61 @@
-From: "Mateusz Galazyn" <carbolymer@gmail.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/duplicati: add parameters-file option
-Date: Sun, 01 Jun 2025 11:07:39 +0000
-Message-ID: <412906.patch.0fc73e51010d@nixpkgs.nixlore.dev>
-In-Reply-To: <412906@nixpkgs.nixlore.dev>
-References: <412906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix Flutter Android builds with Gradle 8.9+
+Date: Sun, 01 Jun 2025 11:13:21 +0000
+Message-ID: <412907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906/commits/0fc73e51010df0e889ad7a0cc8a24ab78ac11e92
-X-GitHub-Login: carbolymer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412907
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jack Michaud <jack@lomz.me>
----
- nixos/modules/services/backup/duplicati.nix | 44 ++++++++++++++++++++-
- 1 file changed, 43 insertions(+), 1 deletion(-)
+Recent versions of Gradle have broken Android builds with our Flutter package.
 
-diff --git a/nixos/modules/services/backup/duplicati.nix b/nixos/modules/services/backup/duplicati.nix
-index bb205d2ac0dd..b69510f0aecb 100644
---- a/nixos/modules/services/backup/duplicati.nix
-+++ b/nixos/modules/services/backup/duplicati.nix
-@@ -6,6 +6,12 @@
- }:
- let
-   cfg = config.services.duplicati;
-+
-+  parametersFile =
-+    if cfg.parametersFile != null then
-+      cfg.parametersFile
-+    else
-+      pkgs.writeText "duplicati-parameters" cfg.parameters;
- in
- {
-   options = {
-@@ -53,12 +59,48 @@ in
-           Run as root with special care.
-         '';
-       };
-+
-+      parameters = lib.mkOption {
-+        default = "";
-+        type = lib.types.lines;
-+        example = ''
-+          --webservice-allowedhostnames=*
-+        '';
-+        description = ''
-+          This option can be used to store some or all of the options given to the
-+          commandline client.
-+          Each line in this option should be of the format --option=value.
-+          The options in this file take precedence over the options provided
-+          through command line arguments.
-+          <link xlink:href="https://duplicati.readthedocs.io/en/latest/06-advanced-options/#parameters-file">Duplicati docs: parameters-file</link>
-+        '';
-+      };
-+
-+      parametersFile = lib.mkOption {
-+        default = null;
-+        type = lib.types.nullOr lib.types.path;
-+        description = ''
-+          This file can be used to store some or all of the options given to the
-+          commandline client.
-+          Each line in the file option should be of the format --option=value.
-+          The options in this file take precedence over the options provided
-+          through command line arguments.
-+          <link xlink:href="https://duplicati.readthedocs.io/en/latest/06-advanced-options/#parameters-file">Duplicati docs: parameters-file</link>
-+        '';
-+      };
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
-+    assertions = [
-+      {
-+        assertion = !(cfg.parametersFile != null && cfg.parameters != "");
-+        message = "cannot set both services.duplicati.parameters and services.duplicati.parametersFile at the same time";
-+      }
-+    ];
-+
-     systemd.services.duplicati = {
-       description = "Duplicati backup";
-       after = [ "network.target" ];
-@@ -67,7 +109,7 @@ in
-         {
-           User = cfg.user;
-           Group = "duplicati";
--          ExecStart = "${cfg.package}/bin/duplicati-server --webservice-interface=${cfg.interface} --webservice-port=${toString cfg.port} --server-datafolder=${cfg.dataDir}";
-+          ExecStart = "${cfg.package}/bin/duplicati-server --webservice-interface=${cfg.interface} --webservice-port=${toString cfg.port} --server-datafolder=${cfg.dataDir} --parameters-file=${parametersFile}";
-           Restart = "on-failure";
-         }
-         (lib.mkIf (cfg.dataDir == "/var/lib/duplicati") {
+- Gradle 8.9 started reading the project cache directory earlier, so our existing hack of changing it in `build.gradle.kts` stopped working
+- Gradle 8.11 fixes [KT-58223](https://youtrack.jetbrains.com/issue/KT-58223), creating a another dedicated directory in the read-only Flutter plugin project root in the process
+
+This PR solves both of these issues by introducing a `flutter_tools` patch to add Gradle command-line arguments that change these problematic paths. These are harmless on older Gradle versions.
+
+The patch is larger than I would have liked, because `flutter_tools` had no existing concept of common arguments that get applied to every Gradle command. Unfortunately, there isn't really a better way to fix this AFAIK.
+
+Also see https://github.com/flutter/flutter/issues/169824.
+
+Resolves #395096.
+
+CC @NixOS/flutter
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412907
+base-commit: 10e2cb73c9bcf28fab1b2144dc56dceea718652a

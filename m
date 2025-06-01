@@ -1,113 +1,97 @@
 From: "DaniD3v" <sch220233@spengergasse.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] sddm: package the bundled themes
-Date: Sun, 01 Jun 2025 10:45:40 +0000
-Message-ID: <412905.patch.57a472466220@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] nixos/sddm: theme => themePackage
+Date: Sun, 01 Jun 2025 10:45:41 +0000
+Message-ID: <412905.patch.b68ceb4e79cb@nixpkgs.nixlore.dev>
 In-Reply-To: <412905@nixpkgs.nixlore.dev>
 References: <412905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/57a472466220b90253211e41356fa788f269b374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/b68ceb4e79cb37d43ce7b0b923da35bfff31b487
 X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`themePackage` needs a package, so sddm's own themes are exposed as
-`sddm.themes.<name>`, built with buildSddmThemePackage.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
+`themePackage` points sddm's ThemeDir at the theme package and adds its
+`sddmBuildInputs` to the greeter, so the theme no longer has to be in
+`environment.systemPackages` or `extraPackages`.
 ---
- .../display-managers/sddm/default.nix         |  2 +-
- .../display-managers/sddm/unwrapped.nix       | 59 ++++++++++++++++++-
- 2 files changed, 59 insertions(+), 2 deletions(-)
+ .../services/display-managers/sddm.nix        | 27 ++++++++++++++++---
+ .../wh/where-is-my-sddm-theme/package.nix     | 10 +++----
+ 2 files changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-index c36e7ee6325c..d32803fe471e 100644
---- a/pkgs/applications/display-managers/sddm/default.nix
-+++ b/pkgs/applications/display-managers/sddm/default.nix
-@@ -18,7 +18,7 @@ runCommand "sddm-wrapped"
+diff --git a/nixos/modules/services/display-managers/sddm.nix b/nixos/modules/services/display-managers/sddm.nix
+index 11a1089b4598..4e199ec62750 100644
+--- a/nixos/modules/services/display-managers/sddm.nix
++++ b/nixos/modules/services/display-managers/sddm.nix
+@@ -12,7 +12,10 @@ let
+   cfg = config.services.displayManager.sddm;
+   xEnv = config.systemd.services.display-manager.environment;
  
-     passthru = {
-       unwrapped = sddm-unwrapped;
--      inherit (sddm-unwrapped.passthru) tests;
-+      inherit (sddm-unwrapped.passthru) tests themes;
+-  sddm = cfg.package.override (old: {
++  sddmWithThemeDeps =
++    if cfg.themePackage == null then cfg.package else cfg.themePackage.sddmPackageWith cfg.package;
++
++  sddm = sddmWithThemeDeps.override (old: {
+     extraPackages =
+       old.extraPackages or [ ]
+       ++ lib.optionals cfg.wayland.enable [ pkgs.qt6.qtwayland ]
+@@ -72,10 +75,20 @@ let
      };
  
-     meta = sddm-unwrapped.meta;
-diff --git a/pkgs/applications/display-managers/sddm/unwrapped.nix b/pkgs/applications/display-managers/sddm/unwrapped.nix
-index 9c855d4745b1..3a80616ab930 100644
---- a/pkgs/applications/display-managers/sddm/unwrapped.nix
-+++ b/pkgs/applications/display-managers/sddm/unwrapped.nix
-@@ -17,6 +17,7 @@
-   xkeyboard-config,
-   nixosTests,
-   docutils,
-+  buildSddmThemePackage,
- }:
- let
-   isQt6 = lib.versions.major qtbase.version == "6";
-@@ -119,7 +120,63 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
+     Theme = {
+-      Current = cfg.theme;
+-      ThemeDir = "/run/current-system/sw/share/sddm/themes";
+       FacesDir = "/run/current-system/sw/share/sddm/faces";
+     }
++    // (
++      if cfg.themePackage == null then
++        {
++          Current = cfg.theme;
++          ThemeDir = "/run/current-system/sw/share/sddm/themes";
++        }
++      else
++        {
++          Current = ".";
++          ThemeDir = cfg.themePackage.sddmThemeDir;
++        }
++    )
+     // optionalAttrs (cfg.theme == "breeze") {
+       CursorTheme = "breeze_cursors";
+       CursorSize = 24;
+@@ -264,6 +277,14 @@ in
+         '';
+       };
  
--  passthru.tests = { inherit (nixosTests) sddm; };
-+  passthru = {
-+    tests = { inherit (nixosTests) sddm; };
++      themePackage = mkOption {
++        type = types.nullOr types.package;
++        default = null;
 +
-+    themes =
-+      let
-+        mkTheme =
-+          {
-+            name,
-+            src,
-+            license,
-+          }:
-+          buildSddmThemePackage {
-+            pname = "sddm-theme-${name}";
-+            inherit (finalAttrs) version;
-+
-+            inherit src;
-+            configPath = "theme.conf";
-+
-+            # Without a QtVersion, sddm starts the Qt5 greeter for these themes
-+            postPatch = ''
-+              sed -i '/^\[SddmGreeterTheme\]/a QtVersion=${lib.versions.major qtbase.version}' metadata.desktop
-+            '';
-+
-+            meta = {
-+              description = "${name} theme for SDDM";
-+              inherit (finalAttrs.meta) homepage maintainers;
-+              inherit license;
-+            };
-+          };
-+      in
-+      {
-+        elarun = mkTheme {
-+          name = "elarun";
-+          src = "${finalAttrs.finalPackage}/share/sddm/themes/elarun";
-+          license = lib.licenses.gpl2Plus;
-+        };
-+        maldives = mkTheme {
-+          name = "maldives";
-+          src = "${finalAttrs.finalPackage}/share/sddm/themes/maldives";
-+          license = lib.licenses.cc-by-sa-30;
-+        };
-+        maya = mkTheme {
-+          name = "maya";
-+          src = "${finalAttrs.finalPackage}/share/sddm/themes/maya";
-+          license = with lib.licenses; [
-+            mit
-+            cc-by-40
-+            asl20
-+          ];
-+        };
-+        maui = mkTheme {
-+          name = "maui";
-+          src = "${finalAttrs.src}/src/greeter/theme";
-+          license = lib.licenses.cc-by-sa-30;
-+        };
++        example = lib.literalExpression "pkgs.sddm-astronaut";
++        description = "The sddm theme package to use.";
 +      };
-+  };
++
+       extraPackages = mkOption {
+         type = types.listOf types.package;
+         default = [ ];
+diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+index 16b71ede55c6..a9c1feb942aa 100644
+--- a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
++++ b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+@@ -7,12 +7,10 @@
+   /*
+     An example of how you can override the background on the NixOS logo
  
-   meta = {
-     description = "QML based X11 display manager";
+-      environment.systemPackages = [
+-        (pkgs.where-is-my-sddm-theme.withConfig {
+-          background = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+-          backgroundMode = "none";
+-        })
+-      ];
++      services.displayManager.sddm.themePackage = pkgs.where-is-my-sddm-theme.withConfig {
++        background = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
++        backgroundMode = "none";
++      };
+   */
+ 
+   # deprecated in favor of `.withConfig`

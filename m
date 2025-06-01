@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-local: 0.22.0 -> 0.23.0
-Date: Sun, 01 Jun 2025 13:46:18 +0000
-Message-ID: <412501.merged.1748785578@nixpkgs.nixlore.dev>
-In-Reply-To: <412501@nixpkgs.nixlore.dev>
-References: <412501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rcu: 2025.001s -> 4.0.24
+Date: Sun, 01 Jun 2025 13:47:03 +0000
+Message-ID: <412379.c2927253057@nixpkgs.nixlore.dev>
+In-Reply-To: <412379@nixpkgs.nixlore.dev>
+References: <412379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412501
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412379#issuecomment-2927253057
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48629c8a1e7a90e60435b76cc14074c18544b1a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412379`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rcu
+
+---
+
+Launches fine.

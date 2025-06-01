@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metacubexd: 1.186.1 -> 1.187.1
-Date: Sun, 01 Jun 2025 11:13:58 +0000
-Message-ID: <408625.merged.1748776438@nixpkgs.nixlore.dev>
-In-Reply-To: <408625@nixpkgs.nixlore.dev>
-References: <408625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfis: 0.10.2 -> 0.11.0
+Date: Sun, 01 Jun 2025 11:16:48 +0000
+Message-ID: <408661.merged.1748776608@nixpkgs.nixlore.dev>
+In-Reply-To: <408661@nixpkgs.nixlore.dev>
+References: <408661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408661
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d919641a05fb405ea89b8aa1e50341d897c854da.
+Merged into master as bb530183b1226cf670d97d9f8b97943cb8d41aa7.

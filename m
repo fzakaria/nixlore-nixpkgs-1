@@ -1,49 +1,104 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] nixos/stalwart-mail: fix incorrect config for webadmin and spam-filter
-Date: Sun, 01 Jun 2025 16:26:45 +0000
-Message-ID: <412974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stalwart-mail: fix incorrect config for webadmin and spam-filter
+Date: Sun, 01 Jun 2025 16:26:46 +0000
+Message-ID: <412974.patch.148a48268786@nixpkgs.nixlore.dev>
+In-Reply-To: <412974@nixpkgs.nixlore.dev>
+References: <412974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412974/commits/148a482687863172b214b96aab3892b30134cb34
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to release-25.05:
-- #412054
+Stalwart 0.11.0 changed the `config.resource.spam-filter` and
+`config.resource.webadmin` keys to be `spam-filter.resource` and
+`webadmin.resource` respectively. The NixOS has been updated
+accordingly, but unfortunately it has mistakenly used
+`config.spam-filter.resource` and `config.webadmin.resource`, which are
+incorrect and do not do anything.
 
-## Things done
+This commit changes the default configuration to use the correct keys.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Note that due to infinite recursion, the `optionalAttrs` has been
+replaced with `mkIf`.
 
+Additionally, some tests were added to catch this regression in the
+future.
+
+Fixes #411351
+
+(cherry picked from commit b7ab1fa981ffbc2adbc63de403c2b49368ca8c6b)
 ---
+ nixos/modules/services/mail/stalwart-mail.nix | 26 ++++++++-----------
+ nixos/tests/stalwart-mail.nix                 |  9 +++++++
+ 2 files changed, 20 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412974
-base-commit: e1e94e073686636be8c4d6365d7e62b5a482b24f
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 42198573ec09..6622a2dcd114 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -107,21 +107,17 @@ in
+       resolver.public-suffix = lib.mkDefault [
+         "file://${pkgs.publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
+       ];
+-      config = {
+-        spam-filter.resource = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
+-        webadmin =
+-          let
+-            hasHttpListener = builtins.any (listener: listener.protocol == "http") (
+-              lib.attrValues cfg.settings.server.listener
+-            );
+-          in
+-          {
+-            path = "/var/cache/stalwart-mail";
+-          }
+-          // lib.optionalAttrs ((builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener) {
+-            resource = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
+-          };
+-      };
++      spam-filter.resource = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
++      webadmin =
++        let
++          hasHttpListener = builtins.any (listener: listener.protocol == "http") (
++            lib.attrValues (cfg.settings.server.listener or { })
++          );
++        in
++        {
++          path = "/var/cache/stalwart-mail";
++          resource = lib.mkIf (hasHttpListener) (lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip");
++        };
+     };
+ 
+     # This service stores a potentially large amount of data.
+diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
+index 38b47cb88f90..4d02bc0f9332 100644
+--- a/nixos/tests/stalwart-mail.nix
++++ b/nixos/tests/stalwart-mail.nix
+@@ -43,6 +43,11 @@ import ./make-test-python.nix (
+                 bind = [ "[::]:143" ];
+                 protocol = "imap";
+               };
++
++              "http" = {
++                bind = [ "[::]:80" ];
++                protocol = "http";
++              };
+             };
+ 
+             session.auth.mechanisms = "[plain]";
+@@ -115,9 +120,13 @@ import ./make-test-python.nix (
+         main.wait_for_unit("stalwart-mail.service")
+         main.wait_for_open_port(587)
+         main.wait_for_open_port(143)
++        main.wait_for_open_port(80)
+ 
+         main.succeed("test-smtp-submission")
+         main.succeed("test-imap-read")
++
++        main.succeed("test -d /var/cache/stalwart-mail/STALWART_WEBADMIN")
++        main.succeed("curl --fail http://localhost")
+       '';
+ 
+     meta = {

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapper: 4.11.4 -> 4.12.1
-Date: Sun, 01 Jun 2025 12:50:29 +0000
-Message-ID: <408395.merged.1748782229@nixpkgs.nixlore.dev>
-In-Reply-To: <408395@nixpkgs.nixlore.dev>
-References: <408395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsnet: init at 0.8.1, nixos/dsnet: init
+Date: Sun, 01 Jun 2025 17:43:07 +0000
+Message-ID: <408421.c2927607462@nixpkgs.nixlore.dev>
+In-Reply-To: <408421@nixpkgs.nixlore.dev>
+References: <408421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408395
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408421#issuecomment-2927607462
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8225e3ba3ed7b1f9896dc3fd1eee7364ea4965f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/first-module-package-pr-dsnet/65075/1

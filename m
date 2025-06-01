@@ -1,17 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Unable to initialise group call
-Date: Sun, 01 Jun 2025 19:13:57 +0000
-Message-ID: <412646.c2927730261@nixpkgs.nixlore.dev>
-In-Reply-To: <412646@nixpkgs.nixlore.dev>
-References: <412646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: re-init at 7.4.3684.43
+Date: Sun, 01 Jun 2025 19:14:02 +0000
+Message-ID: <412571.c2927730305@nixpkgs.nixlore.dev>
+In-Reply-To: <412571@nixpkgs.nixlore.dev>
+References: <412571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412646#issuecomment-2927730261
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412571#issuecomment-2927730305
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `signal-desktop-bin` doesn't seem to be able to load my data.
+> @wineee @marcusramberg Could you please also handle the backport to 24.11 since it still has security support for about 1 month?
 
-That's weird, it's currently at a newer version so it should load fine. Could you try backing up your data and check if the problem still occurs when starting fresh?
+Based on what's shown at https://search.nixos.org/packages, it appears NixOS 24.11 has been deprecated

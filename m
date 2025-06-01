@@ -1,17 +1,33 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: 24.11 -> 25.02.5
-Date: Sat, 31 May 2025 15:33:47 +0000
-Message-ID: <392737.c2925335353@nixpkgs.nixlore.dev>
-In-Reply-To: <392737@nixpkgs.nixlore.dev>
-References: <392737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.AppSqitch: 1.5.0 -> 1.5.1
+Date: Sun, 01 Jun 2025 08:43:18 +0000
+Message-ID: <392732.c2926831485@nixpkgs.nixlore.dev>
+In-Reply-To: <392732@nixpkgs.nixlore.dev>
+References: <392732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392737#issuecomment-2925335353
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392732#issuecomment-2926831485
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created an update script for the Redmine package. It's not hooked up anywhere yet, but at least it gives an idea of the general steps. Would be nice to have that for anki as well. https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/re/redmine/update.sh
+## `nixpkgs-review` result
 
-Edit: Not needed to do that here. A follow-up PR is fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392732`
+Commit: `6fe1ce0392156a0ff87bd7160f86d7b17d04b263`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- perl538Packages.AppSqitch
+- perl538Packages.AppSqitch.devdoc
+- perl540Packages.AppSqitch
+- perl540Packages.AppSqitch.devdoc
+- sqitchMysql
+- sqitchPg
+- sqitchSqlite

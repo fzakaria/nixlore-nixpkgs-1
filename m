@@ -1,20 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] proksi: 0.5.3-unstable-2025-05-12 -> 0.5.3-unstable-2025-05-19
-Date: Sun, 01 Jun 2025 01:50:48 +0000
-Message-ID: <412804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proksi: 0.5.3-unstable-2025-05-12 -> 0.5.3-unstable-2025-05-19
+Date: Sun, 01 Jun 2025 01:50:49 +0000
+Message-ID: <412804.patch.ab458dba3a88@nixpkgs.nixlore.dev>
+In-Reply-To: <412804@nixpkgs.nixlore.dev>
+References: <412804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412804/commits/ab458dba3a88c47617aed0072ac30e36a08ac434
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410171.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 78fb1e343ea78651f01025f6088ddf83ac6e995a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412804
-base-commit: aa4344b852ae11279a113c863616bfeecf80bf08
+ pkgs/by-name/pr/proksi/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proksi/package.nix b/pkgs/by-name/pr/proksi/package.nix
+index 5b4b9ad89364..15e9af128929 100644
+--- a/pkgs/by-name/pr/proksi/package.nix
++++ b/pkgs/by-name/pr/proksi/package.nix
+@@ -13,13 +13,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "proksi";
+-  version = "0.5.3-unstable-2025-05-12";
++  version = "0.5.3-unstable-2025-05-19";
+ 
+   src = fetchFromGitHub {
+     owner = "luizfonseca";
+     repo = "proksi";
+-    rev = "da697ae58c515759b710b93ea1d2065a6ae07443";
+-    hash = "sha256-maoiQc8s+gGC/xqyii/KsYZmF9li8VjyizBqlGq7H0c=";
++    rev = "4e31e5223dd4a8e3b955fbfa6c895c94c834e5aa";
++    hash = "sha256-7NeRU+VJf2HvT7PRmryhE8u56/PoKvKtGGuZTCujGNQ=";
+   };
+ 
+   postPatch = ''
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Mmq68jk4EK3J8wnnqznAgcggoFv0iSStlnUwmumRFmQ=";
++  cargoHash = "sha256-jypYyXN9caTax+11shkJJfEEPtoq4RILWjffm/3ymzE=";
+ 
+   nativeBuildInputs = [
+     pkg-config

@@ -1,32 +1,20 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcs50: remove dangling symlink
-Date: Sun, 01 Jun 2025 20:23:22 +0000
-Message-ID: <413021.patch.73440ada91cf@nixpkgs.nixlore.dev>
-In-Reply-To: <413021@nixpkgs.nixlore.dev>
-References: <413021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] garnet: 1.0.65 -> 1.0.69
+Date: Sun, 01 Jun 2025 20:25:32 +0000
+Message-ID: <413022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413021/commits/73440ada91cf991a0777acb103b49ae02d9621de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413022
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 381e571376148819cacccd25765c128017d81419)
----
- pkgs/by-name/li/libcs50/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #412034.
 
-diff --git a/pkgs/by-name/li/libcs50/package.nix b/pkgs/by-name/li/libcs50/package.nix
-index becca7221ef6..9c02ac605816 100644
---- a/pkgs/by-name/li/libcs50/package.nix
-+++ b/pkgs/by-name/li/libcs50/package.nix
-@@ -20,7 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir $out
-     cp -R build/lib $out/lib
-     cp -R build/include $out/include
--    ln -sf $out/lib/libcs50.so.11.0.3 $out/lib/libcs50.so.11
-     runHook postInstall
-   '';
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413022
+base-commit: 3a920bab03c07966c5e8c99d46af6ac9b0144a4b

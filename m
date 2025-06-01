@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-05-30
-Date: Sun, 01 Jun 2025 15:15:14 +0000
-Message-ID: <412425.c2927409251@nixpkgs.nixlore.dev>
-In-Reply-To: <412425@nixpkgs.nixlore.dev>
-References: <412425@nixpkgs.nixlore.dev>
+Subject: Re: libplacebo: fails to compile shader on vulkan
+Date: Sun, 01 Jun 2025 15:25:23 +0000
+Message-ID: <412382.c2927418381@nixpkgs.nixlore.dev>
+In-Reply-To: <412382@nixpkgs.nixlore.dev>
+References: <412382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412425#issuecomment-2927409251
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2927418381
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to build it locally on the first try.  x86_64-linux
-```
-/nix/store/596b6bg1nxyqpnaw5sy1ahglkn7c34q8-python3.13-aiohttp-3.11.18
-```
+is there any issue created upstream on libplacebo informing this? seeing that we have the specific commit identified and couple workarounds

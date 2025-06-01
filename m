@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
-Date: Sun, 01 Jun 2025 12:24:12 +0000
-Message-ID: <412913.r2885557545@nixpkgs.nixlore.dev>
-In-Reply-To: <412913@nixpkgs.nixlore.dev>
-References: <412913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Sun, 01 Jun 2025 12:27:24 +0000
+Message-ID: <412643.merged.1748780844@nixpkgs.nixlore.dev>
+In-Reply-To: <412643@nixpkgs.nixlore.dev>
+References: <412643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#pullrequestreview-2885557545
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412643
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the clang patch. However, building with clang fails (before and after this change).
+Merged into release-25.05 as 901651f7ab34e49926896045f029b52576367bb0.

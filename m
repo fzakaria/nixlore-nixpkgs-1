@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safecloset: 1.3.2 -> 1.4.0
-Date: Sun, 01 Jun 2025 13:55:27 +0000
-Message-ID: <412609.merged.1748786127@nixpkgs.nixlore.dev>
-In-Reply-To: <412609@nixpkgs.nixlore.dev>
-References: <412609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.uv-nvim: init at 2025-05-31
+Date: Sun, 01 Jun 2025 13:55:30 +0000
+Message-ID: <412945.rc2119169022@nixpkgs.nixlore.dev>
+In-Reply-To: <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
+References: <412945@nixpkgs.nixlore.dev> <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412609
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412945#discussion_r2119169022
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7feaeee6f6b0ecad6d3fa0fb61d71dce678604b0.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3528,6 +3528,12 @@ in
+>      postPatch = "cd editor-support/vim";
+>    };
+>  
+> +  uv-vim = super.uv-nim.overrideAttrs{
+
+```suggestion
+  uv-vim = super.uv-vim.overrideAttrs{
+```

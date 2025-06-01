@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semantic-release: 24.2.4 -> 24.2.5
-Date: Sun, 01 Jun 2025 16:18:20 +0000
-Message-ID: <411309.merged.1748794700@nixpkgs.nixlore.dev>
-In-Reply-To: <411309@nixpkgs.nixlore.dev>
-References: <411309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc902Binary: init at 9.0.2
+Date: Sun, 01 Jun 2025 16:52:50 +0000
+Message-ID: <411397.c2927527340@nixpkgs.nixlore.dev>
+In-Reply-To: <411397@nixpkgs.nixlore.dev>
+References: <411397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411397#issuecomment-2927527340
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 160fb89ff39a7f9debac0cfdf58d44695d536cac.
+Should we backport this, too? I just tried to build #411716, but that fails for darwin when bootstrapping (GHC 9.0.2). So I guess this would be fixed by this?

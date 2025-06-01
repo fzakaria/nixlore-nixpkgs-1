@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] homebridge: init at 1.11.0; homebridge-config-ui-x: init at 5.1.0; nixos/homebridge: init
-Date: Thu, 29 May 2025 19:13:38 +0000
-Message-ID: <262427.rc2114588086@nixpkgs.nixlore.dev>
-In-Reply-To: <262427.patch.d8fb994c9774@nixpkgs.nixlore.dev>
-References: <262427@nixpkgs.nixlore.dev> <262427.patch.d8fb994c9774@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 09:11:15 +0000
+Message-ID: <262427.rc2118920151@nixpkgs.nixlore.dev>
+In-Reply-To: <262427.rc2114588086@nixpkgs.nixlore.dev>
+References: <262427@nixpkgs.nixlore.dev> <262427.rc2114588086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#discussion_r2114588086
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#discussion_r2118920151
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-use mkEnableOption, you can override the description if you wish.
+@JohnRTitor thanks for the additional review. @fmoda3 can you fix these?

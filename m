@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.1.0_=E2=86=92_3.3.0?=
-Date: Sat, 31 May 2025 23:18:55 +0000
-Message-ID: <400517.c2925950075@nixpkgs.nixlore.dev>
-In-Reply-To: <400517@nixpkgs.nixlore.dev>
-References: <400517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.4.4 -> 8.4.5, mysql-shell-innovation: 9.2.0 -> 9.3.0
+Date: Sun, 01 Jun 2025 09:54:08 +0000
+Message-ID: <400229.c2926921638@nixpkgs.nixlore.dev>
+In-Reply-To: <400229@nixpkgs.nixlore.dev>
+References: <400229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400517#issuecomment-2925950075
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229#issuecomment-2926921638
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a PR for 3.4.1 which has a backport of the fix for the reported issue: https://github.com/NixOS/nixpkgs/pull/412782
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5530

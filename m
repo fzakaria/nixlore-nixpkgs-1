@@ -1,104 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spsdk-mcu-link: 0.6.0 -> 0.6.4
-Date: Sun, 01 Jun 2025 08:45:54 +0000
-Message-ID: <412821.c2926833939@nixpkgs.nixlore.dev>
-In-Reply-To: <412821@nixpkgs.nixlore.dev>
-References: <412821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtklock-virtkb-module: init at 0-unstable-2025-02-27
+Date: Sun, 01 Jun 2025 08:47:00 +0000
+Message-ID: <412870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412821#issuecomment-2926833939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412870
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tested
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 412821 --package python3Packages.spsdk-mcu-link.tests`
-Commit: `bec98930c2482a47df52f9e190a8159aa9fb65c6`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python3Packages.spsdk-mcu-link.tests.pytest
-- python3Packages.spsdk-mcu-link.tests.pytest.dist (python3Packages.spsdk-mcu-link.tests.pytest.dist.dist)
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python3Packages.spsdk-mcu-link.tests.pytest
-- python3Packages.spsdk-mcu-link.tests.pytest.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python3Packages.spsdk-mcu-link.tests.pytest
-- python3Packages.spsdk-mcu-link.tests.pytest.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python3Packages.spsdk-mcu-link.tests.pytest
-- python3Packages.spsdk-mcu-link.tests.pytest.dist (python3Packages.spsdk-mcu-link.tests.pytest.dist.dist)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python3Packages.spsdk-mcu-link.tests.pytest
-<pre>    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/nix/store/r2a98prxsjfpp44q04jxny2v1hafmmy4-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/__init__.py", line 29, in <module>
-    from .probe import DebugProbeMCULink  # noqa: E402
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/r2a98prxsjfpp44q04jxny2v1hafmmy4-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/probe.py", line 22, in <module>
-    from .dapper import DapperFactory, Interface, WebixDapper
-  File "/nix/store/r2a98prxsjfpp44q04jxny2v1hafmmy4-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/__init__.py", line 23, in <module>
-    from .webix_dapper import DapperFactory, DapperProbeInfo, WebixDapper
-  File "/nix/store/r2a98prxsjfpp44q04jxny2v1hafmmy4-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/webix_dapper.py", line 23, in <module>
-    from .webix_dapper_wasm import WebixDapperWasm
-  File "/nix/store/r2a98prxsjfpp44q04jxny2v1hafmmy4-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/webix_dapper_wasm.py", line 17, in <module>
-    import wasmtime
-ModuleNotFoundError: No module named 'wasmtime'</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-darwin`
-
-python3Packages.spsdk-mcu-link.tests.pytest
-<pre>    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/nix/store/00ij6sakkp17ja5dks5vhsv547fld5fd-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/__init__.py", line 29, in <module>
-    from .probe import DebugProbeMCULink  # noqa: E402
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/00ij6sakkp17ja5dks5vhsv547fld5fd-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/probe.py", line 22, in <module>
-    from .dapper import DapperFactory, Interface, WebixDapper
-  File "/nix/store/00ij6sakkp17ja5dks5vhsv547fld5fd-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/__init__.py", line 23, in <module>
-    from .webix_dapper import DapperFactory, DapperProbeInfo, WebixDapper
-  File "/nix/store/00ij6sakkp17ja5dks5vhsv547fld5fd-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/webix_dapper.py", line 23, in <module>
-    from .webix_dapper_wasm import WebixDapperWasm
-  File "/nix/store/00ij6sakkp17ja5dks5vhsv547fld5fd-python3.12-spsdk-mcu-link-0.6.4/lib/python3.12/site-packages/spsdk_mcu_link/dapper/webix_dapper_wasm.py", line 17, in <module>
-    import wasmtime
-ModuleNotFoundError: No module named 'wasmtime'</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/412870
+base-commit: b50a07db777cbb130d4e8918e5a931bb63b47fcd

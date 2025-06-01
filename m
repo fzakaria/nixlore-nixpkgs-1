@@ -1,15 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [Backport release-25.05] python3Packages.cirq: 1.4.1-unstable-2024-09-21 -> 1.5.0
-Date: Sun, 01 Jun 2025 18:06:06 +0000
-Message-ID: <409974.c2927637532@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jun 2025 18:07:06 +0000
+Message-ID: <409974.c2927639542@nixpkgs.nixlore.dev>
 In-Reply-To: <409974@nixpkgs.nixlore.dev>
 References: <409974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974#issuecomment-2927637532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409974#issuecomment-2927639542
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in #412990
+Canceling the backport for now.

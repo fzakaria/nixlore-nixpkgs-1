@@ -1,58 +1,62 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Akshay Mankar" <itsakshaymankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] haskell.packages.ghc9102.servant-client: fix for text >= 2.1.2
-Date: Sun, 01 Jun 2025 21:38:35 +0000
-Message-ID: <413046.patch.4081597cf1cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] haskellPackages.amazonka-s3-streaming: Use source from hackage
+Date: Sun, 01 Jun 2025 21:38:36 +0000
+Message-ID: <413046.patch.0e051017d42a@nixpkgs.nixlore.dev>
 In-Reply-To: <413046@nixpkgs.nixlore.dev>
 References: <413046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046/commits/4081597cf1cda5654a1dd7203bd397fc7bc7479d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046/commits/0e051017d42a2880b38a3c1324a7c82aa3f30dfc
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue presents itself in README.lhs which normally is a symlink to
-README.md. Upstream has a patch fixing the issue, but we need to
-additionally deal with the fact that the Hackage tarball doesn't
-preserve the symlink, of course.
+This package is not part of the amazonka repository.
+
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- .../haskell-modules/configuration-common.nix  | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 ++-
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
+ 3 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d2adf2e7b9a2..3ff89fc9de8d 100644
+index 3ff89fc9de8d..199aa72e380a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1518,6 +1518,31 @@ with haskellLib;
-     })
-   ] super.servant-routes;
+@@ -3209,7 +3209,8 @@ with haskellLib;
+         src = amazonkaSrc + "/${dir}";
+       })
+         drv;
+-    isAmazonkaService = name: lib.hasPrefix "amazonka-" name && name != "amazonka-test";
++    isAmazonkaService =
++      name: lib.hasPrefix "amazonka-" name && name != "amazonka-test" && name != "amazonka-s3-streaming";
+     amazonkaServices = lib.filter isAmazonkaService (lib.attrNames super);
+     amazonkaServiceOverrides = (
+       lib.genAttrs amazonkaServices (
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e4350c763748..2e10f245f4b8 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -160,7 +160,6 @@ broken-packages:
+   - amazonka-iam-policy # failure in job https://hydra.nixos.org/build/233233098 at 2023-09-02
+   - amazonka-mtl # failure in job https://hydra.nixos.org/build/295091544 at 2025-04-22
+   - amazonka-s3-encryption # failure in job https://hydra.nixos.org/build/295091601 at 2025-04-22
+-  - amazonka-s3-streaming # failure in job https://hydra.nixos.org/build/295091587 at 2025-04-22
+   - AMI # failure in job https://hydra.nixos.org/build/233232505 at 2023-09-02
+   - amqp-conduit # failure in job https://hydra.nixos.org/build/233228080 at 2023-09-02
+   - amqp-streamly # failure in job https://hydra.nixos.org/build/295091669 at 2025-04-22
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3cbccd7b215a..f50a82e19eb9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -72200,8 +72200,6 @@ self: {
+       ];
+       description = "Provides conduits to upload data to S3 using the Multipart API";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
  
-+  # Fix test suite with text >= 2.1.2
-+  servant-client =
-+    appendPatches
-+      [
-+        (pkgs.fetchpatch {
-+          name = "servant-client-text-2.1.2.patch";
-+          url = "https://github.com/haskell-servant/servant/commit/9cda0cfb356a01ad402ee949e0b0d5c0494eace2.patch";
-+          sha256 = "19vpn7h108wra9b84r642zxg0mii66rq4vjbqhi7ackkdb0mx9yn";
-+          relative = "servant-client";
-+          # patch to servant-client.cabal doesn't apply on 0.20.2
-+          includes = [ "README.md" ];
-+        })
-+      ]
-+      (
-+        overrideCabal (drv: {
-+          postPatch =
-+            super.postPatch or ""
-+            + ''
-+              # Restore the symlink (to the file we patch) which becomes a regular file
-+              # in the hackage tarball
-+              ln -sf README.md README.lhs
-+            '';
-+        }) super.servant-client
-+      );
-+
-   # it wants to build a statically linked binary by default
-   hledger-flow = overrideCabal (drv: {
-     postPatch =

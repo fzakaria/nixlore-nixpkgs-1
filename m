@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k9s: 0.50.5 -> 0.50.6
-Date: Sat, 31 May 2025 21:46:30 +0000
-Message-ID: <408543.merged.1748727990@nixpkgs.nixlore.dev>
-In-Reply-To: <408543@nixpkgs.nixlore.dev>
-References: <408543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stash: fix mutableSettings logic
+Date: Sun, 01 Jun 2025 00:39:51 +0000
+Message-ID: <408198.c2926137658@nixpkgs.nixlore.dev>
+In-Reply-To: <408198@nixpkgs.nixlore.dev>
+References: <408198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408543
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408198#issuecomment-2926137658
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f680c938e74df308e5c957791613b7d20b90578b.
+This stash module surprises me, it is way too over complicated with settings that should've been a `default = lib.mkDefault {...};`, and I'm surprised this bug passed through a half year long review. Thanks for the fix

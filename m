@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gencfsm: fix build error
-Date: Sun, 01 Jun 2025 14:20:51 +0000
-Message-ID: <412890.merged.1748787651@nixpkgs.nixlore.dev>
-In-Reply-To: <412890@nixpkgs.nixlore.dev>
-References: <412890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
+Date: Sun, 01 Jun 2025 14:20:55 +0000
+Message-ID: <412880.c2927300129@nixpkgs.nixlore.dev>
+In-Reply-To: <412880@nixpkgs.nixlore.dev>
+References: <412880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412890
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#issuecomment-2927300129
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 17234cf7d6a8560ba8a05f6945fa1ff3bd2dcbea.
+Ok, I could run it and it printed some valid error messages.

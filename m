@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.20.0 -> 0.21.0
-Date: Sun, 01 Jun 2025 02:00:39 +0000
-Message-ID: <412751.r2884943459@nixpkgs.nixlore.dev>
-In-Reply-To: <412751@nixpkgs.nixlore.dev>
-References: <412751@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-resolved Detected conflict on hostname
+Date: Sun, 01 Jun 2025 02:05:38 +0000
+Message-ID: <412777.c2926278050@nixpkgs.nixlore.dev>
+In-Reply-To: <412777@nixpkgs.nixlore.dev>
+References: <412777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412751#pullrequestreview-2884943459
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2926278050
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Sounds like misconfig, not a bug. Do you have [multiple mDNS resolvers running](https://wiki.archlinux.org/title/Avahi#Installation)? If so, fix that.

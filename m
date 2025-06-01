@@ -1,85 +1,73 @@
-From: "TornaxO7" <tornax@proton.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Sun, 01 Jun 2025 09:05:44 +0000
-Message-ID: <412880.patch.7895713afdbb@nixpkgs.nixlore.dev>
-In-Reply-To: <412880@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonInterpreters.pypy310_prebuilt: set `mainProgram`
+Date: Sun, 01 Jun 2025 09:07:06 +0000
+Message-ID: <412881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880/commits/7895713afdbbe23095e59ea4f5dbacd1c6c7d36b
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412881
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Summer Tea <79724236+acuteaangle@users.noreply.github.com>
+Without the change the eval fails as:
 
-Co-authored-by: Felix Bargfeldt <41747605+Defelo@users.noreply.github.com>
+    $ nix build --no-link -f. pythonInterpreters.pypy310_prebuilt.tests.test-packageOverrides
+    error:
+       … in the condition of the assert statement
+         at pkgs/development/interpreters/python/tests.nix:212:11:
+          211|           in
+          212|           assert myPython.pkgs.foobar == myPython.pkgs.numpy;
+             |           ^
+          213|           myPython.withPackages (ps: with ps; [ foobar ]);
 
-Co-authored-by: j-k <dev@j-k.io>
+       … while evaluating the attribute 'outPath'
+         at lib/customisation.nix:421:7:
+          420|         drv.drvPath;
+          421|       outPath =
+             |       ^
+          422|         assert condition;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: attribute 'mainProgram' missing
+       at pkgs/by-name/me/meson/package.nix:75:52:
+           74|           --replace-fail "PythonExternalProgram('python3', mesonlib.python_command)" \
+           75|                          "PythonExternalProgram('${python3.meta.mainProgram}', mesonlib.python_command)"
+             |                                                    ^
+           76|         substituteInPlace mesonbuild/modules/python3.py \
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../cr/crowdsec-firewall-bouncer/package.nix  | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
 
-diff --git a/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix b/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
-new file mode 100644
-index 000000000000..4f38cc4fbfda
---- /dev/null
-+++ b/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "crowdsec-firewall-bouncer";
-+  version = "0.0.33";
-+
-+  src = fetchFromGitHub {
-+    owner = "crowdsecurity";
-+    repo = "cs-firewall-bouncer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4fxxAW2sXGNxjsc75fd499ciuN8tjGqlpRIaHYUXwQ0=";
-+  };
-+
-+  vendorHash = "sha256-Bhp6Z2UlCJ32vdc3uINCGleZFP2WeUn/XK+Q29szUzQ=";
-+
-+  ldflags = [
-+    "-X github.com/crowdsecurity/go-cs-lib/version.Version=v${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/cs-firewall-bouncer";
-+  versionCheckProgramArg = "-version";
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ];
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://crowdsec.net/";
-+    downloadPage = "https://github.com/crowdsecurity/cs-firewall-bouncer";
-+    changelog = "https://github.com/crowdsecurity/cs-firewall-bouncer/releases/tag/v${finalAttrs.version}";
-+    description = "Crowdsec bouncer written in golang for firewalls";
-+    longDescription = ''
-+      CrowdSec Remediation Component written in golang for firewalls.
-+
-+      crowdsec-firewall-bouncer will fetch new and old decisions from a
-+      CrowdSec API and add them to a blocklist used by supported firewalls.
-+    '';
-+    license = lib.licenses.mit;
-+    mainProgram = "cs-firewall-bouncer";
-+    maintainers = with lib.maintainers; [
-+      tornax
-+      jk
-+    ];
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412881
+base-commit: 622006b3e8033f9344c10df13c40850c4368f4b3

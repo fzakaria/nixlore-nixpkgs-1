@@ -1,15 +1,21 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libplacebo: fails to compile shader on vulkan
-Date: Sun, 01 Jun 2025 02:19:13 +0000
-Message-ID: <412382.c2926295668@nixpkgs.nixlore.dev>
-In-Reply-To: <412382@nixpkgs.nixlore.dev>
-References: <412382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/taler: update modules; fix tests
+Date: Sun, 01 Jun 2025 02:28:24 +0000
+Message-ID: <412297.r2884943341@nixpkgs.nixlore.dev>
+In-Reply-To: <412297@nixpkgs.nixlore.dev>
+References: <412297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412382#issuecomment-2926295668
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297#pullrequestreview-2884943341
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up patching libplacebo to revert just https://github.com/haasn/libplacebo/commit/4c6d99edee23284f93b07f0f045cd660327465eb, and mpv works fine.
+Approved.
+
+The code looks good to me, outside of some design weirdness with the `common` files, which is a bit unavoidable since they're already in the repo. One place that felt notably odd, but besides that looks good.
+
+Haven't run the tests myself yet, I'll try to do so when I get the chance.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

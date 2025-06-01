@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.17.0 -> 0.17.1
-Date: Sun, 01 Jun 2025 06:48:12 +0000
-Message-ID: <412844.c2926683043@nixpkgs.nixlore.dev>
-In-Reply-To: <412844@nixpkgs.nixlore.dev>
-References: <412844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyaprilaire: 0.9.0 -> 0.9.1
+Date: Sun, 01 Jun 2025 06:48:53 +0000
+Message-ID: <412845.c2926683815@nixpkgs.nixlore.dev>
+In-Reply-To: <412845@nixpkgs.nixlore.dev>
+References: <412845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412844#issuecomment-2926683043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412845#issuecomment-2926683815
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 412844`
-Commit: `c59ee8534ea26bf63e40093222f1bef513037c13`
+Command: `nixpkgs-review pr 412845`
+Commit: `cb33cc3f1b94a8dee8ae3fcce2ee3fa51951570e`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.home_connect
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
+- home-assistant-component-tests.aprilaire
+- python312Packages.pyaprilaire
+- python312Packages.pyaprilaire.dist
+- python313Packages.pyaprilaire
+- python313Packages.pyaprilaire.dist

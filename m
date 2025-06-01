@@ -1,48 +1,102 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lux-cli: 0.5.3 -> 0.6.0
-Date: Sun, 01 Jun 2025 20:29:25 +0000
-Message-ID: <413025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lux-cli: 0.5.3 -> 0.6.0
+Date: Sun, 01 Jun 2025 20:29:26 +0000
+Message-ID: <413025.patch.134df3ac67b4@nixpkgs.nixlore.dev>
+In-Reply-To: <413025@nixpkgs.nixlore.dev>
+References: <413025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413025/commits/134df3ac67b44e222388cedfb4fe456453aa2cbd
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: `lux-lua` now follows `lux-cli`'s versioning.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lux-cli/package.nix      | 13 +++++++++----
+ pkgs/development/lua-modules/lux-lua.nix | 14 ++++----------
+ 2 files changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413025
-base-commit: 2dd418dd6def2485b552bfdeefec9cbed2b3e583
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+index d45fed718e9f..56dc3fdade1f 100644
+--- a/pkgs/by-name/lu/lux-cli/package.nix
++++ b/pkgs/by-name/lu/lux-cli/package.nix
+@@ -1,11 +1,11 @@
+ {
++  fetchFromGitHub,
+   gnupg,
+   gpgme,
+   installShellFiles,
+   lib,
+   libgit2,
+   libgpg-error,
+-  luaPackages,
+   luajit,
+   makeWrapper,
+   nix,
+@@ -17,13 +17,18 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "lux-cli";
+ 
+-  version = "0.5.3";
++  version = "0.6.0";
+ 
+-  src = luaPackages.lux-lua.src;
++  src = fetchFromGitHub {
++    owner = "nvim-neorocks";
++    repo = "lux";
++    tag = "v0.6.0";
++    hash = "sha256-bGG/W0ESiBAorcZrc34JrIF7pPAKatqOCeE8/jM9t7g=";
++  };
+ 
+   buildAndTestSubdir = "lux-cli";
+   useFetchCargoVendor = true;
+-  cargoHash = luaPackages.lux-lua.cargoHash;
++  cargoHash = "sha256-UXiEicwQ/GnKAel3PlgpoZBfHNURmRi+Urjszlwz8mU=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
+diff --git a/pkgs/development/lua-modules/lux-lua.nix b/pkgs/development/lua-modules/lux-lua.nix
+index f06833173c1e..361fe5fdf558 100644
+--- a/pkgs/development/lua-modules/lux-lua.nix
++++ b/pkgs/development/lua-modules/lux-lua.nix
+@@ -1,5 +1,4 @@
+ {
+-  fetchFromGitHub,
+   gnupg,
+   gpgme,
+   isLuaJIT,
+@@ -7,6 +6,7 @@
+   libgit2,
+   libgpg-error,
+   lua,
++  lux-cli,
+   nix,
+   openssl,
+   pkg-config,
+@@ -20,22 +20,16 @@ in
+ rustPlatform.buildRustPackage rec {
+   pname = "lux-lua";
+ 
+-  version = "0.1.6";
++  version = lux-cli.version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "nvim-neorocks";
+-    repo = "lux";
+-    # NOTE: Lux's tags represent the lux-cli version, which may differ from the lux-lua version
+-    tag = "v0.5.3";
+-    hash = "sha256-iiXPLm05HsenB6I8aLiFjRMkziQ0khlSWvvskvVwuDA=";
+-  };
++  src = lux-cli.src;
+ 
+   buildAndTestSubdir = "lux-lua";
+   buildNoDefaultFeatures = true;
+   buildFeatures = [ luaFeature ];
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-S3dcjFDVwvdUFpRjHhJRPjEluRxWi+XSxN5mj1WP26A=";
++  cargoHash = lux-cli.cargoHash;
+ 
+   nativeBuildInputs = [
+     pkg-config

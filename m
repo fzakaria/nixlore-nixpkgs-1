@@ -1,15 +1,15 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rofi-{emoji,rbw}: move to pkgs/by-name, update and remove some antipatterns
-Date: Sun, 01 Jun 2025 15:40:03 +0000
-Message-ID: <410737.r2885757476@nixpkgs.nixlore.dev>
-In-Reply-To: <410737@nixpkgs.nixlore.dev>
-References: <410737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mayavi: 4.8.2 -> 4.8.3
+Date: Sun, 01 Jun 2025 15:41:23 +0000
+Message-ID: <410843.merged.1748792483@nixpkgs.nixlore.dev>
+In-Reply-To: <410843@nixpkgs.nixlore.dev>
+References: <410843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410737#pullrequestreview-2885757476
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410843
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! Just a few comments ;)
+Merged into master as 4e49917a21fa3ad99e5e47facd1c78188bb6cfaa.

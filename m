@@ -1,27 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "yanek" <yanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [25.05] wrangler: 3.80.1 -> 4.17.0
-Date: Sun, 01 Jun 2025 08:34:42 +0000
-Message-ID: <410722.c2926819716@nixpkgs.nixlore.dev>
-In-Reply-To: <410722@nixpkgs.nixlore.dev>
-References: <410722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellytui: init at 0.1.5
+Date: Sun, 01 Jun 2025 08:50:56 +0000
+Message-ID: <410908.rc2118898885@nixpkgs.nixlore.dev>
+In-Reply-To: <410908.rc2108567364@nixpkgs.nixlore.dev>
+References: <410908@nixpkgs.nixlore.dev> <410908.rc2108567364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410722#issuecomment-2926819716
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410908#discussion_r2118898885
+X-GitHub-Login: yanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/je/jellytui/package.nix b/pkgs/by-name/je/jellytui/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    owner = "tyrantlink";
+> +    repo = "jellytui";
+> +    rev = "7b10490261672d750af2e3483b88f7daf017afb6";
+> +    hash = "sha256-cMSZDSN2qnTeKL3ZcNVRtS45Xa1kEcps9WpWuWruX/0=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410722`
-Commit: `39ea6e5d028166ef1d5f93e9ca2be563d0a6d615`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wrangler
+I will definitely do that, thank you!

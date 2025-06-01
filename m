@@ -1,79 +1,218 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] podofo: adopt, clean up version names, change default version, init 1.0, 0.10.4 -> 0.10.5, etc
-Date: Sun, 01 Jun 2025 01:13:46 +0000
-Message-ID: <412792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] podofo_0_9: rename attr and alias, adopt, top-level, remove 'with lib', switch source from sourceforge to github, remove unused dep expat
+Date: Sun, 01 Jun 2025 01:13:47 +0000
+Message-ID: <412792.patch.d9e684a371df@nixpkgs.nixlore.dev>
+In-Reply-To: <412792@nixpkgs.nixlore.dev>
+References: <412792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792/commits/d9e684a371df7caaf6437f22e1cf0c6da4092eaa
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-- podofo_0_9
-  - rename attribute from `podofo` to `podofo_0_9` and alias it back for back-compat
-  - adopt
-  - move package to top-level
-  - remove 'with lib'
-  - switch deprecated source from sourceforge to github
-  - remove unused dependency `expat`
-- podofo_0_10
-  - rename attribute from `podofo010` to `podofo_0_10` and alias it back for back-compat
-  - adopt
-  - move package to top-level
-  - 0.10.4 -> 0.10.5
-  - remove unused deps expat and lua
-  - remove unnecessary build output lib
-- podofo_1_0: init at 1.0.0
-- change default podofo version from 0.9 to 1.0
-  - update release notes 25.11 due to breaking change
-  - set podofo version for the following packages:
-    - krename: 0.9 (will be updated to 0.10 in #413435)
-    - scribus: 0.9 -> 0.10
-    - calibre: 0.10
-    - cie-middleware-linux: 0.9 -> 0.10
-    - gImageReader: 0.9 -> 0.10
-    - horizon-eda: 0.9 -> 0.10
-    - ~~offrss: 0.9~~ (removed in #412816)
-  - Implicit podofo version changes:
-    - pdfmixtool: 0.9 -> 1.0
-
-## Notes
-Completes: #412651
-Will backport first 2 commits
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/calibre/package.nix           |  2 +-
+ pkgs/by-name/po/podofo_0_9/package.nix        | 79 +++++++++++++++++++
+ pkgs/development/libraries/podofo/default.nix | 76 ------------------
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 4 files changed, 81 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/po/podofo_0_9/package.nix
+ delete mode 100644 pkgs/development/libraries/podofo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412792
-base-commit: 46afa572734845807c4ffeb6601f1345a79d7f50
+diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
+index 52c1d0061ed8..0f2b25262a63 100644
+--- a/pkgs/by-name/ca/calibre/package.nix
++++ b/pkgs/by-name/ca/calibre/package.nix
+@@ -157,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+     export FC_INC_DIR=${fontconfig.dev}/include/fontconfig
+     export FC_LIB_DIR=${fontconfig.lib}/lib
+     export PODOFO_INC_DIR=${podofo.dev}/include/podofo
+-    export PODOFO_LIB_DIR=${podofo.lib}/lib
++    export PODOFO_LIB_DIR=${podofo}/lib
+     export XDG_DATA_HOME=$out/share
+     export XDG_UTILS_INSTALL_MODE="user"
+     export PIPER_TTS_DIR=${piper-tts}/bin
+diff --git a/pkgs/by-name/po/podofo_0_9/package.nix b/pkgs/by-name/po/podofo_0_9/package.nix
+new file mode 100644
+index 000000000000..1d7bf196678c
+--- /dev/null
++++ b/pkgs/by-name/po/podofo_0_9/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  zlib,
++  freetype,
++  libjpeg,
++  libtiff,
++  fontconfig,
++  openssl,
++  libpng,
++  lua5,
++  pkg-config,
++  libidn,
++}:
++
++stdenv.mkDerivation rec {
++  version = "0.9.8";
++  pname = "podofo";
++
++  src = fetchFromGitHub {
++    owner = "podofo";
++    repo = "podofo";
++    rev = version;
++    hash = "sha256-VGsACeCC8xKC1n/ackT576ZU3ZR1LAw8H0l/Q9cH27s=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++    "lib"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    zlib
++    freetype
++    libjpeg
++    libtiff
++    fontconfig
++    openssl
++    libpng
++    libidn
++    lua5
++  ];
++
++  cmakeFlags = [
++    "-DPODOFO_BUILD_SHARED=ON"
++    "-DPODOFO_BUILD_STATIC=OFF"
++    "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
++  ];
++
++  postPatch = ''
++    # Use GNU directories to fix multiple outputs
++    failNoMatches='t yes; b no; :yes h; :no p; $ {x; /./{x;q}; q1}'
++    sed -ni src/podofo/CMakeLists.txt \
++        -e 's/LIBDIRNAME/CMAKE_INSTALL_LIBDIR/' -e "$failNoMatches"
++    sed -ni src/podofo/libpodofo.pc.in \
++        -e 's/^libdir=.*/libdir=@CMAKE_INSTALL_LIBDIR@/' -e "$failNoMatches"
++  '';
++
++  meta = {
++    homepage = "https://podofo.sourceforge.net";
++    description = "Library to work with the PDF file format";
++    platforms = lib.platforms.all;
++    license = with lib.licenses; [
++      gpl2Plus
++      lgpl2Plus
++    ];
++    maintainers = with lib.maintainers; [
++      kuflierl
++    ];
++  };
++}
+diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
+deleted file mode 100644
+index c49c31be8822..000000000000
+--- a/pkgs/development/libraries/podofo/default.nix
++++ /dev/null
+@@ -1,76 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  cmake,
+-  zlib,
+-  freetype,
+-  libjpeg,
+-  libtiff,
+-  fontconfig,
+-  openssl,
+-  libpng,
+-  lua5,
+-  pkg-config,
+-  libidn,
+-  expat,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "0.9.8";
+-  pname = "podofo";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/podofo/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-XeYH4V8ZK4rZBzgwB1nYjeoPXM3OO/AASKDJMrxkUVQ=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "lib"
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    zlib
+-    freetype
+-    libjpeg
+-    libtiff
+-    fontconfig
+-    openssl
+-    libpng
+-    libidn
+-    expat
+-    lua5
+-  ];
+-
+-  cmakeFlags = [
+-    "-DPODOFO_BUILD_SHARED=ON"
+-    "-DPODOFO_BUILD_STATIC=OFF"
+-    "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
+-  ];
+-
+-  postPatch = ''
+-    # Use GNU directories to fix multiple outputs
+-    failNoMatches='t yes; b no; :yes h; :no p; $ {x; /./{x;q}; q1}'
+-    sed -ni src/podofo/CMakeLists.txt \
+-        -e 's/LIBDIRNAME/CMAKE_INSTALL_LIBDIR/' -e "$failNoMatches"
+-    sed -ni src/podofo/libpodofo.pc.in \
+-        -e 's/^libdir=.*/libdir=@CMAKE_INSTALL_LIBDIR@/' -e "$failNoMatches"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://podofo.sourceforge.net";
+-    description = "Library to work with the PDF file format";
+-    platforms = platforms.all;
+-    license = with licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf24872632db..bf64a3e6cbb1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9291,9 +9291,8 @@ with pkgs;
+ 
+   place-cursor-at = haskell.lib.compose.justStaticExecutables haskellPackages.place-cursor-at;
+ 
+-  podofo = callPackage ../development/libraries/podofo { };
+-
+   podofo010 = callPackage ../development/libraries/podofo/0.10.x.nix { };
++  podofo = podofo_0_9;
+ 
+   poppler = callPackage ../development/libraries/poppler { lcms = lcms2; };
+ 

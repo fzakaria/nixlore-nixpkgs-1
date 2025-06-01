@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extension-manager: 0.6.1 -> 0.6.3
-Date: Sun, 01 Jun 2025 12:49:04 +0000
-Message-ID: <407808.merged.1748782144@nixpkgs.nixlore.dev>
-In-Reply-To: <407808@nixpkgs.nixlore.dev>
-References: <407808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diylc: 5.3.0 -> 5.5.0
+Date: Sun, 01 Jun 2025 12:49:36 +0000
+Message-ID: <407901.merged.1748782176@nixpkgs.nixlore.dev>
+In-Reply-To: <407901@nixpkgs.nixlore.dev>
+References: <407901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407901
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fac3e4cd95ff652ced4eae52e26d562f146bf5e.
+Merged into master as e5ce7656b89dff759879276836107cfa56ac4cc7.

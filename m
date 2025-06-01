@@ -1,79 +1,91 @@
 From: "DaniD3v" <sch220233@spengergasse.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] elegant-sddm: migrate to buildSddmThemePackage
-Date: Sun, 01 Jun 2025 10:45:36 +0000
-Message-ID: <412905.patch.c5c130bfa5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] sddm-astronaut: migrate to buildSddmThemePackage
+Date: Sun, 01 Jun 2025 10:45:37 +0000
+Message-ID: <412905.patch.b612b6b83c95@nixpkgs.nixlore.dev>
 In-Reply-To: <412905@nixpkgs.nixlore.dev>
 References: <412905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/c5c130bfa5d1853c7436f83e1aafc74ee72380c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905/commits/b612b6b83c9501ed2537ea554bb73672914d1598
 X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/elegant-sddm/package.nix | 35 ++++++++----------------
- 1 file changed, 11 insertions(+), 24 deletions(-)
+ pkgs/by-name/sd/sddm-astronaut/package.nix | 44 ++++++----------------
+ 1 file changed, 11 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/by-name/el/elegant-sddm/package.nix b/pkgs/by-name/el/elegant-sddm/package.nix
-index 2698963acff5..41062945e27a 100644
---- a/pkgs/by-name/el/elegant-sddm/package.nix
-+++ b/pkgs/by-name/el/elegant-sddm/package.nix
-@@ -1,20 +1,14 @@
+diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
+index 6e25e8650ed2..0003d968ad34 100644
+--- a/pkgs/by-name/sd/sddm-astronaut/package.nix
++++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
+@@ -1,20 +1,16 @@
  {
    lib,
--  formats,
 -  stdenvNoCC,
 +  buildSddmThemePackage,
    fetchFromGitHub,
+   installFonts,
    kdePackages,
- 
--  # Override themeConfig.General.background for custom backgrounds
--  # https://wiki.nixos.org/wiki/SDDM_Themes
+-  formats,
+   nix-update-script,
+-  themeConfig ? null,
+   embeddedTheme ? "astronaut",
++
 +  # deprecated in favor of `.withConfig`
-   themeConfig ? null,
++  themeConfig ? null,
  }:
- 
 -let
--  user-cfg = (formats.ini { }).generate "theme.conf.user" themeConfig;
+-  configFile = (formats.ini { }).generate "" { General = themeConfig; };
+-  basePath = "$out/share/sddm/themes/sddm-astronaut-theme";
+-  sedString = "ConfigFile=Themes/";
 -in
--
 -stdenvNoCC.mkDerivation {
 +buildSddmThemePackage {
-   pname = "elegant-sddm";
-   version = "0-unstable-2024-03-30";
+   pname = "sddm-astronaut";
+   version = "0-unstable-2026-09-18";
  
-@@ -25,24 +19,17 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-l4gv1PEVWpLmzNt1c+dHTHtM5WlEsXdDgW3q8U3FMUQ=";
+@@ -25,36 +21,18 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-BujSjoQlMH6PZIfn3Ox7hp6JFb2aRGtALOnpAGqqyNE=";
    };
  
 -  dontWrapQtApps = true;
--  propagatedBuildInputs = [
+-
+   nativeBuildInputs = [ installFonts ];
+ 
+-  propagatedBuildInputs = with kdePackages; [
 -    # avoid .dev outputs propagation
--    kdePackages.qt5compat.out
+-    qtsvg.out
 +  sddmBuildInputs = with kdePackages; [
-+    qt5compat
+     qtmultimedia.out
+     qtvirtualkeyboard.out
    ];
  
 -  installPhase = ''
 -    runHook preInstall
-+  srcThemeDir = "Elegant";
- 
--    mkdir -p "$out/share/sddm/themes"
--    cp -r Elegant/ "$out/share/sddm/themes/Elegant"
+-
+-    mkdir -p ${basePath}
+-    cp -r $src/* ${basePath}
 -  ''
--  + (lib.optionalString (lib.isAttrs themeConfig) ''
--    ln -sf ${user-cfg} $out/share/sddm/themes/Elegant/theme.conf.user
--  '')
+-  + lib.optionalString (embeddedTheme != "astronaut") ''
+-
+-    # Replaces astronaut.conf with embedded theme in metadata.desktop on line 9.
+-    # ConfigFile=Themes/astronaut.conf.
+-    sed -i "s|^${sedString}.*\\.conf$|${sedString}${embeddedTheme}.conf|" ${basePath}/metadata.desktop
+-  ''
+-  + lib.optionalString (themeConfig != null) ''
+-    chmod u+w ${basePath}/Themes/
+-    ln -sf ${configFile} ${basePath}/Themes/${embeddedTheme}.conf.user
+-  ''
 -  + ''
 -    runHook postInstall
 -  '';
-+  configPath = "theme.conf";
++  configPath = "Themes/${embeddedTheme}.conf";
 +  configOverrides =
 +    lib.warnIf (themeConfig != null)
-+      "elegant-sddm: `themeConfig` is deprecated, use `elegant-sddm.withConfig { ... }` instead"
-+      (themeConfig.General or { });
++      "sddm-astronaut: `themeConfig` is deprecated, use `sddm-astronaut.withConfig { ... }` instead"
++      (if themeConfig != null then themeConfig else { });
  
-   meta = {
-     description = "Sleek and stylish SDDM theme crafted in QML for Qt6";
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 

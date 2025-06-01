@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render50: init at 9.2.7
-Date: Sun, 01 Jun 2025 08:35:06 +0000
-Message-ID: <411292.c2926820774@nixpkgs.nixlore.dev>
-In-Reply-To: <411292@nixpkgs.nixlore.dev>
-References: <411292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-ncurses: drop
+Date: Sun, 01 Jun 2025 08:50:59 +0000
+Message-ID: <411492.merged.1748767859@nixpkgs.nixlore.dev>
+In-Reply-To: <411492@nixpkgs.nixlore.dev>
+References: <411492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#issuecomment-2926820774
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411492
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Were you able to test the final executable?
-
-I get:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-411292-3]$ render50
-/nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/bin/.render50-wrapped: /nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/bin/render50: line 3: syntax error near unexpected token `lambda'
-/nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/bin/.render50-wrapped: /nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/bin/render50: line 3: `import sys;import site;import functools;sys.argv[0] = '/nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/bin/render50';functools.reduce(lambda k, p: site.addsitedir(p, k), ['/nix/store/sqx89ss1hw2cb336aq1j8dhf8rz8dv22-render50-9.2.8/lib/python3.12/site-packages','/nix/store/sv23z1yrc1hqj5946a54c26m8rjrl4wn-python3.12-backports-shutil-which-3.5.2/lib/python3.12/site-packages','/nix/store/593cjiiw1mbdw706lgbf13x9vdvgh9kr-python3.12-braceexpand-0.1.7/lib/python3.12/site-packages','/nix/store/aiaa3p27xsmaag07x2p0w9hqfdm8rm8s-python3.12-beautifulsoup4-4.12.3/lib/python3.12/site-packages','/nix/store/2czhgz2rxnwknbs6whpab1dm9j579xfx-python3.12-chardet-5.2.0/lib/python3.12/site-packages','/nix/store/l3dfz6h8vppq8xjicjngiprgij1n0nzg-python3.12-soupsieve-2.6/lib/python3.12/site-packages','/nix/store/n0k49cxakminrdlkb4mh0psvalnbw62v-python3.12-natsort-8.4.0/lib/python3.12/site-packages','/nix/store/0hcl3fafbksjlcl65prrmi6as7wqkah0-python3.12-fastnumbers-5.1.0/lib/python3.12/site-packages','/nix/store/s12xbqdc432pxy4pcx9j7sz6wkm6w1zk-python3.12-typing-extensions-4.13.2/lib/python3.12/site-packages','/nix/store/qw47r7fzwf0r2yf3lc02rscc0myk7xn3-python3.12-pyicu-2.15/lib/python3.12/site-packages','/nix/store/6q20iq74fqy73ryq7xs5szbvka52s1lf-python3.12-pygments-2.19.1/lib/python3.12/site-packages','/nix/store/mb9qbhfys5sqygbmfisxfvfvh4bdzwp8-python3.12-pypdf-5.5.0/lib/python3.12/site-packages','/nix/store/p27z6sfjb5va5ccbzljcw7n79b0chnj7-python3.12-requests-2.32.3/lib/python3.12/site-packages','/nix/store/pazf30dxg3zkk81k013j781ga95hvdps-python3.12-certifi-2025.01.31/lib/python3.12/site-packages','/nix/store/yf60x59dk0mdrkmbcmibrrmk1v44z4ym-python3.12-charset-normalizer-3.4.1/lib/python3.12/site-packages','/nix/store/90afwxppk4864vr7j6vmphsyxpnl52rg-python3.12-idna-3.10/lib/python3.12/site-packages','/nix/store/i9bgc80gb1qbdvz247h8lj2cls491fwz-python3.12-urllib3-2.3.0/lib/python3.12/site-packages','/nix/store/wf3dq7gqmd7ilzg1k13zgcvyk2l26lra-python3.12-six-1.17.0/lib/python3.12/site-packages','/nix/store/01g515pjmzxqzfdfgw7yjr49i00f6qw4-python3.12-termcolor-3.0.0/lib/python3.12/site-packages','/nix/store/fic9qzi4iy6fwbfcf1zf6mrkiy28yl6j-python3.12-weasyprint-65.1/lib/python3.12/site-packages','/nix/store/cm7pn7x0z9vbib4a7kdjc8z721i92797-python3.12-cffi-1.17.1/lib/python3.12/site-packages','/nix/store/p7hwn4i018p9vib9canjwj3na94c7a5i-python3.12-pycparser-2.22/lib/python3.12/site-packages','/nix/store/ijlxgg5x53sc6jsc3linkcf5q7q19vbp-python3.12-cssselect2-0.8.0/lib/python3.12/site-packages','/nix/store/6xxvz7s7qs89b8w2lwp5mlly33f3jrxn-python3.12-tinycss2-1.4.0/lib/python3.12/site-packages','/nix/store/csfg6xpqbjpvpsxyi74fjcaq6b32h2m1-python3.12-webencodings-0.5.1/lib/python3.12/site-packages','/nix/store/c45b4l5d7l0bcqgdlzcy6xvnf36nk9rj-python3.12-fonttools-4.56.0/lib/python3.12/site-packages','/nix/store/hz80khypkc1q1axp2bbyqmpyiiqd628i-python3.12-pillow-11.2.1/lib/python3.12/site-packages','/nix/store/ksghrag3a18f5islnrq3ggld54jjnwwd-python3.12-pydyf-0.11.0/lib/python3.12/site-packages','/nix/store/84510a26252a51fmsmbkvqk32cggrnva-python3.12-pyphen-0.17.2/lib/python3.12/site-packages','/nix/store/k8fzs7dnx2xfbngp5lchagqkzh4xls99-python3.12-tinyhtml5-2.0.0/lib/python3.12/site-packages','/nix/store/l4pxy2w0irvcivpfbs4b5rm92jr7g75a-python3.12-brotli-1.1.0/lib/python3.12/site-packages','/nix/store/dwzmjhx746dqrby12ajv3qhr5r0k2n3h-python3.12-zopfli-0.2.3/lib/python3.12/site-packages'], site._init_pathinfo());'
-```
+Merged into master as f84ae4e6905b5026fcb8f20ba4bd49b3d969ee01.

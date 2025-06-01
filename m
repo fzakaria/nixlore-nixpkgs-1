@@ -1,46 +1,80 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tclPackages.dbus: init at 4.1
-Date: Sun, 01 Jun 2025 11:44:32 +0000
-Message-ID: <412914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclPackages.dbus: init at 4.1
+Date: Sun, 01 Jun 2025 11:44:33 +0000
+Message-ID: <412914.patch.9d13aa66306d@nixpkgs.nixlore.dev>
+In-Reply-To: <412914@nixpkgs.nixlore.dev>
+References: <412914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412914/commits/9d13aa66306ded7d97b05e8826eacc33457cc920
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tcl-modules/dbus/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/tcl-packages.nix               |  5 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/tcl-modules/dbus/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412914
-base-commit: 16fe2aecca8cf59f25e0ab09de70adb654d09d9c
+diff --git a/pkgs/development/tcl-modules/dbus/default.nix b/pkgs/development/tcl-modules/dbus/default.nix
+new file mode 100644
+index 000000000000..a881931b1d6c
+--- /dev/null
++++ b/pkgs/development/tcl-modules/dbus/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  mkTclDerivation,
++  fetchzip,
++  pkg-config,
++  dbus,
++}:
++
++mkTclDerivation rec {
++  pname = "dbus";
++  version = "4.1";
++
++  src = fetchzip {
++    url = "https://chiselapp.com/user/schelte/repository/dbus/uv/dbus-${version}.tar.gz";
++    hash = "sha256-8VIw475Q9kRh6UV6FxWCXKLKasqM1z58ed0rMgzEX3I=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    dbus
++  ];
++
++  meta = {
++    description = "DBus bindings for Tcl";
++    homepage = "https://chiselapp.com/user/schelte/repository/dbus/home";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fgaz ];
++  };
++}
+diff --git a/pkgs/top-level/tcl-packages.nix b/pkgs/top-level/tcl-packages.nix
+index 6be1844b4c36..53646d3d61ea 100644
+--- a/pkgs/top-level/tcl-packages.nix
++++ b/pkgs/top-level/tcl-packages.nix
+@@ -7,6 +7,7 @@ in
+   newScope,
+   tcl,
+   tk,
++  pkgs,
+ }:
+ 
+ lib.makeScope newScope (
+@@ -17,5 +18,9 @@ lib.makeScope newScope (
+     critcl = self.callPackage ../development/tcl-modules/critcl {
+       tcllib = self.tcllib.override { withCritcl = false; };
+     };
++
++    dbus = self.callPackage ../development/tcl-modules/dbus {
++      inherit (pkgs) dbus;
++    };
+   })
+ )

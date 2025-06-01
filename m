@@ -1,27 +1,15 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.modularcalculator: init at 1.5.0
-Date: Sun, 01 Jun 2025 09:54:37 +0000
-Message-ID: <412879.rc2118956795@nixpkgs.nixlore.dev>
-In-Reply-To: <412879.rc2118936127@nixpkgs.nixlore.dev>
-References: <412879@nixpkgs.nixlore.dev> <412879.rc2118936127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 24.11.5.1 -> 25.05.0.1
+Date: Sun, 01 Jun 2025 09:54:47 +0000
+Message-ID: <412789.c2926923012@nixpkgs.nixlore.dev>
+In-Reply-To: <412789@nixpkgs.nixlore.dev>
+References: <412789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412879#discussion_r2118956795
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412789#issuecomment-2926923012
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/modularcalculator/default.nix b/pkgs/development/python-modules/modularcalculator/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    pyyaml
-> +    scipy
-> +  ];
-> +
-> +  dependencies = [ strct ];
-> +
-> +  meta = {
-> +    description = "Powerful modular calculator engine.";
-
-Done
+https://slurm.schedmd.com/release_notes.html

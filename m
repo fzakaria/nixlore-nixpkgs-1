@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename alyaeanyx -> pentane
-Date: Sun, 01 Jun 2025 10:14:01 +0000
-Message-ID: <412853.merged.1748772841@nixpkgs.nixlore.dev>
-In-Reply-To: <412853@nixpkgs.nixlore.dev>
-References: <412853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] perlPackages.SubHandlesVia: 0.050000 -> 0.050002
+Date: Sun, 01 Jun 2025 10:14:19 +0000
+Message-ID: <412867.merged.1748772859@nixpkgs.nixlore.dev>
+In-Reply-To: <412867@nixpkgs.nixlore.dev>
+References: <412867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412853
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412867
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3290ebb4a20e4b151cf8b070b31e1d096ae2c999.
+Merged into release-24.11 as 8e00c1f5920d4f3812aa7538bb15af4534074ddb.

@@ -1,17 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: add OpenGL, OpusFile and LZO as dependencies
-Date: Sun, 01 Jun 2025 22:47:19 +0000
-Message-ID: <412757.c2928048313@nixpkgs.nixlore.dev>
-In-Reply-To: <412757@nixpkgs.nixlore.dev>
-References: <412757@nixpkgs.nixlore.dev>
+Subject: Re: Package request: IIViewer
+Date: Sun, 01 Jun 2025 22:50:41 +0000
+Message-ID: <412606.c2928050259@nixpkgs.nixlore.dev>
+In-Reply-To: <412606@nixpkgs.nixlore.dev>
+References: <412606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412757#issuecomment-2928048313
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412606#issuecomment-2928050259
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the risk of introducing scope creep into this PR (I can also make a PR if you want): while I was testing this PR I looked for `lzo` related stuff and I noticed `configureFlags = [ "--without-liblzo2" ];`, which seems to be cruft from before OpenTTD used CMake? I then also saw `prefixKey = "--prefix-dir=";` which is also only relevant for `./configure`? 🚂
+Wrote this derivation in like 5 minutes, not really interested in maintaining it myself though
 
-EDIT: Found some other stuff I wanted to clean up, so made a PR after all.
+```nix
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  cmake,
+  ninja,
+  libsForQt5,
+  openssl,
+}:
+stdenv.mkDerivation (finalAttrs: {
+  pname = "iiviewer";
+  version = "0.4.7";
+
+  src = fetchFromGitHub {
+    owner = "JonahZeng";
+    repo = "IIViewer";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-LrHjvXL5MV3HOyOggklYAAmCKxONV5eqKIvOLvCGqDM=";
+  };
+
+  nativeBuildInputs = [
+    cmake
+    ninja
+    libsForQt5.wrapQtAppsHook
+  ];
+
+  buildInputs = [
+    openssl
+    libsForQt5.qtbase
+    libsForQt5.qttools
+    libsForQt5.qtdatavis3d
+  ];
+
+  meta = {
+    description = "Intermediate image viewer";
+    homepage = "https://github.com/JonahZeng/IIViewer";
+    license = with lib.licenses; [ gpl3Only ];
+    maintainers = with lib.maintainers; [ ];
+    mainProgram = "IIViewer";
+  };
+})
+```

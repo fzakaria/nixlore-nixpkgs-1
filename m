@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: fix extraPolicies
-Date: Sun, 01 Jun 2025 07:23:12 +0000
-Message-ID: <398612.c2926720177@nixpkgs.nixlore.dev>
-In-Reply-To: <398612@nixpkgs.nixlore.dev>
-References: <398612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
+Date: Sun, 01 Jun 2025 08:35:04 +0000
+Message-ID: <398631.c2926820706@nixpkgs.nixlore.dev>
+In-Reply-To: <398631@nixpkgs.nixlore.dev>
+References: <398631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398612#issuecomment-2926720177
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631#issuecomment-2926820706
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also means https://github.com/NixOS/nixpkgs/pull/403150 does not affect librewolf, meaning the geolocation URL is still the broken mozilla one. Really should be fixed....
+Unfortunately not...

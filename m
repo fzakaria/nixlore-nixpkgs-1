@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: radicle-node
-Date: Sun, 01 Jun 2025 07:53:10 +0000
-Message-ID: <411947.closed.1748764390@nixpkgs.nixlore.dev>
-In-Reply-To: <411947@nixpkgs.nixlore.dev>
-References: <411947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencsg: fix
+Date: Sun, 01 Jun 2025 08:15:35 +0000
+Message-ID: <411715.merged.1748765735@nixpkgs.nixlore.dev>
+In-Reply-To: <411715@nixpkgs.nixlore.dev>
+References: <411715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411947
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411715
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d84c59deaf3ad312823cc9cb2fec52df64017a30.

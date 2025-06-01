@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] remmina: fix Python 3 not available on `PATH`
-Date: Sun, 01 Jun 2025 14:18:28 +0000
-Message-ID: <412957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remmina: fix Python 3 not available on `PATH`
+Date: Sun, 01 Jun 2025 14:18:29 +0000
+Message-ID: <412957.patch.dddcfd1da558@nixpkgs.nixlore.dev>
+In-Reply-To: <412957@nixpkgs.nixlore.dev>
+References: <412957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412957/commits/dddcfd1da5584d6a2b96d7113ee9d517af72b772
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #410017.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5d0d14796509873b9e5df9e96c43d1f2d0dea640)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/412957
-base-commit: 29fc195682e42d0c38ee706af04fa6fc84af1d7b
+ pkgs/by-name/re/remmina/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/re/remmina/package.nix b/pkgs/by-name/re/remmina/package.nix
+index 14faf6c54cf9..64fc46629ded 100644
+--- a/pkgs/by-name/re/remmina/package.nix
++++ b/pkgs/by-name/re/remmina/package.nix
+@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+         --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
+       ''}
++      --prefix PATH : "${lib.makeBinPath [ python3 ]}"
+     )
+   '';
+ 

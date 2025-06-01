@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.py-nextbusnext: 2.1.2 -> 2.2.0
-Date: Sun, 01 Jun 2025 06:47:21 +0000
-Message-ID: <412843.c2926681524@nixpkgs.nixlore.dev>
-In-Reply-To: <412843@nixpkgs.nixlore.dev>
-References: <412843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.17.0 -> 0.17.1
+Date: Sun, 01 Jun 2025 06:48:12 +0000
+Message-ID: <412844.c2926683043@nixpkgs.nixlore.dev>
+In-Reply-To: <412844@nixpkgs.nixlore.dev>
+References: <412844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412843#issuecomment-2926681524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412844#issuecomment-2926683043
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 412843`
-Commit: `aaa535c9dafd4fb3f524d29b4578edfec09ab377`
+Command: `nixpkgs-review pr 412844`
+Commit: `c59ee8534ea26bf63e40093222f1bef513037c13`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.nextbus
-- python312Packages.py-nextbusnext
-- python312Packages.py-nextbusnext.dist
-- python313Packages.py-nextbusnext
-- python313Packages.py-nextbusnext.dist
+- home-assistant-component-tests.home_connect
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist

@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] versionCheckHook: add `versionCheckKeepEnvironment` parameter
-Date: Sun, 01 Jun 2025 18:21:36 +0000
-Message-ID: <411609.r2885904568@nixpkgs.nixlore.dev>
-In-Reply-To: <411609@nixpkgs.nixlore.dev>
-References: <411609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pulsar-client: deduplicate derivation, update
+Date: Sun, 01 Jun 2025 18:21:54 +0000
+Message-ID: <411870.rc2119396886@nixpkgs.nixlore.dev>
+In-Reply-To: <411870.rc2116378822@nixpkgs.nixlore.dev>
+References: <411870@nixpkgs.nixlore.dev> <411870.rc2116378822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411609#pullrequestreview-2885904568
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411870#discussion_r2119396886
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+> @@ -1,133 +1,100 @@
+> [...]
+> +
+> +  pythonRemoveDeps = [
+> +    # not avalilable in nixpkgs
+> +    "apache-bookkeeper-client"
+> +  ];
+> +
+> +  optional-dependencies = {
+> +    functions = functionDependencies;
 
-:100: !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Thanks for the ping. Done.

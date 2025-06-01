@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove vrifox
-Date: Sun, 01 Jun 2025 14:08:24 +0000
-Message-ID: <412908.merged.1748786904@nixpkgs.nixlore.dev>
-In-Reply-To: <412908@nixpkgs.nixlore.dev>
-References: <412908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.uv-nvim: init at 2025-05-31
+Date: Sun, 01 Jun 2025 14:08:34 +0000
+Message-ID: <412945.rc2119177818@nixpkgs.nixlore.dev>
+In-Reply-To: <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
+References: <412945@nixpkgs.nixlore.dev> <412945.patch.fefd2d7101fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412908
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412945#discussion_r2119177818
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee291007d5c5fe08908387be9b5e4f3057ba421f.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3528,6 +3528,12 @@ in
+>      postPatch = "cd editor-support/vim";
+>    };
+>  
+> +  uv-vim = super.uv-vim.overrideAttrs{
+
+```suggestion
+  uv-nvim = super.uv-nvim.overrideAttrs{
+```

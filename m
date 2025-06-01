@@ -1,35 +1,61 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] haskellPackages.selda-json: unbreak
-Date: Sun, 01 Jun 2025 21:39:14 +0000
-Message-ID: <413046.patch.194cbf4a0895@nixpkgs.nixlore.dev>
-In-Reply-To: <413046@nixpkgs.nixlore.dev>
-References: <413046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
+Date: Sun, 01 Jun 2025 21:42:38 +0000
+Message-ID: <412863.c2927943789@nixpkgs.nixlore.dev>
+In-Reply-To: <412863@nixpkgs.nixlore.dev>
+References: <412863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413046/commits/194cbf4a0895705600d67f5c98c9e2e0a1654811
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#issuecomment-2927943789
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@QuiNzX shared this code that uses `buildPythonPackage` instead, doesn't need us to vendor the lockfile (because PyPI has it), and would be simpler to maintain:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e2e629424f94..9b85d839e7aa 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1099,9 +1099,11 @@ with haskellLib;
-               }
-               sed -i ${name}.cabal \
-                 -e 's/\(bytestring\) .*/\1/w c1' \
--                -e 's/\(text\) .*/\1/w c2'
-+                -e 's/\(text\) .*/\1/w c2' \
-+                -e 's/\(aeson\) .*/\1/w c3'
-               check_sed c1 'bytestring .*'
-               check_sed c2 'text .*'
-+              ${lib.optionalString (name == "selda-json") "check_sed c3 'aeson .*'"}
-             '';
-           }) super.${name};
-       in
+`pyrefly/package.nix`
+```nix
+{
+  lib,
+  python3,
+  fetchPypi,
+  rustPlatform,
+  maturin,
+}:
+python3.pkgs.buildPythonPackage rec {
+  pname = "pyrefly";
+  version = "0.17.1";
+  format = "pyproject";
+
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-w4ivRtmApXiXQT95GI4vvYBop7yxdbbkpW+YTyFtgXM=";
+  };
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit src;
+    hash = "sha256-Op5ueVkzZTiJ1zeBGVi8oeLcfSzXMYfk5zEg4OGyA5g=";
+  };
+
+  build-system = [ maturin ];
+
+  nativeBuildInputs = with rustPlatform; [
+    cargoSetupHook
+    maturinBuildHook
+  ];
+
+  # requires unstable rust features
+  env.RUSTC_BOOTSTRAP = 1;
+
+  meta = with lib; {
+    description = "A fast type checker and IDE for Python";
+    homepage = "https://github.com/facebook/pyrefly";
+    license = lib.licenses.mit;
+    mainProgram = "pyrefly";
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    maintainers = with lib.maintainers; [ cybardev ];
+  };
+}
+```
+The caveat being, with `buildRustPackage` we only produced a single binary (`result/bin/pyrefly`) but with this we also produce a `result/lib` which contains a bunch of Python stuff. Not sure what to prioritize here - maintainability, or package size for user?

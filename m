@@ -1,17 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/taler: update modules; fix tests
-Date: Sun, 01 Jun 2025 04:12:33 +0000
-Message-ID: <412297.c2926456583@nixpkgs.nixlore.dev>
-In-Reply-To: <412297@nixpkgs.nixlore.dev>
-References: <412297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: patch to fix missing libs folder, unstable-2024-03-13 -> unstable-2025-05-08
+Date: Sun, 01 Jun 2025 05:10:18 +0000
+Message-ID: <412232.c2926528238@nixpkgs.nixlore.dev>
+In-Reply-To: <412232@nixpkgs.nixlore.dev>
+References: <412232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412297#issuecomment-2926456583
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412232#issuecomment-2926528238
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The code looks good to me, outside of some design weirdness with the `common` files, which is a bit unavoidable since they're already in the repo. One place that felt notably odd, but besides that looks good.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is the best way I found to re-use code since there is a lot of duplication across components, but I'm happy to discuss any design improvements, which we can iterate on in future PRs.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5528

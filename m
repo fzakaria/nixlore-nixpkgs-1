@@ -1,46 +1,21 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/manual-nixos: run on stable branches
-Date: Sun, 01 Jun 2025 10:23:03 +0000
-Message-ID: <412901.patch.e1553ec891ad@nixpkgs.nixlore.dev>
-In-Reply-To: <412901@nixpkgs.nixlore.dev>
-References: <412901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
+Date: Sun, 01 Jun 2025 10:23:55 +0000
+Message-ID: <412880.c2926981290@nixpkgs.nixlore.dev>
+In-Reply-To: <412880@nixpkgs.nixlore.dev>
+References: <412880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412901/commits/e1553ec891ad8f2a0bf6152f94d1a2bfcbf8b162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#issuecomment-2926981290
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no reason not to build the NixOS manual on stable branches as
-well.
+You could look at the crane package for reference maybe.
+It has 3 outputs total: out (the main/default one), crane, and gcrane.
+The binaries are moved into their respective outputs and symlinks are added to `out`.
+There are also completion files being generated but that may not be necessary.
+Overall it just means by default if someone does `nix-shell -p crane` or installs it they'll get both, if someone only needs crane they can specify `crane.crane`
 
-Also removing the restricted-eval, because it turned out not to be
-necessary for the nixpkgs-manual either.
-
-(cherry picked from commit 7f6370832b71f8299eac3279f610ed03a961ba1e)
----
- .github/workflows/manual-nixos-v2.yml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index 653a5a92fbfd..640cb605433c 100644
---- a/.github/workflows/manual-nixos-v2.yml
-+++ b/.github/workflows/manual-nixos-v2.yml
-@@ -7,6 +7,7 @@ on:
-   pull_request_target:
-     branches:
-       - master
-+      - release-*
-     paths:
-       - "nixos/**"
-       # Also build when the nixpkgs doc changed, since we take things like
-@@ -52,7 +53,7 @@ jobs:
- 
-       - name: Build NixOS manual
-         id: build-manual
--        run: NIX_PATH=nixpkgs=$(pwd)/untrusted nix-build --option restrict-eval true untrusted/ci -A manual-nixos --argstr system ${{ matrix.system }}
-+        run: nix-build untrusted/ci -A manual-nixos --argstr system ${{ matrix.system }}
- 
-       - name: Upload NixOS manual
-         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+For other examples searching for `outputs =` should find a few things. :)

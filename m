@@ -1,91 +1,48 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ollama: 0.4.8 -> 0.5.1
-Date: Sun, 01 Jun 2025 06:23:06 +0000
-Message-ID: <412766.c2926646108@nixpkgs.nixlore.dev>
-In-Reply-To: <412766@nixpkgs.nixlore.dev>
-References: <412766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pysml: 0.1.4 -> 0.1.5
+Date: Sun, 01 Jun 2025 06:29:23 +0000
+Message-ID: <412840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412766#issuecomment-2926646108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412840
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/mtdcr/pysml/releases/tag/0.1.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 412766`
-Commit: `e12409a3b2369958cc50fd88e99fd924a28006a0`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- frigate
-
-  :white_check_mark: 35 packages built:
-
-- home-assistant-component-tests.ollama
-- oterm
-- oterm.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python312Packages.ollama
-- python312Packages.ollama.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-- python313Packages.ollama
-- python313Packages.ollama.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-- seagoat
-- seagoat.dist
-- textlsp
-- textlsp.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-frigate
-<pre>frigate/test/test_object_detector.py::TestLocalObjectDetector::test_detect_raw_given_tensor_input_should_return_api_detect_raw_result
-  /build/frigate-0.15.1-source/frigate/test/test_object_detector.py:47: PydanticDeprecatedSince20: `parse_obj_as` is deprecated. Use `pydantic.TypeAdapter.validate_python` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
-    detector_config=parse_obj_as(DetectorConfig, {"type": "cpu", "model": {}})
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-frigate/test/test_object_detector.py::TestLocalObjectDetector::test_localdetectorprocess_should_only_create_specified_detector_type
-  /build/frigate-0.15.1-source/frigate/test/test_object_detector.py:22: PydanticDeprecatedSince20: `parse_obj_as` is deprecated. Use `pydantic.TypeAdapter.validate_python` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
-    test_cfg = parse_obj_as(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED frigate/test/test_http.py::TestHttp::test_recordings - assert []
-==== 1 failed, 165 passed, 1 deselected, 1837 warnings in 98.27s (0:01:38) =====</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412840
+base-commit: c6416d5cc826a836d94b4e04e904307ba7ae625b

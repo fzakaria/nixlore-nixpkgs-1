@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.21.1 -> 0.22.0
-Date: Sun, 01 Jun 2025 14:01:23 +0000
-Message-ID: <409568.merged.1748786483@nixpkgs.nixlore.dev>
-In-Reply-To: <409568@nixpkgs.nixlore.dev>
-References: <409568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remmina: fix Python 3 not available on `PATH`
+Date: Sun, 01 Jun 2025 14:17:53 +0000
+Message-ID: <410017.merged.1748787473@nixpkgs.nixlore.dev>
+In-Reply-To: <410017@nixpkgs.nixlore.dev>
+References: <410017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409568
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410017
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39082c75c30388f18f18f7630324f006d0757703.
+Merged into master as 2a5cd25f4059cae27dcf13d16e80347dfb845099.

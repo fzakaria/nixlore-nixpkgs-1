@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: patch to fix missing libs folder, unstable-2024-03-13 -> unstable-2025-05-08
-Date: Sun, 01 Jun 2025 05:10:18 +0000
-Message-ID: <412232.c2926528238@nixpkgs.nixlore.dev>
-In-Reply-To: <412232@nixpkgs.nixlore.dev>
-References: <412232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archlinux-logout: init at 24.04-01
+Date: Sun, 01 Jun 2025 05:38:51 +0000
+Message-ID: <412499.r2885153003@nixpkgs.nixlore.dev>
+In-Reply-To: <412499@nixpkgs.nixlore.dev>
+References: <412499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412232#issuecomment-2926528238
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412499#pullrequestreview-2885153003
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5528
+Reviewed-by: ghost <ghost@users.noreply.github.com>

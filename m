@@ -1,48 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.14.0 -> 3.15.0
-Date: Sun, 01 Jun 2025 20:16:38 +0000
-Message-ID: <413014.c2927824362@nixpkgs.nixlore.dev>
-In-Reply-To: <413014@nixpkgs.nixlore.dev>
-References: <413014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: add max06 as maintainer
+Date: Sun, 01 Jun 2025 20:20:30 +0000
+Message-ID: <413019.rc2119556184@nixpkgs.nixlore.dev>
+In-Reply-To: <413019.rc2119535008@nixpkgs.nixlore.dev>
+References: <413019@nixpkgs.nixlore.dev> <413019.rc2119535008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413014#issuecomment-2927824362
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413019#discussion_r2119556184
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+> @@ -235,6 +235,7 @@ stdenv.mkDerivation rec {
+>      mainProgram = "vivaldi";
+>      maintainers = with lib.maintainers; [
+>        marcusramberg
+> +      max06
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413014`
-Commit: `e5e3fea243fa28b3f07be66a1743e6f0c5210c40`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bacon
+See pr description 👍🏼 (PR is waiting for merge)

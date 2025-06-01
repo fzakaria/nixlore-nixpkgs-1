@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 118.0.5461.60 -> 119.0.5497.40
-Date: Sun, 01 Jun 2025 12:36:56 +0000
-Message-ID: <404529.closed.1748781416@nixpkgs.nixlore.dev>
-In-Reply-To: <404529@nixpkgs.nixlore.dev>
-References: <404529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabiwallet: 2.5.1 -> 2.6.0
+Date: Sun, 01 Jun 2025 12:37:24 +0000
+Message-ID: <404542.merged.1748781444@nixpkgs.nixlore.dev>
+In-Reply-To: <404542@nixpkgs.nixlore.dev>
+References: <404542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404542
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7e8ea565d2354cdf0065e42748bda87472d473be.

@@ -1,32 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todds: init at 0.4.1
-Date: Sun, 01 Jun 2025 20:50:52 +0000
-Message-ID: <413001.rc2119582003@nixpkgs.nixlore.dev>
-In-Reply-To: <413001.patch.aace24d3f69f@nixpkgs.nixlore.dev>
-References: <413001@nixpkgs.nixlore.dev> <413001.patch.aace24d3f69f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add max06
+Date: Sun, 01 Jun 2025 20:50:54 +0000
+Message-ID: <413015.c2927883560@nixpkgs.nixlore.dev>
+In-Reply-To: <413015@nixpkgs.nixlore.dev>
+References: <413015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413001#discussion_r2119582003
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2927883560
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  boost,
-> +  fmt,
-> +  hyperscan,
-> +  opencv,
-> +  tbb_2021_11,
-> +  fetchFromGitHub,
-> +}:
-> +stdenv.mkDerivation rec {
+@Daholli I would usually agree with that. On the other hand this would require me cloning the fork locally just to squash the commits, while you have a nice big green button saying "squash and merge" doing that automatically 😆 
 
-I am not familiar with C++ builds but do you need rec here?
-Otherwise I think using ( finalAttrs: {
-finalAttrs.version
-}
-
-was the preferred way of doing this
+(I'll clone the fork, squash the commits and force-push them back to get this PR merged quickly. In the meantime I'd like to know why using this feature here on github isn't an option.)

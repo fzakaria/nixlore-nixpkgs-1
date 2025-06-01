@@ -1,39 +1,23 @@
-From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libqalculate: add wayland support with dependent gnuplot
-Date: Sun, 01 Jun 2025 17:36:52 +0000
-Message-ID: <411795.c2927594785@nixpkgs.nixlore.dev>
-In-Reply-To: <411795@nixpkgs.nixlore.dev>
-References: <411795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: add `versionCheckKeepEnvironment` parameter
+Date: Sun, 01 Jun 2025 17:41:49 +0000
+Message-ID: <411609.rc2119374675@nixpkgs.nixlore.dev>
+In-Reply-To: <411609.rc2115937291@nixpkgs.nixlore.dev>
+References: <411609@nixpkgs.nixlore.dev> <411609.rc2115937291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411795#issuecomment-2927594785
-X-GitHub-Login: chopper2000uk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411609#discussion_r2119374675
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I totally agree with `qalc` being more informative. 
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -33,6 +33,8 @@ The variables that this phase control are:
+>  - `dontVersionCheck`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase). Useful if you do want to load the bash functions of the hook, but run them differently.
+>  - `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults roughly to `${placeholder "out"}/bin/${pname}`. Using `$out` in the value of this variable won't work, as environment variables from this variable are not expanded by the hook. Hence using `placeholder` is unavoidable.
+>  - `versionCheckProgramArg`: The argument that needs to be passed to `versionCheckProgram`. If undefined the hook tries first `--help` and then `--version`. Examples: `version`, `-V`, `-v`.
+> +- `versionCheckKeepEnvironment`: A list of environment variables to keep and pass to the command.
+> +- `versionCheckDontIgnoreEnvironment`: Don't use `--ignore-environment` and pass all environment variables to the command. Prefer `versionCheckKeepEnvironment` if possible.
 
-As far as your change, obviously I'm biased in my requirements. So take what you think would be beneficial.
-
-Whilst clearer on `libqalculate`s `gnuplot` dependency, I'm not sure it gains much on what I currently have:
-```nix
-overlays = [ 
-(final: prev: {
-  gnuplot = prev.gnuplot.override {
-    withQt = true;
-  };
-})
-];
-```
-note: `gnuplot = prev.gnuplot_qt` causes infinite recursion.
-
-The default for compatibility would still use the non `qt` version of `gnuplot`, so the only version cached will be the same as it is currently, requiring a local builds. Also any `gnuplot` rebuild will trigger a `libqalculate` rebuild, as it currently does, along with the chain of all the packages dependent on it. I'm not too sure if that should be the case for an optional dependency, or at lease triggering a full rebuild. Arguably as you say if it was a configuration option it wouldn't be an issue.
-
-I was wondering if something kinda like this:
-
-https://github.com/chopper2000uk/nixpkgs/commit/dddfafb7d1d4078bab461f1e64bb8d8c7b4e7f27
-
-In conjunction with the overlay above this would only trigger a local build of `libqalculate`, the thin wrapper that sets the `$PATH` and leverages the cached build of `libcalculate-unwrapped`. All packages that depend on `libqalculate` like `qalculate-{gtk,qt}` would utilise this version with the wrapped path to `gnuplot-qt`.
-
-Either way interested in your opinion.
+@drupol @doronbehar I merged them now and adjusted the only use of `versionCheckDontIgnoreEnvironment` so far.

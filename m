@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapproxy: 4.1.1 -> 4.1.2
-Date: Sun, 01 Jun 2025 11:49:02 +0000
-Message-ID: <412916.patch.198bdbc88819@nixpkgs.nixlore.dev>
-In-Reply-To: <412916@nixpkgs.nixlore.dev>
-References: <412916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
+Date: Sun, 01 Jun 2025 11:53:28 +0000
+Message-ID: <412913.r2885525685@nixpkgs.nixlore.dev>
+In-Reply-To: <412913@nixpkgs.nixlore.dev>
+References: <412913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412916/commits/198bdbc88819d2d5f8e8fde923ce2ec6b5f09b17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#pullrequestreview-2885525685
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mapproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mapproxy/package.nix b/pkgs/by-name/ma/mapproxy/package.nix
-index 1afe2d500365..c59573b4bb09 100644
---- a/pkgs/by-name/ma/mapproxy/package.nix
-+++ b/pkgs/by-name/ma/mapproxy/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mapproxy";
--  version = "4.1.1";
-+  version = "4.1.2";
-   disabled = python3Packages.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "mapproxy";
-     repo = "mapproxy";
-     tag = version;
--    hash = "sha256-rsravNSmvx1/291VvfRm0Yx1eg32UJd+egeG4S2SNnk=";
-+    hash = "sha256-sh0kViv1Ax/2YPL2ON+X03d5Moa2oPWhb4Rp6Ni5AAY=";
-   };
- 
-   prePatch = ''
+The conditional clang-patch fails to apply. Investigating.

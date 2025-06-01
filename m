@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.6.9 -> 1.7.1
-Date: Sun, 01 Jun 2025 09:29:13 +0000
-Message-ID: <407716.closed.1748770153@nixpkgs.nixlore.dev>
-In-Reply-To: <407716@nixpkgs.nixlore.dev>
-References: <407716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.4.2 -> 1.4.3
+Date: Sun, 01 Jun 2025 11:05:52 +0000
+Message-ID: <407597.merged.1748775952@nixpkgs.nixlore.dev>
+In-Reply-To: <407597@nixpkgs.nixlore.dev>
+References: <407597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407716
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407597
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f121c957773bdbe501e6c094eddf0659f9bb72f2.

@@ -1,17 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add max06
-Date: Sun, 01 Jun 2025 20:53:35 +0000
-Message-ID: <413015.c2927887599@nixpkgs.nixlore.dev>
-In-Reply-To: <413015@nixpkgs.nixlore.dev>
-References: <413015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.14.0 -> 3.15.0
+Date: Sun, 01 Jun 2025 20:53:45 +0000
+Message-ID: <413014.merged.1748811225@nixpkgs.nixlore.dev>
+In-Reply-To: <413014@nixpkgs.nixlore.dev>
+References: <413014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2927887599
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413014
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I'll clone the fork, squash the commits and force-push them back to get this PR merged quickly. In the meantime I'd like to know why using this feature here on github isn't an option.)
-
-I think the main idea is to preserve the git history, and gpg signatures of the commits. while this could probably be done on some occasions, I am not sure if this is even allowed by the merge policy
+Merged into master as 43960974ec4862237adf5de054bb2709af75dbcb.

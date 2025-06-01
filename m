@@ -1,122 +1,46 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.rtl8852au: fix build
-Date: Sun, 01 Jun 2025 05:03:38 +0000
-Message-ID: <412828.patch.efffd1986caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.rtl8852au: only build for x86_64
+Date: Sun, 01 Jun 2025 05:03:39 +0000
+Message-ID: <412828.patch.d79de208f79d@nixpkgs.nixlore.dev>
 In-Reply-To: <412828@nixpkgs.nixlore.dev>
 References: <412828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412828/commits/efffd1986caf746582e9d331e24295b95d42e9a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412828/commits/d79de208f79daa38e25b5e974bb5727bcc0bee40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for kernels >= 6.13 and 6.14
+as it appears that it doesn't work on aarch64. Also, mark as broken on
+hardened kernels which are older than 6.*
 
-(cherry picked from commit a6f66b0251e349dffe39c163935cf698f307e2b1)
+(cherry picked from commit 79c1cf6a24aeea4d8195263035961c1d23627ebb)
 ---
- pkgs/os-specific/linux/rtl8852au/default.nix  |  5 ++
- .../fix-build-for-kernels-6.13-6.14.patch     | 77 +++++++++++++++++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rtl8852au/fix-build-for-kernels-6.13-6.14.patch
+ pkgs/os-specific/linux/rtl8852au/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/rtl8852au/default.nix b/pkgs/os-specific/linux/rtl8852au/default.nix
-index 5adbffc6fba9..8e362dad3e21 100644
+index 8e362dad3e21..2002b678b613 100644
 --- a/pkgs/os-specific/linux/rtl8852au/default.nix
 +++ b/pkgs/os-specific/linux/rtl8852au/default.nix
-@@ -27,6 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "format"
-   ];
+@@ -60,13 +60,18 @@ stdenv.mkDerivation (finalAttrs: {
+     nuke-refs $out/lib/modules/*/kernel/net/wireless/*.ko
+   '';
  
-+  patches = [
-+    # https://github.com/lwfinger/rtl8852au/pull/115
-+    ./fix-build-for-kernels-6.13-6.14.patch
-+  ];
++  # GCC 14 makes this an error by default
++  env.NIX_CFLAGS_COMPILE = "-Wno-designated-init";
 +
-   postPatch = ''
-     substituteInPlace ./Makefile \
-       --replace-fail /sbin/depmod \# \
-diff --git a/pkgs/os-specific/linux/rtl8852au/fix-build-for-kernels-6.13-6.14.patch b/pkgs/os-specific/linux/rtl8852au/fix-build-for-kernels-6.13-6.14.patch
-new file mode 100644
-index 000000000000..bc40520d11fc
---- /dev/null
-+++ b/pkgs/os-specific/linux/rtl8852au/fix-build-for-kernels-6.13-6.14.patch
-@@ -0,0 +1,77 @@
-+From c65ed43f42656aecf43e7ea80c58d204c3c67aca Mon Sep 17 00:00:00 2001
-+From: Soham Nandy <soham.nandy2006@gmail.com>
-+Date: Fri, 28 Mar 2025 17:24:55 +0530
-+Subject: [PATCH 1/2] rtl8852au(fix): remove MODULE_IMPORT and net_device for
-+ kernel versions over 6.13
-+
-+---
-+ os_dep/linux/ioctl_cfg80211.c | 3 +++
-+ os_dep/osdep_service_linux.c  | 4 ++++
-+ 2 files changed, 7 insertions(+)
-+
-+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
-+index 2b79c97..277dffb 100755
-+--- a/os_dep/linux/ioctl_cfg80211.c
-++++ b/os_dep/linux/ioctl_cfg80211.c
-+@@ -6350,6 +6350,9 @@ static void rtw_get_chbwoff_from_cfg80211_chan_def(
-+ 
-+ static int cfg80211_rtw_set_monitor_channel(struct wiphy *wiphy
-+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0))
-++	, struct net_device *dev
-++#endif
-+ 	, struct cfg80211_chan_def *chandef
-+ #else
-+ 	, struct ieee80211_channel *chan
-+diff --git a/os_dep/osdep_service_linux.c b/os_dep/osdep_service_linux.c
-+index fe47c3b..8fdbcfc 100644
-+--- a/os_dep/osdep_service_linux.c
-++++ b/os_dep/osdep_service_linux.c
-+@@ -390,7 +390,9 @@ static int openFile(struct file **fpp, const char *path, int flag, int mode)
-+ 	struct file *fp;
-+ 
-+ #if defined(MODULE_IMPORT_NS)
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) && LINUX_VERSION_CODE < KERNEL_VERSION(6, 13, 0))
-+ 	MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
-++#endif
-+ #endif
-+ 
-+ 	fp = filp_open(path, flag, mode);
-+@@ -508,7 +510,9 @@ static int isFileReadable(const char *path, u32 *sz)
-+ 	char buf;
-+ 
-+ #if defined(MODULE_IMPORT_NS)
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) && LINUX_VERSION_CODE < KERNEL_VERSION(6, 13, 0))
-+ 	MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
-++#endif
-+ #endif
-+ 
-+ 	fp = filp_open(path, O_RDONLY, 0);
-+
-+From 91d168fc5aa818b4e85aa5b2b43d7f25470e925c Mon Sep 17 00:00:00 2001
-+From: Soham Nandy <soham.nandy2006@gmail.com>
-+Date: Mon, 7 Apr 2025 10:25:03 +0530
-+Subject: [PATCH 2/2] rtl8852au(fix): get_tx_power callback by adding link_id
-+ parameter
-+
-+kernel versions >6.14 cfg80211_ops was updated to include an unsigned
-+int link_id parameter.
-+---
-+ os_dep/linux/ioctl_cfg80211.c | 4 ++++
-+ 1 file changed, 4 insertions(+)
-+
-+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
-+index 277dffb..3d7620e 100755
-+--- a/os_dep/linux/ioctl_cfg80211.c
-++++ b/os_dep/linux/ioctl_cfg80211.c
-+@@ -4454,6 +4454,10 @@ static int cfg80211_rtw_set_txpower(struct wiphy *wiphy,
-+ static int cfg80211_rtw_get_txpower(struct wiphy *wiphy,
-+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-+ 	struct wireless_dev *wdev,
-++	
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,14,0))
-++	unsigned int link_id,
-++#endif
-+ #endif
-+ 	int *dbm)
-+ {
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Driver for Realtek 802.11ac, rtl8852au, provides the 8852au mod";
+     homepage = "https://github.com/lwfinger/rtl8852au";
+     license = licenses.gpl2Only;
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
++    # FIX: error: invalid initializer
++    broken = kernel.kernelOlder "6" && kernel.isHardened;
+     maintainers = with maintainers; [ lonyelon ];
+   };
+ })

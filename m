@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] postman: 1.44.0 -> 1.46.6
-Date: Sun, 01 Jun 2025 09:43:58 +0000
-Message-ID: <410886.merged.1748771038@nixpkgs.nixlore.dev>
-In-Reply-To: <410886@nixpkgs.nixlore.dev>
-References: <410886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] cinny-{unwrapped,desktop}: 4.6.0 -> 4.8.0
+Date: Sun, 01 Jun 2025 10:18:22 +0000
+Message-ID: <410663.c2926976441@nixpkgs.nixlore.dev>
+In-Reply-To: <410663@nixpkgs.nixlore.dev>
+References: <410663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410886
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410663#issuecomment-2926976441
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as aa4a19d11c25ed727feceeb98efe2bf5c14f9a7d.
+> The check-cherry-picks failure is very confusing. It somehow looks like the job ran in the context of your fork and can't find the last two commits on master. Could you please rebase to trigger it again?
+
+Yeah, I created this PR before the last two commits were merged into master. I'll rebase

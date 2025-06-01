@@ -1,54 +1,27 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "kahlstrm" <kahlstrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: add max06 as maintainer
-Date: Sun, 01 Jun 2025 20:02:24 +0000
-Message-ID: <413019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsoft-identity-broker: fix runtime link errors, add sensible JVM memory & GC-options
+Date: Sun, 01 Jun 2025 20:02:25 +0000
+Message-ID: <413017.rc2119530377@nixpkgs.nixlore.dev>
+In-Reply-To: <413017.patch.93d8438cf273@nixpkgs.nixlore.dev>
+References: <413017@nixpkgs.nixlore.dev> <413017.patch.93d8438cf273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413019
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413017#discussion_r2119530377
+X-GitHub-Login: kahlstrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+> diff --git a/pkgs/by-name/mi/microsoft-identity-broker/package.nix b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+> @@ -60,13 +53,18 @@ stdenv.mkDerivation rec {
+> [...]
+>        --add-flags "-verbose" \
+> +      --add-flags "com.microsoft.identity.broker.service.IdentityBrokerService"
+> +
+> +    makeWrapper ${openjdk11}/bin/java $out/bin/microsoft-identity-device-broker \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
+>        --add-flags "-classpath $classpath" \
+> -      --add-flags "com.microsoft.identity.broker.service.DeviceBrokerService" \
+> -      --add-flags "save"
 
-- Follow-up for the vivaldi re-init in #412571: Add myself as maintainer
-
-(Added myself to the nixpkgs maintainer list in #413015)
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Notifying @marcusramberg and @wineee
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413019
-base-commit: 6491478c106d6bd9a7b0e49168fb4320a52b9ff8
+This (the `save` argument) I removed as the original package doesn't seem to have this argument passed in to `microsoft-identity-device-broker` either.

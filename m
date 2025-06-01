@@ -1,48 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] saber: 0.25.6 -> 0.25.9
-Date: Sun, 01 Jun 2025 14:53:10 +0000
-Message-ID: <412960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart.super_native_extensions: support git source
+Date: Sun, 01 Jun 2025 14:53:11 +0000
+Message-ID: <412960.patch.ffd4301f5708@nixpkgs.nixlore.dev>
+In-Reply-To: <412960@nixpkgs.nixlore.dev>
+References: <412960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412960/commits/ffd4301f5708a1be1e634f08d34564534076c609
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/saber-notes/saber/compare/v0.25.6...v0.25.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../super_native_extensions/default.nix       | 24 +++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/412960
-base-commit: 167e4dc48d6b1f4dc189b2f299d438f3a50edc7e
+diff --git a/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix b/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
+index 8528855f2b10..0fd428a26506 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
+@@ -17,12 +17,26 @@ let
+     pname = "super_native_extensions-rs";
+     inherit version src;
+ 
++    unpackPhase = ''
++      runHook preUnpack
++
++      if [ -d $src/super_native_extensions ]; then
++        cp -r $src/super_native_extensions ${src.name}
++      else
++        cp -r $src ${src.name}
++      fi
++      chmod -R u+w -- "$sourceRoot"
++
++      runHook postUnpack
++    '';
++
+     sourceRoot = "${src.name}/rust";
+ 
+     useFetchCargoVendor = true;
+ 
+     cargoHash =
+       rec {
++        _0_9_1 = _0_9_0-dev_6;
+         _0_9_0-dev_6 = "sha256-1yJIbBxScmkCwy/e+/z2cYA8qQBfT0yoIBmOSPVd4h4=";
+         _0_9_0-dev_5 = _0_8_22;
+         _0_9_0-dev_3 = _0_8_22;
+@@ -69,8 +83,14 @@ stdenv.mkDerivation {
+     runHook preInstall
+ 
+     cp -r "$src" "$out"
+-    chmod +rwx $out/cargokit/cmake/cargokit.cmake
+-    cp ${fakeCargokitCmake} $out/cargokit/cmake/cargokit.cmake
++    if [ -d $out/super_native_extensions ]; then
++      pushd $out/super_native_extensions
++    else
++      pushd $out
++    fi
++    chmod +rwx cargokit/cmake/cargokit.cmake
++    cp ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
++    popd
+ 
+     runHook postInstall
+   '';

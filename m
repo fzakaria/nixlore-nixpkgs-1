@@ -1,17 +1,20 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update numinit's keys
-Date: Sun, 01 Jun 2025 03:12:19 +0000
-Message-ID: <412810.r2884998335@nixpkgs.nixlore.dev>
-In-Reply-To: <412810@nixpkgs.nixlore.dev>
-References: <412810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] binary: 5.2 -> 5.3
+Date: Sun, 01 Jun 2025 03:16:41 +0000
+Message-ID: <412823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412810#pullrequestreview-2884998335
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #412031.
 
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/412823
+base-commit: 49fc8fb87a4f220c5964c25d461d03457d1e6bf1

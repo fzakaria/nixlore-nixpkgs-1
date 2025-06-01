@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: remove unecessary dependency
-Date: Sun, 01 Jun 2025 20:27:34 +0000
-Message-ID: <411811.c2927850628@nixpkgs.nixlore.dev>
-In-Reply-To: <411811@nixpkgs.nixlore.dev>
-References: <411811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.674 -> 0.676
+Date: Sun, 01 Jun 2025 20:29:30 +0000
+Message-ID: <411649.merged.1748809770@nixpkgs.nixlore.dev>
+In-Reply-To: <411649@nixpkgs.nixlore.dev>
+References: <411649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411811#issuecomment-2927850628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411649
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passthru test failure for aarch64-linux reported by ofborg expected?
+Merged into master as 96f5a74133a7d20b2a3e3eabaa40934dca3b504e.

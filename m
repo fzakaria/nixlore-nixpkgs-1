@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: drop
-Date: Sun, 01 Jun 2025 18:26:24 +0000
-Message-ID: <412025.c2927654658@nixpkgs.nixlore.dev>
-In-Reply-To: <412025@nixpkgs.nixlore.dev>
-References: <412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
+Date: Sun, 01 Jun 2025 18:35:36 +0000
+Message-ID: <411663.c2927670834@nixpkgs.nixlore.dev>
+In-Reply-To: <411663@nixpkgs.nixlore.dev>
+References: <411663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412025#issuecomment-2927654658
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2927670834
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We require an active committer among the maintainers list for browsers
+I was hoping that with the bot driving most of the updates we can rely on the merge-bot to merge once we tested the update.
 
-Thanks I was not aware of that. TIL !
+But yeah I don't think any of the new maintainers qualify to be committers

@@ -1,21 +1,89 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rizin: 0.7.4 -> 0.8.1, cutter: 2.3.4 -> 2.4.1, cutterPlugins.jsdec: 0.7.0 -> 0.8.0, cutterPlugins.rz-ghidra: 0.7.0 -> 0.8.0
-Date: Tue, 27 May 2025 21:58:23 +0000
-Message-ID: <408117.r2872833047@nixpkgs.nixlore.dev>
-In-Reply-To: <408117@nixpkgs.nixlore.dev>
-References: <408117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.05] pypy: 7.3.17 -> 7.3.19
+Date: Sun, 01 Jun 2025 07:53:04 +0000
+Message-ID: <408059.c2926759468@nixpkgs.nixlore.dev>
+In-Reply-To: <408059@nixpkgs.nixlore.dev>
+References: <408059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408117#pullrequestreview-2872833047
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408059#issuecomment-2926759468
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I could build and use cutter and rizin on `x86_64-linux`. Both with jsdec and rz-ghidra.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(building pkgsLLVM.rizin is broken, but it was already broken before)
+Command: `nixpkgs-review pr 408059`
 
-Reviewed-by: tnias <tnias@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- fbpanel
+- tests.writers.simple.pypy3NoLibs
+
+  :white_check_mark: 6 packages built:
+
+- cvs2svn
+- cvs2svn.dist
+- nixpkgs-manual
+- pypy (pypy2, pypy27)
+- pypy3 (pypy311)
+- pypy310
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- fbpanel
+- tests.writers.simple.pypy3NoLibs
+
+  :white_check_mark: 6 packages built:
+
+- cvs2svn
+- cvs2svn.dist
+- nixpkgs-manual
+- pypy (pypy2, pypy27)
+- pypy3 (pypy311)
+- pypy310
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.writers.simple.pypy3NoLibs
+
+  :white_check_mark: 6 packages built:
+
+- cvs2svn
+- cvs2svn.dist
+- nixpkgs-manual
+- pypy (pypy2, pypy27)
+- pypy3 (pypy311)
+- pypy310
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.writers.simple.pypy3NoLibs
+
+  :white_check_mark: 6 packages built:
+
+- cvs2svn
+- cvs2svn.dist
+- nixpkgs-manual
+- pypy (pypy2, pypy27)
+- pypy3 (pypy311)
+- pypy310
+
+---
+
+`tests.writers.simple.pypy3NoLibs` seems to be a regression.

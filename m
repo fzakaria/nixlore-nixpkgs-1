@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
-Date: Sun, 01 Jun 2025 09:12:18 +0000
-Message-ID: <411459.rc2118920437@nixpkgs.nixlore.dev>
-In-Reply-To: <411459.patch.42fa505cf79a@nixpkgs.nixlore.dev>
-References: <411459@nixpkgs.nixlore.dev> <411459.patch.42fa505cf79a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: add `package` option
+Date: Sun, 01 Jun 2025 09:23:04 +0000
+Message-ID: <411451.rc2118933708@nixpkgs.nixlore.dev>
+In-Reply-To: <411451.rc2118838342@nixpkgs.nixlore.dev>
+References: <411451@nixpkgs.nixlore.dev> <411451.rc2118838342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#discussion_r2118920437
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411451#discussion_r2118933708
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-hacker-news/default.nix b/pkgs/development/python-modules/llm-hacker-news/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -4,22 +4,30 @@
 > [...]
-> +  };
+> +    enable = lib.mkEnableOption "dnscrypt-proxy2";
 > +
-> +  build-system = [
-> +    setuptools
-> +    llm
-> +  ];
-> +  dependencies = [ ];
-> +
+> +    package = lib.mkOption {
+> +      type = lib.types.package;
+> +      default = pkgs.dnscrypt-proxy;
+> +      defaultText = lib.literalExpression "pkgs.dnscrypt-proxy";
+> +      description = "The package to use";
+> +    };
 
-Please remove.
+Nice, I don't know there is such a function.

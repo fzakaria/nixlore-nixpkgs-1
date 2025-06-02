@@ -1,55 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/check-cherry-picks: minimize more than one old review
-Date: Mon, 02 Jun 2025 21:08:44 +0000
-Message-ID: <413375.patch.0f3e4d08d072@nixpkgs.nixlore.dev>
-In-Reply-To: <413375@nixpkgs.nixlore.dev>
-References: <413375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.jsaddle-warp: fix build and tests
+Date: Mon, 02 Jun 2025 21:08:47 +0000
+Message-ID: <413334.rc2122160500@nixpkgs.nixlore.dev>
+In-Reply-To: <413334.rc2122109099@nixpkgs.nixlore.dev>
+References: <413334@nixpkgs.nixlore.dev> <413334.rc2122109099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413375/commits/0f3e4d08d0729bd79b6b3211e265e656fb69f318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413334#discussion_r2122160500
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After we removed the dismissed-review workflow, it can happen that
-multiple non-minimized reviews exist after a force push. To avoid
-cluttering the PR's history while it's actively worked on, we minimize
-all of them instead of only the latest.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1645,16 +1645,7 @@ with haskellLib;
+> [...]
+> -      # https://github.com/ghcjs/jsaddle/pull/158
+> -      (fetchpatch {
+> -        url = "https://github.com/ghcjs/jsaddle/commit/3a5648dd2e326c589170b58af711c72ab2a10a84.patch";
+> -        relative = "jsaddle-warp";
+> -        sha256 = "sha256-Eqm/oFRvQsAWtmd/Q1m25lOlcYB+j4bJ27t43CzZpHo=";
+> -      })
+> -      (dontCheck super.jsaddle-warp);
+> +  jsaddle-warp = addTestToolDepends [pkgs.nodejs] super.jsaddle-warp;
 
-(cherry picked from commit 82c6ea2ddc9a2d59c8c765f76bee8141d051f71c)
----
- .github/workflows/check-cherry-picks.yml | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
-
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-index b7d914caffdc..77aafd9f0ff2 100644
---- a/.github/workflows/check-cherry-picks.yml
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -115,16 +115,17 @@ jobs:
-                 repo: context.repo.repo,
-                 pull_number: context.payload.pull_request.number
-               })).filter(review =>
--                review.user.login == 'github-actions[bot]' &&
--                review.state == 'CHANGES_REQUESTED'
-+                review.user.login == 'github-actions[bot]'
-               ).map(async (review) => {
--                await github.rest.pulls.dismissReview({
--                  owner: context.repo.owner,
--                  repo: context.repo.repo,
--                  pull_number: context.payload.pull_request.number,
--                  review_id: review.id,
--                  message: 'All cherry-picks are good now, thank you!'
--                })
-+                if (review.state == 'CHANGES_REQUESTED') {
-+                  await github.rest.pulls.dismissReview({
-+                    owner: context.repo.owner,
-+                    repo: context.repo.repo,
-+                    pull_number: context.payload.pull_request.number,
-+                    review_id: review.id,
-+                    message: 'All cherry-picks are good now, thank you!'
-+                  })
-+                }
-                 await github.graphql(`mutation($node_id:ID!) {
-                   minimizeComment(input: {
-                     classifier: RESOLVED,
+Argh, this again. Fixed

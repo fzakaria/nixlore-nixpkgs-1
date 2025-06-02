@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] winbox4: 4.0beta20 -> 4.0beta21
-Date: Mon, 02 Jun 2025 06:16:45 +0000
-Message-ID: <413032.merged.1748845005@nixpkgs.nixlore.dev>
-In-Reply-To: <413032@nixpkgs.nixlore.dev>
-References: <413032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains: rename pycharm-professional to pycharm, prepare community deprecation
+Date: Mon, 02 Jun 2025 06:34:56 +0000
+Message-ID: <412971.rc2120188269@nixpkgs.nixlore.dev>
+In-Reply-To: <412971.patch.c73953c7bea2@nixpkgs.nixlore.dev>
+References: <412971@nixpkgs.nixlore.dev> <412971.patch.c73953c7bea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413032
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412971#discussion_r2120188269
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 868acf043e4bf3a508ae6e994ae6bab92ea745aa.
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -304,21 +327,28 @@ rec {
+> [...]
+> +  inherit pycharm pycharm-bin; # TODO: Add pycharm-src once Jetbrains provides way to build PyCharm from source.
+>  
+> -  pycharm-community-src = buildPycharm {
+> -    pname = "pycharm-community";
+> -    fromSource = true;
+> -  };
+> +  # TODO: Replace with alias (see bottom) once pycharm-src is available.
+> +  pycharm-community-bin =
+
+This would pass CI if you only define these if `config.allowAliases` is true.

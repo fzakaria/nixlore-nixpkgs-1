@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: package build-time tools separately
-Date: Mon, 02 Jun 2025 00:47:59 +0000
-Message-ID: <404040.merged.1748825279@nixpkgs.nixlore.dev>
-In-Reply-To: <404040@nixpkgs.nixlore.dev>
-References: <404040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: enable Geopoly, Math functions and RBU extensions
+Date: Mon, 02 Jun 2025 08:08:43 +0000
+Message-ID: <403958.c2929336923@nixpkgs.nixlore.dev>
+In-Reply-To: <403958@nixpkgs.nixlore.dev>
+References: <403958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404040
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403958#issuecomment-2929336923
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 184cf80254382ba91cc0a86af2cb62b8d9d94637.
+Looks like builds are timing out :/

@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veryl: 0.16.0 -> 0.16.1
-Date: Mon, 02 Jun 2025 04:22:51 +0000
-Message-ID: <413114.closed.1748838171@nixpkgs.nixlore.dev>
-In-Reply-To: <413114@nixpkgs.nixlore.dev>
-References: <413114@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 04:23:14 +0000
+Message-ID: <413102.merged.1748838194@nixpkgs.nixlore.dev>
+In-Reply-To: <413102@nixpkgs.nixlore.dev>
+References: <413102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413102
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e2e964141638c581a4ba865504706bfd682f4c3f.

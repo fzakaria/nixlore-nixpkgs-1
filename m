@@ -1,51 +1,38 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "SirStone" <SirStone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-node: Preserve Git commit hash and date
-Date: Mon, 02 Jun 2025 17:22:35 +0000
-Message-ID: <413302.patch.afa09e5e8525@nixpkgs.nixlore.dev>
-In-Reply-To: <413302@nixpkgs.nixlore.dev>
-References: <413302@nixpkgs.nixlore.dev>
+Subject: Re: gitea: translation is missing for task "sync_repo_licenses"
+Date: Mon, 02 Jun 2025 17:23:58 +0000
+Message-ID: <413172.c2931687479@nixpkgs.nixlore.dev>
+In-Reply-To: <413172@nixpkgs.nixlore.dev>
+References: <413172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413302/commits/afa09e5e8525f6753fec6b9b45fd76b198edf235
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413172#issuecomment-2931687479
+X-GitHub-Login: SirStone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Defelo <mail@defelo.de>
-Co-authored-by: Martin Joerg <martin.joerg@gmail.com>
----
- pkgs/by-name/ra/radicle-node/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+I've found the issue!
 
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 1dd45c64f398..9024e11bddde 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -25,7 +25,13 @@ rustPlatform.buildRustPackage rec {
-   src = fetchgit {
-     url = "https://seed.radicle.xyz/z3gqcJUoA1n9HaHKufZs5FCSGazv5.git";
-     rev = "refs/namespaces/z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/refs/tags/v${version}";
--    hash = "sha256-RB8yDfttVTkZmk01ubLkwrwD6IYo3Ehe7bPosJzoQk4=";
-+    hash = "sha256-AWgLhL6GslE3r2FcZu2imV5ZtEKlUD+a4C5waRGO2lM=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse HEAD > $out/.git_head
-+      git -C $out log -1 --pretty=%ct HEAD > $out/.git_time
-+      rm -rf $out/.git
-+    '';
-   };
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-/6VlRwWtJfHf6tXD2HJUTbThwTYeZFTJqtaxclrm3+c=";
-@@ -37,6 +43,11 @@ rustPlatform.buildRustPackage rec {
-   ];
-   nativeCheckInputs = [ git ];
- 
-+  preBuild = ''
-+    export GIT_HEAD=$(<$src/.git_head)
-+    export SOURCE_DATE_EPOCH=$(<$src/.git_time)
-+  '';
-+
-   # tests regularly time out on aarch64
-   doCheck = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86;
- 
+In my configuration there was the option [services.gitea.useWizard](https://search.nixos.org/options?channel=25.05&show=services.gitea.useWizard&from=0&size=50&sort=relevance&type=packages&query=gitea.use) to TRUE
+
+As I switched it to FALSE the rebuild spitted out this errors:
+```
+ error:
+ Failed assertions:
+ - Exactly one of users.users.gitea.isSystemUser and users.users.gitea.isNormalUser must be set.
+
+ - users.users.gitea.group is unset. This used to default to
+ nogroup, but this is unsafe. For example you can create a group
+ for this user with:
+ users.users.gitea.group = "gitea";
+ users.groups.gitea = {};
+```
+
+So I've followed up fixing these missing parameters, build again and the service went up without showing the original error anymore.
+
+Thanks again for the support and pointing me to the right direction, I was taking as granted that my configuration was ok as it was working before the upgrade of the channel.
+
+Hopefully this bug report will be useful for other people.
+
+Cheers!

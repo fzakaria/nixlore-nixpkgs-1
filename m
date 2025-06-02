@@ -1,30 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
-Date: Mon, 02 Jun 2025 23:55:22 +0000
-Message-ID: <413395.rc2122353049@nixpkgs.nixlore.dev>
-In-Reply-To: <413395.rc2122349141@nixpkgs.nixlore.dev>
-References: <413395@nixpkgs.nixlore.dev> <413395.rc2122349141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datashader: 0.18.0 -> 0.18.1
+Date: Mon, 02 Jun 2025 23:55:34 +0000
+Message-ID: <413406.rc2122353216@nixpkgs.nixlore.dev>
+In-Reply-To: <413406.patch.b6827f586b28@nixpkgs.nixlore.dev>
+References: <413406@nixpkgs.nixlore.dev> <413406.patch.b6827f586b28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2122353049
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413406#discussion_r2122353216
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  postPatch = ''
-> +    ln -s ../lua .
-> +  '';
-> +
-> +  meta = {
-> +    description = "Index and navigate your code repository using vectorcode";
-> +    homepage = "https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md";
-> +    inherit (vectorcode) changelog license;
+> diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+> @@ -24,7 +24,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "datashader";
+> -  version = "0.18.0";
+> +  version = "0.18.1";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.9";
 
-Fixed.
-
-Also had to change the `ln -s` back to `cp -r` due to 
-> ERROR: noBrokenSymlinks: the symlink /nix/store/zx3wfwd7d4nx636sqpjpd2ld1vn7brv4-vimplugin-vectorcode.nvim-0.6.10/lua points to a missing target: /nix/store/lua
+```suggestion
+  disabled = pythonOlder "3.10";
+```
+or remove

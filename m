@@ -1,15 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.11.1 -> 1.12.0
-Date: Mon, 02 Jun 2025 16:32:46 +0000
-Message-ID: <412739.merged.1748881966@nixpkgs.nixlore.dev>
-In-Reply-To: <412739@nixpkgs.nixlore.dev>
-References: <412739@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: switch to UKI from bzImage
+Date: Mon, 02 Jun 2025 16:43:57 +0000
+Message-ID: <413039.c2931548028@nixpkgs.nixlore.dev>
+In-Reply-To: <413039@nixpkgs.nixlore.dev>
+References: <413039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412739
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413039#issuecomment-2931548028
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24e29d6dcf7d7d1d6c2f7ae3ecc899bf84cf903d.
+> For the current appoach to discover UKIs, we need this information in Bootspec ([NixOS/rfcs#165](https://github.com/NixOS/rfcs/pull/165)).
+
+How about an putting it into an extension?
+
+> Took a look at systemd-boot and I think it's also using bzImage
+
+Yes, they are.
+
+> You sure? I was using Lanzaboote AFAIK and it was using UKI (I could boot them using rEFInd.
+
+Lanzaboote bundles kernel and initrd into an UKI on its own. Maybe we can use a similar solution, if putting UKIs in the standard bootspec (or an extension) doesn't work.

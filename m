@@ -1,29 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.apsw: switch test suite
-Date: Mon, 02 Jun 2025 21:51:00 +0000
-Message-ID: <410077.rc2122225611@nixpkgs.nixlore.dev>
-In-Reply-To: <410077.patch.301d2c810d0f@nixpkgs.nixlore.dev>
-References: <410077@nixpkgs.nixlore.dev> <410077.patch.301d2c810d0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzip: 1.11.3 -> 1.11.4
+Date: Mon, 02 Jun 2025 22:32:28 +0000
+Message-ID: <410462.r2890114529@nixpkgs.nixlore.dev>
+In-Reply-To: <410462@nixpkgs.nixlore.dev>
+References: <410462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410077#discussion_r2122225611
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410462#pullrequestreview-2890114529
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
-> @@ -27,19 +25,13 @@ buildPythonPackage rec {
-> [...]
-> -    # no lines in errout.txt
-> -    "testWriteUnraisable"
-> -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ "testzzForkChecker" ];
-> +  # apsw explicitly doesn't use pytest
-> +  # see https://github.com/rogerbinns/apsw/issues/548#issuecomment-2891633403
-> +  checkPhase = ''
-> +    runHook preCheck
-> +      python -m apsw.tests
+Approved.
 
-```suggestion
-    python -m apsw.tests
-```
+No meaningful difference based on release notes. Doing a build.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

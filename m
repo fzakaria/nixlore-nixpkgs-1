@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ike-scan
-Date: Mon, 02 Jun 2025 20:32:59 +0000
-Message-ID: <413067.closed.1748896379@nixpkgs.nixlore.dev>
-In-Reply-To: <413067@nixpkgs.nixlore.dev>
-References: <413067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
+Date: Mon, 02 Jun 2025 20:33:03 +0000
+Message-ID: <413362.c2932389743@nixpkgs.nixlore.dev>
+In-Reply-To: <413362@nixpkgs.nixlore.dev>
+References: <413362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413067
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413362#issuecomment-2932389743
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is the bad duplicate PR. Don't look at this one.

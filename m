@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findex: 0.8.2 -> 0.8.3
-Date: Sun, 01 Jun 2025 12:40:29 +0000
-Message-ID: <405432.merged.1748781629@nixpkgs.nixlore.dev>
-In-Reply-To: <405432@nixpkgs.nixlore.dev>
-References: <405432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: 4.0.0 -> 4.0.1
+Date: Mon, 02 Jun 2025 19:56:03 +0000
+Message-ID: <405126.c2932250137@nixpkgs.nixlore.dev>
+In-Reply-To: <405126@nixpkgs.nixlore.dev>
+References: <405126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405432
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405126#issuecomment-2932250137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97e761a168611995c2f3193beaa9db38a8d80bab.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5538

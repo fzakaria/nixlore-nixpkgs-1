@@ -1,15 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vivaldi: add max06 as maintainer
-Date: Mon, 02 Jun 2025 10:34:08 +0000
-Message-ID: <413019.merged.1748860448@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 10:34:51 +0000
+Message-ID: <413019.c2929948435@nixpkgs.nixlore.dev>
 In-Reply-To: <413019@nixpkgs.nixlore.dev>
 References: <413019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413019
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413019#issuecomment-2929948435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d7fe1220b4493f6643b11602275a72f1aa7cc03.
+Successfully created backport PR for `release-25.05`:
+- #413195

@@ -1,27 +1,15 @@
-From: "kugland" <kugland@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pd-else: init at 1.0-rc13
-Date: Mon, 02 Jun 2025 14:29:30 +0000
-Message-ID: <413095.rc2121331287@nixpkgs.nixlore.dev>
-In-Reply-To: <413095.rc2121144598@nixpkgs.nixlore.dev>
-References: <413095@nixpkgs.nixlore.dev> <413095.rc2121144598@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.lgi: fail to dlopen cairo
+Date: Mon, 02 Jun 2025 14:33:05 +0000
+Message-ID: <413112.c2931018536@nixpkgs.nixlore.dev>
+In-Reply-To: <413112@nixpkgs.nixlore.dev>
+References: <413112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413095#discussion_r2121331287
-X-GitHub-Login: kugland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413112#issuecomment-2931018536
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pd-else/package.nix b/pkgs/by-name/pd/pd-else/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    mv else/ $out/else/
-> +    rm -rf $out/include/ $out/lib/
-> +  '';
-> +
-> +  postFixup = ''
-> +    # Patch binaries.
-> +    interpreter=$(cat $NIX_CC/nix-support/dynamic-linker)
-> +    find $out -type f -executable -exec patchelf --set-interpreter "$interpreter" --set-rpath ${lib.makeLibraryPath buildInputs} {} \;
-
-Oh, I didn’t know how to use that. I’ll try using it.
+There's also an old https://github.com/NixOS/nixpkgs/issues/139159 though symptoms reported are different there and there were some fixes to introspection code path since then.

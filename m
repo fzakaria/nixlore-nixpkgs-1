@@ -1,22 +1,19 @@
-From: "apgrucza" <apgrucza@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Sun, 01 Jun 2025 23:34:41 +0000
-Message-ID: <409394.rc2119726041@nixpkgs.nixlore.dev>
-In-Reply-To: <409394.rc2115070916@nixpkgs.nixlore.dev>
-References: <409394@nixpkgs.nixlore.dev> <409394.rc2115070916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
+Date: Mon, 02 Jun 2025 15:51:02 +0000
+Message-ID: <409458.r2889039240@nixpkgs.nixlore.dev>
+In-Reply-To: <409458@nixpkgs.nixlore.dev>
+References: <409458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2119726041
-X-GitHub-Login: apgrucza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#pullrequestreview-2889039240
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1164,6 +1164,24 @@ with pkgs;
->      jdk = jdk8;
->    };
->  
-> +  sonar-scanner-cli-minimal = (
+Approved.
 
-Parentheses removed. This should be ready to merge now @SuperSandro2000.
+Ofborg is happy, looks good to me.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>

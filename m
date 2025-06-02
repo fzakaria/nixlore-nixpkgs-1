@@ -1,25 +1,27 @@
-From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
-Date: Mon, 02 Jun 2025 13:25:06 +0000
-Message-ID: <402112.c2930715137@nixpkgs.nixlore.dev>
-In-Reply-To: <402112@nixpkgs.nixlore.dev>
-References: <402112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Mon, 02 Jun 2025 13:35:56 +0000
+Message-ID: <402198.rc2121178037@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2086281167@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2086281167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2930715137
-X-GitHub-Login: AsbjornOlling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2121178037
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MatthewCroughan I might have misunderstood something, but I thought that this was the argument for why comfyui isn't fit for nixpkgs: 
+> diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  buildPackages,
+> +  extraMakeFlags ? [ ],
+> +}:
+> +# Absolute paths for compilers avoid any PATH-clobbering issues.
+> +[
+> +  "CC=${
+> +    if stdenv.cc.isClang then
+> +      lib.getExe' stdenv.cc.cc "clang"
 
-> the upstream program is very buggy and subject to a great amount of unstable changes, which makes it a poor fit for nixpkgs.
-
-Also, aren't there lots of packages in nixpkgs that call out to arbitrary python code? `pipx` comes to mind.
-There are also programs that include RCE-as-a-feature in nixpkgs, like `jupyter`.
-It's not secure to host an unauthenticated comfyui server. But is that a reason to bar it from nixpkgs?
-
-IIUC, this is the best reason to not put comfyui in nixpkgs:
-
-> maintaining it will be hard
+It doesn't matter for GCC it seems.

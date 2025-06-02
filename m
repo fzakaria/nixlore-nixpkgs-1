@@ -1,48 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.hyperion-py: 0.7.5 -> 0.7.6
-Date: Mon, 02 Jun 2025 12:32:10 +0000
-Message-ID: <413217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.hyperion-py: 0.7.5 -> 0.7.6
+Date: Mon, 02 Jun 2025 12:32:11 +0000
+Message-ID: <413217.patch.e5242f5e8ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <413217@nixpkgs.nixlore.dev>
+References: <413217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413217/commits/e5242f5e8cccb3b3e4aed120e15e6a785602efbe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/dermotduffy/hyperion-py/releases/tag/v0.7.6
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hyperion-py/default.nix    | 40 ++++++-------------
+ 1 file changed, 12 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413217
-base-commit: a09d57a6634396ca52fe3a951ba8e824d2fe2b2d
+diff --git a/pkgs/development/python-modules/hyperion-py/default.nix b/pkgs/development/python-modules/hyperion-py/default.nix
+index f19fe0ca85d5..5cb6a69ec2ac 100644
+--- a/pkgs/development/python-modules/hyperion-py/default.nix
++++ b/pkgs/development/python-modules/hyperion-py/default.nix
+@@ -3,60 +3,44 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+-  pytestCheckHook,
+-  pythonOlder,
+   poetry-core,
+   pytest-aiohttp,
+   pytest-asyncio,
++  pytest-cov-stub,
++  pytest-timeout,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hyperion-py";
+-  version = "0.7.5";
+-  disabled = pythonOlder "3.8";
+-  format = "pyproject";
++  version = "0.7.6";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dermotduffy";
+     repo = "hyperion-py";
+-    rev = "v${version}";
+-    hash = "sha256-arcnpCQsRuiWCrAz/t4TCjTe8DRDtRuzYp8k7nnjGDk=";
++    tag = "v${version}";
++    hash = "sha256-14taFSrtmgTBiie0eY2fSRkZndJSZ4GJNRx3MonrTzs=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # python3.10 compat: Drop loop kwarg in asyncio.sleep call
+-      url = "https://github.com/dermotduffy/hyperion-py/commit/f02af52fcce17888984c99bfc03935e372011394.patch";
+-      hash = "sha256-4nfsQVxd77VV9INwNxTyFRDlAjwdTYqfSGuF487hFCs=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  dependencies = [ aiohttp ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-aiohttp
++    pytest-cov-stub
++    pytest-timeout
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [
+-    # pytest-asyncio 0.17.0 compat
+-    "--asyncio-mode=auto"
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --timeout=9 --cov=hyperion" ""
+-  '';
+-
+   pythonImportsCheck = [ "hyperion" ];
+ 
+   meta = with lib; {
+     description = "Python package for Hyperion Ambient Lighting";
+     homepage = "https://github.com/dermotduffy/hyperion-py";
++    changelog = "https://github.com/dermotduffy/hyperion-py/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

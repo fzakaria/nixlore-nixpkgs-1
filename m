@@ -1,94 +1,29 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtheora: fix ARM build
-Date: Mon, 02 Jun 2025 18:33:08 +0000
-Message-ID: <413319.patch.8ae7fe9fd3fd@nixpkgs.nixlore.dev>
-In-Reply-To: <413319@nixpkgs.nixlore.dev>
-References: <413319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
+Date: Mon, 02 Jun 2025 18:33:25 +0000
+Message-ID: <413109.rc2121890986@nixpkgs.nixlore.dev>
+In-Reply-To: <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
+References: <413109@nixpkgs.nixlore.dev> <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413319/commits/8ae7fe9fd3fdc54afb9c91c7bfb246707c4c1af6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121890986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to change to the GitHub source because the release tarball is missing relevant files,
-c.f. https://github.com/xiph/theora/commit/b167cb4a3e3e2d3239d71f0ca2cbc25af4f2183c
+> diff --git a/pkgs/development/python-modules/staticmap3/default.nix b/pkgs/development/python-modules/staticmap3/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  # Tests seem to be broken
+> +  # doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Small, python-based library for creating map images with lines and markers";
+> +    homepage = "https://pypi.org/project/staticmap/";
+> +    license = with licenses; [ asl20 ];
 
-Without this fix, building ffmpeg for e.g. armv7l-hf-multiplatform fails, because the configure script
-hits a linker error while trying to find libtheora .
----
- pkgs/by-name/li/libtheora/package.nix | 32 +++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/li/libtheora/package.nix b/pkgs/by-name/li/libtheora/package.nix
-index 63a7096e8c8d..74c5b0691a9a 100644
---- a/pkgs/by-name/li/libtheora/package.nix
-+++ b/pkgs/by-name/li/libtheora/package.nix
-@@ -1,11 +1,12 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   autoreconfHook,
-   libogg,
-   libvorbis,
-   pkg-config,
-+  perl,
-   testers,
-   validatePkgConfig,
- }:
-@@ -14,13 +15,19 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "libtheora";
-   version = "1.2.0";
- 
--  src = fetchurl {
--    url = "https://downloads.xiph.org/releases/theora/libtheora-${finalAttrs.version}.tar.gz";
--    hash = "sha256-J5MnM5kDtUTCipKurafQ3P0Dl7WcLzaMxpisVvUVkG4=";
-+  src = fetchFromGitHub {
-+    owner = "xiph";
-+    repo = "theora";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kzZh4V6wZX9MetDutuqjRenmdpy4PHaRU9MgtIwPpiU=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isMinGW [ ./mingw-remove-export.patch ];
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isArmv7 ''
-+    patchShebangs lib/arm/arm2gnu.pl
-+  '';
-+
-   configureFlags = [ "--disable-examples" ];
- 
-   outputs = [
-@@ -30,17 +37,24 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   outputDoc = "devdoc";
- 
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    validatePkgConfig
--  ];
-+  nativeBuildInputs =
-+    [
-+      autoreconfHook
-+      pkg-config
-+      validatePkgConfig
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isArmv7 [
-+      # Needed to run lib/arm/arm2gnu.pl for ARM assembly optimizations
-+      perl
-+    ];
- 
-   propagatedBuildInputs = [
-     libogg
-     libvorbis
-   ];
- 
-+  strictDeps = true;
-+
-   passthru = {
-     tests.pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
+```suggestion
+    license = lib.licenses.asl20;
+```

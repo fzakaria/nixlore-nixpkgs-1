@@ -1,49 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/99] python313Packages.respx: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:48 +0000
-Message-ID: <413119.patch.a699788cd8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/99] python313Packages.rokuecp: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:49 +0000
+Message-ID: <413119.patch.9f4125c30d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/a699788cd8edf80618aeb22bad6f9023b1c326c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/9f4125c30d4de434542cefa3624adf5a34aefdfe
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/respx/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/rokuecp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/respx/default.nix b/pkgs/development/python-modules/respx/default.nix
-index c2252ebebe85..866edec08888 100644
---- a/pkgs/development/python-modules/respx/default.nix
-+++ b/pkgs/development/python-modules/respx/default.nix
-@@ -6,6 +6,7 @@
-   httpcore,
-   httpx,
+diff --git a/pkgs/development/python-modules/rokuecp/default.nix b/pkgs/development/python-modules/rokuecp/default.nix
+index 2578ea13531c..a1d885de22c2 100644
+--- a/pkgs/development/python-modules/rokuecp/default.nix
++++ b/pkgs/development/python-modules/rokuecp/default.nix
+@@ -9,6 +9,7 @@
+   fetchFromGitHub,
+   poetry-core,
    pytest-asyncio,
 +  pytest-cov-stub,
+   pytest-freezegun,
    pytestCheckHook,
    pythonOlder,
-   setuptools,
-@@ -27,10 +28,6 @@ buildPythonPackage rec {
-     hash = "sha256-T3DLNXJykSF/HXjlmQdJ2CG4d+U1eTa+XWcgtT3dhl4=";
-   };
+@@ -32,8 +33,7 @@ buildPythonPackage rec {
  
--  postPatch = ''
--    sed -i "/--cov/d" setup.cfg
--  '';
--
-   build-system = [ setuptools ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
+-      --replace-fail "--cov" ""
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
  
-   dependencies = [ httpx ];
-@@ -40,6 +37,7 @@ buildPythonPackage rec {
-     httpx
-     flask
+   build-system = [ poetry-core ];
+@@ -50,6 +50,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
      pytest-asyncio
 +    pytest-cov-stub
+     pytest-freezegun
      pytestCheckHook
-     starlette
-     trio
+   ];

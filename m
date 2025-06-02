@@ -1,76 +1,69 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/99] python313Packages.aws-secretsmanager-caching: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:29 +0000
-Message-ID: <413119.patch.7efa78f7e75c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/99] python313Packages.tsfresh: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:30 +0000
+Message-ID: <413119.patch.c09e132050e4@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/7efa78f7e75c4699e7b221145ae03669542ab9b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/c09e132050e4a76b56dc851707b6aabf8630db16
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aws-secretsmanager-caching/default.nix         | 11 +++++------
- .../remove-coverage-tests.patch                    | 14 --------------
- 2 files changed, 5 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aws-secretsmanager-caching/remove-coverage-tests.patch
+ .../python-modules/tsfresh/default.nix            |  3 ++-
+ .../tsfresh/remove-pytest-coverage-flags.patch    | 15 ---------------
+ 2 files changed, 2 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/tsfresh/remove-pytest-coverage-flags.patch
 
-diff --git a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-index daf6adf4f00c..f8df8da92d19 100644
---- a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-+++ b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-@@ -3,6 +3,7 @@
-   botocore,
-   buildPythonPackage,
-   fetchPypi,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
+index 3b8b7d75c447..50d2d0d9a92c 100644
+--- a/pkgs/development/python-modules/tsfresh/default.nix
++++ b/pkgs/development/python-modules/tsfresh/default.nix
+@@ -17,6 +17,7 @@
+   stumpy,
+   cloudpickle,
    pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-@@ -23,11 +24,6 @@ buildPythonPackage rec {
-     hash = "sha256-9tbsnUPg2+T21d6982tMtpHRWpZ7NYsldfXZGXSmwP8=";
-   };
- 
--  patches = [
--    # Remove coverage tests from the pytest invocation in setup.cfg.
--    ./remove-coverage-tests.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail "'pytest-runner'," ""
-@@ -40,7 +36,10 @@ buildPythonPackage rec {
-     setuptools # Needs pkg_resources at runtime.
++  pytest-cov-stub,
+   pytest-xdist,
+   mock,
+   matplotlib,
+@@ -43,7 +44,6 @@ buildPythonPackage rec {
+   patches = [
+     # The pyscaffold is not a build dependency but just a python project bootstrapping tool, so we do not need it
+     ./remove-pyscaffold.patch
+-    ./remove-pytest-coverage-flags.patch
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
+   dependencies = [
+@@ -63,6 +63,7 @@ buildPythonPackage rec {
  
-   disabledTestPaths = [
-     # Integration tests require networking.
-diff --git a/pkgs/development/python-modules/aws-secretsmanager-caching/remove-coverage-tests.patch b/pkgs/development/python-modules/aws-secretsmanager-caching/remove-coverage-tests.patch
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-cov-stub
+     pytest-xdist
+     mock
+     matplotlib
+diff --git a/pkgs/development/python-modules/tsfresh/remove-pytest-coverage-flags.patch b/pkgs/development/python-modules/tsfresh/remove-pytest-coverage-flags.patch
 deleted file mode 100644
-index 57af75dcb4fa..000000000000
---- a/pkgs/development/python-modules/aws-secretsmanager-caching/remove-coverage-tests.patch
+index 86b29606a6e3..000000000000
+--- a/pkgs/development/python-modules/tsfresh/remove-pytest-coverage-flags.patch
 +++ /dev/null
-@@ -1,14 +0,0 @@
+@@ -1,15 +0,0 @@
 -diff --git a/setup.cfg b/setup.cfg
--index 5aa81b2..0c02ded 100644
+-index e29e54e..fe8892f 100644
 ---- a/setup.cfg
 -+++ b/setup.cfg
--@@ -3,9 +3,6 @@ xfail_strict = true
-- addopts = 
-- 	--verbose
-- 	--doctest-modules
---	--cov aws_secretsmanager_caching
---	--cov-fail-under 90
---	--cov-report term-missing
-- 	--ignore doc/
+-@@ -99,10 +99,6 @@ extras = True
+- # e.g. --cov-report html (or xml) for html/xml output or --junitxml junit.xml
+- # in order to write a coverage file that can be read by Jenkins.
+- junit_family = xunit2
+--addopts =
+--    --cov tsfresh --cov-report term-missing
+--    --verbose
+--    #-n auto
+- testpaths = tests
+- filterwarnings =
 - 
-- [aliases]

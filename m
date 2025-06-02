@@ -1,70 +1,34 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86-{input,video}-*: remove darwin exclusions
-Date: Sun, 01 Jun 2025 21:59:07 +0000
-Message-ID: <399650.c2927960602@nixpkgs.nixlore.dev>
-In-Reply-To: <399650@nixpkgs.nixlore.dev>
-References: <399650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: update to qt6
+Date: Mon, 02 Jun 2025 13:41:34 +0000
+Message-ID: <399668.c2930797121@nixpkgs.nixlore.dev>
+In-Reply-To: <399668@nixpkgs.nixlore.dev>
+References: <399668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399650#issuecomment-2927960602
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399668#issuecomment-2930797121
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+OK, the `partition@partition` was in fact a problem with the packaging, now fixed. Testing with:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ qemu-img create /path/to/foo.qcow2 40G
+$ nix-build nixos/release-combined.nix -A nixos.iso_graphical.x86_64-linux
+$ qemu-system-x86_64 -cdrom result/iso/nixos-graphical-*.iso -m 4096 -smp 8 -drive file=/path/to/foo.qcow2
+(select 'Plasma')
+```
 
-Command: `nixpkgs-review pr 399650`
-Commit: `2e4718dd68ae30c4d8ec2ceb365d009fe501a621`
+I see some smaller problems:
+* The warning/error icons for unsafe passwords look bad
+* I cannot switch to an earlier phase using the menu on the left, only with the previous/next buttons
+* The step where I select whether to include LibreOffice, not include LibreOffice or perform a minimal install is in the 'Unfree Software' category, which seems odd.
+* The 'overview' page at the end was too big for the size of the window, I had to manually maximize the window to be able to continue
 
----
-### `x86_64-darwin`
+I haven't checked if those problems were already there earlier, to me they don't feel like showstoppers for dropping qt5 tbh. This produced a system that I could boot into just fine with:
 
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- xorg.xf86inputjoystick
-- xorg.xf86inputmouse
-- xorg.xf86videoglide
-- xorg.xf86videonewport
-- xorg.xf86videov4l
-- xorg.xf86videowsfb
-
-  :white_check_mark: 10 packages built:
-
-- xdummy
-- xorg.xf86inputvoid
-- xorg.xf86videodummy
-- xorg.xf86videosuncg6
-- xorg.xf86videosunffb
-- xorg.xf86videosunleo
-- xorg.xinit
-- xorg.xorgserver
-- xorg.xorgserver.dev
-- xquartz
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- xorg.xf86inputjoystick
-- xorg.xf86inputmouse
-- xorg.xf86videoglide
-- xorg.xf86videonewport
-- xorg.xf86videov4l
-- xorg.xf86videowsfb
-
-  :white_check_mark: 10 packages built:
-
-- xdummy
-- xorg.xf86inputvoid
-- xorg.xf86videodummy
-- xorg.xf86videosuncg6
-- xorg.xf86videosunffb
-- xorg.xf86videosunleo
-- xorg.xinit
-- xorg.xorgserver
-- xorg.xorgserver.dev
-- xquartz
+```
+$ qemu-system-x86_64 -m 4096 -smp 8 -drive file=/path/to/foo.qcow2
+```

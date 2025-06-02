@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Brisingr05" <Brisingr05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: failed to install network library
-Date: Sun, 01 Jun 2025 17:53:22 +0000
-Message-ID: <391622.c2927615885@nixpkgs.nixlore.dev>
-In-Reply-To: <391622@nixpkgs.nixlore.dev>
-References: <391622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers: don't force graphical-session.target activation for UWSM sessions
+Date: Mon, 02 Jun 2025 08:21:19 +0000
+Message-ID: <391801.c2929386257@nixpkgs.nixlore.dev>
+In-Reply-To: <391801@nixpkgs.nixlore.dev>
+References: <391801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622#issuecomment-2927615885
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391801#issuecomment-2929386257
+X-GitHub-Login: Brisingr05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+niri should be excluded as well. When niri is started using the recommended `niri-session` script[^1] (the default when starting from a display/login manager), `niri.service`[^2] is started[^3], which starts `graphical-session.target`[^4].
 
-https://discourse.nixos.org/t/bambu-studio-any-working-method/62272/18
+[^1]: https://github.com/YaLTeR/niri/blob/1911cf3f55ac3d9d24c8692434a93214dcbde9ba/resources/niri-session
+[^2]: https://github.com/YaLTeR/niri/blob/1911cf3f55ac3d9d24c8692434a93214dcbde9ba/resources/niri-session#L37
+[^3]: https://github.com/YaLTeR/niri/blob/1911cf3f55ac3d9d24c8692434a93214dcbde9ba/resources/niri.service
+[^4]: https://github.com/YaLTeR/niri/blob/1911cf3f55ac3d9d24c8692434a93214dcbde9ba/resources/niri.service#L3

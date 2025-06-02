@@ -1,49 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mani: 0.30.1 -> 0.31.0
-Date: Mon, 02 Jun 2025 17:06:11 +0000
-Message-ID: <413290.c2931626171@nixpkgs.nixlore.dev>
-In-Reply-To: <413290@nixpkgs.nixlore.dev>
-References: <413290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
+Date: Mon, 02 Jun 2025 17:06:50 +0000
+Message-ID: <413216.c2931627856@nixpkgs.nixlore.dev>
+In-Reply-To: <413216@nixpkgs.nixlore.dev>
+References: <413216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413290#issuecomment-2931626171
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216#issuecomment-2931627856
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 413290`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15398094174
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mani
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mani
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mani
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mani
+`lttng-ust` is fixed via https://github.com/NixOS/nixpkgs/pull/413294 , let's see if anything else breaks in the dependency tree before getting to this package...

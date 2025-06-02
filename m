@@ -1,30 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Mon, 02 Jun 2025 21:33:16 +0000
-Message-ID: <413357.rc2122198244@nixpkgs.nixlore.dev>
-In-Reply-To: <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev> <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 21:33:21 +0000
+Message-ID: <413357.r2889999882@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2122198244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#pullrequestreview-2889999882
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "packet";
-> +  version = "0.3.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nozwock";
-> +    repo = "packet";
-> +    rev = finalAttrs.version;
-
-Tagged releases should use the tag field
-```suggestion
-    tag = finalAttrs.version;
-```
+Changes requested.

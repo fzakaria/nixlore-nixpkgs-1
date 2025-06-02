@@ -1,50 +1,55 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: removal of hiprio usage
-Date: Mon, 02 Jun 2025 08:10:34 +0000
-Message-ID: <413169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: removal of hiprio usage
+Date: Mon, 02 Jun 2025 08:10:35 +0000
+Message-ID: <413169.patch.cacfaf76c2d2@nixpkgs.nixlore.dev>
+In-Reply-To: <413169@nixpkgs.nixlore.dev>
+References: <413169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413169/commits/cacfaf76c2d26880708315cca06f98778cd6111b
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/413155
-
-CC @aduh95
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413169
-base-commit: 6425d59fb218d41e9e8cf9d400524a9756917d34
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57aefbbf9d1c..28513bcb2056 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3604,26 +3604,26 @@ with pkgs;
+ 
+   nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
+ 
+-  nodejs = hiPrio nodejs_22;
++  nodejs = nodejs_22;
+   nodejs-slim = nodejs-slim_22;
+-  corepack = hiPrio corepack_22;
++  corepack = corepack_22;
+ 
+   nodejs_20 = callPackage ../development/web/nodejs/v20.nix { };
+   nodejs-slim_20 = callPackage ../development/web/nodejs/v20.nix { enableNpm = false; };
+-  corepack_20 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_20; });
++  corepack_20 = callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_20; };
+ 
+   nodejs_22 = callPackage ../development/web/nodejs/v22.nix { };
+   nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { enableNpm = false; };
+-  corepack_22 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_22; });
++  corepack_22 = callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_22; };
+ 
+   nodejs_24 = callPackage ../development/web/nodejs/v24.nix { };
+   nodejs-slim_24 = callPackage ../development/web/nodejs/v24.nix { enableNpm = false; };
+-  corepack_24 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_24; });
++  corepack_24 = callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_24; };
+ 
+   # Update this when adding the newest nodejs major version!
+   nodejs_latest = nodejs_24;
+   nodejs-slim_latest = nodejs-slim_24;
+-  corepack_latest = hiPrio corepack_24;
++  corepack_latest = corepack_24;
+ 
+   buildNpmPackage = callPackage ../build-support/node/build-npm-package { };
+ 

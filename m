@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/codeowners-validator: fix typo in comment
-Date: Mon, 02 Jun 2025 14:22:49 +0000
-Message-ID: <413244.merged.1748874169@nixpkgs.nixlore.dev>
-In-Reply-To: <413244@nixpkgs.nixlore.dev>
-References: <413244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imeon-inverter-api: 0.3.13 -> 0.3.14
+Date: Mon, 02 Jun 2025 14:23:50 +0000
+Message-ID: <413127.merged.1748874230@nixpkgs.nixlore.dev>
+In-Reply-To: <413127@nixpkgs.nixlore.dev>
+References: <413127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413244
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413127
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1c3ecbea7d2d4e6ff07165e6bfdf9d52bc828127.
+Merged into master as b7eb38087316aef162d2ad914f4b206becc215ee.

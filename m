@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-tui: 0.7.0 -> 0.8.0
-Date: Mon, 02 Jun 2025 21:08:42 +0000
-Message-ID: <413201.r2889944122@nixpkgs.nixlore.dev>
-In-Reply-To: <413201@nixpkgs.nixlore.dev>
-References: <413201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows/check-cherry-picks: minimize more than one old review after force push
+Date: Mon, 02 Jun 2025 21:08:43 +0000
+Message-ID: <413375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413201#pullrequestreview-2889944122
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #413283.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413375
+base-commit: 340c288bc499d4c6d3e3ad75ef73daee2ee5b4df

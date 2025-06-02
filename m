@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 18:58:07 +0000
-Message-ID: <379731.rc2121936198@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:00:34 +0000
+Message-ID: <379731.rc2121940135@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121936198
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121940135
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-I'm super leery of encoding specific outputs like this, especially when the derivation is user-specifiable. Instead, use `lib.getLib` or `lib.getDev` (etc) to get the output that's right.
+well, it's in still in `out` as `lib` hasn't been seperated yet.
+
+![image](https://github.com/user-attachments/assets/f4398b9e-0f69-4393-8b7c-78bf53b75231)
+ 
+ Anyways, with this patch, system starts flawlessly. And you can see the service being added to system closure if you have nh installed.

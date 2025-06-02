@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowenv: 3.0.3 -> 3.3.1
-Date: Mon, 02 Jun 2025 23:59:18 +0000
-Message-ID: <413423.patch.31d8c6177427@nixpkgs.nixlore.dev>
-In-Reply-To: <413423@nixpkgs.nixlore.dev>
-References: <413423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.7 -> 0.20.8
+Date: Mon, 02 Jun 2025 23:59:45 +0000
+Message-ID: <413408.c2932937436@nixpkgs.nixlore.dev>
+In-Reply-To: <413408@nixpkgs.nixlore.dev>
+References: <413408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413423/commits/31d8c6177427c0dbaef29e47b299b31153a99e89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413408#issuecomment-2932937436
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shadowenv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shadowenv/package.nix b/pkgs/by-name/sh/shadowenv/package.nix
-index f4eec683b660..ccde675348ab 100644
---- a/pkgs/by-name/sh/shadowenv/package.nix
-+++ b/pkgs/by-name/sh/shadowenv/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shadowenv";
--  version = "3.0.3";
-+  version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = "shadowenv";
-     rev = version;
--    hash = "sha256-ZipFcwTpKKFnQWOPxXg07V71jitG0NSLpGLEzUSsUFA=";
-+    hash = "sha256-s70tNeF0FnWYZ0xLGIL1lTM0LwJdhPPIHrNgrY1YNBs=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-KNCucBmYVmIQ/XY+UNV667iWLyiEJDnP/8gAmUHGY+0=";
-+  cargoHash = "sha256-Cg01yM3FbrYpZrv2dhGJnezugNhcuwDcXIU47/AWrC4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413408`
+Commit: `3bdb5fff3a2c79293145f61e7ca87811e8724aad`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+
+  :white_check_mark: 8 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- python312Packages.mautrix (python312Packages.mautrix-appservice)
+- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
+- python313Packages.mautrix (python313Packages.mautrix-appservice)
+- python313Packages.mautrix.dist (python313Packages.mautrix-appservice.dist)

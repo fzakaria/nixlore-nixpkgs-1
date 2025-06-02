@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: removal of hiprio usage
-Date: Mon, 02 Jun 2025 08:16:40 +0000
-Message-ID: <413169.r2887266235@nixpkgs.nixlore.dev>
-In-Reply-To: <413169@nixpkgs.nixlore.dev>
-References: <413169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] coqPackages.vscoq-language-server: 2.2.5 -> 2.2.6
+Date: Mon, 02 Jun 2025 08:18:52 +0000
+Message-ID: <413152.merged.1748852332@nixpkgs.nixlore.dev>
+In-Reply-To: <413152@nixpkgs.nixlore.dev>
+References: <413152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413169#pullrequestreview-2887266235
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413152
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Merged into release-25.05 as a8167f3cc2f991dd4d0055746df53dae5fd0c953.

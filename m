@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprls: 0.6.0 -> 0.7.0
-Date: Mon, 02 Jun 2025 19:05:55 +0000
-Message-ID: <413313.c2932081626@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:06:02 +0000
+Message-ID: <413313.merged.1748891162@nixpkgs.nixlore.dev>
 In-Reply-To: <413313@nixpkgs.nixlore.dev>
 References: <413313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413313#issuecomment-2932081626
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413313
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 64ab12ec0d0e208b3310169e78f422967d85e93e.

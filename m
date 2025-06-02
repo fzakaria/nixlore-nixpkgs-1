@@ -1,35 +1,64 @@
 From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: adding OulipianSummer
-Date: Mon, 02 Jun 2025 20:25:14 +0000
-Message-ID: <413362.patch.e6a46807150c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] drupal: init at 11.1.7
+Date: Mon, 02 Jun 2025 20:25:15 +0000
+Message-ID: <413362.patch.e22f09c6e6b6@nixpkgs.nixlore.dev>
 In-Reply-To: <413362@nixpkgs.nixlore.dev>
 References: <413362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413362/commits/e6a46807150cb922fad70fffabd5105a466fde58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413362/commits/e22f09c6e6b60c49d927f0a1c8c7008bb68c0acc
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/dr/drupal/package.nix | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/dr/drupal/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 06888aecad83..b55fd60e502f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18680,6 +18680,12 @@
-     github = "Oughie";
-     githubId = 123173954;
-   };
-+  OulipianSummer = {
-+    name = "Andrew Benbow";
-+    github = "OulipianSummer";
-+    githubId = 47955980;
-+    email = "abmurrow@duck.com";
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+new file mode 100644
+index 000000000000..057c67f3afc3
+--- /dev/null
++++ b/pkgs/by-name/dr/drupal/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitLab,
++  php,
++  nixosTests,
++}:
++
++php.buildComposerProject2 (finalAttrs: {
++  pname = "drupal";
++  version = "11.1.7";
++
++  src = fetchFromGitLab {
++    domain = "git.drupalcode.org";
++    owner = "project";
++    repo = "drupal";
++    tag = finalAttrs.version;
++    hash = "sha256-jf28r44VDP9MzShoJMFD+6xSUcKBRGYJ1/ruQ3nGTRE=";
 +  };
-   outfoxxed = {
-     name = "outfoxxed";
-     email = "nixpkgs@outfoxxed.me";
++
++  vendorHash = "sha256-LUZTf/Zn8p+V2K1LjhvrgaGBiTcSmGRsG1t9vXUcbeY=";
++  composerNoPlugins = false;
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) drupal;
++    };
++  };
++
++  meta = {
++    description = "Drupal CMS";
++    license = lib.licenses.mit;
++    homepage = "https://drupal.org/";
++    maintainers = with lib.maintainers; [
++      drupol
++      OulipianSummer
++    ];
++    platforms = php.meta.platforms;
++  };
++})

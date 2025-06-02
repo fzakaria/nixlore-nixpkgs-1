@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nwjs: 0.90.0 -> 0.100.0
-Date: Sun, 11 May 2025 20:29:39 +0000
-Message-ID: <361356.c2870182610@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 01:00:13 +0000
+Message-ID: <361356.c2928246324@nixpkgs.nixlore.dev>
 In-Reply-To: <361356@nixpkgs.nixlore.dev>
 References: <361356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361356#issuecomment-2870182610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361356#issuecomment-2928246324
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for nwjs is: https://nwjs.io/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.99.1 with grep in /nix/store/mhpzlsj8pr5mahwfxhybmj5hz2rx7507-nwjs-0.99.1
-- found 0.99.1 in filename of file in /nix/store/mhpzlsj8pr5mahwfxhybmj5hz2rx7507-nwjs-0.99.1
+- found 0.100.0 with grep in /nix/store/adnf6yjksnwhdv92xr0l3dikllryxr78-nwjs-0.100.0
+- found 0.100.0 in filename of file in /nix/store/adnf6yjksnwhdv92xr0l3dikllryxr78-nwjs-0.100.0
 
 ---
 
@@ -61,7 +61,7 @@ popcorntime
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/mhpzlsj8pr5mahwfxhybmj5hz2rx7507-nwjs-0.99.1 \
+nix-store -r /nix/store/adnf6yjksnwhdv92xr0l3dikllryxr78-nwjs-0.100.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -73,16 +73,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A nwjs https://github.com/r-ryantm/nixpkgs/archive/1e7f53c078807a927c1d68a77d5bef70a083a98f.tar.gz
+nix-build -A nwjs https://github.com/r-ryantm/nixpkgs/archive/90d13aaf4d5887aa0bc4a2d03e0a339e277615b6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/1e7f53c078807a927c1d68a77d5bef70a083a98f#nwjs
+nix build github:r-ryantm/nixpkgs/90d13aaf4d5887aa0bc4a2d03e0a339e277615b6#nwjs
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/mhpzlsj8pr5mahwfxhybmj5hz2rx7507-nwjs-0.99.1
-ls -la /nix/store/mhpzlsj8pr5mahwfxhybmj5hz2rx7507-nwjs-0.99.1/bin
+ls -la /nix/store/adnf6yjksnwhdv92xr0l3dikllryxr78-nwjs-0.100.0
+ls -la /nix/store/adnf6yjksnwhdv92xr0l3dikllryxr78-nwjs-0.100.0/bin
 ```
 ---
 

@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
-Date: Mon, 02 Jun 2025 18:30:14 +0000
-Message-ID: <413109.rc2121881297@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 18:30:20 +0000
+Message-ID: <413109.rc2121881544@nixpkgs.nixlore.dev>
 In-Reply-To: <413109.patch.88360220fbf8@nixpkgs.nixlore.dev>
 References: <413109@nixpkgs.nixlore.dev> <413109.patch.88360220fbf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121881297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121881544
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,8 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  lib,
 > +  stdenv,
+> +  buildPythonPackage,
+> +  pythonOlder,
 
 ```suggestion
 ```

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cfclient: init at 2025.2
-Date: Sun, 01 Jun 2025 22:09:01 +0000
-Message-ID: <410846.r2886179047@nixpkgs.nixlore.dev>
-In-Reply-To: <410846@nixpkgs.nixlore.dev>
-References: <410846@nixpkgs.nixlore.dev>
+Subject: Re: pencil2d: ffmpeg dependency missing
+Date: Mon, 02 Jun 2025 02:30:47 +0000
+Message-ID: <411051.closed.1748831447@nixpkgs.nixlore.dev>
+In-Reply-To: <411051@nixpkgs.nixlore.dev>
+References: <411051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846#pullrequestreview-2886179047
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411051
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Closed.

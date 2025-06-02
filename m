@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch: 1.6.9 -> 1.7.0.0
-Date: Mon, 02 Jun 2025 12:49:20 +0000
-Message-ID: <412616.c2930542374@nixpkgs.nixlore.dev>
-In-Reply-To: <412616@nixpkgs.nixlore.dev>
-References: <412616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] python313Packages.msmart-ng: 2025.3.3 -> 2025.5.1, home-assistant-custom-components.midea_ac: 2025.4.0 -> 2025.5.1
+Date: Mon, 02 Jun 2025 12:54:18 +0000
+Message-ID: <412760.merged.1748868858@nixpkgs.nixlore.dev>
+In-Reply-To: <412760@nixpkgs.nixlore.dev>
+References: <412760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412616#issuecomment-2930542374
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412760
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huh, alright, that is surprising... Upstream changed some libs, but most of those just go stuff covered by the vendor hash part. I'll have to rerun build and VM test and closely monitor what it complains about. I had it running on my own machine (outside VM test) and that seemed to work, but maybe i missed something...
+Merged into release-25.05 as 3b01df3ca76ee68f7218ccd4a3eede2c2c7161ed.

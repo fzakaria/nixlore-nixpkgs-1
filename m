@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: switch to UKI from bzImage
-Date: Mon, 02 Jun 2025 08:09:47 +0000
-Message-ID: <413039.c2929343130@nixpkgs.nixlore.dev>
-In-Reply-To: <413039@nixpkgs.nixlore.dev>
-References: <413039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add max06
+Date: Mon, 02 Jun 2025 08:22:58 +0000
+Message-ID: <413015.c2929391998@nixpkgs.nixlore.dev>
+In-Reply-To: <413015@nixpkgs.nixlore.dev>
+References: <413015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413039#issuecomment-2929343130
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015#issuecomment-2929391998
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You sure? I was using Lanzaboote AFAIK and it was using UKI (I could boot them using rEFInd.
+Thanks for merging @FliegendeWurst and the insights about the merge policies in here 🙇🏼‍♂️ 
 
-Since you're asking about systemd-boot and not limine, I answered the question in https://github.com/NixOS/nixpkgs/issues/413077#issuecomment-2929337023.
+I misread the part about putting me into the maintainers list as well as adding me as maintainer to a package in a single PR - my bad. Next time!

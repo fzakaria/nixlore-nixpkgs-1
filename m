@@ -1,33 +1,30 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdl3: avoid transitive gtk dependency
-Date: Mon, 02 Jun 2025 20:35:34 +0000
-Message-ID: <413222.rc2122105404@nixpkgs.nixlore.dev>
-In-Reply-To: <413222.patch.8b825b220a96@nixpkgs.nixlore.dev>
-References: <413222@nixpkgs.nixlore.dev> <413222.patch.8b825b220a96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.jsaddle-warp: fix build and tests
+Date: Mon, 02 Jun 2025 20:38:17 +0000
+Message-ID: <413334.rc2122109099@nixpkgs.nixlore.dev>
+In-Reply-To: <413334.patch.068ae71a175a@nixpkgs.nixlore.dev>
+References: <413334@nixpkgs.nixlore.dev> <413334.patch.068ae71a175a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413222#discussion_r2122105404
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413334#discussion_r2122109099
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-> @@ -205,13 +229,15 @@ stdenv.mkDerivation rec {
->      tests = {
->        installed-tests = nixosTests.installed-tests.ibus;
->      };
-> +    updateScript = nix-update-script { };
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1645,16 +1645,7 @@ with haskellLib;
+> [...]
+> -      # https://github.com/ghcjs/jsaddle/pull/158
+> -      (fetchpatch {
+> -        url = "https://github.com/ghcjs/jsaddle/commit/3a5648dd2e326c589170b58af711c72ab2a10a84.patch";
+> -        relative = "jsaddle-warp";
+> -        sha256 = "sha256-Eqm/oFRvQsAWtmd/Q1m25lOlcYB+j4bJ27t43CzZpHo=";
+> -      })
+> -      (dontCheck super.jsaddle-warp);
+> +  jsaddle-warp = addTestToolDepends [pkgs.nodejs] super.jsaddle-warp;
 
-The tests above shouldn't be run on `libOnly` builds, since they don't produce the install tests
-
-This also gives us an excuse to run OfBorg again...weird
-
+```suggestion
+  jsaddle-warp = addTestToolDepends [ pkgs.nodejs ] super.jsaddle-warp;
 ```
-error: file 'nar/0qlmqx0zzwx915r5byksf3amq1c4k5x78q8pmp4b4r70czqxnp4g.nar?hash=igis2zjnph73mddw7nl80fpf1y14wxjb' does not exist in binary cache 'http://build02.ofborg.org'
-copying path '/nix/store/pfaqz742z4f37fyyzw0kzpck6ikf80zv-audit-4.0.3-lib' from 'http://build03.ofborg.org'...
-copying path '/nix/store/mr9ir1liiavmh0nf82g6d59j5m4mzd6y-bash-interactive-5.2p37-dev' from 'http://build03.ofborg.org'...
-copying path '/nix/store/hrr0b027v6gy4bnzjkx4a7dfbd1lvaz3-source' from 'https://cache.nixos.org'...
-copying path '/nix/store/74x4rpqdv48d91w68v868ln2n8kawq93-unbound-1.23.0-lib' from 'http://build03.ofborg.org'...
-error: Nix daemon disconnected unexpectedly (maybe it crashed?)
-```
+I think the difference is so small that it should work after this fix.

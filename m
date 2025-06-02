@@ -1,23 +1,77 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare/get-nixos-module-maintainers.nix: init
-Date: Mon, 02 Jun 2025 07:23:17 +0000
-Message-ID: <413097.c2929187216@nixpkgs.nixlore.dev>
-In-Reply-To: <413097@nixpkgs.nixlore.dev>
-References: <413097@nixpkgs.nixlore.dev>
+Subject: nodejs: unexpected behaviour / usage of hiprio
+Date: Mon, 02 Jun 2025 07:24:23 +0000
+Message-ID: <413155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413097#issuecomment-2929187216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413155
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is great, thanks for working on this!
+### Nixpkgs version
 
-If we want to run this in ci, it should be somewhere in `ci/`. The fact that you had to ping us manually is one reason ;). The other one is that by putting this in there, we can potentially do sparse checkouts for `ci/` (which we currently do for the `reviewers.yml` workflow).
+- Stable (25.05)
 
-Since this will run based on the changed files, it should be part of `ci/eval/compare` - where we also determine the package maintainers. The list of changed files is already available in there.
+### Describe the bug
 
-To be able to integrate in the current workflow nicely, the scripting part should run *in* the nix sandbox. If we need it at all, can this be pure nix?
+hiPrio usage was introduced by https://github.com/NixOS/nixpkgs/commit/6462eb6bdde8ebeaf7439455a52758ddc82be4f0 / @domenkozar - unfortunately without reasoning.
 
-Edit: I think the script is mostly a wrapper anyway, we should be able to just use the nix file and put that into `ci/eval/compare`?
+We suddenly ran into the situation, that nixpkgs.nodejs (nodejs v22) and nixpkgs.nodejs_20 were in the nested buildInputs, but the collision was not detected. We were wondering why nodejs will always win, until we have noticed the hiPrio usage. Users do not expect something to happen for all-packages.nix attributes, please reconsider the usage - it looks like a quick fix which is 8 years old.
+
+### Steps to reproduce
+
+```
+  pkgs.buildEnv rec {
+    name = "xxx";
+    paths = [pkgs.nodejs_20 pkgs.nodejs];
+  }
+```
+
+### Expected behaviour
+
+collision error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+n/a
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413155

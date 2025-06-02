@@ -1,48 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ike-scan: 1.9.5 -> 1.9.5-unstable-2024-09-15
-Date: Mon, 02 Jun 2025 13:06:55 +0000
-Message-ID: <413226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ike-scan: 1.9.5 -> 1.9.5-unstable-2024-09-15
+Date: Mon, 02 Jun 2025 13:06:56 +0000
+Message-ID: <413226.patch.6dea73ebdc42@nixpkgs.nixlore.dev>
+In-Reply-To: <413226@nixpkgs.nixlore.dev>
+References: <413226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413226/commits/6dea73ebdc42d9f87068a3944d3d5033e4313867
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #413067
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ik/ike-scan/package.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413226
-base-commit: c9ee6d2f7c1d41b8cf7c39474d47d0c6b24a8de3
+diff --git a/pkgs/by-name/ik/ike-scan/package.nix b/pkgs/by-name/ik/ike-scan/package.nix
+index 754ab2afa6c5..903dcd2003e7 100644
+--- a/pkgs/by-name/ik/ike-scan/package.nix
++++ b/pkgs/by-name/ik/ike-scan/package.nix
+@@ -9,31 +9,31 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ike-scan";
+-  version = "1.9.5";
++  version = "1.9.5-unstable-2024-09-15";
+ 
+   src = fetchFromGitHub {
+     owner = "royhills";
+     repo = "ike-scan";
+-    rev = version;
+-    sha256 = "sha256-mbfg8p3y4aKoXpmLuF9GXAMPEqV5CsvetwGCRDJ9UNY=";
++    rev = "c74c01fd22d9a3aae3d8ba9a0bd2eb1a2146ac6f";
++    hash = "sha256-+eicvirqzZrAJiaGaVjqZlSpU2+jTG/MRPv50P+1Tpc=";
+   };
+ 
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    openssl
+-  ];
+-
+-  configureFlags = [ "--with-openssl=${openssl.dev}" ];
+-
+   patches = [
+     # Using the same patches as for the Fedora RPM
+     (fetchpatch {
+       # Memory leaks, https://github.com/royhills/ike-scan/pull/15
+       url = "https://github.com/royhills/ike-scan/pull/15/commits/d864811de08dcddd65ac9b8d0f2acf5d7ddb9dea.patch";
+-      sha256 = "0wbrq89dl8js7cdivd0c45hckmflan33cpgc3qm5s3az6r4mjljm";
++      hash = "sha256-VVJZSTZfDV0qHuxdNoZV1NXJYCEMtB0bO1oi2hLCeXE=";
+     })
+   ];
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++    openssl
++  ];
++
++  configureFlags = [ "--with-openssl=${openssl.dev}" ];
++
+   meta = with lib; {
+     description = "Tool to discover, fingerprint and test IPsec VPN servers";
+     longDescription = ''
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+       fingerprint and test IPsec VPN servers.
+     '';
+     homepage = "https://github.com/royhills/ike-scan";
+-    license = with licenses; [ gpl3Plus ];
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ fab ];
+   };

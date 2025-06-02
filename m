@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:00:34 +0000
-Message-ID: <379731.rc2121940135@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:01:57 +0000
+Message-ID: <379731.rc2121942389@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121940135
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121942389
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,22 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-well, it's in still in `out` as `lib` hasn't been seperated yet.
+I think this might also be an issue on your end, @JohnRTitor. Here's what I'm getting from the service (with the exact code from the PR): 
+```ini
+# /etc/systemd/user/gcr-ssh-agent.service
+[Unit]
+Description=GCR ssh-agent wrapper
 
-![image](https://github.com/user-attachments/assets/f4398b9e-0f69-4393-8b7c-78bf53b75231)
- 
- Anyways, with this patch, system starts flawlessly. And you can see the service being added to system closure if you have nh installed.
+Requires=gcr-ssh-agent.socket
+
+[Service]
+Type=simple
+StandardError=journal
+Environment=SSH_AUTH_SOCK=%t/gcr/ssh
+ExecStart=/nix/store/fqjahhkkmppv0yj540q4qx1axs0myfj4-gcr-4.4.0.1/libexec/gcr-ssh-agent --base-dir %t/gcr
+Restart=on-failure
+
+[Install]
+Also=gcr-ssh-agent.socket
+WantedBy=default.target
+```

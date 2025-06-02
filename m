@@ -1,50 +1,51 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/99] python313Packages.clldutils: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:36 +0000
-Message-ID: <413119.patch.4972b9dab7aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/99] python313Packages.colorzero: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:37 +0000
+Message-ID: <413119.patch.45c6e6735579@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/4972b9dab7aa02fab5fd530fa01dd079c8760f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/45c6e673557919f2070771a13740dd0661d9661c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clldutils/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/colorzero/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
-index 71f270396258..70800b121f5b 100644
---- a/pkgs/development/python-modules/clldutils/default.nix
-+++ b/pkgs/development/python-modules/clldutils/default.nix
-@@ -11,6 +11,7 @@
-   mock,
-   postgresql,
-   pylatexenc,
-+  pytest-cov-stub,
-   pytest-mock,
+diff --git a/pkgs/development/python-modules/colorzero/default.nix b/pkgs/development/python-modules/colorzero/default.nix
+index 09a40420e1b6..589013649fc9 100644
+--- a/pkgs/development/python-modules/colorzero/default.nix
++++ b/pkgs/development/python-modules/colorzero/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pkginfo,
    pytestCheckHook,
-   python-dateutil,
-@@ -32,11 +33,6 @@ buildPythonPackage rec {
-     hash = "sha256-OD+WJ9JuYZb/oXDgVqL4i5YlcVEt0+swq0SB3cutyRo=";
++  pytest-cov-stub,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,16 +19,14 @@ buildPythonPackage rec {
+     hash = "sha256-0NoQsy86OHQNLZsTEuF5s2MlRUoacF28jNeHgFKAH14=";
    };
  
--  patchPhase = ''
+-  postPatch = ''
 -    substituteInPlace setup.cfg \
--      --replace-fail "--cov" ""
+-      --replace "--cov" ""
 -  '';
 -
-   nativeBuildInputs = [ setuptools ];
+   nativeBuildInputs = [ pkginfo ];
  
-   propagatedBuildInputs = [
-@@ -53,6 +49,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     mock
-     postgresql
+   pythonImportsCheck = [ "colorzero" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytest-mock
-     pytestCheckHook
-     git
++  ];
+ 
+   meta = with lib; {
+     description = "Yet another Python color library";

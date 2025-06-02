@@ -1,13 +1,13 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:01:57 +0000
-Message-ID: <379731.rc2121942389@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:02:41 +0000
+Message-ID: <379731.rc2121943876@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121942389
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121943876
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,22 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-I think this might also be an issue on your end, @JohnRTitor. Here's what I'm getting from the service (with the exact code from the PR): 
-```ini
-# /etc/systemd/user/gcr-ssh-agent.service
-[Unit]
-Description=GCR ssh-agent wrapper
+![image](https://github.com/user-attachments/assets/d9628fc0-8435-4f33-87e1-9bb538c39f49)
 
-Requires=gcr-ssh-agent.socket
-
-[Service]
-Type=simple
-StandardError=journal
-Environment=SSH_AUTH_SOCK=%t/gcr/ssh
-ExecStart=/nix/store/fqjahhkkmppv0yj540q4qx1axs0myfj4-gcr-4.4.0.1/libexec/gcr-ssh-agent --base-dir %t/gcr
-Restart=on-failure
-
-[Install]
-Also=gcr-ssh-agent.socket
-WantedBy=default.target
-```
+the service is running but still fails..., without any popup for password or anything.

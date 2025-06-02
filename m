@@ -1,66 +1,46 @@
-From: "Filip Czaplicki" <github@starsep.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-branch: init at 0-unstable-2023-12-06
-Date: Mon, 02 Jun 2025 09:52:37 +0000
-Message-ID: <413186.patch.bfac20634dff@nixpkgs.nixlore.dev>
-In-Reply-To: <413186@nixpkgs.nixlore.dev>
-References: <413186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-insta: 1.42.2 -> 1.43.1
+Date: Mon, 02 Jun 2025 09:54:57 +0000
+Message-ID: <413187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413186/commits/bfac20634dff7af3bfb44414af4f919b01928ca1
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413187
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/by-name/gh/gh-branch/package.nix | 40 +++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-branch/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/gh/gh-branch/package.nix b/pkgs/by-name/gh/gh-branch/package.nix
-new file mode 100644
-index 000000000000..8a6c118976a8
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-branch/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  fzf,
-+  gh,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "gh-branch";
-+  version = "0-unstable-2023-12-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "mislav";
-+    repo = "gh-branch";
-+    rev = "7ed0aff7601dc4162e0cac8835ecd73409d8a009";
-+    hash = "sha256-yiRSXU/jLi067i+gBb3cEHTOuo+w3oEVsGL0NN6shl8=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 $src/gh-branch $out/bin/gh-branch
-+    wrapProgram $out/bin/gh-branch \
-+        --prefix PATH : ${lib.makeBinPath [ fzf gh ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "GitHub CLI extension for fuzzy finding, quickly switching between and deleting branches";
-+    homepage = "https://github.com/mislav/gh-branch";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ starsep ];
-+    mainProgram = "gh-branch";
-+  };
-+}
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413187
+base-commit: 62bdbeee5fdb5578dc2459046409fe182d58ec1e

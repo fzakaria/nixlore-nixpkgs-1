@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chart-testing: 3.12.0 -> 3.13.0
-Date: Mon, 02 Jun 2025 15:22:17 +0000
-Message-ID: <413260.patch.e9688cd9d3eb@nixpkgs.nixlore.dev>
-In-Reply-To: <413260@nixpkgs.nixlore.dev>
-References: <413260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
+Date: Mon, 02 Jun 2025 15:24:59 +0000
+Message-ID: <413255.rc2121497290@nixpkgs.nixlore.dev>
+In-Reply-To: <413255.patch.c81e4553eb28@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev> <413255.patch.c81e4553eb28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413260/commits/e9688cd9d3eb9549cea0d6362833bd457f81651e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2121497290
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chart-testing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -11,19 +11,98 @@
+> [...]
+> +      xorg.libXrender.dev
+> +      xorg.xorgproto
+> +    ];
+> +    ignoreCollisions = true;
+> +    pathsToLink = [
+> +      "/include"
+> +      "/lib"
+> +    ];
 
-diff --git a/pkgs/by-name/ch/chart-testing/package.nix b/pkgs/by-name/ch/chart-testing/package.nix
-index 707e20c0c92d..976e0c9c48fa 100644
---- a/pkgs/by-name/ch/chart-testing/package.nix
-+++ b/pkgs/by-name/ch/chart-testing/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule rec {
-   pname = "chart-testing";
--  version = "3.12.0";
-+  version = "3.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "chart-testing";
-     rev = "v${version}";
--    hash = "sha256-q56ZM+YzL7RRC3RD3xO3K0hIDomKun5xmSKuiDTq1cU=";
-+    hash = "sha256-59a86yR/TDAWGCsj3pbDjXJGMvyHYnjsnxzjWr61PuU=";
-   };
- 
--  vendorHash = "sha256-kTlqGZVOppf+WMcFw0T9FVbu9eOWAWzotR8fPPyo2Ms=";
-+  vendorHash = "sha256-aVXISRthJxxvtrfC0DpewLHCiJPh4tO+SKl3Q9uP14k=";
- 
-   postPatch = ''
-     substituteInPlace pkg/config/config.go \
+Instead of using `runCommand`, you can use the `postBuild` field of `buildEnv` and put this in it:
+
+```
+mkdir -p $out/usr
+ln -s $out/include $out/usr/
+```
+
+Then `runCommand` won't be needed as a dependency

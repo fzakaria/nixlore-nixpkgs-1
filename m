@@ -1,30 +1,57 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/dismissed-review: drop
-Date: Mon, 02 Jun 2025 15:11:18 +0000
-Message-ID: <413256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/dismissed-review: drop
+Date: Mon, 02 Jun 2025 15:11:19 +0000
+Message-ID: <413256.patch.7bcf9ade6060@nixpkgs.nixlore.dev>
+In-Reply-To: <413256@nixpkgs.nixlore.dev>
+References: <413256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413256/commits/7bcf9ade60603921f46e267461e0e157bd89adfb
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't work, because it doesn't have the required permissions to make any modifications.
-
-Explanation in https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2121445344.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This doesn't work, because it doesn't have the required permissions to
+make any modifications.
 ---
+ .github/workflows/dismissed-review.yml | 30 --------------------------
+ 1 file changed, 30 deletions(-)
+ delete mode 100644 .github/workflows/dismissed-review.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413256
-base-commit: 3ac76b8cc76f259d639b0972a5547880a835652d
+diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+deleted file mode 100644
+index 9886dad2b74e..000000000000
+--- a/.github/workflows/dismissed-review.yml
++++ /dev/null
+@@ -1,30 +0,0 @@
+-name: Dismissed Review
+-
+-on:
+-  pull_request_review:
+-    types: [dismissed]
+-
+-permissions:
+-  pull-requests: write
+-
+-jobs:
+-  # The check-cherry-picks workflow creates review comments,
+-  # that should sometimes be manually dismissed.
+-  # When a CI-generated review is dismissed, this job automatically
+-  # minimizes it, to prevent it from cluttering the PR.
+-  minimize:
+-    name: Minimize as resolved
+-    if: github.event.review.user.login == 'github-actions[bot]'
+-    runs-on: ubuntu-24.04-arm
+-    steps:
+-      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+-        with:
+-          script: |
+-            await github.graphql(`mutation($node_id:ID!) {
+-              minimizeComment(input: {
+-                classifier: RESOLVED,
+-                subjectId: $node_id
+-              })
+-              { clientMutationId }
+-            }`, { node_id: context.payload.review.node_id })
+-

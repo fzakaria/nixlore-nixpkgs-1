@@ -1,27 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: systemd-resolved Detected conflict on hostname
-Date: Mon, 02 Jun 2025 04:44:13 +0000
-Message-ID: <412777.c2928725813@nixpkgs.nixlore.dev>
-In-Reply-To: <412777@nixpkgs.nixlore.dev>
-References: <412777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.14.1 -> 0.14.2
+Date: Mon, 02 Jun 2025 04:59:05 +0000
+Message-ID: <412953.r2886715344@nixpkgs.nixlore.dev>
+In-Reply-To: <412953@nixpkgs.nixlore.dev>
+References: <412953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2928725813
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412953#pullrequestreview-2886715344
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That working config I supplied was still broken.
+Approved.
 
-Retry:
-
-```
-  services.resolved.enable = true;
-  services.resolved.extraConfig = ''
-    MulticastDNS = resolve
-  '';
-  services.avahi.enable = true;
-```
-
-So far seems to be OK, but only tested on one box. Automatically checking this may not be so easy. Although maybe there should be a proper option for MulticastDNS like llmnr.
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>

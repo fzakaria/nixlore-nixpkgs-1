@@ -1,45 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/99] python313Packages.demes: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:43 +0000
-Message-ID: <413119.patch.3359a781093b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/99] python313Packages.discovery30303: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:44 +0000
+Message-ID: <413119.patch.c7b8915717a4@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/3359a781093b9f157e59c78a480959806503002f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/c7b8915717a45f1f0af9d680372bc775b80dd292
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/demes/default.nix | 7 ++-----
+ pkgs/development/python-modules/discovery30303/default.nix | 7 ++-----
  1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/demes/default.nix b/pkgs/development/python-modules/demes/default.nix
-index 658acdb8156f..a3f73c6821b1 100644
---- a/pkgs/development/python-modules/demes/default.nix
-+++ b/pkgs/development/python-modules/demes/default.nix
-@@ -7,6 +7,7 @@
-   attrs,
-   pythonOlder,
-   pytest7CheckHook,
+diff --git a/pkgs/development/python-modules/discovery30303/default.nix b/pkgs/development/python-modules/discovery30303/default.nix
+index 1b877818e397..bf498e5dcc20 100644
+--- a/pkgs/development/python-modules/discovery30303/default.nix
++++ b/pkgs/development/python-modules/discovery30303/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   poetry-core,
+   pytest-asyncio,
 +  pytest-cov-stub,
-   pytest-xdist,
-   numpy,
+   pytestCheckHook,
+   pythonOlder,
  }:
-@@ -29,13 +30,9 @@ buildPythonPackage rec {
-     attrs
-   ];
+@@ -22,15 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-QIGLRe+nUV3tUOs+pu6Qk/2Amh9IVcQq89o2JeKiTvM=";
+   };
  
 -  postPatch = ''
--    # remove coverage arguments to pytest
--    sed -i '/--cov/d' setup.cfg
+-    substituteInPlace pyproject.toml \
+-      --replace-fail " --cov=discovery30303" ""
 -  '';
 -
+   nativeBuildInputs = [ poetry-core ];
+ 
    nativeCheckInputs = [
-     pytest7CheckHook
+     pytest-asyncio
 +    pytest-cov-stub
-     pytest-xdist
-     numpy
+     pytestCheckHook
    ];
+ 

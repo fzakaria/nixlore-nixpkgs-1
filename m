@@ -1,19 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
-Date: Mon, 02 Jun 2025 13:09:39 +0000
-Message-ID: <413216.c2930643386@nixpkgs.nixlore.dev>
-In-Reply-To: <413216@nixpkgs.nixlore.dev>
-References: <413216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ike-scan: 1.9.5 -> 1.9.5-unstable-2024-09-15
+Date: Mon, 02 Jun 2025 13:12:53 +0000
+Message-ID: <413226.c2930653413@nixpkgs.nixlore.dev>
+In-Reply-To: <413226@nixpkgs.nixlore.dev>
+References: <413226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216#issuecomment-2930643386
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413226#issuecomment-2930653413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestions!
-While adding the `cmakeBool` stuff I also tried to remove the cross-compilation workaorund and it seems fine without it now?
-Tested with `nix-build -A pkgsCross.aarch64-multiplatform.openalSoft`.
+## `nixpkgs-review` result
 
-Also retargeted to staging because of the large number of affected packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413226`
+Commit: `6dea73ebdc42d9f87068a3944d3d5033e4313867`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ike-scan

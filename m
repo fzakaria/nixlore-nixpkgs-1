@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootspec: 1.0.0 -> 1.0.1
-Date: Mon, 02 Jun 2025 21:25:51 +0000
-Message-ID: <405712.merged.1748899551@nixpkgs.nixlore.dev>
-In-Reply-To: <405712@nixpkgs.nixlore.dev>
-References: <405712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.10.9-unstable-2025-03-11 -> 0.10.12, sign binaries on darwin
+Date: Mon, 02 Jun 2025 22:36:15 +0000
+Message-ID: <405683.c2932746516@nixpkgs.nixlore.dev>
+In-Reply-To: <405683@nixpkgs.nixlore.dev>
+References: <405683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405712
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405683#issuecomment-2932746516
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbec4b5d641292be42e17e64bd3d5a19166f1597.
+Successfully created backport PR for `release-25.05`:
+- #413397

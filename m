@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add max06
-Date: Mon, 02 Jun 2025 06:44:06 +0000
-Message-ID: <413015.merged.1748846646@nixpkgs.nixlore.dev>
-In-Reply-To: <413015@nixpkgs.nixlore.dev>
-References: <413015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.5.10 -> 25.6.0
+Date: Mon, 02 Jun 2025 06:44:33 +0000
+Message-ID: <413012.c2929059117@nixpkgs.nixlore.dev>
+In-Reply-To: <413012@nixpkgs.nixlore.dev>
+References: <413012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413015
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413012#issuecomment-2929059117
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 846f227fd63000bd045e99651c4acb16d142039c.
+@NixOS/nixpkgs-merge-bot merge

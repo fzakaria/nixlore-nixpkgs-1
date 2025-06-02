@@ -1,22 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
-Date: Mon, 02 Jun 2025 22:22:10 +0000
-Message-ID: <413294.rc2122261442@nixpkgs.nixlore.dev>
-In-Reply-To: <413294.rc2122201544@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev> <413294.rc2122201544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/haskell: Add GHC deprecation policy
+Date: Mon, 02 Jun 2025 22:25:57 +0000
+Message-ID: <413387.merged.1748903157@nixpkgs.nixlore.dev>
+In-Reply-To: <413387@nixpkgs.nixlore.dev>
+References: <413387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122261442
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413387
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
-> @@ -65,5 +65,4 @@ stdenv.mkDerivation rec {
->      platforms = lib.intersectLists platforms.linux liburcu.meta.platforms;
->      maintainers = [ maintainers.bjornfor ];
->    };
-> -
-
-Because I had to split up the file after the fact, the space change belonged in the second commit.
+Merged into release-25.05 as 2d2a4c7b56439f18b7ad7dd2a00ee75b7dc31104.

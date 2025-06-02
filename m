@@ -1,39 +1,15 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] logseq: sign binaries on darwin
-Date: Mon, 02 Jun 2025 22:36:16 +0000
-Message-ID: <413397.patch.023f9a042bad@nixpkgs.nixlore.dev>
-In-Reply-To: <413397@nixpkgs.nixlore.dev>
-References: <413397@nixpkgs.nixlore.dev>
+Subject: Re: SwayNotificationCenter: does not expose `notify-send`
+Date: Mon, 02 Jun 2025 22:41:19 +0000
+Message-ID: <413384.c2932757494@nixpkgs.nixlore.dev>
+In-Reply-To: <413384@nixpkgs.nixlore.dev>
+References: <413384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413397/commits/023f9a042bad1f4dfabf4e5bc1f1a706567cf30e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413384#issuecomment-2932757494
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3aa48f544044c8a9b9cfa10c42d7e1a3d27725f7)
----
- pkgs/by-name/lo/logseq/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
-index 924684fcd911..fb243ffb49c2 100644
---- a/pkgs/by-name/lo/logseq/package.nix
-+++ b/pkgs/by-name/lo/logseq/package.nix
-@@ -10,6 +10,7 @@
-   copyDesktopItems,
-   cctools,
-   clojure,
-+  darwin,
-   makeDesktopItem,
-   makeWrapper,
-   nodejs,
-@@ -150,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       cctools
-+      darwin.autoSignDarwinBinariesHook
-       xcbuild
-     ];
- 
+But… that is a `libnotify` utility! It has nothing to do with `SwayNotificationCenter`, they share the same protocol and that's all.

@@ -1,195 +1,63 @@
-From: "Thomas Heijligen" <src@posteo.de>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnatPackages.gnatprove: Add fsf-15 version
-Date: Mon, 02 Jun 2025 15:05:27 +0000
-Message-ID: <413254.patch.20fab5e28d29@nixpkgs.nixlore.dev>
-In-Reply-To: <413254@nixpkgs.nixlore.dev>
-References: <413254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fex: Add support for library forwarding
+Date: Mon, 02 Jun 2025 15:11:11 +0000
+Message-ID: <413255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413254/commits/20fab5e28d29142983d91c7a77aed1996cbc5f96
-X-GitHub-Login: heijligen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnatprove/0001-fix-install-fsf-14.patch   | 33 +++++++++++++++++
- .../gnatprove/0001-fix-install-fsf-15.patch   | 35 +++++++++++++++++++
- .../gnatprove/0001-fix-install.patch          | 33 -----------------
- .../ada-modules/gnatprove/default.nix         | 20 ++++++++++-
- 4 files changed, 87 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-14.patch
- create mode 100644 pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-15.patch
- delete mode 100644 pkgs/development/ada-modules/gnatprove/0001-fix-install.patch
+Library forwarding (misleadingly often called "thunks") is a FEX feature that redirects API calls to specific ARM64 host libraries instead of emulating the full x86 builds of those libraries.
 
-diff --git a/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-14.patch b/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-14.patch
-new file mode 100644
-index 000000000000..d6911fb9a56a
---- /dev/null
-+++ b/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-14.patch
-@@ -0,0 +1,33 @@
-+From 7458110cc50d91cb7833b2abd232faca52865566 Mon Sep 17 00:00:00 2001
-+From: Thomas Heijligen <src@posteo.de>
-+Date: Tue, 21 May 2024 22:02:09 +0000
-+Subject: [PATCH] fix install
-+
-+---
-+ Makefile | 10 +++++-----
-+ 1 file changed, 5 insertions(+), 5 deletions(-)
-+
-+diff --git a/Makefile b/Makefile
-+index 4950b2d5cc..9d9358ad08 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -106,11 +106,11 @@ install:
-+ 	$(CP) share/spark/theories/*why $(THEORIESDIR)
-+ 	$(CP) share/spark/theories/*mlw $(THEORIESDIR)
-+ 	$(CP) share/spark/runtimes/README $(RUNTIMESDIR)
-+-	@echo "Generate Coq files by preprocessing context files:"
-+-	$(MAKE) -C include generate
-+-	$(CP) include/src/*.ad? $(INCLUDEDIR)
-+-	$(CP) include/*.gpr $(LIBDIR)
-+-	$(CP) include/proof $(LIBDIR)
-++	#@echo "Generate Coq files by preprocessing context files:"
-++	#$(MAKE) -C include generate
-++	#$(CP) include/src/*.ad? $(INCLUDEDIR)
-++	#$(CP) include/*.gpr $(LIBDIR)
-++	#$(CP) include/proof $(LIBDIR)
-+ 
-+ doc: $(DOC)
-+ 
-+-- 
-+2.44.0
-+
-diff --git a/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-15.patch b/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-15.patch
-new file mode 100644
-index 000000000000..eebd974ebffc
---- /dev/null
-+++ b/pkgs/development/ada-modules/gnatprove/0001-fix-install-fsf-15.patch
-@@ -0,0 +1,35 @@
-+From fc15667c867a96887c8c37faf9cc7480f04e6bc5 Mon Sep 17 00:00:00 2001
-+From: Thomas Heijligen <src@posteo.de>
-+Date: Mon, 2 Jun 2025 14:52:57 +0200
-+Subject: [PATCH] fix install
-+
-+---
-+ Makefile | 12 ++++++------
-+ 1 file changed, 6 insertions(+), 6 deletions(-)
-+
-+diff --git a/Makefile b/Makefile
-+index 03a1da5c31..b70fbec613 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -107,12 +107,12 @@ install:
-+ 	$(CP) share/spark/theories/*why $(THEORIESDIR)
-+ 	$(CP) share/spark/theories/*mlw $(THEORIESDIR)
-+ 	$(CP) share/spark/runtimes/README $(RUNTIMESDIR)
-+-	@echo "Generate Coq files by preprocessing context files:"
-+-	$(MAKE) -C include generate
-+-	$(CP) include/src/*.ad? $(INCLUDEDIR)
-+-	$(CP) include/*.gpr $(LIBDIR)
-+-	$(CP) include/*.gpr.templ $(LIBDIR)
-+-	$(CP) include/proof $(LIBDIR)
-++	#@echo "Generate Coq files by preprocessing context files:"
-++	#$(MAKE) -C include generate
-++	#$(CP) include/src/*.ad? $(INCLUDEDIR)
-++	#$(CP) include/*.gpr $(LIBDIR)
-++	#$(CP) include/*.gpr.templ $(LIBDIR)
-++	#$(CP) include/proof $(LIBDIR)
-+ 
-+ doc: $(DOC)
-+ 
-+-- 
-+2.49.0
-+
-diff --git a/pkgs/development/ada-modules/gnatprove/0001-fix-install.patch b/pkgs/development/ada-modules/gnatprove/0001-fix-install.patch
-deleted file mode 100644
-index d6911fb9a56a..000000000000
---- a/pkgs/development/ada-modules/gnatprove/0001-fix-install.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--From 7458110cc50d91cb7833b2abd232faca52865566 Mon Sep 17 00:00:00 2001
--From: Thomas Heijligen <src@posteo.de>
--Date: Tue, 21 May 2024 22:02:09 +0000
--Subject: [PATCH] fix install
--
-----
-- Makefile | 10 +++++-----
-- 1 file changed, 5 insertions(+), 5 deletions(-)
--
--diff --git a/Makefile b/Makefile
--index 4950b2d5cc..9d9358ad08 100644
----- a/Makefile
--+++ b/Makefile
--@@ -106,11 +106,11 @@ install:
-- 	$(CP) share/spark/theories/*why $(THEORIESDIR)
-- 	$(CP) share/spark/theories/*mlw $(THEORIESDIR)
-- 	$(CP) share/spark/runtimes/README $(RUNTIMESDIR)
---	@echo "Generate Coq files by preprocessing context files:"
---	$(MAKE) -C include generate
---	$(CP) include/src/*.ad? $(INCLUDEDIR)
---	$(CP) include/*.gpr $(LIBDIR)
---	$(CP) include/proof $(LIBDIR)
--+	#@echo "Generate Coq files by preprocessing context files:"
--+	#$(MAKE) -C include generate
--+	#$(CP) include/src/*.ad? $(INCLUDEDIR)
--+	#$(CP) include/*.gpr $(LIBDIR)
--+	#$(CP) include/proof $(LIBDIR)
-- 
-- doc: $(DOC)
-- 
---- 
--2.44.0
--
-diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
-index 1f0a82871ea0..cd835b0e5e59 100644
---- a/pkgs/development/ada-modules/gnatprove/default.nix
-+++ b/pkgs/development/ada-modules/gnatprove/default.nix
-@@ -29,6 +29,10 @@ let
-         };
-       });
- 
-+  # TODO:
-+  # Build why3 (github.com/AdaCore/why3) as separate package and not as submodule.
-+  # The relevant tags on why3 may get changed without the submodule pointer being updated.
-+
-   fetchSpark2014 =
-     { rev, hash }:
-     fetchFromGitHub {
-@@ -64,7 +68,7 @@ let
-       };
-       patches = [
-         # Disable Coq related targets which are missing in the fsf-14 branch
--        ./0001-fix-install.patch
-+        ./0001-fix-install-fsf-14.patch
- 
-         # Suppress warnings on aarch64: https://github.com/AdaCore/spark2014/issues/54
-         ./0002-mute-aarch64-warnings.patch
-@@ -74,6 +78,17 @@ let
-       ];
-       commit_date = "2024-01-11";
-     };
-+    "15" = {
-+      src = fetchSpark2014 {
-+        rev = "22bf1510e0829ba74f9d8d686badb65c7365ee91";
-+        hash = "sha256-KjAWMgMT3Tp/s/DQ20ZZajty9Zrv8aPFocwgv5LkjSw=";
-+      };
-+      patches = [
-+        # Disable Coq related targets which are missing in the fsf-15 branch
-+        ./0001-fix-install-fsf-15.patch
-+      ];
-+      commit_date = "2025-06-10";
-+    };
-   };
- 
-   thisSpark =
-@@ -118,6 +133,9 @@ stdenv.mkDerivation {
-   ])
-   ++ (lib.optionals (gnat_version == "14") [
-     gpr2_24_2_next
-+  ])
-+  ++ (lib.optionals (gnat_version == "15") [
-+    gpr2
-   ]);
- 
-   propagatedBuildInputs = [
+This has multiple benefits:
+* it improves performance due to avoiding translation overhead (particularly in games)
+* it enables support for proprietary / non-Mesa GPU drivers
+* it's required for compatibility with some specific applications
+
+To test this feature locally, make sure to run FEXConfig and enable the various libraries in the *Libraries* tab.
+
+## Things done
+
+The new derivation successfully builds support for all libraries FEX can forward by creating a *development RootFS* containing glibc/stdlibc++ headers and some additional library headers. As far as the build-side is concerned, this is all perfectly working. (I was actually surprised how easy nix makes this!)
+
+Unfortunately there is a fundamental roadblock I'm unsure how to resolve: To enable library forwarding (for example for libvulkan), FEX uses a `libvulkan-host.so` wrapper library that `dlopen()`s the true ARM64 [libvulkan.so](http://libvulkan.so/) installed on the host. Currently that dlopen call fails, since it only searches the nix store. Looking in the nix store doesn't *really* make sense here though, since FEX is more of a runtime and the true library consumer is the emulated application (which itself is typically *not* built by nix).
+
+This problem isn't exclusive to Vulkan but probably applies to all other libraries FEX can forward. I'm guessing there is a "right way" to do this on NixOS, but ideally a non-NixOS nix-shell should be able to just load an externally managed `/usr/lib64/libvulkan.so` without further ado.
+
+Does anyone with more nix experience than me have any advice on how to proceed here?
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413255
+base-commit: 8a1999ecbe03b7a745018d35edecd1394e6cd724

@@ -1,62 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.rebar3: 3.24.0 -> 3.25.0
-Date: Mon, 02 Jun 2025 14:25:50 +0000
-Message-ID: <413248.patch.eb7464a00df7@nixpkgs.nixlore.dev>
-In-Reply-To: <413248@nixpkgs.nixlore.dev>
-References: <413248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vivaldi: add max06 as maintainer
+Date: Mon, 02 Jun 2025 14:26:32 +0000
+Message-ID: <413195.merged.1748874392@nixpkgs.nixlore.dev>
+In-Reply-To: <413195@nixpkgs.nixlore.dev>
+References: <413195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413248/commits/eb7464a00df7ae711f5e3e92a87e9f0669725a7a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413195
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba3f75ca014ceac3183766f60fe33e431647f102)
----
- pkgs/development/tools/build-managers/rebar3/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index a84a7ef6dac7..6cfedadca7d8 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -12,11 +12,12 @@
-   git,
-   gnused,
-   nix,
-+  nixfmt-rfc-style,
-   rebar3-nix,
- }:
- 
- let
--  version = "3.24.0";
-+  version = "3.25.0";
-   owner = "erlang";
-   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchgit fetchHex; };
-   rebar3 = stdenv.mkDerivation rec {
-@@ -29,7 +30,7 @@ let
-       inherit owner;
-       repo = pname;
-       rev = version;
--      sha256 = "OhzgDipFhscHtRGlfc33ZewBgHgQLa9Zhjby/r1m49A=";
-+      sha256 = "uiKgB+YuqKnfs9TZbnudp6TZd6ZGXfpF9c8jJffCs/U=";
-     };
- 
-     buildInputs = [ erlang ];
-@@ -94,6 +95,7 @@ let
-           git
-           gnused
-           nix
-+          nixfmt-rfc-style
-           (rebar3WithPlugins { globalPlugins = [ rebar3-nix ]; })
-         ]
-       }
-@@ -105,6 +107,7 @@ let
-         tmpdir=$(mktemp -d)
-         cp -R $(nix-build $nixpkgs --no-out-link -A rebar3.src)/* "$tmpdir"
-         (cd "$tmpdir" && rebar3 as test nix lock -o "$nix_path/rebar-deps.nix")
-+        nixfmt "$nix_path/rebar-deps.nix"
-       else
-         echo "rebar3 is already up-to-date"
-       fi
+Merged into release-25.05 as 02718908003315c70867d41621c8829ee16809b6.

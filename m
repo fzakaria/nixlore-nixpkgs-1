@@ -1,46 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/99] luddite: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:33 +0000
-Message-ID: <413119.patch.cdd5740b0dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/99] mcstatus: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:34 +0000
+Message-ID: <413119.patch.c3685e82ced8@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/cdd5740b0dca53e7f06c7be4387ad3b9ae8cac7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/c3685e82ced842cae8bc889a41145e31909effb6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/luddite/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mcstatus/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/luddite/default.nix b/pkgs/development/python-modules/luddite/default.nix
-index 5a421d68218a..a41e37244d66 100644
---- a/pkgs/development/python-modules/luddite/default.nix
-+++ b/pkgs/development/python-modules/luddite/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   packaging,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index 92912f5f477a..311caa582bce 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -8,6 +8,7 @@
+   poetry-dynamic-versioning,
+   pytest-asyncio,
+   pytest-rerunfailures,
 +  pytest-cov-stub,
-   pytest-mock,
+   pytestCheckHook,
+   pythonOlder,
  }:
+@@ -26,11 +27,6 @@ buildPythonPackage rec {
+     hash = "sha256-P8Su5P/ztyoXZBVvm5uCMDn4ezeg11oRSQ0QCyIJbVw=";
+   };
  
-@@ -22,7 +23,6 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace "--cov=luddite --cov-report=html --cov-report=term --no-cov-on-fail" "" \
-       --replace "--disable-socket" ""
-   '';
- 
-@@ -34,6 +34,7 @@ buildPythonPackage rec {
- 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov=mcstatus --cov-append --cov-branch --cov-report=term-missing -vvv --no-cov-on-fail" ""
+-  '';
+-
+   nativeBuildInputs = [
+     poetry-core
+     poetry-dynamic-versioning
+@@ -46,6 +42,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     pytestCheckHook
+     pytest-asyncio
+     pytest-rerunfailures
 +    pytest-cov-stub
-     pytest-mock
+     pytestCheckHook
    ];
  

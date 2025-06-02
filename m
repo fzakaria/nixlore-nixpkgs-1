@@ -1,50 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/99] python313Packages.unifi-discovery: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:04:02 +0000
-Message-ID: <413119.patch.93d73fb772fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 95/99] python313Packages.usb-devices: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:04:03 +0000
+Message-ID: <413119.patch.169a5a76ad82@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/93d73fb772feed5340580b1769cfcaaa8f09ff2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/169a5a76ad82773ac465084455c37eb476cc2826
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/unifi-discovery/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/usb-devices/default.nix            | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unifi-discovery/default.nix b/pkgs/development/python-modules/unifi-discovery/default.nix
-index 327d75c33ff0..2de32e8aacdb 100644
---- a/pkgs/development/python-modules/unifi-discovery/default.nix
-+++ b/pkgs/development/python-modules/unifi-discovery/default.nix
-@@ -7,6 +7,7 @@
+diff --git a/pkgs/development/python-modules/usb-devices/default.nix b/pkgs/development/python-modules/usb-devices/default.nix
+index fdd4f5b60121..d3a3a7797202 100644
+--- a/pkgs/development/python-modules/usb-devices/default.nix
++++ b/pkgs/development/python-modules/usb-devices/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
    poetry-core,
-   pyroute2,
-   pytest-asyncio,
-+  pytest-cov-stub,
    pytestCheckHook,
++  pytest-cov-stub,
    pythonOlder,
  }:
-@@ -25,11 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-Ea+zxV2GUAaG/BxO103NhOLzzr/TNJaOsynDad2/2VA=";
+ 
+@@ -21,14 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-Nfdl5oRIdOfAo5PFAJJpadRyu2zeEkmYzxDQxbvpt6c=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=unifi_discovery --cov-report=term-missing:skip-covered" ""
+-      --replace " --cov=usb_devices --cov-report=term-missing:skip-covered" ""
 -  '';
 -
-   build-system = [ poetry-core ];
+   nativeBuildInputs = [ poetry-core ];
  
-   dependencies = [
-@@ -40,6 +36,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aioresponses
-     pytest-asyncio
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytestCheckHook
-   ];
++  ];
+ 
+   pythonImportsCheck = [ "usb_devices" ];
  

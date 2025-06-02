@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 2.20.1 -> 2.21.1
-Date: Mon, 02 Jun 2025 21:34:02 +0000
-Message-ID: <413259.merged.1748900042@nixpkgs.nixlore.dev>
-In-Reply-To: <413259@nixpkgs.nixlore.dev>
-References: <413259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Mon, 02 Jun 2025 21:35:31 +0000
+Message-ID: <413357.c2932592855@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2932592855
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574dd889896ee3802a10be61b8e35c5112fc9b8c.
+> Shouldn't the packet bin call the .packet-wrapped bin with environment modifications?
+
+Yes you're right, just noticed the same. That was dumb, sorry..

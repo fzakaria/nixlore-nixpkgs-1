@@ -1,54 +1,57 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "Nicky Mouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] yt-dlp: fix impersonation with curl-cffi
-Date: Mon, 02 Jun 2025 21:58:29 +0000
-Message-ID: <413385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] yt-dlp: fix impersonation with curl-cffi
+Date: Mon, 02 Jun 2025 21:58:30 +0000
+Message-ID: <413385.patch.e45db24aedf8@nixpkgs.nixlore.dev>
+In-Reply-To: <413385@nixpkgs.nixlore.dev>
+References: <413385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413385/commits/e45db24aedf81d92662e154fac90346a76087152
 X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #402179.
-
-Support for impersonate targets has been broken since April 2025 due to an outdated `curl-cffi` package.
-
-A lot of people may be impacted by this, as `curl-cffi` is a very widely-used package ([3.7 million downloads per month](https://github.com/lexiforest/curl_cffi)).
-
-Therefore, I'm proposing to use a binary package as a temporary workaround until `curl-cffi` gets updated.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #402179
 ---
+ pkgs/by-name/yt/yt-dlp/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413385
-base-commit: e22988df03fc3cc085e126ce996bceb3d134e970
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 40c5e97d731b..bf6a874fda2a 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -10,6 +10,9 @@
+   rtmpSupport ? true,
+   withAlias ? false, # Provides bin/youtube-dl for backcompat
+   update-python-libraries,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -43,7 +46,22 @@ python3Packages.buildPythonApplication rec {
+       urllib3
+       websockets
+     ];
+-    curl-cffi = [ python3Packages.curl-cffi ];
++    curl-cffi = [
++      (if stdenv.hostPlatform.system == "x86_64-linux" then
++        python3Packages.curl-cffi.overridePythonAttrs (old: rec {
++          version = "0.11.1";
++          src = fetchurl {
++            url = "https://github.com/lexiforest/curl_cffi/releases/download/v${version}/curl_cffi-${version}-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
++            hash = "sha256-xpJyktXsFDbaW/JUseuV6R3m5ck6HSpwWjVgLG7dBiY=";
++          };
++          buildInputs = [ stdenv.cc.cc.lib ];
++          nativeBuildInputs = [ stdenv.cc.cc.lib autoPatchelfHook ];
++          meta.sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++      })
++      else
++        lib.warn "Currently, yt-dlp only supports curl-cffi on x86_64-linux."
++        "")
++    ];
+     secretstorage = with python3Packages; [
+       cffi
+       secretstorage

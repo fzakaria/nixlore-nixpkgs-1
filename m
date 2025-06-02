@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jetbrains: rename pycharm-professional to pycharm, prepare community deprecation
-Date: Mon, 02 Jun 2025 06:34:56 +0000
-Message-ID: <412971.rc2120188269@nixpkgs.nixlore.dev>
-In-Reply-To: <412971.patch.c73953c7bea2@nixpkgs.nixlore.dev>
-References: <412971@nixpkgs.nixlore.dev> <412971.patch.c73953c7bea2@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 06:36:04 +0000
+Message-ID: <412971.rc2120191025@nixpkgs.nixlore.dev>
+In-Reply-To: <412971.rc2120188269@nixpkgs.nixlore.dev>
+References: <412971@nixpkgs.nixlore.dev> <412971.rc2120188269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412971#discussion_r2120188269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412971#discussion_r2120191025
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # TODO: Replace with alias (see bottom) once pycharm-src is available.
 > +  pycharm-community-bin =
 
-This would pass CI if you only define these if `config.allowAliases` is true.
+Oh, I see the commented out block below. Don't think there is a way to have a soft warning, unfortunately.

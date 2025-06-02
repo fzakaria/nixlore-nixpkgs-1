@@ -1,18 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: add max06 as maintainer
-Date: Mon, 02 Jun 2025 13:42:35 +0000
-Message-ID: <413019.c2930802384@nixpkgs.nixlore.dev>
-In-Reply-To: <413019@nixpkgs.nixlore.dev>
-References: <413019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.13.0 -> 7.13.2
+Date: Mon, 02 Jun 2025 13:44:22 +0000
+Message-ID: <412942.r2888491449@nixpkgs.nixlore.dev>
+In-Reply-To: <412942@nixpkgs.nixlore.dev>
+References: <412942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413019#issuecomment-2930802384
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412942#pullrequestreview-2888491449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Relatively new to nix, so I'm just curious when `vivaldi` will show up again in the `unstable` nixpkgs?
+Approved.
 
-Not necessarily the right PR to ask this but this is what you are looking for https://nixpk.gs/pr-tracker.html?pr=412571
-hydra is still building packages and once that is done it will move to the next phase
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

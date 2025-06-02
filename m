@@ -1,52 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/99] python313Packages.h5io: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:59 +0000
-Message-ID: <413119.patch.d0964d5ded8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/99] python313Packages.httplib2: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:00 +0000
+Message-ID: <413119.patch.4d6b739c7bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/d0964d5ded8bead8b85994bb43146894192d8d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/4d6b739c7bb58b0a867d8b7ba0517bb7a078bfaf
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h5io/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/httplib2/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h5io/default.nix b/pkgs/development/python-modules/h5io/default.nix
-index 8b17e173d80e..0d5f24dd1382 100644
---- a/pkgs/development/python-modules/h5io/default.nix
-+++ b/pkgs/development/python-modules/h5io/default.nix
-@@ -12,6 +12,7 @@
- 
-   # tests
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index f8e04b37146d..9a2201ae6969 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   mock,
+   pyparsing,
 +  pytest-cov-stub,
-   scipy,
-   tables,
- }:
-@@ -28,13 +29,6 @@ buildPythonPackage rec {
-     hash = "sha256-ZkG9e7KtDvoRq9XCExYseE+Z7tMQTWcSiwsSrN5prdI=";
+   pytest-forked,
+   pytest-randomly,
+   pytest-timeout,
+@@ -26,15 +27,12 @@ buildPythonPackage rec {
+     hash = "sha256-76gdiRbF535CEaNXwNqsVeVc0dKglovMPQpGsOkbd/4=";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml  \
--      --replace "--cov-report=" ""  \
--      --replace "--cov-branch" ""  \
--      --replace "--cov=h5io" ""
+-    sed -i "/--cov/d" setup.cfg
 -  '';
 -
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [
-@@ -44,6 +38,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ pyparsing ];
  
    nativeCheckInputs = [
-     pytestCheckHook
+     cryptography
+     mock
 +    pytest-cov-stub
-     scipy
-     tables
-   ];
+     pytest-forked
+     pytest-randomly
+     pytest-timeout

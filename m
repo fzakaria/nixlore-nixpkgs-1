@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.6.1 -> 0.6.3
-Date: Mon, 02 Jun 2025 07:43:24 +0000
-Message-ID: <413117.c2929254379@nixpkgs.nixlore.dev>
-In-Reply-To: <413117@nixpkgs.nixlore.dev>
-References: <413117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] workflows/{check-shell,lib-tests}: use cachix and avoid rebuilds on maintainers-only changes
+Date: Mon, 02 Jun 2025 07:44:39 +0000
+Message-ID: <413156.merged.1748850279@nixpkgs.nixlore.dev>
+In-Reply-To: <413156@nixpkgs.nixlore.dev>
+References: <413156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413117#issuecomment-2929254379
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413156
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-25.05 as 9022dc348c994206c244668b75c2f77a89e17623.

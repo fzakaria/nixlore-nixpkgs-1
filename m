@@ -1,27 +1,20 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
-Date: Mon, 02 Jun 2025 12:38:36 +0000
-Message-ID: <413207.c2930485121@nixpkgs.nixlore.dev>
-In-Reply-To: <413207@nixpkgs.nixlore.dev>
-References: <413207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
+Date: Mon, 02 Jun 2025 12:39:37 +0000
+Message-ID: <413216.r2888198740@nixpkgs.nixlore.dev>
+In-Reply-To: <413216@nixpkgs.nixlore.dev>
+References: <413216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930485121
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216#pullrequestreview-2888198740
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413207`
-Commit: `e7d65cc544fa78ca7cab11887f216573acc4f1f7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unibear
+If you want to modernize, here are some other nice things you could do:
+- Also use `lib.cmakeBool` in `cmakeFlags`.
+- Add `passthru.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;`
+- Add `meta.pkgConfigModules = [ "openal" ];`

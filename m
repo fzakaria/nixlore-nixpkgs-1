@@ -1,15 +1,17 @@
-From: "dvalnn" <dvalnn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opera: Hardware Acceleration disabled. Missing LibGL path. Fails to recognize NVIDIA GPU. X86_64 Linux
-Date: Sun, 01 Jun 2025 15:59:56 +0000
-Message-ID: <401184.closed.1748793596@nixpkgs.nixlore.dev>
-In-Reply-To: <401184@nixpkgs.nixlore.dev>
-References: <401184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 4.1 -> 4.2
+Date: Mon, 02 Jun 2025 19:56:01 +0000
+Message-ID: <401241.c2932249730@nixpkgs.nixlore.dev>
+In-Reply-To: <401241@nixpkgs.nixlore.dev>
+References: <401241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401184
-X-GitHub-Login: dvalnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401241#issuecomment-2932249730
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5538

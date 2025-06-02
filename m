@@ -1,49 +1,46 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/99] python313Packages.pyzerproc: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:46 +0000
-Message-ID: <413119.patch.2ce1a601bfa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/99] python313Packages.ratelimit: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:47 +0000
+Message-ID: <413119.patch.80d76c1c15c3@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/2ce1a601bfa80e1b6d79aceff9f788b6b4e760c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/80d76c1c15c3e8b8aa35bbc9f0f2a9675fb5341f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyzerproc/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ratelimit/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyzerproc/default.nix b/pkgs/development/python-modules/pyzerproc/default.nix
-index 79d3617e49f9..42c67a591965 100644
---- a/pkgs/development/python-modules/pyzerproc/default.nix
-+++ b/pkgs/development/python-modules/pyzerproc/default.nix
-@@ -7,6 +7,7 @@
-   pytest-asyncio,
-   pytest-mock,
-   pythonAtLeast,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/ratelimit/default.nix b/pkgs/development/python-modules/ratelimit/default.nix
+index 0e4bdaca35c1..d754357081c9 100644
+--- a/pkgs/development/python-modules/ratelimit/default.nix
++++ b/pkgs/development/python-modules/ratelimit/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    pytestCheckHook,
-   pythonOlder,
++  pytest-cov-stub,
  }:
-@@ -25,10 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-vS0sk/KjDhWispZvCuGlmVLLfeFymHqxwNzNqNRhg6k=";
+ 
+ buildPythonPackage rec {
+@@ -17,11 +18,10 @@ buildPythonPackage rec {
+     sha256 = "04hy3hhh5xdqcsz0lx8j18zbj88kh5ik4wyi5d3a5sfy2hx70in2";
    };
  
 -  postPatch = ''
--    sed -i "/--cov/d" setup.cfg
+-    sed -i "/--cov/d" pytest.ini
 -  '';
 -
-   propagatedBuildInputs = [
-     bleak
-     click
-@@ -37,6 +34,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-mock
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytestCheckHook
-   ];
++  ];
+ 
+   pytestFlagsArray = [ "tests" ];
  

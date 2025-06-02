@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigil: 2.4.2 -> 2.5.1
-Date: Mon, 02 Jun 2025 06:54:13 +0000
-Message-ID: <413151.patch.2cac66e0898d@nixpkgs.nixlore.dev>
-In-Reply-To: <413151@nixpkgs.nixlore.dev>
-References: <413151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] coqPackages.vscoq-language-server: 2.2.5 -> 2.2.6
+Date: Mon, 02 Jun 2025 06:55:42 +0000
+Message-ID: <413152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413151/commits/2cac66e0898db1a7c229cdbfda6c845565ba1904
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #411682.
 
-diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-index 9fdb16fe57a7..46ad4b1b574f 100644
---- a/pkgs/by-name/si/sigil/package.nix
-+++ b/pkgs/by-name/si/sigil/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sigil";
--  version = "2.4.2";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     repo = "Sigil";
-     owner = "Sigil-Ebook";
-     tag = version;
--    hash = "sha256-/lnSNamLkPLG8tn0w8F0zFyypMUXyMhgxA2WyQFegKw=";
-+    hash = "sha256-1Z+OosEZJEHiUz+62wYuNeAyQXARh14WAtqBVjq1FZw=";
-   };
- 
-   pythonPath = with python3Packages; [ lxml ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413152
+base-commit: 868acf043e4bf3a508ae6e994ae6bab92ea745aa

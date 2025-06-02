@@ -1,15 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mmctl: 10.5.6 -> 10.5.7
-Date: Mon, 02 Jun 2025 04:36:23 +0000
-Message-ID: <413103.c2928714151@nixpkgs.nixlore.dev>
-In-Reply-To: <413103@nixpkgs.nixlore.dev>
-References: <413103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pd-else: init at 1.0-rc13
+Date: Mon, 02 Jun 2025 04:36:26 +0000
+Message-ID: <413095.rc2120024289@nixpkgs.nixlore.dev>
+In-Reply-To: <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
+References: <413095@nixpkgs.nixlore.dev> <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413103#issuecomment-2928714151
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413095#discussion_r2120024289
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mattermost.tests
+> diff --git a/pkgs/by-name/pd/pd-else/package.nix b/pkgs/by-name/pd/pd-else/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "pd-else";
+> +  version = "1.0-beta";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "porres";
+> +    repo = "pd-else";
+> +    rev = "1.0-beta";
+
+```suggestion
+    rev = version;
+```

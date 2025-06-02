@@ -1,49 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/99] python313Packages.pyecoforest: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:31 +0000
-Message-ID: <413119.patch.5aad99ca172e@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/99] python313Packages.pyipp: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:32 +0000
+Message-ID: <413119.patch.3c956640c893@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/5aad99ca172e99737270edf2f6b456a8ff9e451b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/3c956640c8935a0cd4283d63b95f12020338117e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyecoforest/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyipp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyecoforest/default.nix b/pkgs/development/python-modules/pyecoforest/default.nix
-index b0634ee82a1c..46625f351a13 100644
---- a/pkgs/development/python-modules/pyecoforest/default.nix
-+++ b/pkgs/development/python-modules/pyecoforest/default.nix
-@@ -5,6 +5,7 @@
-   httpx,
+diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
+index 27b52cbaaca2..63645b80a40e 100644
+--- a/pkgs/development/python-modules/pyipp/default.nix
++++ b/pkgs/development/python-modules/pyipp/default.nix
+@@ -10,6 +10,7 @@
+   fetchFromGitHub,
    poetry-core,
    pytest-asyncio,
 +  pytest-cov-stub,
    pytestCheckHook,
    pythonOlder,
-   respx,
-@@ -24,17 +25,13 @@ buildPythonPackage rec {
-     hash = "sha256-C8sFq0vsVsq6irWbRd0eq18tfKu0qRRBZHt23CiDTGU=";
-   };
+   syrupy,
+@@ -32,8 +33,7 @@ buildPythonPackage rec {
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=pyecoforest --cov-report=term-missing:skip-covered" ""
--  '';
--
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
+-      --replace-fail "--cov" ""
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
+ 
    build-system = [ poetry-core ];
- 
-   dependencies = [ httpx ];
- 
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
+     aresponses
      pytest-asyncio
 +    pytest-cov-stub
      pytestCheckHook
-     respx
+     syrupy
    ];

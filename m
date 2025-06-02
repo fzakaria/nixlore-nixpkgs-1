@@ -1,12 +1,12 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
-Date: Mon, 02 Jun 2025 22:57:23 +0000
-Message-ID: <413294.rc2122300974@nixpkgs.nixlore.dev>
-In-Reply-To: <413294.rc2122130353@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev> <413294.rc2122130353@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 22:57:32 +0000
+Message-ID: <413294.rc2122301092@nixpkgs.nixlore.dev>
+In-Reply-To: <413294.rc2122138904@nixpkgs.nixlore.dev>
+References: <413294@nixpkgs.nixlore.dev> <413294.rc2122138904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122300974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122301092
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  meta = with lib; {
 > +  meta = {
 
-Added the pkg-config stuff, not the updateScript because didn't manage to swap out the source.
+Done

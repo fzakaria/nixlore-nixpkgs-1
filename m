@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-3 -> GE-Proton10-4
-Date: Mon, 02 Jun 2025 06:19:14 +0000
-Message-ID: <413120.merged.1748845154@nixpkgs.nixlore.dev>
-In-Reply-To: <413120@nixpkgs.nixlore.dev>
-References: <413120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.23.3 -> 0.23.4
+Date: Mon, 02 Jun 2025 06:27:48 +0000
+Message-ID: <413113.r2886932744@nixpkgs.nixlore.dev>
+In-Reply-To: <413113@nixpkgs.nixlore.dev>
+References: <413113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413120
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413113#pullrequestreview-2886932744
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0df1e7d33ae24ea220e435d9d4f091c9c512799c.
+Approved.
+
+Tested some bpftrace scripts locally. Works.
+
+Reviewed-by: illustris <illustris@users.noreply.github.com>

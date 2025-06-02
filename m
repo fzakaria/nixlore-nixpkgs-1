@@ -1,19 +1,28 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.7 -> 0.0.1-alpha.8
-Date: Mon, 02 Jun 2025 16:06:36 +0000
-Message-ID: <413246.r2889086866@nixpkgs.nixlore.dev>
-In-Reply-To: <413246@nixpkgs.nixlore.dev>
-References: <413246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labels: remove automatic backport for CI
+Date: Mon, 02 Jun 2025 16:07:57 +0000
+Message-ID: <413281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413246#pullrequestreview-2889086866
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413281
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This will be done from master directly now. #413280
 
-Repo structure has not changed, tests are still in the same spot as before, so LGTM.
+## Things done
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413281
+base-commit: 37f8b604af45710039b53ca375242cbdb6426eb9

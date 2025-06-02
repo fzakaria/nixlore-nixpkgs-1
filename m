@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] burpsuite: add updateScript, burpsuite: 2025.4.2 -> 2025.5.1
-Date: Mon, 02 Jun 2025 12:51:05 +0000
-Message-ID: <412127.c2930551690@nixpkgs.nixlore.dev>
-In-Reply-To: <412127@nixpkgs.nixlore.dev>
-References: <412127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: 139.0-1 -> 139.0.1-1; add owners
+Date: Mon, 02 Jun 2025 14:25:47 +0000
+Message-ID: <412343.merged.1748874347@nixpkgs.nixlore.dev>
+In-Reply-To: <412343@nixpkgs.nixlore.dev>
+References: <412343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412127#issuecomment-2930551690
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412343
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412127`
-Commit: `1053fabad58dfa22caef2e1f9d234d64c9b54d30`
+Merged into master as 85483670efc2432d489408169bebbdd59117d151.

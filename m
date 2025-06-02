@@ -1,12 +1,12 @@
 From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:06:13 +0000
-Message-ID: <379731.rc2121949344@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:08:55 +0000
+Message-ID: <379731.rc2121952912@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121949344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121952912
 X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,37 +24,24 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
+This is the exact git branch I am using for testing, as well as commands included:
 ```console
-# systemctl status --user gcr-ssh-agent.service
-● gcr-ssh-agent.service - GCR ssh-agent wrapper
-     Loaded: loaded (/etc/systemd/user/gcr-ssh-agent.service; disabled; preset: ignored)
-     Active: active (running) since Mon 2025-06-02 10:58:55 CEST; 10h ago
- Invocation: caa512bcb34949a0acecbb030855b083
-TriggeredBy: ● gcr-ssh-agent.socket
-   Main PID: 1478 (.gcr-ssh-agent-)
-      Tasks: 4 (limit: 38279)
-     Memory: 4.1M (peak: 6.2M)
-        CPU: 402ms
-     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gcr-ssh-agent.service
-             ├─ 1478 /nix/store/i9yqvcsyqg2bij8qn9fqwy1i1jwyzjz5-gcr-4.4.0.1/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
-             └─28819 /nix/store/i0nlz4mcyxzxd96x5dv0zcy23z6xkvzy-openssh-10.0p2/bin/ssh-agent -D -a /run/user/1000/gcr/.ssh
+╭╴nezia at …/nixpkgs on 󰊢 repl… (󰏗  ) 
+╰─󰁔 git status                               
+On branch replace-gnome-keyring-with-gcr
+Your branch is up to date with 'origin/replace-gnome-keyring-with-gcr'.
 
-jun 02 10:58:55 solaire systemd[1459]: Started GCR ssh-agent wrapper.
-```
+nothing to commit, working tree clean
 
-```console
-# systemctl status --user gcr-ssh-agent.socket
-● gcr-ssh-agent.socket - GCR ssh-agent wrapper
-     Loaded: loaded (/etc/systemd/user/gcr-ssh-agent.socket; disabled; preset: ignored)
-     Active: active (running) since Mon 2025-06-02 10:58:55 CEST; 10h ago
- Invocation: de272726fa0642f5841cbbd6717ec461
-   Triggers: ● gcr-ssh-agent.service
-     Listen: /run/user/1000/gcr/ssh (Stream)
-      Tasks: 0 (limit: 38279)
-     Memory: 8K (peak: 1.7M)
-        CPU: 5ms
-     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gcr-ssh-agent.socket
+╭╴nezia at …/nixpkgs on 󰊢 repl… (󰏗  ) 
+╰─󰁔 git branch
+  add-local-nixpkgs-manual
+  fix-bolt-launcher
+  master
+  nixos-unstable
+* replace-gnome-keyring-with-gcr
+  try-new-changes
 
-jun 02 10:58:55 solaire systemd[1459]: Starting GCR ssh-agent wrapper...
-jun 02 10:58:55 solaire systemd[1459]: Listening on GCR ssh-agent wrapper.
+╭╴nezia at …/nixpkgs on 󰊢 repl… (󰏗  ) 
+╰─󰁔❮ sudo nixos-rebuild test --flake ~/.config/flocon --override-input nixpkgs ~/Projects/nix/nixpkgs 
 ```

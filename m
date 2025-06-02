@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:02:41 +0000
-Message-ID: <379731.rc2121943876@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:03:53 +0000
+Message-ID: <379731.rc2121945810@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121943876
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121945810
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-![image](https://github.com/user-attachments/assets/d9628fc0-8435-4f33-87e1-9bb538c39f49)
+> well, it's in still in out as lib hasn't been separated yet.
 
-the service is running but still fails..., without any popup for password or anything.
+Good news: if there isn't a `lib` output, the `out` output is used.
+
+https://github.com/NixOS/nixpkgs/blob/b589370df0182ef46fc4ec27e3dc65682120519b/lib/attrsets.nix#L1844
+
+https://github.com/NixOS/nixpkgs/blob/b589370df0182ef46fc4ec27e3dc65682120519b/lib/attrsets.nix#L1744-L1746

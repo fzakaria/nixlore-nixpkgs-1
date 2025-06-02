@@ -1,27 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
-Date: Mon, 02 Jun 2025 11:48:55 +0000
-Message-ID: <394294.rc2120911239@nixpkgs.nixlore.dev>
-In-Reply-To: <394294.rc2115837283@nixpkgs.nixlore.dev>
-References: <394294@nixpkgs.nixlore.dev> <394294.rc2115837283@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitbutler (0.14.13) (macos)
+Date: Mon, 02 Jun 2025 12:05:54 +0000
+Message-ID: <394068.c2930358279@nixpkgs.nixlore.dev>
+In-Reply-To: <394068@nixpkgs.nixlore.dev>
+References: <394068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#discussion_r2120911239
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394068#issuecomment-2930358279
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-> @@ -38,6 +38,34 @@ let
-> [...]
-> +    stdenv.targetPlatform.config
-> +    "aarch64-unknown-linux-gnu"
-> +    "alpha-unknown-linux-gnu"
-> +    "arm-unknown-linux-gnu"
-> +    "avr-unknown-linux-gnu"
-> +    "cris-unknown-linux-gnu"
-> +    "hppa-unknown-linux-gnu"
-> +    "i386-unknown-linux-gnu"
+Thank you for the info.
 
-@emilazy WDYT?
+Looking at the logs you sent, you might have accidentally removed the `hash` from `src` instead of `cargoDeps`.
+
+You don't have to send the part where it prints the entire certificate, only the part where it say that it was able to read it successfully or it got permission denied.
+
+Btw a "fix" for unreadable certs (https://github.com/NixOS/nixpkgs/pull/401942) was merged into staging-next, so keep an eye out for that: https://github.com/NixOS/nixpkgs/pull/412425
+(25.05 will probably only get this fix in a later staging-25.05-next cycle...)
+
+But maybe it's not fixed by it, since your problems seem a little bit more nuanced that that...
+In any case, once you send the logs, maybe I can figure something out.

@@ -1,17 +1,22 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Mon, 02 Jun 2025 21:35:31 +0000
-Message-ID: <413357.c2932592855@nixpkgs.nixlore.dev>
-In-Reply-To: <413357@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
+Date: Mon, 02 Jun 2025 21:36:10 +0000
+Message-ID: <413294.rc2122201544@nixpkgs.nixlore.dev>
+In-Reply-To: <413294.patch.a24c1126ea54@nixpkgs.nixlore.dev>
+References: <413294@nixpkgs.nixlore.dev> <413294.patch.a24c1126ea54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2932592855
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122201544
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the packet bin call the .packet-wrapped bin with environment modifications?
+> diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
+> @@ -65,5 +65,4 @@ stdenv.mkDerivation rec {
+>      platforms = lib.intersectLists platforms.linux liburcu.meta.platforms;
+>      maintainers = [ maintainers.bjornfor ];
+>    };
+> -
 
-Yes you're right, just noticed the same. That was dumb, sorry..
+Noise / unrelated.

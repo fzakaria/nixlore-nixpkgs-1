@@ -1,27 +1,31 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fxrays: init at 1.3.6
-Date: Mon, 02 Jun 2025 19:12:21 +0000
-Message-ID: <411630.rc2121958996@nixpkgs.nixlore.dev>
-In-Reply-To: <411630.rc2117073795@nixpkgs.nixlore.dev>
-References: <411630@nixpkgs.nixlore.dev> <411630.rc2117073795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libcst: 1.7.0 -> 1.8.0
+Date: Mon, 02 Jun 2025 19:43:28 +0000
+Message-ID: <411796.rc2122012902@nixpkgs.nixlore.dev>
+In-Reply-To: <411796.patch.bdcf7778484e@nixpkgs.nixlore.dev>
+References: <411796@nixpkgs.nixlore.dev> <411796.patch.bdcf7778484e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411630#discussion_r2121958996
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411796#discussion_r2122012902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fxrays/default.nix b/pkgs/development/python-modules/fxrays/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/pyyaml-ft/default.nix b/pkgs/development/python-modules/pyyaml-ft/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  version = "1.3.6";
-> +  pyproject = true;
+> +  libyaml,
+> +  pytestCheckHook,
+> +  pythonOlder,
+> +  setuptools,
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "3-manifolds";
-> +    repo = "FXrays";
-> +    # release of version 1.3.6
-> +    rev = "f02aaab228972044ca4e39fa55fdd46b3768900e";
+> +buildPythonPackage rec {
+> +  pname = "pyyaml";
 
-There is a git tag now.
+Oops
+```suggestion
+  pname = "pyyaml-ft";
+```
+https://github.com/NixOS/nixpkgs/pull/413344

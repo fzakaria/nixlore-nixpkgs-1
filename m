@@ -1,53 +1,81 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_libosinfo:_1.11.0_=E2=86=92_1.12.0?=
-Date: Mon, 02 Jun 2025 23:09:41 +0000
-Message-ID: <413412.patch.d6619791686e@nixpkgs.nixlore.dev>
-In-Reply-To: <413412@nixpkgs.nixlore.dev>
-References: <413412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 0.15.1 -> 0.15.2
+Date: Mon, 02 Jun 2025 23:10:58 +0000
+Message-ID: <413401.c2932824356@nixpkgs.nixlore.dev>
+In-Reply-To: <413401@nixpkgs.nixlore.dev>
+References: <413401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413412/commits/d6619791686ecca939a88dea0050aff553682888
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413401#issuecomment-2932824356
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NEWS: https://gitlab.com/libosinfo/libosinfo/-/blob/v1.12.0/NEWS
+## `nixpkgs-review` result
 
-Changelog: https://gitlab.com/libosinfo/libosinfo/-/compare/v1.11.0...v1.12.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 413401`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15404556292
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-413401-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/i9rp94n8zm548kchrmilslh1ih9xxx1c-clorinde-0.15.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-413401-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dlpczny8lglhfqjscl69750isq7dxrjp-clorinde-0.15.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-413401-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/h930wjx6bmzmrk3jj18pas1231g5y0dg-clorinde-0.15.2
+```
 ---
- pkgs/by-name/li/libosinfo/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux` (sandbox = true)
 
-diff --git a/pkgs/by-name/li/libosinfo/package.nix b/pkgs/by-name/li/libosinfo/package.nix
-index c48b1d2c739a..5357338529bf 100644
---- a/pkgs/by-name/li/libosinfo/package.nix
-+++ b/pkgs/by-name/li/libosinfo/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libosinfo";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-G/lu7J4UYPPRpxMWPMof8NSAo0kLUImSkvFFSLOpa2A=";
-+    sha256 = "sha256-rYVX7OJnk9pD0m3lZePWjOLua/uNARO3zH3+B/a/xrY=";
-   };
- 
-   outputs = [
-@@ -65,10 +65,10 @@ stdenv.mkDerivation rec {
-       osinfo_db_data_dir = "${osinfo-db}/share";
-     })
- 
--    # Fix build with libxml 2.12
-+    # Fix build with libxml 2.14
-     (fetchpatch {
--      url = "https://gitlab.com/libosinfo/libosinfo/-/commit/5bbdd06503456784c5ffa22409e8bab50470d673.patch";
--      hash = "sha256-KqgHXI+lD5VYp2wtA58Drp15TgNK1O3xCaYBy4/B9wc=";
-+      url = "https://gitlab.com/libosinfo/libosinfo/-/commit/0adf38535637ec668e658d43f04f60f11f51574f.patch";
-+      hash = "sha256-NZija5BwevRU7bAe2SPx9GnoGb1P+mXEbJ5EVAFT9Yw=";
-     })
-   ];
- 
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clorinde

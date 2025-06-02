@@ -1,15 +1,45 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: drop
+Subject: [PATCH 1/1] prowlarr: 1.35.1.5034 -> 1.36.3.5071
 Date: Mon, 02 Jun 2025 08:51:43 +0000
-Message-ID: <413116.merged.1748854303@nixpkgs.nixlore.dev>
-In-Reply-To: <413116@nixpkgs.nixlore.dev>
-References: <413116@nixpkgs.nixlore.dev>
+Message-ID: <413176.patch.a1773745e5de@nixpkgs.nixlore.dev>
+In-Reply-To: <413176@nixpkgs.nixlore.dev>
+References: <413176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413116
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413176/commits/a1773745e5dedda61184665c621d926c07401ce4
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 626cdb0dbf104705adfa101a02a955c8cccd5dcf.
+(cherry picked from commit 76e2bfa1dc649ee41637a17cafe1bbbf5f0fb9e6)
+---
+ pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+index 85180da593bf..2368d0d7eea7 100644
+--- a/pkgs/by-name/pr/prowlarr/package.nix
++++ b/pkgs/by-name/pr/prowlarr/package.nix
+@@ -37,16 +37,16 @@ let
+ 
+   hash =
+     {
+-      aarch64-darwin = "sha256-zHaYgR9UXKnyikt5z3UUmh6oTNoNv5mqtnAId9kCzgE=";
+-      aarch64-linux = "sha256-xChYbzs4zTWe71xwn3TfUZHGTOHHjzDwbkzPgQEfQZk=";
+-      x86_64-darwin = "sha256-mual72UuFh9h7Hc/hHqSUeFInwm09f+UptX8jqknXlg=";
+-      x86_64-linux = "sha256-UCiHeg46ncRQA6rDW4uxoFRqC7cuwMdr33OrN7yj51o=";
++      aarch64-darwin = "sha256-IkFkQoEPVaV+eVp2DkZECXTkzJyyNYTUBsCBdXCBZC8=";
++      aarch64-linux = "sha256-uwg5Ec9MC6jLwNdauF1tj2gSkhWdyhvWnUTLt8P1OZw=";
++      x86_64-darwin = "sha256-mdDZvKyhKXnHEKvZRH8Di6dZP80AEktnkMOnIZW+Gik=";
++      x86_64-linux = "sha256-N0KDb6MsGAJKSh5GSm7aiamjflHRXb06fL1KM2T1+bg=";
+     }
+     .${stdenv.hostPlatform.system} or unsupported;
+ in
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version = "1.35.1.5034";
++  version = "1.36.3.5071";
+ 
+   src = fetchurl {
+     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";

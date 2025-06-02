@@ -1,19 +1,27 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: fix AGPL issues
-Date: Mon, 02 Jun 2025 18:05:05 +0000
-Message-ID: <413247.r2889447117@nixpkgs.nixlore.dev>
-In-Reply-To: <413247@nixpkgs.nixlore.dev>
-References: <413247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
+Date: Mon, 02 Jun 2025 18:10:42 +0000
+Message-ID: <413255.rc2121837899@nixpkgs.nixlore.dev>
+In-Reply-To: <413255.rc2121555687@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev> <413255.rc2121555687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413247#pullrequestreview-2889447117
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2121837899
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -11,19 +11,98 @@
+> [...]
+> +    set(CMAKE_CXX_FLAGS \"\${CMAKE_CXX_FLAGS} \${CLANG_FLAGS}\")
+> +  ";
+> +in
+>  llvmPackages.stdenv.mkDerivation (finalAttrs: {
+>    pname = "fex";
+> -  version = "2505";
+> +  # version = "2505";
+> +  version = "5811914a784cc6fdfdc90242ab7f8ea6ff39ec38";
 
-I guess darwin build failed because of the strict sandbox.
-
-Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>
+IMO we should just wait for 2506 to be released

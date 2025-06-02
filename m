@@ -1,59 +1,33 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] workflows: condition steps with secrets on pull_request_target event
-Date: Mon, 02 Jun 2025 18:34:47 +0000
-Message-ID: <413320.patch.50f6d8d90946@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] workflows/eval: fix pull_request condition
+Date: Mon, 02 Jun 2025 18:34:48 +0000
+Message-ID: <413320.patch.58b557670474@nixpkgs.nixlore.dev>
 In-Reply-To: <413320@nixpkgs.nixlore.dev>
 References: <413320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413320/commits/50f6d8d90946f9e6248de473795b768902240ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413320/commits/58b557670474aa5d1eafeb4e83218fef0fd760a5
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a pull_request event, vars are available, but secrets are not. Thus
-the steps will run, even though there is no secret to request those
-tokens - they will fail.
-
-The intent was, to skip them entirely in that case.
+I changed the name of the workflow last minute before merge and forgot
+to adjust the path here.
 ---
- .github/workflows/codeowners-v2.yml | 4 ++--
- .github/workflows/reviewers.yml     | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index c4b2f65981ba..b7f875cce01b 100644
---- a/.github/workflows/codeowners-v2.yml
-+++ b/.github/workflows/codeowners-v2.yml
-@@ -67,7 +67,7 @@ jobs:
-         run: nix-build trusted/ci -A codeownersValidator
- 
-       - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
--        if: vars.OWNER_RO_APP_ID
-+        if: github.event_name == 'pull_request_target' && vars.OWNER_RO_APP_ID
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_RO_APP_ID }}
-@@ -103,7 +103,7 @@ jobs:
-         run: nix-build trusted/ci -A requestReviews
- 
-       - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
--        if: vars.OWNER_APP_ID
-+        if: github.event_name == 'pull_request_target' && vars.OWNER_APP_ID
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_APP_ID }}
-diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
-index 884cd2b266a6..a859ac70acb1 100644
---- a/.github/workflows/reviewers.yml
-+++ b/.github/workflows/reviewers.yml
-@@ -44,7 +44,7 @@ jobs:
-       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
-       # Can't use the token received from permissions above, because it can't get enough permissions
-       - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
--        if: vars.OWNER_APP_ID
-+        if: github.event_name == 'pull_request_target' && vars.OWNER_APP_ID
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 40a60bbfe025..473f974a024b 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -4,7 +4,7 @@ on:
+   pull_request:
+     paths:
+       - .github/workflows/eval.yml
+-      - .github/workflows/reviews.yml # needs eval results from the same event type
++      - .github/workflows/reviewers.yml # needs eval results from the same event type
+   pull_request_target:
+   push:
+     # Keep this synced with ci/request-reviews/dev-branches.txt

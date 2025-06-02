@@ -1,15 +1,16 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openterface-qt: 0.3.12 -> 0.3.14
-Date: Mon, 02 Jun 2025 18:43:40 +0000
-Message-ID: <412456.c2932017585@nixpkgs.nixlore.dev>
-In-Reply-To: <412456@nixpkgs.nixlore.dev>
-References: <412456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.55.2 -> 0.56.1
+Date: Mon, 02 Jun 2025 19:10:58 +0000
+Message-ID: <412502.c2932095622@nixpkgs.nixlore.dev>
+In-Reply-To: <412502@nixpkgs.nixlore.dev>
+References: <412502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412456#issuecomment-2932017585
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412502#issuecomment-2932095622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't test with actual hardware atm, if anyone with the device can do a nixpkgs-review and smoke test, happy to merge. Else will do next week.
+Successfully created backport PR for `release-25.05`:
+- #413328

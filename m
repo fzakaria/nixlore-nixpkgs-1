@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
-Date: Mon, 02 Jun 2025 23:46:39 +0000
-Message-ID: <413395.rc2122345251@nixpkgs.nixlore.dev>
-In-Reply-To: <413395.rc2122331832@nixpkgs.nixlore.dev>
-References: <413395@nixpkgs.nixlore.dev> <413395.rc2122331832@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 23:51:42 +0000
+Message-ID: <413395.rc2122349141@nixpkgs.nixlore.dev>
+In-Reply-To: <413395.patch.6b8541bf625f@nixpkgs.nixlore.dev>
+References: <413395@nixpkgs.nixlore.dev> <413395.patch.6b8541bf625f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2122345251
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2122349141
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +    vectorcode
-> +    vimPlugins.plenary-nvim
-> +  ];
-> +
-> +  buildInputs = [ vectorcode ];
-> +
 > +  postPatch = ''
-> +    cp -r ../lua .
+> +    ln -s ../lua .
+> +  '';
+> +
+> +  meta = {
+> +    description = "Index and navigate your code repository using vectorcode";
+> +    homepage = "https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md";
+> +    inherit (vectorcode) changelog license;
 
-Done.
+```suggestion
+    inherit (vectorcode.meta) changelog license;
+```

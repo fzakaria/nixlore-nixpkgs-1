@@ -1,88 +1,93 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.basswood-av: init at 15.2.1
-Date: Mon, 02 Jun 2025 17:15:18 +0000
-Message-ID: <413298.patch.e5abc7460883@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] auto-editor: 26.2.0 -> 28.0.0
+Date: Mon, 02 Jun 2025 17:15:19 +0000
+Message-ID: <413298.patch.a04c3b2985e6@nixpkgs.nixlore.dev>
 In-Reply-To: <413298@nixpkgs.nixlore.dev>
 References: <413298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413298/commits/e5abc746088317503b448eb991782d8f0dde6f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413298/commits/a04c3b2985e6ce764a6e35ee2bbbee4f32468c00
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/basswood-av/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/basswood-av/default.nix
+Diff: https://github.com/WyattBlue/auto-editor/compare/refs/tags/26.2.0...refs/tags/28.0.0
 
-diff --git a/pkgs/development/python-modules/basswood-av/default.nix b/pkgs/development/python-modules/basswood-av/default.nix
-new file mode 100644
-index 000000000000..2216ffce3500
---- /dev/null
-+++ b/pkgs/development/python-modules/basswood-av/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pkg-config,
-+  cython,
-+  ffmpeg,
-+}:
-+
-+let
-+  cython' = cython.overrideAttrs (oldAttrs: rec {
-+    version = "3.1.0";
-+    src = oldAttrs.src.override {
-+      tag = version;
-+      hash = "sha256-3/C0+ygGgNvw75ZN02Q70TLFa1U4jVgWQDG5FGWErTg=";
-+    };
-+  });
-+in
-+buildPythonPackage rec {
-+  pname = "basswood-av";
-+  version = "15.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "basswood-io";
-+    repo = "BasswoodAV";
-+    tag = version;
-+    hash = "sha256-GWNMPiNk8nSSm45EaRm1Te0PpCNPSYf62WbPYFY/9H8=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    cython'
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ ffmpeg ];
-+
-+  pythonImportsCheck = [ "bv" ];
-+
-+  meta = {
-+    description = "Python bindings for ffmpeg libraries";
-+    homepage = "https://github.com/basswood-io/BasswoodAV";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ emaryn ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42bc5b547ae8..37a25aa4d9a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1672,6 +1672,8 @@ self: super: with self; {
+Changelog: https://github.com/WyattBlue/auto-editor/releases/tag/28.0.0
+---
+ pkgs/by-name/au/auto-editor/package.nix       | 22 +++++--------------
+ .../au/auto-editor/set-exe-paths.patch        | 13 -----------
+ 2 files changed, 6 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/by-name/au/auto-editor/set-exe-paths.patch
+
+diff --git a/pkgs/by-name/au/auto-editor/package.nix b/pkgs/by-name/au/auto-editor/package.nix
+index d09d8245f12c..fe13efa7dcad 100644
+--- a/pkgs/by-name/au/auto-editor/package.nix
++++ b/pkgs/by-name/au/auto-editor/package.nix
+@@ -2,40 +2,30 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
+-  replaceVars,
+   yt-dlp,
+ }:
  
-   basiciw = callPackage ../development/python-modules/basiciw { };
+ python3Packages.buildPythonApplication rec {
+   pname = "auto-editor";
+-  version = "26.2.0";
++  version = "28.0.0";
+   pyproject = true;
  
-+  basswood-av = callPackage ../development/python-modules/basswood-av { };
-+
-   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+   src = fetchFromGitHub {
+     owner = "WyattBlue";
+     repo = "auto-editor";
+     tag = version;
+-    hash = "sha256-BYpt/EelCChhphfuTcqI/VIVis6dnt0J4FcNhWeiiyY=";
++    hash = "sha256-9U3hDVtSuOdiGnEsKs0InV9v0UrlI3qKaBqfCtVTD0E=";
+   };
  
-   batchspawner = callPackage ../development/python-modules/batchspawner { };
+-  patches = [
+-    (replaceVars ./set-exe-paths.patch {
+-      yt_dlp = lib.getExe yt-dlp;
+-    })
+-  ];
+-
+   postPatch = ''
+-    # pyav is a fork of av, but has since mostly been un-forked
+-    substituteInPlace pyproject.toml \
+-        --replace-fail '"pyav==14.*"' '"av"'
++    substituteInPlace auto_editor/__main__.py \
++      --replace-fail '"yt-dlp"' '"${lib.getExe yt-dlp}"'
+   '';
+ 
+-  build-system = with python3Packages; [
+-    setuptools
+-  ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+   dependencies = with python3Packages; [
+-    av
++    basswood-av
+     numpy
+   ];
+ 
+diff --git a/pkgs/by-name/au/auto-editor/set-exe-paths.patch b/pkgs/by-name/au/auto-editor/set-exe-paths.patch
+deleted file mode 100644
+index 97266aab9ef2..000000000000
+--- a/pkgs/by-name/au/auto-editor/set-exe-paths.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/auto_editor/utils/types.py b/auto_editor/utils/types.py
+-index 931cc33..b0aecbc 100644
+---- a/auto_editor/utils/types.py
+-+++ b/auto_editor/utils/types.py
+-@@ -191,7 +191,7 @@ def resolution(val: str | None) -> tuple[int, int] | None:
+- 
+- @dataclass(slots=True)
+- class Args:
+--    yt_dlp_location: str = "yt-dlp"
+-+    yt_dlp_location: str = "@yt_dlp@"
+-     download_format: str | None = None
+-     output_format: str | None = None
+-     yt_dlp_extras: str | None = None

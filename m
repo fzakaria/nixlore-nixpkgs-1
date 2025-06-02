@@ -1,76 +1,92 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3packages.fitdecode: init at 0.10.0
-Date: Mon, 02 Jun 2025 03:05:17 +0000
-Message-ID: <413109.patch.22134f248468@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.dramatiq-abort: init at 1.2.1
+Date: Mon, 02 Jun 2025 03:05:18 +0000
+Message-ID: <413109.patch.88360220fbf8@nixpkgs.nixlore.dev>
 In-Reply-To: <413109@nixpkgs.nixlore.dev>
 References: <413109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109/commits/22134f24846848178c9c680a0013992867e4bea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109/commits/88360220fbf88ee292c0e320f61a2d559baddfb7
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding as requirement for fittrackee
+new dependency for pkgs.fittrackee
 ---
- .../python-modules/fitdecode/default.nix      | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/fitdecode/default.nix
+ .../python-modules/dramatiq-abort/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dramatiq-abort/default.nix
 
-diff --git a/pkgs/development/python-modules/fitdecode/default.nix b/pkgs/development/python-modules/fitdecode/default.nix
+diff --git a/pkgs/development/python-modules/dramatiq-abort/default.nix b/pkgs/development/python-modules/dramatiq-abort/default.nix
 new file mode 100644
-index 000000000000..26897582c6fa
+index 000000000000..165a209f21ee
 --- /dev/null
-+++ b/pkgs/development/python-modules/fitdecode/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/dramatiq-abort/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  gevent,
 +  pytestCheckHook,
++  pytest-cov,
++  dramatiq,
++  redis,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fitdecode";
-+  version = "0.10.0";
++  pname = "dramatiq-abort";
++  version = "1.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "polyvertex";
-+    repo = "fitdecode";
++    owner = "Flared";
++    repo = "dramatiq-abort";
 +    tag = "v${version}";
-+    hash = "sha256-pW1PgJGqFL2reOYYfpGnQ4WoYFKGMNY8iQJzyHYOly8=";
++    hash = "sha256-i5vL9yjQQambG8m6RDByr7/j8+PhDdLsai3pDrH1A4Q=";
 +  };
 +
-+  build-system = [
-+    setuptools
++  build-system = [ setuptools ];
++
++  dependencies = [
++    dramatiq
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
++    gevent = [ gevent ];
++    redis = [ redis ];
++  };
 +
-+  pythonImportsCheck = [ "fitdecode" ];
++  nativeCheckInputs = [
++    redis
++    pytestCheckHook
++    pytest-cov
++  ];
++
++  pythonImportsCheck = [ "dramatiq_abort" ];
 +
 +  meta = {
-+    changelog = "https://github.com/polyvertex/fitdecode/blob/${src.tag}/HISTORY.rst";
-+    description = "FIT file parsing and decoding library written in Python3";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/polyvertex/fitdecode";
++    changelog = "https://github.com/Flared/dramatiq-abort/releases/tag/v${version}";
++    description = "Dramatiq extension to abort message";
++    homepage = "https://github.com/Flared/dramatiq-abort";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ tebriel ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c5e1e963ae0c..b80cb5bae4d7 100644
+index b80cb5bae4d7..b661ad82228f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5021,6 +5021,8 @@ self: super: with self; {
+@@ -4205,6 +4205,8 @@ self: super: with self; {
  
-   fitbit = callPackage ../development/python-modules/fitbit { };
+   dramatiq = callPackage ../development/python-modules/dramatiq { };
  
-+  fitdecode = callPackage ../development/python-modules/fitdecode { };
++  dramatiq-abort = callPackage ../development/python-modules/dramatiq-abort { };
 +
-   fitfile = callPackage ../development/python-modules/fitfile { };
+   drawille = callPackage ../development/python-modules/drawille { };
  
-   fivem-api = callPackage ../development/python-modules/fivem-api { };
+   drawilleplot = callPackage ../development/python-modules/drawilleplot { };

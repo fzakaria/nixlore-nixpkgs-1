@@ -1,31 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyyaml-ft: fix pname
-Date: Mon, 02 Jun 2025 19:41:15 +0000
-Message-ID: <413344.patch.e1e5af4e7176@nixpkgs.nixlore.dev>
-In-Reply-To: <413344@nixpkgs.nixlore.dev>
-References: <413344@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/services/deskflow
+Date: Mon, 02 Jun 2025 19:42:15 +0000
+Message-ID: <413345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413344/commits/e1e5af4e71767ed003178be3513fd0600d63b679
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413345
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyyaml-ft/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pyyaml-ft/default.nix b/pkgs/development/python-modules/pyyaml-ft/default.nix
-index 5106be721f67..433f95f4db6e 100644
---- a/pkgs/development/python-modules/pyyaml-ft/default.nix
-+++ b/pkgs/development/python-modules/pyyaml-ft/default.nix
-@@ -10,7 +10,7 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "pyyaml";
-+  pname = "pyyaml-ft";
-   version = "7.0.1";
-   pyproject = true;
- 
+- Unstable (25.11)
+
+### Describe the proposed module
+
+Deskflow is the underlying codebase under synergy, borders and many keyboard and mouse software. The module should accomplsh a way to start a deskflow server.
+
+### Additional context
+
+The synergy module should be combined.
+
+### Notify maintainers
+
+---
+
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413345

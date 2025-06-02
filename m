@@ -1,19 +1,17 @@
 From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib: expose via lib.nixos
-Date: Mon, 02 Jun 2025 08:45:37 +0000
-Message-ID: <413160.r2887372318@nixpkgs.nixlore.dev>
-In-Reply-To: <413160@nixpkgs.nixlore.dev>
-References: <413160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: drop
+Date: Mon, 02 Jun 2025 08:47:44 +0000
+Message-ID: <413116.r2887380095@nixpkgs.nixlore.dev>
+In-Reply-To: <413116@nixpkgs.nixlore.dev>
+References: <413116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413160#pullrequestreview-2887372318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413116#pullrequestreview-2887380095
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-LGTM as well.
 
 Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>

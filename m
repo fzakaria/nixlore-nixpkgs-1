@@ -1,28 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Mon, 02 Jun 2025 11:46:38 +0000
-Message-ID: <402198.rc2120904389@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2094087732@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
+Date: Mon, 02 Jun 2025 13:25:06 +0000
+Message-ID: <402112.c2930715137@nixpkgs.nixlore.dev>
+In-Reply-To: <402112@nixpkgs.nixlore.dev>
+References: <402112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2120904389
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2930715137
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -226,14 +229,14 @@ let
->            make $makeFlags \
->                -C . O="$buildRoot" $kernelBaseConfig \
->                ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
-> -              $makeFlags
-> +              ''${makeFlags[@]}
+@MatthewCroughan I might have misunderstood something, but I thought that this was the argument for why comfyui isn't fit for nixpkgs: 
 
-```
-[nix-shell:~/src/nixpkgs]$ declare -p makeFlags 
-declare -x makeFlags="O=\$(buildRoot) ARCH=x86_64 CROSS_COMPILE="
-```
+> the upstream program is very buggy and subject to a great amount of unstable changes, which makes it a poor fit for nixpkgs.
 
-Doesn't look like an array to me.
+Also, aren't there lots of packages in nixpkgs that call out to arbitrary python code? `pipx` comes to mind.
+There are also programs that include RCE-as-a-feature in nixpkgs, like `jupyter`.
+It's not secure to host an unauthenticated comfyui server. But is that a reason to bar it from nixpkgs?
+
+IIUC, this is the best reason to not put comfyui in nixpkgs:
+
+> maintaining it will be hard

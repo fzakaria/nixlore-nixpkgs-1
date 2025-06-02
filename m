@@ -1,53 +1,24 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
-Date: Mon, 02 Jun 2025 13:01:46 +0000
-Message-ID: <413118.c2930594756@nixpkgs.nixlore.dev>
-In-Reply-To: <413118@nixpkgs.nixlore.dev>
-References: <413118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 13:03:06 +0000
+Message-ID: <413207.r2888315359@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413118#issuecomment-2930594756
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#pullrequestreview-2888315359
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I actually tried running unibear and got the standard prebuilt binary error message:
 
-Command: `nixpkgs-review pr 413118`
+> Could not start dynamically linked executable: result/bin/unibear
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
 
-Logs: https://github.com/jwillikers/nixpkgs-review-gha/actions/runs/15383422101
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jpegli
-- jpegli.man
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jpegli
-- jpegli.man
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jpegli
-- jpegli.man
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- jpegli
-- jpegli.man
+So there needs to be done more.

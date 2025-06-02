@@ -1,37 +1,48 @@
-From: "Melody Renata" <me@lovingmelody.io>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aalib: fix build with clang 19
-Date: Mon, 02 Jun 2025 05:40:26 +0000
-Message-ID: <413138.patch.73bc76a830c8@nixpkgs.nixlore.dev>
-In-Reply-To: <413138@nixpkgs.nixlore.dev>
-References: <413138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pretix.plugins.sepadebit: init at 2.6.0
+Date: Mon, 02 Jun 2025 05:47:58 +0000
+Message-ID: <413139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413138/commits/73bc76a830c8a30bc2c056742b2d549d15e20044
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413139
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Modify `aalib.c` to include `stdlib.h`
+Init `pretix.plugins.sepadebit`, a [plugin for Pretix](https://marketplace.pretix.eu/products/sepadebit/), at v2.6.0
 
-fixes #334962
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/aa/aalib/clang.patch | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/aa/aalib/clang.patch b/pkgs/by-name/aa/aalib/clang.patch
-index 5f8fa80f387d..2ed572a906f4 100644
---- a/pkgs/by-name/aa/aalib/clang.patch
-+++ b/pkgs/by-name/aa/aalib/clang.patch
-@@ -72,3 +72,11 @@ diff -ur a/src/aatest.c b/src/aatest.c
-  #include "aalib.h"
-  int main(int argc, char **argv)
-  {
-+diff -ur a/src/aalib.c b/src/aalib.c
-+--- a/src/aalib.c   2001-04-26 10:37:31.000000000 -0400
-++++ b/src/aalib.c   2025-06-02 00:52:04.119364652 -0400
-+@@ -1,3 +1,4 @@
-++#include <stdlib.h>
-+ #include <stdio.h>
-+ #include <string.h>
-+ #include <malloc.h>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413139
+base-commit: e608bfb55049540b95e8669e50c00f1db36e5e1b

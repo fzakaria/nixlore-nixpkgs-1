@@ -1,29 +1,27 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "adamjhf" <adamjhf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/top-level/all-packages.nix: add cc & ccChooser
-Date: Mon, 02 Jun 2025 10:44:02 +0000
-Message-ID: <409851.rc2120759990@nixpkgs.nixlore.dev>
-In-Reply-To: <409851.rc2118821145@nixpkgs.nixlore.dev>
-References: <409851@nixpkgs.nixlore.dev> <409851.rc2118821145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.28 -> 0.2.35
+Date: Mon, 02 Jun 2025 12:11:49 +0000
+Message-ID: <409736.c2930379231@nixpkgs.nixlore.dev>
+In-Reply-To: <409736@nixpkgs.nixlore.dev>
+References: <409736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409851#discussion_r2120759990
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409736#issuecomment-2930379231
+X-GitHub-Login: adamjhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8227,6 +8227,43 @@ with pkgs;
-> [...]
-> +      pkgs.zig.cc or fallback
-> +    else if useLLVM then
-> +      pkgs.llvmPackages.clang or fallback
-> +    else
-> +      # NOTE: we shouldn't imply GCC, ideally we should either fallback, null, or error.
-> +      pkgs.gcc or fallback;
-> +
-> +  # The C compiler to use
+## `nixpkgs-review` result
 
-I suggest either removing the comments (I don't think they're adding much as it is?) or elaborate them so that they precisely reflect the intent of the behaviour as it is currently on the master branch once this lands.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You could even include a reference to the design doc so that the intended development trajectory is clear - that would also lead to it being discoverable by those reading the sources, leading to increased collaboration/support/testing on the project.
+Command: `nixpkgs-review pr 409736`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-leptos
+- idmail

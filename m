@@ -1,13 +1,13 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
-Date: Mon, 02 Jun 2025 15:56:37 +0000
-Message-ID: <410533.rc2121579592@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 16:02:04 +0000
+Message-ID: <410533.rc2121591148@nixpkgs.nixlore.dev>
 In-Reply-To: <410533.rc2121099880@nixpkgs.nixlore.dev>
 References: <410533@nixpkgs.nixlore.dev> <410533.rc2121099880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#discussion_r2121579592
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#discussion_r2121591148
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +LibreNMS upstream ignores these mount points by default: https://github.com/librenms/librenms/blob/d231d628c537747e73a5decb1f6ee585ceffc647/resources/definitions/config_definitions.json#L4372
 > +However these defaults aren't set on NixOS by default so we need to add them manually to the settings attribute set.
 
-Hmm, on second thought, maybe that's not what we want either. There are certainly many cases where a list or a dictionary should be completely overwritten and not merged.
+I tried to look into it and wasn't really able to figure it out quickly.
+The `$config` variable is pretty huge.

@@ -1,49 +1,15 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gdal: fix tests with proj 9.6.1
-Date: Mon, 02 Jun 2025 19:50:52 +0000
-Message-ID: <413351.patch.f422e1b13d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <413351@nixpkgs.nixlore.dev>
-References: <413351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio-client: 2025-04-16T18-13-26Z -> 2025-05-21T01-59-54Z
+Date: Mon, 02 Jun 2025 19:50:55 +0000
+Message-ID: <413167.merged.1748893855@nixpkgs.nixlore.dev>
+In-Reply-To: <413167@nixpkgs.nixlore.dev>
+References: <413167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413351/commits/f422e1b13d3c9017fa78082bd75a13eee29ba614
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413167
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdal/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 5283408003d8..609ce18ba532 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   callPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   useMinimalFeatures ? false,
-   useArmadillo ? (!useMinimalFeatures),
-@@ -92,6 +93,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8HcbA9Cj2i6DuqcJGiwqd6GkqbJP9oLdmA34g7kc/ng=";
-   };
- 
-+  patches = [
-+    # https://github.com/OSGeo/gdal/issues/12511
-+    (fetchpatch {
-+      url = "https://github.com/OSGeo/gdal/commit/1dd320b086606958fe970457a0640bdc4c4d494a.patch";
-+      hash = "sha256-SXlNjgR4q7i3PrFfh/wzEFMrSGHQuB+ecXbGJgsROe0=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/OSGeo/gdal/commit/6da26aec591656f97fd882b07d37c21aabd06373.patch";
-+      hash = "sha256-s70j/S9YKGRqxwrabsV3ePeGSsnDh/ouGLtLEm+z0lU=";
-+    })
-+  ];
-+
-   nativeBuildInputs =
-     [
-       bison
+Merged into master as c793c51b88374446e08937fa7b6eec78c0b0af01.

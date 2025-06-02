@@ -1,49 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/99] python313Packages.freenub: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:55 +0000
-Message-ID: <413119.patch.36f946cc8d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/99] python313Packages.git-url-parse: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:56 +0000
+Message-ID: <413119.patch.ae0cc6393f02@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/36f946cc8d7a2a2d816b70b8b7a5ea93f1a3aa57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/ae0cc6393f02105824998bf3ae20b8a087585752
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/freenub/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/git-url-parse/default.nix          | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/freenub/default.nix b/pkgs/development/python-modules/freenub/default.nix
-index 6c3702f6bbf2..c06a6c80830e 100644
---- a/pkgs/development/python-modules/freenub/default.nix
-+++ b/pkgs/development/python-modules/freenub/default.nix
-@@ -8,6 +8,7 @@
-   pycryptodomex,
-   busypie,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytest-vcr,
+diff --git a/pkgs/development/python-modules/git-url-parse/default.nix b/pkgs/development/python-modules/git-url-parse/default.nix
+index 67a0e5a38030..5327a2cbbbe1 100644
+--- a/pkgs/development/python-modules/git-url-parse/default.nix
++++ b/pkgs/development/python-modules/git-url-parse/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pbr,
    pytestCheckHook,
-   requests,
-@@ -28,10 +29,6 @@ buildPythonPackage rec {
-     hash = "sha256-UkW/7KUQ4uCu3cxDSL+kw0gjKjs4KnmxRIOLVP4hwyA=";
++  pytest-cov-stub,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,11 +19,6 @@ buildPythonPackage rec {
+     hash = "sha256-+0V/C3wE02ppdDGn7iqdvmgsUwTR7THUakUilvkzoYg=";
    };
  
 -  postPatch = ''
--    sed -i "/--cov/d" pyproject.toml
+-    substituteInPlace pytest.ini \
+-      --replace " --cov giturlparse --cov-report term-missing" ""
 -  '';
 -
-   build-system = [ poetry-core ];
+   # Manually set version because prb wants to get it from the git
+   # upstream repository (and we are installing from tarball instead)
+   env.PBR_VERSION = version;
+@@ -31,7 +27,10 @@ buildPythonPackage rec {
  
-   dependencies = [
-@@ -44,6 +41,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     busypie
-     pytest-asyncio
+   pythonImportsCheck = [ "giturlparse" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytest-vcr
-     pytestCheckHook
-   ];
++  ];
+ 
+   meta = with lib; {
+     description = "Simple GIT URL parser";

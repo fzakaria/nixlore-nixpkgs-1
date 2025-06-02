@@ -1,29 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pd-else: init at 1.0-rc13
-Date: Mon, 02 Jun 2025 13:22:25 +0000
-Message-ID: <413095.rc2121140467@nixpkgs.nixlore.dev>
-In-Reply-To: <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
-References: <413095@nixpkgs.nixlore.dev> <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
+Subject: Re: gitea: translation is missing for task "sync_repo_licenses"
+Date: Mon, 02 Jun 2025 13:22:43 +0000
+Message-ID: <413172.c2930702314@nixpkgs.nixlore.dev>
+In-Reply-To: <413172@nixpkgs.nixlore.dev>
+References: <413172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413095#discussion_r2121140467
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413172#issuecomment-2930702314
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pd-else/package.nix b/pkgs/by-name/pd/pd-else/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  postFixup = ''
-> +    # Patch binaries.
-> +    interpreter=$(cat $NIX_CC/nix-support/dynamic-linker)
-> +    find $out -type f -executable -exec patchelf --set-interpreter "$interpreter" --set-rpath ${lib.makeLibraryPath buildInputs} {} \;
-> +  '';
-> +
-> +  meta = with lib; {
+I am running Gitea 1.23.8 on both stable and unstable and cannot reproduce this.
 
-```suggestion
-  meta = {
-```
+The task is unconditional upstream https://github.com/go-gitea/gitea/blob/d5bbaee64e44327e78e39ad7a1977e21ddc59e1c/services/cron/tasks_basic.go#L185
+
+What locale do you have configured globally? Maybe it is missing in https://github.com/search?q=repo%3Ago-gitea%2Fgitea%20sync_repo_licenses&type=code ?
+
+I think this is an upstream issue. 🤔

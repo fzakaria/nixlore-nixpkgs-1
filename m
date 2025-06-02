@@ -1,17 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-bin: installs as libreoffice instead of libreoffice-bin
-Date: Mon, 02 Jun 2025 11:52:18 +0000
-Message-ID: <413208.c2930307471@nixpkgs.nixlore.dev>
-In-Reply-To: <413208@nixpkgs.nixlore.dev>
-References: <413208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: 2.10.6 -> 2.10.7
+Date: Mon, 02 Jun 2025 12:02:53 +0000
+Message-ID: <413209.c2930349859@nixpkgs.nixlore.dev>
+In-Reply-To: <413209@nixpkgs.nixlore.dev>
+References: <413209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413208#issuecomment-2930307471
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413209#issuecomment-2930349859
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nix-env sucks and is broken by design. I'd suggest you [stop using it](https://stop-using-nix-env.privatevoid.net).
+## `nixpkgs-review` result
 
-That's not a bug in the libreoffice-bin package, though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413209`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snipaste

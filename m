@@ -1,27 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ike-scan: 1.9.5 -> 1.9.5-unstable-2024-09-15
-Date: Mon, 02 Jun 2025 13:12:53 +0000
-Message-ID: <413226.c2930653413@nixpkgs.nixlore.dev>
-In-Reply-To: <413226@nixpkgs.nixlore.dev>
-References: <413226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 13:13:36 +0000
+Message-ID: <413207.c2930656043@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413226#issuecomment-2930653413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930656043
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I actually tried running unibear and got the standard prebuilt binary error message:
+> 
+> > Could not start dynamically linked executable: result/bin/unibear
+> > NixOS cannot run dynamically linked executables intended for generic
+> > linux environments out of the box. For more information, see:
+> > https://nix.dev/permalink/stub-ld
+> 
+> So there needs to be done more.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413226`
-Commit: `6dea73ebdc42d9f87068a3944d3d5033e4313867`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ike-scan
+Are you using an apple device? On linux it works without any mods. But I can also try to run autpatch.

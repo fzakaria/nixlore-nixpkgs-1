@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rssguard: 4.8.4 -> 4.8.5
-Date: Mon, 02 Jun 2025 18:26:13 +0000
-Message-ID: <413317.patch.fd64fcd75bc5@nixpkgs.nixlore.dev>
-In-Reply-To: <413317@nixpkgs.nixlore.dev>
-References: <413317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/wyoming-satellite: fix override to use dependencies
+Date: Mon, 02 Jun 2025 18:27:50 +0000
+Message-ID: <413318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413317/commits/fd64fcd75bc5531e998d18fd797587ee0105f63d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rssguard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #411891.
 
-diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-index 8c0076f1600b..3f1b74b587a0 100644
---- a/pkgs/by-name/rs/rssguard/package.nix
-+++ b/pkgs/by-name/rs/rssguard/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rssguard";
--  version = "4.8.4";
-+  version = "4.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "martinrotter";
-     repo = "rssguard";
-     tag = version;
--    sha256 = "sha256-CWRsuIvjgQHnCfHVUvellFLma8vvqoROfPjKOIuCSCI=";
-+    sha256 = "sha256-JSw3zuKUPqxWbgzLVjLs41fOihQZcfU6PJGb4m6ua90=";
-   };
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413318
+base-commit: 430501a026c91f70fc658c2585e21473636f9015

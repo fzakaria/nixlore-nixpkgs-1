@@ -1,17 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: systemd-resolved Detected conflict on hostname
-Date: Mon, 02 Jun 2025 21:47:00 +0000
-Message-ID: <412777.c2932627617@nixpkgs.nixlore.dev>
-In-Reply-To: <412777@nixpkgs.nixlore.dev>
-References: <412777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logdy: 0.16.0 -> 0.17.0
+Date: Mon, 02 Jun 2025 21:56:19 +0000
+Message-ID: <412948.merged.1748901379@nixpkgs.nixlore.dev>
+In-Reply-To: <412948@nixpkgs.nixlore.dev>
+References: <412948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2932627617
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412948
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, everything I can find suggests the opposite. That is that systemd-resolved is the new replacement for avahi but isn't supported by cups yet. No wonder I am getting confused...
-
-Maybe I am currently migrating in the wrong direction.
+Merged into master as e9efdc98816ce3f1f2aa5b3814fc7587fa123604.

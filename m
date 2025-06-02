@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-unwrapped: 139.0-1 -> 139.0.1-1; add owners
-Date: Mon, 02 Jun 2025 14:26:36 +0000
-Message-ID: <412343.c2930987377@nixpkgs.nixlore.dev>
-In-Reply-To: <412343@nixpkgs.nixlore.dev>
-References: <412343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
+Date: Mon, 02 Jun 2025 14:51:30 +0000
+Message-ID: <412068.rc2121397729@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.patch.515b174c42ca@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.patch.515b174c42ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412343#issuecomment-2930987377
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2121397729
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+> @@ -0,0 +1,30 @@
+> [...]
+> +          script: |
+> +            await github.graphql(`mutation($node_id:ID!) {
+> +              minimizeComment(input: {
+> +                classifier: RESOLVED,
+> +                subjectId: $node_id
+> +              })
+> +              { clientMutationId }
+> +            }`, { node_id: context.payload.review.node_id })
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-412343-to-release-25.05 origin/release-25.05
-cd .worktree/backport-412343-to-release-25.05
-git switch --create backport-412343-to-release-25.05
-git cherry-pick -x 606afc277267ec9b4b926bec6ca1c8d04fb7c6d2 fa7b5cc939db0aae1cf99bb49cea4f0b43d1c910
+The graphQL query in here ran for the third time in https://github.com/NixOS/nixpkgs/actions/runs/15395280093/job/43314323521 and it's failing with:
+
 ```
+Resource not accessible by integration
+```
+
+Seems like a permission problem, but I'm not sure why, yet.

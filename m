@@ -1,171 +1,62 @@
-From: "initialencounter" <2911583893@qq.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] easytier-gui: init at 2.3.0
-Date: Mon, 02 Jun 2025 15:15:20 +0000
-Message-ID: <413257.patch.d86e19a64345@nixpkgs.nixlore.dev>
-In-Reply-To: <413257@nixpkgs.nixlore.dev>
-References: <413257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] treewide: remove usage of pname from all ruby projects, fix typo in coltrane, migrate html-proofer to by-name
+Date: Mon, 02 Jun 2025 15:17:11 +0000
+Message-ID: <413258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413257/commits/d86e19a64345eba4d7a7fbc94ffad38421edce78
-X-GitHub-Login: initialencounter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413258
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/easytier-gui/package.nix   | 67 ++++++++++++++++++++
- pkgs/by-name/ea/easytier-gui/unwrapped.nix | 71 ++++++++++++++++++++++
- 2 files changed, 138 insertions(+)
- create mode 100644 pkgs/by-name/ea/easytier-gui/package.nix
- create mode 100644 pkgs/by-name/ea/easytier-gui/unwrapped.nix
+This pull request makes several consistency and maintenance improvements to the packaging of Ruby applications. The main changes involve standardizing the usage of `bundlerApp` and `bundlerEnv` expressions, explicitly passing package names to update scripts, and correcting minor documentation issues.
 
-diff --git a/pkgs/by-name/ea/easytier-gui/package.nix b/pkgs/by-name/ea/easytier-gui/package.nix
-new file mode 100644
-index 000000000000..3d4382fa93ca
---- /dev/null
-+++ b/pkgs/by-name/ea/easytier-gui/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  callPackage,
-+  fetchFromGitHub,
-+  stdenv,
-+  wrapGAppsHook3,
-+}:
-+let
-+  pname = "easytier-gui";
-+  version = "2.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "EasyTier";
-+    repo = "EasyTier";
-+    tag = "v${version}";
-+    hash = "sha256-F///8C7lyJZj5+u80nauDdrPFrEE40s0DeNzQeblImw=";
-+  };
-+
-+  pnpm-hash = "sha256-eXMIa1EzS5E6nAYxQgq2G3J+diw+EFVGA+RKmdwQwFY=";
-+  vendor-hash = "sha256-f64tOU8AKC14tqX9Q3MLa7/pmIuI4FeFGOct8ZTAe+k=";
-+
-+  unwrapped = callPackage ./unwrapped.nix {
-+    inherit
-+      pname
-+      version
-+      src
-+      pnpm-hash
-+      vendor-hash
-+      meta
-+      ;
-+  };
-+  meta = {
-+    description = "EasyTier GUI based on tauri";
-+    homepage = "https://github.com/EasyTier/EasyTier";
-+    changelog = "https://github.com/EasyTier/EasyTier/releases/tag/v${version}";
-+    longDescription = ''
-+      EasyTier GUI based on tauri.
-+      EasyTier is a simple, safe and decentralized VPN networking solution implemented
-+      with the Rust language and Tokio framework.
-+    '';
-+    license = lib.licenses.asl20;
-+    mainProgram = "easytier-gui";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ initialencounter ];
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit
-+    pname
-+    src
-+    version
-+    meta
-+    ;
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share}
-+    cp -r ${unwrapped}/share/* $out/share
-+    cp -r ${unwrapped}/bin/easytier-gui $out/bin/easytier-gui
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/by-name/ea/easytier-gui/unwrapped.nix b/pkgs/by-name/ea/easytier-gui/unwrapped.nix
-new file mode 100644
-index 000000000000..783514c97608
---- /dev/null
-+++ b/pkgs/by-name/ea/easytier-gui/unwrapped.nix
-@@ -0,0 +1,71 @@
-+{
-+  pname,
-+  version,
-+  src,
-+  meta,
-+  pnpm-hash,
-+  vendor-hash,
-+  rustPlatform,
-+  cargo-tauri,
-+  nodejs,
-+  pkg-config,
-+  pnpm_9,
-+  protobuf,
-+  llvmPackages,
-+  libayatana-appindicator,
-+  libsoup_2_4,
-+  openssl,
-+  webkitgtk_4_1,
-+}:
-+rustPlatform.buildRustPackage {
-+  inherit version src meta;
-+  pname = "${pname}-unwrapped";
-+
-+  cargoRoot = ".";
-+  buildAndTestSubdir = "easytier-gui/src-tauri";
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = vendor-hash;
-+
-+  pnpmDeps = pnpm_9.fetchDeps {
-+    inherit pname version src;
-+    hash = pnpm-hash;
-+  };
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = 1;
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-+      --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-+
-+    # Update the build command of Tauri in pnpm workspace to recursively build
-+    substituteInPlace easytier-gui/src-tauri/tauri.conf.json \
-+      --replace-fail "pnpm build" "pnpm -r build"
-+
-+    # this file tries to override the linker used when compiling for certain platforms
-+    rm .cargo/config.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    nodejs
-+    pkg-config
-+    pnpm_9.configHook
-+    llvmPackages.libclang
-+    protobuf
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
-+
-+  doCheck = false; # tests failed due to heavy rely on network
-+
-+  buildInputs = [
-+    libayatana-appindicator
-+    libsoup_2_4
-+    openssl
-+    webkitgtk_4_1
-+  ];
-+}
+**Standardization and Maintenance:**
+
+* Replaced `bundlerApp rec { ... }` and `bundlerEnv rec { ... }` with `bundlerApp { ... }` and `bundlerEnv { ... }` in multiple package definitions for consistency and clarity.
+
+* Updated all instances of `bundlerUpdateScript pname;` to use the explicit package name string, e.g., `bundlerUpdateScript "maid";`, to avoid potential issues with variable scope and improve code clarity.
+
+**Package Organization:**
+
+* Moved the `html-proofer` package from `pkgs/tools/misc/html-proofer/default.nix` to `pkgs/by-name/ht/html-proofer/package.nix` and removed its reference from `all-packages.nix`, reflecting its new location and organization.
+
+**Documentation:**
+
+* Fixed a minor typo in the `coltrane` package’s long description, correcting "ukelele" to "ukulele".
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413258
+base-commit: 9e80bd04b4789c9e0c5a10277244e4c48cdb0241

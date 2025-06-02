@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.17.2 -> 0.18.1
-Date: Mon, 02 Jun 2025 07:12:25 +0000
-Message-ID: <412985.merged.1748848345@nixpkgs.nixlore.dev>
-In-Reply-To: <412985@nixpkgs.nixlore.dev>
-References: <412985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logdy: 0.16.0 -> 0.17.0
+Date: Mon, 02 Jun 2025 07:17:07 +0000
+Message-ID: <412948.r2887076787@nixpkgs.nixlore.dev>
+In-Reply-To: <412948@nixpkgs.nixlore.dev>
+References: <412948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412985
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412948#pullrequestreview-2887076787
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e89393355c9f2f6b674c09dbec91bfc9d94977.
+Approved.
+
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>

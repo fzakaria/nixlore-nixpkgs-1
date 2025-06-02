@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/nixpkgs-vet: fix random errors
-Date: Mon, 02 Jun 2025 13:56:50 +0000
-Message-ID: <413239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/nixpkgs-vet: fix random errors
+Date: Mon, 02 Jun 2025 13:56:51 +0000
+Message-ID: <413239.patch.3dd14d8a5176@nixpkgs.nixlore.dev>
+In-Reply-To: <413239@nixpkgs.nixlore.dev>
+References: <413239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413239/commits/3dd14d8a5176e7a790e6eeeab7bfebd49c4b8eab
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Every now and then, the nixpkgs-vet CI job currently fails with one of:
 
-```
-error: creating symlink '/build/.local/share/nix/root/nix/var/nix/gcroots/profiles' -> '/build/.local/share/nix/root/nix/var/nix/profiles': File exists
-```
-or
-```
-error: SQLite database '/build/.local/share/nix/root/nix/var/nix/db/db.sqlite' is busy
-```
+  error: creating symlink
+'/build/.local/share/nix/root/nix/var/nix/gcroots/profiles' ->
+'/build/.local/share/nix/root/nix/var/nix/profiles': File exists
 
-It's hard to reproduce for me, so just taking a guess with the required changes.
+  error: SQLite database
+'/build/.local/share/nix/root/nix/var/nix/db/db.sqlite' is busy
 
-I bet somebody else seen those already and can tell whether my change here is likely to fix them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's hard to reproduce for me, so just taking a guess with the required
+changes.
 ---
+ ci/nixpkgs-vet.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413239
-base-commit: 8a411150909570819828cff5d0501cd3c3500418
+diff --git a/ci/nixpkgs-vet.nix b/ci/nixpkgs-vet.nix
+index 1ceec363c347..ccc5ba289dcf 100644
+--- a/ci/nixpkgs-vet.nix
++++ b/ci/nixpkgs-vet.nix
+@@ -25,6 +25,8 @@ runCommand "nixpkgs-vet"
+     env.NIXPKGS_VET_NIX_PACKAGE = nix;
+   }
+   ''
++    export NIX_STATE_DIR=$(mktemp -d)
++
+     nixpkgs-vet --base ${filtered base} ${filtered head}
+ 
+     touch $out

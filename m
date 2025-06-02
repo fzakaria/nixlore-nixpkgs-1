@@ -1,61 +1,100 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
-Date: Mon, 02 Jun 2025 03:05:15 +0000
-Message-ID: <413109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.staticmap3: init at 0.1.0
+Date: Mon, 02 Jun 2025 03:05:16 +0000
+Message-ID: <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
+In-Reply-To: <413109@nixpkgs.nixlore.dev>
+References: <413109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109/commits/dadbfdb3434d86cc5af6ff6d7466f9c6437e6f11
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/SamR1/FitTrackee/releases/tag/v0.9.11
-- https://github.com/SamR1/FitTrackee/releases/tag/v0.10.0
-- https://github.com/SamR1/FitTrackee/releases/tag/v0.10.1
-- https://github.com/SamR1/FitTrackee/releases/tag/v0.10.2
-
-Relaxed deps for
-- lxml (update PR: https://github.com/NixOS/nixpkgs/pull/413237)
-- flask (update PR: https://github.com/NixOS/nixpkgs/pull/413238)
-
-Introduced libraries:
-- python3Packages.staticmap3: init at 0.1.0
-- python3packages.fitdecode: init at 0.10.0
-- python3Packages.dramatiq-abort: init at 1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+new dependency for fittrackee
 ---
+ .../python-modules/staticmap3/default.nix     | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/staticmap3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413109
-base-commit: 4cb1e5e671879fabd23eb624c04035d3226d63b4
+diff --git a/pkgs/development/python-modules/staticmap3/default.nix b/pkgs/development/python-modules/staticmap3/default.nix
+new file mode 100644
+index 000000000000..765b2ddc2d87
+--- /dev/null
++++ b/pkgs/development/python-modules/staticmap3/default.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cachecontrol,
++  filelock,
++  mypy,
++  pillow,
++  poetry-core,
++  requests,
++  ruff,
++  types-requests,
++  unittestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "staticmap3";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "SamR1";
++    repo = "staticmap";
++    tag = "v${version}";
++    hash = "sha256-SMy4yxHA9Z3BFW6kX8vC7WfsmuZMNqocJ9+dJB6zwSs=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    cachecontrol
++    requests
++    pillow
++  ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  optional-dependencies = {
++    filecache = [ filelock ];
++    dev = [
++      mypy
++      ruff
++      types-requests
++    ];
++  };
++
++  pythonImportsCheck = [ "staticmap3" ];
++
++  meta = {
++    description = "Small, python-based library for creating map images with lines and markers";
++    homepage = "https://github.com/SamR1/staticmap";
++    changelog = "https://github.com/SamR1/staticmap/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tebriel ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42bc5b547ae8..c5e1e963ae0c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16783,6 +16783,8 @@ self: super: with self; {
+ 
+   staticmap = callPackage ../development/python-modules/staticmap { };
+ 
++  staticmap3 = callPackage ../development/python-modules/staticmap3 { };
++
+   staticvectors = callPackage ../development/python-modules/staticvectors { };
+ 
+   statistics = callPackage ../development/python-modules/statistics { };

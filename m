@@ -1,16 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Freecad: fix cursor.pcf font load crash
-Date: Mon, 02 Jun 2025 07:42:28 +0000
-Message-ID: <412903.c2929251927@nixpkgs.nixlore.dev>
-In-Reply-To: <412903@nixpkgs.nixlore.dev>
-References: <412903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.5.10 -> 25.6.0
+Date: Mon, 02 Jun 2025 07:46:47 +0000
+Message-ID: <413012.c2929264198@nixpkgs.nixlore.dev>
+In-Reply-To: <413012@nixpkgs.nixlore.dev>
+References: <413012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412903#issuecomment-2929251927
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413012#issuecomment-2929264198
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. What about upstreaming the patch? Your changes itself do look fine, i am not opposed against this patch. But opening an upstream PR might fix it for more than just nix users while also getting "official" reviews.
-(I'd be happy if there'd be an upstream PR that is linked in a comment, no need to get that upstream PR merged immediately)
+You're welcome!

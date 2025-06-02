@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs/release-notes: document go_latest, buildGoLatestModule, Go upgrade policy
-Date: Mon, 02 Jun 2025 12:10:55 +0000
-Message-ID: <395462.merged.1748866255@nixpkgs.nixlore.dev>
-In-Reply-To: <395462@nixpkgs.nixlore.dev>
-References: <395462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openra: release-20231010 -> release-20250330, init bleed, add updateScript
+Date: Mon, 02 Jun 2025 12:31:48 +0000
+Message-ID: <395209.c2930458640@nixpkgs.nixlore.dev>
+In-Reply-To: <395209@nixpkgs.nixlore.dev>
+References: <395209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395462
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395209#issuecomment-2930458640
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e08019200495a168fa8ef8a47cbe56b94da91a7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395209`
+Commit: `7996084a7a052ffe5d1e488759a5649a97ffcea4`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openra

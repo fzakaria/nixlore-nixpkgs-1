@@ -1,29 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
-Date: Mon, 02 Jun 2025 18:34:31 +0000
-Message-ID: <413109.rc2121893855@nixpkgs.nixlore.dev>
-In-Reply-To: <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
-References: <413109@nixpkgs.nixlore.dev> <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] workflows: fix running pull_request_event
+Date: Mon, 02 Jun 2025 18:34:45 +0000
+Message-ID: <413320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121893855
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413320
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/staticmap3/default.nix b/pkgs/development/python-modules/staticmap3/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    requests
-> +    pillow
-> +  ];
-> +
-> +  pythonImportsCheck = [ "staticmap3" ];
-> +
-> +  # Tests seem to be broken
-> +  # doCheck = false;
+This should fix https://github.com/NixOS/nixpkgs/pull/413218#issuecomment-2931878082.
 
-```suggestion
-  doCheck = false;
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413320
+base-commit: 885a3eeb1a899f8e9582e912074ef5315f3ce42f

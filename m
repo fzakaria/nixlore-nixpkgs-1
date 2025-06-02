@@ -1,54 +1,35 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/glance: add environmentFile option
-Date: Mon, 02 Jun 2025 21:08:04 +0000
-Message-ID: <413373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/glance: clarify settings _secret
+Date: Mon, 02 Jun 2025 21:08:05 +0000
+Message-ID: <413373.patch.6591213349c4@nixpkgs.nixlore.dev>
+In-Reply-To: <413373@nixpkgs.nixlore.dev>
+References: <413373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413373/commits/6591213349c4a2b24acbcd5389f53281ef057fcd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it's already possible to use secret with Glance (https://github.com/NixOS/nixpkgs/pull/395551), it can be cumbersome to have separate files for each secret value.
-
-This PR utilizes Glance's ability to include [environment variables](https://github.com/glanceapp/glance/blob/main/docs/configuration.md#environment-variables).
-
-I think we should let the user choose which secret management method do they want to use, rather than deprecating the previous. For example for auth tokens that other services may also use, the older `_secret` could be beneficial. However for many smaller configuration that you want to keep private, putting them in a single `environmentFile` could be easier to manage.
-
-Tested this with our glance config
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/glance.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413373
-base-commit: 55742ade270d44e0c11a27aa5e0c5168b892c464
+diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
+index ff5fd1195639..6b1512323690 100644
+--- a/nixos/modules/services/web-apps/glance.nix
++++ b/nixos/modules/services/web-apps/glance.nix
+@@ -100,10 +100,8 @@ in
+         for more.
+ 
+         Settings containing secret data should be set to an
+-        attribute set containing the attribute
+-        <literal>_secret</literal> - a string pointing to a file
+-        containing the value the option should be set to. See the
+-        example in `services.glance.settings.pages` at the weather widget
++        attribute set with this format: `{ _secret = "/path/to/secret"; }`.
++        See the example in `services.glance.settings.pages` at the weather widget
+         with a location secret to get a better picture of this.
+       '';
+     };

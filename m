@@ -1,19 +1,28 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
-Date: Mon, 02 Jun 2025 13:37:43 +0000
-Message-ID: <413207.c2930776925@nixpkgs.nixlore.dev>
-In-Reply-To: <413207@nixpkgs.nixlore.dev>
-References: <413207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evillimiter: add missing input
+Date: Mon, 02 Jun 2025 13:38:06 +0000
+Message-ID: <413229.c2930778288@nixpkgs.nixlore.dev>
+In-Reply-To: <413229@nixpkgs.nixlore.dev>
+References: <413229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930776925
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413229#issuecomment-2930778288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Are you using an apple device? On linux it works without any mods. But I can also try to run autpatch.
-> 
-> No, this is running NixOS 25.05.
+## `nixpkgs-review` result
 
-I think I have `libgcc` setup with `nix-ld`, so it finds the needed libraries. I will try to add the missing `libgcc_s.so.1` dependency :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413229`
+Commit: `4e466b224d874ae7b7c8fa006f7a11463b8f79cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- evillimiter
+- evillimiter.dist

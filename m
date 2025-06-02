@@ -1,51 +1,22 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: systemd-resolved Detected conflict on hostname
-Date: Mon, 02 Jun 2025 23:16:36 +0000
-Message-ID: <412777.c2932840991@nixpkgs.nixlore.dev>
-In-Reply-To: <412777@nixpkgs.nixlore.dev>
-References: <412777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprshell: 3.3.2 -> 4.1.1 from hyprswitch
+Date: Mon, 02 Jun 2025 23:26:33 +0000
+Message-ID: <412775.rc2122327313@nixpkgs.nixlore.dev>
+In-Reply-To: <412775.patch.c27ca7e237f6@nixpkgs.nixlore.dev>
+References: <412775@nixpkgs.nixlore.dev> <412775.patch.c27ca7e237f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412777#issuecomment-2932840991
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412775#discussion_r2122327313
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> systemd-resolved with MulticastDNS=yes is aiming to provide support for host résolution also accessible via its NSS module. This only works for lookups, I think for discovery avahi still needs to be used. At least that's what I've been thinking, someone correct me if I'm wrong.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -881,6 +881,7 @@ mapAliases {
+>    hyenae = throw "hyenae has been removed because it fails to build and was unmaintained for 15 years"; # Added 2025-04-04
+>    hyprgui = throw "hyprgui has been removed as the repository is deleted"; # Added 2024-12-27
+>    hyprlauncher = throw "hyprlauncher has been removed as the repository is deleted"; # Added 2024-12-27
+> +  hyprswitch = throw "hyprswitch has been renamed to hyprshell"; # Added 2025-06-01
 
-I found that:
-
-* Docs say MulticastDNS should be true/false/resolve not yes or no. https://man.archlinux.org/man/resolved.conf.5#OPTIONS - but maybe both work.
-* with MulticastDNS=true we conflict with avahi-daemon, as per this issue.
-* avahi-daemon is currently a requirement for cups autodiscovery to work properly. systemd-resolved won't work.
-* So I tried MulticastDNS=false and using avahi-daemon but resolving doesn't work. LATER: This was my fault, I didn't configure avahi-deamon correctly.
-* So I ended up using MulticastDNS=resolv.
-
-The reason I went down this rabbit hole in the first place in because my WireGuard setup appears to require systemd-resolved (I haven't investigated this in any detail).
-
-My current iteration of my config is:
-
-```nix
-  services.resolved.enable = true;
-  services.resolved.extraConfig = ''
-    MulticastDNS = off
-  '';
-
-  # List services that you want to enable:
-  services.avahi = {
-    enable = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
-    };
-    # see https://nixos.wiki/wiki/Printing
-    # see https://github.com/NixOS/nixpkgs/issues/118628
-    nssmdns4 = true;
-    nssmdns6 = false;
-    ipv6 = false;
-  };
-```
-
-Cups is bahaving a bit differently now, not sure if this is good or bad yet.
+Note for reviewers: erroring instead of aliasing works here since the binary name changed

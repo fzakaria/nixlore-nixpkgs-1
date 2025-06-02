@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 1.90.0 -> 1.93.0
-Date: Mon, 02 Jun 2025 12:44:55 +0000
-Message-ID: <413185.c2930518496@nixpkgs.nixlore.dev>
-In-Reply-To: <413185@nixpkgs.nixlore.dev>
-References: <413185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
+Date: Mon, 02 Jun 2025 12:46:01 +0000
+Message-ID: <413118.r2888248026@nixpkgs.nixlore.dev>
+In-Reply-To: <413118@nixpkgs.nixlore.dev>
+References: <413118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413185#issuecomment-2930518496
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413118#pullrequestreview-2888248026
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>

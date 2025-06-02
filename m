@@ -1,20 +1,32 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
-Date: Mon, 02 Jun 2025 12:39:37 +0000
-Message-ID: <413216.r2888198740@nixpkgs.nixlore.dev>
-In-Reply-To: <413216@nixpkgs.nixlore.dev>
-References: <413216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1390 -> 3.0.1391
+Date: Mon, 02 Jun 2025 12:39:42 +0000
+Message-ID: <413183.c2930490952@nixpkgs.nixlore.dev>
+In-Reply-To: <413183@nixpkgs.nixlore.dev>
+References: <413183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216#pullrequestreview-2888198740
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413183#issuecomment-2930490952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-If you want to modernize, here are some other nice things you could do:
-- Also use `lib.cmakeBool` in `cmakeFlags`.
-- Add `passthru.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;`
-- Add `meta.pkgConfigModules = [ "openal" ];`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413183`
+Commit: `4f4e0d12026eddf3a5917d7794772d00de6e03f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

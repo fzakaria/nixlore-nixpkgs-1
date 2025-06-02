@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] logseq: 0.10.9-unstable-2025-03-11 -> 0.10.12, sign binaries on darwin
-Date: Mon, 02 Jun 2025 23:15:04 +0000
-Message-ID: <413397.merged.1748906104@nixpkgs.nixlore.dev>
-In-Reply-To: <413397@nixpkgs.nixlore.dev>
-References: <413397@nixpkgs.nixlore.dev>
+Subject: Re: SwayNotificationCenter: does not expose `notify-send`
+Date: Mon, 02 Jun 2025 23:15:17 +0000
+Message-ID: <413384.c2932832388@nixpkgs.nixlore.dev>
+In-Reply-To: <413384@nixpkgs.nixlore.dev>
+References: <413384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413397
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413384#issuecomment-2932832388
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e083d011367138caf04fc6e58c075b2540981547.
+That's not how `systemPackages` works, which is similar to nix-shell. You get only what you asked for, the application can see libnotify, but it's isolated for you to use the version/fork you need/like.

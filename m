@@ -1,19 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-3 -> GE-Proton10-4
-Date: Mon, 02 Jun 2025 04:13:02 +0000
-Message-ID: <413120.r2886653660@nixpkgs.nixlore.dev>
-In-Reply-To: <413120@nixpkgs.nixlore.dev>
-References: <413120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 3.9.6 -> 3.9.7
+Date: Mon, 02 Jun 2025 04:13:12 +0000
+Message-ID: <413121.c2928673213@nixpkgs.nixlore.dev>
+In-Reply-To: <413121@nixpkgs.nixlore.dev>
+References: <413121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413120#pullrequestreview-2886653660
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413121#issuecomment-2928673213
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I was just preparing a PR for this, built and tested preciously
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Command: `nixpkgs-review pr 413121`
+Commit: `792f2e04c353df9425813ebd92328d5aae5d6101`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scalafmt

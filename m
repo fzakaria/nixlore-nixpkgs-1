@@ -1,47 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/99] python313Packages.newick: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:16 +0000
-Message-ID: <413119.patch.aecaf2b177aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/99] python313Packages.nikola: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:17 +0000
+Message-ID: <413119.patch.c66c250f3702@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/aecaf2b177aaec3ab6eff88c5688e448ebac415d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/c66c250f3702417d438f601e7cbe811dc418410e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/newick/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/nikola/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/newick/default.nix b/pkgs/development/python-modules/newick/default.nix
-index ccda2606a56f..a45ae6c25294 100644
---- a/pkgs/development/python-modules/newick/default.nix
-+++ b/pkgs/development/python-modules/newick/default.nix
-@@ -5,6 +5,7 @@
-   setuptools-scm,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
+index 955679a5b860..e4a490760249 100644
+--- a/pkgs/development/python-modules/nikola/default.nix
++++ b/pkgs/development/python-modules/nikola/default.nix
+@@ -29,6 +29,7 @@
+   pyphen,
+   pyrss2gen,
    pytestCheckHook,
 +  pytest-cov-stub,
- }:
- 
- buildPythonPackage rec {
-@@ -22,12 +23,10 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ setuptools-scm ];
+   python-dateutil,
+   pythonOlder,
+   requests,
+@@ -54,11 +55,6 @@ buildPythonPackage rec {
+     hash = "sha256-IfJB2Rl3c1MyEiuyNpT3udfpM480VvFD8zosJFDHr7k=";
+   };
  
 -  postPatch = ''
--    # remove coverage arguments to pytest
--    sed -i '/--cov/d' setup.cfg
+-    substituteInPlace setup.cfg \
+-      --replace-fail "--cov nikola --cov-report term-missing" ""
 -  '';
 -
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
+@@ -100,6 +96,7 @@ buildPythonPackage rec {
+     freezegun
+     mock
+     pytestCheckHook
 +    pytest-cov-stub
-+  ];
+   ];
  
-   pythonImportsCheck = [ "newick" ];
- 
+   disabledTests = [

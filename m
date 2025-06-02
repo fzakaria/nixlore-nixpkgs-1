@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.rucio: init at 32.8.6
+Subject: Re: [PATCH 0/3] nixos/librenms: Add documentation and an option for syslog
 Date: Mon, 02 Jun 2025 13:05:25 +0000
-Message-ID: <410379.r2888325370@nixpkgs.nixlore.dev>
-In-Reply-To: <410379@nixpkgs.nixlore.dev>
-References: <410379@nixpkgs.nixlore.dev>
+Message-ID: <410533.rc2121099880@nixpkgs.nixlore.dev>
+In-Reply-To: <410533.patch.8a2252d91197@nixpkgs.nixlore.dev>
+References: <410533@nixpkgs.nixlore.dev> <410533.patch.8a2252d91197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410379#pullrequestreview-2888325370
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410533#discussion_r2121099880
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/librenms.md b/nixos/modules/services/monitoring/librenms.md
+> @@ -0,0 +1,84 @@
+> [...]
+> +## Ignore certain mount points
+> +
+> +By default LibreNMS monitors every mount point including virtual devices.
+> +This can be hard to get an overview over the actual state of the system.
+> +
+> +To counter this you can configure LibreNMS to ignore specified mount points.
+> +LibreNMS upstream ignores these mount points by default: https://github.com/librenms/librenms/blob/d231d628c537747e73a5decb1f6ee585ceffc647/resources/definitions/config_definitions.json#L4372
+> +However these defaults aren't set on NixOS by default so we need to add them manually to the settings attribute set.
 
-Code LGTM.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+I asked @MarcelCoding over this in private chat and he asked why this is not the default in the module. 🤔

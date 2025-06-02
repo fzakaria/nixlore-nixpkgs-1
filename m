@@ -1,49 +1,67 @@
-From: "networkException" <git@nwex.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lasuite-docs: use systemd bind mount instead of stateful symlink for static directory
-Date: Mon, 02 Jun 2025 17:46:33 +0000
-Message-ID: <413308.patch.0b360e932837@nixpkgs.nixlore.dev>
-In-Reply-To: <413308@nixpkgs.nixlore.dev>
-References: <413308@nixpkgs.nixlore.dev>
+Subject: Build failure: gnat
+Date: Mon, 02 Jun 2025 17:47:13 +0000
+Message-ID: <413309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413308/commits/0b360e932837087c70b869670abbb9eaaf0e3178
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413309
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/lasuite-docs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
-index eb1c44c2e87b..24a321aae825 100644
---- a/nixos/modules/services/web-apps/lasuite-docs.nix
-+++ b/nixos/modules/services/web-apps/lasuite-docs.nix
-@@ -264,7 +264,7 @@ in
-             type = types.str;
-             default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
-             defaultText = lib.literalExpression ''
--              if cfg.enableNginx then "localhost,127.0.0.1,$${cfg.domain}" else ""
-+              if cfg.enableNginx then "localhost,127.0.0.1,''${cfg.domain}" else ""
-             '';
-             description = "Comma-separated list of hosts that are able to connect to the server";
-           };
-@@ -348,8 +348,6 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       preStart = ''
--        ln -sfT ${cfg.backendPackage}/share/static /var/lib/lasuite-docs/static
--
-         if [ ! -f .version ]; then
-           touch .version
-         fi
-@@ -371,6 +369,8 @@ in
-       environment = pythonEnvironment;
- 
-       serviceConfig = {
-+        BindReadOnlyPaths = "${cfg.backendPackage}/share/static:/var/lib/lasuite-docs/static";
-+
-         ExecStart = utils.escapeSystemdExecArgs (
-           [
-             (lib.getExe' cfg.backendPackage "gunicorn")
+staging-next (#412425)
+
+### Steps to reproduce
+
+Fails to build on Hydra, for x86_64-linux (gnat 12, 13, 14, 15) and aarch64-linux (gnat 14, 15).
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/298645878, https://hydra.nixos.org/build/298645860, https://hydra.nixos.org/build/298645968, https://hydra.nixos.org/build/298646054, https://hydra.nixos.org/build/298645986, https://hydra.nixos.org/build/298646036
+
+### Relevant log output
+
+```console
+/build/build/./gcc/xgcc -B/build/build/./gcc/  -xc -nostdinc /dev/null -S -o /dev/null -fself-test=../../gcc-14.3.0/gcc/testsuite/selftests
+/build/build/./gcc/cc1: error while loading shared libraries: libisl.so.19: cannot open shared object file: No such file or directory
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Hydra
+
+### Notify maintainers
+
+@Synthetica9 @vcunat @Ericson2314 @Synthetica9 @vcunat @Ericson2314
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413309

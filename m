@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioairq: 0.4.4 -> 0.4.6
-Date: Mon, 02 Jun 2025 19:39:28 +0000
-Message-ID: <409273.merged.1748893168@nixpkgs.nixlore.dev>
-In-Reply-To: <409273@nixpkgs.nixlore.dev>
-References: <409273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_nix-tree_0.6.1_=E2=86=92_0.6.3?=
+Date: Mon, 02 Jun 2025 20:29:52 +0000
+Message-ID: <409085.c2932376685@nixpkgs.nixlore.dev>
+In-Reply-To: <409085@nixpkgs.nixlore.dev>
+References: <409085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409273
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409085#issuecomment-2932376685
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35255336138f4934adb8c1b25d15d5ebcba4198a.
+current version (https://hydra.nixos.org/build/297184208) is broken, at least i cant figure out how to make it work.
+
+see: https://github.com/utdemir/nix-tree/issues/114

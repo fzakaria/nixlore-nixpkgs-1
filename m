@@ -1,45 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/99] python313Packages.pyramid-jinja2: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:36 +0000
-Message-ID: <413119.patch.726208fdca93@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/99] python313Packages.pysnooz: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:37 +0000
+Message-ID: <413119.patch.54e4cd642e39@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/726208fdca93396b0349dd9ba6a6320e6baf2970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/54e4cd642e39d72309bb2a8ee319f81f4ee0bc28
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyramid-jinja2/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pysnooz/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyramid-jinja2/default.nix b/pkgs/development/python-modules/pyramid-jinja2/default.nix
-index f15a3623ee23..d18f872c570b 100644
---- a/pkgs/development/python-modules/pyramid-jinja2/default.nix
-+++ b/pkgs/development/python-modules/pyramid-jinja2/default.nix
-@@ -6,6 +6,7 @@
-   markupsafe,
-   jinja2,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pysnooz/default.nix b/pkgs/development/python-modules/pysnooz/default.nix
+index 8a45805015f8..7a0d35c59c9d 100644
+--- a/pkgs/development/python-modules/pysnooz/default.nix
++++ b/pkgs/development/python-modules/pysnooz/default.nix
+@@ -10,6 +10,7 @@
+   home-assistant-bluetooth,
+   poetry-core,
+   pytest-asyncio,
 +  pytest-cov-stub,
-   zope-deprecation,
-   pyramid,
+   pytest-mock,
+   pytestCheckHook,
    pythonOlder,
-@@ -34,13 +35,9 @@ buildPythonPackage rec {
+@@ -33,8 +34,7 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'transitions = "^0.8.11"' 'transitions = ">=0.8.11"' \
+-      --replace 'Events = "^0.4"' 'Events = ">=0.4"' \
+-      --replace " --cov=pysnooz --cov-report=term-missing:skip-covered" ""
++      --replace 'Events = "^0.4"' 'Events = ">=0.4"'
+   '';
+ 
+   nativeBuildInputs = [ poetry-core ];
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     webtest
-     pytestCheckHook
+     freezegun
+     pytest-asyncio
 +    pytest-cov-stub
+     pytest-mock
+     pytestCheckHook
    ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace " --cov" ""
--  '';
--
-   pythonImportsCheck = [ "pyramid_jinja2" ];
- 
-   disabledTests = [

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] workflows/check-cherry-picks: post review comments
-Date: Mon, 02 Jun 2025 14:51:30 +0000
-Message-ID: <412068.rc2121397729@nixpkgs.nixlore.dev>
-In-Reply-To: <412068.patch.515b174c42ca@nixpkgs.nixlore.dev>
-References: <412068@nixpkgs.nixlore.dev> <412068.patch.515b174c42ca@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 14:57:39 +0000
+Message-ID: <412068.rc2121414030@nixpkgs.nixlore.dev>
+In-Reply-To: <412068.rc2121397729@nixpkgs.nixlore.dev>
+References: <412068@nixpkgs.nixlore.dev> <412068.rc2121397729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2121397729
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412068#discussion_r2121414030
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              { clientMutationId }
 > +            }`, { node_id: context.payload.review.node_id })
 
-The graphQL query in here ran for the third time in https://github.com/NixOS/nixpkgs/actions/runs/15395280093/job/43314323521 and it's failing with:
+Might need `contents: write` instead of `pull-requests: write` for minimising a comment?
 
-```
-Resource not accessible by integration
-```
+Normally only committers can hide someone else's comment, anyone can usually hide their own.
 
-Seems like a permission problem, but I'm not sure why, yet.
+Maybe because its a bot-written comment, GitHub doesn't realise its their own comment?

@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.48.2_=E2=86=92_2.48.3?=
-Date: Mon, 02 Jun 2025 16:13:59 +0000
-Message-ID: <413282@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.48.2_=E2=86=92_2.48.3?=
+Date: Mon, 02 Jun 2025 16:14:00 +0000
+Message-ID: <413282.patch.b62b7136cb8d@nixpkgs.nixlore.dev>
+In-Reply-To: <413282@nixpkgs.nixlore.dev>
+References: <413282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413282/commits/b62b7136cb8dad6b7aeedf8c6b24f86cc9cb62e1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 https://webkitgtk.org/2025/05/28/webkitgtk2.48.3-released.html
 https://github.com/WebKit/WebKit/compare/webkitgtk-2.48.2...webkitgtk-2.48.3
-
-Built `/nix/store/vzl7n2201i89ixlpj4nnihb8s3vc1xwh-epiphany-48.3` on `build-box.nix-community.org`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413282
-base-commit: a9e03d16a13867e8e88f4b4d26c2abe20a64c988
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 5b91295cf992..cdba05f195ad 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -80,7 +80,7 @@
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.48.2";
++  version = "2.48.3";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
+     if lib.versionAtLeast gtk3.version "4.0" then
+       "6.0"
+@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-7Fj238JdOzYDiOGS+GUGjWmqsJtNffAh+Q4xTS+lTzc=";
++    hash = "sha256-1NxZcPD8alKf9/1nvL+rK7tekb54my6SeWQLMhengsM=";
+   };
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [

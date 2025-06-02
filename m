@@ -1,48 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/99] python313Packages.git-url-parse: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:56 +0000
-Message-ID: <413119.patch.ae0cc6393f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/99] python313Packages.gpiozero: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:57 +0000
+Message-ID: <413119.patch.9f20181581d8@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/ae0cc6393f02105824998bf3ae20b8a087585752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/9f20181581d887a6b7d99fd4a2e33e2fb20f3209
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/git-url-parse/default.nix          | 11 +++++------
+ pkgs/development/python-modules/gpiozero/default.nix | 11 +++++------
  1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/git-url-parse/default.nix b/pkgs/development/python-modules/git-url-parse/default.nix
-index 67a0e5a38030..5327a2cbbbe1 100644
---- a/pkgs/development/python-modules/git-url-parse/default.nix
-+++ b/pkgs/development/python-modules/git-url-parse/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pbr,
+diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
+index 30fb18a81f1d..516de75e2d74 100644
+--- a/pkgs/development/python-modules/gpiozero/default.nix
++++ b/pkgs/development/python-modules/gpiozero/default.nix
+@@ -16,6 +16,7 @@
+ 
+   # tests
    pytestCheckHook,
 +  pytest-cov-stub,
  }:
  
  buildPythonPackage rec {
-@@ -18,11 +19,6 @@ buildPythonPackage rec {
-     hash = "sha256-+0V/C3wE02ppdDGn7iqdvmgsUwTR7THUakUilvkzoYg=";
+@@ -32,11 +33,6 @@ buildPythonPackage rec {
+     hash = "sha256-ifdCFcMH6SrhKQK/TJJ5lJafSfAUzd6ZT5ANUzJGwxI=";
    };
  
 -  postPatch = ''
--    substituteInPlace pytest.ini \
--      --replace " --cov giturlparse --cov-report term-missing" ""
+-    substituteInPlace setup.cfg \
+-      --replace " --cov" ""
 -  '';
 -
-   # Manually set version because prb wants to get it from the git
-   # upstream repository (and we are installing from tarball instead)
-   env.PBR_VERSION = version;
-@@ -31,7 +27,10 @@ buildPythonPackage rec {
+   outputs = [
+     "out"
+     "doc"
+@@ -50,7 +46,10 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "giturlparse" ];
+   propagatedBuildInputs = [ colorzero ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeCheckInputs = [
@@ -50,5 +50,5 @@ index 67a0e5a38030..5327a2cbbbe1 100644
 +    pytest-cov-stub
 +  ];
  
-   meta = with lib; {
-     description = "Simple GIT URL parser";
+   pythonImportsCheck = [
+     "gpiozero"

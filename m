@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
-Date: Mon, 02 Jun 2025 19:33:58 +0000
-Message-ID: <411459.c2932177513@nixpkgs.nixlore.dev>
-In-Reply-To: <411459@nixpkgs.nixlore.dev>
-References: <411459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: make update script work with all versions
+Date: Mon, 02 Jun 2025 21:12:33 +0000
+Message-ID: <411512.r2889954236@nixpkgs.nixlore.dev>
+In-Reply-To: <411512@nixpkgs.nixlore.dev>
+References: <411512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#issuecomment-2932177513
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411512#pullrequestreview-2889954236
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm planning to self-merge this in a couple hours unless there are changes requested.
+Approved.
+
+Thanks.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

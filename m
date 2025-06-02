@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-editor: 26.2.0 -> 28.0.0
-Date: Mon, 02 Jun 2025 23:34:47 +0000
-Message-ID: <413298.r2890196174@nixpkgs.nixlore.dev>
-In-Reply-To: <413298@nixpkgs.nixlore.dev>
-References: <413298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] duplicity: 3.0.4 -> 3.0.4.1
+Date: Mon, 02 Jun 2025 23:35:17 +0000
+Message-ID: <413262.merged.1748907317@nixpkgs.nixlore.dev>
+In-Reply-To: <413262@nixpkgs.nixlore.dev>
+References: <413262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413298#pullrequestreview-2890196174
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413262
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please swap the order of the two commits, then the PR's good to go.
+Merged into release-25.05 as e46eadb25c331d031c5ac85562cab36a232901ea.

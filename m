@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyyaml-ft: fix pname
-Date: Mon, 02 Jun 2025 19:50:15 +0000
-Message-ID: <413344.merged.1748893815@nixpkgs.nixlore.dev>
-In-Reply-To: <413344@nixpkgs.nixlore.dev>
-References: <413344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtheora: fix ARM build
+Date: Mon, 02 Jun 2025 19:50:45 +0000
+Message-ID: <413319.c2932226654@nixpkgs.nixlore.dev>
+In-Reply-To: <413319@nixpkgs.nixlore.dev>
+References: <413319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413344
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413319#issuecomment-2932226654
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3545ba9b3480d5352984c27b263f83d904de7dbe.
+Built against master:
+
+```console
+$ nix build '.#pkgsCross.armv7l-hf-multiplatform.libtheora' --print-out-paths
+/nix/store/liyglvmpmg19mlc8dfkpwsy59wanxj57-libtheora-armv7l-unknown-linux-gnueabihf-1.2.0
+```
+
+Should be good if OfBorg is happy

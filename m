@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.322.0 -> 1.330.0
-Date: Mon, 02 Jun 2025 11:15:50 +0000
-Message-ID: <411058.c2930106416@nixpkgs.nixlore.dev>
-In-Reply-To: <411058@nixpkgs.nixlore.dev>
-References: <411058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-from-tags: fix build failure by updating taglib-ruby 0.7.1 -> 2.0.0
+Date: Mon, 02 Jun 2025 13:04:17 +0000
+Message-ID: <411105.closed.1748869457@nixpkgs.nixlore.dev>
+In-Reply-To: <411105@nixpkgs.nixlore.dev>
+References: <411105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411058#issuecomment-2930106416
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411105
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: failure
+Closed without merging.

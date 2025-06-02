@@ -1,130 +1,53 @@
-From: "Nicky Mouha" <nmouha@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] yt-dlp: fix impersonation with curl-cffi
-Date: Mon, 02 Jun 2025 21:58:38 +0000
-Message-ID: <413385.patch.d8670c30ecaa@nixpkgs.nixlore.dev>
-In-Reply-To: <413385@nixpkgs.nixlore.dev>
-References: <413385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: configure only unique trusted_domains
+Date: Mon, 02 Jun 2025 21:58:52 +0000
+Message-ID: <413386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413385/commits/d8670c30ecaa1f52e9b211ab777893ba135f0740
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413386
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/yt-dlp/package.nix | 58 ++++++++++++++++++++----------
- 1 file changed, 40 insertions(+), 18 deletions(-)
+currently you easily get the same domain 3 times if you e.g. set `hostName` and `trusted_domains` ...
+as nextcloud just handle it fine I would say this is more of an polish-met as an enhancement or bugfix.
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 8eb081ffc152..3e308276b30d 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -5,12 +5,13 @@
-   ffmpeg-headless,
-   rtmpdump,
-   atomicparsley,
-+  pandoc,
-+  installShellFiles,
-   atomicparsleySupport ? true,
-   ffmpegSupport ? true,
-   rtmpSupport ? true,
-   withAlias ? false, # Provides bin/youtube-dl for backcompat
-   nix-update-script,
--  update-python-libraries,
-   stdenv,
-   fetchurl,
-   autoPatchelfHook,
-@@ -31,8 +32,11 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-VNUkCdrzbOwD+iD9BZUQFJlWXRc0tWJAvLnVKNZNPhQ=";
-   };
- 
--  build-system = with python3Packages; [
--    hatchling
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pandoc
-   ];
- 
-   # expose optional-dependencies, but provide all features
-@@ -89,6 +93,21 @@ python3Packages.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [ "websockets" ];
- 
-+  preBuild = ''
-+    python devscripts/make_lazy_extractors.py
-+  '';
-+
-+  postBuild = ''
-+    python devscripts/prepare_manpage.py yt-dlp.1.temp.md
-+    pandoc -s -f markdown-smart -t man yt-dlp.1.temp.md -o yt-dlp.1
-+    rm yt-dlp.1.temp.md
-+
-+    mkdir -p completions/{bash,fish,zsh}
-+    python devscripts/bash-completion.py completions/bash/yt-dlp
-+    python devscripts/zsh-completion.py completions/zsh/_yt-dlp
-+    python devscripts/fish-completion.py completions/fish/yt-dlp.fish
-+  '';
-+
-   # Ensure these utilities are available in $PATH:
-   # - ffmpeg: post-processing & transcoding support
-   # - rtmpdump: download files over RTMP
-@@ -105,25 +124,30 @@ python3Packages.buildPythonApplication rec {
-       ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"''
-     ];
- 
--  setupPyBuildFlags = [
--    "build_lazy_extractors"
--  ];
--
-   # Requires network
-   doCheck = false;
- 
--  postInstall = lib.optionalString withAlias ''
-+  postInstall = ''
-+    installManPage yt-dlp.1
-+
-+    installShellCompletion \
-+      --bash completions/bash/yt-dlp \
-+      --fish completions/fish/yt-dlp.fish \
-+      --zsh completions/zsh/_yt-dlp
-+
-+    install -Dm644 Changelog.md README.md -t "$out/share/doc/yt_dlp"
-+  ''
-+  + lib.optionalString withAlias ''
-     ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
-   '';
- 
--  passthru.updateScript = [
--    update-python-libraries
--    (toString ./.)
--  ];
-+  passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
--    homepage = "https://github.com/yt-dlp/yt-dlp/";
-+  meta = {
-+    changelog = "https://github.com/yt-dlp/yt-dlp/blob/${version}/Changelog.md";
-     description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
-+    homepage = "https://github.com/yt-dlp/yt-dlp/";
-+    license = lib.licenses.unlicense;
-     longDescription = ''
-       yt-dlp is a youtube-dl fork based on the now inactive youtube-dlc.
- 
-@@ -132,12 +156,10 @@ python3Packages.buildPythonApplication rec {
-       youtube-dl is released to the public domain, which means
-       you can modify it, redistribute it or use it however you like.
-     '';
--    changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
--    license = licenses.unlicense;
--    maintainers = with maintainers; [
-+    mainProgram = "yt-dlp";
-+    maintainers = with lib.maintainers; [
-       SuperSandro2000
-       donteatoreo
-     ];
--    mainProgram = "yt-dlp";
-   };
- }
+anyhow smaller nextcloud-setup script is better.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I have already tested that this patch works :)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413386
+base-commit: 3e77face79b3193250b1e6f1207d1076029387e5

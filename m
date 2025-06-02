@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Flo" <max06.net@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] maintainers: add max06
-Date: Mon, 02 Jun 2025 10:35:05 +0000
-Message-ID: <413196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add max06 (#413015)
+Date: Mon, 02 Jun 2025 10:35:06 +0000
+Message-ID: <413196.patch.95a8e1421c89@nixpkgs.nixlore.dev>
+In-Reply-To: <413196@nixpkgs.nixlore.dev>
+References: <413196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413196/commits/95a8e1421c899e85bd25e369009c6b294be83cdb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413015.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 846f227fd63000bd045e99651c4acb16d142039c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413196
-base-commit: 23b73f36c6868277768b198a0ccf1efa0f871ed8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3e94e59f58bd..88c090f9dc0e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15490,6 +15490,12 @@
+     name = "Max Niederman";
+     keys = [ { fingerprint = "1DE4 424D BF77 1192 5DC4  CF5E 9AED 8814 81D8 444E"; } ];
+   };
++  max06 = {
++    email = "max06.net@outlook.com";
++    github = "max06";
++    githubId = 7556827;
++    name = "Flo";
++  };
+   maxbrunet = {
+     email = "max@brnt.mx";
+     github = "maxbrunet";

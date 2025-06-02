@@ -1,47 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/99] python313Packages.sockio: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:56 +0000
-Message-ID: <413119.patch.d294fbfd675b@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/99] python313Packages.sure: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:57 +0000
+Message-ID: <413119.patch.6d7a904a13f8@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/d294fbfd675b5016e4c371992c3be9398bad4ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/6d7a904a13f847252a597a996cf6704d01e07edb
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sockio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sure/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sockio/default.nix b/pkgs/development/python-modules/sockio/default.nix
-index a243425fe3a2..0e0f513c257d 100644
---- a/pkgs/development/python-modules/sockio/default.nix
-+++ b/pkgs/development/python-modules/sockio/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytest-asyncio,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
+index 77b9e2f463c2..8185fdc7676c 100644
+--- a/pkgs/development/python-modules/sure/default.nix
++++ b/pkgs/development/python-modules/sure/default.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   setuptools,
    pytestCheckHook,
-   pythonOlder,
- }:
-@@ -23,8 +24,6 @@ buildPythonPackage rec {
++  pytest-cov-stub,
+   mock,
+   six,
+   isPyPy,
+@@ -21,8 +22,7 @@ buildPythonPackage rec {
  
    postPatch = ''
      substituteInPlace setup.cfg \
--      --replace "--cov-config=.coveragerc --cov sockio" "" \
--      --replace "--cov-report html --cov-report term" "" \
-       --replace "--durations=2 --verbose" ""
+-      --replace "rednose = 1" "" \
+-      --replace-fail "--cov=sure" ""
++      --replace "rednose = 1" ""
    '';
  
-@@ -32,6 +31,7 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+@@ -34,6 +34,7 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
      pytestCheckHook
++    pytest-cov-stub
+     mock
    ];
  

@@ -1,35 +1,60 @@
 From: "pilz0" <marie0@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pilz
-Date: Mon, 02 Jun 2025 12:13:57 +0000
-Message-ID: <413212.patch.4eaaea6da4f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buttplug-mcp: init at v0.0.1
+Date: Mon, 02 Jun 2025 12:13:58 +0000
+Message-ID: <413212.patch.ca0931855182@nixpkgs.nixlore.dev>
 In-Reply-To: <413212@nixpkgs.nixlore.dev>
 References: <413212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413212/commits/4eaaea6da4f77214202d081d81beea6ccae7b8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413212/commits/ca09318551820cbf1ce9e4659e070c2bb399f8d7
 X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/bu/buttplug-mcp/package.nix | 35 ++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buttplug-mcp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c7ace795b8d..eb14ca99f8af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19373,6 +19373,12 @@
-     githubId = 7536431;
-     name = "Jonas Fierlings";
-   };
-+  pilz = {
-+    name = "Pilz";
-+    email = "nix@pilz.foo";
-+    github = "pilz0";
-+    githubId = 48645439;
+diff --git a/pkgs/by-name/bu/buttplug-mcp/package.nix b/pkgs/by-name/bu/buttplug-mcp/package.nix
+new file mode 100644
+index 000000000000..2eab6952da0b
+--- /dev/null
++++ b/pkgs/by-name/bu/buttplug-mcp/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "buttplug-mcp";
++  version = "0.0.1";
++
++  src = fetchFromGitHub {
++    owner = "ConAcademy";
++    repo = "buttplug-mcp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-C4ZPTO+Gh6g19BrqHugSCF74aAZ888XRTk1AzNpEBok=";
 +  };
-   pimeys = {
-     email = "julius@nauk.io";
-     github = "pimeys";
++
++  vendorHash = "sha256-EoLv7HpdAyEM83m/DTgu9jMh0Nn+v8b2buIavQFJbnY=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Buttplug.io Model Context Protocol (MCP) Server";
++    homepage = "https://github.com/ConAcademy/buttplug-mcp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pilz ];
++    mainProgram = "buttplug-mcp";
++  };
++})

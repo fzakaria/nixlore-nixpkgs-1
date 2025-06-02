@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pd-else: init at 1.0-rc13
-Date: Mon, 02 Jun 2025 13:23:57 +0000
-Message-ID: <413095.rc2121144598@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 13:24:15 +0000
+Message-ID: <413095.rc2121145285@nixpkgs.nixlore.dev>
 In-Reply-To: <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
 References: <413095@nixpkgs.nixlore.dev> <413095.patch.72e4f67a3811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413095#discussion_r2121144598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413095#discussion_r2121145285
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pd/pd-else/package.nix b/pkgs/by-name/pd/pd-else/package.nix
 > @@ -0,0 +1,82 @@
 > [...]
-> +    mv else/ $out/else/
-> +    rm -rf $out/include/ $out/lib/
-> +  '';
+> +stdenv.mkDerivation rec {
+> +  pname = "pd-else";
+> +  version = "1.0-rc13";
 > +
-> +  postFixup = ''
-> +    # Patch binaries.
-> +    interpreter=$(cat $NIX_CC/nix-support/dynamic-linker)
-> +    find $out -type f -executable -exec patchelf --set-interpreter "$interpreter" --set-rpath ${lib.makeLibraryPath buildInputs} {} \;
+> +  src = fetchFromGitHub {
+> +    owner = "porres";
+> +    repo = "pd-else";
+> +    rev = "v.${version}";
 
-Why the manual `patchelf`? `autoPatchelfHook` doesn't work?
+nit
+
+```suggestion
+    tag = "v.${version}";
+```

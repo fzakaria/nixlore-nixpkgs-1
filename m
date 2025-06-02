@@ -1,55 +1,57 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 02 Jun 2025 09:15:25 +0000
-Message-ID: <412906.rc2120535683@nixpkgs.nixlore.dev>
-In-Reply-To: <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
-References: <412906@nixpkgs.nixlore.dev> <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: rename pname to trigger rebuild
+Date: Mon, 02 Jun 2025 09:36:04 +0000
+Message-ID: <413040.c2929695380@nixpkgs.nixlore.dev>
+In-Reply-To: <413040@nixpkgs.nixlore.dev>
+References: <413040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2120535683
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413040#issuecomment-2929695380
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-> @@ -2,55 +2,75 @@
-> [...]
-> -      --add-flags "$out/share/duplicati-${finalAttrs.version}/Duplicati.Server.exe" \
-> -      --prefix LD_LIBRARY_PATH : ${
-> -        lib.makeLibraryPath [
-> -          sqlite
-> -        ]
-> -      }
-> -  '';
-> +    installPhase = ''
+## `nixpkgs-review` result
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+Command: `nixpkgs-review pr 413040`
+Commit: `f210a448aace877ae4af13edad26306449da8182`
 
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+---
+### `x86_64-linux`
 
-## Examples
+  :x: 5 packages failed to build:
 
-### Before
+- otb
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
 
-```nix
-  installPhase = ''
-    your commands
-  '';
-```
+---
 
-### After
+Error logs: `x86_64-linux`
 
-```nix
-  installPhase = ''
-    runHook preInstall
-
-    your commands
-
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+otb
+<pre>[ 34%] Linking CXX executable ../../../bin/OTBDEMHeaderTest1
+[ 34%] Built target OTBImageManipulationHeaderTest2
+[ 34%] Built target OTBLabelMapHeaderTest1
+[ 34%] Built target OTBSARCalibrationHeaderTest1
+[ 34%] Built target OTBDEMHeaderTest1
+[ 34%] Linking CXX executable ../../../bin/OTBDempsterShaferHeaderTest1
+[ 34%] Linking CXX shared library ../../../../lib/libOTBOpticalCalibration.so
+[ 34%] Linking CXX executable ../../../bin/OTBConversionHeaderTest1
+[ 34%] Built target OTBOpticalCalibration
+[ 34%] Built target OTBDempsterShaferHeaderTest1
+[ 34%] Linking CXX executable ../../../bin/OTBVectorDataManipulationHeaderTest1
+[ 34%] Linking CXX executable ../../../../bin/OTBCornerHeaderTest1
+[ 34%] Built target OTBConversionHeaderTest1
+[ 34%] Built target OTBVectorDataManipulationHeaderTest1
+[ 34%] Built target OTBCornerHeaderTest1
+[ 34%] Linking CXX shared library ../../../../lib/libOTBProjection.so
+[ 34%] Built target OTBProjection
+[ 35%] Linking CXX shared library ../../../../../lib/libOTBImageIO.so
+[ 35%] Built target OTBImageIO
+make: *** [Makefile:166: all] Error 2</pre>

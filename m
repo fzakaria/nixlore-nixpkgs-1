@@ -1,47 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/99] python313Packages.pymemcache: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:34 +0000
-Message-ID: <413119.patch.45a93cc02fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/99] python313Packages.pypinyin: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:35 +0000
+Message-ID: <413119.patch.9e833a5b5352@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/45a93cc02fc18e193ec26066355784964d57184c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/9e833a5b53521b1486aab608a2c9dfcaf7b131af
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymemcache/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pypinyin/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
-index 6f570f8d8306..69e96b77011c 100644
---- a/pkgs/development/python-modules/pymemcache/default.nix
-+++ b/pkgs/development/python-modules/pymemcache/default.nix
-@@ -4,6 +4,7 @@
-   faker,
+diff --git a/pkgs/development/python-modules/pypinyin/default.nix b/pkgs/development/python-modules/pypinyin/default.nix
+index 64f7b232b2f0..8e6f60b1a680 100644
+--- a/pkgs/development/python-modules/pypinyin/default.nix
++++ b/pkgs/development/python-modules/pypinyin/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
    fetchFromGitHub,
-   mock,
-+  pytest-cov-stub,
    pytestCheckHook,
-   python-memcached,
++  pytest-cov-stub,
    pythonOlder,
-@@ -31,15 +32,12 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     faker
-     mock
-+    pytest-cov-stub
-     pytestCheckHook
-     python-memcached
-     zstd
-   ];
+ }:
+ 
+@@ -20,12 +21,10 @@ buildPythonPackage rec {
+     hash = "sha256-kA6h2CPGhoZt8h3KEttegHhmMqVc72IkrkA3PonY3sY=";
+   };
  
 -  postPatch = ''
--    sed -i "/--cov/d" setup.cfg
+-    substituteInPlace pytest.ini --replace \
+-      "--cov-report term-missing" ""
 -  '';
 -
-   disabledTests = lib.optionals stdenv.hostPlatform.is32bit [
-     # test_compressed_complex is broken on 32-bit platforms
-     # this can be removed on the next version bump
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
+ 
+   pytestFlagsArray = [ "tests" ];
+ 

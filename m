@@ -1,15 +1,16 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cfclient: init at 2025.2
-Date: Mon, 02 Jun 2025 08:41:46 +0000
-Message-ID: <410846.c2929466133@nixpkgs.nixlore.dev>
-In-Reply-To: <410846@nixpkgs.nixlore.dev>
-References: <410846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.35.1.5034 -> 1.36.3.5071
+Date: Mon, 02 Jun 2025 08:51:43 +0000
+Message-ID: <410820.c2929506955@nixpkgs.nixlore.dev>
+In-Reply-To: <410820@nixpkgs.nixlore.dev>
+References: <410820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410846#issuecomment-2929466133
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410820#issuecomment-2929506955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you @GaetanLepage @ethancedwards8 @kirillrdy. really appreciate your time to review!
+Successfully created backport PR for `release-25.05`:
+- #413176

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/mediagoblin: fix gmg argument parsing and media reprocessing
-Date: Mon, 02 Jun 2025 14:47:44 +0000
-Message-ID: <411751.merged.1748875664@nixpkgs.nixlore.dev>
-In-Reply-To: <411751@nixpkgs.nixlore.dev>
-References: <411751@nixpkgs.nixlore.dev>
+Subject: Re: libssh2: Missing cmake modules
+Date: Mon, 02 Jun 2025 15:58:10 +0000
+Message-ID: <411888.c2931378010@nixpkgs.nixlore.dev>
+In-Reply-To: <411888@nixpkgs.nixlore.dev>
+References: <411888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411751
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411888#issuecomment-2931378010
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 98a19df4419c988faf4520b934991e3d7968c6b5.
+Will be fixed with #413275

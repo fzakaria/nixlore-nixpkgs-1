@@ -1,22 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] wordfence-cli: init at 5.0.1
-Date: Mon, 02 Jun 2025 18:36:52 +0000
-Message-ID: <409458.r2889508083@nixpkgs.nixlore.dev>
-In-Reply-To: <409458@nixpkgs.nixlore.dev>
-References: <409458@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 18:55:28 +0000
+Message-ID: <409458.rc2121931218@nixpkgs.nixlore.dev>
+In-Reply-To: <409458.rc2103116805@nixpkgs.nixlore.dev>
+References: <409458@nixpkgs.nixlore.dev> <409458.rc2103116805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#pullrequestreview-2889508083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409458#discussion_r2121931218
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/wo/wordfence-cli/package.nix b/pkgs/by-name/wo/wordfence-cli/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      changelog = "https://github.com/wordfence/wordfence-cli/releases";
+> +      license = licenses.gpl3;
+> +      maintainers = with maintainers; [
+> +        am-on
+> +      ];
+> +      platforms = [
+> +        "x86_64-linux"
+> +      ];
 
-A few more steps to get this ready:
-1. Your "add maintainer" step should be in its own commit.
-2. "wordfence-cli: init at 5.0.1" will come second.
-3.  [Squash](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) everything else into into the "`wordfence-cli` commit.  You can use an interactive rebase to do this (select `fixup` for everything after the init commit)
-4. One exception: You may want to update the docs in its own commit. This will reduce the scope of any merge issues you may have.
-5. Finally, rebase atop master. See step 7 of https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
+I filed https://github.com/wordfence/wordfence-cli/issues/324 to see if they can adopt the `vectorscan` fork of hyperscan. That would support far more platforms.

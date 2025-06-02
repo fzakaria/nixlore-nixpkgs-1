@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-ctranslate2: 0.5.2 -> 0.5.3
-Date: Mon, 02 Jun 2025 12:38:21 +0000
-Message-ID: <413210.merged.1748867901@nixpkgs.nixlore.dev>
-In-Reply-To: <413210@nixpkgs.nixlore.dev>
-References: <413210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 12:38:36 +0000
+Message-ID: <413207.c2930485121@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413210
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930485121
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb7294bd0585e0d6d3bf72cd7e04c02ded9a9a18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413207`
+Commit: `e7d65cc544fa78ca7cab11887f216573acc4f1f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unibear

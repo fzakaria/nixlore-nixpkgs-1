@@ -1,17 +1,17 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv support for compiling Rust packages and crates with architecture extensions
-Date: Mon, 02 Jun 2025 20:51:38 +0000
-Message-ID: <412763.c2932446358@nixpkgs.nixlore.dev>
-In-Reply-To: <412763@nixpkgs.nixlore.dev>
-References: <412763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowmaker: enable for darwin
+Date: Mon, 02 Jun 2025 20:53:45 +0000
+Message-ID: <413055.r2889905871@nixpkgs.nixlore.dev>
+In-Reply-To: <413055@nixpkgs.nixlore.dev>
+References: <413055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412763#issuecomment-2932446358
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413055#pullrequestreview-2889905871
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So with some further experimentation, you can control the CPU microarchitechture via the `-C target-cpu` Rust flag, and this is the preferred way of specifying a micro architecture for a specific CPU architecture, as [explored in this blog post](https://www.nickwilcox.com/blog/target_cpu_vs_target_feature/).
+Approved.
 
-Figuring out how to integrate this with the current options I think makes the most sense.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

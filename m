@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows: fix running pull_request_event
-Date: Mon, 02 Jun 2025 18:38:23 +0000
-Message-ID: <413320.c2931992133@nixpkgs.nixlore.dev>
-In-Reply-To: <413320@nixpkgs.nixlore.dev>
-References: <413320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/wyoming-satellite: fix override to use dependencies
+Date: Mon, 02 Jun 2025 18:39:02 +0000
+Message-ID: <413318.merged.1748889542@nixpkgs.nixlore.dev>
+In-Reply-To: <413318@nixpkgs.nixlore.dev>
+References: <413318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413320#issuecomment-2931992133
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413318
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sad!
+Merged into release-25.05 as 10d7f8d34e5eb9c0f9a0485186c1ca691d2c5922.

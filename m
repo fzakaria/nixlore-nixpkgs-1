@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.5.10 -> 25.6.0
-Date: Mon, 02 Jun 2025 07:27:21 +0000
-Message-ID: <413012.c2929202618@nixpkgs.nixlore.dev>
-In-Reply-To: <413012@nixpkgs.nixlore.dev>
-References: <413012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/{check-shell,lib-tests}: use cachix and avoid rebuilds on maintainers-only changes
+Date: Mon, 02 Jun 2025 07:30:26 +0000
+Message-ID: <412664.merged.1748849426@nixpkgs.nixlore.dev>
+In-Reply-To: <412664@nixpkgs.nixlore.dev>
+References: <412664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413012#issuecomment-2929202618
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412664
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer, I didn't know you have the commit-bit! 😉 Thank you for merging!
+Merged into master as 88b5e1cc45de0409e76b8ab470d43b717003d0bb.

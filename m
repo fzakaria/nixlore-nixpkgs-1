@@ -1,67 +1,23 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: pythonPackages.unsloth
-Date: Sun, 01 Jun 2025 01:15:22 +0000
-Message-ID: <388729.c2926240956@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 07:25:12 +0000
+Message-ID: <388729.c2929192569@nixpkgs.nixlore.dev>
 In-Reply-To: <388729@nixpkgs.nixlore.dev>
 References: <388729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388729#issuecomment-2926240956
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388729#issuecomment-2929192569
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm trying to make use of your work, and I'm commenting here in hopes it can help others on their way to use it too. When I try to build it with cuda support, my system runs out of memory. Have you ever run into this, and if so, how did you get it to work? Cuda seems to be required, since I get `NotImplementedError: Unsloth: No NVIDIA GPU found? Unsloth currently only supports GPUs!` when I run it without cuda.
+Hi @blargg,
 
-I noticed that it fails while trying to build one of the dependencies, `python3.12-flax-0.10.6`. I'm trying to figure out how to get a cached version with cuda enabled. I'm looking into using cachix for cuda-maintainers (but I can't confirm if that's enabled properly).
+The system where I compile this has 92 GB of memory, which is apparently enough for compiling `magma` and the other NVIDIA dependencies whose compilation takes a lot of memory.
 
-Here is an example flake, to run with `nix develop .`:
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  outputs = { self, nixpkgs, ... }:
-    let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-        config = {
-          allowUnfree = true;
-          cudaSupport = true;
-        };
-      };
-    in
-    {
-      packages.x86_64-linux = {
-        # default = {};
-      };
+I recommend limiting the number of cores compiling in parallel using the [--cores](https://nix.dev/manual/nix/2.29/command-ref/nix-build.html#opt-cores) and [--max-jobs](https://nix.dev/manual/nix/2.29/command-ref/nix-build.html#opt-max-jobs) options of Nix. I have to use this on my laptop (32 GB of memory), else that system also runs out of memory.
 
-      devShells.x86_64-linux =
-        {
-          default = pkgs.mkShellNoCC {
-            packages = [
-              (pkgs.python3.withPackages
-                (ps: with ps; [
-                  unsloth
-                ]))
-            ];
-          };
-        };
-    };
-}
-```
+Regarding CUDA, as you can read in [the Unsloth Requirements docs](https://docs.unsloth.ai/get-started/beginner-start-here/unsloth-requirements), Unsloth currently only supports NVIDIA GPUs.
 
-In my nixos configuration i have:
-```nix
-    nix = {
-      settings = {
-        substituters = [
-          "https://nix-community.cachix.org"
-          "https://cuda-maintainers.cachix.org"
-        ];
-        trusted-public-keys = [
-          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-          "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
-        ];
-      };
-    };
-```
+You may also try using the branch in this open PR for a newer version of Unsloth: https://github.com/NixOS/nixpkgs/pull/407424

@@ -1,104 +1,49 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] dprint: 0.49.1 -> 0.50.0 and remove test util
-Date: Mon, 02 Jun 2025 17:22:17 +0000
-Message-ID: <413292.r2889332387@nixpkgs.nixlore.dev>
-In-Reply-To: <413292@nixpkgs.nixlore.dev>
-References: <413292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] viddy: 1.2.1 -> 1.3.0
+Date: Mon, 02 Jun 2025 17:22:30 +0000
+Message-ID: <413295.c2931683803@nixpkgs.nixlore.dev>
+In-Reply-To: <413295@nixpkgs.nixlore.dev>
+References: <413295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413292#pullrequestreview-2889332387
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413295#issuecomment-2931683803
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-We can still build dprint with current `buildRustPackage` even after upstream bumped to 1.87 https://github.com/dprint/dprint/commit/024ae1989afb0631d9887818e9634aeab08f628a#diff-2b1bde2cf3a858b7bf7424cb8bcbf01f35b94dc80b925d9432cbab3319ca9b4eR2
-
----
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 413292`
-Commit: `4456b2317fa43bbfbeb42c5cc0e9a80244ce85d4`
+Command: `nixpkgs-review pr 413295`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15398355985
 
 ---
-### `aarch64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- viddy
 
 ---
-### `x86_64-darwin`
+### `aarch64-linux` (sandbox = true)
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- viddy
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- viddy
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- viddy

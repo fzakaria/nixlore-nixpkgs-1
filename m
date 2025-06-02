@@ -1,48 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.23-unstable-2025-05-30 -> 0.0.23-unstable-2025-06-02
-Date: Mon, 02 Jun 2025 21:38:19 +0000
-Message-ID: <413242.c2932598134@nixpkgs.nixlore.dev>
-In-Reply-To: <413242@nixpkgs.nixlore.dev>
-References: <413242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Mon, 02 Jun 2025 21:39:35 +0000
+Message-ID: <413357.rc2122207845@nixpkgs.nixlore.dev>
+In-Reply-To: <413357.rc2122197831@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev> <413357.rc2122197831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413242#issuecomment-2932598134
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2122207845
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = "${finalAttrs.src}/Cargo.lock";
+> +    outputHashes = {
+> +      "mdns-sd-0.10.4" = "sha256-y8pHtG7JCJvmWCDlWuJWJDbCGOheD4PN+WmOxnakbE4=";
+> +      "rqs_lib-0.11.5" = "sha256-wD7ZQ5OvIrjNHy3f3ss3bgNJn3l+7cUJjokonCLGE9w=";
+> +      "sys_metrics-0.2.7" = "sha256-hCialGTBTA7QdiqlTV6sBdiXpgDEB+96IWLFV2M+36o=";
+> +    };
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413242`
-Commit: `1149cb0a2f379e112e206ea115eec0e717f629d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
+Sorry, the IFD is a result from my suggestion. As your suggestion resolves this, I will note that and try to improve my reviews based on it.

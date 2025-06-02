@@ -1,49 +1,55 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luanti-{client,server}: 5.11 -> 5.12
-Date: Mon, 02 Jun 2025 17:14:18 +0000
-Message-ID: <413297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luanti-{client,server}: 5.11 -> 5.12
+Date: Mon, 02 Jun 2025 17:14:19 +0000
+Message-ID: <413297.patch.5b75a81a40fc@nixpkgs.nixlore.dev>
+In-Reply-To: <413297@nixpkgs.nixlore.dev>
+References: <413297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413297/commits/5b75a81a40fc6780331280fa38b3366f3a8f3f45
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #413472
-Closes #413471
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/luanti/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413297
-base-commit: 47718fe8858fa4642cd6a4f0b5a1173bad9ce8df
+diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
+index ba6f24bbf5bf..007a33ecc772 100644
+--- a/pkgs/by-name/lu/luanti/package.nix
++++ b/pkgs/by-name/lu/luanti/package.nix
+@@ -34,18 +34,18 @@
+   buildClient ? true,
+   buildServer ? true,
+   SDL2,
+-  useSDL2 ? false,
++  useSDL2 ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luanti";
+-  version = "5.11.0";
++  version = "5.12.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "minetest";
+-    repo = "minetest";
++    owner = "luanti-org";
++    repo = "luanti";
+     tag = finalAttrs.version;
+-    hash = "sha256-0PJK7sS2oFTNWex9rLTgVIqaRhwuUb6H5HIlVOGA08k=";
++    hash = "sha256-voP2/6s2tjsIULHa5+M08oNNLg0YQmtFmPeNO4TnE9E=";
+   };
+ 
+   patches = [
+@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals (buildClient && useSDL2) [
+       SDL2
+     ]
+-    ++ lib.optionals (buildClient && !stdenv.hostPlatform.isDarwin && !useSDL2) [
++    ++ lib.optionals (buildClient && !stdenv.hostPlatform.isDarwin) [
+       xorg.libX11
+       xorg.libXi
+     ]

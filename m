@@ -1,32 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: don't break code signing on macOS
-Date: Mon, 02 Jun 2025 21:31:46 +0000
-Message-ID: <410404.c2932585114@nixpkgs.nixlore.dev>
-In-Reply-To: <410404@nixpkgs.nixlore.dev>
-References: <410404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libunwind: 1.8.1 -> 1.8.2
+Date: Mon, 02 Jun 2025 21:35:52 +0000
+Message-ID: <410467.c2932593537@nixpkgs.nixlore.dev>
+In-Reply-To: <410467@nixpkgs.nixlore.dev>
+References: <410467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410404#issuecomment-2932585114
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410467#issuecomment-2932593537
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A workaround for the issue with the wrapper seems to be:
+## `nixpkgs-review` result
 
-```diff
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index f2e7b430f825..46fd519390e1 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -457,6 +457,7 @@ let
-             # Suffix the executable with -old, because -wrapped might already be used by the old wrapper.
-             oldExe="$executablePrefix/.${applicationName}"-old
-             mv "$executablePath" "$oldExe"
-+            strip -S $oldExe
-           fi
-         ''
-         + lib.optionalString (!isDarwin) ''
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Since AFAIU it will strip the signature from the now-renamed binary. I assume this will break the plugins that require a signature like 1pass, but at least it starts. What do you think?
+Command: `nixpkgs-review pr 410467 --package libunwind`
+Commit: `a40c247627c04de6aeadace1d20ff796d17b8174`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libunwind
+- libunwind.dev (libunwind.dev.dev, libunwind.dev.devman)
+- libunwind.devman (libunwind.devman.dev, libunwind.devman.devman)

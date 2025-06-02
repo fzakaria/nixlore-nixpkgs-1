@@ -1,15 +1,15 @@
-From: "julian1" <julian1@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Freecad: fix cursor.pcf font load crash
-Date: Mon, 02 Jun 2025 09:58:52 +0000
-Message-ID: <412903.c2929783126@nixpkgs.nixlore.dev>
-In-Reply-To: <412903@nixpkgs.nixlore.dev>
-References: <412903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-04-14 -> 0-unstable-2025-05-30
+Date: Mon, 02 Jun 2025 10:09:07 +0000
+Message-ID: <412566.c2929823749@nixpkgs.nixlore.dev>
+In-Reply-To: <412566@nixpkgs.nixlore.dev>
+References: <412566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412903#issuecomment-2929783126
-X-GitHub-Login: julian1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412566#issuecomment-2929823749
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good points. done.
+The build failure on `aarch64` does not affect core functionality. While further investigation is needed to resolve the issue, it should not block the merging of this PR. Skip the test seems to be a reasonable fix for now.

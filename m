@@ -1,27 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.jsaddle-warp: fix build and tests
-Date: Mon, 02 Jun 2025 21:08:47 +0000
-Message-ID: <413334.rc2122160500@nixpkgs.nixlore.dev>
-In-Reply-To: <413334.rc2122109099@nixpkgs.nixlore.dev>
-References: <413334@nixpkgs.nixlore.dev> <413334.rc2122109099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: 0.7.0 -> 0.8.0
+Date: Mon, 02 Jun 2025 21:08:53 +0000
+Message-ID: <413201.merged.1748898533@nixpkgs.nixlore.dev>
+In-Reply-To: <413201@nixpkgs.nixlore.dev>
+References: <413201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413334#discussion_r2122160500
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413201
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1645,16 +1645,7 @@ with haskellLib;
-> [...]
-> -      # https://github.com/ghcjs/jsaddle/pull/158
-> -      (fetchpatch {
-> -        url = "https://github.com/ghcjs/jsaddle/commit/3a5648dd2e326c589170b58af711c72ab2a10a84.patch";
-> -        relative = "jsaddle-warp";
-> -        sha256 = "sha256-Eqm/oFRvQsAWtmd/Q1m25lOlcYB+j4bJ27t43CzZpHo=";
-> -      })
-> -      (dontCheck super.jsaddle-warp);
-> +  jsaddle-warp = addTestToolDepends [pkgs.nodejs] super.jsaddle-warp;
-
-Argh, this again. Fixed
+Merged into master as a949839d50b362780714c224af1a7607b14c833d.

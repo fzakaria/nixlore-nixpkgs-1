@@ -1,15 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.campeek: Doesn't work due to the extension uses /bin/bash
-Date: Mon, 02 Jun 2025 05:02:55 +0000
-Message-ID: <412973.c2928764412@nixpkgs.nixlore.dev>
-In-Reply-To: <412973@nixpkgs.nixlore.dev>
-References: <412973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
+Date: Mon, 02 Jun 2025 05:47:31 +0000
+Message-ID: <412913.c2928907949@nixpkgs.nixlore.dev>
+In-Reply-To: <412913@nixpkgs.nixlore.dev>
+References: <412913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412973#issuecomment-2928764412
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#issuecomment-2928907949
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a pull request on upstream. But it seems that more patches are needed as the extension requires `gst-launch-1.0` and `v4l2-ctl`
+> I think this also seems to fix `pkgsi686Linux.libfaketime`'s check failure (which causes `quartus-prime-lite` to not build).
+
+Yes it does! Thanks for letting me know. (To be clear, this PR implicitly fixes building quartus-prime-lite.)

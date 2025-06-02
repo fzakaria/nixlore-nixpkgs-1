@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] korrect: init at 0.1.3
-Date: Sun, 01 Jun 2025 15:59:16 +0000
-Message-ID: <403417.c2927457504@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 05:56:09 +0000
+Message-ID: <403417.c2928933345@nixpkgs.nixlore.dev>
 In-Reply-To: <403417@nixpkgs.nixlore.dev>
 References: <403417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#issuecomment-2927457504
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#issuecomment-2928933345
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/7a550016fe7a24fab5f38cacc2ad7ffc4d93f083.patch
-
-`=E2=80=AE` is a right-to-left override, so the name is reversed after that. If this is language design, we should respect it, but it seems that there is no other function here except to cause trouble for other programs 😅
+That is correct, My username has this unicode direction changer in it, which I use to check which programs have good unicode handling - and which don't. If you tool fails with this, I would like to encourage you to file bug reports upstream. If this is causing just trouble for you, then I am sorry. But this has already shown me many bugs in open source programs, so I would like to continue using it.

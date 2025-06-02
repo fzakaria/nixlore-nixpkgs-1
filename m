@@ -1,31 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
 Date: Mon, 02 Jun 2025 20:55:49 +0000
-Message-ID: <413294.rc2122138904@nixpkgs.nixlore.dev>
-In-Reply-To: <413294.patch.a24c1126ea54@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev> <413294.patch.a24c1126ea54@nixpkgs.nixlore.dev>
+Message-ID: <413357.rc2122138896@nixpkgs.nixlore.dev>
+In-Reply-To: <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev> <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122138904
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2122138896
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
-> @@ -51,19 +52,20 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
->    propagatedBuildInputs = [ liburcu ];
->  
-> +  strictDeps = true;
-> +
->    enableParallelBuilding = true;
->  
-> -  meta = with lib; {
-> +  meta = {
+> +    homepage = "https://github.com/nozwock/packet";
+> +    changelog = "https://github.com/nozwock/packet/releases/tag/${src.rev}";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ ontake ];
+> +    mainProgram = "packet";
+> +    platforms = lib.platforms.linux;
+> +  };
+> +}
 
-nit:
 ```suggestion
-  meta = {
-    changelog = "https://github.com/lttng/lttng-ust/blob/master/ChangeLog";
+})
 ```

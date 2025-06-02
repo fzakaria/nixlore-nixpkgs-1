@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucode: 0.0.20231102 -> 0.0.20250529
-Date: Mon, 02 Jun 2025 17:19:55 +0000
-Message-ID: <413301.patch.217d1107aa8f@nixpkgs.nixlore.dev>
-In-Reply-To: <413301@nixpkgs.nixlore.dev>
-References: <413301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
+Date: Mon, 02 Jun 2025 17:22:01 +0000
+Message-ID: <413255.rc2121750950@nixpkgs.nixlore.dev>
+In-Reply-To: <413255.rc2121582507@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev> <413255.rc2121582507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413301/commits/217d1107aa8f23dc314e3621b9eb06322a4082fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2121750950
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uc/ucode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -11,19 +11,98 @@
+> [...]
+>  
+> +let
+> +  pkgsCross32 = pkgsCross.gnu32;
+> +  pkgsCross64 = pkgsCross.gnu64;
+> +  devRootFSBase = buildEnv {
+> +    name = "fex-dev-rootfs";
+> +    paths = [
+> +      # later stdenv seems to have shuffled around the headers
 
-diff --git a/pkgs/by-name/uc/ucode/package.nix b/pkgs/by-name/uc/ucode/package.nix
-index 8395bff407fc..d3e1c4e603a2 100644
---- a/pkgs/by-name/uc/ucode/package.nix
-+++ b/pkgs/by-name/uc/ucode/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ucode";
--  version = "0.0.20231102";
-+  version = "0.0.20250529";
- 
-   src = fetchFromGitHub {
-     owner = "jow-";
-     repo = "ucode";
-     rev = "v${version}";
--    hash = "sha256-dJjlwuQLS73D6W/bmhWLPPaT7himQyO1RvD+MXVxBMw=";
-+    hash = "sha256-V8WGd4rSuCtGIA5oTfnagp0Dmh5FNG87/MJSeILtbM4=";
-   };
- 
-   buildInputs = [
+Most definitely doable with normal `stdenv`. During my initial development in a nix-shell it was defaulting to GCC13 for some reason though (maybe GCC14 is only used in nixpkgs git?), so that's what I stuck with for this initial PR.
+
+The header layout is different in the newer package, so someone needs to figure out what exact packages to use here. Coming up with `cc.libc_dev` and `cc.cc` took me a lot of trial'n error for GCC13 since I'm not too familiar with how exactly the nix packages are divided up.

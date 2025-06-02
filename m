@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Flo" <max06.net@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] vivaldi: add max06 as maintainer
-Date: Mon, 02 Jun 2025 10:34:50 +0000
-Message-ID: <413195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: add max06 as maintainer
+Date: Mon, 02 Jun 2025 10:34:51 +0000
+Message-ID: <413195.patch.d5274c657065@nixpkgs.nixlore.dev>
+In-Reply-To: <413195@nixpkgs.nixlore.dev>
+References: <413195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413195/commits/d5274c657065ca1aa605cda1aa24f76cad64859e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413019.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2dedc5349140ad843e7d0f6cf64b08db043c2eb4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413195
-base-commit: 92345fb87a0d6f9f4e26c566268ef78ba417b3ae
+ pkgs/by-name/vi/vivaldi/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index 921b5363defc..b03a862c7713 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -235,6 +235,7 @@ stdenv.mkDerivation rec {
+     mainProgram = "vivaldi";
+     maintainers = with lib.maintainers; [
+       marcusramberg
++      max06
+       rewine
+     ];
+     platforms = [

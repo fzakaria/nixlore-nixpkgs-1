@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcouchbase: 3.3.9 -> 3.3.17
-Date: Tue, 18 Mar 2025 23:17:59 +0000
-Message-ID: <264102.c2734936992@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 23:21:21 +0000
+Message-ID: <264102.c2932851841@nixpkgs.nixlore.dev>
 In-Reply-To: <264102@nixpkgs.nixlore.dev>
 References: <264102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264102#issuecomment-2734936992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264102#issuecomment-2932851841
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for libcouchbase is: https://github.com/couchbase/libcouchbase
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/couchbase/libcouchbase/releases/tag/3.3.15)
+- [Release on GitHub](https://github.com/couchbase/libcouchbase/releases/tag/3.3.16)
 
-- [Compare changes on GitHub](https://github.com/couchbase/libcouchbase/compare/3.3.9...3.3.15)
+- [Compare changes on GitHub](https://github.com/couchbase/libcouchbase/compare/3.3.9...3.3.16)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for libcouchbase is: https://github.com/couchbase/libcouchbase
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.3.15 with grep in /nix/store/i5315ng9h315kl32awnx2ixz2kjcp6cd-libcouchbase-3.3.15
-- found 3.3.15 in filename of file in /nix/store/i5315ng9h315kl32awnx2ixz2kjcp6cd-libcouchbase-3.3.15
+- found 3.3.16 with grep in /nix/store/0k951381ap9sy9zjql20pv2xfrl8zacf-libcouchbase-3.3.16
+- found 3.3.16 in filename of file in /nix/store/0k951381ap9sy9zjql20pv2xfrl8zacf-libcouchbase-3.3.16
 
 ---
 
@@ -59,7 +59,7 @@ php84Extensions.couchbase
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/i5315ng9h315kl32awnx2ixz2kjcp6cd-libcouchbase-3.3.15 \
+nix-store -r /nix/store/0k951381ap9sy9zjql20pv2xfrl8zacf-libcouchbase-3.3.16 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -71,16 +71,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libcouchbase https://github.com/r-ryantm/nixpkgs/archive/aad8e0a72a7dd480c2a190c07a9acf2dc076787b.tar.gz
+nix-build -A libcouchbase https://github.com/r-ryantm/nixpkgs/archive/60530f925ac19cc81249fb1d0c866648f1eb5792.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/aad8e0a72a7dd480c2a190c07a9acf2dc076787b#libcouchbase
+nix build github:r-ryantm/nixpkgs/60530f925ac19cc81249fb1d0c866648f1eb5792#libcouchbase
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/i5315ng9h315kl32awnx2ixz2kjcp6cd-libcouchbase-3.3.15
-ls -la /nix/store/i5315ng9h315kl32awnx2ixz2kjcp6cd-libcouchbase-3.3.15/bin
+ls -la /nix/store/0k951381ap9sy9zjql20pv2xfrl8zacf-libcouchbase-3.3.16
+ls -la /nix/store/0k951381ap9sy9zjql20pv2xfrl8zacf-libcouchbase-3.3.16/bin
 ```
 ---
 
@@ -107,14 +107,11 @@ Command: `nixpkgs-review`
 - php83Extensions.couchbase
 - php84Extensions.couchbase
 
-  :x: 2 packages failed to build:
-
-- php81Extensions.couchbase
-- php82Extensions.couchbase
-
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
 - libcouchbase
+- php81Extensions.couchbase
+- php82Extensions.couchbase
 
 ---
 

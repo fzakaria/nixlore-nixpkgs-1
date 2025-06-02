@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eV" <8796196+evq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/wyoming-satellite: fix override to use dependencies
-Date: Mon, 02 Jun 2025 18:27:50 +0000
-Message-ID: <413318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wyoming-satellite: fix override to use dependencies
+Date: Mon, 02 Jun 2025 18:27:51 +0000
+Message-ID: <413318.patch.731f374fc254@nixpkgs.nixlore.dev>
+In-Reply-To: <413318@nixpkgs.nixlore.dev>
+References: <413318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413318/commits/731f374fc254da61144a43785a283e1f2d3e3cd0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #411891.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7ca9f213611f4a2ee11baa55a1972336d25af6c0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413318
-base-commit: 430501a026c91f70fc658c2585e21473636f9015
+ nixos/modules/services/home-automation/wyoming/satellite.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/wyoming/satellite.nix b/nixos/modules/services/home-automation/wyoming/satellite.nix
+index b0064569cc32..532129dc7552 100644
+--- a/nixos/modules/services/home-automation/wyoming/satellite.nix
++++ b/nixos/modules/services/home-automation/wyoming/satellite.nix
+@@ -23,8 +23,8 @@ let
+     ;
+ 
+   finalPackage = cfg.package.overridePythonAttrs (oldAttrs: {
+-    propagatedBuildInputs =
+-      oldAttrs.propagatedBuildInputs
++    dependencies =
++      oldAttrs.dependencies
+       # for audio enhancements like auto-gain, noise suppression
+       ++ cfg.package.optional-dependencies.webrtc
+       # vad is currently optional, because it is broken on aarch64-linux

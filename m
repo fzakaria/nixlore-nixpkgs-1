@@ -1,120 +1,56 @@
-From: "sukhmel" <sukhmel@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargo-semver-checks: Permission denied to `.cargo-lock` during rebuild on aarch64-darwin
-Date: Mon, 02 Jun 2025 11:13:19 +0000
-Message-ID: <413204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flake: Add libs
+Date: Mon, 02 Jun 2025 11:14:41 +0000
+Message-ID: <413205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413204
-X-GitHub-Login: sukhmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413205
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Stable (25.05)
+Goal: provide a clean alternative to `lib`, resolving the confusion around what that attribute really is.
 
-### Describe the bug
+To do:
+- [ ] The new `lib.nixos` doesn't provide a suitable method for instantiating a machine yet, as we've previously relied on `lib.nixosSystem` for that. We could either document that we'll transition away from that, or just get it done. This is an opportunity to provide a simpler interface
+  - without blanket support for legacy eval-config parameters
+  - compatible with efforts to support an opt-in smaller module list, cc @DavHau
 
-I'm using nix-darwin to manage packages, unstable is chosen channel, but `cargo-semver-checks` is overridden to be from 25.05:
+This is an upstream branch, open for contributions.
 
-```
-self: super: let
-  nixpkgs-25-05 = import (builtins.fetchTarball {
-    url = https://github.com/nixos/nixpkgs/tarball/e466a0c403d69b1413cc9f079da9dfded569205e;
-    sha256 = "0ywqrf002rby134vm5sjk6cmwwyl0cc485glj2lg6r65xppxiqvc";
-  }) { system = super.system; };
-in
-{
-  cargo-semver-checks = nixpkgs-25-05.cargo-semver-checks;
-}
-```
+## Things done
 
-During rebuild I get the following error: `failed to open: /tmp/test_crates/debug/.cargo-lock`
-
-This happens both with sandbox enabled and disabled, I also think, this error appeared quite some time ago, but can't be sure as to when has it started.
-
-Current generation cargo-semver-checks is 0.39.0, the one that fails to build is 0.41.0
-
-### Steps to reproduce
-
-
-```shell
-nix build github:NixOS/nixpkgs/nixos-25.05#cargo-semver-checks
-```
-
-And this is the longer way, that I used to reproduce the error originally, I think it is equivalent?:
-
-```nix
-# flake.nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-  outputs = { self, nixpkgs }: {
-    cargo-semver-checks = (import nixpkgs {}).cargo-semver-checks;
-  };
-}
-# then run 
-# 
-#   nix flake info; nix repl
-#  :lf .
-#  :b outputs.cargo-semver-checks
-```
-
-### Expected behaviour
-
-cargo-semver-checks builds without failure
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-       >       Adding template (local) to dependencies
-       >      Locking 1 package to latest Rust 1.86.0 compatible version
-       > /private/tmp/nix-build-cargo-semver-checks-0.41.0.drv-0/source
-       > Generating: associated_items_hidden_from_public_api/new
-       > /private/tmp/nix-build-cargo-semver-checks-0.41.0.drv-0/source/test_crates/associated_items_hidden_from_public_api/new /private/tmp/nix-build-cargo-semver-checks-0.41.0.drv-0/source
-       > error: failed to open: /tmp/test_crates/debug/.cargo-lock
-       >
-       > Caused by:
-       >   Permission denied (os error 13)
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-_No response_
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@figsoda @matthiasbeyer
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/413204
+GitHub: https://github.com/NixOS/nixpkgs/pull/413205
+base-commit: 0c491a94bc3e7fdf4a8cd7215dab97475140ee8a

@@ -1,50 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/99] python313Packages.langchain-openai: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:10 +0000
-Message-ID: <413119.patch.6b460e9e9b8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/99] python313Packages.lcgit: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:11 +0000
+Message-ID: <413119.patch.8727d7c47537@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/6b460e9e9b8c7d21bc8ddefacec0646fc6636ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/8727d7c47537ffa2c4851dff799626a17e3665b2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-openai/default.nix            | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/lcgit/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 537520d435ee..aaf389c2fc7f 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -17,6 +17,7 @@
-   lark,
-   pandas,
-   pytest-asyncio,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/lcgit/default.nix b/pkgs/development/python-modules/lcgit/default.nix
+index e7fc4a064d59..ae95a334fe19 100644
+--- a/pkgs/development/python-modules/lcgit/default.nix
++++ b/pkgs/development/python-modules/lcgit/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    pytestCheckHook,
-   pytest-mock,
-   pytest-socket,
-@@ -43,11 +44,6 @@ buildPythonPackage rec {
++  pytest-cov-stub,
+   pythonOlder,
+   setuptools,
+ }:
+@@ -21,14 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-unw5xY5iZlVrV01hchHS3Ar+zpF7awTAutcqndKH0Ic=";
+   };
  
-   sourceRoot = "${src.name}/libs/partners/openai";
- 
--  preConfigure = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=langchain_openai" ""
+-  postPatch = ''
+-    substituteInPlace pytest.ini \
+-      --replace-fail " --cov" ""
 -  '';
 -
-   build-system = [ pdm-backend ];
+   build-system = [ setuptools ];
  
-   pythonRelaxDeps = [
-@@ -68,6 +64,7 @@ buildPythonPackage rec {
-     lark
-     pandas
-     pytest-asyncio
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytestCheckHook
-     pytest-mock
-     pytest-socket
++  ];
+ 
+   pythonImportsCheck = [ "lcgit" ];
+ 

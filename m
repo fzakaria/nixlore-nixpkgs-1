@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 18:53:22 +0000
-Message-ID: <379731.rc2121928178@nixpkgs.nixlore.dev>
-In-Reply-To: <379731.patch.69534a22570e@nixpkgs.nixlore.dev>
-References: <379731@nixpkgs.nixlore.dev> <379731.patch.69534a22570e@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 18:58:07 +0000
+Message-ID: <379731.rc2121936198@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121928178
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121936198
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-```suggestion
-    systemd.packages = [ cfg.package ];
-    systemd.user.services.gcr-ssh-agent.wantedBy = [ "default.target" ];
-    systemd.user.sockets.gcr-ssh-agent.wantedBy = [ "sockets.target" ];
-```
-
-This should work nicely.
-
-EDIT: no need for .out
+I'm super leery of encoding specific outputs like this, especially when the derivation is user-specifiable. Instead, use `lib.getLib` or `lib.getDev` (etc) to get the output that's right.

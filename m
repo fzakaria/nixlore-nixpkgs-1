@@ -1,56 +1,73 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/limine: make the install script more resilent
-Date: Mon, 02 Jun 2025 22:09:27 +0000
-Message-ID: <413390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/limine-install: make the script safer by event syncing
+Date: Mon, 02 Jun 2025 22:09:28 +0000
+Message-ID: <413390.patch.a332cde7007c@nixpkgs.nixlore.dev>
+In-Reply-To: <413390@nixpkgs.nixlore.dev>
+References: <413390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413390/commits/a332cde7007c21bfd87d9f695ebf3f31010fcf7d
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replicated some of the fixes already applied in [systemd-boot-builder script](https://github.com/NixOS/nixpkgs/blob/a332cde7007c21bfd87d9f695ebf3f31010fcf7d/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py).
+This commit-
 
-In addition, fwupd-efi should only be signed if keys are present on the system.
+renames main() to install_bootloader()
+defines a new main to call install_bootloader() with some safety checks
+additionally main should only be called when this script is run on its own
 
-Also, I think we should do something about this :), Optional[Any] is mostly the culprint.
-
-![image](https://github.com/user-attachments/assets/4e812502-6fdc-464b-8b6b-9bfb0c99c81a)
-
-This PR can be squash merged if wished.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .../boot/loader/limine/limine-install.py      | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413390
-base-commit: 4d31f135bea842966c487f84678841f3ddabf9c4
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+index d46f8c914859..7d424798b5ae 100644
+--- a/nixos/modules/system/boot/loader/limine/limine-install.py
++++ b/nixos/modules/system/boot/loader/limine/limine-install.py
+@@ -6,6 +6,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
+ import datetime
+ import hashlib
+ import json
++import ctypes
+ import os
+ import psutil
+ import re
+@@ -19,6 +20,7 @@ import textwrap
+ limine_dir = None
+ can_use_direct_paths = False
+ install_config = json.load(open('@configPath@', 'r'))
++libc = ctypes.CDLL("libc.so.6")
+ 
+ 
+ def config(*path: List[str]) -> Optional[Any]:
+@@ -232,7 +234,7 @@ def option_from_config(name: str, config_path: List[str], conversion: Callable[[
+     return ''
+ 
+ 
+-def main():
++def install_bootloader() -> None:
+     global limine_dir
+ 
+     boot_fs = None
+@@ -483,4 +485,17 @@ def main():
+         if not paths[path]:
+             os.remove(path)
+ 
+-main()
++def main() -> None:
++    try:
++        install_bootloader()
++    finally:
++        # Since fat32 provides little recovery facilities after a crash,
++        # it can leave the system in an unbootable state, when a crash/outage
++        # happens shortly after an update. To decrease the likelihood of this
++        # event sync the efi filesystem after each update.
++        rc = libc.syncfs(os.open(f"{config('efiMountPoint')}", os.O_RDONLY))
++        if rc != 0:
++            print(f"could not sync {config('efiMountPoint')}: {os.strerror(rc)}", file=sys.stderr)
++
++if __name__ == '__main__':
++    main()

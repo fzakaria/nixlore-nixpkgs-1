@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: 3.0.4 -> 3.0.4.1
-Date: Mon, 02 Jun 2025 15:27:40 +0000
-Message-ID: <412652.c2931259305@nixpkgs.nixlore.dev>
-In-Reply-To: <412652@nixpkgs.nixlore.dev>
-References: <412652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.pyflakes: disable another broken test
+Date: Mon, 02 Jun 2025 15:49:58 +0000
+Message-ID: <412923.c2931345565@nixpkgs.nixlore.dev>
+In-Reply-To: <412923@nixpkgs.nixlore.dev>
+References: <412923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412652#issuecomment-2931259305
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412923#issuecomment-2931345565
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413262
+Oh, then this PR depends on #412921.

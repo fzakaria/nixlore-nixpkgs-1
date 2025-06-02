@@ -1,17 +1,27 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.3
-Date: Mon, 02 Jun 2025 18:32:39 +0000
-Message-ID: <413231.r2889529743@nixpkgs.nixlore.dev>
-In-Reply-To: <413231@nixpkgs.nixlore.dev>
-References: <413231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
+Date: Mon, 02 Jun 2025 18:33:05 +0000
+Message-ID: <413109.rc2121890123@nixpkgs.nixlore.dev>
+In-Reply-To: <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
+References: <413109@nixpkgs.nixlore.dev> <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413231#pullrequestreview-2889529743
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121890123
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/staticmap3/default.nix b/pkgs/development/python-modules/staticmap3/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "staticmap3";
+> +  version = "0.1.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-Reviewed-by: commiterate <commiterate@users.noreply.github.com>
+`fetchFromGitHub` is preferred

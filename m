@@ -1,48 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/99] python313Packages.p1monitor: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:22 +0000
-Message-ID: <413119.patch.d5f85cd960f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/99] python313Packages.pastedeploy: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:23 +0000
+Message-ID: <413119.patch.05df847901c6@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/d5f85cd960f6fa87217294ef365d64a3cdab7361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/05df847901c6e7fc221602c6ce177ef50ca33143
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/p1monitor/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/pastedeploy/default.nix            | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/p1monitor/default.nix b/pkgs/development/python-modules/p1monitor/default.nix
-index 894ae80ff73e..31fc23cb930d 100644
---- a/pkgs/development/python-modules/p1monitor/default.nix
-+++ b/pkgs/development/python-modules/p1monitor/default.nix
-@@ -6,6 +6,7 @@
+diff --git a/pkgs/development/python-modules/pastedeploy/default.nix b/pkgs/development/python-modules/pastedeploy/default.nix
+index 945a07d525dd..722ff6f8b4be 100644
+--- a/pkgs/development/python-modules/pastedeploy/default.nix
++++ b/pkgs/development/python-modules/pastedeploy/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
    fetchFromGitHub,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
    pytestCheckHook,
-   syrupy,
++  pytest-cov-stub,
    pythonOlder,
-@@ -28,8 +29,7 @@ buildPythonPackage rec {
+   setuptools,
+ }:
+@@ -21,14 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-yR7UxAeF0fQrbU7tl29GpPeEAc4YcxHdNQWMD67pP3g=";
+   };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"' \
--      --replace 'addopts = "--cov"' ""
-+      --replace '"0.0.0"' '"${version}"'
-   '';
+-  postPatch = ''
+-    substituteInPlace pytest.ini \
+-      --replace-fail " --cov" ""
+-  '';
+-
+   build-system = [ setuptools ];
  
-   build-system = [ poetry-core ];
-@@ -42,6 +42,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytestCheckHook
-     syrupy
-   ];
++  ];
+ 
+   pythonImportsCheck = [ "paste.deploy" ];
+ 

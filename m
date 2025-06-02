@@ -1,26 +1,26 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/99] python313Packages.openapi-schema-validator: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:20 +0000
-Message-ID: <413119.patch.bff7bcf26463@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/99] python313Packages.openapi-spec-validator: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:21 +0000
+Message-ID: <413119.patch.a4417b49599b@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/bff7bcf264635aceb56923a7da1c8022af62a7c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/a4417b49599bfdd2dc31334c27ceaf756af1ee97
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openapi-schema-validator/default.nix               | 10 +++++-----
+ .../python-modules/openapi-spec-validator/default.nix  | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-index 7a40cc690de8..2cc663198996 100644
---- a/pkgs/development/python-modules/openapi-schema-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-@@ -14,6 +14,7 @@
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 0086d6098141..425df62257c6 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -16,6 +16,7 @@
  
    # tests
    pytestCheckHook,
@@ -28,20 +28,20 @@ index 7a40cc690de8..2cc663198996 100644
  }:
  
  buildPythonPackage rec {
-@@ -30,10 +31,6 @@ buildPythonPackage rec {
-     hash = "sha256-1Y049W4TbqvKZRwnvPVwyLq6CH6NQDrEfJknuMn8dGo=";
+@@ -33,10 +34,6 @@ buildPythonPackage rec {
+     hash = "sha256-X0ePdHQeBSWjsCFQgCoNloQZRhKbvPBE43aavBppvmg=";
    };
  
 -  postPatch = ''
--    sed -i "/--cov/d" pyproject.toml
+-    sed -i '/--cov/d' pyproject.toml
 -  '';
 -
    nativeBuildInputs = [ poetry-core ];
  
    propagatedBuildInputs = [
-@@ -42,7 +39,10 @@ buildPythonPackage rec {
-     rfc3339-validator
-   ];
+@@ -46,7 +43,10 @@ buildPythonPackage rec {
+     openapi-schema-validator
+   ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeCheckInputs = [
@@ -50,4 +50,4 @@ index 7a40cc690de8..2cc663198996 100644
 +  ];
  
    disabledTests = [
-     # https://github.com/python-openapi/openapi-schema-validator/issues/153
+     # network access

@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:03:53 +0000
-Message-ID: <379731.rc2121945810@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:04:21 +0000
+Message-ID: <379731.rc2121946561@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121945810
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121946561
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-> well, it's in still in out as lib hasn't been separated yet.
+> I think this might also be an issue on your end,
 
-Good news: if there isn't a `lib` output, the `out` output is used.
-
-https://github.com/NixOS/nixpkgs/blob/b589370df0182ef46fc4ec27e3dc65682120519b/lib/attrsets.nix#L1844
-
-https://github.com/NixOS/nixpkgs/blob/b589370df0182ef46fc4ec27e3dc65682120519b/lib/attrsets.nix#L1744-L1746
+ok, can you run 
+```
+systemctl status --user gcr-ssh-agent.service
+systemctl status --user gcr-ssh-agent.socket
+```
+and show us the output?

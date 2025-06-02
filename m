@@ -1,24 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch: 1.6.9 -> 1.7.0.0
-Date: Mon, 02 Jun 2025 12:41:24 +0000
-Message-ID: <412616.c2930499606@nixpkgs.nixlore.dev>
-In-Reply-To: <412616@nixpkgs.nixlore.dev>
-References: <412616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
+Date: Mon, 02 Jun 2025 12:42:41 +0000
+Message-ID: <412863.rc2121041016@nixpkgs.nixlore.dev>
+In-Reply-To: <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
+References: <412863@nixpkgs.nixlore.dev> <412863.patch.b92f1fdc226d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412616#issuecomment-2930499606
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2121041016
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test fails for me:
-```
-vm-test-run-opensnitch> client_allowed_ebpf # curl: (28) Failed to connect to server port 80 after 132854 ms: Could not connect to server
-vm-test-run-opensnitch> client_allowed_ebpf: output:
-vm-test-run-opensnitch> !!! Traceback (most recent call last):
-vm-test-run-opensnitch> !!!   File "<string>", line 8, in <module>
-vm-test-run-opensnitch> !!!     client_allowed_ebpf.succeed("curl http://server")
-vm-test-run-opensnitch> !!! 
-vm-test-run-opensnitch> !!! RequestedAssertionFailed: command `curl http://server` failed (exit code 28)
-```
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  build-system = [ maturin ];
+> +
+> +  nativeBuildInputs = with rustPlatform; [
+> +    cargoSetupHook
+> +    maturinBuildHook
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+
+I think it's normally `nativeCheckInputs` for Python packages

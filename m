@@ -1,15 +1,19 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
-Date: Mon, 02 Jun 2025 04:04:54 +0000
-Message-ID: <412913.c2928649260@nixpkgs.nixlore.dev>
-In-Reply-To: <412913@nixpkgs.nixlore.dev>
-References: <412913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-dart: 21.1.2 -> 22.3.0
+Date: Mon, 02 Jun 2025 04:40:21 +0000
+Message-ID: <412996.r2886690037@nixpkgs.nixlore.dev>
+In-Reply-To: <412996@nixpkgs.nixlore.dev>
+References: <412996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#issuecomment-2928649260
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412996#pullrequestreview-2886690037
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this also seems to fix `pkgsi686Linux.libfaketime`'s check failure (which causes `quartus-prime-lite` to not build).
+Approved.
+
+Thanks :sparkles: :smiley:
+
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>

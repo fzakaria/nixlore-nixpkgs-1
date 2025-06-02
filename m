@@ -1,49 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 95/99] python313Packages.usb-devices: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:04:03 +0000
-Message-ID: <413119.patch.169a5a76ad82@nixpkgs.nixlore.dev>
+Subject: [PATCH 96/99] python313Packages.vdirsyncer: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:04:04 +0000
+Message-ID: <413119.patch.7c68bf3169b3@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/169a5a76ad82773ac465084455c37eb476cc2826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/7c68bf3169b3de0367569fe5dc353cabf5fa6058
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/usb-devices/default.nix            | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/vdirsyncer/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/usb-devices/default.nix b/pkgs/development/python-modules/usb-devices/default.nix
-index fdd4f5b60121..d3a3a7797202 100644
---- a/pkgs/development/python-modules/usb-devices/default.nix
-+++ b/pkgs/development/python-modules/usb-devices/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   poetry-core,
+diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
+index e0a4e1353a57..83e6581f4a2c 100644
+--- a/pkgs/development/python-modules/vdirsyncer/default.nix
++++ b/pkgs/development/python-modules/vdirsyncer/default.nix
+@@ -11,6 +11,7 @@
+   atomicwrites,
+   hypothesis,
    pytestCheckHook,
 +  pytest-cov-stub,
-   pythonOlder,
- }:
- 
-@@ -21,14 +22,12 @@ buildPythonPackage rec {
-     hash = "sha256-Nfdl5oRIdOfAo5PFAJJpadRyu2zeEkmYzxDQxbvpt6c=";
+   pytest-subtesthack,
+   setuptools,
+   setuptools-scm,
+@@ -37,10 +38,6 @@ buildPythonPackage rec {
+     hash = "sha256-5DeFH+uYXew1RGVPj5z23RCbCwP34ZlWCGYDCS/+so8=";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=usb_devices --cov-report=term-missing:skip-covered" ""
+-    sed -i -e '/--cov/d' -e '/--no-cov/d' pyproject.toml
 -  '';
 -
-   nativeBuildInputs = [ poetry-core ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+@@ -64,6 +61,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
 +    pytest-cov-stub
-+  ];
- 
-   pythonImportsCheck = [ "usb_devices" ];
- 
+     pytest-subtesthack
+     pytest-asyncio
+     trustme

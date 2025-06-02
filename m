@@ -1,31 +1,17 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {nixos/,}cockpit: add branding + small fixes
-Date: Mon, 02 Jun 2025 14:45:40 +0000
-Message-ID: <413033.rc2121380949@nixpkgs.nixlore.dev>
-In-Reply-To: <413033.rc2121326403@nixpkgs.nixlore.dev>
-References: <413033@nixpkgs.nixlore.dev> <413033.rc2121326403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] nixos/stalwart-mail: fix incorrect config for webadmin and spam-filter
+Date: Mon, 02 Jun 2025 14:54:27 +0000
+Message-ID: <412974.c2931125656@nixpkgs.nixlore.dev>
+In-Reply-To: <412974@nixpkgs.nixlore.dev>
+References: <412974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413033#discussion_r2121380949
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412974#issuecomment-2931125656
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
-> @@ -62,16 +69,28 @@ in
-> [...]
-> -    # generate cockpit settings
-> -    environment.etc."cockpit/cockpit.conf".source = settingsFormat.generate "cockpit.conf" cfg.settings;
-> +    environment.etc = {
-> +      # generate cockpit settings
-> +      "cockpit/cockpit.conf".source = settingsFormat.generate "cockpit.conf" cfg.settings;
-> +
-> +      # Add "Web console: ..." line to issue and MOTD
-> +      "issue.d/cockpit.issue" = {
+The bot is not confused and the feedback is also not "not valid". This is exactly the kind of feedback the bot is supposed to give, because a conflict was resolved. So this needs to be checked manually and the result is "yes, the change is good".
 
-Issue is mostly for agetty: printed **before** login on TTYs. In `agetty(8)` it lists `/etc/issue.d` as one of the places it looks for to print issue files (but they must have `.issue` extension)
-
-MOTD (message of the day) is for other programs, e.g. those that use PAM for authentication, there is the option `security.pam.services.<name>.showMotd` to enable it. Then it will be shown **after** logging in -- for example if you enable it for the sshd PAM service, it'll show the Cockpit banner when you SSH into the machine. There is a man page `pam_motd(8)` that describes it in more detail.
-
-AFAIK default NixOS behavior is to enable issue and disable MOTD. If MOTD is enabled, the banner will show there by default (unless disabled with `showBanner = false`).
+(btw the same should have happened with the CI failure of the check-cherry-pick before we introduced the review comments)

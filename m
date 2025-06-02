@@ -1,25 +1,35 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: include legacy vcl header file
-Date: Mon, 02 Jun 2025 09:18:21 +0000
-Message-ID: <410844.c2929617492@nixpkgs.nixlore.dev>
-In-Reply-To: <410844@nixpkgs.nixlore.dev>
-References: <410844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
+Date: Mon, 02 Jun 2025 10:51:13 +0000
+Message-ID: <410912.rc2120783789@nixpkgs.nixlore.dev>
+In-Reply-To: <410912.rc2114335407@nixpkgs.nixlore.dev>
+References: <410912@nixpkgs.nixlore.dev> <410912.rc2114335407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#issuecomment-2929617492
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2120783789
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During test builds of OTB on different machines, we observed a non-deterministic failure in the automatically generated file OTBMosaicHeaderTest1.cxx. The issue is caused by differing header include orders depending on the filesystem behavior (e.g., btrfs vs ext4). On some systems, the build fails with the following error:
-`error: there are no arguments to 'vcl_sqrt' that depend on a template parameter`
-which means vcl_sqrt should be declared somewhere.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -272,22 +208,204 @@ let
+> [...]
+> +                    if builtins.match ''\[definition .*'' (last loc) != null then
+> +                      sublist 0 (length loc - 1) loc
+> +                    else
+> +                      loc;
+> +                in
+> +                orig.merge loc' defs;
+> +            in
+> +            orig // { inherit merge; };
 
-This happens because otbMosaicFunctors.h uses vcl_sqrt, which depends on the macro VNL_CONFIG_LEGACY_METHODS. This macro is defined (transitively) via:
-`otbStreamingStatisticsMosaicFilter.h → itkArray.h → itkMacro.h`
+> > options._module.args.loc
+> 
+> Ohhh what, that does get passed to the submodule, but only like that?
 
-If otbStreamingStatisticsMosaicFilter.h appears before otbMosaicFunctors.h in the generated file, the build succeeds. If not, the macro is not defined when otbMosaicFunctors.h is parsed, and the build fails. This is a classic case of non-deterministic builds due to:
-1. Implicit dependencies between headers that are not explicitly #included;
-2. File listing order differences across filesystems;
-3. A build script generating source files by iterating over files in an undefined order.
+The submodule [passes the prefix](https://github.com/NixOS/nixpkgs/blob/8a411150909570819828cff5d0501cd3c3500418/lib/types.nix#L1241) to its internal `lib.evalModules` call via the [`prefix` argument](https://github.com/NixOS/nixpkgs/blob/8a411150909570819828cff5d0501cd3c3500418/lib/modules.nix#L87).
+
+IIRC `prefix` isn't made available to modules directly (I could be wrong on that), but it _is_ prefixed to all options' `loc`.
+
+The `_modules.args` option is just an arbitrary option known to always exist, since it is declared by `evalModules` itself.

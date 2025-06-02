@@ -1,19 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rinf_cli: init at 8.8.1
-Date: Mon, 02 Jun 2025 13:39:16 +0000
-Message-ID: <413223.r2888467108@nixpkgs.nixlore.dev>
-In-Reply-To: <413223@nixpkgs.nixlore.dev>
-References: <413223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl2-compat: Add more relevant passthru tests
+Date: Mon, 02 Jun 2025 13:41:21 +0000
+Message-ID: <413173.r2888476537@nixpkgs.nixlore.dev>
+In-Reply-To: <413173@nixpkgs.nixlore.dev>
+References: <413173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413223#pullrequestreview-2888467108
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413173#pullrequestreview-2888476537
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

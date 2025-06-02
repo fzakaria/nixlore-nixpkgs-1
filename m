@@ -1,30 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evillimiter: add missing input
-Date: Mon, 02 Jun 2025 13:28:38 +0000
-Message-ID: <413229.patch.4e466b224d87@nixpkgs.nixlore.dev>
-In-Reply-To: <413229@nixpkgs.nixlore.dev>
-References: <413229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-floorplan-plugin: 0.6.0 -> 0.7.0
+Date: Mon, 02 Jun 2025 13:28:51 +0000
+Message-ID: <413224.c2930732155@nixpkgs.nixlore.dev>
+In-Reply-To: <413224@nixpkgs.nixlore.dev>
+References: <413224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413229/commits/4e466b224d874ae7b7c8fa006f7a11463b8f79cd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413224#issuecomment-2930732155
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/evillimiter/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+![image](https://github.com/user-attachments/assets/0caf6173-67b0-478c-b5b5-6955634ac177)
+requires netbox 4.3
 
-diff --git a/pkgs/by-name/ev/evillimiter/package.nix b/pkgs/by-name/ev/evillimiter/package.nix
-index b5d79f882ce7..5909e8f74468 100644
---- a/pkgs/by-name/ev/evillimiter/package.nix
-+++ b/pkgs/by-name/ev/evillimiter/package.nix
-@@ -26,6 +26,7 @@ python3Packages.buildPythonApplication rec {
-     iptables
-     netaddr
-     netifaces
-+    setuptools
-     scapy
-     terminaltables
-     tqdm
+convert to draft, please

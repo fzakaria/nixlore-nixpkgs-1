@@ -1,50 +1,78 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-js: 3.21.2 -> 4.0.0
-Date: Mon, 02 Jun 2025 06:07:47 +0000
-Message-ID: <413144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-js: 3.21.2 -> 4.0.0
+Date: Mon, 02 Jun 2025 06:07:48 +0000
+Message-ID: <413144.patch.d77afc4c6493@nixpkgs.nixlore.dev>
+In-Reply-To: <413144@nixpkgs.nixlore.dev>
+References: <413144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413144/commits/d77afc4c6493c405ac65a813a2e3a14e46678238
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/protocolbuffers/protobuf-javascript/compare/v3.21.2...v3.21.4).
-
-First step in fixing build errors in https://github.com/NixOS/nixpkgs/pull/411491.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/protoc-gen-js/package.nix | 26 +++++++++++------------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413144
-base-commit: 52c8b991706f32f5cbf055e1cf7d6e8593867abb
+diff --git a/pkgs/by-name/pr/protoc-gen-js/package.nix b/pkgs/by-name/pr/protoc-gen-js/package.nix
+index 2dc507f78eab..ef11c615823b 100644
+--- a/pkgs/by-name/pr/protoc-gen-js/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-js/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildBazelPackage rec {
+   pname = "protoc-gen-js";
+-  version = "3.21.4";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "protocolbuffers";
+     repo = "protobuf-javascript";
+     rev = "v${version}";
+-    hash = "sha256-eIOtVRnHv2oz4xuVc4aL6JmhpvlODQjXHt1eJHsjnLg=";
++    hash = "sha256-E647zdLrQK6rfmopS2eerQPdPk/YM/4sr5K6GyA/2Zw=";
+   };
+ 
+   bazel = bazel_7;
+@@ -31,29 +31,27 @@ buildBazelPackage rec {
+ 
+   LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
+ 
+-  fetchAttrs = {
+-    preInstall = ''
+-      rm -rv "$bazelOut/external/host_platform"
+-    '';
+-
+-    hash = "sha256-CekpXINZSr6Hysa4qrVkdchBla9pgBwRtqBiuUGPNq0=";
+-  };
++  fetchAttrs.hash = "sha256-3Sq6zSl38WRzy0ZkSj+/2q/UBZvlUQvyHd9RriYEW9w=";
+ 
+   buildAttrs.installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     install -Dm755 bazel-bin/generator/protoc-gen-js $out/bin/
++
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Protobuf plugin for generating JavaScript code";
+     mainProgram = "protoc-gen-js";
+     homepage = "https://github.com/protocolbuffers/protobuf-javascript";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = with licenses; [
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = with lib.licenses; [
+       asl20
+       bsd3
+     ];
+-    sourceProvenance = [ sourceTypes.fromSource ];
+-    maintainers = [ ];
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    maintainers = with lib.maintainers; [ adda ];
+   };
+ }

@@ -1,31 +1,179 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/55] llm: re-add `withPlugins`, add many plugins, 0.25 -> 0.26
-Date: Mon, 02 Jun 2025 15:50:01 +0000
-Message-ID: <411459.c2931345726@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 17:08:19 +0000
+Message-ID: <411459.c2931632306@nixpkgs.nixlore.dev>
 In-Reply-To: <411459@nixpkgs.nixlore.dev>
 References: <411459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#issuecomment-2931345726
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411459#issuecomment-2931632306
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't checked the whole diff (it's quite a big one).
+## `nixpkgs-review` result
 
-Yeah. I went back and forth about how to do this PR, and I think the best way is just to make the structure right and get it in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Here are a few remarks that apply to every file obviously.
+Command: `nixpkgs-review pr 411459`
+Commit: `837cff79ca793c40db34781fcbd27c81949dbf8c`
 
-Thanks, applied.
+---
+### `x86_64-linux`
 
-> How mature would you say these packages are?
+  :white_check_mark: 153 packages built:
 
-They're pretty early, like the entirety of the LLM space. Since the `llm` ecosystem is based around plugins, there's going to be a mix. `llm-anthropic`, for instance, is very stable, as is `llm-gemini`. `llm-mistral` [just had work done](https://simonwillison.net/2025/May/29/llm-mistral-014/) to make tool support work. And the tool and fragment plugins are very much ... does this have value? Use it and see.
-
-I anticipate seeing a different set of plugins being useful six months from now than are useful today. And while [simonw](https://simonwillison.net/) is the author of most of the plugins today, I anticipate that there will be load-bearing plugins from other authors in the months to come.
-
-> Do you plan to regularly maintain/update all of them?
-
-Yes, I do. I use `llm` on a regular basis, and I keep up with that emerging ecosystem closely.
+- files-to-prompt (python312Packages.files-to-prompt)
+- files-to-prompt.dist (python312Packages.files-to-prompt.dist)
+- icdiff (python312Packages.icdiff)
+- icdiff.dist (python312Packages.icdiff.dist)
+- llm
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-command-r
+- python312Packages.llm-command-r.dist
+- python312Packages.llm-deepseek
+- python312Packages.llm-deepseek.dist
+- python312Packages.llm-docs
+- python312Packages.llm-docs.dist
+- python312Packages.llm-echo
+- python312Packages.llm-echo.dist
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-github.dist
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-pypi.dist
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-reader.dist
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-fragments-symbex.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-git
+- python312Packages.llm-git.dist
+- python312Packages.llm-grok
+- python312Packages.llm-grok.dist
+- python312Packages.llm-groq
+- python312Packages.llm-groq.dist
+- python312Packages.llm-hacker-news
+- python312Packages.llm-hacker-news.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-llama-server
+- python312Packages.llm-llama-server.dist
+- python312Packages.llm-mistral
+- python312Packages.llm-mistral.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openai-plugin.dist
+- python312Packages.llm-openrouter
+- python312Packages.llm-openrouter.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-sentence-transformers.dist
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-fabric.dist
+- python312Packages.llm-templates-github
+- python312Packages.llm-templates-github.dist
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-datasette.dist
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-quickjs.dist
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-simpleeval.dist
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-tools-sqlite.dist
+- python312Packages.llm-venice
+- python312Packages.llm-venice.dist
+- python312Packages.llm-video-frames
+- python312Packages.llm-video-frames.dist
+- python312Packages.llm.dist
+- python312Packages.pytest-icdiff
+- python312Packages.pytest-icdiff.dist
+- python312Packages.quickjs
+- python312Packages.quickjs.dist
+- python312Packages.symbex
+- python312Packages.symbex.dist
+- python313Packages.files-to-prompt
+- python313Packages.files-to-prompt.dist
+- python313Packages.icdiff
+- python313Packages.icdiff.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-deepseek
+- python313Packages.llm-deepseek.dist
+- python313Packages.llm-docs
+- python313Packages.llm-docs.dist
+- python313Packages.llm-echo
+- python313Packages.llm-echo.dist
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-github.dist
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-pypi.dist
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-reader.dist
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-fragments-symbex.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-git
+- python313Packages.llm-git.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.llm-hacker-news
+- python313Packages.llm-hacker-news.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-llama-server
+- python313Packages.llm-llama-server.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openai-plugin.dist
+- python313Packages.llm-openrouter
+- python313Packages.llm-openrouter.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-sentence-transformers.dist
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-fabric.dist
+- python313Packages.llm-templates-github
+- python313Packages.llm-templates-github.dist
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-datasette.dist
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-quickjs.dist
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-simpleeval.dist
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-tools-sqlite.dist
+- python313Packages.llm-venice
+- python313Packages.llm-venice.dist
+- python313Packages.llm-video-frames
+- python313Packages.llm-video-frames.dist
+- python313Packages.llm.dist
+- python313Packages.pytest-icdiff
+- python313Packages.pytest-icdiff.dist
+- python313Packages.quickjs
+- python313Packages.quickjs.dist
+- python313Packages.symbex
+- python313Packages.symbex.dist

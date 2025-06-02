@@ -1,15 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdis: 6.1.3 -> 6.1.4
-Date: Mon, 02 Jun 2025 11:16:34 +0000
-Message-ID: <412959.merged.1748862994@nixpkgs.nixlore.dev>
-In-Reply-To: <412959@nixpkgs.nixlore.dev>
-References: <412959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinysparql: remove systemd and dbus dependencies
+Date: Mon, 02 Jun 2025 11:17:22 +0000
+Message-ID: <412935.rc2120832598@nixpkgs.nixlore.dev>
+In-Reply-To: <412935.rc2119382356@nixpkgs.nixlore.dev>
+References: <412935@nixpkgs.nixlore.dev> <412935.rc2119382356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412959
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412935#discussion_r2120832598
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbf996c730a5f135a77d2854107b3e22730e989f.
+> diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
+> @@ -87,9 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
+>        avahi
+>        libstemmer
+>        dbus
+
+You're right, and it even has a sensible default!

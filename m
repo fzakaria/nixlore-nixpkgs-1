@@ -1,28 +1,18 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
-Date: Mon, 02 Jun 2025 14:24:44 +0000
-Message-ID: <410796.c2930977934@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 14:58:19 +0000
+Message-ID: <410796.r2888818811@nixpkgs.nixlore.dev>
 In-Reply-To: <410796@nixpkgs.nixlore.dev>
 References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2930977934
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#pullrequestreview-2888818811
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As package maintainer I think switching to the master branch is the correct thing to do.
+(The b00f923911 commit was just reverted, so that should be bumped.)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 410796`
-Commit: `1560828cfba3ffbdb2cb9ecd3a57ff9567f1c7bc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ranger
-- ranger.dist
+Having an updateScript is fine by me but I'm unfamiliar with `unstableGitUpdater`, I assume the `tagPrefix` simply informs how to compose the "unstable-version" string?

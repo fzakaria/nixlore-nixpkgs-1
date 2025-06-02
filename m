@@ -1,19 +1,20 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.fetchgit.fetchTags: fix flaky test by removing .git directory after getting tags
-Date: Mon, 02 Jun 2025 18:55:45 +0000
-Message-ID: <413311.r2889597439@nixpkgs.nixlore.dev>
-In-Reply-To: <413311@nixpkgs.nixlore.dev>
-References: <413311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] workflows: fix running pull_request_event
+Date: Mon, 02 Jun 2025 18:55:46 +0000
+Message-ID: <413323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413311#pullrequestreview-2889597439
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #413320.
 
-LGTM! Thank you!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413323
+base-commit: 10d7f8d34e5eb9c0f9a0485186c1ca691d2c5922

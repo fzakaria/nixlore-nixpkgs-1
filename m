@@ -1,37 +1,20 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flaresolverr: remove discouraged anti-pattern
-Date: Mon, 02 Jun 2025 16:53:26 +0000
-Message-ID: <413289.patch.978f295e3614@nixpkgs.nixlore.dev>
-In-Reply-To: <413289@nixpkgs.nixlore.dev>
-References: <413289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mani: 0.30.1 -> 0.31.0
+Date: Mon, 02 Jun 2025 16:54:29 +0000
+Message-ID: <413290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413289/commits/978f295e3614ae19b32d45e465dd1f20e014ca12
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413290
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flaresolverr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #411216.
 
-diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
-index 8ee30bdfc468..a3f6a17a21b8 100644
---- a/pkgs/by-name/fl/flaresolverr/package.nix
-+++ b/pkgs/by-name/fl/flaresolverr/package.nix
-@@ -59,11 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/{bin,share/${finalAttrs.pname}-${finalAttrs.version}}
--    cp -r * $out/share/${finalAttrs.pname}-${finalAttrs.version}/.
-+    mkdir -p $out/{bin,share/flaresolverr-${finalAttrs.version}}
-+    cp -r * $out/share/flaresolverr-${finalAttrs.version}/.
- 
-     makeWrapper ${python}/bin/python $out/bin/flaresolverr \
--      --add-flags "$out/share/${finalAttrs.pname}-${finalAttrs.version}/src/flaresolverr.py" \
-+      --add-flags "$out/share/flaresolverr-${finalAttrs.version}/src/flaresolverr.py" \
-       --prefix PATH : "${lib.makeBinPath [ xorg.xvfb ]}"
-   '';
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413290
+base-commit: 8007f0d1369a8f5009675f49b24911a8c7685113

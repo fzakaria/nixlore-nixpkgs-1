@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.buildkite: 1.18.0 -> 1.19.0
-Date: Mon, 02 Jun 2025 20:53:24 +0000
-Message-ID: <413056.merged.1748897604@nixpkgs.nixlore.dev>
-In-Reply-To: <413056@nixpkgs.nixlore.dev>
-References: <413056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Mon, 02 Jun 2025 20:53:31 +0000
+Message-ID: <413357.rc2122133724@nixpkgs.nixlore.dev>
+In-Reply-To: <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev> <413357.patch.b33e2df22a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413056
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2122133724
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1c51867d130f21901220ab8e54433433db3550f.
+> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  glib,
+> +  gtk4,
+> +  libadwaita,
+> +  pango,
+> +  blueprint-compiler,
+> +  desktop-file-utils,
+> +}:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+The `finalAttrs` pattern is recommended as it makes overriding easier for users.

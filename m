@@ -1,19 +1,15 @@
-From: "JRodez" <JRodez@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: drop
-Date: Mon, 02 Jun 2025 12:45:30 +0000
-Message-ID: <412025.c2930521516@nixpkgs.nixlore.dev>
-In-Reply-To: <412025@nixpkgs.nixlore.dev>
-References: <412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feishin: 0.12.6 -> 0.13.0
+Date: Mon, 02 Jun 2025 12:45:42 +0000
+Message-ID: <412033.c2930522759@nixpkgs.nixlore.dev>
+In-Reply-To: <412033@nixpkgs.nixlore.dev>
+References: <412033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412025#issuecomment-2930521516
-X-GitHub-Login: JRodez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412033#issuecomment-2930522759
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I couldn't object to this PR more if I tried - the package was updated literally 1 week ago.
-> 
-> If it needs a maintainer wouldn't it be better to ask for one instead of just dropping the package immediately?
-
-It's just the social skills of the average webdev/cybersecurity guy
+can you please the commit title to `feishin: 0.12.6 -> 0.13.0`

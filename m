@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "zorrobert" <zorrobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CPEs in package metadata for better vulnerability tracking
-Date: Thu, 22 May 2025 15:18:57 +0000
-Message-ID: <354012.c2901633609@nixpkgs.nixlore.dev>
-In-Reply-To: <354012@nixpkgs.nixlore.dev>
-References: <354012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
+Date: Mon, 02 Jun 2025 07:02:59 +0000
+Message-ID: <353770.c2929122125@nixpkgs.nixlore.dev>
+In-Reply-To: <353770@nixpkgs.nixlore.dev>
+References: <353770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354012#issuecomment-2901633609
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#issuecomment-2929122125
+X-GitHub-Login: zorrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a prototype adding only CPE here: https://github.com/NixOS/nixpkgs/pull/409797 - please take a look. I've included a general description of all interested parties and options from this thread in the description there.
+Hi @ck3d, I resolved the merge conflicts and added a test case, can you take a look?

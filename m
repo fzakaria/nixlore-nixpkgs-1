@@ -1,27 +1,26 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librechat: init module
-Date: Mon, 02 Jun 2025 10:24:20 +0000
-Message-ID: <412668.rc2120707394@nixpkgs.nixlore.dev>
-In-Reply-To: <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
-References: <412668@nixpkgs.nixlore.dev> <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Freecad: fix cursor.pcf font load crash
+Date: Mon, 02 Jun 2025 10:29:29 +0000
+Message-ID: <412903.rc2120718517@nixpkgs.nixlore.dev>
+In-Reply-To: <412903.patch.f1c4f54fb0b7@nixpkgs.nixlore.dev>
+References: <412903@nixpkgs.nixlore.dev> <412903.patch.f1c4f54fb0b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412668#discussion_r2120707394
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412903#discussion_r2120718517
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +        submodule {
-> +          freeformType = attrsOf (oneOf [
-> +            str
-> +            path
-> +            int
-> +            float
-> +          ]);
-> +        };
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -152,6 +152,7 @@ freecad-utils.makeCustomizable (
+>      patches = [
+>        ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+>        ./0002-FreeCad-OndselSolver-pkgconfig.patch
+> +      ./0003-FreeCad-fix-font-load-crash.patch
 
-Same thing here - doesn't need to be a submodule if you don't intend on modelling any options
+```suggestion
+
+      # https://github.com/FreeCAD/FreeCAD/pull/21710
+      ./0003-FreeCad-fix-font-load-crash.patch
+```

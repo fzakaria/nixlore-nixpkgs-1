@@ -1,28 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logseq: won't start - killed
-Date: Mon, 02 Jun 2025 11:47:09 +0000
-Message-ID: <413094.c2930268932@nixpkgs.nixlore.dev>
-In-Reply-To: <413094@nixpkgs.nixlore.dev>
-References: <413094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 11:47:33 +0000
+Message-ID: <413207.rc2120907102@nixpkgs.nixlore.dev>
+In-Reply-To: <413207.rc2120892052@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev> <413207.rc2120892052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413094#issuecomment-2930268932
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#discussion_r2120907102
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume similar to the issue in https://github.com/NixOS/nixpkgs/issues/404821
-which has been solved by https://github.com/NixOS/nixpkgs/pull/405683
-(I haven't backported it to stable 25.05, because I forgot)
+> diff --git a/pkgs/by-name/un/unibear/package.nix b/pkgs/by-name/un/unibear/package.nix
+> @@ -0,0 +1,54 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchurl,
+> +  nix-update-script,
+> +}:
+> +let
+> +  os-arch =
 
-Please try out the `logseq` package from nixpkgs-unstable.
+I think usually people use a version file or something like that, but I am not 100% sure what the best practice is.
+in cases like this I usually just use the github search in nixpkgs
 
-You can add it temporarily to your path by running either of the two commands:
-`nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixpkgs-unstable.tar.gz -p logseq`
-
-`nix shell github:NixOS/nixpkgs/nixpkgs-unstable#logseq`
-
-then try running `logseq` from the CLI.
-
-If you can confirm that it fixes your issue, I'll go ahead and backport my PR to stable
+let me look for a good example you might be able to copy

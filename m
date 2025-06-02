@@ -1,29 +1,15 @@
-From: "youyoumu" <youyoumu@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell: Screencasts are recorded in VP8, not in H.264 because of missing GStreamer plugins
-Date: Mon, 02 Jun 2025 15:13:13 +0000
-Message-ID: <409755.c2931205330@nixpkgs.nixlore.dev>
-In-Reply-To: <409755@nixpkgs.nixlore.dev>
-References: <409755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 0.27.6 -> 0.27.9
+Date: Mon, 02 Jun 2025 15:55:30 +0000
+Message-ID: <409792.c2931366934@nixpkgs.nixlore.dev>
+In-Reply-To: <409792@nixpkgs.nixlore.dev>
+References: <409792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409755#issuecomment-2931205330
-X-GitHub-Login: youyoumu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409792#issuecomment-2931366934
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got Kooha and Gnome Shell's screencast working with .mp4 after i added this
-
-```nix
-  environment.sessionVariables.GST_PLUGIN_SYSTEM_PATH_1_0 = pkgs.lib.mkForce (
-    pkgs.lib.concatStringsSep ":" [
-      "${pkgs.gst_all_1.gstreamer}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-plugins-base}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-plugins-good}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-plugins-bad}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-plugins-ugly}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-libav}/lib/gstreamer-1.0"
-      "${pkgs.gst_all_1.gst-vaapi}/lib/gstreamer-1.0"
-    ]
-  );
-```
+Rebased onto master because #407821 has been merged.

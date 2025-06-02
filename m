@@ -1,17 +1,19 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.96.1 -> 1.100.0
-Date: Mon, 02 Jun 2025 06:02:52 +0000
-Message-ID: <412850.r2886876072@nixpkgs.nixlore.dev>
-In-Reply-To: <412850@nixpkgs.nixlore.dev>
-References: <412850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: 1.7.1 -> 1.8.0, modernize
+Date: Mon, 02 Jun 2025 06:07:53 +0000
+Message-ID: <412888.r2886886268@nixpkgs.nixlore.dev>
+In-Reply-To: <412888@nixpkgs.nixlore.dev>
+References: <412888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412850#pullrequestreview-2886876072
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412888#pullrequestreview-2886886268
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+This now also seems to work on darwin. Thank you!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

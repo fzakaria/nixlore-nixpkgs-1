@@ -1,48 +1,54 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awesome: enable on darwin
-Date: Mon, 02 Jun 2025 00:35:47 +0000
-Message-ID: <413085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awesome: enable on darwin
+Date: Mon, 02 Jun 2025 00:35:48 +0000
+Message-ID: <413085.patch.4c5458588a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <413085@nixpkgs.nixlore.dev>
+References: <413085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413085/commits/4c5458588a1d0b126e068eb7ad6ad85556db2793
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/awesome/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413085
-base-commit: f9969bf7f6a6ab7e0fadd889ddd9fa6ad8cc5288
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 2e60bcf41e68..75008d4e7af9 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -126,17 +126,22 @@ stdenv.mkDerivation rec {
+     "-DOVERRIDE_VERSION=${version}"
+   ] ++ lib.optional lua.pkgs.isLuaJIT "-DLUA_LIBRARY=${lua}/lib/libluajit-5.1.so";
+ 
++  DYLD_LIBRARY_PATH = lib.optional stdenv.hostPlatform.isDarwin (lib.makeLibraryPath [ cairo ]);
++
+   GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
+   # LUA_CPATH and LUA_PATH are used only for *building*, see the --search flags
+   # below for how awesome finds the libraries it needs at runtime.
+   LUA_CPATH = "${luaEnv}/lib/lua/${lua.luaversion}/?.so";
+   LUA_PATH = "${luaEnv}/share/lua/${lua.luaversion}/?.lua;;";
+ 
++  makeWrapperArgs = lib.optionalString stdenv.hostPlatform.isDarwin "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ cairo ]}";
++
+   postInstall = ''
+     # Don't use wrapProgram or the wrapper will duplicate the --search
+     # arguments every restart
+     mv "$out/bin/awesome" "$out/bin/.awesome-wrapped"
+     makeWrapper "$out/bin/.awesome-wrapped" "$out/bin/awesome" \
++      $makeWrapperArgs \
+       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+       --add-flags '--search ${luaEnv}/lib/lua/${lua.luaversion}' \
+       --add-flags '--search ${luaEnv}/share/lua/${lua.luaversion}' \
+@@ -158,6 +163,6 @@ stdenv.mkDerivation rec {
+       lovek323
+       rasendubi
+     ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }

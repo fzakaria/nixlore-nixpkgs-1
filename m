@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tesla-fleet-api: 1.0.17 -> 1.1.1
-Date: Mon, 02 Jun 2025 13:14:26 +0000
-Message-ID: <413168.merged.1748870066@nixpkgs.nixlore.dev>
-In-Reply-To: <413168@nixpkgs.nixlore.dev>
-References: <413168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode: 0.6.9 -> 0.6.10
+Date: Mon, 02 Jun 2025 13:17:51 +0000
+Message-ID: <413111.r2888373749@nixpkgs.nixlore.dev>
+In-Reply-To: <413111@nixpkgs.nixlore.dev>
+References: <413111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413168
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413111#pullrequestreview-2888373749
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505f3c237cf6879cadcd0b638e815b211566847c.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Mon, 02 Jun 2025 10:52:56 +0000
-Message-ID: <412863.rc2120788132@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 11:03:20 +0000
+Message-ID: <412863.rc2120808518@nixpkgs.nixlore.dev>
 In-Reply-To: <412863.rc2118941503@nixpkgs.nixlore.dev>
 References: <412863@nixpkgs.nixlore.dev> <412863.rc2118941503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2120788132
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#discussion_r2120808518
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-> As a sidenote: I would also recommend adding `versionCheckHook` as a basic sanity check to see that the program actually runs :)
-
-@pluiedev Sorry, missed this on desktop website somehow but saw it on the mobile app.
-
-Is this hook also recommended for `buildPythonApplication` too, or is it a Rust-exclusive feature?
+It's general to all apps that have a command line interface where you can query for its version (say via `-V` or `--version`)

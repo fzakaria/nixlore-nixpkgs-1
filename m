@@ -1,50 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/99] python313Packages.pydash: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:30 +0000
-Message-ID: <413119.patch.8e9fe51ab290@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/99] python313Packages.pyecoforest: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:31 +0000
+Message-ID: <413119.patch.5aad99ca172e@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/8e9fe51ab290f5bfb47ae9bff18a70e937d25574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/5aad99ca172e99737270edf2f6b456a8ff9e451b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydash/default.nix | 7 ++-----
+ pkgs/development/python-modules/pyecoforest/default.nix | 7 ++-----
  1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
-index 356ce206b1de..27f1675ccdf3 100644
---- a/pkgs/development/python-modules/pydash/default.nix
-+++ b/pkgs/development/python-modules/pydash/default.nix
+diff --git a/pkgs/development/python-modules/pyecoforest/default.nix b/pkgs/development/python-modules/pyecoforest/default.nix
+index b0634ee82a1c..46625f351a13 100644
+--- a/pkgs/development/python-modules/pyecoforest/default.nix
++++ b/pkgs/development/python-modules/pyecoforest/default.nix
 @@ -5,6 +5,7 @@
-   invoke,
-   mock,
-   pytest7CheckHook,
+   httpx,
+   poetry-core,
+   pytest-asyncio,
 +  pytest-cov-stub,
+   pytestCheckHook,
    pythonOlder,
-   setuptools,
-   sphinx-rtd-theme,
-@@ -25,11 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-4zNljz0U/iQd2DMC43qkdOY/mwtPlizgLmoaB7BVmxw=";
+   respx,
+@@ -24,17 +25,13 @@ buildPythonPackage rec {
+     hash = "sha256-C8sFq0vsVsq6irWbRd0eq18tfKu0qRRBZHt23CiDTGU=";
    };
  
 -  postPatch = ''
--    sed -i "/--cov/d" pyproject.toml
--    sed -i "/--no-cov/d" pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "--cov=pyecoforest --cov-report=term-missing:skip-covered" ""
 -  '';
 -
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
  
-   dependencies = [ typing-extensions ];
-@@ -38,6 +34,7 @@ buildPythonPackage rec {
-     invoke
-     mock
-     pytest7CheckHook
+   dependencies = [ httpx ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
 +    pytest-cov-stub
-     sphinx-rtd-theme
+     pytestCheckHook
+     respx
    ];
- 

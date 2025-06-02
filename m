@@ -1,81 +1,114 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] nixos/taler: explicitly specify configFile
-Date: Mon, 02 Jun 2025 07:39:04 +0000
-Message-ID: <413157.patch.bd80179c8538@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] nixos/taler: use the same dynamicUser for services
+Date: Mon, 02 Jun 2025 07:39:05 +0000
+Message-ID: <413157.patch.634766ff9230@nixpkgs.nixlore.dev>
 In-Reply-To: <413157@nixpkgs.nixlore.dev>
 References: <413157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413157/commits/bd80179c85389f1edddea5689dac712c7ad30f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413157/commits/634766ff9230f4175bfbccf14329db967220c0c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-else the executables fail to work.
+which makes managing the database much simpler.
 
-(cherry picked from commit 5db5bd097c8602f5362fea980ff1ce63cbd6391e)
+(cherry picked from commit 85b6430face1be77a737813a82478d6485bb596c)
 ---
- nixos/modules/services/finance/taler/exchange.nix | 6 ++++--
- nixos/modules/services/finance/taler/merchant.nix | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ .../modules/services/finance/taler/common.nix |  5 +++--
+ .../services/finance/taler/exchange.nix       | 22 +++----------------
+ .../services/finance/taler/merchant.nix       | 19 +++-------------
+ 3 files changed, 9 insertions(+), 37 deletions(-)
 
+diff --git a/nixos/modules/services/finance/taler/common.nix b/nixos/modules/services/finance/taler/common.nix
+index c6ade43084fd..891562c90ff8 100644
+--- a/nixos/modules/services/finance/taler/common.nix
++++ b/nixos/modules/services/finance/taler/common.nix
+@@ -51,7 +51,7 @@ in
+       (lib.genAttrs (map (n: "taler-${talerComponent}-${n}") services) (name: {
+         serviceConfig = {
+           DynamicUser = true;
+-          User = name;
++          User = dbName;
+           Group = groupName;
+           ExecStart = toString [
+             (lib.getExe' cfg.package name)
+@@ -85,6 +85,7 @@ in
+             Type = "oneshot";
+             DynamicUser = true;
+             User = dbName;
++            Group = groupName;
+             Restart = "on-failure";
+             RestartSec = "5s";
+           };
+@@ -116,7 +117,7 @@ in
+     services.postgresql = {
+       enable = true;
+       ensureDatabases = [ dbName ];
+-      ensureUsers = map (service: { name = "taler-${talerComponent}-${service}"; }) servicesDB ++ [
++      ensureUsers = [
+         {
+           name = dbName;
+           ensureDBOwnership = true;
 diff --git a/nixos/modules/services/finance/taler/exchange.nix b/nixos/modules/services/finance/taler/exchange.nix
-index 16428a43d78d..4a940cddb104 100644
+index 4a940cddb104..2b5861608a09 100644
 --- a/nixos/modules/services/finance/taler/exchange.nix
 +++ b/nixos/modules/services/finance/taler/exchange.nix
-@@ -25,6 +25,8 @@ let
-     "secmod-eddsa"
-     "secmod-rsa"
-   ];
-+
-+  configFile = config.environment.etc."taler/taler.conf".source;
- in
+@@ -133,24 +133,8 @@ in
+       after = [ "taler-exchange-httpd.service" ];
+     };
  
- {
-@@ -140,14 +142,14 @@ in
-           lib.pipe servicesDB [
-             (map (name: ''
-               GRANT SELECT,INSERT,UPDATE${deletePerm name} ON ALL TABLES IN SCHEMA exchange TO "taler-exchange-${name}";
--              GRANT USAGE ON SCHEMA exchange TO "taler-exchange-${name}";
-+              GRANT USAGE ON ALL SEQUENCES IN SCHEMA exchange TO "taler-exchange-${name}";
-             ''))
-             lib.concatStrings
-           ]
-         );
-       in
-       ''
--        ${lib.getExe' cfg.package "taler-exchange-dbinit"}
-+        ${lib.getExe' cfg.package "taler-exchange-dbinit"} -c ${configFile}
-         psql -U taler-exchange-httpd -f ${dbScript}
-       '';
+-    # Taken from https://docs.taler.net/taler-exchange-manual.html#exchange-database-setup
+-    # TODO: Why does aggregator need DELETE?
+-    systemd.services."taler-${talerComponent}-dbinit".script =
+-      let
+-        deletePerm = name: lib.optionalString (name == "aggregator") ",DELETE";
+-        dbScript = pkgs.writers.writeText "taler-exchange-db-permissions.sql" (
+-          lib.pipe servicesDB [
+-            (map (name: ''
+-              GRANT SELECT,INSERT,UPDATE${deletePerm name} ON ALL TABLES IN SCHEMA exchange TO "taler-exchange-${name}";
+-              GRANT USAGE ON ALL SEQUENCES IN SCHEMA exchange TO "taler-exchange-${name}";
+-            ''))
+-            lib.concatStrings
+-          ]
+-        );
+-      in
+-      ''
+-        ${lib.getExe' cfg.package "taler-exchange-dbinit"} -c ${configFile}
+-        psql -U taler-exchange-httpd -f ${dbScript}
+-      '';
++    systemd.services."taler-${talerComponent}-dbinit".script = ''
++      ${lib.getExe' cfg.package "taler-exchange-dbinit"} -c ${configFile}
++    '';
    };
+ }
 diff --git a/nixos/modules/services/finance/taler/merchant.nix b/nixos/modules/services/finance/taler/merchant.nix
-index e5a2f2ce5d10..1426882ac050 100644
+index 1426882ac050..a541ba2d5b25 100644
 --- a/nixos/modules/services/finance/taler/merchant.nix
 +++ b/nixos/modules/services/finance/taler/merchant.nix
-@@ -19,6 +19,8 @@ let
-     "depositcheck"
-     "exchange"
-   ];
-+
-+  configFile = config.environment.etc."taler/taler.conf".source;
- in
- {
-   imports = [
-@@ -95,13 +97,13 @@ in
-           lib.concatStrings (
-             map (name: ''
-               GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA merchant TO "taler-merchant-${name}";
--              GRANT USAGE ON SCHEMA merchant TO "taler-merchant-${name}";
-+              GRANT USAGE ON ALL SEQUENCES IN SCHEMA merchant TO "taler-merchant-${name}";
-             '') servicesDB
-           )
-         );
-       in
-       ''
--        ${lib.getExe' cfg.package "taler-merchant-dbinit"}
-+        ${lib.getExe' cfg.package "taler-merchant-dbinit"} -c ${configFile}
-         psql -U taler-${talerComponent}-httpd -f ${dbScript}
-       '';
+@@ -90,21 +90,8 @@ in
+       path = [ cfg.package ];
+     };
+ 
+-    systemd.services."taler-${talerComponent}-dbinit".script =
+-      let
+-        # NOTE: not documented, but is necessary
+-        dbScript = pkgs.writers.writeText "taler-merchant-db-permissions.sql" (
+-          lib.concatStrings (
+-            map (name: ''
+-              GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA merchant TO "taler-merchant-${name}";
+-              GRANT USAGE ON ALL SEQUENCES IN SCHEMA merchant TO "taler-merchant-${name}";
+-            '') servicesDB
+-          )
+-        );
+-      in
+-      ''
+-        ${lib.getExe' cfg.package "taler-merchant-dbinit"} -c ${configFile}
+-        psql -U taler-${talerComponent}-httpd -f ${dbScript}
+-      '';
++    systemd.services."taler-${talerComponent}-dbinit".script = ''
++      ${lib.getExe' cfg.package "taler-merchant-dbinit"} -c ${configFile}
++    '';
    };
+ }

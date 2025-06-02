@@ -1,38 +1,82 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "csarn" <csarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
-Date: Mon, 02 Jun 2025 21:42:13 +0000
-Message-ID: <413294.r2889889847@nixpkgs.nixlore.dev>
-In-Reply-To: <413294@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev>
+Subject: netbootxyz-efi: installs x86_64 image even on aarch64
+Date: Mon, 02 Jun 2025 21:42:28 +0000
+Message-ID: <413382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#pullrequestreview-2889889847
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413382
+X-GitHub-Login: csarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Good changes! Indeed this fixes armv7 build, nice work!
+- Stable (25.05)
 
-If you really want to, you could add update script and package config tester. Those are *nits*, imo they are not required for this update to be in a good spot. I might go back and add them myself. If there is no documentation about how to do something, then chances are whatever you do is fine, if not obviously outrageous. People nit-picking whitespace changes is just bad style, and unnecessarily frustrating for new-ish contributors that don't yet know which feedback to ignore...
+### Describe the bug
 
-One thing that i would appreciate: There seems to no longer be a need to keep the `hardeningDisable`, so that one should probably be dropped. Everything else is looking quite good!
-```diff
-diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
-index 25f53a18584c..cf09a229a9fb 100644
---- a/pkgs/by-name/lt/lttng-ust/package.nix
-+++ b/pkgs/by-name/lt/lttng-ust/package.nix
-@@ -46,8 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs .
-   '';
- 
--  hardeningDisable = [ "trivialautovarinit" ];
--
-   configureFlags = [ "--disable-examples" ];
- 
-   propagatedBuildInputs = [ liburcu ];
+The package claims compatibility with both x86_64 and aarch64, but does not distinguish between the two architectures, always downloading the exact same file.
+netboot.xyz actually offers aarch64 efi images. I had expected to get the correct file.
+
+This breaks the option `boot.loader.systemd-boot.netbootxyz.enable=true`, which adds the downloaded efi image to the boot menu. 
+
+### Steps to reproduce
+
+- set `boot.loader.systemd-boot.netbootxyz.enable=true` on an aarch64 platform 
+- reboot
+- select the "netboot.xyz" boot menu entry
+- system won't start due to incompatible image
+
+### Expected behaviour
+
+the aarch64 version of the netboot.xyz efi image is downloaded and can be booted from the boot menu
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
 ```
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.31, NixOS, 25.05 (Warbler), 25.05.802985.a59eb7800787`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/im2ksnmi4gf7s145gngmgxwsymfl322w-nixos-25.05/nixos`
+
+### Notify maintainers
+
+@pinpox 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413382

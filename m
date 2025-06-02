@@ -1,48 +1,93 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
-Date: Mon, 02 Jun 2025 12:29:07 +0000
-Message-ID: <413216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openal-soft: 1.24.2 -> 1.24.3, modernize
+Date: Mon, 02 Jun 2025 12:29:08 +0000
+Message-ID: <413216.patch.edb66477bd66@nixpkgs.nixlore.dev>
+In-Reply-To: <413216@nixpkgs.nixlore.dev>
+References: <413216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216/commits/edb66477bd66dd4717900d600b4cad9295eec68b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible replacement / extension for https://github.com/NixOS/nixpkgs/pull/398932 ?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openalSoft/package.nix | 42 +++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413216
-base-commit: 9883ef53d2aa9e6c632afdd04dbeaf143d5b6972
+diff --git a/pkgs/by-name/op/openalSoft/package.nix b/pkgs/by-name/op/openalSoft/package.nix
+index c51300ebfb79..44fab06084ac 100644
+--- a/pkgs/by-name/op/openalSoft/package.nix
++++ b/pkgs/by-name/op/openalSoft/package.nix
+@@ -14,17 +14,18 @@
+   pulseSupport ? !stdenv.hostPlatform.isDarwin,
+   libpulseaudio,
+   nix-update-script,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "openal-soft";
+-  version = "1.24.2";
++  version = "1.24.3";
+ 
+   src = fetchFromGitHub {
+     owner = "kcat";
+     repo = "openal-soft";
+-    rev = version;
+-    sha256 = "sha256-ECrIkxMACPsWehtJWwTmoYj6hGcsdxwVuTiQywG36Y8=";
++    tag = finalAttrs.version;
++    hash = "sha256-VQa3FD9NyvDv/+VbU+5lmV0LteiioJHpRkr1lnCn1g4=";
+   };
+ 
+   strictDeps = true;
+@@ -45,28 +46,33 @@ stdenv.mkDerivation rec {
+     [
+       # Automatically links dependencies without having to rely on dlopen, thus
+       # removes the need for NIX_LDFLAGS.
+-      "-DALSOFT_DLOPEN=OFF"
+-
++      (lib.cmakeBool "ALSOFT_DLOPEN" false)
+       # allow oal-soft to find its own data files (e.g. HRTF profiles)
+-      "-DALSOFT_SEARCH_INSTALL_DATADIR=1"
++      (lib.cmakeBool "ALSOFT_SEARCH_INSTALL_DATADIR" true)
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       # https://github.com/NixOS/nixpkgs/issues/183774
+-      "-DALSOFT_BACKEND_OSS=OFF"
++      (lib.cmakeBool "ALSOFT_BACKEND_OSS" false)
+     ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "^(\\d+\\.\\d+\\.\\d+)$"
+-    ];
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^(\\d+\\.\\d+\\.\\d+)$"
++      ];
++    };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "OpenAL alternative";
+     homepage = "https://openal-soft.org/";
+-    license = licenses.lgpl2;
+-    maintainers = with maintainers; [ ftrvxmtrx ];
+-    platforms = platforms.unix;
++    changelog = "https://github.com/kcat/openal-soft/blob/master/ChangeLog";
++    license = lib.licenses.lgpl2;
++    pkgConfigModules = [ "openal" ];
++    maintainers = with lib.maintainers; [ ftrvxmtrx ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})

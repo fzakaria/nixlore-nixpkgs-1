@@ -1,40 +1,49 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon updates 2025-06-02
-Date: Mon, 02 Jun 2025 15:57:44 +0000
-Message-ID: <413274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.switchboard-plug-onlineaccounts: 8.0.1 -> 8.0.2
+Date: Mon, 02 Jun 2025 15:57:45 +0000
+Message-ID: <413274.patch.a5594bd8d299@nixpkgs.nixlore.dev>
+In-Reply-To: <413274@nixpkgs.nixlore.dev>
+References: <413274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413274/commits/a5594bd8d299691fd7e7bbb08bd5746952ef271e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/switchboard-plug-onlineaccounts/compare/8.0.1...8.0.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413274
-base-commit: 200cca18f12b2aaa1ec4280afb57b502fb61a1ef
+ .../apps/switchboard-plugs/onlineaccounts/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+index a59ed798df55..4f7f9006acc5 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-onlineaccounts";
+-  version = "8.0.1";
++  version = "8.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = pname;
++    repo = "settings-onlineaccounts";
+     rev = version;
+-    sha256 = "sha256-E4UAhrs+YQ47VEHMFY8PbSFvBqhqrTf4aPezeqEjdLo=";
++    sha256 = "sha256-0dt4E2g1nX78s2WK2HO6P/fKjXcsR61KJSpulgsZHPI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Switchboard Online Accounts Plug";
+-    homepage = "https://github.com/elementary/switchboard-plug-onlineaccounts";
++    homepage = "https://github.com/elementary/settings-onlineaccounts";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     teams = [ teams.pantheon ];

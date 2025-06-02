@@ -1,192 +1,84 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] copier: convert to python package instead of application
-Date: Mon, 02 Jun 2025 17:43:14 +0000
-Message-ID: <413305.patch.f7a923cc165a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.corallium: init at 0.3.3
+Date: Mon, 02 Jun 2025 17:43:15 +0000
+Message-ID: <413305.patch.cf8b634d9ea1@nixpkgs.nixlore.dev>
 In-Reply-To: <413305@nixpkgs.nixlore.dev>
 References: <413305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413305/commits/f7a923cc165a728e877d17a40d90998b9e53bca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413305/commits/cf8b634d9ea1ba03943d71b4fb6578b921e77d11
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d85f21672d87dc5a323d88475c59a567a92cf081)
+(cherry picked from commit c0b695e2551777f09253207afffeee52f4f24fc0)
 ---
- pkgs/by-name/co/copier/package.nix            | 62 +-------------
- .../python-modules/copier/default.nix         | 82 +++++++++++++++++++
+ .../python-modules/corallium/default.nix      | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 86 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/development/python-modules/copier/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/corallium/default.nix
 
-diff --git a/pkgs/by-name/co/copier/package.nix b/pkgs/by-name/co/copier/package.nix
-index 80e24c2f99b1..2c63d67dcb76 100644
---- a/pkgs/by-name/co/copier/package.nix
-+++ b/pkgs/by-name/co/copier/package.nix
-@@ -1,62 +1,4 @@
- {
--  lib,
--  git,
--  python3,
--  fetchFromGitHub,
-+  python3Packages,
- }:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "copier";
--  version = "9.6.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "copier-org";
--    repo = "copier";
--    tag = "v${version}";
--    # Conflict on APFS on darwin
--    postFetch = ''
--      rm $out/tests/demo/doc/ma*ana.txt
--    '';
--    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
--  };
--
--  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
--
--  build-system = with python3.pkgs; [
--    poetry-core
--    poetry-dynamic-versioning
--  ];
--
--  dependencies = with python3.pkgs; [
--    colorama
--    decorator
--    dunamai
--    funcy
--    iteration-utilities
--    jinja2
--    jinja2-ansible-filters
--    mkdocs-material
--    mkdocs-mermaid2-plugin
--    mkdocstrings
--    packaging
--    pathspec
--    plumbum
--    pydantic
--    pygments
--    pyyaml
--    pyyaml-include
--    questionary
--  ];
--
--  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
--
--  meta = {
--    description = "Library and command-line utility for rendering projects templates";
--    homepage = "https://copier.readthedocs.io";
--    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ greg ];
--    mainProgram = "copier";
--  };
--}
-+python3Packages.toPythonApplication python3Packages.copier
-diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+diff --git a/pkgs/development/python-modules/corallium/default.nix b/pkgs/development/python-modules/corallium/default.nix
 new file mode 100644
-index 000000000000..5a6bc6244477
+index 000000000000..ca85cdde1f6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/copier/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/corallium/default.nix
+@@ -0,0 +1,44 @@
 +{
++  beartype,
 +  buildPythonPackage,
-+  colorama,
-+  decorator,
-+  dunamai,
 +  fetchFromGitHub,
-+  funcy,
-+  git,
-+  iteration-utilities,
-+  jinja2,
-+  jinja2-ansible-filters,
 +  lib,
-+  mkdocs-material,
-+  mkdocs-mermaid2-plugin,
-+  mkdocstrings,
-+  packaging,
-+  pathspec,
-+  plumbum,
 +  poetry-core,
-+  poetry-dynamic-versioning,
 +  pydantic,
-+  pygments,
-+  pyyaml,
-+  pyyaml-include,
-+  questionary,
++  python,
++  rich,
++  tomli,
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "copier";
-+  version = "9.6.0";
-+  pyproject = true;
++  pname = "corallium";
++  version = "0.3.3";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "copier-org";
-+    repo = "copier";
-+    tag = "v${version}";
-+    # Conflict on APFS on darwin
-+    postFetch = ''
-+      rm $out/tests/demo/doc/ma*ana.txt
-+    '';
-+    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
++    owner = "KyleKing";
++    repo = pname;
++    rev = version;
++    hash = "sha256-fZzm3o8EwegNG+sYn8lbPz60NMyA/OzGFUf/J/lbGbI=";
 +  };
-+
-+  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
 +
 +  build-system = [
 +    poetry-core
-+    poetry-dynamic-versioning
 +  ];
 +
-+  dependencies = [
-+    colorama
-+    decorator
-+    dunamai
-+    funcy
-+    iteration-utilities
-+    jinja2
-+    jinja2-ansible-filters
-+    mkdocs-material
-+    mkdocs-mermaid2-plugin
-+    mkdocstrings
-+    packaging
-+    pathspec
-+    plumbum
-+    pydantic
-+    pygments
-+    pyyaml
-+    pyyaml-include
-+    questionary
-+  ];
++  dependencies =
++    [
++      beartype
++      pydantic
++      rich
++    ]
++    ++ lib.optionals (python.pythonOlder "3.11") [
++      tomli
++    ];
 +
-+  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
-+
-+  meta = {
-+    description = "Library and command-line utility for rendering projects templates";
-+    homepage = "https://copier.readthedocs.io";
-+    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ greg ];
-+    mainProgram = "copier";
++  meta = with lib; {
++    description = "Shared functionality for calcipy-ecosystem";
++    homepage = "https://corallium.kyleking.me";
++    license = licenses.mit;
++    maintainers = with maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e78c2ec7366d..1f183e538345 100644
+index 1f183e538345..e88908e2eebd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2859,6 +2859,8 @@ self: super: with self; {
- 
-   coordinates = callPackage ../development/python-modules/coordinates { };
- 
-+  copier = callPackage ../development/python-modules/copier { };
-+
-   copykitten = callPackage ../development/python-modules/copykitten { };
+@@ -2865,6 +2865,8 @@ self: super: with self; {
  
    coqpit = callPackage ../development/python-modules/coqpit { };
+ 
++  corallium = callPackage ../development/python-modules/corallium { };
++
+   coreapi = callPackage ../development/python-modules/coreapi { };
+ 
+   coredis = callPackage ../development/python-modules/coredis { };

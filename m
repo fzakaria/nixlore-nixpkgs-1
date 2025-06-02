@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Mon, 02 Jun 2025 19:10:46 +0000
-Message-ID: <379731.rc2121955919@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 19:33:31 +0000
+Message-ID: <379731.rc2121996963@nixpkgs.nixlore.dev>
 In-Reply-To: <379731.rc2121928178@nixpkgs.nixlore.dev>
 References: <379731@nixpkgs.nixlore.dev> <379731.rc2121928178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121955919
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r2121996963
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.packages = [ cfg.package ];
 
-Right. but I wonder how it started "automatically" for you, where literally every other package providing systemd service on Nixpkgs does not autostart without it.
+I'm unsure. Maybe it was because I already enabled it before? But even when disabling it it still semeed to work properly. 
+
+I made another person test it, and it did not seem to autostart for them. I know that NixOS' systemd support can be pretty iffy at times, so that might be the reason, although im unsure.
+
+Did the suggestion you sent work for you? It seemed to be set in the service but perhaps it does not actually read the service file itself in the implementation, hence why we have to set it explicitely in nix code. Regardless if it works, we'll just include it.

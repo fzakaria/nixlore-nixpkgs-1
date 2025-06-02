@@ -1,23 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtheora: fix ARM build
-Date: Mon, 02 Jun 2025 19:40:27 +0000
-Message-ID: <413319.rc2122008559@nixpkgs.nixlore.dev>
-In-Reply-To: <413319.patch.8ae7fe9fd3fd@nixpkgs.nixlore.dev>
-References: <413319@nixpkgs.nixlore.dev> <413319.patch.8ae7fe9fd3fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sse-starlette: 2.3.5 -> 2.3.6
+Date: Mon, 02 Jun 2025 19:40:50 +0000
+Message-ID: <413314.r2889712622@nixpkgs.nixlore.dev>
+In-Reply-To: <413314@nixpkgs.nixlore.dev>
+References: <413314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413319#discussion_r2122008559
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413314#pullrequestreview-2889712622
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtheora/package.nix b/pkgs/by-name/li/libtheora/package.nix
-> @@ -53,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> -    changelog = "https://gitlab.xiph.org/xiph/theora/-/releases/v${finalAttrs.version}";
-> +    changelog = "https://gitlab.xiph.org/xiph/theora/-/releases/${finalAttrs.src.tag}";
+Approved.
 
-Nit: `src` may be overridden and its `tag` property won't be present, which will make this error out. `version` is much more consistent
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

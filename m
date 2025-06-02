@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
-Date: Mon, 02 Jun 2025 21:36:25 +0000
-Message-ID: <413294.c2932594596@nixpkgs.nixlore.dev>
-In-Reply-To: <413294@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.23-unstable-2025-05-30 -> 0.0.23-unstable-2025-06-02
+Date: Mon, 02 Jun 2025 21:37:12 +0000
+Message-ID: <413242.r2890006934@nixpkgs.nixlore.dev>
+In-Reply-To: <413242@nixpkgs.nixlore.dev>
+References: <413242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#issuecomment-2932594596
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413242#pullrequestreview-2890006934
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nothing personal, but contributing to nixpkgs can be a rather frustrating experience I must say: on one PR I have neatly separated commits and get told to squash by a committer, and here I have to split off trivial changes instead...
+Approved.
 
-Sorry about that.
+Also verified that `cargoHash` didn't change
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

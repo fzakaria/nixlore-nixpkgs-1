@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] workflows: fix running pull_request_event
-Date: Mon, 02 Jun 2025 19:04:18 +0000
-Message-ID: <413323.merged.1748891058@nixpkgs.nixlore.dev>
-In-Reply-To: <413323@nixpkgs.nixlore.dev>
-References: <413323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] workflows: fix running pull_request_event
+Date: Mon, 02 Jun 2025 19:04:26 +0000
+Message-ID: <413322.merged.1748891066@nixpkgs.nixlore.dev>
+In-Reply-To: <413322@nixpkgs.nixlore.dev>
+References: <413322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413322
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e465a3eee49f568cd099fc910447f6103c294631.
+Merged into release-24.11 as 3241213e2f337d94e86d34b91ce807bcd1e4587f.

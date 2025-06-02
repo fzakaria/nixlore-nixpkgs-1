@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.3.0 to 31.4.0
-Date: Mon, 02 Jun 2025 18:34:59 +0000
-Message-ID: <413218.c2931979661@nixpkgs.nixlore.dev>
-In-Reply-To: <413218@nixpkgs.nixlore.dev>
-References: <413218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openal-soft: 1.24.2 -> 1.24.3, modernize
+Date: Mon, 02 Jun 2025 18:35:09 +0000
+Message-ID: <413216.c2931980043@nixpkgs.nixlore.dev>
+In-Reply-To: <413216@nixpkgs.nixlore.dev>
+References: <413216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413218#issuecomment-2931979661
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413216#issuecomment-2931980043
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All check failures are due to `Inputs 'owner' and 'repositories' are not set. Creating token for this repository (NixOS/nixpkgs).` in the `actions/create-github-app-token` step.
+```
+$ nix-build -A pkgsCross.armv7l-hf-multiplatform.openalSoft
+/nix/store/0c4cwk05zab15gj046sp6bzfwmav1knr-openal-soft-armv7l-unknown-linux-gnueabihf-1.24.3
+$ nix path-info -r ./result | grep -v armv7l
+/nix/store/4fh3zq8z9v4mmvrnvdz3h42rsch5al7s-publicsuffix-list-0-unstable-2025-03-12
+```
 
-Hopefully be fixed by #413320.
+ with https://github.com/NixOS/nixpkgs/pull/413319 .

@@ -1,44 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/nixpkgs-vet: fix random errors
-Date: Mon, 02 Jun 2025 19:50:11 +0000
-Message-ID: <413350.patch.b87b33e73f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <413350@nixpkgs.nixlore.dev>
-References: <413350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyyaml-ft: fix pname
+Date: Mon, 02 Jun 2025 19:50:15 +0000
+Message-ID: <413344.merged.1748893815@nixpkgs.nixlore.dev>
+In-Reply-To: <413344@nixpkgs.nixlore.dev>
+References: <413344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413350/commits/b87b33e73f4fa591f359f0994786c0605fee693a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413344
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every now and then, the nixpkgs-vet CI job currently fails with one of:
-
-  error: creating symlink
-'/build/.local/share/nix/root/nix/var/nix/gcroots/profiles' ->
-'/build/.local/share/nix/root/nix/var/nix/profiles': File exists
-
-  error: SQLite database
-'/build/.local/share/nix/root/nix/var/nix/db/db.sqlite' is busy
-
-It's hard to reproduce for me, so just taking a guess with the required
-changes.
-
-(cherry picked from commit 3dd14d8a5176e7a790e6eeeab7bfebd49c4b8eab)
----
- ci/nixpkgs-vet.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/ci/nixpkgs-vet.nix b/ci/nixpkgs-vet.nix
-index 1ceec363c347..ccc5ba289dcf 100644
---- a/ci/nixpkgs-vet.nix
-+++ b/ci/nixpkgs-vet.nix
-@@ -25,6 +25,8 @@ runCommand "nixpkgs-vet"
-     env.NIXPKGS_VET_NIX_PACKAGE = nix;
-   }
-   ''
-+    export NIX_STATE_DIR=$(mktemp -d)
-+
-     nixpkgs-vet --base ${filtered base} ${filtered head}
- 
-     touch $out
+Merged into master as 3545ba9b3480d5352984c27b263f83d904de7dbe.

@@ -1,50 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/99] python313Packages.pythonfinder: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:40 +0000
-Message-ID: <413119.patch.2bac8c379065@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/99] python313Packages.python-lsp-jsonrpc: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:41 +0000
+Message-ID: <413119.patch.2d3bdb2f484f@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/2bac8c379065f8579bb9dcb5d60bc5951f567583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/2d3bdb2f484f21d0ba75386c5d46f1cf183d6033
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pythonfinder/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/python-lsp-jsonrpc/default.nix     | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonfinder/default.nix b/pkgs/development/python-modules/pythonfinder/default.nix
-index cb36ba8f2dba..f8883feef364 100644
---- a/pkgs/development/python-modules/pythonfinder/default.nix
-+++ b/pkgs/development/python-modules/pythonfinder/default.nix
-@@ -5,6 +5,7 @@
-   click,
+diff --git a/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix b/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
+index cbca9a65a80d..b215e67e9cdb 100644
+--- a/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
++++ b/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
    fetchFromGitHub,
-   packaging,
-+  pytest-cov-stub,
-   pytest-timeout,
    pytestCheckHook,
++  pytest-cov-stub,
    pythonOlder,
-@@ -25,11 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-CbaKXD7Sde8euRqvc/IHoXoSMF+dNd7vT9LkLWq4/IU=";
+   setuptools,
+   setuptools-scm,
+@@ -23,11 +24,6 @@ buildPythonPackage rec {
+     hash = "sha256-5WN/31e6WCgXVzevMuQbNjyo/2jjWDF+m48nrLKS+64=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace " --cov" ""
+-      --replace "--cov-report html --cov-report term --junitxml=pytest.xml --cov pylsp_jsonrpc --cov test" ""
 -  '';
 -
-   nativeBuildInputs = [ setuptools ];
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+@@ -35,7 +31,10 @@ buildPythonPackage rec {
  
-   propagatedBuildInputs = [ packaging ] ++ lib.optionals (pythonOlder "3.8") [ cached-property ];
-@@ -39,6 +35,7 @@ buildPythonPackage rec {
-   };
+   propagatedBuildInputs = [ ujson ];
  
-   nativeCheckInputs = [
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +    pytest-cov-stub
-     pytest-timeout
-     pytestCheckHook
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++  ];
+ 
+   pythonImportsCheck = [ "pylsp_jsonrpc" ];
+ 

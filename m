@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "sylfn" <sylfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/top-level/all-packages.nix: add cc & ccChooser
-Date: Mon, 02 Jun 2025 13:39:01 +0000
-Message-ID: <409851.rc2121187080@nixpkgs.nixlore.dev>
-In-Reply-To: <409851.rc2118821145@nixpkgs.nixlore.dev>
-References: <409851@nixpkgs.nixlore.dev> <409851.rc2118821145@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell: Screencasts are recorded in VP8, not in H.264 because of missing GStreamer plugins
+Date: Mon, 02 Jun 2025 15:03:57 +0000
+Message-ID: <409755.c2931162523@nixpkgs.nixlore.dev>
+In-Reply-To: <409755@nixpkgs.nixlore.dev>
+References: <409755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409851#discussion_r2121187080
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409755#issuecomment-2931162523
+X-GitHub-Login: sylfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8227,6 +8227,43 @@ with pkgs;
-> [...]
-> +      pkgs.zig.cc or fallback
-> +    else if useLLVM then
-> +      pkgs.llvmPackages.clang or fallback
-> +    else
-> +      # NOTE: we shouldn't imply GCC, ideally we should either fallback, null, or error.
-> +      pkgs.gcc or fallback;
-> +
-> +  # The C compiler to use
-
-I've updated the comment.
+Huh, I can't reproduce my solution now in 25.05, and 25.05 nix-shell with 24.11 nixpkgs doesn't allow me to launch nested gnome-shell correctly

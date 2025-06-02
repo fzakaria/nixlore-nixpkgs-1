@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skalibs: fix cross
-Date: Mon, 02 Jun 2025 11:18:52 +0000
-Message-ID: <412865.merged.1748863132@nixpkgs.nixlore.dev>
-In-Reply-To: <412865@nixpkgs.nixlore.dev>
-References: <412865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.4.0 -> 3.4.2
+Date: Mon, 02 Jun 2025 11:19:02 +0000
+Message-ID: <412686.c2930119588@nixpkgs.nixlore.dev>
+In-Reply-To: <412686@nixpkgs.nixlore.dev>
+References: <412686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412865
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412686#issuecomment-2930119588
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3230c6105bd00b475c274261b756e7f9cc538521.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412686`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pmbootstrap
+- pmbootstrap.dist

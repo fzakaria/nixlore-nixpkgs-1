@@ -1,33 +1,33 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librechat: init module
-Date: Mon, 02 Jun 2025 11:16:22 +0000
-Message-ID: <412668.rc2120830912@nixpkgs.nixlore.dev>
-In-Reply-To: <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
-References: <412668@nixpkgs.nixlore.dev> <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xdis: 6.1.3 -> 6.1.4
+Date: Mon, 02 Jun 2025 11:16:31 +0000
+Message-ID: <412959.c2930108168@nixpkgs.nixlore.dev>
+In-Reply-To: <412959@nixpkgs.nixlore.dev>
+References: <412959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412668#discussion_r2120830912
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412959#issuecomment-2930108168
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +  transformCredential = n: v: "${n}_FILE:${v}";
-> +  getLoadCredentialList = lib.mapAttrsToList transformCredential cfg.credentials;
-> +in
-> +{
-> +  options.services.librechat = {
-> +    enable = lib.mkEnableOption "Whether to enable the LibreChat server.";
-> +    package = lib.mkPackageOption pkgs "librechat" { };
-> +    openFirewall = lib.mkEnableOption "Whether to open the port in the firewall.";
+## `nixpkgs-review` result
 
-If a description would sound odd when prefixed with "Whether to enable...", you could also do this
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    openFirewall = lib.mkEnableOption null // {
-      description = "Whether to open the port in the firewall.";
-    };
-```
+Command: `nixpkgs-review pr 412959`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.uncompyle6
+- python312Packages.uncompyle6.dist
+- python312Packages.xdis
+- python312Packages.xdis.dist
+- python313Packages.uncompyle6
+- python313Packages.uncompyle6.dist
+- python313Packages.xdis
+- python313Packages.xdis.dist

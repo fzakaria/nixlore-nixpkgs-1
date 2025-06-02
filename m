@@ -1,47 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/99] python313Packages.jsonschema-spec: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:03:04 +0000
-Message-ID: <413119.patch.63cd92dfd8df@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/99] python313Packages.kasa-crypt: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:03:05 +0000
+Message-ID: <413119.patch.afbf5db5d534@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/63cd92dfd8df6390d7a46425f85f3880249864e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/afbf5db5d5342f5b7395c91796e362683bbfbebe
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonschema-spec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/kasa-crypt/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema-spec/default.nix b/pkgs/development/python-modules/jsonschema-spec/default.nix
-index eb6bb1030e62..1358e9282ed2 100644
---- a/pkgs/development/python-modules/jsonschema-spec/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-spec/default.nix
-@@ -15,6 +15,7 @@
- 
-   # tests
+diff --git a/pkgs/development/python-modules/kasa-crypt/default.nix b/pkgs/development/python-modules/kasa-crypt/default.nix
+index a35f628a3cef..3aac26418377 100644
+--- a/pkgs/development/python-modules/kasa-crypt/default.nix
++++ b/pkgs/development/python-modules/kasa-crypt/default.nix
+@@ -5,6 +5,7 @@
+   cython,
+   poetry-core,
    pytestCheckHook,
 +  pytest-cov-stub,
-   responses,
+   setuptools,
+   pythonOlder,
  }:
- 
-@@ -33,8 +34,6 @@ buildPythonPackage rec {
+@@ -23,18 +24,16 @@ buildPythonPackage rec {
+     hash = "sha256-PQycv0JHXKIEzuKVnXoyuU/BfKG19r3eDE4rYDiYYaY=";
    };
  
-   postPatch = ''
--    sed -i "/^--cov/d" pyproject.toml
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail " --cov=kasa_crypt --cov-report=term-missing:skip-covered" ""
+-  '';
 -
-     substituteInPlace pyproject.toml \
-       --replace 'referencing = ">=0.28.0,<0.30.0"' 'referencing = ">=0.28.0"'
-   '';
-@@ -54,6 +53,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-cov-stub
-     responses
+   build-system = [
+     cython
+     poetry-core
+     setuptools
    ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
+ 
+   pythonImportsCheck = [ "kasa_crypt" ];
  

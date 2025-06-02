@@ -1,21 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove `with lib` usage affecting changelog version
-Date: Mon, 02 Jun 2025 06:31:57 +0000
-Message-ID: <412535.c2929023884@nixpkgs.nixlore.dev>
-In-Reply-To: <412535@nixpkgs.nixlore.dev>
-References: <412535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monero: add an option to use ip ban-list
+Date: Mon, 02 Jun 2025 07:17:36 +0000
+Message-ID: <412522.merged.1748848656@nixpkgs.nixlore.dev>
+In-Reply-To: <412522@nixpkgs.nixlore.dev>
+References: <412522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412535#issuecomment-2929023884
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412522
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The most important here is to make it fully reproducible through the script. You could potentially split the changeset in different scoped commits, I don't have a strong opinion on this.
-
-Hi,
-Yep is fully reproducible actually have separated patch in other PR.
-Now is more easy to review.
-
-Best Regards
+Merged into master as 0e0842c9785f416d7be51db51d6d08f9287f9a19.

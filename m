@@ -1,55 +1,54 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytdl-sub: 2025.05.23 -> 2025.06.01.post1, fix updateScript
-Date: Mon, 02 Jun 2025 23:09:00 +0000
-Message-ID: <413411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ytdl-sub: fix updateScript
+Date: Mon, 02 Jun 2025 23:09:01 +0000
+Message-ID: <413411.patch.ec0f23158776@nixpkgs.nixlore.dev>
+In-Reply-To: <413411@nixpkgs.nixlore.dev>
+References: <413411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413411/commits/ec0f23158776b89b6a3985c8c4cd6338d8f6b670
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.05.31
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.05.31.post1
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.05.31.post2
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.05.31.post3
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.06.01
-https://github.com/jmbannon/ytdl-sub/releases/tag/2025.06.01.post1
-
-nix-update doesn't seem to always choose the correct version if the latest release is a "post" release. Instead of relying on nix-update we just fetch the latest version directly from the GitHub API and use that with nix-update --version.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
+ pkgs/by-name/yt/ytdl-sub/update.sh   | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/by-name/yt/ytdl-sub/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413411
-base-commit: 0bca7e595854a2742dc65f9e518ccaad9219a97b
+diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
+index ab07b43ded8f..563e872fcd8a 100644
+--- a/pkgs/by-name/yt/ytdl-sub/package.nix
++++ b/pkgs/by-name/yt/ytdl-sub/package.nix
+@@ -4,8 +4,8 @@
+   ffmpeg,
+   lib,
+   versionCheckHook,
+-  nix-update-script,
+ }:
++
+ python3Packages.buildPythonApplication rec {
+   pname = "ytdl-sub";
+   version = "2025.05.23";
+@@ -45,7 +45,7 @@ python3Packages.buildPythonApplication rec {
+   nativeCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     homepage = "https://github.com/jmbannon/ytdl-sub";
+diff --git a/pkgs/by-name/yt/ytdl-sub/update.sh b/pkgs/by-name/yt/ytdl-sub/update.sh
+new file mode 100755
+index 000000000000..dde9badd3023
+--- /dev/null
++++ b/pkgs/by-name/yt/ytdl-sub/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-update
++
++version=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sfL "https://api.github.com/repos/jmbannon/ytdl-sub/releases/latest" | jq -r .tag_name)
++nix-update --version="$version" ytdl-sub

@@ -1,37 +1,86 @@
-From: "SirStone" <SirStone@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea: translation is missing for task "sync_repo_licenses"
-Date: Mon, 02 Jun 2025 13:47:15 +0000
-Message-ID: <413172.c2930823745@nixpkgs.nixlore.dev>
-In-Reply-To: <413172@nixpkgs.nixlore.dev>
-References: <413172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 13:47:20 +0000
+Message-ID: <413207.c2930824053@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413172#issuecomment-2930823745
-X-GitHub-Login: SirStone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930824053
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my locale
-```
-$ locale -a
-C
-C.utf8
-en_US.utf8
-POSIX
-```
+I just managed to build it with the needed patch, but now the binary doesn't want to run anymore... I get `error: Could not find standalone binary section.`
 
-this is grepping the INIs locales on my machine
+The config looks like this:
+```nix
+{
+  lib,
+  stdenvNoCC,
+  fetchurl,
+  autoPatchelfHook,
 
-``` 
-$ cat /var/lib/gitea/conf/locale/* |grep sync_repo_licenses
-dashboard.sync_repo_licenses=Synchronizovat licence repozitáře
-dashboard.sync_repo_licenses = Sync repo licenses
-dashboard.sync_repo_licenses=Synchroniser les licences du dépôt
-dashboard.sync_repo_licenses=Sioncronaigh ceadúnais repo
-dashboard.sync_repo_licenses=リポジトリライセンスの同期
-dashboard.sync_repo_licenses=Sincronizar licenças do repositório
-dashboard.sync_repo_licenses=重新仓库许可证探测
+  libgcc,
+}:
+let
+  os-arch-options = {
+    aarch64-darwin = {
+      name = "unibear-darwin_aarch64-apple-darwin";
+      hash = "sha256-kYfL+ou4SlZChiaNZOscSzGZSIdiZpJ3QnGBPgtpJ5U=";
+    };
+    aarch64-linux = {
+      name = "unibear-linux_aarch64-unknown-linux-gnu";
+      hash = "sha256-BYu4wvv80yThc9O3pUMCAGJQkaVzlVbgIvIXUf6hhro=";
+    };
+    x86_64-darwin = {
+      name = "unibear-darwin_x86_64-apple-darwin";
+      hash = "sha256-u7wDsHiFyRyQiIr05hMmtbEABzRuJsLFLPZdY1SKmG4=";
+    };
+    x86_64-linux = {
+      name = "unibear-linux_x86_64-unknown-linux-gnu";
+      hash = "sha256-4ahYZvdrRBIeI9+xV6SL+03JQALiq83hGmq5ZEZnIPA=";
+    };
+  };
+  name-hash =
+    os-arch-options."${stdenvNoCC.hostPlatform.system}"
+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+in
+stdenvNoCC.mkDerivation (finalAttrs: {
+  pname = "unibear";
+  version = "0.4.2";
+
+  src = fetchurl {
+    url = "https://github.com/kamilmac/unibear/releases/download/v${finalAttrs.version}/${name-hash.name}";
+    inherit (name-hash) hash;
+  };
+
+  dontUnpack = true;
+
+  nativeBuildInputs = [ autoPatchelfHook ];
+
+  builInputs = [ libgcc.lib ];
+
+  preBuild = ''
+    addAutoPatchelfSearchPath ${lib.makeLibraryPath [ libgcc ]}
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    install "$src" -Dm755 "$out"/bin/${finalAttrs.meta.mainProgram}
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "Lean TUI AI assistant";
+    homepage = "https://github.com/kamilmac/unibear";
+    license = lib.licenses.mit;
+    mainProgram = "unibear";
+    platforms = lib.attrsets.mapAttrsToList (name: value: name) os-arch-options;
+    maintainers = with lib.maintainers; [ arunoruto ];
+  };
+})
 ```
-
-The discrepancy I notice now that you linked the sources is that in the INI is present as **"dashboard.sync_repo_licenses"** but the service is failing asking to add **"admin.dashboard.sync_repo_licenses"**

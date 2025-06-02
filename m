@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.defaultTypeMerge: add 'loc' to default type merge
-Date: Fri, 30 May 2025 22:21:58 +0000
-Message-ID: <358763.closed.1748643718@nixpkgs.nixlore.dev>
-In-Reply-To: <358763@nixpkgs.nixlore.dev>
-References: <358763@nixpkgs.nixlore.dev>
+Subject: Re: wyoming-openwakeword terminated by signal SIGILL (Illegal instruction)
+Date: Mon, 02 Jun 2025 19:15:08 +0000
+Message-ID: <358973.c2932105245@nixpkgs.nixlore.dev>
+In-Reply-To: <358973@nixpkgs.nixlore.dev>
+References: <358973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358763
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358973#issuecomment-2932105245
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@David-Kopczynski The N100 does support AVX2, so I'm not sure what syscall runs into SIGILL for you. Can you check dmesg?

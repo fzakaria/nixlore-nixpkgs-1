@@ -1,42 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.48.2_=E2=86=92_2.48.3?=
-Date: Mon, 02 Jun 2025 16:14:00 +0000
-Message-ID: <413282.patch.b62b7136cb8d@nixpkgs.nixlore.dev>
-In-Reply-To: <413282@nixpkgs.nixlore.dev>
-References: <413282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-cherry-picks: minimize more than one old review after force push
+Date: Mon, 02 Jun 2025 16:15:34 +0000
+Message-ID: <413283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413282/commits/b62b7136cb8dad6b7aeedf8c6b24f86cc9cb62e1
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413283
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2025/05/28/webkitgtk2.48.3-released.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.48.2...webkitgtk-2.48.3
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After we removed the dismissed-review workflow, it can happen that multiple non-minimized reviews exist after a force push. To avoid cluttering the PR's history while it's actively worked on, we minimize all of them instead of only the latest.
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 5b91295cf992..cdba05f195ad 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -80,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.48.2";
-+  version = "2.48.3";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-7Fj238JdOzYDiOGS+GUGjWmqsJtNffAh+Q4xTS+lTzc=";
-+    hash = "sha256-1NxZcPD8alKf9/1nvL+rK7tekb54my6SeWQLMhengsM=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+## Things done
+
+- [x] Tested in my fork
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413283
+base-commit: a9e03d16a13867e8e88f4b4d26c2abe20a64c988

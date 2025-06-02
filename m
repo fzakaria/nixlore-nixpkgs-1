@@ -1,46 +1,92 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.kokoro: init at 0.9.4
-Date: Mon, 02 Jun 2025 02:25:25 +0000
-Message-ID: <413100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.misaki: init at 0.9.4
+Date: Mon, 02 Jun 2025 02:25:26 +0000
+Message-ID: <413100.patch.be2e3b1cc03b@nixpkgs.nixlore.dev>
+In-Reply-To: <413100@nixpkgs.nixlore.dev>
+References: <413100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413100/commits/be2e3b1cc03b12bde12bf8965ff15dd8c772c287
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/misaki/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/misaki/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413100
-base-commit: 75d7e7a5685631069084ee67ae21e717703c00e9
+diff --git a/pkgs/development/python-modules/misaki/default.nix b/pkgs/development/python-modules/misaki/default.nix
+new file mode 100644
+index 000000000000..d8dfe9a8045b
+--- /dev/null
++++ b/pkgs/development/python-modules/misaki/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  addict,
++  regex,
++}:
++
++buildPythonPackage rec {
++  pname = "misaki";
++  version = "0.9.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-OWD6Pm3heakO6OYoRGpKT2uMcwtuNBCZnPOWGJ9NnEA=";
++  };
++
++  build-system = [ hatchling ];
++
++  buildInputs = [
++    addict
++    regex
++  ];
++
++  pythonImportsCheck = [ "misaki" ];
++
++  meta = {
++    description = "G2P engine designed for Kokoro models";
++    homepage = "https://pypi.org/project/misaki";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4c9004ae04d..ff7aac18c2cc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4584,6 +4584,8 @@ self: super: with self; {
+ 
+   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
+ 
++  espeakng-loader = callPackage ../development/python-modules/espeakng-loader { };
++
+   esper = callPackage ../development/python-modules/esper { };
+ 
+   esphome-dashboard-api = callPackage ../development/python-modules/esphome-dashboard-api { };
+@@ -7566,6 +7568,8 @@ self: super: with self; {
+ 
+   knx-frontend = callPackage ../development/python-modules/knx-frontend { };
+ 
++  kokoro = callPackage ../development/python-modules/kokoro { };
++
+   kombu = callPackage ../development/python-modules/kombu { };
+ 
+   konnected = callPackage ../development/python-modules/konnected { };
+@@ -8960,6 +8964,8 @@ self: super: with self; {
+ 
+   misaka = callPackage ../development/python-modules/misaka { };
+ 
++  misaki = callPackage ../development/python-modules/misaki { };
++
+   misoc = callPackage ../development/python-modules/misoc { };
+ 
+   miss-hit = callPackage ../development/python-modules/miss-hit { };

@@ -1,53 +1,25 @@
-From: "Noah765" <noland62007@gmail.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rinf_cli: init at 8.8.1
-Date: Mon, 02 Jun 2025 12:51:48 +0000
-Message-ID: <413223.patch.1b2fc5d998bd@nixpkgs.nixlore.dev>
-In-Reply-To: <413223@nixpkgs.nixlore.dev>
-References: <413223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 12:53:28 +0000
+Message-ID: <413207.c2930562637@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413223/commits/1b2fc5d998bd9758c88f4b53e1377e466870803f
-X-GitHub-Login: Noah765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2930562637
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rinf_cli/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ri/rinf_cli/package.nix
+> Except for the darwin hashes this looks good. Either remove the commented code or fill them.
 
-diff --git a/pkgs/by-name/ri/rinf_cli/package.nix b/pkgs/by-name/ri/rinf_cli/package.nix
-new file mode 100644
-index 000000000000..a0058fec3b51
---- /dev/null
-+++ b/pkgs/by-name/ri/rinf_cli/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rinf_cli";
-+  version = "8.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "cunarist";
-+    repo = "rinf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Nqzc3GXOXl+0zBOUQN58ib9HvVRMKymHckw9KGoKKyU=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/rust_crate_cli";
-+
-+  cargoHash = "sha256-R55WVlVR5gjg4U4Icp379dXUp9tJAR0eTZy6glzA7nk=";
-+
-+  meta = {
-+    description = "Framework for creating cross-platform Rust apps leveraging Flutter";
-+    homepage = "https://rinf.cunarist.com";
-+    changelog = "https://github.com/cunarist/rinf/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Noah765 ];
-+    mainProgram = "rinf";
-+  };
-+})
+I filled them in using `nix hash convert` and the values from GitHub. 
+
+> The hash is only computed from the downloaded artifact, right? So you don't need cross-compilation for that.
+
+You are right, I don't need cross-compile for that, but I like to test if the hashes also work :) But this should also suffice now.
+
+> Having them in an external JSON file could help you write an update script with uses nix-prefetch to also put the new hashes in place. Just as a recommendation.
+
+The provided ndi package has also a custom update script. Maybe I will sit down and test it out for my use case. Potentially also upstream it, but I am not sure how easy it will be.

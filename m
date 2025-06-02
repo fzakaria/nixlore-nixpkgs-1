@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.25.1 -> 0.26.0, update nixos module and test accordingly
-Date: Mon, 02 Jun 2025 13:37:51 +0000
-Message-ID: <407644.c2930777384@nixpkgs.nixlore.dev>
-In-Reply-To: <407644@nixpkgs.nixlore.dev>
-References: <407644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [haskell-updates] haskell.compiler.ghc910: 9.10.1 -> 9.10.2
+Date: Mon, 02 Jun 2025 13:50:22 +0000
+Message-ID: <407622.merged.1748872222@nixpkgs.nixlore.dev>
+In-Reply-To: <407622@nixpkgs.nixlore.dev>
+References: <407622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407644#issuecomment-2930777384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407622
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems a bit odd that it defaults to true upstream and at the same time triggering an error if another option is not set.
+Merged into haskell-updates as c6c2ebf98386588f139c29c3a373f7c0ed5a3d49.

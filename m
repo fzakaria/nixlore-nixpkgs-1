@@ -1,100 +1,76 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.staticmap3: init at 0.1.0
-Date: Mon, 02 Jun 2025 03:05:16 +0000
-Message-ID: <413109.patch.dadbfdb3434d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3packages.fitdecode: init at 0.10.0
+Date: Mon, 02 Jun 2025 03:05:17 +0000
+Message-ID: <413109.patch.22134f248468@nixpkgs.nixlore.dev>
 In-Reply-To: <413109@nixpkgs.nixlore.dev>
 References: <413109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109/commits/dadbfdb3434d86cc5af6ff6d7466f9c6437e6f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109/commits/22134f24846848178c9c680a0013992867e4bea0
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new dependency for fittrackee
+Adding as requirement for fittrackee
 ---
- .../python-modules/staticmap3/default.nix     | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/staticmap3/default.nix
+ .../python-modules/fitdecode/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fitdecode/default.nix
 
-diff --git a/pkgs/development/python-modules/staticmap3/default.nix b/pkgs/development/python-modules/staticmap3/default.nix
+diff --git a/pkgs/development/python-modules/fitdecode/default.nix b/pkgs/development/python-modules/fitdecode/default.nix
 new file mode 100644
-index 000000000000..765b2ddc2d87
+index 000000000000..26897582c6fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/staticmap3/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/fitdecode/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  cachecontrol,
-+  filelock,
-+  mypy,
-+  pillow,
-+  poetry-core,
-+  requests,
-+  ruff,
-+  types-requests,
-+  unittestCheckHook,
++  setuptools,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "staticmap3";
-+  version = "0.1.0";
++  pname = "fitdecode";
++  version = "0.10.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "SamR1";
-+    repo = "staticmap";
++    owner = "polyvertex";
++    repo = "fitdecode";
 +    tag = "v${version}";
-+    hash = "sha256-SMy4yxHA9Z3BFW6kX8vC7WfsmuZMNqocJ9+dJB6zwSs=";
++    hash = "sha256-pW1PgJGqFL2reOYYfpGnQ4WoYFKGMNY8iQJzyHYOly8=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
-+  dependencies = [
-+    cachecontrol
-+    requests
-+    pillow
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ];
-+
-+  optional-dependencies = {
-+    filecache = [ filelock ];
-+    dev = [
-+      mypy
-+      ruff
-+      types-requests
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "staticmap3" ];
++  pythonImportsCheck = [ "fitdecode" ];
 +
 +  meta = {
-+    description = "Small, python-based library for creating map images with lines and markers";
-+    homepage = "https://github.com/SamR1/staticmap";
-+    changelog = "https://github.com/SamR1/staticmap/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/polyvertex/fitdecode/blob/${src.tag}/HISTORY.rst";
++    description = "FIT file parsing and decoding library written in Python3";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/polyvertex/fitdecode";
 +    maintainers = with lib.maintainers; [ tebriel ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42bc5b547ae8..c5e1e963ae0c 100644
+index c5e1e963ae0c..b80cb5bae4d7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16783,6 +16783,8 @@ self: super: with self; {
+@@ -5021,6 +5021,8 @@ self: super: with self; {
  
-   staticmap = callPackage ../development/python-modules/staticmap { };
+   fitbit = callPackage ../development/python-modules/fitbit { };
  
-+  staticmap3 = callPackage ../development/python-modules/staticmap3 { };
++  fitdecode = callPackage ../development/python-modules/fitdecode { };
 +
-   staticvectors = callPackage ../development/python-modules/staticvectors { };
+   fitfile = callPackage ../development/python-modules/fitfile { };
  
-   statistics = callPackage ../development/python-modules/statistics { };
+   fivem-api = callPackage ../development/python-modules/fivem-api { };

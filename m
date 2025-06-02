@@ -1,15 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
-Date: Mon, 02 Jun 2025 17:45:36 +0000
-Message-ID: <410796.c2931767802@nixpkgs.nixlore.dev>
-In-Reply-To: <410796@nixpkgs.nixlore.dev>
-References: <410796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
+Date: Mon, 02 Jun 2025 20:27:07 +0000
+Message-ID: <410912.rc2122089831@nixpkgs.nixlore.dev>
+In-Reply-To: <410912.rc2114335407@nixpkgs.nixlore.dev>
+References: <410912@nixpkgs.nixlore.dev> <410912.rc2114335407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2931767802
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2122089831
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it use the greatest tag on the master branch by default? Because I don't see the branch specified anywhere and we do have the more recent tag (1.9.4) currently in the repo.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -272,22 +208,204 @@ let
+> [...]
+> +                    if builtins.match ''\[definition .*'' (last loc) != null then
+> +                      sublist 0 (length loc - 1) loc
+> +                    else
+> +                      loc;
+> +                in
+> +                orig.merge loc' defs;
+> +            in
+> +            orig // { inherit merge; };
+
+I'm very familiar with options vs. config and the option metadata. Just didn't know you could put custom values there, and it certainly seems very unconventional to do it like this.

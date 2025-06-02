@@ -1,50 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/99] python313Packages.elastic-transport: migrate to pytest-cov-stub
-Date: Mon, 02 Jun 2025 04:02:49 +0000
-Message-ID: <413119.patch.49930f2ee380@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/99] python313Packages.energyzero: migrate to pytest-cov-stub
+Date: Mon, 02 Jun 2025 04:02:50 +0000
+Message-ID: <413119.patch.6f9b5c7a9e16@nixpkgs.nixlore.dev>
 In-Reply-To: <413119@nixpkgs.nixlore.dev>
 References: <413119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/49930f2ee38080ba214a485dff25926fa29e398a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413119/commits/6f9b5c7a9e16294d3e0efa98052f3bc60c47f863
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/elastic-transport/default.nix           | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/energyzero/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index 31cf86df0a94..3d2059ed764d 100644
---- a/pkgs/development/python-modules/elastic-transport/default.nix
-+++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -9,6 +9,7 @@
-   opentelemetry-sdk,
-   orjson,
+diff --git a/pkgs/development/python-modules/energyzero/default.nix b/pkgs/development/python-modules/energyzero/default.nix
+index 9bf8f24b4da3..a3896ec4c5c9 100644
+--- a/pkgs/development/python-modules/energyzero/default.nix
++++ b/pkgs/development/python-modules/energyzero/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   poetry-core,
    pytest-asyncio,
 +  pytest-cov-stub,
-   pytest-httpserver,
+   pytest-freezer,
    pytestCheckHook,
    pythonOlder,
-@@ -33,11 +34,6 @@ buildPythonPackage rec {
-     hash = "sha256-ZCzG7a/SWvUDWiIWwzVfj4JG/w7XUa25yKuuR53XCEQ=";
-   };
+@@ -29,8 +30,7 @@ buildPythonPackage rec {
  
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace " --cov-report=term-missing --cov=elastic_transport" ""
--  '';
--
-   build-system = [ setuptools ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail '"0.0.0"' '"${version}"' \
+-      --replace-fail 'addopts = "--cov"' ""
++      --replace-fail '"0.0.0"' '"${version}"'
+   '';
  
-   propagatedBuildInputs = [
-@@ -52,6 +48,7 @@ buildPythonPackage rec {
-     opentelemetry-sdk
-     orjson
+   build-system = [ poetry-core ];
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
      pytest-asyncio
 +    pytest-cov-stub
-     pytest-httpserver
+     pytest-freezer
      pytestCheckHook
-     requests
+     syrupy

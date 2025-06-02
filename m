@@ -1,15 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.chromadb: fixes
-Date: Mon, 02 Jun 2025 02:55:21 +0000
-Message-ID: <412528.c2928516444@nixpkgs.nixlore.dev>
-In-Reply-To: <412528@nixpkgs.nixlore.dev>
-References: <412528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fetchCargoVendor: inherit pname+version
+Date: Mon, 02 Jun 2025 05:03:53 +0000
+Message-ID: <412224.c2928767352@nixpkgs.nixlore.dev>
+In-Reply-To: <412224@nixpkgs.nixlore.dev>
+References: <412224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528#issuecomment-2928516444
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412224#issuecomment-2928767352
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Please take a look.
+another followup:
+* https://github.com/NixOS/nixpkgs/pull/413131

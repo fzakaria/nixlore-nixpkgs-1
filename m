@@ -1,30 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
-Date: Mon, 02 Jun 2025 18:31:59 +0000
-Message-ID: <413109.rc2121886841@nixpkgs.nixlore.dev>
-In-Reply-To: <413109.patch.22134f248468@nixpkgs.nixlore.dev>
-References: <413109@nixpkgs.nixlore.dev> <413109.patch.22134f248468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.3
+Date: Mon, 02 Jun 2025 18:32:34 +0000
+Message-ID: <413231.rc2121888539@nixpkgs.nixlore.dev>
+In-Reply-To: <413231.patch.cd90fbd9ccfa@nixpkgs.nixlore.dev>
+References: <413231@nixpkgs.nixlore.dev> <413231.patch.cd90fbd9ccfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#discussion_r2121886841
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413231#discussion_r2121888539
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fitdecode/default.nix b/pkgs/development/python-modules/fitdecode/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  ];
+> diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+> @@ -1,41 +1,41 @@
+>  {
+>    lib,
+>    stdenv,
+> +  fetchFromGitHub,
+> +  nixosTests,
 > +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "fitdecode" ];
-> +
-> +  meta = {
-> +    description = "A FIT file parsing and decoding library written in Python3 ";
 
-```suggestion
-    description = "FIT file parsing and decoding library written in Python3";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+Just to double check, was this extra newline intentional?

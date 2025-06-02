@@ -1,22 +1,48 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lttng-ust: 2.13.8 -> 2.13.9, modernize
-Date: Mon, 02 Jun 2025 21:37:42 +0000
-Message-ID: <413294.rc2122203274@nixpkgs.nixlore.dev>
-In-Reply-To: <413294.rc2122201544@nixpkgs.nixlore.dev>
-References: <413294@nixpkgs.nixlore.dev> <413294.rc2122201544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.23-unstable-2025-05-30 -> 0.0.23-unstable-2025-06-02
+Date: Mon, 02 Jun 2025 21:38:19 +0000
+Message-ID: <413242.c2932598134@nixpkgs.nixlore.dev>
+In-Reply-To: <413242@nixpkgs.nixlore.dev>
+References: <413242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413294#discussion_r2122203274
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413242#issuecomment-2932598134
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
-> @@ -65,5 +65,4 @@ stdenv.mkDerivation rec {
->      platforms = lib.intersectLists platforms.linux liburcu.meta.platforms;
->      maintainers = [ maintainers.bjornfor ];
->    };
-> -
+## `nixpkgs-review` result
 
-Can we *NOT* do whitespace nits??? Please?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413242`
+Commit: `1149cb0a2f379e112e206ea115eec0e717f629d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim

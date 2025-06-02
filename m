@@ -1,21 +1,17 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
-Date: Mon, 02 Jun 2025 17:45:59 +0000
-Message-ID: <399266.c2931768821@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2025 17:54:01 +0000
+Message-ID: <399266.c2931816228@nixpkgs.nixlore.dev>
 In-Reply-To: <399266@nixpkgs.nixlore.dev>
 References: <399266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-2931768821
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-2931816228
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm used to modules creating the user/group for me, at least if it's the default one, I think most modules do that.
+This module effectively "creates" the user/group using `DynamicUser` when user/group is `overseerr` (I say "creates" as `DynamicUser` only allocates the UID/GID whilst the service is running).
 
-I often override just the group, and the modules create the user for me (and add it to the group).
-
-Not sure if this is a documented convention, but do you think it'd be a good idea to do that here?
-
-Otherwise, both the package and module work for me on x86-linux
+[RFC 0052](https://github.com/NixOS/rfcs/blob/c655bdaab40f7a467f75dbb5af4325d991874e44/rfcs/0052-dynamic-ids.md) recommends using `DynamicUser` where possible (it works well here as Overseerr's state is self-contained).

@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.ouch: 0-unstable-2025-04-12 -> 0-unstable-2025-06-01
-Date: Mon, 02 Jun 2025 22:27:46 +0000
-Message-ID: <413396.patch.21ec0dd7a84b@nixpkgs.nixlore.dev>
-In-Reply-To: <413396@nixpkgs.nixlore.dev>
-References: <413396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
+Date: Mon, 02 Jun 2025 22:28:09 +0000
+Message-ID: <413207.c2932729621@nixpkgs.nixlore.dev>
+In-Reply-To: <413207@nixpkgs.nixlore.dev>
+References: <413207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413396/commits/21ec0dd7a84bc925a3613b97f553c1ba0f20f0f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207#issuecomment-2932729621
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yazi/plugins/ouch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > I think I have `libgcc` setup with `nix-ld`
+> 
+> I don't have this set up, so I can try again with your adaptions if you need.
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/ouch/default.nix b/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-index aec407f88dad..7e1d00065fed 100644
---- a/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "ouch.yazi";
--  version = "0-unstable-2025-04-12";
-+  version = "0-unstable-2025-06-01";
- 
-   src = fetchFromGitHub {
-     owner = "ndtoan96";
-     repo = "ouch.yazi";
--    rev = "2496cd9ac2d1fb52597b22ae84f3af06c826a86d";
--    hash = "sha256-OsNfR7rtnq+ceBTiFjbz+NFMSV/6cQ1THxEFzI4oPJk=";
-+    rev = "10b462765f37502065555e83c68a72bb26870fe2";
-+    hash = "sha256-mtXl76a54Deg4cyrD0wr++sD/5b/kCsnJ+ngM6OokTc=";
-   };
- 
-   meta = {
+I also tried to build it on non-NixOS systems, where no `nix-ld` is set up, and the build also works without any problems there.
+
+Maybe this is one of these edge cases where reproducibility doesn't work... 👀

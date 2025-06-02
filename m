@@ -1,36 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docu
-Date: Mon, 02 Jun 2025 19:18:28 +0000
-Message-ID: <413332.patch.1f5f844763c9@nixpkgs.nixlore.dev>
-In-Reply-To: <413332@nixpkgs.nixlore.dev>
-References: <413332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate: 0.13.1 -> 0.13.2
+Date: Mon, 02 Jun 2025 19:19:41 +0000
+Message-ID: <413324.r2889657092@nixpkgs.nixlore.dev>
+In-Reply-To: <413324@nixpkgs.nixlore.dev>
+References: <413324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332/commits/1f5f844763c9b2895173d1f23e171fe4692df54c
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413324#pullrequestreview-2889657092
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 04557b36753b..13134c7a4112 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -21,12 +21,11 @@
- }:
- 
- let
-+  # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
-   # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
-   pythonCustom = python3.override {
-     self = pythonCustom;
-     packageOverrides = _: super: {
--      # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
--      # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
-       pyopenssl = super.pyopenssl.overridePythonAttrs (old: rec {
-         version = "24.2.1";
-         src = old.src.override {
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>

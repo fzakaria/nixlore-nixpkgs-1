@@ -1,45 +1,47 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Uriel" <imurx@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slimevr: 0.14.1 -> 0.15.0
-Date: Mon, 02 Jun 2025 00:15:07 +0000
-Message-ID: <413082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slimevr: 0.14.1 -> 0.15.0
+Date: Mon, 02 Jun 2025 00:15:08 +0000
+Message-ID: <413082.patch.f233f68df50d@nixpkgs.nixlore.dev>
+In-Reply-To: <413082@nixpkgs.nixlore.dev>
+References: <413082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413082/commits/f233f68df50dea01b86f7f7b101163af375d1751
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/SlimeVR/SlimeVR-Server/releases/tag/v0.15.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slimevr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413082
-base-commit: f9969bf7f6a6ab7e0fadd889ddd9fa6ad8cc5288
+diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
+index a9e94ebf6d51..21c6ac44c3b7 100644
+--- a/pkgs/by-name/sl/slimevr/package.nix
++++ b/pkgs/by-name/sl/slimevr/package.nix
+@@ -21,13 +21,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "slimevr";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SlimeVR";
+     repo = "SlimeVR-Server";
+     rev = "v${version}";
+-    hash = "sha256-7b2IlMYpOVvthOUNr63PUsZyr2JH37O2DVWH9N6M8Xg=";
++    hash = "sha256-Sc51fGUXc9FCTO7wVy9hkZiOe0RYefVasp+jCeWl844=";
+     # solarxr
+     fetchSubmodules = true;
+   };
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage rec {
+   pnpmDeps = pnpm_9.fetchDeps {
+     pname = "${pname}-pnpm-deps";
+     inherit version src;
+-    hash = "sha256-IoLY3ByDQGfbkWjxlEHHTiKiE3+tpwCrYLUDE8zPkeQ=";
++    hash = "sha256-xCID9JOFEswsTbE5Dh6ZAkhhyy4eMuqkme54IdWfcks=";
+   };
+ 
+   nativeBuildInputs = [

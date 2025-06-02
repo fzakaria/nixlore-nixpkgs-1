@@ -1,35 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Mon, 02 Jun 2025 10:51:13 +0000
-Message-ID: <410912.rc2120783789@nixpkgs.nixlore.dev>
-In-Reply-To: <410912.rc2114335407@nixpkgs.nixlore.dev>
-References: <410912@nixpkgs.nixlore.dev> <410912.rc2114335407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: include legacy vcl header file
+Date: Mon, 02 Jun 2025 11:39:57 +0000
+Message-ID: <410844.c2930217589@nixpkgs.nixlore.dev>
+In-Reply-To: <410844@nixpkgs.nixlore.dev>
+References: <410844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2120783789
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410844#issuecomment-2930217589
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -272,22 +208,204 @@ let
-> [...]
-> +                    if builtins.match ''\[definition .*'' (last loc) != null then
-> +                      sublist 0 (length loc - 1) loc
-> +                    else
-> +                      loc;
-> +                in
-> +                orig.merge loc' defs;
-> +            in
-> +            orig // { inherit merge; };
+Thanks @qbisi !
 
-> > options._module.args.loc
-> 
-> Ohhh what, that does get passed to the submodule, but only like that?
+`OTBStatistics` depends on -> `OTBStreaming`, `OTBMosiac`  [c.f](https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/Modules/Core/Statistics/otb-module.cmake?ref_type=heads#L36) 
 
-The submodule [passes the prefix](https://github.com/NixOS/nixpkgs/blob/8a411150909570819828cff5d0501cd3c3500418/lib/types.nix#L1241) to its internal `lib.evalModules` call via the [`prefix` argument](https://github.com/NixOS/nixpkgs/blob/8a411150909570819828cff5d0501cd3c3500418/lib/modules.nix#L87).
+ However, the tests for:
+`OTBStreaming` depends on -> `OTBStatistic`  [c.f](https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/Modules/Core/Streaming/otb-module.cmake?ref_type=heads#L37).
 
-IIRC `prefix` isn't made available to modules directly (I could be wrong on that), but it _is_ prefixed to all options' `loc`.
+Not sure how these are handled during parallel build but seems like a cyclic dependency to me. I assume this is also one of the probable issue apart from what you have mentioned.
 
-The `_modules.args` option is just an arbitrary option known to always exist, since it is declared by `evalModules` itself.
+Thanks for fixing the issue as I cannot reproduce it.

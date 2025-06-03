@@ -1,20 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.opensfm: disable flaky test
-Date: Tue, 03 Jun 2025 13:47:32 +0000
-Message-ID: <413604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
+Date: Tue, 03 Jun 2025 13:47:33 +0000
+Message-ID: <413589.rc2123882536@nixpkgs.nixlore.dev>
+In-Reply-To: <413589.rc2123875552@nixpkgs.nixlore.dev>
+References: <413589@nixpkgs.nixlore.dev> <413589.rc2123875552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#discussion_r2123882536
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #412434.
+> diff --git a/pkgs/by-name/fi/fiche/package.nix b/pkgs/by-name/fi/fiche/package.nix
+> @@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
+>  
+>      homepage = "https://github.com/solusipse/fiche";
+>      changelog = "https://github.com/solusipse/fiche/releases/tag/${version}";
+> -    license = licenses.mit;
+> -    maintainers = [ maintainers.pinpox ];
+> -    platforms = platforms.all;
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.pinpox ];
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+How come? Do we have the same issue in the previous PR that has already been merged?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413604
-base-commit: 16cbcfb5cb67d10a2f77e05bb59c5119c49b5543
+Nice catch btw!

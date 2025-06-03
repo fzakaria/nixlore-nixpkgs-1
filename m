@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.swanstation: 0-unstable-2025-01-17 -> 0-unstable-2025-05-26
-Date: Tue, 03 Jun 2025 16:48:51 +0000
-Message-ID: <413647.patch.91129dac068e@nixpkgs.nixlore.dev>
-In-Reply-To: <413647@nixpkgs.nixlore.dev>
-References: <413647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 137.0.7151.55-1 -> 137.0.7151.68-1
+Date: Tue, 03 Jun 2025 16:49:37 +0000
+Message-ID: <413648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413647/commits/91129dac068ebdf5afda91c3760fe2f9f7d8c2e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413648
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/swanstation.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Same underlying changes as #413421.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/swanstation.nix b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-index 3e8041379e41..47d74a9bed5c 100644
---- a/pkgs/applications/emulators/libretro/cores/swanstation.nix
-+++ b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "swanstation";
--  version = "0-unstable-2025-01-17";
-+  version = "0-unstable-2025-05-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "swanstation";
--    rev = "10af0c78ba0e3516e70f4ed7c6020827bdb2647e";
--    hash = "sha256-xxyWvsDF3FXTaP7GOGr9Zym0DgNZKJ4x9BDUgDzcHYA=";
-+    rev = "05cee5f56c37eaa3a243e0906d2082b025598056";
-+    hash = "sha256-Cwf6hZKl+rE00C0rFq7VhTj3qG4rszQ+8qZQMZ+H7e8=";
-   };
- 
-   extraNativeBuildInputs = [ cmake ];
+https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop.html
+
+This update includes 3 security fixes. Google is aware that an exploit for CVE-2025-5419 exists in the wild.
+
+CVEs:
+CVE-2025-5419 CVE-2025-5068
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413648
+base-commit: 3a0f9e256f287229ff3bba0ef62875394ce2553a

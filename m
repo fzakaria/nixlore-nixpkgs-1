@@ -1,93 +1,75 @@
 From: "Alexander Reynolds" <alex@theory.shop>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.conjure-python-client: init at 3.0.0
-Date: Tue, 03 Jun 2025 23:20:23 +0000
-Message-ID: <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.nominal-api: init at 0.708.0
+Date: Tue, 03 Jun 2025 23:20:24 +0000
+Message-ID: <413747.patch.d6f9c4d2edb7@nixpkgs.nixlore.dev>
 In-Reply-To: <413747@nixpkgs.nixlore.dev>
 References: <413747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747/commits/4ad7d58513de8108713245be7bef37e61da0b7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747/commits/d6f9c4d2edb75ad2fbc767b4214aea19e64b7e47
 X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../conjure-python-client/default.nix         | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/conjure-python-client/default.nix
+ .../python-modules/nominal-api/default.nix    | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nominal-api/default.nix
 
-diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
+diff --git a/pkgs/development/python-modules/nominal-api/default.nix b/pkgs/development/python-modules/nominal-api/default.nix
 new file mode 100644
-index 000000000000..4856b050ace9
+index 000000000000..23973567b65f
 --- /dev/null
-+++ b/pkgs/development/python-modules/conjure-python-client/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/nominal-api/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
 +  requests,
-+  pytestCheckHook,
-+  pyyaml,
++  conjure-python-client,
 +}:
 +
 +buildPythonPackage rec {
-+  version = "3.0.0";
-+  pname = "conjure-python-client";
++  pname = "nominal-api";
++  version = "0.708.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "palantir";
-+    repo = "conjure-python-client";
-+    tag = "${version}";
-+    hash = "sha256-Ux4yn/fvfiW1mPir1lT+l9bKUnh7CNU6qNTac046H74=";
++  src = fetchPypi {
++    inherit version;
++    pname = "nominal_api";
++    hash = "sha256-gaMQ4bLhdBkDTUoHP5Cb0vS5emNcYga5eTvV2TEWQiU=";
 +  };
-+
-+  # https://github.com/palantir/conjure-python-client/blob/3.0.0/setup.py#L57
-+  postPatch = ''
-+    echo '__version__ = "${version}"' > ./conjure_python_client/_version.py
-+  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ requests ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
++  dependencies = [
++    requests
++    conjure-python-client
 +  ];
 +
-+  # some tests depend on a code generator that isn't available in nixpkgs
-+  # https://github.com/palantir/conjure-python-client/blob/3.0.0/CONTRIBUTING.md?plain=1#L23
-+  disabledTestPaths = [
-+    "test/conjure/test_conjure_repr.py"
-+    "test/integration_test"
-+    "test/serde/test_decode_union.py"
-+  ];
-+
-+  pythonImportsCheck = [ "conjure_python_client" ];
++  pythonImportsCheck = [ "nominal_api" ];
 +
 +  meta = {
-+    description = "Python client and JSON encoders for use with generated Conjure clients";
-+    homepage = "https://github.com/palantir/conjure-python-client";
-+    changelog = "https://github.com/palantir/conjure-python-client/releases/tag/${version}";
-+    license = lib.licenses.asl20;
++    description = "Generated conjure client for the Nominal API";
++    homepage = "https://pypi.org/project/nominal-api/";
 +    maintainers = with lib.maintainers; [ alkasm ];
++    license = lib.licenses.unfree;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79acec4ff1e0..a9f6f5deb977 100644
+index a9f6f5deb977..a4ff04e15e93 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2825,6 +2825,8 @@ self: super: with self; {
+@@ -10183,6 +10183,8 @@ self: super: with self; {
  
-   confuse = callPackage ../development/python-modules/confuse { };
+   nomadnet = callPackage ../development/python-modules/nomadnet { };
  
-+  conjure-python-client = callPackage ../development/python-modules/conjure-python-client { };
++  nominal-api = callPackage ../development/python-modules/nominal-api { };
 +
-   connect-box = callPackage ../development/python-modules/connect-box { };
+   nonbloat-db = callPackage ../development/python-modules/nonbloat-db { };
  
-   connected-components-3d = callPackage ../development/python-modules/connected-components-3d { };
+   noneprompt = callPackage ../development/python-modules/noneprompt { };

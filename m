@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchurl: add `unpacked` passthru
-Date: Mon, 02 Jun 2025 23:00:16 +0000
-Message-ID: <392938.c2932806881@nixpkgs.nixlore.dev>
-In-Reply-To: <392938@nixpkgs.nixlore.dev>
-References: <392938@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: Fails to build with config.cudaSupport enabled
+Date: Tue, 03 Jun 2025 00:16:11 +0000
+Message-ID: <392658.c2932959371@nixpkgs.nixlore.dev>
+In-Reply-To: <392658@nixpkgs.nixlore.dev>
+References: <392658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938#issuecomment-2932806881
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392658#issuecomment-2932959371
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However due to now having my local overlay and my approaching PhD deadline, my motivation to push through these is waning
+Also impacts bambu-studio @iynaix 
 
-Appreciate you Peder. I'll take a look.
+(btw why does building these take over 50!!! GB of ram? wtf?)

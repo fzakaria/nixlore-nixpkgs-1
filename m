@@ -1,27 +1,21 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] passh: remove usage of pname
-Date: Tue, 03 Jun 2025 19:19:03 +0000
-Message-ID: <413279.rc2124719361@nixpkgs.nixlore.dev>
-In-Reply-To: <413279.rc2124507190@nixpkgs.nixlore.dev>
-References: <413279@nixpkgs.nixlore.dev> <413279.rc2124507190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgmatic: do not use pg_dumpall when a format is set
+Date: Tue, 03 Jun 2025 19:19:13 +0000
+Message-ID: <413251.c2936828890@nixpkgs.nixlore.dev>
+In-Reply-To: <413251@nixpkgs.nixlore.dev>
+References: <413251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413279#discussion_r2124719361
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413251#issuecomment-2936828890
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passh/package.nix b/pkgs/by-name/pa/passh/package.nix
-> @@ -16,16 +16,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  meta = {
->      homepage = "https://github.com/clarkwang/passh";
->      description = "Sshpass alternative for non-interactive ssh auth";
-> -    license = licenses.gpl3;
-> -    maintainers = [ maintainers.lovesegfault ];
-> -    mainProgram = finalAttrs.pname;
-> -    platforms = platforms.unix;
-> +    license = lib.licenses.gpl3Plus;
+You're right, the `PATH` approach won't work - I didn't think it all the way through. `borgmatic` does not use sudo itself.
 
-Thank you!
+I've been handling this with postgres configuration that allows root to log in as `postgres` with peer auth:
+
+https://github.com/bct/nix-config/blob/da509b8fac2f5743fde38d167fda15d744a6c679/nixos/lan/yuggoth/guests/db/postgres.nix#L41-L56
+
+But what we're doing with `sudo` does seem like a fairly tidy way to do it automatically.

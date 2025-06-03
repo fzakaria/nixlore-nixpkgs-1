@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fredclausen" <fredclausen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwx: 3.0.1 -> 3.0.2
-Date: Tue, 03 Jun 2025 13:51:33 +0000
-Message-ID: <413605.patch.a07abda0915f@nixpkgs.nixlore.dev>
-In-Reply-To: <413605@nixpkgs.nixlore.dev>
-References: <413605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_magnetic-catppuccin-gtk_0-unstable-2024-11-06_?= =?utf-8?q?=E2=86=92_0-unstable-2025-04-25?=
+Date: Tue, 03 Jun 2025 13:52:46 +0000
+Message-ID: <413606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413605/commits/a07abda0915f4914d0d3c7a1d00d60c0db2700b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413606
+X-GitHub-Login: fredclausen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jw/jwx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jw/jwx/package.nix b/pkgs/by-name/jw/jwx/package.nix
-index ce64a516a332..8a1861eb8f6d 100644
---- a/pkgs/by-name/jw/jwx/package.nix
-+++ b/pkgs/by-name/jw/jwx/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jwx";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "lestrrat-go";
-     repo = "jwx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZVI32z1hUquDUWdaLZGtI0PncboVHx2FJ3BB4MAhX0w=";
-+    hash = "sha256-IKMTRgxqGZkYK5WVWUjIrjed6ukphHzbmtXOwoJSkRo=";
-   };
- 
--  vendorHash = "sha256-vyqsUZ7IxXI6LZKrSOPxheE/IISKRC0wXB7+xj51xLM=";
-+  vendorHash = "sha256-mqPlub5JbD7dcMHi72xda72HQJF57uqzHaJzYOQNk+Q=";
- 
-   sourceRoot = "${finalAttrs.src.name}/cmd/jwx";
- 
+- Unstable (25.11)
+
+### Package name
+
+magnetic-catppuccin-gtk
+
+### Upstream version
+
+0-unstable-2025-04-25
+
+### Nixpkgs version
+
+0-unstable-2024-11-06
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Support for Gnome48
+
+### Notify maintainers
+
+@Icy-Thought
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413606

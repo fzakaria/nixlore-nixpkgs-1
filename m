@@ -1,71 +1,114 @@
 From: "Alexander Reynolds" <alex@theory.shop>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.nominal-api-protos: init at 0.708.0
-Date: Tue, 03 Jun 2025 23:20:25 +0000
-Message-ID: <413747.patch.1b951d5f0ba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.nominal: init at 1.59.0
+Date: Tue, 03 Jun 2025 23:20:26 +0000
+Message-ID: <413747.patch.20058c63c0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <413747@nixpkgs.nixlore.dev>
 References: <413747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747/commits/1b951d5f0ba020e9849053447a434b94d8b05115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747/commits/20058c63c0a9c5021a3355b0c8a5e0e203728fa7
 X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nominal-api-protos/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/nominal-api-protos/default.nix
+ .../python-modules/nominal/default.nix        | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nominal/default.nix
 
-diff --git a/pkgs/development/python-modules/nominal-api-protos/default.nix b/pkgs/development/python-modules/nominal-api-protos/default.nix
+diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
 new file mode 100644
-index 000000000000..59d978720958
+index 000000000000..72bed6396d8f
 --- /dev/null
-+++ b/pkgs/development/python-modules/nominal-api-protos/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/nominal/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  protobuf,
++  fetchFromGitHub,
++  hatchling,
++  requests,
++  nominal-api,
++  nominal-api-protos,
++  python-dateutil,
++  conjure-python-client,
++  pandas,
++  typing-extensions,
++  click,
++  pyyaml,
++  tabulate,
++  ffmpeg-python,
++  pytest-cov-stub,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nominal-api-protos";
-+  version = "0.708.0";
++  pname = "nominal";
++  version = "1.59.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "nominal_api_protos";
-+    hash = "sha256-EYyBRmmCq4OA6xgf4JpajUtlJClkxxPn48Wmmy2mqN4=";
++  src = fetchFromGitHub {
++    owner = "nominal-io";
++    repo = "nominal-client";
++    tag = "v${version}";
++    hash = "sha256-wWy7i9lWZzDCx3cPyViLp7r7hSSDQbqdSUABX7L0LSE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  dependencies = [ protobuf ];
++  dependencies = [
++    requests
++    conjure-python-client
++    nominal-api
++    python-dateutil
++    pandas
++    typing-extensions
++    click
++    pyyaml
++    tabulate
++    ffmpeg-python
++  ];
 +
-+  pythonImportsCheck = [ "nominal_api_protos" ];
++  optional-dependencies = {
++    protos = [ nominal-api-protos ];
++    # tdms = [ nptdms ]; nptdms is not in nixpkgs
++  };
++
++  nativeCheckInputs = [
++    nominal-api-protos
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "nominal"
++    "nominal.core"
++  ];
++
++  disabledTestPaths = [
++    "tests/cli/test_auth.py::test_good_request"
++  ];
 +
 +  meta = {
-+    description = "Generated protobuf client for the Nominal API";
-+    homepage = "https://pypi.org/project/nominal-api-protos/";
++    description = "Automate Nominal workflows in Python";
++    homepage = "https://github.com/nominal-io/nominal-client";
++    changelog = "https://github.com/nominal-io/nominal-client/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ alkasm ];
-+    license = lib.licenses.unfree;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4ff04e15e93..1b7934b26cc2 100644
+index 1b7934b26cc2..5a06873b04f0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10185,6 +10185,8 @@ self: super: with self; {
+@@ -10183,6 +10183,8 @@ self: super: with self; {
  
+   nomadnet = callPackage ../development/python-modules/nomadnet { };
+ 
++  nominal = callPackage ../development/python-modules/nominal { };
++
    nominal-api = callPackage ../development/python-modules/nominal-api { };
  
-+  nominal-api-protos = callPackage ../development/python-modules/nominal-api-protos { };
-+
-   nonbloat-db = callPackage ../development/python-modules/nonbloat-db { };
- 
-   noneprompt = callPackage ../development/python-modules/noneprompt { };
+   nominal-api-protos = callPackage ../development/python-modules/nominal-api-protos { };

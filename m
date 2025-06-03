@@ -1,48 +1,36 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] azure-cli: 2.73.0 -> 2.74.0
-Date: Tue, 03 Jun 2025 07:06:11 +0000
-Message-ID: <413503.patch.6774ccc0a89b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] azure-cli-extensions.mongo-db: init at 1.0.0b1
+Date: Tue, 03 Jun 2025 07:06:12 +0000
+Message-ID: <413503.patch.c3a517063847@nixpkgs.nixlore.dev>
 In-Reply-To: <413503@nixpkgs.nixlore.dev>
 References: <413503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413503/commits/6774ccc0a89babf18037ebfc64fa963c8dbcc769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413503/commits/c3a517063847af38a47cda3526f582c2d464175d
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/az/azure-cli/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
-index 1cc1ffc07535..be490aa33876 100644
---- a/pkgs/by-name/az/azure-cli/package.nix
-+++ b/pkgs/by-name/az/azure-cli/package.nix
-@@ -26,14 +26,14 @@
- }:
- 
- let
--  version = "2.73.0";
-+  version = "2.74.0";
- 
-   src = fetchFromGitHub {
-     name = "azure-cli-${version}-src";
-     owner = "Azure";
-     repo = "azure-cli";
-     tag = "azure-cli-${version}";
--    hash = "sha256-MLmTV/tg5fM3XFEMtBLPdvsiUS5Gj8CH/zvdehDoka0=";
-+    hash = "sha256-wX1XKC3snnKEQeqlW+btshjdcMR/5m2Z69QtcJe2Opc=";
-   };
- 
-   # put packages that needs to be overridden in the py package scope
-@@ -168,6 +168,7 @@ py.pkgs.toPythonApplication (
-         azure-keyvault-certificates
-         azure-keyvault-keys
-         azure-keyvault-secrets
-+        azure-keyvault-securitydomain
-         azure-mgmt-advisor
-         azure-mgmt-apimanagement
-         azure-mgmt-appconfiguration
+diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
+index 1efbd6c658a9..de6d9bc3ae6e 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-generated.json
++++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
+@@ -699,6 +699,13 @@
+     "hash": "sha256-LZVypO1wbfj2JsYgNq0i9GoVsRMnP4/5sGMTo4Cif1Y=",
+     "description": "Microsoft Azure Command-Line Tools MobileNetwork Extension"
+   },
++  "mongo-db": {
++    "pname": "mongo-db",
++    "version": "1.0.0b1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/mongo_db-1.0.0b1-py3-none-any.whl",
++    "hash": "sha256-z/i+P/kx4MT8XskhqjohRL3Xpne9teLe6jmfCv6iv+0=",
++    "description": "Microsoft Azure Command-Line Tools MongoDb Extension"
++  },
+   "monitor-control-service": {
+     "pname": "monitor-control-service",
+     "version": "1.2.0",

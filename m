@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 137.0.7151.55 -> 137.0.7151.68
-Date: Tue, 03 Jun 2025 13:06:14 +0000
-Message-ID: <413466.merged.1748955974@nixpkgs.nixlore.dev>
-In-Reply-To: <413466@nixpkgs.nixlore.dev>
-References: <413466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.2.0 -> 0.3.0
+Date: Tue, 03 Jun 2025 13:06:16 +0000
+Message-ID: <413528.c2935148069@nixpkgs.nixlore.dev>
+In-Reply-To: <413528@nixpkgs.nixlore.dev>
+References: <413528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413466
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413528#issuecomment-2935148069
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 16cbcfb5cb67d10a2f77e05bb59c5119c49b5543.
+Maybe try adding `bindgenHook` to `nativeBuildInputs` if on linux? I can also check out your repo and try later today.

@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Xfce updates 2025-06-01
-Date: Tue, 03 Jun 2025 15:58:48 +0000
-Message-ID: <412702.merged.1748966328@nixpkgs.nixlore.dev>
-In-Reply-To: <412702@nixpkgs.nixlore.dev>
-References: <412702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: Fix build error with current Qt6
+Date: Tue, 03 Jun 2025 18:12:37 +0000
+Message-ID: <413051.r2893576759@nixpkgs.nixlore.dev>
+In-Reply-To: <413051@nixpkgs.nixlore.dev>
+References: <413051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412702
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413051#pullrequestreview-2893576759
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421a92e2266c946c6a3496302e9ed622263ed9ad.
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

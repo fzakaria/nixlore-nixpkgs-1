@@ -1,51 +1,94 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buffer: 0.9.10 -> 0.10.0
-Date: Tue, 03 Jun 2025 16:14:01 +0000
-Message-ID: <413642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buffer: 0.9.10 -> 0.10.0
+Date: Tue, 03 Jun 2025 16:14:02 +0000
+Message-ID: <413642.patch.b248d347c5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <413642@nixpkgs.nixlore.dev>
+References: <413642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413642/commits/b248d347c5ef333efb1447061a50a826e8c43e5b
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates buffer to 0.10.0 :crab:
-
-- https://gitlab.gnome.org/cheywood/buffer/-/compare/0.9.10...0.10.0
-- https://gitlab.gnome.org/cheywood/buffer/-/blob/0.10.0/CHANGELOG.md?ref_type=tags#changed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bu/buffer/package.nix | 29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413642
-base-commit: 3a0f9e256f287229ff3bba0ef62875394ce2553a
+diff --git a/pkgs/by-name/bu/buffer/package.nix b/pkgs/by-name/bu/buffer/package.nix
+index c3c04a12a985..6dd991fa261b 100644
+--- a/pkgs/by-name/bu/buffer/package.nix
++++ b/pkgs/by-name/bu/buffer/package.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
++  cargo,
+   desktop-file-utils,
+   fetchFromGitLab,
+-  gobject-introspection,
+   gtk4,
+   gtksourceview5,
+   libadwaita,
+@@ -10,29 +10,37 @@
+   meson,
+   ninja,
+   pkg-config,
+-  python3,
++  rustPlatform,
++  rustc,
+   stdenv,
+   wrapGAppsHook4,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buffer";
+-  version = "0.9.10";
++  version = "0.10.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "cheywood";
+     repo = "buffer";
+     tag = finalAttrs.version;
+-    hash = "sha256-amWfrZX1b1OmLhL7w8j/+iEwYRnO1DVR580pLkjtS/g=";
++    hash = "sha256-81riamRKzV4wXVTXkp1ngO/5mG7leRJMw/r2DDHl8LU=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src pname version;
++    hash = "sha256-fwXeXaoC/Uh9eMEkRjhpAouxOrlRWX2n2r4pgIe83S0=";
+   };
+ 
+   nativeBuildInputs = [
++    cargo
+     desktop-file-utils
+-    gobject-introspection
+     meson
+     ninja
+     pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
+     wrapGAppsHook4
+   ];
+ 
+@@ -41,19 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     gtksourceview5
+     libadwaita
+     libspelling
+-    (python3.withPackages (
+-      ps: with ps; [
+-        pygobject3
+-      ]
+-    ))
+   ];
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix PYTHONPATH : "$out/${python3.sitePackages}"
+-    )
+-  '';
+-
+   meta = {
+     description = "Minimal editing space for all those things that don't need keeping";
+     homepage = "https://gitlab.gnome.org/cheywood/buffer";

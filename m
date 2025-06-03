@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Tue, 03 Jun 2025 10:26:32 +0000
-Message-ID: <411069.c2934564299@nixpkgs.nixlore.dev>
-In-Reply-To: <411069@nixpkgs.nixlore.dev>
-References: <411069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.molecule: 25.4.0 -> 25.5.0
+Date: Tue, 03 Jun 2025 14:13:48 +0000
+Message-ID: <411102.merged.1748960028@nixpkgs.nixlore.dev>
+In-Reply-To: <411102@nixpkgs.nixlore.dev>
+References: <411102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#issuecomment-2934564299
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411102
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, okay. Then maybe no need to mark it as broken (it would be a field in the meta section of the package). In that case this PR is good to go as far as I'm concerned.
+Merged into master as cbc089eef1f0a1fff6ea6af7e99db3577b503a2e.

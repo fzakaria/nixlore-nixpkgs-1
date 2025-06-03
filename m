@@ -1,50 +1,142 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qv2ray: drop
-Date: Tue, 03 Jun 2025 12:32:11 +0000
-Message-ID: <413574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qv2ray: drop
+Date: Tue, 03 Jun 2025 12:32:12 +0000
+Message-ID: <413574.patch.5c453a33dd17@nixpkgs.nixlore.dev>
+In-Reply-To: <413574@nixpkgs.nixlore.dev>
+References: <413574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413574/commits/5c453a33dd17f33cbbf787c1ac90453237084c9d
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/Qv2ray/Qv2ray
-
-The upstream README states that it is no longer maintained, so there is no reason to keep this package.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/qv2ray/default.nix             | 90 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 92 deletions(-)
+ delete mode 100644 pkgs/applications/networking/qv2ray/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413574
-base-commit: 7ca673b5c2183c40c76990791ce67299dcefd08b
+diff --git a/pkgs/applications/networking/qv2ray/default.nix b/pkgs/applications/networking/qv2ray/default.nix
+deleted file mode 100644
+index 2e570937f2d7..000000000000
+--- a/pkgs/applications/networking/qv2ray/default.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  mkDerivation,
+-  fetchFromGitHub,
+-  symlinkJoin,
+-  qttools,
+-  cmake,
+-  grpc,
+-  protobuf_21,
+-  openssl,
+-  pkg-config,
+-  c-ares,
+-  libGL,
+-  zlib,
+-  curl,
+-  v2ray,
+-  v2ray-geoip,
+-  v2ray-domain-list-community,
+-  assets ? [
+-    v2ray-geoip
+-    v2ray-domain-list-community
+-  ],
+-}:
+-
+-mkDerivation rec {
+-  pname = "qv2ray";
+-  version = "unstable-2023-07-11";
+-
+-  src = fetchFromGitHub {
+-    owner = "Qv2ray";
+-    repo = "Qv2ray";
+-    rev = "b3080564809dd8aef864a54ca1b79f0984fe986b";
+-    hash = "sha256-LwBjuX5x3kQcdEfPLEirWpkMqOigkhNoh/VNmBfPAzw=";
+-    fetchSubmodules = true;
+-  };
+-
+-  postPatch = lib.optionals stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace cmake/platforms/macos.cmake \
+-      --replace \''${QV2RAY_QtX_DIR}/../../../bin/macdeployqt macdeployqt
+-  '';
+-
+-  assetsDrv = symlinkJoin {
+-    name = "v2ray-assets";
+-    paths = assets;
+-  };
+-
+-  cmakeFlags = [
+-    "-DQV2RAY_DISABLE_AUTO_UPDATE=on"
+-    "-DQV2RAY_USE_V5_CORE=on"
+-    "-DQV2RAY_TRANSLATION_PATH=${placeholder "out"}/share/qv2ray/lang"
+-    "-DQV2RAY_DEFAULT_VASSETS_PATH='${assetsDrv}/share/v2ray'"
+-    "-DQV2RAY_DEFAULT_VCORE_PATH='${v2ray}/bin/v2ray'"
+-  ];
+-
+-  preConfigure = ''
+-    export _QV2RAY_BUILD_INFO_="Qv2ray Nixpkgs"
+-    export _QV2RAY_BUILD_EXTRA_INFO_="(Nixpkgs build) nixpkgs"
+-  '';
+-
+-  buildInputs = [
+-    libGL
+-    zlib
+-    grpc
+-    protobuf_21
+-    openssl
+-    c-ares
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    qttools
+-    curl
+-  ];
+-
+-  meta = with lib; {
+-    description = "GUI frontend to v2ray";
+-    homepage = "https://github.com/Qv2ray/Qv2ray";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [
+-      poscat
+-      rewine
+-    ];
+-    platforms = platforms.all;
+-    # never built on aarch64-darwin, x86_64-darwin since update to unstable-2022-09-25
+-    broken = stdenv.hostPlatform.isDarwin;
+-    mainProgram = "qv2ray";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 761f9ec1c342..ea7d4b8ab083 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1640,6 +1640,7 @@ mapAliases {
+   quicklispPackagesGCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quicklispPackagesSBCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   quickserve = throw "'quickserve' has been removed because its upstream is unavailable"; # Added 2025-05-10
++  qv2ray = throw "'qv2ray' has been removed as it was unmaintained"; # Added 2025-06-03
+   qxw = throw "'qxw' has been removed due to lack of maintenance upstream. Consider using 'crosswords' instead"; # Added 2024-10-19
+ 
+   ### R ###
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b4db4c33be0..a1de21d47472 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9485,8 +9485,6 @@ with pkgs;
+     }
+   );
+ 
+-  qv2ray = libsForQt5.callPackage ../applications/networking/qv2ray { };
+-
+   readline = readline82;
+ 
+   readline70 = callPackage ../development/libraries/readline/7.0.nix { };

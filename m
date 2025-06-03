@@ -1,51 +1,64 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_livebook:_0.14.7_=E2=86=92_0.16.1?=
-Date: Tue, 03 Jun 2025 19:17:57 +0000
-Message-ID: <413693@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_livebook:_0.14.7_=E2=86=92_0.16.1_https://github.co?= =?utf-8?q?m/livebook-dev/livebook/compare/v0.14.7...v0.16.1?=
+Date: Tue, 03 Jun 2025 19:17:58 +0000
+Message-ID: <413693.patch.f18204075aff@nixpkgs.nixlore.dev>
+In-Reply-To: <413693@nixpkgs.nixlore.dev>
+References: <413693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413693/commits/f18204075aff28fa8633dee1e46437b3acb9494f
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/livebook-dev/livebook/compare/v0.14.7...v0.16.1
-Closes #413582
-
-Upstream has switched to elixir 1.18, so I have removed the unnecessary callPackage from all-packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/livebook/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix      | 5 -----
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413693
-base-commit: 07f3e9c94fff851f3420dcd1b9df87314719d100
+diff --git a/pkgs/by-name/li/livebook/package.nix b/pkgs/by-name/li/livebook/package.nix
+index 0a453573929d..9bdef0421da4 100644
+--- a/pkgs/by-name/li/livebook/package.nix
++++ b/pkgs/by-name/li/livebook/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ beamPackages.mixRelease rec {
+   pname = "livebook";
+-  version = "0.14.7";
++  version = "0.16.1";
+ 
+   inherit elixir;
+ 
+@@ -23,13 +23,13 @@ beamPackages.mixRelease rec {
+     owner = "livebook-dev";
+     repo = "livebook";
+     tag = "v${version}";
+-    hash = "sha256-8/u/1I3pSfxyF35ZnqClR7FXPL2rhBDdf4w/KUGjVVs=";
++    hash = "sha256-vZFmd9Y5KEnQqzvCmGKGUbY+yR7IEc+0n0sycPDMxa8=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-FrkM82LO7GIFpKQfhlEUrAuKu33BzPBs6OrWW4C6pI0=";
++    hash = "sha256-0gmUCVLrNfcRCPhaXuOfrYW05TDbDN5Zt9IA8OBU8Gc=";
+   };
+ 
+   postInstall = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a77f483bac66..a282e2dad6ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1804,11 +1804,6 @@ with pkgs;
+ 
+   kavita = callPackage ../servers/web-apps/kavita { };
+ 
+-  livebook = callPackage ../by-name/li/livebook/package.nix {
+-    elixir = elixir_1_17;
+-    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_17; });
+-  };
+-
+   pass = callPackage ../tools/security/pass { };
+ 
+   pass-nodmenu = callPackage ../tools/security/pass {

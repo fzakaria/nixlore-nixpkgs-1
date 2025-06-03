@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.7.1 -> 0.9.0
-Date: Tue, 03 Jun 2025 05:50:54 +0000
-Message-ID: <413047.merged.1748929854@nixpkgs.nixlore.dev>
-In-Reply-To: <413047@nixpkgs.nixlore.dev>
-References: <413047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/murmur: Get rid of global lib expansion
+Date: Tue, 03 Jun 2025 06:12:56 +0000
+Message-ID: <412693.c2933631382@nixpkgs.nixlore.dev>
+In-Reply-To: <412693@nixpkgs.nixlore.dev>
+References: <412693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413047
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412693#issuecomment-2933631382
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70056b3fb8fb9f36d6249cc3d579d8328ba5d1bc.
+This literally doesn't even eval? Has anyone tested this? Hint, the answer is no because IT DOESN'T EVEN EVAL.

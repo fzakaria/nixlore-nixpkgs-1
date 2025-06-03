@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine64Packages.{unstable,staging}: 10.7 -> 10.12
-Date: Tue, 03 Jun 2025 12:14:29 +0000
-Message-ID: <413303.c2934957861@nixpkgs.nixlore.dev>
-In-Reply-To: <413303@nixpkgs.nixlore.dev>
-References: <413303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_oc: 0.1.20 -> 0.1.21
+Date: Tue, 03 Jun 2025 12:28:17 +0000
+Message-ID: <413449.c2935005388@nixpkgs.nixlore.dev>
+In-Reply-To: <413449@nixpkgs.nixlore.dev>
+References: <413449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413303#issuecomment-2934957861
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413449#issuecomment-2935005388
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I tried most of my usual gaming activities, and experienced regular gpu lockups/resets. Not sure if it worth to merge, or keep it open until next wine release (I'll add it here then)
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib: make tomlFormat.generate convert nix multiline string into toml multiline string instead of simple string
-Date: Tue, 03 Jun 2025 09:09:49 +0000
-Message-ID: <413061.c2934272122@nixpkgs.nixlore.dev>
-In-Reply-To: <413061@nixpkgs.nixlore.dev>
-References: <413061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultenv: 0.18.0 -> 0.19.0
+Date: Tue, 03 Jun 2025 09:11:38 +0000
+Message-ID: <413527.r2891430890@nixpkgs.nixlore.dev>
+In-Reply-To: <413527@nixpkgs.nixlore.dev>
+References: <413527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413061#issuecomment-2934272122
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413527#pullrequestreview-2891430890
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A string is a string, what is the program that can't handle the current output? And why?
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>

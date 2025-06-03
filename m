@@ -1,8 +1,8 @@
 From: "bndlfm" <bndlfm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Origin/fish ai
-Date: Tue, 03 Jun 2025 19:26:19 +0000
-Message-ID: <413699.closed.1748978779@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 19:26:25 +0000
+Message-ID: <413699.reopened.1748978785@nixpkgs.nixlore.dev>
 In-Reply-To: <413699@nixpkgs.nixlore.dev>
 References: <413699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

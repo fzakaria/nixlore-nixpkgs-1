@@ -1,48 +1,83 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postfix: replace tls cert/key options and allow removing settings from rendered main.cf
-Date: Tue, 03 Jun 2025 00:21:36 +0000
-Message-ID: <413427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/postfix: make config freeform and drop null values
+Date: Tue, 03 Jun 2025 00:21:37 +0000
+Message-ID: <413427.patch.951a020ed4ab@nixpkgs.nixlore.dev>
+In-Reply-To: <413427@nixpkgs.nixlore.dev>
+References: <413427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413427/commits/951a020ed4ab8a684c2a13c8c178ba1cb7785b6d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the individual commits for reasoning.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is the basis for defining common options on
+`services.postfix.config` while not rendering them, when they're set to
+`null`.
 ---
+ nixos/modules/services/mail/postfix.nix | 35 ++++++++++++++++++-------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413427
-base-commit: 83fe7b56588b34f0d905128b67a4ed0669f10ef0
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index 34c236dcd2a6..37bd3877747e 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -5,6 +5,10 @@
+   ...
+ }:
+ let
++  inherit (lib)
++    mkOption
++    types
++    ;
+ 
+   cfg = config.services.postfix;
+   user = cfg.user;
+@@ -47,7 +51,11 @@ let
+           );
+       mkEntry = name: value: "${escape name} =${mkVal value}";
+     in
+-    lib.concatStringsSep "\n" (lib.mapAttrsToList mkEntry cfg.config) + "\n" + cfg.extraConfig;
++    lib.concatStringsSep "\n" (
++      lib.mapAttrsToList mkEntry (lib.filterAttrsRecursive (_: value: value != null) cfg.config)
++    )
++    + "\n"
++    + cfg.extraConfig;
+ 
+   masterCfOptions =
+     {
+@@ -564,16 +572,25 @@ in
+       };
+ 
+       config = lib.mkOption {
+-        type =
+-          with lib.types;
+-          attrsOf (oneOf [
+-            bool
+-            int
+-            str
+-            (listOf str)
+-          ]);
++        type = lib.types.submodule {
++          freeformType =
++            with types;
++            attrsOf (
++              nullOr (oneOf [
++                bool
++                int
++                str
++                (listOf str)
++              ])
++            );
++          options = {
++          };
++        };
++
+         description = ''
+           The main.cf configuration file as key value set.
++
++          Null values will not be rendered.
+         '';
+         example = {
+           mail_owner = "postfix";

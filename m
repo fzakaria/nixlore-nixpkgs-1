@@ -1,17 +1,20 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
-Date: Tue, 03 Jun 2025 13:45:36 +0000
-Message-ID: <413589.r2892460524@nixpkgs.nixlore.dev>
-In-Reply-To: <413589@nixpkgs.nixlore.dev>
-References: <413589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python313Packages.opensfm: disable flaky test
+Date: Tue, 03 Jun 2025 13:47:32 +0000
+Message-ID: <413604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#pullrequestreview-2892460524
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.05`, triggered by a label in #412434.
 
-Sorry to say this but this feels really inconsistent. Could you fix this?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413604
+base-commit: 16cbcfb5cb67d10a2f77e05bb59c5119c49b5543

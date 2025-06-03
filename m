@@ -1,22 +1,33 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wasmer:_5.0.4_=E2=86=92_6.0.0?=
-Date: Tue, 03 Jun 2025 16:39:39 +0000
-Message-ID: <405782.rc2124400434@nixpkgs.nixlore.dev>
-In-Reply-To: <405782.patch.df41b486d0dd@nixpkgs.nixlore.dev>
-References: <405782@nixpkgs.nixlore.dev> <405782.patch.df41b486d0dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmp-library: init at 3.0.0
+Date: Tue, 03 Jun 2025 17:22:40 +0000
+Message-ID: <405747.r2893425549@nixpkgs.nixlore.dev>
+In-Reply-To: <405747@nixpkgs.nixlore.dev>
+References: <405747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405782#discussion_r2124400434
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405747#pullrequestreview-2893425549
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16751,6 +16751,7 @@ with pkgs;
->  
->    wasmer = callPackage ../development/interpreters/wasmer {
->      llvmPackages = llvmPackages_18;
-> +    make = pkgs.make;
+Changes requested.
 
-There is no `pkgs.make`. Maybe you meant `gnumake`
+### Review 2
+- Revise description.
+```patch
+diff --git a/pkgs/by-name/pm/pmp-library/package.nix b/pkgs/by-name/pm/pmp-library/package.nix
+index 2f8a95c038fd..1a7a5bc10202 100644
+--- a/pkgs/by-name/pm/pmp-library/package.nix
++++ b/pkgs/by-name/pm/pmp-library/package.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = nix-update-script { };
+
+   meta = {
+-    description = "Polygon Mesh Processing Library";
++    description = "Library for processing and visualizing polygon surface meshes";
+     longDescription = ''
+       The Polygon Mesh Processing Library is a modern C++ open-source
+       library for processing and visualizing polygon surface meshes.
+```

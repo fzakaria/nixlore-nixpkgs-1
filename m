@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
-Date: Tue, 03 Jun 2025 14:19:21 +0000
-Message-ID: <413589.rc2123998355@nixpkgs.nixlore.dev>
-In-Reply-To: <413589.rc2123891983@nixpkgs.nixlore.dev>
-References: <413589@nixpkgs.nixlore.dev> <413589.rc2123891983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reth: 1.4.3 -> 1.4.8
+Date: Tue, 03 Jun 2025 14:21:34 +0000
+Message-ID: <413572.r2892669223@nixpkgs.nixlore.dev>
+In-Reply-To: <413572@nixpkgs.nixlore.dev>
+References: <413572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#discussion_r2123998355
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413572#pullrequestreview-2892669223
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foot/package.nix b/pkgs/by-name/fo/foot/package.nix
-> @@ -220,16 +220,16 @@ stdenv.mkDerivation {
-> [...]
-> -    maintainers = [
-> -      maintainers.sternenseemann
-> -      maintainers.abbe
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      lib.maintainers.sternenseemann
-> +      lib.maintainers.abbe
->      ];
+Approved.
 
-Fix here : https://github.com/NixOS/nixpkgs/pull/413614
+Reviewed-by: mitchmindtree <mitchmindtree@users.noreply.github.com>

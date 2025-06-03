@@ -1,13 +1,13 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: limit no-omit-leaf-frame-pointer to supported platforms
-Date: Tue, 03 Jun 2025 19:03:17 +0000
-Message-ID: <413673.rc2124681362@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 19:06:04 +0000
+Message-ID: <413673.rc2124686780@nixpkgs.nixlore.dev>
 In-Reply-To: <413673.rc2124669875@nixpkgs.nixlore.dev>
 References: <413673@nixpkgs.nixlore.dev> <413673.rc2124669875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413673#discussion_r2124681362
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413673#discussion_r2124686780
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      optionalString enable_fp ''
 > +        echo " -fno-omit-frame-pointer ${optionalString enable_leaf_fp "-mno-omit-leaf-frame-pointer "}" >> $out/nix-support/cc-cflags-before
 
-@RossComputerGuy , I agree but this is directly addressing the other review thread about avoiding re-building the world, see most recent label update by the bot.
+How does the inline method prevent rebuilds?

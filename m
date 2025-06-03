@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] animdl: unpin cssselect
-Date: Tue, 03 Jun 2025 03:08:05 +0000
-Message-ID: <413457.merged.1748920085@nixpkgs.nixlore.dev>
-In-Reply-To: <413457@nixpkgs.nixlore.dev>
-References: <413457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Tue, 03 Jun 2025 03:08:09 +0000
+Message-ID: <413357.c2933222343@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413457
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2933222343
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2c06738b64947cae01a4901dc78b7af66e290158.
+I would like to say that 0.3.2 just got released

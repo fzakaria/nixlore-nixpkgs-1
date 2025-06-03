@@ -1,24 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-containers: Added flake option
-Date: Tue, 03 Jun 2025 08:28:49 +0000
-Message-ID: <413463.rc2123121585@nixpkgs.nixlore.dev>
-In-Reply-To: <413463.patch.b5b04bb14655@nixpkgs.nixlore.dev>
-References: <413463@nixpkgs.nixlore.dev> <413463.patch.b5b04bb14655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.42.2 -> 1.43.1
+Date: Tue, 03 Jun 2025 08:31:19 +0000
+Message-ID: <413187.merged.1748939479@nixpkgs.nixlore.dev>
+In-Reply-To: <413187@nixpkgs.nixlore.dev>
+References: <413187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413463#discussion_r2123121585
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413187
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -113,6 +113,11 @@ let
->  
->      cp --remove-destination /etc/resolv.conf "$root/etc/resolv.conf"
->  
-> +    if [ -n "$FLAKE" ]; then
-> +      # we create the etc/nixos-container config file, then if we utilize the update function, we can then build all the necessary system files for the container
-> +      ${nixos-container}/bin/nixos-container update "$INSTANCE"
-
-hmmm. should this run the update on every start up? i don't know; i think it might be not ideal. maybe this should be only on first start?
+Merged into master as 1cda1f687bce0f9e3c4ad37e857e9f22e87cffaf.

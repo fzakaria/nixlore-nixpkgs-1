@@ -1,45 +1,182 @@
-From: "Dreaming-Codes" <Dreaming-Codes@users.noreply.github.com>
+From: "DreamingCodes" <me@dreaming.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] expo-orbit: init at 2.0.4
-Date: Tue, 03 Jun 2025 17:10:21 +0000
-Message-ID: <413657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] add expo-orbit
+Date: Tue, 03 Jun 2025 17:10:22 +0000
+Message-ID: <413657.patch.4ce15f6817ad@nixpkgs.nixlore.dev>
+In-Reply-To: <413657@nixpkgs.nixlore.dev>
+References: <413657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413657/commits/4ce15f6817adc876959f396c97b93a2bce249013
 X-GitHub-Login: Dreaming-Codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds [expo-orbit](https://expo.dev/orbit) an application to manage android emulators.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/expo-orbit/package.nix | 115 +++++++++++++++++++++++++
+ pkgs/by-name/ex/expo-orbit/update.sh   |  34 ++++++++
+ 2 files changed, 149 insertions(+)
+ create mode 100644 pkgs/by-name/ex/expo-orbit/package.nix
+ create mode 100755 pkgs/by-name/ex/expo-orbit/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413657
-base-commit: 3a0f9e256f287229ff3bba0ef62875394ce2553a
+diff --git a/pkgs/by-name/ex/expo-orbit/package.nix b/pkgs/by-name/ex/expo-orbit/package.nix
+new file mode 100644
+index 000000000000..1b3aded2697f
+--- /dev/null
++++ b/pkgs/by-name/ex/expo-orbit/package.nix
+@@ -0,0 +1,115 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  dpkg,
++  alsa-lib,
++  cairo,
++  cups,
++  dbus,
++  expat,
++  libdrm,
++  glib,
++  pango,
++  nspr,
++  nss,
++  gtk3,
++  libgbm,
++  xorg,
++  autoPatchelfHook,
++  systemd,
++  makeWrapper,
++  versionCheckHook,
++}: let
++  deps = [
++    alsa-lib
++    cairo
++    cups
++    dbus
++    expat
++    glib
++    gtk3
++    libdrm
++    libgbm
++    nspr
++    nss
++    pango
++    systemd
++    xorg.libX11
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXrandr
++    xorg.libxcb
++  ];
++
++  version = "2.0.4";
++
++  selectSystem = attrs:
++    attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  platform = selectSystem {
++    x86_64-linux = "amd64";
++  };
++
++  hash = selectSystem {
++    x86_64-linux = "sha256-ayT1ol7hocHSqtWAzksT95DYwjmk+95jcrtyt0PtN68=";
++  };
++in
++  stdenv.mkDerivation {
++    pname = "expo-orbit";
++    inherit version;
++
++    src = fetchurl {
++      url = "https://github.com/expo/orbit/releases/download/expo-orbit-v${version}/expo-orbit_${version}_${platform}.deb";
++      inherit hash;
++    };
++
++    nativeBuildInputs = [
++      autoPatchelfHook
++      dpkg
++      makeWrapper
++    ];
++
++    buildInputs = deps;
++
++    dontBuild = true;
++    dontConfigure = true;
++
++    runtimeDependencies = [
++      (lib.getLib systemd)
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/share $out/bin
++
++      mv usr/share/* $out/share
++      mv usr/lib/expo-orbit $out/share/
++
++      ln -s $out/share/expo-orbit/expo-orbit $out/bin/
++
++      wrapProgram $out/bin/expo-orbit \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}"
++
++      sed -i "s|Exec.*$|Exec=$out/bin/expo-orbit %U|" $out/share/applications/expo-orbit.desktop
++
++      runHook postInstall
++    '';
++
++    doInstallCheck = false;
++
++    passthru.updateScript = ./update.sh;
++
++    meta = {
++      homepage = "https://expo.dev/orbit";
++      description = "Accelerate your development workflow with one-click build launches and simulator management from your menu bar ";
++      changelog = "https://github.com/expo/orbit/releases/tag/expo-orbit-v${version}";
++      sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
++      license = lib.licenses.mit;
++      platforms = ["x86_64-linux"];
++      maintainers = [];
++    };
++  }
+diff --git a/pkgs/by-name/ex/expo-orbit/update.sh b/pkgs/by-name/ex/expo-orbit/update.sh
+new file mode 100755
+index 000000000000..1f85e65f55bb
+--- /dev/null
++++ b/pkgs/by-name/ex/expo-orbit/update.sh
+@@ -0,0 +1,34 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused gawk jq nix-prefetch
++
++set -euo pipefail
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++NIX_DRV="$ROOT/package.nix"
++if [ ! -f "$NIX_DRV" ]; then
++  echo "ERROR: cannot find package.nix in $ROOT"
++  exit 1
++fi
++
++fetch_arch() {
++  VER="$1"; ARCH="$2"
++  URL="https://github.com/expo/orbit/releases/download/expo-orbit-v${VER}/expo-orbit_${VER}_${ARCH}.deb"
++  nix-prefetch "{ stdenv, fetchzip }:
++stdenv.mkDerivation rec {
++  pname = \"expo-orbit\"; version = \"${VER}\";
++  src = fetchurl { url = \"$URL\"; };
++}
++"
++}
++
++replace_sha() {
++  sed -i "s#$1 = \"sha256-.\{44\}\"#$1 = \"$2\"#" "$NIX_DRV"
++}
++
++EXPO_VER=$(curl -s https://api.github.com/repos/expo/orbit/releases/latest | jq -r '.tag_name | ltrimstr("expo-orbit-v")')
++
++EXPO_LINUX_X64_SHA256=$(fetch_arch "$EXPO_VER" "amd64")
++
++sed -i "s/version = \".*\"/version = \"$EXPO_VER\"/" "$NIX_DRV"
++
++replace_sha "x86_64-linux" "$EXPO_LINUX_X64_SHA256"

@@ -1,23 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harlequin: 2.0.0 -> 2.1.2
-Date: Tue, 03 Jun 2025 11:00:55 +0000
-Message-ID: <409007.rc2123462693@nixpkgs.nixlore.dev>
-In-Reply-To: <409007.patch.74799e9308d5@nixpkgs.nixlore.dev>
-References: <409007@nixpkgs.nixlore.dev> <409007.patch.74799e9308d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-sat: 0.1.7.dev1 -> 0.1.8.dev17
+Date: Tue, 03 Jun 2025 11:07:42 +0000
+Message-ID: <408996.c2934716971@nixpkgs.nixlore.dev>
+In-Reply-To: <408996@nixpkgs.nixlore.dev>
+References: <408996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409007#discussion_r2123462693
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408996#issuecomment-2934716971
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-> @@ -11,21 +11,22 @@
->  }:
->  python3Packages.buildPythonApplication rec {
->    pname = "harlequin";
-> -  version = "2.0.0";
-> +  version = "2.1.2";
+## `nixpkgs-review` result
 
-Naturally the version bump should appear in a commit after the `*-sql: init at *` commit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408996`
+Commit: `852f4999dd08be1ed6e0e987f32bb57711aaccf8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- portmod
+- portmod.dist
+- python312Packages.python-sat
+- python312Packages.python-sat.dist
+- python313Packages.python-sat
+- python313Packages.python-sat.dist

@@ -1,17 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.40.9 -> 2.40.10
-Date: Tue, 03 Jun 2025 12:30:47 +0000
-Message-ID: <413203.r2892132030@nixpkgs.nixlore.dev>
-In-Reply-To: <413203@nixpkgs.nixlore.dev>
-References: <413203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evillimiter: add missing input
+Date: Tue, 03 Jun 2025 12:30:50 +0000
+Message-ID: <413229.merged.1748953850@nixpkgs.nixlore.dev>
+In-Reply-To: <413229@nixpkgs.nixlore.dev>
+References: <413229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413203#pullrequestreview-2892132030
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413229
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Merged into master as 7a391b3d1b35c42b24e5404623baacd8f4ffc858.

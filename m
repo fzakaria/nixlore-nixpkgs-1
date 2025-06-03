@@ -1,27 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-containers: Added flake option
-Date: Tue, 03 Jun 2025 08:37:16 +0000
-Message-ID: <413463.rc2123139544@nixpkgs.nixlore.dev>
-In-Reply-To: <413463.rc2123136693@nixpkgs.nixlore.dev>
-References: <413463@nixpkgs.nixlore.dev> <413463.rc2123136693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cargo-insta: 1.42.2 -> 1.43.1
+Date: Tue, 03 Jun 2025 08:37:37 +0000
+Message-ID: <413521.c2934148585@nixpkgs.nixlore.dev>
+In-Reply-To: <413521@nixpkgs.nixlore.dev>
+References: <413521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413463#discussion_r2123139544
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413521#issuecomment-2934148585
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -867,13 +882,18 @@ in
-> [...]
->                in
->                {
-> -                path =
-> -                  builtins.seq checkAssertion mkIf options.config.isDefined
-> -                    config.config.system.build.toplevel;
-> +                path = builtins.seq checkAssertion mkMerge [
-> +                  (mkIf options.config.isDefined config.config.system.build.toplevel)
-> +                  (mkIf (options.flake.value != null) "/nix/var/nix/profiles/per-container/${name}")
+## `nixpkgs-review` result
 
-oh this is a submodule so it's not cfg. it should in fact be config.flake, then, i think.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413521`
+Commit: `932668ee1e07d39cafbbe926e2023893a0885dc6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-insta

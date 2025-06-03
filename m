@@ -1,21 +1,30 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: remove unecessary dependency
-Date: Mon, 02 Jun 2025 22:04:16 +0000
-Message-ID: <411811.r2890064263@nixpkgs.nixlore.dev>
-In-Reply-To: <411811@nixpkgs.nixlore.dev>
-References: <411811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.low-index: init at 1.2.1
+Date: Tue, 03 Jun 2025 03:43:45 +0000
+Message-ID: <411821.c2933297155@nixpkgs.nixlore.dev>
+In-Reply-To: <411821@nixpkgs.nixlore.dev>
+References: <411821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411811#pullrequestreview-2890064263
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411821#issuecomment-2933297155
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> passthru test failure for aarch64-linux reported by ofborg expected?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I couldn't reproduce it locally, probably flaky.
+Command: `nixpkgs-review pr 411821`
+Commit: `d7e10171c04e5b9e447e4419c9d00f6ad8ba5af1`
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.low-index
+- python312Packages.low-index.dist
+- python313Packages.low-index
+- python313Packages.low-index.dist

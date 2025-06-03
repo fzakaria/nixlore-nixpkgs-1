@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roombapy: 1.9.0 -> 1.9.1
-Date: Tue, 03 Jun 2025 22:54:06 +0000
-Message-ID: <413499.merged.1748991246@nixpkgs.nixlore.dev>
-In-Reply-To: <413499@nixpkgs.nixlore.dev>
-References: <413499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netavark: 1.15.0 -> 1.15.1
+Date: Tue, 03 Jun 2025 22:59:33 +0000
+Message-ID: <413535.r2894329722@nixpkgs.nixlore.dev>
+In-Reply-To: <413535@nixpkgs.nixlore.dev>
+References: <413535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413535#pullrequestreview-2894329722
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 414cd6d10ee444a4ddfb7e090717adf292eae354.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

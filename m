@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closurecompiler: 20250407 -> 20250528
-Date: Tue, 03 Jun 2025 13:41:58 +0000
-Message-ID: <413601.patch.d660c51de895@nixpkgs.nixlore.dev>
-In-Reply-To: <413601@nixpkgs.nixlore.dev>
-References: <413601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softhsm: fix and enable strictDeps
+Date: Tue, 03 Jun 2025 13:42:01 +0000
+Message-ID: <413602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413601/commits/d660c51de895f33e1404fe80350842a436f74c53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/closurecompiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes cross and regular strictDeps build, ref. #178468
 
-diff --git a/pkgs/by-name/cl/closurecompiler/package.nix b/pkgs/by-name/cl/closurecompiler/package.nix
-index 99579703b5bc..01a871241859 100644
---- a/pkgs/by-name/cl/closurecompiler/package.nix
-+++ b/pkgs/by-name/cl/closurecompiler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20250407";
-+  version = "20250528";
- 
-   src = fetchurl {
-     url = "mirror://maven/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
--    sha256 = "sha256-T9qZBdjeV+pa5d+wRGSAwmP1Kn7laZTuFuDOxqadhVQ=";
-+    sha256 = "sha256-P7NzTMgMdvG4LMKcmJx+x2LsPvmjtrr+RC6Oy/CVvD0=";
-   };
- 
-   dontUnpack = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413602
+base-commit: 5a40acda79fb7bb5ddb2efab03f06b2bcaba77ae

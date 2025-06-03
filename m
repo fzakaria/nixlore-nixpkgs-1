@@ -1,23 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Tue, 03 Jun 2025 10:28:17 +0000
-Message-ID: <413332.rc2123394439@nixpkgs.nixlore.dev>
-In-Reply-To: <413332.patch.1f5f844763c9@nixpkgs.nixlore.dev>
-References: <413332@nixpkgs.nixlore.dev> <413332.patch.1f5f844763c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tail-tray: 0.2.22 -> 0.2.23
+Date: Tue, 03 Jun 2025 10:28:20 +0000
+Message-ID: <413550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#discussion_r2123394439
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-> @@ -25,12 +25,15 @@ let
->    pythonCustom = python3.override {
->      self = pythonCustom;
->      packageOverrides = _: super: {
-> +      # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
-> +      # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
+Bot-based backport to `release-25.05`, triggered by a label in #413469.
 
-Why the duplicate comment?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413550
+base-commit: eb33925219fafe295f6a68781ecafe523188960d

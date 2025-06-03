@@ -1,15 +1,15 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icloudpd: 1.27.5 -> 1.28.0
-Date: Tue, 03 Jun 2025 12:45:51 +0000
-Message-ID: <413575.merged.1748954751@nixpkgs.nixlore.dev>
-In-Reply-To: <413575@nixpkgs.nixlore.dev>
-References: <413575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] google-chrome: 137.0.7151.55 -> 137.0.7151.68
+Date: Tue, 03 Jun 2025 12:46:15 +0000
+Message-ID: <413578.merged.1748954775@nixpkgs.nixlore.dev>
+In-Reply-To: <413578@nixpkgs.nixlore.dev>
+References: <413578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413578
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d48a528427ef159854165cf40e418959f82b83f4.
+Merged into release-24.11 as 667858166b89c072208ac151fa9502513d7d8389.

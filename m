@@ -1,15 +1,23 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.16.10 -> 3.16.11
-Date: Tue, 03 Jun 2025 18:20:35 +0000
-Message-ID: <413623.reopened.1748974835@nixpkgs.nixlore.dev>
-In-Reply-To: <413623@nixpkgs.nixlore.dev>
-References: <413623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.23.0 -> 2.24.0
+Date: Tue, 03 Jun 2025 18:22:39 +0000
+Message-ID: <413679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413623
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413679
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.24.0
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413679
+base-commit: 24f4a11d7bcab040e592a3390f5ca6b76be99c5a

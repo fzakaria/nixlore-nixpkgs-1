@@ -1,39 +1,53 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.xenstore: 2.3.0 -> 2.4.0 Diff: https://github.com/mirage/ocaml-xenstore/compare/v2.3.0...2.4.0 Changelog: https://github.com/mirage/ocaml-xenstore/releases/tag/2.4.0
-Date: Tue, 03 Jun 2025 23:19:00 +0000
-Message-ID: <413745.patch.4f4d6058f78a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.xenstore: modernized derivation - Removed `with lib;` - Added changelog and longDescription
+Date: Tue, 03 Jun 2025 23:19:01 +0000
+Message-ID: <413745.patch.1bc0858a96cb@nixpkgs.nixlore.dev>
 In-Reply-To: <413745@nixpkgs.nixlore.dev>
 References: <413745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413745/commits/4f4d6058f78ac012708477dca7090b235f77c569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413745/commits/1bc0858a96cbb2d946f9af672216c126da12bec6
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/xenstore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/xenstore/default.nix        | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-index 59af30e462e6..b680e6a081d5 100644
+index b680e6a081d5..0a76f41f7657 100644
 --- a/pkgs/development/ocaml-modules/xenstore/default.nix
 +++ b/pkgs/development/ocaml-modules/xenstore/default.nix
-@@ -8,13 +8,13 @@
+@@ -22,11 +22,26 @@ buildDunePackage rec {
+   doCheck = true;
+   checkInputs = [ ounit2 ];
  
- buildDunePackage rec {
-   pname = "xenstore";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mirage";
-     repo = "ocaml-xenstore";
--    rev = "v${version}";
--    hash = "sha256-LaynsbCE/+2QfbQCOLZi8nw1rqmZtgrwAov9cSxYZw8=";
-+    rev = version;
-+    hash = "sha256-ghzrsWM5xYpTjY8FsD3GgRTXRWp4JXovsjKALGluAJU=";
+-  meta = with lib; {
++  meta = {
+     description = "Xenstore protocol in pure OCaml";
+-    license = licenses.lgpl21Only;
+-    maintainers = [ maintainers.sternenseemann ];
+-    teams = [ teams.xen ];
++    longDescription = ''
++      This repo contains:
++
++        1. a xenstore client library, a merge of the Mirage and XCP ones
++
++        2. a xenstore server library
++
++        3. a xenstore server instance which runs under Unix with libxc
++
++        4. a xenstore server instance which runs on mirage.
++
++
++        The client and the server libraries have sets of unit-tests.
++    '';
++    license = lib.licenses.lgpl21Only;
++    maintainers = with lib.maintainers; [ sternenseemann ];
++    teams = [ lib.teams.xen ];
+     homepage = "https://github.com/mirage/ocaml-xenstore";
++    changelog = "https://github.com/mirage/ocaml-xenstore/releases/tag/${version}";
    };
- 
-   propagatedBuildInputs = [ lwt ];
+ }

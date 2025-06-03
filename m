@@ -1,27 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xchm: enable on darwin
-Date: Tue, 03 Jun 2025 05:41:42 +0000
-Message-ID: <413448.c2933547729@nixpkgs.nixlore.dev>
-In-Reply-To: <413448@nixpkgs.nixlore.dev>
-References: <413448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] passh: remove usage of pname
+Date: Tue, 03 Jun 2025 05:41:49 +0000
+Message-ID: <413279.rc2122760731@nixpkgs.nixlore.dev>
+In-Reply-To: <413279.patch.c23d05cc867d@nixpkgs.nixlore.dev>
+References: <413279@nixpkgs.nixlore.dev> <413279.patch.c23d05cc867d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413448#issuecomment-2933547729
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413279#discussion_r2122760731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pa/passh/package.nix b/pkgs/by-name/pa/passh/package.nix
+> @@ -17,15 +17,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> -    cp ${finalAttrs.pname} $out/bin
+> +    cp passh $out/bin
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413448`
-Commit: `c2bbd452815a07df8244cf145def9e159770125a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xchm
+Use `install` and remove the mkdir line.

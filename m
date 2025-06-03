@@ -1,38 +1,39 @@
 From: "Merleur l'enchantin" <le.neko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwig-studio: 5.3.5 -> 5.3.8
-Date: Tue, 03 Jun 2025 14:59:03 +0000
-Message-ID: <413625.patch.077531fec987@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwig-studio: fix missing lcms dependency
+Date: Tue, 03 Jun 2025 14:59:04 +0000
+Message-ID: <413625.patch.976b85a9349f@nixpkgs.nixlore.dev>
 In-Reply-To: <413625@nixpkgs.nixlore.dev>
 References: <413625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413625/commits/077531fec987c291bf38ab53a73981bb594c045b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413625/commits/976b85a9349f23fd89e968c3dc06c64f478bf3bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec71f25aca0c85f41f599bf83de9df2301f98fef)
+(cherry picked from commit ca8ccdb5f20dfc080a87d7b92a5fb4ee0cf3248c)
 ---
- pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-index 38f8f1cac98c..a7eafdf1d201 100644
+index a7eafdf1d201..b4918bcd7eb6 100644
 --- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
 +++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-@@ -31,12 +31,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio-unwrapped";
--  version = "5.3.5";
-+  version = "5.3.8";
- 
-   src = fetchurl {
-     name = "bitwig-studio-${version}.deb";
-     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
--    hash = "sha256-dfEWOQTZVMUb6v+u2wQlFgTXupokFTjWgKKA6W/Rrzc=";
-+    hash = "sha256-ccDgNsKskEsaL3G5ISZUMckvFosMALFzEzOM9D4/Xgo=";
-   };
- 
-   nativeBuildInputs = [
+@@ -11,6 +11,7 @@
+   glib,
+   gtk3,
+   harfbuzz,
++  lcms,
+   lib,
+   libglvnd,
+   libjack2,
+@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
+     glib
+     gtk3
+     harfbuzz
++    lcms
+     libglvnd
+     libjack2
+     # libjpeg8 is required for converting jpeg's to colour palettes

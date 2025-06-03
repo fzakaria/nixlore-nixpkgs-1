@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2121.1 -> 2121.2
-Date: Mon, 02 Jun 2025 23:21:53 +0000
-Message-ID: <412527.c2932852818@nixpkgs.nixlore.dev>
-In-Reply-To: <412527@nixpkgs.nixlore.dev>
-References: <412527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snappy-manifolds: init at 1.2.1
+Date: Tue, 03 Jun 2025 00:07:24 +0000
+Message-ID: <412071.c2932948289@nixpkgs.nixlore.dev>
+In-Reply-To: <412071@nixpkgs.nixlore.dev>
+References: <412071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412527#issuecomment-2932852818
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412071#issuecomment-2932948289
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Welcome to Nixpkgs ❤️ There's pretty much nothing for me to nitpick about... great job!
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5539
+Thanks! I hope this can be merged soon.

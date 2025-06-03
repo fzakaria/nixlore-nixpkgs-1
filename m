@@ -1,37 +1,31 @@
 From: "bndlfm" <firefliesandlightningbugs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] updated winetricks
-Date: Tue, 03 Jun 2025 19:26:08 +0000
-Message-ID: <413699.patch.44d7f192ce40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] uncommented version and changed it to rev so as not to break winetricks.nix
+Date: Tue, 03 Jun 2025 19:26:09 +0000
+Message-ID: <413699.patch.641732678418@nixpkgs.nixlore.dev>
 In-Reply-To: <413699@nixpkgs.nixlore.dev>
 References: <413699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413699/commits/44d7f192ce402ca19eecc725696f7e8a77b69086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413699/commits/641732678418a0fac7e66b6af6c9f0b286663a35
 X-GitHub-Login: bndlfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/wine/sources.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 38bbca910c7a..56c2822034ed 100644
+index 56c2822034ed..f3a9d8935a07 100644
 --- a/pkgs/applications/emulators/wine/sources.nix
 +++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -240,11 +240,11 @@ rec {
+@@ -240,7 +240,7 @@ rec {
  
    winetricks = fetchFromGitHub rec {
      # https://github.com/Winetricks/winetricks/releases
--    version = "20250102";
--    hash = "sha256-Km2vVTYsLs091cjmNTW8Kqku3vdsEA0imTtZfqZWDQo=";
-+    # version = "20250102";
-+    hash = "";
+-    # version = "20250102";
++    version = "00427b6";
+     hash = "";
      owner = "Winetricks";
      repo = "winetricks";
--    rev = version;
-+    rev = "00427b6";
- 
-     updateScript = writeShellScript "update-winetricks" ''
-       ${updateScriptPreamble}

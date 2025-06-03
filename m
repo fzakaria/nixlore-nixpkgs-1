@@ -1,35 +1,25 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.owslib: 0.33.0 -> 0.34.0
-Date: Tue, 03 Jun 2025 08:20:26 +0000
-Message-ID: <413376.c2934085398@nixpkgs.nixlore.dev>
-In-Reply-To: <413376@nixpkgs.nixlore.dev>
-References: <413376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: Added flake option
+Date: Tue, 03 Jun 2025 08:22:56 +0000
+Message-ID: <413463.rc2123108003@nixpkgs.nixlore.dev>
+In-Reply-To: <413463.patch.b5b04bb14655@nixpkgs.nixlore.dev>
+References: <413463@nixpkgs.nixlore.dev> <413463.patch.b5b04bb14655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413376#issuecomment-2934085398
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413463#discussion_r2123108003
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -844,6 +849,16 @@ in
+>                  '';
+>                };
+>  
+> +              flake = lib.mkOption {
+> +                type = lib.types.nullOr lib.types.str;
+> +                default = null;
+> +                example = "github:NixOS/nixpkgs/master";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413376`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- python313Packages.cartopy
-- python313Packages.cartopy.dist
-- python313Packages.owslib
-- python313Packages.owslib.dist
-- qgis
-- qgis-ltr
+possibly a poor example as it isn't a NixOS configuration. I'm not sure what's a good neutral example though.

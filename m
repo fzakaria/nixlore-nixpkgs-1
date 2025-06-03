@@ -1,49 +1,80 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dfilemanager: drop
-Date: Tue, 03 Jun 2025 11:57:08 +0000
-Message-ID: <413566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dfilemanager: drop
+Date: Tue, 03 Jun 2025 11:57:09 +0000
+Message-ID: <413566.patch.a9491cd4ac9c@nixpkgs.nixlore.dev>
+In-Reply-To: <413566@nixpkgs.nixlore.dev>
+References: <413566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413566/commits/a9491cd4ac9cd2489454dc3674cb1941d758e016
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream last updated four years ago and can no longer be used in the KDE environment now.
-https://github.com/probonopd/dfilemanager
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/df/dfilemanager/package.nix | 42 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 2 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/df/dfilemanager/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413566
-base-commit: e8bb3205d73007fb23d41644e2cd8f7b6f30a321
+diff --git a/pkgs/by-name/df/dfilemanager/package.nix b/pkgs/by-name/df/dfilemanager/package.nix
+deleted file mode 100644
+index 74d65f0ecc16..000000000000
+--- a/pkgs/by-name/df/dfilemanager/package.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  libsForQt5,
+-  file,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "dfilemanager";
+-  version = "unstable-2021-02-20";
+-
+-  src = fetchFromGitHub {
+-    owner = "probonopd";
+-    repo = "dfilemanager";
+-    rev = "61179500a92575e05cf9a71d401c388726bfd73d";
+-    hash = "sha256-BHd2dZDVxy82vR6PyXIS5M6zBGJ4bQfOhdBCdOww4kc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    libsForQt5.wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    libsForQt5.qtbase
+-    libsForQt5.qttools
+-    libsForQt5.solid
+-    file
+-  ];
+-
+-  cmakeFlags = [ "-DQT5BUILD=true" ];
+-
+-  meta = {
+-    homepage = "https://github.com/probonopd/dfilemanager";
+-    description = "File manager written in Qt/C++";
+-    mainProgram = "dfm";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 761f9ec1c342..eae74be595b4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -529,6 +529,7 @@ mapAliases {
+ 
+   demjson = with python3Packages; toPythonApplication demjson; # Added 2022-01-18
+   devdash = throw "'devdash' has been removed as the upstream project was archived"; # Added 2025-03-27
++  dfilemanager = throw "'dfilemanager' has been dropped as it was unmaintained"; # Added 2025-06-03
+   dgsh = throw "'dgsh' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
+   dillong = throw "'dillong' has been removed, as upstream is abandoned since 2021-12-13. Use either 'dillo' or 'dillo-plus'. The latter integrates features from dillong."; # Added 2024-10-07

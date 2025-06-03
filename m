@@ -1,52 +1,76 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.curve25519-donna: remove as obsolete
-Date: Tue, 03 Jun 2025 19:38:08 +0000
-Message-ID: <413704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.curve25519-donna: remove as obsolete
+Date: Tue, 03 Jun 2025 19:38:09 +0000
+Message-ID: <413704.patch.7b3197bc1d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <413704@nixpkgs.nixlore.dev>
+References: <413704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413704/commits/7b3197bc1d5ed03c305704dfe008ad213e921f1f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/297434468
-
-No maintainer, last change in 2015, no dependents. Build failing on clang 19.
-
-Removed.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No maintainer, last change in 2015, no dependents.
 ---
+ .../curve25519-donna/default.nix              | 23 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/curve25519-donna/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413704
-base-commit: 3b6ac1937327e231397e84bf3f39494a408bb40d
+diff --git a/pkgs/development/python-modules/curve25519-donna/default.nix b/pkgs/development/python-modules/curve25519-donna/default.nix
+deleted file mode 100644
+index 8ff358be6905..000000000000
+--- a/pkgs/development/python-modules/curve25519-donna/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "curve25519-donna";
+-  version = "1.3";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1w0vkjyh4ki9n98lr2hg09f1lr1g3pz48kshrlic01ba6pasj60q";
+-  };
+-
+-  meta = with lib; {
+-    description = "Python wrapper for the portable curve25519-donna implementation";
+-    homepage = "http://code.google.com/p/curve25519-donna/";
+-    license = licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ae174ee65244..edfdea7789a9 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -166,6 +166,7 @@ mapAliases ({
+   cryptacular = throw "cryptacular was removed, because it was disabled on all python version since 3.6 and last updated in 2021"; # Added 2024-05-13
+   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
+   cufflinks = throw "cufflinks has removed, since it is abandoned and broken"; # added 2025-02-16
++  curve25519-donna = throw "curve25519-donna was removed, since it is abandoned and unmaintained since 2015"; # added 2025-06-03
+   cx_Freeze = cx-freeze; # added 2023-08-02
+   cx_oracle = cx-oracle; # added 2024-01-03
+   d2to1 = throw "d2to1 is archived and no longer works with setuptools v68"; # added 2023-07-30
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3aad48eeb4c9..0c0ebf216344 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3078,8 +3078,6 @@ self: super: with self; {
+ 
+   curtsies = callPackage ../development/python-modules/curtsies { };
+ 
+-  curve25519-donna = callPackage ../development/python-modules/curve25519-donna { };
+-
+   curvefitgui = callPackage ../development/python-modules/curvefitgui { };
+ 
+   customtkinter = callPackage ../development/python-modules/customtkinter { };

@@ -1,18 +1,20 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh-serve: wrapper for SSH ForceCommand
-Date: Tue, 03 Jun 2025 17:29:36 +0000
-Message-ID: <413627.c2936417983@nixpkgs.nixlore.dev>
-In-Reply-To: <413627@nixpkgs.nixlore.dev>
-References: <413627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mullvad-browser: 14.5.2 -> 14.5.3
+Date: Tue, 03 Jun 2025 17:33:26 +0000
+Message-ID: <413668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413627#issuecomment-2936417983
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Error: Unhandled error: HttpError: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID `8C71:1FE0FE:104E4E:10B538:683F2B65` and timestamp `2025-06-03 17:05:42 UTC`.
+Bot-based backport to `release-24.11`, triggered by a label in #413333.
 
-Hmmph.
-I guess I'll skip the amend&force push for now since that'd just amplify the problem.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413668
+base-commit: 667858166b89c072208ac151fa9502513d7d8389

@@ -1,15 +1,25 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: Steam; Add XDG Background Portal
-Date: Tue, 03 Jun 2025 15:40:14 +0000
-Message-ID: <412212.c2936037406@nixpkgs.nixlore.dev>
-In-Reply-To: <412212@nixpkgs.nixlore.dev>
-References: <412212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.chromadb: fixes
+Date: Tue, 03 Jun 2025 16:01:49 +0000
+Message-ID: <412528.rc2124327459@nixpkgs.nixlore.dev>
+In-Reply-To: <412528.rc2123057789@nixpkgs.nixlore.dev>
+References: <412528@nixpkgs.nixlore.dev> <412528.rc2123057789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412212#issuecomment-2936037406
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528#discussion_r2124327459
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hold on, isn't this just https://github.com/ValveSoftware/steam-for-linux/issues/9970 ? I don't thing we nixpkgs can do anything about that?
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -274,6 +274,10 @@ buildPythonPackage rec {
+>      writableTmpDirAsHomeHook
+>    ];
+>  
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+
+Nice! Removed this commit.

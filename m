@@ -1,52 +1,51 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mpi-pytest: 2025.4.0 -> 2025.5.0
-Date: Tue, 03 Jun 2025 08:52:13 +0000
-Message-ID: <413529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mpi-pytest: 2025.4.0 -> 2025.5.0 mpi-pytest now support OpenMPI forking mode, postPatch is no more needed.
+Date: Tue, 03 Jun 2025 08:52:14 +0000
+Message-ID: <413529.patch.bce8b8ba7378@nixpkgs.nixlore.dev>
+In-Reply-To: <413529@nixpkgs.nixlore.dev>
+References: <413529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413529/commits/bce8b8ba7378adc1728b071a430aae21b613fa2f
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpi-pytest now support OpenMPI forking mode, postPatch is no more needed.
-
 changelog: https://github.com/firedrakeproject/mpi-pytest/releases/tag/v2025.5.0
 
 diff: https://github.com/firedrakeproject/mpi-pytest/compare/v2025.4.0...v2025.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/mpi-pytest/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413529
-base-commit: b76411b241fe9b66a64c663006323d745bbdc1c9
+diff --git a/pkgs/development/python-modules/mpi-pytest/default.nix b/pkgs/development/python-modules/mpi-pytest/default.nix
+index 585307c94b83..740c0de6dc3b 100644
+--- a/pkgs/development/python-modules/mpi-pytest/default.nix
++++ b/pkgs/development/python-modules/mpi-pytest/default.nix
+@@ -11,23 +11,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "mpi-pytest";
+-  version = "2025.4.0";
++  version = "2025.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "firedrakeproject";
+     repo = "mpi-pytest";
+     tag = "v${version}";
+-    hash = "sha256-r9UB5H+qAJc6k2SVAiOCI2yRDLNv2zKRmfrAan+cX9I=";
++    hash = "sha256-Eq53rCM3xwY30BuGUaTH4Nuloc/9kGJMFhspLH04zqE=";
+   };
+ 
+-  # A temporary fixup to support fork mode with openmpi implementation
+-  # See https://github.com/firedrakeproject/mpi-pytest/pull/17
+-  postPatch = lib.optionalString (mpi4py.mpi.pname == "openmpi") ''
+-    substituteInPlace pytest_mpi/plugin.py \
+-      --replace-fail '"-genv", CHILD_PROCESS_FLAG, "1"' '"-x", f"{CHILD_PROCESS_FLAG}=1"'
+-  '';
+-
+   build-system = [
+     setuptools
+   ];

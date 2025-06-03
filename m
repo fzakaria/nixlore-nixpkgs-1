@@ -1,32 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
-Date: Tue, 03 Jun 2025 13:54:16 +0000
-Message-ID: <413589.rc2123902168@nixpkgs.nixlore.dev>
-In-Reply-To: <413589.rc2123891983@nixpkgs.nixlore.dev>
-References: <413589@nixpkgs.nixlore.dev> <413589.rc2123891983@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 13:54:59 +0000
+Message-ID: <413589.rc2123904899@nixpkgs.nixlore.dev>
+In-Reply-To: <413589.rc2123875552@nixpkgs.nixlore.dev>
+References: <413589@nixpkgs.nixlore.dev> <413589.rc2123875552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#discussion_r2123902168
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#discussion_r2123904899
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foot/package.nix b/pkgs/by-name/fo/foot/package.nix
-> @@ -220,16 +220,16 @@ stdenv.mkDerivation {
-> [...]
-> -    maintainers = [
-> -      maintainers.sternenseemann
-> -      maintainers.abbe
+> diff --git a/pkgs/by-name/fi/fiche/package.nix b/pkgs/by-name/fi/fiche/package.nix
+> @@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
+>  
+>      homepage = "https://github.com/solusipse/fiche";
+>      changelog = "https://github.com/solusipse/fiche/releases/tag/${version}";
+> -    license = licenses.mit;
+> -    maintainers = [ maintainers.pinpox ];
+> -    platforms = platforms.all;
 > +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      lib.maintainers.sternenseemann
-> +      lib.maintainers.abbe
->      ];
+> +    maintainers = [ lib.maintainers.pinpox ];
 
-Hi,
+@drupol
+could you look at https://github.com/NixOS/nixpkgs/pull/412535 pkgs/applications/networking/instant-messengers/twinkle/default.nix
 
-Yep i can address that in other commit.
-Have see this package.
-
-Best Regards
+It seems it was never truly fixed

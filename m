@@ -1,15 +1,27 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.xenstore: 2.3.0 -> 2.4.0
-Date: Tue, 03 Jun 2025 23:44:40 +0000
-Message-ID: <413745.c2937748545@nixpkgs.nixlore.dev>
-In-Reply-To: <413745@nixpkgs.nixlore.dev>
-References: <413745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
+Date: Tue, 03 Jun 2025 23:44:58 +0000
+Message-ID: <413747.rc2125129587@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.rc2125106578@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.rc2125106578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413745#issuecomment-2937748545
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2125129587
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulrikstrid Hello, can I have a question? This update (xenstore 2.4.0) [removes deprecated function](https://github.com/mirage/ocaml-xenstore/pull/55) `restrict`, but `ocamlPackages.xenstore-tool` is depends on it. I feel that applying the patch will be difficult because it involves a fundamental change. Would maintaining different versions of xenstore to resolve this issue? If not, would you suggest another solution? Unfortunately, [ocamlPackages.xenstore-tool](https://github.com/xapi-project/ocaml-xenstore-clients) doesn't accept issues.
+> diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  version = "1.55.0";
+> +  name = "nominal";
+> +  src = fetchFromGitHub {
+> +    owner = "nominal-io";
+> +    repo = "nominal-client";
+> +    rev = "537665d4dd4d0190640e7a08401e022b5e4ab2a8";
+> +    hash = "sha256-rWJNqCxSa///i5fl32vANmQL1U69AtY/fU6M2lYlHhU=";
+> +  };
+
+Why? `fetchFromGitHub` is preferred.

@@ -1,35 +1,48 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 21.0.0-unstable-2025-05-25 -> 21.0.0-unstable-2025-06-06
-Date: Tue, 03 Jun 2025 03:35:57 +0000
-Message-ID: <413475.patch.94940cba68a3@nixpkgs.nixlore.dev>
-In-Reply-To: <413475@nixpkgs.nixlore.dev>
-References: <413475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icewm: enable on darwin
+Date: Tue, 03 Jun 2025 03:36:35 +0000
+Message-ID: <413470.c2933279460@nixpkgs.nixlore.dev>
+In-Reply-To: <413470@nixpkgs.nixlore.dev>
+References: <413470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413475/commits/94940cba68a309f87a2110045b3adecbadd55905
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413470#issuecomment-2933279460
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 0b04e572e881..1762da6b16a8 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -33,9 +33,9 @@ let
-     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
-     "20.1.5".officialRelease.sha256 = "sha256-WKfY+VvAsZEEc0xYgF6+MsXDXZz7haMU6bxqmUpaHuQ=";
-     "21.0.0-git".gitRelease = {
--      rev = "0004c37c1cd55c461bbf24b83165d11f49be1397";
--      rev-version = "21.0.0-unstable-2025-05-25";
--      sha256 = "sha256-n8WFnYNb46kK7MEh7XF/Psdbn+KJQFKs/LQBZxCklY4=";
-+      rev = "9e2684e4cfb0a7e30d5e49f812127d07cdda600d";
-+      rev-version = "21.0.0-unstable-2025-06-06";
-+      sha256 = "sha256-OtIRNU+AuUaPhAsd0Kn0odAdPJhkV/139+DR6Ls0XrE=";
-     };
-   } // llvmVersions;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413470`
+Commit: `5957890e5b1992299ae426f8596d7ee8ab0db5db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- icewm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- icewm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- icewm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- icewm

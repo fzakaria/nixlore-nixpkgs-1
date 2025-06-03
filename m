@@ -1,43 +1,68 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tscli: init at 0.0.7
-Date: Tue, 03 Jun 2025 20:07:19 +0000
-Message-ID: <413709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tscli: init at 0.0.7
+Date: Tue, 03 Jun 2025 20:07:20 +0000
+Message-ID: <413709.patch.e32cdad1e815@nixpkgs.nixlore.dev>
+In-Reply-To: <413709@nixpkgs.nixlore.dev>
+References: <413709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413709/commits/e32cdad1e8153475ce0157031dc32e32a2cd23e5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tscli` is a fast, single-binary CLI for the Tailscale HTTP API. From your terminal you can manage devices, users, auth keys, webhooks, posture integrations, tailnet-wide settings, and even hit raw endpoints when the SDK hasn't caught up yet.
-
-It's early days: 0.0.7 is the version, Mr. Bond.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413709
-base-commit: 3d140585521cc2865583a8fe917ef58694a4a877
+ pkgs/by-name/ts/tscli/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ts/tscli/package.nix
+
+diff --git a/pkgs/by-name/ts/tscli/package.nix b/pkgs/by-name/ts/tscli/package.nix
+new file mode 100644
+index 000000000000..7573a782e6c1
+--- /dev/null
++++ b/pkgs/by-name/ts/tscli/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule rec {
++  pname = "tscli";
++  version = "0.0.7";
++
++  src = fetchFromGitHub {
++    owner = "jaxxstorm";
++    repo = "tscli";
++    tag = "v${version}";
++    hash = "sha256-o08ynbx+Pclme+xS00jx7096D2jHnvJg28UISZayxKY=";
++  };
++
++  vendorHash = "sha256-+4PFwEib/8o+1mk5SOkIZkK7W1elIFToU1DI9P8s1Y8=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-X=github.com/jaxxstorm/tscli/pkg/version.Version=${version}"
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd tscli \
++      --bash <($out/bin/tscli -k XXX completion bash) \
++      --fish <($out/bin/tscli -k XXX completion fish) \
++      --zsh <($out/bin/tscli -k XXX completion zsh)
++  '';
++
++  meta = {
++    description = "A CLI tool to interact with the Tailscale API";
++    homepage = "https://github.com/jaxxstorm/tscli";
++    changelog = "https://github.com/jaxxstorm/tscli/releases/tag/${src.tag}/CHANGELOG.md";
++    mainProgram = "tscli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ philiptaron ];
++  };
++}

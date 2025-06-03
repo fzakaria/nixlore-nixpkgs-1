@@ -1,100 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tail-tray: 0.2.22 -> 0.2.23
-Date: Tue, 03 Jun 2025 03:06:25 +0000
-Message-ID: <413469.patch.4e5773eeda27@nixpkgs.nixlore.dev>
-In-Reply-To: <413469@nixpkgs.nixlore.dev>
-References: <413469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] icewm: enable on darwin
+Date: Tue, 03 Jun 2025 03:07:23 +0000
+Message-ID: <413470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413469/commits/4e5773eeda27bc5eb25282693473940738a8525e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413470
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SneWs/tail-tray/compare/refs/tags/v0.2.22...refs/tags/v0.2.23
+- **icewm: enable on darwin**
+- **icewm: modernize**
 
-Changelog: https://github.com/SneWs/tail-tray/releases/tag/v0.2.23
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ta/tail-tray/desktop.patch | 16 ----------------
- pkgs/by-name/ta/tail-tray/package.nix   | 20 +++++++++++++-------
- 2 files changed, 13 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/by-name/ta/tail-tray/desktop.patch
 
-diff --git a/pkgs/by-name/ta/tail-tray/desktop.patch b/pkgs/by-name/ta/tail-tray/desktop.patch
-deleted file mode 100644
-index 56162f2f4c01..000000000000
---- a/pkgs/by-name/ta/tail-tray/desktop.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/tail-tray.desktop.in b/tail-tray.desktop.in
--index 2d1c7be..5e859ae 100644
----- a/tail-tray.desktop.in
--+++ b/tail-tray.desktop.in
--@@ -2,8 +2,8 @@
-- Name=Tail Tray
-- GenericName=Tail Tray
-- Comment=Tailscale Tray Application
---Exec=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_BINDIR@/tail-tray
---Icon=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_DATAROOTDIR@/icons/hicolor/128x128/apps/tailscale.png
--+Exec=@CMAKE_INSTALL_PREFIX@/bin/tail-tray
--+Icon=@CMAKE_INSTALL_PREFIX@/share/icons/hicolor/128x128/apps/tailscale.png
-- Type=Application
-- Categories=Qt;KDE;Utility;X-Networking;X-Internet;X-VPN;
-- StartupNotify=true
--
-diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-index e91844da2856..883285623381 100644
---- a/pkgs/by-name/ta/tail-tray/package.nix
-+++ b/pkgs/by-name/ta/tail-tray/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   davfs2,
-   cmake,
-   extra-cmake-modules,
-@@ -11,15 +12,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tail-tray";
--  version = "0.2.22";
-+  version = "0.2.23";
- 
-   src = fetchFromGitHub {
-     owner = "SneWs";
-     repo = "tail-tray";
-     tag = "v${version}";
--    sha256 = "sha256-1tYuZBJFIGwub3wJR/Ms1Dybhn3KMzKYrpgzZEXwqWU=";
-+    hash = "sha256-fnr7EheVG3G4oLAe9liAy5qCDED/7eL0mUiE0qXsco4=";
-   };
- 
-+  patches = [
-+    # https://github.com/SneWs/tail-tray/pull/82
-+    (fetchpatch {
-+      name = "dont-use-absoulte-paths-in-desktop-file.patch";
-+      url = "https://github.com/SneWs/tail-tray/commit/08aa4a4e061f21c2dcd07c94249f2eb15c4e4416.patch";
-+      hash = "sha256-6YOJes40e2rgVabYns55M5h1FGyFG+gjSewCaXesT8U=";
-+    })
-+  ];
-+
-   nativeBuildInputs = with kdePackages; [
-     wrapQtAppsHook
-     qttools
-@@ -39,14 +49,10 @@ stdenv.mkDerivation rec {
-     "-DDAVFS_ENABLED=ON"
-   ];
- 
--  patches = [
--    ./desktop.patch
--  ];
--
-   meta = {
-     description = "Tray icon to manage Tailscale";
-     homepage = "https://github.com/SneWs/tail-tray";
--    changelog = "https://github.com/SneWs/tail-tray/releases/tag/${version}";
-+    changelog = "https://github.com/SneWs/tail-tray/releases/tag/${src.tag}";
-     mainProgram = "tail-tray";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ Svenum ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413470
+base-commit: ac4dd85979ee6eeac9a5f7aa95534f667a26e980

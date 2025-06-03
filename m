@@ -1,31 +1,18 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] _1oom: add marcin-serwin to maintainers
-Date: Tue, 03 Jun 2025 17:29:31 +0000
-Message-ID: <413667.patch.2a495be3d3af@nixpkgs.nixlore.dev>
-In-Reply-To: <413667@nixpkgs.nixlore.dev>
-References: <413667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh-serve: wrapper for SSH ForceCommand
+Date: Tue, 03 Jun 2025 17:29:36 +0000
+Message-ID: <413627.c2936417983@nixpkgs.nixlore.dev>
+In-Reply-To: <413627@nixpkgs.nixlore.dev>
+References: <413627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413667/commits/2a495be3d3afac302e2ac41547e384f24a1a7be2
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413627#issuecomment-2936417983
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/_1/_1oom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Error: Unhandled error: HttpError: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID `8C71:1FE0FE:104E4E:10B538:683F2B65` and timestamp `2025-06-03 17:05:42 UTC`.
 
-diff --git a/pkgs/by-name/_1/_1oom/package.nix b/pkgs/by-name/_1/_1oom/package.nix
-index 652188c396a2..1c9a9675ee5d 100644
---- a/pkgs/by-name/_1/_1oom/package.nix
-+++ b/pkgs/by-name/_1/_1oom/package.nix
-@@ -58,6 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Master of Orion (1993) game engine recreation; a more updated fork";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ marcin-serwin ];
-   };
- })
+Hmmph.
+I guess I'll skip the amend&force push for now since that'd just amplify the problem.

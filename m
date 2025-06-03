@@ -1,49 +1,20 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] readest: 0.9.53 -> 0.9.55
-Date: Tue, 03 Jun 2025 16:07:26 +0000
-Message-ID: <413638.patch.68386963006b@nixpkgs.nixlore.dev>
-In-Reply-To: <413638@nixpkgs.nixlore.dev>
-References: <413638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ArchiSteamFarm: 6.1.5.2 -> 6.1.6.7
+Date: Tue, 03 Jun 2025 16:10:42 +0000
+Message-ID: <413639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413638/commits/68386963006b88f17e80466a8054a5a50d20187b
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.55
-Diff: https://github.com/readest/readest/compare/v0.9.53...v0.9.55
----
- pkgs/by-name/re/readest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #413356.
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index aa2f4cfb47a0..fe10ac5d9d05 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -20,13 +20,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.53";
-+  version = "0.9.55";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iRhLONB3kHM9XOSpunyjf757WoSXaMfP3/T8zL399kU=";
-+    hash = "sha256-S6S2oC+e6sDBPuuivV7tG4OwYCJQaFtsQ09Vt2vzmgc=";
-     fetchSubmodules = true;
-   };
- 
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-3XaPsp2FXIyc7K2VEcf9590M7ALBTpE6331AzLYNX+Y=";
-+    hash = "sha256-XbXMtGYywK9GPOMYFdUoklYJ3memJOkUZrw0slzjifw=";
-   };
- 
-   pnpmRoot = "../..";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413639
+base-commit: 9ff500cd9e123f46c55855eca64beccead29b152

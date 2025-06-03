@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] miniupnpc: fix external-ip command
-Date: Tue, 03 Jun 2025 14:33:34 +0000
-Message-ID: <413619.patch.937f8bf22420@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] miniupnpc: finalAttrs
+Date: Tue, 03 Jun 2025 14:33:35 +0000
+Message-ID: <413619.patch.21205258f5bb@nixpkgs.nixlore.dev>
 In-Reply-To: <413619@nixpkgs.nixlore.dev>
 References: <413619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413619/commits/937f8bf22420e27f54f0caff2a3b82adb2d62f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413619/commits/21205258f5bb0a07cd397b7384c3c283455eda59
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/mi/miniupnpc/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/mi/miniupnpc/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/mi/miniupnpc/package.nix b/pkgs/by-name/mi/miniupnpc/package.nix
-index 08a98bbe4c00..da622d060320 100644
+index da622d060320..d49f0c77a468 100644
 --- a/pkgs/by-name/mi/miniupnpc/package.nix
 +++ b/pkgs/by-name/mi/miniupnpc/package.nix
-@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
-     mv $out/bin/upnpc-* $out/bin/upnpc
-     mv $out/bin/upnp-listdevices-* $out/bin/upnp-listdevices
-     mv $out/bin/external-ip.sh $out/bin/external-ip
-+    chmod +x $out/bin/external-ip
-+    patchShebangs $out/bin/external-ip
-+    substituteInPlace $out/bin/external-ip \
-+      --replace-fail "upnpc" $out/bin/upnpc
-   '';
+@@ -7,18 +7,18 @@
+   nixosTests,
+ }:
  
-   __darwinAllowLocalNetworking = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "miniupnpc";
+   version = "2.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "miniupnp";
+     repo = "miniupnp";
+-    tag = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] version}";
++    tag = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+     hash = "sha256-8EWchUppW4H2kEUCGBXIk1meARJj2usKKO5gFYPoW3s=";
+   };
+ 
+-  sourceRoot = "${src.name}/miniupnpc";
++  sourceRoot = "${finalAttrs.src.name}/miniupnpc";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+@@ -58,4 +58,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.bsd3;
+     mainProgram = "upnpc";
+   };
+-}
++})

@@ -1,19 +1,17 @@
-From: "johnnyfleet" <johnnyfleet@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluemail: Redirect of OAuth flow fails
-Date: Tue, 03 Jun 2025 09:29:23 +0000
-Message-ID: <411000.c2934352215@nixpkgs.nixlore.dev>
-In-Reply-To: <411000@nixpkgs.nixlore.dev>
-References: <411000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zarf: 0.54.0 -> 0.55.6
+Date: Tue, 03 Jun 2025 12:36:32 +0000
+Message-ID: <411043.c2935035745@nixpkgs.nixlore.dev>
+In-Reply-To: <411043@nixpkgs.nixlore.dev>
+References: <411043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411000#issuecomment-2934352215
-X-GitHub-Login: johnnyfleet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411043#issuecomment-2935035745
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok let me wait and see if it is resolved when I reinstall it properly when its in unstable channel. 
+This PR is a complete mess, I picked the update here: https://github.com/NixOS/nixpkgs/pull/413577 .
 
-I'll leave this issue open until I've tested then. 
-
-Thank you.
+Please do not PR from your master branch in the future, this just creates a headache when rebasing and whenever you accidentially update your master branch.

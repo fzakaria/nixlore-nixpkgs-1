@@ -1,48 +1,88 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishnet: hardcode pname values
-Date: Tue, 03 Jun 2025 17:10:56 +0000
-Message-ID: <413658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishnet: hardcode strings and refactor meta
+Date: Tue, 03 Jun 2025 17:10:57 +0000
+Message-ID: <413658.patch.4febc8fce709@nixpkgs.nixlore.dev>
+In-Reply-To: <413658@nixpkgs.nixlore.dev>
+References: <413658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413658/commits/4febc8fce709ce76b21a6f09f728ab1d633dac5b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hardcode finalAttrs.pname in fishnet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/fishnet/package.nix | 12 ++++++------
+ pkgs/by-name/fi/fishnet/update.bash |  8 ++++----
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413658
-base-commit: 0388a181fc8caea38a1d56819dc287d80882bd0d
+diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
+index dc36b15d8e4a..f850fd528fe3 100644
+--- a/pkgs/by-name/fi/fishnet/package.nix
++++ b/pkgs/by-name/fi/fishnet/package.nix
+@@ -51,12 +51,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     versionCheckHook
+   ];
+   doInstallCheck = true;
+-  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgram = "${placeholder "out"}/bin/fishnet";
+   versionCheckProgramArg = "--version";
+ 
+   passthru = {
+     updateScript = lib.getExe (writeShellApplication {
+-      name = "update-${finalAttrs.pname}";
++      name = "update-fishnet";
+ 
+       runtimeInputs = [
+         curl
+@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       runtimeEnv = {
+         PNAME = finalAttrs.pname;
+         PKG_FILE = builtins.toString ./package.nix;
+-        GITHUB_REPOSITORY = "${finalAttrs.src.owner}/${finalAttrs.src.repo}";
++        GITHUB_REPOSITORY = "lichess-org/fishnet";
+         NNUE_BIG_FILE = nnueBigFile;
+         NNUE_BIG_HASH = nnueBigHash;
+         NNUE_SMALL_FILE = nnueSmallFile;
+@@ -79,11 +79,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     });
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Distributed Stockfish analysis for lichess.org";
+     homepage = "https://github.com/lichess-org/fishnet";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
+       tu-maurice
+       thibaultd
+     ];
+diff --git a/pkgs/by-name/fi/fishnet/update.bash b/pkgs/by-name/fi/fishnet/update.bash
+index 6e40cba6bfec..b00dc5c8050b 100644
+--- a/pkgs/by-name/fi/fishnet/update.bash
++++ b/pkgs/by-name/fi/fishnet/update.bash
+@@ -1,9 +1,9 @@
+ new_version="$(
+-    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" |
++    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/lichess-org/fishnet/releases/latest" |
+         jq '.tag_name | ltrimstr("v")' --raw-output
+ )"
+ stockfish_revision="$(
+-    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/Stockfish?ref=v$new_version" |
++    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/lichess-org/fishnet/contents/Stockfish?ref=v$new_version" |
+         jq .sha --raw-output
+ )"
+ stockfish_header="$(
+@@ -37,7 +37,7 @@ pkg_body="${pkg_body//"$NNUE_SMALL_HASH"/"$new_nnue_small_hash"}"
+ echo "$pkg_body" >"$PKG_FILE"
+ 
+ # Update version, src
+-update-source-version "$PNAME" "$new_version" --ignore-same-version --print-changes
++update-source-version "fishnet" "$new_version" --ignore-same-version --print-changes
+ 
+ # Update cargoHash
+-nix-update --version=skip "$PNAME"
++nix-update --version=skip "fishnet"

@@ -1,56 +1,79 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pocket-id: harden after backend-frontend merge
-Date: Tue, 03 Jun 2025 21:21:50 +0000
-Message-ID: <413727.patch.259a75fb1fff@nixpkgs.nixlore.dev>
-In-Reply-To: <413727@nixpkgs.nixlore.dev>
-References: <413727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nextcloud: add mail config options
+Date: Tue, 03 Jun 2025 21:23:50 +0000
+Message-ID: <413728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413727/commits/259a75fb1fffd1ce6213ae32c2cfdf586ca405eb
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413728
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/pocket-id.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+make it easyer to config mail for nextcloud and also be able to inject the secret as passFile:
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index 62259a7959a4..c3a93869dd1e 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -174,12 +174,12 @@ in
-           CapabilityBoundingSet = "";
-           DeviceAllow = "";
-           DevicePolicy = "closed";
--          #IPAddressDeny = "any"; # communicates with the frontend
-+          #IPAddressDeny = "any"; # provides the service through network
-           LockPersonality = true;
-           MemoryDenyWriteExecute = true;
-           NoNewPrivileges = true;
-           PrivateDevices = true;
--          PrivateNetwork = false; # communicates with the frontend
-+          PrivateNetwork = false; # provides the service through network
-           PrivateTmp = true;
-           PrivateUsers = true;
-           ProcSubset = "pid";
-@@ -191,7 +191,8 @@ in
-           ProtectKernelModules = true;
-           ProtectKernelTunables = true;
-           ProtectProc = "invisible";
--          ProtectSystem = "full"; # needs to write in cfg.dataDir
-+          ProtectSystem = "strict";
-+          ReadWritePaths = [ cfg.dataDir ];
-           RemoveIPC = true;
-           RestrictAddressFamilies = [
-             "AF_INET"
-@@ -212,7 +213,7 @@ in
-             "@privileged"
-             "@raw-io"
-             "@reboot"
--            #"@resources" # vm test segfaults
-+            "@resources"
-             "@swap"
-           ];
-           UMask = "0077";
+from
+```nix
+settings = {
+  # ...
+  mail_smtpmode = "smtp";
+  mail_smtpsecure = "ssl";
+  mail_sendmailmode = "smtp";
+  mail_from_address = "cloud";
+  mail_domain = "example.com";
+  mail_smtphost = "example.com";
+  mail_smtpport = 465;
+  mail_smtpauth = 1;
+  mail_smtpname = "cloud_service@example.com";
+  mail_smtppassword = "sehr geheim";
+};
+```
+to:
+```nix
+config = {
+  # ...
+  mail = {
+    mode = "smtp";
+    secure = true;
+    host = "example.com";
+    domain = "example.com";
+    fromAddress = "cloud";
+    user = "cloud_service@example.com";
+    passFile = "/var/secrets/nextcloud-smtp-password";
+  };
+};
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413728
+base-commit: bd5737115442124018f6786dedf1151f2dee2cb5

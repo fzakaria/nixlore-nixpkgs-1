@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: Fix build error with current Qt6
-Date: Tue, 03 Jun 2025 00:32:55 +0000
-Message-ID: <413051.c2932981212@nixpkgs.nixlore.dev>
-In-Reply-To: <413051@nixpkgs.nixlore.dev>
-References: <413051@nixpkgs.nixlore.dev>
+Subject: Re: nixos/limine: switch to UKI from bzImage
+Date: Tue, 03 Jun 2025 00:34:37 +0000
+Message-ID: <413039.c2932984358@nixpkgs.nixlore.dev>
+In-Reply-To: <413039@nixpkgs.nixlore.dev>
+References: <413039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413051#issuecomment-2932981212
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413039#issuecomment-2932984358
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's `patch.patch` on the current version: https://aur.archlinux.org/packages/imgbrd-grabber
+I think we can implement it with a extension first and consider RFC later.

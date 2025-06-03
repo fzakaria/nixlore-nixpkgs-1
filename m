@@ -1,27 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
-Date: Tue, 03 Jun 2025 11:22:59 +0000
-Message-ID: <413395.rc2123516704@nixpkgs.nixlore.dev>
-In-Reply-To: <413395.rc2122331832@nixpkgs.nixlore.dev>
-References: <413395@nixpkgs.nixlore.dev> <413395.rc2122331832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: limit installer iso binary bootstraps
+Date: Tue, 03 Jun 2025 11:23:40 +0000
+Message-ID: <413539.rc2123518087@nixpkgs.nixlore.dev>
+In-Reply-To: <413539.rc2123482633@nixpkgs.nixlore.dev>
+References: <413539@nixpkgs.nixlore.dev> <413539.rc2123482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2123516704
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413539#discussion_r2123518087
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    vectorcode
-> +    vimPlugins.plenary-nvim
-> +  ];
-> +
-> +  buildInputs = [ vectorcode ];
-> +
-> +  postPatch = ''
-> +    cp -r ../lua .
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -863,6 +863,18 @@ in
+>        )
+>      ];
+>  
+> +    nixpkgs.config.allowNonSource = false;
+> +    nixpkgs.config.allowNonSourcePredicate =
 
-Ok, I missed this part then. Thanks.
+hm, I was not aware `nixos-rebuild build-image` would use `installer/cd-dvd/iso-image.nix`

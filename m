@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.7 -> 0.20.8
-Date: Tue, 03 Jun 2025 00:00:43 +0000
-Message-ID: <413408.merged.1748908843@nixpkgs.nixlore.dev>
-In-Reply-To: <413408@nixpkgs.nixlore.dev>
-References: <413408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
+Date: Tue, 03 Jun 2025 00:01:49 +0000
+Message-ID: <413395.rc2122358014@nixpkgs.nixlore.dev>
+In-Reply-To: <413395.rc2122353850@nixpkgs.nixlore.dev>
+References: <413395@nixpkgs.nixlore.dev> <413395.rc2122353850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413408
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2122358014
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b66f0c4519bb03003ed18b21848b52e77d7a439c.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "vectorcode.nvim";
+> +
+> +  sourceRoot = "${src.name}/plugin";
+> +
+> +  dependencies = [
+> +    vectorcode
+> +    vimPlugins.plenary-nvim
+> +  ];
+
+Fixed

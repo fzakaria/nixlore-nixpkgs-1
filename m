@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16-builder: remove
-Date: Tue, 03 Jun 2025 12:46:21 +0000
-Message-ID: <413554.r2892188061@nixpkgs.nixlore.dev>
-In-Reply-To: <413554@nixpkgs.nixlore.dev>
-References: <413554@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.meson-python
+Date: Tue, 03 Jun 2025 12:48:31 +0000
+Message-ID: <413252.c2935081644@nixpkgs.nixlore.dev>
+In-Reply-To: <413252@nixpkgs.nixlore.dev>
+References: <413252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413554#pullrequestreview-2892188061
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413252#issuecomment-2935081644
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks :)
 
-I added a release notes. Thanks!
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+- https://github.com/mesonbuild/meson-python/issues/760

@@ -1,27 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] passh: remove usage of pname
-Date: Tue, 03 Jun 2025 17:38:55 +0000
-Message-ID: <413279.rc2124507190@nixpkgs.nixlore.dev>
-In-Reply-To: <413279.patch.c23d05cc867d@nixpkgs.nixlore.dev>
-References: <413279@nixpkgs.nixlore.dev> <413279.patch.c23d05cc867d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.1 -> 0.7.2
+Date: Tue, 03 Jun 2025 17:46:06 +0000
+Message-ID: <413263.r2893491296@nixpkgs.nixlore.dev>
+In-Reply-To: <413263@nixpkgs.nixlore.dev>
+References: <413263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413279#discussion_r2124507190
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413263#pullrequestreview-2893491296
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passh/package.nix b/pkgs/by-name/pa/passh/package.nix
-> @@ -16,16 +16,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  meta = {
->      homepage = "https://github.com/clarkwang/passh";
->      description = "Sshpass alternative for non-interactive ssh auth";
-> -    license = licenses.gpl3;
-> -    maintainers = [ maintainers.lovesegfault ];
-> -    mainProgram = finalAttrs.pname;
-> -    platforms = platforms.unix;
-> +    license = lib.licenses.gpl3Plus;
+Approved.
 
-Could you confirm that `gpl3Plus` was used, and not `gpl3` or `gpl3Only`? Sharing your investigation notes would be helpful, especially regarding license changes for existing packages.
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

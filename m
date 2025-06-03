@@ -1,61 +1,87 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] cljfmt: refactor to finalAttrs style
-Date: Tue, 03 Jun 2025 17:24:07 +0000
-Message-ID: <413663.patch.c6180d044df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] cljstyle: refactor to finalAttrs style
+Date: Tue, 03 Jun 2025 17:24:08 +0000
+Message-ID: <413663.patch.85238bccd050@nixpkgs.nixlore.dev>
 In-Reply-To: <413663@nixpkgs.nixlore.dev>
 References: <413663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/c6180d044df563c92834805c7e8882ec358b78f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/85238bccd05092b1e7f82acfd86068ba6df685eb
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cljfmt/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/cl/cljstyle/package.nix | 34 ++++++++++++----------------
+ 1 file changed, 14 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
-index eee267c6bdef..ccc7cac8f6b8 100644
---- a/pkgs/by-name/cl/cljfmt/package.nix
-+++ b/pkgs/by-name/cl/cljfmt/package.nix
-@@ -4,15 +4,14 @@
+diff --git a/pkgs/by-name/cl/cljstyle/package.nix b/pkgs/by-name/cl/cljstyle/package.nix
+index f27f1bd57957..9685a24151bd 100644
+--- a/pkgs/by-name/cl/cljstyle/package.nix
++++ b/pkgs/by-name/cl/cljstyle/package.nix
+@@ -3,50 +3,44 @@
+   buildGraalvmNativeImage,
+   fetchMavenArtifact,
    fetchurl,
-   nix-update-script,
-   testers,
--  cljfmt,
+-  graalvmPackages,
+   versionCheckHook,
  }:
  
--buildGraalvmNativeImage rec {
+-let
 +buildGraalvmNativeImage (finalAttrs: {
-   pname = "cljfmt";
-   version = "0.13.1";
+   pname = "cljstyle";
+   version = "0.17.642";
  
+-  # must be on classpath to build native image
+-  graal-build-time = fetchMavenArtifact {
+-    repos = [ "https://repo.clojars.org/" ];
+-    groupId = "com.github.clj-easy";
+-    artifactId = "graal-build-time";
+-    version = "1.0.5";
+-    hash = "sha256-M6/U27a5n/QGuUzGmo8KphVnNa2K+LFajP5coZiFXoY=";
+-  };
+-in
+-buildGraalvmNativeImage {
+-  inherit pname version;
+-
    src = fetchurl {
--    url = "https://github.com/weavejester/cljfmt/releases/download/${version}/cljfmt-${version}-standalone.jar";
-+    url = "https://github.com/weavejester/cljfmt/releases/download/${finalAttrs.version}/cljfmt-${finalAttrs.version}-standalone.jar";
-     hash = "sha256-Dj1g6hMzRhqm0pJggODVFgEkayB2Wdh3d0z6RglHbgY=";
+-    url = "https://github.com/greglook/${pname}/releases/download/${version}/${pname}-${version}.jar";
++    url = "https://github.com/greglook/cljstyle/releases/download/${finalAttrs.version}/cljstyle-${finalAttrs.version}.jar";
+     hash = "sha256-AkCuTZeDXbNBuwPZEMhYGF/oOGIKq5zVDwL8xwnj+mE=";
    };
  
-@@ -28,8 +27,8 @@ buildGraalvmNativeImage rec {
-   passthru.updateScript = nix-update-script { };
+-  graalvmDrv = graalvmPackages.graalvm-ce;
+-
+   extraNativeImageBuildArgs = [
+     "-H:+ReportExceptionStackTraces"
+     "--no-fallback"
+-    "-cp ${graal-build-time.passthru.jar}"
++    "-cp ${finalAttrs.finalPackage.passthru.graal-build-time.passthru.jar}"
+   ];
  
-   passthru.tests.version = testers.testVersion {
--    inherit version;
--    package = cljfmt;
-+    inherit (finalAttrs) version;
-+    package = finalAttrs.finalPackage;
-     command = "cljfmt --version";
-   };
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = [ "version" ];
  
-@@ -39,7 +38,7 @@ buildGraalvmNativeImage rec {
-     homepage = "https://github.com/weavejester/cljfmt";
++  # must be on classpath to build native image
++  passthru.graal-build-time = fetchMavenArtifact {
++    repos = [ "https://repo.clojars.org/" ];
++    groupId = "com.github.clj-easy";
++    artifactId = "graal-build-time";
++    version = "1.0.5";
++    hash = "sha256-M6/U27a5n/QGuUzGmo8KphVnNa2K+LFajP5coZiFXoY=";
++  };
++
+   meta = {
+     description = "Tool for formatting Clojure code";
+     homepage = "https://github.com/greglook/cljstyle";
      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
      license = lib.licenses.epl10;
--    changelog = "https://github.com/weavejester/cljfmt/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/weavejester/cljfmt/blob/${finalAttrs.version}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [ sg-qwt ];
+-    changelog = "https://github.com/greglook/cljstyle/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/greglook/cljstyle/blob/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ psyclyx ];
+     mainProgram = "cljstyle";
    };
 -}
 +})

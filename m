@@ -1,25 +1,22 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bruno: fix version in about page
-Date: Tue, 03 Jun 2025 20:26:40 +0000
-Message-ID: <411803.c2937085478@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 20:52:14 +0000
+Message-ID: <411803.c2937157503@nixpkgs.nixlore.dev>
 In-Reply-To: <411803@nixpkgs.nixlore.dev>
 References: <411803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2937085478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2937157503
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh no, this broke already 🙈 Sorry!
-> 
-> [hydra.nixos.org/build/299121462/nixlog/5](https://hydra.nixos.org/build/299121462/nixlog/5)
-> 
-> Seems jq and sponge aren't available in the patch phase anymore. What's the correct way to fix this?
+I found out why all of this happens: initially we build with `${jq}/bin/jq` in `postPatch`, then switched to just using `jq` and putting it in `nativeBuildInputs`.  Even after we switched to `jq`, an output with `${jq}/bin/jq` was used, so it worked for us who built it previously, but not for everyone else (and bumping bruno "invalidated the cache")
 
-This is still an issue on master (and soon unstable)
+In more detail the problem is passing `postPatch` to `npmDeps`, but not passing `nativeBuildInput`, which results in the expected `jq: command not found` error. 
+https://github.com/NixOS/nixpkgs/blob/ada12b769e90e13b1d57e5229587a135e5de9fbe/pkgs/build-support/node/build-npm-package/default.nix#L55-L66
 
-The combination of this PR and #412925 caused it somehow (fails on 01d0f710afc6f2e3739d10e0731ad93056d60540 but works one commit prior on 83ae70ea0415026d51d4a12bb82c962a2eaab5b0)
+Previously this was done, but got reverted because it caused worse problems (https://github.com/NixOS/nixpkgs/pull/395547)
 
-I have no idea how can it not find `jq` and `sponge` when they are in `nativeBuildInputs`, and the first bad commit didn't touch that at all
+I think the best fix is just using `${jq}/bin/jq` here

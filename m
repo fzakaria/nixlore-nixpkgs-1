@@ -1,143 +1,149 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Tue, 03 Jun 2025 07:15:36 +0000
-Message-ID: <413332.c2933842947@nixpkgs.nixlore.dev>
-In-Reply-To: <413332@nixpkgs.nixlore.dev>
-References: <413332@nixpkgs.nixlore.dev>
+Subject: nixos/pulseaudio: using `lib.mkForce true` on `hardware.pulseaudio.enable` brakes modules system (but its deprecated)
+Date: Tue, 03 Jun 2025 07:22:59 +0000
+Message-ID: <413505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#issuecomment-2933842947
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413505
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Nixpkgs version
+
+- Stable (25.05)
+
+### Describe the bug
+
+If I have the following in my nix config:
+
+```nix
+ hardware.pulseaudio.enable = lib.mkForce false;
 ```
-=================================== FAILURES ===================================
-_____________________ TestConnection.test_shutdown_closed ______________________
 
-self = <tests.test_ssl.TestConnection object at 0x7fed2e9a4a40>
+This was a left-over form 24.11, the **option** is deprecated but I dont get any warning at all. However:
 
-    def test_shutdown_closed(self):
-        """
-        If the underlying socket is closed, `Connection.shutdown` propagates
-        the write error from the low level write call.
-        """
-        server, client = loopback()
-        server.sock_shutdown(2)
-        with pytest.raises(SysCallError) as exc:
->           server.shutdown()
+then that breaks the module system (`hardware.pulseaudio.enable = false;` astonishingly works):
 
-tests/test_ssl.py:2464:
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/SSL.py:2426: in shutdown
-    self._raise_ssl_error(self._ssl, result)
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/SSL.py:1907: in _raise_ssl_error
-    _raise_current_error()
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+```shell
+ … while evaluating the option `system.build.toplevel':
 
-exception_type = <class 'OpenSSL.SSL.Error'>
+       … while evaluating definitions from `/nix/store/malv0jrc9p3nm4rqjqg1y3v7h3bck176-source/nixos/modules/system/activation/top-level.nix':
 
-    def exception_from_error_queue(exception_type: Type[Exception]) -> NoReturn:
-        """
-        Convert an OpenSSL library failure into a Python exception.
+       … while evaluating the option `assertions':
 
-        When a call to the native OpenSSL library fails, this is usually signalled
-        by the return value, and an error code is stored in an error queue
-        associated with the current thread. The err library provides functions to
-        obtain these error codes and textual error messages.
-        """
-        errors = []
+       … while evaluating definitions from `/nix/store/pd9rhn1qcpbfxjd1ppj3khfqfmalq6r1-source/nixos/common.nix':
 
-        while True:
-            error = lib.ERR_get_error()
-            if error == 0:
-                break
-            errors.append(
-                (
-                    text(lib.ERR_lib_error_string(error)),
-                    text(lib.ERR_func_error_string(error)),
-                    text(lib.ERR_reason_error_string(error)),
-                )
-            )
+       … while evaluating the option `home-manager.users.nixos.assertions':
 
->       raise exception_type(errors)
-E       OpenSSL.SSL.Error: [('system library', '', '')]
+       … while evaluating definitions from `/nix/store/pd9rhn1qcpbfxjd1ppj3khfqfmalq6r1-source/modules/systemd.nix':
 
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/_util.py:57: Error
-______________________ TestConnectionSendall.test_closed _______________________
+       … while evaluating the option `home-manager.users.nixos.home.username':
 
-self = <tests.test_ssl.TestConnectionSendall object at 0x7fed2e9c17c0>
+       … while evaluating definitions from `/nix/store/pd9rhn1qcpbfxjd1ppj3khfqfmalq6r1-source/nixos/common.nix':
 
-    def test_closed(self):
-        """
-        If the underlying socket is closed, `Connection.sendall` propagates the
-        write error from the low level write call.
-        """
-        server, client = loopback()
-        server.sock_shutdown(2)
-        with pytest.raises(SysCallError) as err:
->           server.sendall(b"hello, world")
+       … while evaluating the option `users.users':
 
-tests/test_ssl.py:3375:
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/SSL.py:2134: in sendall
-    self._raise_ssl_error(self._ssl, result)
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/SSL.py:1907: in _raise_ssl_error
-    _raise_current_error()
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+       … while evaluating definitions from `/nix/store/malv0jrc9p3nm4rqjqg1y3v7h3bck176-source/nixos/modules/services/system/dbus.nix':
 
-exception_type = <class 'OpenSSL.SSL.Error'>
+       … while evaluating the option `services.dbus.enable':
 
-    def exception_from_error_queue(exception_type: Type[Exception]) -> NoReturn:
-        """
-        Convert an OpenSSL library failure into a Python exception.
+       … while evaluating definitions from `/nix/store/malv0jrc9p3nm4rqjqg1y3v7h3bck176-source/nixos/modules/services/networking/avahi-daemon.nix':
 
-        When a call to the native OpenSSL library fails, this is usually signalled
-        by the return value, and an error code is stored in an error queue
-        associated with the current thread. The err library provides functions to
-        obtain these error codes and textual error messages.
-        """
-        errors = []
+       … while evaluating the option `services.avahi.enable':
 
-        while True:
-            error = lib.ERR_get_error()
-            if error == 0:
-                break
-            errors.append(
-                (
-                    text(lib.ERR_lib_error_string(error)),
-                    text(lib.ERR_func_error_string(error)),
-                    text(lib.ERR_reason_error_string(error)),
-                )
-            )
+       … while evaluating definitions from `/nix/store/malv0jrc9p3nm4rqjqg1y3v7h3bck176-source/nixos/modules/services/audio/pulseaudio.nix':
 
->       raise exception_type(errors)
-E       OpenSSL.SSL.Error: [('system library', '', '')]
+       … while evaluating the option `services.pulseaudio.enable':
 
-/nix/store/38pgm5ir3asz3rslh7cvr8ysl7425rlj-python3.12-pyopenssl-24.2.1/lib/python3.12/site-packages/OpenSSL/_util.py:57: Error
-=============================== warnings summary ===============================
-tests/test_crypto.py:27
-tests/test_crypto.py:27
-tests/test_crypto.py:27
-  /tmp/nix-build-python3.12-pyopenssl-24.2.1.drv-0/source/tests/test_crypto.py:27: DeprecationWarning: CSR support in pyOpenSSL is deprecated. You should use the APIs in cryptography.
-    from OpenSSL.crypto import (
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
-tests/test_crypto.py:27
-  /tmp/nix-build-python3.12-pyopenssl-24.2.1.drv-0/source/tests/test_crypto.py:27: DeprecationWarning: sign() is deprecated. Use the equivalent APIs in cryptography.
-    from OpenSSL.crypto import (
-
-tests/test_crypto.py:27
-  /tmp/nix-build-python3.12-pyopenssl-24.2.1.drv-0/source/tests/test_crypto.py:27: DeprecationWarning: verify() is deprecated. Use the equivalent APIs in cryptography.
-    from OpenSSL.crypto import (
-
-tests/test_ssl.py::TestContext::test_set_cipher_list[hello world:AES128-SHA1]
-  /tmp/nix-build-python3.12-pyopenssl-24.2.1.drv-0/source/tests/test_ssl.py:499: DeprecationWarning: str for cipher_list is no longer accepted, use bytes
-    context.set_cipher_list(cipher_string)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========== 2 failed, 499 passed, 9 deselected, 6 warnings in 5.20s ============
+       error: A definition for option `services.pulseaudio.enable' is not of type `boolean'. Definition values:
+       - In `/nix/store/malv0jrc9p3nm4rqjqg1y3v7h3bck176-source/nixos/modules/services/audio/pulseaudio.nix':
+           {
+             _type = "override";
+             content = false;
+             priority = 50;
+           }
 ```
-the test failures are just related to error handling, this means already closed connections / timeouts / cipher errors. Overall we would still improve the situation with this PR. Who cares about broken connections which can get handled properly vs. the tool is broken?
 
-Please backport to 25.05 as well, thank you.
+which is weird. 
+
+
+### Steps to reproduce
+
+See above.
+
+1. Write ` hardware.pulseaudio.enable = lib.mkForce false;` into a NixOS configuration with the following inputs:
+
+```nix
+{
+    # Nixpkgs (stuff for the system.)
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+
+    # Nixpkgs (unstable stuff for certain packages.)
+    # Also see the 'unstable-packages' overlay at 'overlays/default.nix'.
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    # Home-Manager for NixOS.
+    home-manager = {
+      url = "github:nix-community/home-manager/release-25.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  }
+```
+
+2. Build the system.
+
+### Expected behaviour
+
+Should not produce the error above. The `hardware.pulseaudio` is deprecated I guess?
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.87, NixOS, 24.11 (Vicuna), 24.11.20250412.26d499f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - nixpkgs: `/nix/store/hzaj4d6ari2wq2cbg1j60n9zw42gnshy-source`
+
+### Notify maintainers
+
+@nicoonoclaste: Maybe have a look at this, might be related to your change.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413505

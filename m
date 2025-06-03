@@ -1,25 +1,30 @@
-From: "Treeways" <Treeways@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spacedrive: Cannot pass setup screen
-Date: Tue, 03 Jun 2025 08:51:48 +0000
-Message-ID: <411693.c2934199506@nixpkgs.nixlore.dev>
-In-Reply-To: <411693@nixpkgs.nixlore.dev>
-References: <411693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fxrays: init at 1.3.6
+Date: Tue, 03 Jun 2025 09:22:25 +0000
+Message-ID: <411630.c2934320241@nixpkgs.nixlore.dev>
+In-Reply-To: <411630@nixpkgs.nixlore.dev>
+References: <411630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411693#issuecomment-2934199506
-X-GitHub-Login: Treeways
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411630#issuecomment-2934320241
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, thanks, that got me through the initial screen! Unfortunately, seems like the whole UI is bugged out in a similar way:
+## `nixpkgs-review` result
 
-![Image](https://github.com/user-attachments/assets/c55e5b0a-f8e9-43fd-be68-508473cbc206)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I keep getting this specific error in the console:
-```
-  2025-06-03T08:49:43.371977Z  WARN usvg::parser::svgtree: Failed to parse marker-start value: 'none'.
-    at /home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/usvg-0.44.0/src/parser/svgtree/mod.rs:288
-```
+Command: `nixpkgs-review pr 411630`
+Commit: `5fd23ee1dc631fe567a4f812d7b871363c527cf0`
 
-Is there anything I could do to troubleshoot this?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fxrays
+- python312Packages.fxrays.dist
+- python313Packages.fxrays
+- python313Packages.fxrays.dist

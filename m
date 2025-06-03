@@ -1,43 +1,17 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.7.9 -> 0.7.10
-Date: Tue, 03 Jun 2025 17:49:42 +0000
-Message-ID: <413671.patch.a714c291e04a@nixpkgs.nixlore.dev>
-In-Reply-To: <413671@nixpkgs.nixlore.dev>
-References: <413671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mullvad-browser: 14.5.2 -> 14.5.3
+Date: Tue, 03 Jun 2025 17:49:54 +0000
+Message-ID: <413669.r2893503015@nixpkgs.nixlore.dev>
+In-Reply-To: <413669@nixpkgs.nixlore.dev>
+References: <413669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413671/commits/a714c291e04a18a610c2d646e9bfed99d80bff17
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413669#pullrequestreview-2893503015
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 44459e7caa5b..495c48f73f87 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.7.9";
-+  version = "0.7.10";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-Q2HOR8kpHuCB4c61vS0yojyue5tYNCHpx/NuG0HGHl4=";
-+    hash = "sha256-NdePwYsAIphAJxtD+sCC7vSouWt+i+uPEp+b0zRlLg0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-oIgvufZsS65gL0SL8WQggjZ3UFPDfEpf0yM+kkkUiqg=";
-+  cargoHash = "sha256-vPs6VwhnMsnoTpktdLlOdYcw1X35xN/alwZ5zEyHmEY=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Reviewed-by: felschr <felschr@users.noreply.github.com>

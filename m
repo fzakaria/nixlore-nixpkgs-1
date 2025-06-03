@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Mon, 02 Jun 2025 23:48:53 +0000
-Message-ID: <402198.rc2122346917@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 01:25:58 +0000
+Message-ID: <402198.rc2122422372@nixpkgs.nixlore.dev>
 In-Reply-To: <402198.rc2086281167@nixpkgs.nixlore.dev>
 References: <402198@nixpkgs.nixlore.dev> <402198.rc2086281167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2122346917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2122422372
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if stdenv.cc.isClang then
 > +      lib.getExe' stdenv.cc.cc "clang"
 
-Ok, I will do that in a couple hours here. Would that mean we should apply hardening via the config file? I think I've seen toggles for that in there.
+I just realized that this might be a bit difficult if we don't have a `meta.mainProgram` for every unwrapped CC. It is because we'd have to duplicate the CC detection logic from the CC wrapper.

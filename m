@@ -1,73 +1,65 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] cq: refactor to finalAttrs style
-Date: Tue, 03 Jun 2025 17:24:10 +0000
-Message-ID: <413663.patch.f8164fc55635@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] jet: refactor to finalAttrs style
+Date: Tue, 03 Jun 2025 17:24:11 +0000
+Message-ID: <413663.patch.b823450524f9@nixpkgs.nixlore.dev>
 In-Reply-To: <413663@nixpkgs.nixlore.dev>
 References: <413663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/f8164fc556359ab915e84e9cbb09e086ff8a238b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/b823450524f99651eb6b0d1069a19ea4212a0fd0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cq/cq/package.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/by-name/je/jet/package.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/cq/cq/package.nix b/pkgs/by-name/cq/cq/package.nix
-index 406a874b8748..d0b44ed69dfd 100644
---- a/pkgs/by-name/cq/cq/package.nix
-+++ b/pkgs/by-name/cq/cq/package.nix
-@@ -6,42 +6,39 @@
-   graalvmPackages,
+diff --git a/pkgs/by-name/je/jet/package.nix b/pkgs/by-name/je/jet/package.nix
+index 6358674e40a4..05acfa309648 100644
+--- a/pkgs/by-name/je/jet/package.nix
++++ b/pkgs/by-name/je/jet/package.nix
+@@ -3,15 +3,14 @@
+   buildGraalvmNativeImage,
+   fetchurl,
+   testers,
+-  jet,
  }:
  
 -buildGraalvmNativeImage rec {
 +buildGraalvmNativeImage (finalAttrs: {
-   pname = "cq";
-   version = "2024.06.24-12.10";
+   pname = "jet";
+   version = "0.7.27";
  
-   # we need both src (the prebuild jar)
    src = fetchurl {
--    url = "https://github.com/markus-wa/cq/releases/download/${version}/cq.jar";
-+    url = "https://github.com/markus-wa/cq/releases/download/${finalAttrs.version}/cq.jar";
-     hash = "sha256-iULV+j/AuGVYPYhbOTQTKd3n+VZhWQYBRE6cRiaa1/M=";
+-    url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
++    url = "https://github.com/borkdude/jet/releases/download/v${finalAttrs.version}/jet-${finalAttrs.version}-standalone.jar";
+     sha256 = "sha256-250/1DBNCXlU1b4jjLUUOXI+uSbOyPXtBN1JJRpdmFc=";
    };
  
-   # and build-src (for the native-image build process)
--  build-src = fetchFromGitHub {
-+  passthru.build-src = fetchFromGitHub {
-     owner = "markus-wa";
-     repo = "cq";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-yjAC2obipdmh+JlHzVUTMtTXN2VKe4WKkyJyu2Q93c8=";
-   };
- 
--  graalvmDrv = graalvmPackages.graalvm-ce;
--
--  executable = "cq";
--
-   # copied verbatim from the upstream build script https://github.com/markus-wa/cq/blob/main/package/build-native.sh#L5
-   extraNativeImageBuildArgs = [
-     "--report-unsupported-elements-at-runtime"
-     "--initialize-at-build-time"
-     "--no-server"
--    "-H:ReflectionConfigurationFiles=${build-src}/package/reflection-config.json"
-+    "-H:ReflectionConfigurationFiles=${finalAttrs.finalPackage.build-src}/package/reflection-config.json"
+@@ -23,17 +22,17 @@ buildGraalvmNativeImage rec {
    ];
  
-   meta = {
-     description = "Clojure Query: A Command-line Data Processor for JSON, YAML, EDN, XML and more";
-     homepage = "https://github.com/markus-wa/cq";
--    changelog = "https://github.com/markus-wa/cq/releases/releases/tag/${version}";
-+    changelog = "https://github.com/markus-wa/cq/releases/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.epl20;
-     maintainers = with lib.maintainers; [ farcaller ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "cq";
+   passthru.tests.version = testers.testVersion {
+-    inherit version;
+-    package = jet;
++    inherit (finalAttrs) version;
++    package = finalAttrs.finalPackage;
+     command = "jet --version";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "CLI to transform between JSON, EDN, YAML and Transit, powered with a minimal query language";
+     homepage = "https://github.com/borkdude/jet";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.epl10;
+-    maintainers = with maintainers; [ ericdallo ];
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    license = lib.licenses.epl10;
++    maintainers = with lib.maintainers; [ ericdallo ];
+     mainProgram = "jet";
    };
 -}
 +})

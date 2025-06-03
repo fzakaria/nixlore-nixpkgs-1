@@ -1,52 +1,44 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno: fix build
-Date: Tue, 03 Jun 2025 20:57:13 +0000
-Message-ID: <413721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno: fix build
+Date: Tue, 03 Jun 2025 20:57:14 +0000
+Message-ID: <413721.patch.9832a4c0ff11@nixpkgs.nixlore.dev>
+In-Reply-To: <413721@nixpkgs.nixlore.dev>
+References: <413721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413721/commits/9832a4c0ff1146ef349beea7a686ce39f3ee8c52
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/299121462/nixlog/5
-
-Fixes https://github.com/NixOS/nixpkgs/issues/413836
-
-Explanation at https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2937157503
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Explanation at
+https://github.com/NixOS/nixpkgs/pull/411803#issuecomment-2937157503.
 ---
+ pkgs/by-name/br/bruno/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413721
-base-commit: da14d047a1483dab599b0aa09e69929a99b961be
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index 690601abe917..5a13b1dfea00 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -38,8 +38,6 @@ buildNpmPackage rec {
+   nativeBuildInputs =
+     [
+       pkg-config
+-      jq
+-      moreutils
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+       makeWrapper
+@@ -73,8 +71,8 @@ buildNpmPackage rec {
+       --replace-fail "useTelemetry({ version });" ""
+ 
+     # fix version reported in sidebar and about page
+-    jq '.version |= "${version}"' packages/bruno-electron/package.json | sponge packages/bruno-electron/package.json
+-    jq '.version |= "${version}"' packages/bruno-app/package.json | sponge packages/bruno-app/package.json
++    ${jq}/bin/jq '.version |= "${version}"' packages/bruno-electron/package.json | ${moreutils}/bin/sponge packages/bruno-electron/package.json
++    ${jq}/bin/jq '.version |= "${version}"' packages/bruno-app/package.json | ${moreutils}/bin/sponge packages/bruno-app/package.json
+   '';
+ 
+   postConfigure = ''

@@ -1,34 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 03 Jun 2025 21:45:37 +0000
-Message-ID: <406740.rc2124983048@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 21:51:54 +0000
+Message-ID: <406740.rc2124989839@nixpkgs.nixlore.dev>
 In-Reply-To: <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
 References: <406740@nixpkgs.nixlore.dev> <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124983048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124989839
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/db/schema.nix b/pkgs/development/cuda-modules/_cuda/db/schema.nix
-> @@ -0,0 +1,608 @@
+> diff --git a/pkgs/development/cuda-modules/_cuda/lib/db.nix b/pkgs/development/cuda-modules/_cuda/lib/db.nix
+> @@ -0,0 +1,200 @@
 > [...]
-> +                let
-> +                  licenseNames = builtins.attrNames config.license.shortName;
-> +                in
-> +                enum licenseNames // { merge = mergeByLength lib.stringLength; }
-> +              )
-> +              {
-> +                description = "`∷ PName ⇒ LicenseShortName`";
-> +              };
+> +            lib.removeAttrs archive [ "extraConstraints" ] // { inherit sha256; }
+> +          ) archives
+> +        )
+> +      );
+> +
+> +      solution =
+> +        # Versioned attributes (e.g. `cudnn_8_9`) kept for compatibility
+> +        lib.flip lib.concatMapAttrs (lib.removeAttrs db.release.package [ "cuda" ]) (
 
-```suggestion
-            let
-              licenseNames = builtins.attrNames config.license.shortName;
-            in
-            mkColumnOption index
-              (enum licenseNames // { merge = mergeByLength lib.stringLength; })
-              { description = "`∷ PName ⇒ LicenseShortName`"; };
-```
+Is `lib.flip` just used stylistically here?

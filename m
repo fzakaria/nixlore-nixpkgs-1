@@ -1,15 +1,27 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "adamjhf" <adamjhf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Tue, 03 Jun 2025 10:12:53 +0000
-Message-ID: <409975.c2934511878@nixpkgs.nixlore.dev>
-In-Reply-To: <409975@nixpkgs.nixlore.dev>
-References: <409975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.28 -> 0.2.35
+Date: Tue, 03 Jun 2025 11:41:39 +0000
+Message-ID: <409736.c2934842614@nixpkgs.nixlore.dev>
+In-Reply-To: <409736@nixpkgs.nixlore.dev>
+References: <409736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409975#issuecomment-2934511878
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409736#issuecomment-2934842614
+X-GitHub-Login: adamjhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged now
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409736`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-leptos
+- idmail

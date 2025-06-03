@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-lsp: 18.1.3 -> 18.2.0
-Date: Tue, 03 Jun 2025 15:15:38 +0000
-Message-ID: <413586.merged.1748963738@nixpkgs.nixlore.dev>
-In-Reply-To: <413586@nixpkgs.nixlore.dev>
-References: <413586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitify: update metadata
+Date: Tue, 03 Jun 2025 15:16:44 +0000
+Message-ID: <413598.closed.1748963804@nixpkgs.nixlore.dev>
+In-Reply-To: <413598@nixpkgs.nixlore.dev>
+References: <413598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413586
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eb6959633a23627390e1be17a6fc98f8504d9a2.
+Closed without merging.

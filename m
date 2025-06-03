@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mjolnir: 1.9.2 -> 1.10.0, add RossComputerGuy as maintainer
-Date: Tue, 03 Jun 2025 01:22:12 +0000
-Message-ID: <410414.rc2122419347@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 01:31:40 +0000
+Message-ID: <410414.rc2122427981@nixpkgs.nixlore.dev>
 In-Reply-To: <410414.rc2122414783@nixpkgs.nixlore.dev>
 References: <410414@nixpkgs.nixlore.dev> <410414.rc2122414783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410414#discussion_r2122419347
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410414#discussion_r2122427981
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    ."${stdenv.hostPlatform.system}"
 > +      or (throw "Missing tfjs support for ${stdenv.hostPlatform.system}");
 
-> Also, why are we pulling that instead of building https://github.com/tensorflow/tfjs from source?
+https://github.com/tensorflow/tfjs/issues/8526 doesn't look very inspiring when it comes to ABI compat.
 
-Mainly, haven't thought of that as an option. It it likely easier, though I'll have to figure out how a nix derivation output would compare to the tarball in order to map things.
+Wondering if we can make this bit optional, and we might want to mark it as vulnerable when opted in, because we did the same for outdated tensorflow versions.
+
+I think the way forward should just focus on Draupnir.

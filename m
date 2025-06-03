@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst: 1.220.0 -> 1.220.2
-Date: Tue, 03 Jun 2025 21:01:33 +0000
-Message-ID: <413722.patch.269aef81ec21@nixpkgs.nixlore.dev>
-In-Reply-To: <413722@nixpkgs.nixlore.dev>
-References: <413722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traccar: Rework configuration file creation.
+Date: Tue, 03 Jun 2025 21:04:23 +0000
+Message-ID: <413653.rc2124928295@nixpkgs.nixlore.dev>
+In-Reply-To: <413653.patch.51462b8a68c0@nixpkgs.nixlore.dev>
+References: <413653@nixpkgs.nixlore.dev> <413653.patch.51462b8a68c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413722/commits/269aef81ec218058b2d9e73be21ba726452cc7b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413653#discussion_r2124928295
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
+> @@ -56,16 +74,16 @@ in
+> 
+>          Can be used for storing the secrets without making them available in the world-readable Nix store.
+> 
+> -        For example, you can set {option}`services.traccar.settings.databasePassword = "$TRACCAR_DB_PASSWORD"`
+> -        and then specify `TRACCAR_DB_PASSWORD="<secret>"` in the environment file.
+> +        For example, you can set {option}`services.traccar.settings.database.password = "$TRACCAR_DB_PASSWORD"`
+> +        and then specify `TRACCAR_DB_PASSWORD="<secret>"` in the environent file.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ae415610983a..78f6edd0cc0c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1246,13 +1246,13 @@
-     "vendorHash": "sha256-oEamCseBGmETqeBLiBHfh81oQNUHWfTrsegkFijvb20="
-   },
-   "spotinst": {
--    "hash": "sha256-ip+HG6nPd4sYyKDzggR5cfwaQQZI/C9GzT+PvGDO3Dk=",
-+    "hash": "sha256-opJqvsqGqsFz2G+5T2JK1tpDxnFmMCxRVrUNYYnuN7s=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.220.0",
-+    "rev": "v1.220.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-w3Bg1FpMki8EhkVe1R8QWD91n8tooT+xIvlM50gbcSA="
-+    "vendorHash": "sha256-/UoLwkMCY4PsfNITOQBKWT9bKaReaIISqWyYiTS4/64="
-   },
-   "ssh": {
-     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",
+```suggestion
+        and then specify `TRACCAR_DB_PASSWORD="<secret>"` in the environment file.
+```
+LGTM otherwise.

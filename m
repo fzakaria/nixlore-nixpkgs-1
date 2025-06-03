@@ -1,54 +1,20 @@
-From: "Winter" <winter@winter.cafe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: allow easier overriding of linux headers package
-Date: Tue, 03 Jun 2025 22:00:40 +0000
-Message-ID: <413735.patch.05482c6b7993@nixpkgs.nixlore.dev>
-In-Reply-To: <413735@nixpkgs.nixlore.dev>
-References: <413735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.2.27 -> 0.2.31
+Date: Tue, 03 Jun 2025 22:07:31 +0000
+Message-ID: <413736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413735/commits/05482c6b799344b813a4b55dd6ebb402c61b28b7
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, one would have to `callPackage` `common.nix` manually,
-but now this can be done via `glibc.override`.
----
- pkgs/development/libraries/glibc/common.nix  | 1 +
- pkgs/development/libraries/glibc/default.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #413531.
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 5117d420463b..18e7d84477f7 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -260,6 +260,7 @@ stdenv.mkDerivation (
- 
-   // (removeAttrs args [
-     "withLinuxHeaders"
-+    "linuxHeaders"
-     "withGd"
-     "enableCET"
-     "postInstall"
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index d165cb8fff62..fc76ebe9ae05 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   callPackage,
-   withLinuxHeaders ? true,
-+  linuxHeaders ? null,
-   profilingLibraries ? false,
-   withGd ? false,
-   enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false,
-@@ -19,7 +20,7 @@ let
-   ];
- in
- 
--(callPackage ./common.nix { inherit stdenv; } {
-+(callPackage ./common.nix { inherit stdenv linuxHeaders; } {
-   inherit
-     withLinuxHeaders
-     withGd
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413736
+base-commit: ff5be39fa35239be797615b2fd716ea97df779b6

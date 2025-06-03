@@ -1,44 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 03 Jun 2025 16:37:50 +0000
-Message-ID: <406740.rc2124397630@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 16:41:43 +0000
+Message-ID: <406740.rc2124404301@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.patch.72ed55c84f7e@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.patch.72ed55c84f7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124397630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124404301
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/db/columnar.nix b/pkgs/development/cuda-modules/_cuda/db/columnar.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/development/cuda-modules/_cuda/db/default.nix b/pkgs/development/cuda-modules/_cuda/db/default.nix
+> @@ -1,65 +1,74 @@
 > [...]
-> +      );
-> +    in
-> +    [
-> +      {
-> +        message = "`${columnName}' doesn't match the index `${indexName}': ${errors}";
-> +        assertion = !leftCond && !rightCond;
-> +      }
-> +    ];
+> -    allSortedCudaCapabilities :: [CudaCapability]
+> -    ```
+> +let
+> +  lib = import (nixpkgsPath + "/lib");
+> +  inherit (lib) evalModules;
+>  
+> -    # Example
+> +  inherit (import ./nixpkgs_paths.nix) nixpkgsPath cudaPackagesPath;
 
-```suggestion
-    let
-      sd = symmDiff index column;
-      indexIsSubsetOfColumn = sd.onlyLeft == { };
-      columnIsSubsetOfIndex = sd.onlyRight == { };
-      left = "is missing rows ${lib.concatStringsSep ", " (lib.attrNames sd.onlyLeft)}";
-      right = "defines undeclared rows ${lib.concatStringsSep ", " (lib.attrNames sd.onlyRight)}";
-      errors = lib.concatStringsSep ", and" (
-        lib.optionals (!indexIsSubsetOfColumn) [ left ] ++ lib.optionals (!columnIsSubsetOfIndex) [ right ]
-      );
-    in
-    [
-      {
-        message = "`${columnName}' doesn't match the index `${indexName}': ${errors}";
-        assertion = indexIsSubsetOfColumn && columnIsSubsetOfIndex;
-      }
-    ];
-```
+Would you mind swapping the order here so that lexically `nixpkgsPath` comes before it is used to create `lib`?

@@ -1,46 +1,79 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-c: 0.10.2 -> 0.10.14
-Date: Tue, 03 Jun 2025 21:21:01 +0000
-Message-ID: <413726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-c: add update script
+Date: Tue, 03 Jun 2025 21:21:02 +0000
+Message-ID: <413726.patch.2643b3ace1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <413726@nixpkgs.nixlore.dev>
+References: <413726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413726/commits/2643b3ace1e069c8212f7e568ea06d7021d9b031
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/ca/cargo-c/package.nix | 14 ++++++++++----
+ pkgs/by-name/ca/cargo-c/update.sh   | 14 ++++++++++++++
+ 2 files changed, 24 insertions(+), 4 deletions(-)
+ create mode 100755 pkgs/by-name/ca/cargo-c/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413726
-base-commit: 0abc1d2b758e43a6d671150802f1be7061e25c73
+diff --git a/pkgs/by-name/ca/cargo-c/package.nix b/pkgs/by-name/ca/cargo-c/package.nix
+index 3624b19e5388..153c578518b2 100644
+--- a/pkgs/by-name/ca/cargo-c/package.nix
++++ b/pkgs/by-name/ca/cargo-c/package.nix
+@@ -10,14 +10,17 @@
+   rav1e,
+ }:
+ 
++let
++  # this version may need to be updated along with package version
++  cargoVersion = "0.80.0";
++in
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+   version = "0.10.2";
+ 
+   src = fetchCrate {
+     inherit pname;
+-    # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.80.0";
++    version = "${version}+cargo-${cargoVersion}";
+     hash = "sha256-ltxd4n3oo8ZF/G/zmR4FSVtNOkxwCjDv6PdxkmWxZ+8=";
+   };
+ 
+@@ -47,8 +50,11 @@ rustPlatform.buildRustPackage rec {
+     runHook postInstallCheck
+   '';
+ 
+-  passthru.tests = {
+-    inherit rav1e;
++  passthru = {
++    tests = {
++      inherit rav1e;
++    };
++    updateScript.command = [ ./update.sh ];
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/ca/cargo-c/update.sh b/pkgs/by-name/ca/cargo-c/update.sh
+new file mode 100755
+index 000000000000..fe1137043aea
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-c/update.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash curl coreutils nix-update jq
++
++set -ex
++
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
++
++latestVersion=`curl https://crates.io/api/v1/crates/cargo-c/versions | jq '.versions[0].num | split("+cargo-")'`
++crateVersion=`jq -r '.[0]' <<< $latestVersion`
++cargoVersion=`jq -r '.[1]' <<< $latestVersion`
++
++sed -E -i "s/(cargoVersion = ).*;/\1\"$cargoVersion\";/" $SCRIPT_DIR/package.nix
++
++nix-update cargo-c --version="$crateVersion"

@@ -1,15 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traccar: Rework configuration file creation.
-Date: Tue, 03 Jun 2025 18:31:55 +0000
-Message-ID: <413653.c2936663045@nixpkgs.nixlore.dev>
-In-Reply-To: <413653@nixpkgs.nixlore.dev>
-References: <413653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: limit no-omit-leaf-frame-pointer to supported platforms
+Date: Tue, 03 Jun 2025 18:33:39 +0000
+Message-ID: <413673.rc2124628948@nixpkgs.nixlore.dev>
+In-Reply-To: <413673.rc2124612424@nixpkgs.nixlore.dev>
+References: <413673@nixpkgs.nixlore.dev> <413673.rc2124612424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413653#issuecomment-2936663045
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413673#discussion_r2124628948
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be a breaking change, so for 25.05 we would ideally have a different solution.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -805,8 +805,18 @@ stdenvNoCC.mkDerivation {
+>      # number of general purpose registers. Keeping EBP available provides
+>      # non-trivial performance benefits.
+>      + optionalString (!targetPlatform.isx86_32) ''
+> -      echo " -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer " >> $out/nix-support/cc-cflags-before
+> +      echo " -fno-omit-frame-pointer " >> $out/nix-support/cc-cflags-before
+
+Sorry, but why exactly does this avoid a world rebuild?

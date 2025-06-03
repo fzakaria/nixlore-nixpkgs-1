@@ -1,47 +1,15 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.130.0 -> 1.131.0
-Date: Tue, 03 Jun 2025 15:30:28 +0000
-Message-ID: <413629.patch.9b9b529bfa16@nixpkgs.nixlore.dev>
-In-Reply-To: <413629@nixpkgs.nixlore.dev>
-References: <413629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/murmur: Get rid of global lib expansion #2
+Date: Tue, 03 Jun 2025 15:31:02 +0000
+Message-ID: <413628.c2935996329@nixpkgs.nixlore.dev>
+In-Reply-To: <413628@nixpkgs.nixlore.dev>
+References: <413628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413629/commits/9b9b529bfa166922a672c7c13ffe872475d90ed1
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413628#issuecomment-2935996329
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relase notes: https://github.com/element-hq/synapse/releases/tag/v1.131.0
-Full changelog: https://github.com/element-hq/synapse/compare/v1.130.0...v1.131.0
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index e61711ebe1f0..ab54f87cef24 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -17,19 +17,19 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.130.0";
-+  version = "1.131.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-/rPVJvIJfPMV+8hMenNF2dJzgemhaD2Z+/G4+6d7r1k=";
-+    hash = "sha256-nXDVkuV5GCk0Lp4LfyiModKdO30PJ40B5mXdm5tMHQo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-Gq3QvQSRfxRovzuvdboLCheNuMW58GFO9x2N2os+p38=";
-+    hash = "sha256-9VJnn8aPkShqK2wYGFr+S5koIjma7VOr+LkLXwStL1E=";
-   };
- 
-   postPatch = ''
+@ofborg test murmur

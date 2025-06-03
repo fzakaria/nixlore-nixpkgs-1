@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 03 Jun 2025 23:46:56 +0000
-Message-ID: <406740.rc2125130869@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.rc2124818073@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.rc2124818073@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 23:48:09 +0000
+Message-ID: <406740.rc2125132393@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.rc2124823209@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.rc2124823209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2125130869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2125132393
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/cuda-modules/_cuda/db/json.nix b/pkgs/development/cuda-modules/_cuda/db/json.nix
 > @@ -0,0 +1,294 @@
 > [...]
-> +    ++ lib.optionals (releaseLabel != null) [
-> +      {
-> +        release.product.${productName} = 1;
-> +        release.package.${productName}.${releaseLabel} = { };
-> +      }
-> +    ]
-> +    ++ lib.optionals (releaseLabel != null) (
-> +      fmapPackages (
+> +              ${pname} = otherAttrs.version;
+> +            };
+> +            package.version.${pname}.${otherAttrs.version}.${rawPackage.sha256} = 1;
+> +            archive.sha256.${rawPackage.sha256} =
+> +              {
+> +                inherit systemNv;
+> +                url =
+> +                  if lib.match "/redist/" rawPackage.relative_path != null then
 
-Indent IIRC: would require extra parens and extra indent
+Ouch I actually meant `.*/redist/.*`. Days without screwing up at nix regex: 0

@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: limit installer iso binary bootstraps
-Date: Tue, 03 Jun 2025 11:10:34 +0000
-Message-ID: <413539.rc2123482633@nixpkgs.nixlore.dev>
-In-Reply-To: <413539.patch.2b1c5f65e129@nixpkgs.nixlore.dev>
-References: <413539@nixpkgs.nixlore.dev> <413539.patch.2b1c5f65e129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notation: use finalAttrs
+Date: Tue, 03 Jun 2025 11:13:56 +0000
+Message-ID: <413519.merged.1748949236@nixpkgs.nixlore.dev>
+In-Reply-To: <413519@nixpkgs.nixlore.dev>
+References: <413519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413539#discussion_r2123482633
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413519
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -863,6 +863,18 @@ in
->        )
->      ];
->  
-> +    nixpkgs.config.allowNonSource = false;
-> +    nixpkgs.config.allowNonSourcePredicate =
-
-Does this not regress on use-cases where people are using this profile in there own image? Can we limit this to the official installer instead of a generic iso image that can `nixos-rebuild build-images` now can produce.
+Merged into master as d9d0c98d0899c65d16f55ab3496e6cdb2562e1f3.

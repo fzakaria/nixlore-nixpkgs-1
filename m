@@ -1,15 +1,15 @@
-From: "Hion-V" <Hion-V@users.noreply.github.com>
+From: "farahfinn" <farahfinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xserver.nix generates faulty xserver.conf on nvidia+amd hybrid graphics systems
-Date: Sun, 01 Jun 2025 22:48:14 +0000
-Message-ID: <363861.c2928048734@nixpkgs.nixlore.dev>
-In-Reply-To: <363861@nixpkgs.nixlore.dev>
-References: <363861@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 Plasma6 ISO is broken
+Date: Tue, 03 Jun 2025 03:14:27 +0000
+Message-ID: <363797.c2933236267@nixpkgs.nixlore.dev>
+In-Reply-To: <363797@nixpkgs.nixlore.dev>
+References: <363797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363861#issuecomment-2928048734
-X-GitHub-Login: Hion-V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2933236267
+X-GitHub-Login: farahfinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+Looks like the issue is not fixed yet. I'm running the latest unstable version of nixos and kde plasma 6

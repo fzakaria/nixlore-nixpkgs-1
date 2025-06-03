@@ -1,27 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitsnpicas: init at 2.1
-Date: Tue, 03 Jun 2025 14:00:32 +0000
-Message-ID: <409810.rc2123923054@nixpkgs.nixlore.dev>
-In-Reply-To: <409810.patch.29ed443f2cf1@nixpkgs.nixlore.dev>
-References: <409810@nixpkgs.nixlore.dev> <409810.patch.29ed443f2cf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpx-animator: init at 1.8.2
+Date: Tue, 03 Jun 2025 17:14:38 +0000
+Message-ID: <409600.c2936373759@nixpkgs.nixlore.dev>
+In-Reply-To: <409600@nixpkgs.nixlore.dev>
+References: <409600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409810#discussion_r2123923054
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409600#issuecomment-2936373759
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitsnpicas/package.nix b/pkgs/by-name/bi/bitsnpicas/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      --replace-fail 'Exec=java -jar /usr/local/lib/bitsnpicas.jar' "Exec=$out/bin/bitsnpicas" \
-> +      --replace-fail 'Icon=/usr/share' "Icon=$out/share"
-> +    substituteInPlace "$out/share/applications/mapedit.desktop" \
-> +      --replace-fail 'Exec=java -jar /usr/local/lib/mapedit.jar' "Exec=$out/bin/mapedit" \
-> +      --replace-fail 'Icon=/usr/share' "Icon=$out/share"
-> +    substituteInPlace "$out/share/applications/keyedit.desktop" \
-> +      --replace-fail 'Exec=java -jar /usr/local/lib/keyedit.jar' "Exec=$out/bin/keyedit" \
-> +      --replace-fail 'Icon=/usr/share' "Icon=$out/share"
+>  I know it will let someone override it with overrideAttrs 
 
-Should I avoid absolute path "$out" in these files? https://github.com/NixOS/nixpkgs/issues/308324
+That and package code should be kept as simple as possible and so some measure of duplicated logic is fine. It also makes future diffs easier.

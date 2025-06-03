@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fittrackee: 0.9.10 -> 0.10.2
-Date: Tue, 03 Jun 2025 14:24:12 +0000
-Message-ID: <413109.c2935546189@nixpkgs.nixlore.dev>
-In-Reply-To: <413109@nixpkgs.nixlore.dev>
-References: <413109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] passh: remove usage of pname
+Date: Tue, 03 Jun 2025 14:33:58 +0000
+Message-ID: <413279.r2892744836@nixpkgs.nixlore.dev>
+In-Reply-To: <413279@nixpkgs.nixlore.dev>
+References: <413279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413109#issuecomment-2935546189
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413279#pullrequestreview-2892744836
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thanks for this comprehensive review. Will remediate soon!
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

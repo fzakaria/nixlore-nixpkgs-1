@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjolnir: 1.9.2 -> 1.10.0, add RossComputerGuy as maintainer
-Date: Tue, 03 Jun 2025 01:41:33 +0000
-Message-ID: <410414.rc2122437928@nixpkgs.nixlore.dev>
-In-Reply-To: <410414.rc2122414783@nixpkgs.nixlore.dev>
-References: <410414@nixpkgs.nixlore.dev> <410414.rc2122414783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchpatch: add support for patches to files with apostrophes
+Date: Tue, 03 Jun 2025 02:33:03 +0000
+Message-ID: <410320.c2933158746@nixpkgs.nixlore.dev>
+In-Reply-To: <410320@nixpkgs.nixlore.dev>
+References: <410320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410414#discussion_r2122437928
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410320#issuecomment-2933158746
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mj/mjolnir/package.nix b/pkgs/by-name/mj/mjolnir/package.nix
-> @@ -1,52 +1,92 @@
-> [...]
-> +      };
-> +      x86_64-darwin = fetchurl {
-> +        url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-cpu-darwin-x86_64-2.9.1.tar.gz";
-> +        hash = "sha256-Vvg9MyC6D2mqr9bAWGReG3+8dfuaP8Nta+mN4SkcoiY=";
-> +      };
-> +    }
-> +    ."${stdenv.hostPlatform.system}"
-> +      or (throw "Missing tfjs support for ${stdenv.hostPlatform.system}");
-
-Yeah, that's fair. I think it would be good to raise the vulnerability concern upstream and mark this as vulnerable. You can't run the NixOS tests without allowing vulnerable packages anyway. We could rebase the patch to remove the NSFW protection which would then not require us to do that.
+@philiptaron, could I get a review on this? Or perhaps you know someone who would be a good reviewer?

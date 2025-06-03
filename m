@@ -1,13 +1,13 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] harlequin: 2.0.0 -> 2.1.2
-Date: Tue, 03 Jun 2025 14:45:00 +0000
-Message-ID: <409007.rc2124091784@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 15:04:19 +0000
+Message-ID: <409007.rc2124160452@nixpkgs.nixlore.dev>
 In-Reply-To: <409007.rc2123456556@nixpkgs.nixlore.dev>
 References: <409007@nixpkgs.nixlore.dev> <409007.rc2123456556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409007#discussion_r2124091784
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409007#discussion_r2124160452
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tree-sitter-sql = callPackage ../development/python-modules/tree-sitter-sql { };
 
-Thanks. I just created a separate PR for tree-sitter-sql: https://github.com/NixOS/nixpkgs/pull/413616  
-
-Also added a comment there with an explanation on the why I'm getting data from the gh-pages. I'm just following the README of the tree-sitter-sql project, they generate some files on CI that they then push to gh-pages, and these .c files are needed during compilation.
+Oish I'm sorry, but I meant a separate commit*. I'll review the separate PR anyway and we will continue here afterwards.

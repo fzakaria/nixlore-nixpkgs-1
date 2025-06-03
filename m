@@ -1,46 +1,116 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.wasm: 2.0.1 -> 2.0.2
-Date: Tue, 03 Jun 2025 22:57:06 +0000
-Message-ID: <413741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.wasm: 2.0.1 -> 2.0.2
+Date: Tue, 03 Jun 2025 22:57:07 +0000
+Message-ID: <413741.patch.de6404c09f34@nixpkgs.nixlore.dev>
+In-Reply-To: <413741@nixpkgs.nixlore.dev>
+References: <413741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413741/commits/de6404c09f34228a933a654779b31c7f2e49d2ad
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/wasm/default.nix            | 89 ++++++++-----------
+ 1 file changed, 38 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413741
-base-commit: a5df9ceb5f057fdbe6f7e7a2a0350c878e34da25
+diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
+index 1abe1f060bbd..5af0836ed2ca 100644
+--- a/pkgs/development/ocaml-modules/wasm/default.nix
++++ b/pkgs/development/ocaml-modules/wasm/default.nix
+@@ -1,55 +1,42 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   fetchFromGitHub,
+-  ocaml,
+-  findlib,
+-  ocamlbuild,
++  menhir,
++  odoc,
++  buildDunePackage,
+ }:
+-
+-if lib.versionOlder ocaml.version "4.08" then
+-  throw "wasm is not available for OCaml ${ocaml.version}"
+-else
+-
+-  stdenv.mkDerivation rec {
+-    pname = "ocaml${ocaml.version}-wasm";
+-    version = "2.0.1";
+-
+-    src = fetchFromGitHub {
+-      owner = "WebAssembly";
+-      repo = "spec";
+-      rev = "opam-${version}";
+-      hash = "sha256-5eo8MIui2GxRS5X9az0NlLGZfxi5KGsTI/EaP6m/zts=";
+-    };
+-
+-    nativeBuildInputs = [
+-      ocaml
+-      findlib
+-      ocamlbuild
+-    ];
+-    strictDeps = true;
+-
+-    # x86_64-unknown-linux-musl-ld: -r and -pie may not be used together
+-    hardeningDisable = lib.optional stdenv.hostPlatform.isStatic "pie";
+-
+-    makeFlags = [
+-      "-C"
+-      "interpreter"
+-    ];
+-
+-    createFindlibDestdir = true;
+-
+-    postInstall = ''
+-      mkdir $out/bin
+-      cp -L interpreter/wasm $out/bin
+-    '';
+-
+-    meta = {
+-      description = "Executable and OCaml library to run, read and write Web Assembly (wasm) files and manipulate their AST";
+-      mainProgram = "wasm";
+-      license = lib.licenses.asl20;
+-      maintainers = [ lib.maintainers.vbgl ];
+-      homepage = "https://github.com/WebAssembly/spec/tree/master/interpreter";
+-      inherit (ocaml.meta) platforms;
+-    };
+-  }
++buildDunePackage rec {
++  pname = "wasm";
++  version = "2.0.2";
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchFromGitHub {
++    owner = "WebAssembly";
++    repo = "spec";
++    tag = "opam-${version}";
++    hash = "sha256-RbVGW6laC3trP6IhtA2tLrAYVbx0Oucox9FgoEvs6LQ=";
++  };
++
++  postUnpack = ''
++    cd "$sourceRoot/interpreter"
++    export sourceRoot=$PWD
++  '';
++
++  # x86_64-unknown-linux-musl-ld: -r and -pie may not be used together
++  hardeningDisable = lib.optional stdenv.hostPlatform.isStatic "pie";
++
++  nativeBuildInputs = [
++    menhir
++    odoc
++  ];
++
++  meta = {
++    description = "Library to read and write WebAssembly (Wasm) files and manipulate their AST";
++    mainProgram = "wasm";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.vbgl ];
++    homepage = "https://github.com/WebAssembly/spec/tree/main/interpreter";
++  };
++}

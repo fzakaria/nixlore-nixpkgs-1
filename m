@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: Remove usage of finalAttrs.pname
-Date: Tue, 03 Jun 2025 05:38:22 +0000
-Message-ID: <413359.merged.1748929102@nixpkgs.nixlore.dev>
-In-Reply-To: <413359@nixpkgs.nixlore.dev>
-References: <413359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xchm: enable on darwin
+Date: Tue, 03 Jun 2025 05:39:13 +0000
+Message-ID: <413448.c2933539181@nixpkgs.nixlore.dev>
+In-Reply-To: <413448@nixpkgs.nixlore.dev>
+References: <413448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413359
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413448#issuecomment-2933539181
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd8a797cdf57bc165069d12e1ea528e1e67bef6a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413448`
+Commit: `c2bbd452815a07df8244cf145def9e159770125a`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xchm

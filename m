@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: 1.7.8 -> 1.7.9
-Date: Tue, 03 Jun 2025 11:57:40 +0000
-Message-ID: <413548.c2934900994@nixpkgs.nixlore.dev>
-In-Reply-To: <413548@nixpkgs.nixlore.dev>
-References: <413548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine64Packages.{unstable,staging}: 10.7 -> 10.12
+Date: Tue, 03 Jun 2025 12:14:29 +0000
+Message-ID: <413303.c2934957861@nixpkgs.nixlore.dev>
+In-Reply-To: <413303@nixpkgs.nixlore.dev>
+References: <413303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413548#issuecomment-2934900994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413303#issuecomment-2934957861
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413567
+Well, I tried most of my usual gaming activities, and experienced regular gpu lockups/resets. Not sure if it worth to merge, or keep it open until next wine release (I'll add it here then)

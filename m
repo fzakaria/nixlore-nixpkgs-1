@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2025-01-17 -> 0-unstable-2025-05-26
-Date: Tue, 03 Jun 2025 20:24:30 +0000
-Message-ID: <413647.merged.1748982270@nixpkgs.nixlore.dev>
-In-Reply-To: <413647@nixpkgs.nixlore.dev>
-References: <413647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] nixos/gitlab: fix ardeterministic secret
+Date: Tue, 03 Jun 2025 20:24:33 +0000
+Message-ID: <413587.merged.1748982273@nixpkgs.nixlore.dev>
+In-Reply-To: <413587@nixpkgs.nixlore.dev>
+References: <413587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413647
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413587
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3e1067b4d5470c667775e6b297a4b98cbaf5b18.
+Merged into release-24.11 as ee598f004c3653d99834f13a3fad6f6e4f4ef48a.

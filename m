@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayer-desktop: 5.8.2-25 -> 5.13.0-35
-Date: Tue, 03 Jun 2025 15:45:17 +0000
-Message-ID: <413570.merged.1748965517@nixpkgs.nixlore.dev>
-In-Reply-To: <413570@nixpkgs.nixlore.dev>
-References: <413570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_systemd-boot:_improve_?= =?utf-8?q?error_message_if_no_previous_systemd_boot_is_fo=E2=80=A6?=
+Date: Tue, 03 Jun 2025 15:46:24 +0000
+Message-ID: <413632.c2936058386@nixpkgs.nixlore.dev>
+In-Reply-To: <413632@nixpkgs.nixlore.dev>
+References: <413632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413570
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413632#issuecomment-2936058386
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f4e4bf579b0abc884dc6dcd7ac2ee0faa937741.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/switch-from-grub-to-systemd-boot/65158/3

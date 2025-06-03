@@ -1,17 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] yt-dlp: fix impersonation with curl-cffi
-Date: Tue, 03 Jun 2025 13:45:38 +0000
-Message-ID: <413385.c2935336405@nixpkgs.nixlore.dev>
-In-Reply-To: <413385@nixpkgs.nixlore.dev>
-References: <413385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
+Date: Tue, 03 Jun 2025 13:46:32 +0000
+Message-ID: <413332.rc2123880019@nixpkgs.nixlore.dev>
+In-Reply-To: <413332.rc2123394439@nixpkgs.nixlore.dev>
+References: <413332@nixpkgs.nixlore.dev> <413332.rc2123394439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413385#issuecomment-2935336405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#discussion_r2123880019
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also can we add some passthru.tests to more easily notice those breakages?
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -25,12 +25,15 @@ let
+>    pythonCustom = python3.override {
+>      self = pythonCustom;
+>      packageOverrides = _: super: {
+> +      # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
+> +      # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
 
-See the disabled tests in the curl-cffi expression.
+But one link is there twice now

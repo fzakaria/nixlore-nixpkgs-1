@@ -1,15 +1,15 @@
-From: "Lindenk" <Lindenk@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: change `cfg.database.createDatabase` default from `true` to `false`
-Date: Tue, 03 Jun 2025 18:48:18 +0000
-Message-ID: <413498.c2936725476@nixpkgs.nixlore.dev>
-In-Reply-To: <413498@nixpkgs.nixlore.dev>
-References: <413498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Tue, 03 Jun 2025 18:49:00 +0000
+Message-ID: <413357.c2936727361@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413498#issuecomment-2936725476
-X-GitHub-Login: Lindenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2936727361
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, it would make sense to at least produce a warning if host is set to a remote address and createDatabase is also enabled, although I'm not sure how we'd determine whether or not the host is the same machine. In any case I have it changed for stateVersions >= 25.11
+When this is an upstream issue and not a packaging one, this does not block merging this PR imo. I will review again, when you have pushed an CI is happy.

@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "serpent213" <serpent213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprshell: 3.3.2 -> 4.1.1 from hyprswitch
-Date: Tue, 03 Jun 2025 09:35:50 +0000
-Message-ID: <412775.r2891533455@nixpkgs.nixlore.dev>
-In-Reply-To: <412775@nixpkgs.nixlore.dev>
-References: <412775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pushlog: init at 0.3.1 (pkg+module)
+Date: Tue, 03 Jun 2025 10:21:44 +0000
+Message-ID: <412677.c2934548992@nixpkgs.nixlore.dev>
+In-Reply-To: <412677@nixpkgs.nixlore.dev>
+References: <412677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412775#pullrequestreview-2891533455
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412677#issuecomment-2934548992
+X-GitHub-Login: serpent213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Thanks a lot, will update!

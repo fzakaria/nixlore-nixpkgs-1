@@ -1,60 +1,61 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] clj-kondo: refactor to finalAttrs style
-Date: Tue, 03 Jun 2025 17:24:06 +0000
-Message-ID: <413663.patch.9fbc73c29934@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] cljfmt: refactor to finalAttrs style
+Date: Tue, 03 Jun 2025 17:24:07 +0000
+Message-ID: <413663.patch.c6180d044df5@nixpkgs.nixlore.dev>
 In-Reply-To: <413663@nixpkgs.nixlore.dev>
 References: <413663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/9fbc73c29934441173dbcf1930dc246c114e569d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/c6180d044df563c92834805c7e8882ec358b78f7
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clj-kondo/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/cl/cljfmt/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
-index 1649ccada122..de4c204c81e8 100644
---- a/pkgs/by-name/cl/clj-kondo/package.nix
-+++ b/pkgs/by-name/cl/clj-kondo/package.nix
-@@ -1,21 +1,18 @@
- {
-   lib,
-   buildGraalvmNativeImage,
--  graalvmPackages,
+diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
+index eee267c6bdef..ccc7cac8f6b8 100644
+--- a/pkgs/by-name/cl/cljfmt/package.nix
++++ b/pkgs/by-name/cl/cljfmt/package.nix
+@@ -4,15 +4,14 @@
    fetchurl,
+   nix-update-script,
+   testers,
+-  cljfmt,
  }:
  
 -buildGraalvmNativeImage rec {
 +buildGraalvmNativeImage (finalAttrs: {
-   pname = "clj-kondo";
-   version = "2025.06.05";
+   pname = "cljfmt";
+   version = "0.13.1";
  
    src = fetchurl {
--    url = "https://github.com/clj-kondo/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
-+    url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
-     sha256 = "sha256-jmQFiL8MFIuMrHPSxW27E7yZIGf+k8J5nFVXgNGIKoM=";
+-    url = "https://github.com/weavejester/cljfmt/releases/download/${version}/cljfmt-${version}-standalone.jar";
++    url = "https://github.com/weavejester/cljfmt/releases/download/${finalAttrs.version}/cljfmt-${finalAttrs.version}-standalone.jar";
+     hash = "sha256-Dj1g6hMzRhqm0pJggODVFgEkayB2Wdh3d0z6RglHbgY=";
    };
  
--  graalvmDrv = graalvmPackages.graalvm-ce;
--
-   extraNativeImageBuildArgs = [
-     "-H:+ReportExceptionStackTraces"
-     "--no-fallback"
-@@ -26,11 +23,11 @@ buildGraalvmNativeImage rec {
-     homepage = "https://github.com/clj-kondo/clj-kondo";
+@@ -28,8 +27,8 @@ buildGraalvmNativeImage rec {
+   passthru.updateScript = nix-update-script { };
+ 
+   passthru.tests.version = testers.testVersion {
+-    inherit version;
+-    package = cljfmt;
++    inherit (finalAttrs) version;
++    package = finalAttrs.finalPackage;
+     command = "cljfmt --version";
+   };
+ 
+@@ -39,7 +38,7 @@ buildGraalvmNativeImage rec {
+     homepage = "https://github.com/weavejester/cljfmt";
      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
      license = lib.licenses.epl10;
--    changelog = "https://github.com/clj-kondo/clj-kondo/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/clj-kondo/clj-kondo/blob/v${finalAttrs.version}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [
-       jlesquembre
-       bandresen
-     ];
-     mainProgram = "clj-kondo";
+-    changelog = "https://github.com/weavejester/cljfmt/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/weavejester/cljfmt/blob/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ sg-qwt ];
    };
 -}
 +})

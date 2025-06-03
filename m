@@ -1,31 +1,73 @@
 From: "bndlfm" <firefliesandlightningbugs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] updating heroic
-Date: Tue, 03 Jun 2025 19:26:12 +0000
-Message-ID: <413699.patch.992360efd771@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] added fish-ai.nix
+Date: Tue, 03 Jun 2025 19:26:13 +0000
+Message-ID: <413699.patch.d8c210d91fed@nixpkgs.nixlore.dev>
 In-Reply-To: <413699@nixpkgs.nixlore.dev>
 References: <413699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413699/commits/992360efd7710dabdf79d50bbc7ea4aa58211e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413699/commits/d8c210d91fed7bedd2ff1a2f63ceea1208030cc9
 X-GitHub-Login: bndlfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/heroic-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/fish/plugins/fish-ai.nix | 48 ++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fish-ai.nix
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index f51612b4fbcc..8a5c9b4e2471 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -21,7 +21,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.16.1";
-+  version = "2.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
+diff --git a/pkgs/shells/fish/plugins/fish-ai.nix b/pkgs/shells/fish/plugins/fish-ai.nix
+new file mode 100644
+index 000000000000..e24d80a7f742
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/fish-ai.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildFishPlugin,
++  fetchFromGitHub,
++  python3,
++}:
++
++buildFishPlugin rec {
++  pname = "fish-ai";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "Realiserad";
++    repo = pname;
++    rev = "v1.8.0";
++    sha256 = "";
++  };
++
++  postPatch = let
++    pyPlug= "./src/fish-ai";
++    fshFunc = "./functions";
++  in /*sh*/
++    ''
++      substituteInPlace ${fshFunc}/_fish_ai_autocomplete.fish \
++                        ${fshFunc}/_fish_ai_codify.fish \
++                        ${fshFunc}/_fish_ai_explain.fish \
++                        ${fshFunc}/_fish_ai_fix.fish \
++                        ${fshFunc}/fish_ai_switch_context.fish \
++                        --replace-fail "~/.fish-ai/bin" $out/bin
++    '';
++
++  #buildFishplugin will only move the .fish files, but bass also relies on python
++  postInstall = ''
++    cp -r src/fish-ai/* $out/bin
++  '';
++
++  nativeCheckInputs = [ python3 ];
++  checkPhase = ''
++    make test
++  '';
++
++  meta = with lib; {
++    description = " Supercharge your command line with LLMs and get shell scripting assistance in Fish. 💪";
++    homepage = "https://github.com/Realiserad/fish-ai";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}

@@ -1,15 +1,26 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{devedition,beta}{,-bin}-unwrapped: 140.0b3 -> 140.0b4
-Date: Tue, 03 Jun 2025 19:31:52 +0000
-Message-ID: <413656.c2936871672@nixpkgs.nixlore.dev>
-In-Reply-To: <413656@nixpkgs.nixlore.dev>
-References: <413656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_magnetic-catppuccin-gtk:_0-unstable-2024-11-06_?= =?utf-8?q?=E2=86=92_0-unstable-2025-04-25?=
+Date: Tue, 03 Jun 2025 19:33:23 +0000
+Message-ID: <413700.c2936875167@nixpkgs.nixlore.dev>
+In-Reply-To: <413700@nixpkgs.nixlore.dev>
+References: <413700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656#issuecomment-2936871672
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413700#issuecomment-2936875167
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Non-bin changes LGTM, those big sources diffs are a pain to review though. Might get around to doing what is presumably the smart thing (regenerating the update locally and comparing it to the PR) later.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413700`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- magnetic-catppuccin-gtk

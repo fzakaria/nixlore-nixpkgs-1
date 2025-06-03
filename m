@@ -1,76 +1,60 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.inwx-domrobot: init at 3.2.0
-Date: Tue, 03 Jun 2025 19:59:22 +0000
-Message-ID: <413707.patch.021f5eafd815@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.certbot-dns-inwx: add missing dependency, fix typo and remove usage of with lib
+Date: Tue, 03 Jun 2025 19:59:23 +0000
+Message-ID: <413707.patch.7bf209e2fc10@nixpkgs.nixlore.dev>
 In-Reply-To: <413707@nixpkgs.nixlore.dev>
 References: <413707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413707/commits/021f5eafd81525ce52182091d710e233c30989d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413707/commits/7bf209e2fc10073bdda8abfd16405b6bdf0fa76b
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inwx-domrobot/default.nix  | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/inwx-domrobot/default.nix
+ .../python-modules/certbot-dns-inwx/default.nix      | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inwx-domrobot/default.nix b/pkgs/development/python-modules/inwx-domrobot/default.nix
-new file mode 100644
-index 000000000000..965a402ecd15
---- /dev/null
-+++ b/pkgs/development/python-modules/inwx-domrobot/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
-+  requests,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "inwx-domrobot";
-+  version = "3.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "inwx";
-+    repo = "python-client";
-+    tag = "v${version}";
-+    hash = "sha256-Nbs3xroJD61NbpaiTdjA3VFxzXIlnqmB1d7SJDj8VN8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ requests ];
-+
-+  # No tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "INWX" ];
-+
+diff --git a/pkgs/development/python-modules/certbot-dns-inwx/default.nix b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
+index 88e0f0c58cb6..d04b7b04391f 100644
+--- a/pkgs/development/python-modules/certbot-dns-inwx/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
+@@ -5,6 +5,7 @@
+   setuptools,
+   acme,
+   certbot,
++  inwx-domrobot,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,23 +22,24 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     acme
+     certbot
++    inwx-domrobot
+   ];
+ 
+   # Doesn't have any tests
+   doCheck = false;
+ 
+-  pytestImportsCheck = [ "certbot_dns_inwx" ];
++  pythonImportsCheck = [ "certbot_dns_inwx" ];
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "INWX Domrobot Python Client";
-+    homepage = "https://github.com/inwx/python-client";
-+    changelog = "https://github.com/inwx/python-client/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.amadejkastelic ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79acec4ff1e0..fdc75d023e02 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6895,6 +6895,8 @@ self: super: with self; {
- 
-   invoke = callPackage ../development/python-modules/invoke { };
- 
-+  inwx-domrobot = callPackage ../development/python-modules/inwx-domrobot { };
-+
-   iocapture = callPackage ../development/python-modules/iocapture { };
- 
-   iocextract = callPackage ../development/python-modules/iocextract { };
+     description = "INWX DNS Authenticator plugin for Certbot";
+     homepage = "https://github.com/oGGy990/certbot-dns-inwx";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       asl20
+       mit
+     ];
+-    maintainers = with maintainers; [ onny ];
++    maintainers = with lib.maintainers; [ onny ];
+   };
+ }

@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymunk: 6.11.1 -> 7.0.1
-Date: Tue, 03 Jun 2025 05:01:33 +0000
-Message-ID: <413485.patch.c29aadf46d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymunk: drop support for python 3.8
+Date: Tue, 03 Jun 2025 05:01:34 +0000
+Message-ID: <413485.patch.da6ed8ace710@nixpkgs.nixlore.dev>
 In-Reply-To: <413485@nixpkgs.nixlore.dev>
 References: <413485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413485/commits/c29aadf46d5eee560db30dd041e328b45350a634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413485/commits/da6ed8ace7106d016e18c911dcb5e32dff470930
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/pymunk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pymunk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pymunk/default.nix b/pkgs/development/python-modules/pymunk/default.nix
-index 7e0ccf74f6c9..7153797e706f 100644
+index 7153797e706f..1d8f3e6457c5 100644
 --- a/pkgs/development/python-modules/pymunk/default.nix
 +++ b/pkgs/development/python-modules/pymunk/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymunk";
--  version = "6.11.1";
-+  version = "7.0.1";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "7.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-GReEn2Ph9pnfIdah9dHCUK3duuJenBJPC+12UVTJTvg=";
-+    hash = "sha256-lqOOgSP02J+IILQ2QPH2I9aETx+X7qCcRmDwMXgKn/g=";
-   };
- 
-   nativeBuildInputs = [ cffi ];

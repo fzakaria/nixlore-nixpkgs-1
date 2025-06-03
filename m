@@ -1,54 +1,95 @@
-From: "whitespire" <whitespire@users.noreply.github.com>
+From: "Whitespire" <whitespire@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: add 1.31, 1.32, 1.33, drop 1.27, 1.28, 1.29, 1.30, set default 1.33
-Date: Tue, 03 Jun 2025 12:42:44 +0000
-Message-ID: <413580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: add 1.31, 1.32, drop 1.27, 1.28, 1.29, set default 1.33
+Date: Tue, 03 Jun 2025 12:42:45 +0000
+Message-ID: <413580.patch.1e2cd4132435@nixpkgs.nixlore.dev>
+In-Reply-To: <413580@nixpkgs.nixlore.dev>
+References: <413580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413580/commits/1e2cd4132435fbde206308aea91c9ecce752ee6d
 X-GitHub-Login: whitespire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- drop kops_1_27, kops_1_28, kops_1_29, kops_1_30
-- init kops_1_31 at 1.31.0
-- init kops_1_32 at 1.32.1
-- init kops_1_33 at 1.33.0
-- set kops_1_33 as default as latest stable release
-
-### Why
-kOps introduces new major Kubernetes version support with each major release. Considering only latest 3 versions of Kubernetes are maintained and the latest major Kubernetes version is 1.34, nixpkgs have for a while provided kOps packages without support for up-to-date kubernetes. This PR aims to fix that.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2511.section.md   |  2 ++
+ .../networking/cluster/kops/default.nix       | 24 +++++++------------
+ pkgs/top-level/all-packages.nix               |  9 ++++---
+ 3 files changed, 15 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413580
-base-commit: 1423943d263a71447fa97f7444ce6f63f36c2257
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 2baef4f49823..9c9c01a75eb3 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -164,6 +164,8 @@
+ 
+ - `programs.goldwarden` has been removed, due to the software not working with newer versions of the Bitwarden and Vaultwarden servers, as well as it being abandoned upstream.
+ 
++- The default `kops` version is now 1.33.0 and versions 1.30 and older have been dropped. See [Upgrading Kubernetes](https://kops.sigs.k8s.io/tutorial/upgrading-kubernetes/) for instructions on how to update kOps.
++
+ - `Prosody` has been updated to major release 13 which removed some obsoleted modules and brought a couple of major and breaking changes:
+   - The `http_files` module is now disabled by default because it now requires `http_files_dir` to be configured.
+   - The `vcard_muc` module has been removed and got replaced by the inbuilt `muc_vcard` module.
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 80ae957884ec..0c70cd6c41a2 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -71,27 +71,21 @@ in
+ rec {
+   mkKops = generic;
+ 
+-  kops_1_27 = mkKops rec {
+-    version = "1.27.1";
+-    sha256 = "sha256-WV+0380yj8GHckY4PDM3WspbZ/YuYZOAQEMd2ygEOjo=";
++  kops_1_31 = mkKops rec {
++    version = "1.31.0";
++    sha256 = "sha256-q9megrNXXKJ/YqP/fjPHh8Oji4dPK5M3HLHa+ufwRAM=";
+     rev = "v${version}";
+   };
+ 
+-  kops_1_28 = mkKops rec {
+-    version = "1.28.7";
+-    sha256 = "sha256-rTf7+w/o8MGSBKV9wCzZOEI0v31exZhOJpRABeF/KyI=";
++  kops_1_32 = mkKops rec {
++    version = "1.32.1";
++    sha256 = "sha256-nQKeTDajtUffPBhPrPuaJ+1XWgLDUltwDQDZHkylys4=";
+     rev = "v${version}";
+   };
+ 
+-  kops_1_29 = mkKops rec {
+-    version = "1.29.2";
+-    sha256 = "sha256-SRj0x9N+yfTG/UL/hu1ds46Zt6d5SUYU0PA9lPHO6jQ=";
+-    rev = "v${version}";
+-  };
+-
+-  kops_1_30 = mkKops rec {
+-    version = "1.30.4";
+-    sha256 = "sha256-f+VdgQj6tHWrn+LG6qkArjcADYfpKjuOp+bU0BTYsWY=";
++  kops_1_33 = mkKops rec {
++    version = "1.33.0";
++    sha256 = "sha256-VnnKWcU83yqsKW54Q1tr99/Ln8ppMyB7GLl70rUFGDY=";
+     rev = "v${version}";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07606034efeb..1e125d8ca569 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14812,12 +14812,11 @@ with pkgs;
+   # Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
+   inherit (callPackage ../applications/networking/cluster/kops { })
+     mkKops
+-    kops_1_27
+-    kops_1_28
+-    kops_1_29
+-    kops_1_30
++    kops_1_31
++    kops_1_32
++    kops_1_33
+     ;
+-  kops = kops_1_29;
++  kops = kops_1_33;
+ 
+   lilypond = callPackage ../misc/lilypond { };
+ 

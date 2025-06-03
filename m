@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.15.7 -> 2.15.16
-Date: Tue, 03 Jun 2025 00:20:01 +0000
-Message-ID: <412952.r2890243903@nixpkgs.nixlore.dev>
-In-Reply-To: <412952@nixpkgs.nixlore.dev>
-References: <412952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: Fix build error with current Qt6
+Date: Tue, 03 Jun 2025 00:32:55 +0000
+Message-ID: <413051.c2932981212@nixpkgs.nixlore.dev>
+In-Reply-To: <413051@nixpkgs.nixlore.dev>
+References: <413051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412952#pullrequestreview-2890243903
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413051#issuecomment-2932981212
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+It's `patch.patch` on the current version: https://aur.archlinux.org/packages/imgbrd-grabber

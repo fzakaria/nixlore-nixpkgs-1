@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.31.2 -> 2.31.3
-Date: Tue, 03 Jun 2025 21:14:01 +0000
-Message-ID: <413249.merged.1748985241@nixpkgs.nixlore.dev>
-In-Reply-To: <413249@nixpkgs.nixlore.dev>
-References: <413249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Tue, 03 Jun 2025 21:23:41 +0000
+Message-ID: <413357.c2937241944@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413249
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2937241944
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3422f04ccf93e274b83131b7dcc5a095c3dc5a6f.
+Thank you for your contribution and patience again. I hope you learned something on the way.
+I will start a run of nixpkgs-review and then we have wait for a committer to merge the PR.

@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: limit installer iso binary bootstraps
-Date: Tue, 03 Jun 2025 20:34:53 +0000
-Message-ID: <413539.c2937107962@nixpkgs.nixlore.dev>
-In-Reply-To: <413539@nixpkgs.nixlore.dev>
-References: <413539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.waymax: 0-unstable-2024-03-23 -> 0-unstable-2025-05-30
+Date: Tue, 03 Jun 2025 20:35:15 +0000
+Message-ID: <413545.r2894042261@nixpkgs.nixlore.dev>
+In-Reply-To: <413545@nixpkgs.nixlore.dev>
+References: <413545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413539#issuecomment-2937107962
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413545#pullrequestreview-2894042261
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure we want this. Why are some non-source packages allowable for the ISO but others aren't? The fact that we need a list of exceptions is evidence that it's not a good default at all. I think I'd rather reject this PR altogether unless better reasoning is provided.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwig-studio: 5.3.5 -> 5.3.8
-Date: Tue, 03 Jun 2025 14:59:02 +0000
-Message-ID: <403389.c2935781508@nixpkgs.nixlore.dev>
-In-Reply-To: <403389@nixpkgs.nixlore.dev>
-References: <403389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: 3.24.0 -> 3.25.1
+Date: Tue, 03 Jun 2025 15:23:22 +0000
+Message-ID: <403251.c2935946244@nixpkgs.nixlore.dev>
+In-Reply-To: <403251@nixpkgs.nixlore.dev>
+References: <403251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403389#issuecomment-2935781508
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403251#issuecomment-2935946244
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413625
+No, I mean that I am willing to do _your_ reviews on these core-but-unmaintained as such packages. :-)

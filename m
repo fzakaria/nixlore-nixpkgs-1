@@ -1,46 +1,111 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efiboots: init at 2.1.0-unstable-2025-06-03
-Date: Tue, 03 Jun 2025 15:40:15 +0000
-Message-ID: <413631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efiboots: init at 2.1.0-unstable-2025-06-03
+Date: Tue, 03 Jun 2025 15:40:16 +0000
+Message-ID: <413631.patch.9926b11fa5b8@nixpkgs.nixlore.dev>
+In-Reply-To: <413631@nixpkgs.nixlore.dev>
+References: <413631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413631/commits/9926b11fa5b85898f15ed465325095d95673d486
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/ef/efiboots/package.nix | 85 ++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/ef/efiboots/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413631
-base-commit: 5c0095f818fb1d6f880ba1a00dcea403f99b73c3
+diff --git a/pkgs/by-name/ef/efiboots/package.nix b/pkgs/by-name/ef/efiboots/package.nix
+new file mode 100644
+index 000000000000..840314b51ca0
+--- /dev/null
++++ b/pkgs/by-name/ef/efiboots/package.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  gtk4,
++  glib,
++  gobject-introspection,
++  efibootmgr,
++  python3,
++  util-linux,
++  wrapGAppsHook3,
++  desktop-file-utils,
++  hicolor-icon-theme,
++  meson,
++  ninja,
++  pkg-config,
++  gettext,
++  appstream,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "efiboots";
++  version = "2.1.0-unstable-2025-06-03";
++
++  src = fetchFromGitHub {
++    owner = "Elinvention";
++    repo = "efiboots";
++    rev = "3d40c87e7a3711c3b96289ea680e9fa729980051";
++    hash = "sha256-IKFfLsbYd7KDnzEo04Sh39j5qTMYgsRAS5JdbbPPPmA=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gettext
++    appstream
++    wrapGAppsHook3
++    python3.pkgs.wrapPython
++    desktop-file-utils # needed for update-desktop-database
++    glib # needed for glib-compile-schemas
++    gobject-introspection # need for gtk namespace to be available
++    hicolor-icon-theme # needed for postinstall script
++  ];
++
++  buildInputs = [
++    gtk4
++    glib
++  ];
++
++  propagatedBuildInputs = [ python3.pkgs.pygobject3 ];
++
++  doCheck = true;
++  checkInputs = finalAttrs.buildInputs;
++
++  # ModuleNotFoundError: No module named 'gi' error
++  # fix found from https://github.com/NixOS/nixpkgs/issues/343134#issuecomment-2453502399
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=( \
++      "''${gappsWrapperArgs[@]}" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          efibootmgr
++          util-linux
++        ]
++      }" \
++    )
++  '';
++  postFixup = ''
++    wrapPythonPrograms
++  '';
++
++  meta = {
++    description = "Manage EFI boot loader entries with this simple GUI";
++    homepage = "https://github.com/Elinvention/efiboots";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    mainProgram = "efiboots";
++    maintainers = with lib.maintainers; [
++      Elinvention
++      phanirithvij
++    ];
++  };
++})

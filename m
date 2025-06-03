@@ -1,17 +1,17 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: drop
-Date: Tue, 03 Jun 2025 13:37:34 +0000
-Message-ID: <412025.c2935292902@nixpkgs.nixlore.dev>
-In-Reply-To: <412025@nixpkgs.nixlore.dev>
-References: <412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet-language-server: 0.15.0 -> 0.16.0
+Date: Tue, 03 Jun 2025 13:40:16 +0000
+Message-ID: <411596.r2892438053@nixpkgs.nixlore.dev>
+In-Reply-To: <411596@nixpkgs.nixlore.dev>
+References: <411596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412025#issuecomment-2935292902
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411596#pullrequestreview-2892438053
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone, I'd be willing to maintain this package if we could get a setup similar to what was being discussed here: https://github.com/NixOS/nixpkgs/pull/411663. While I'm not an active commiter, I've been looking for an opportunity to contribute and my primary browser seems like a good way.
+Approved.
 
-EDIT: Ah it seems like it has already been reintroduced.
+Reviewed-by: hardselius <hardselius@users.noreply.github.com>

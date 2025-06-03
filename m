@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
-Date: Tue, 03 Jun 2025 00:22:53 +0000
-Message-ID: <413395.rc2122372711@nixpkgs.nixlore.dev>
-In-Reply-To: <413395.patch.6b8541bf625f@nixpkgs.nixlore.dev>
-References: <413395@nixpkgs.nixlore.dev> <413395.patch.6b8541bf625f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distroshelf: 1.0.7 -> 1.0.8
+Date: Tue, 03 Jun 2025 00:23:37 +0000
+Message-ID: <413425.merged.1748910217@nixpkgs.nixlore.dev>
+In-Reply-To: <413425@nixpkgs.nixlore.dev>
+References: <413425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395#discussion_r2122372711
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413425
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    cp -r ../lua .
-> +  '';
-> +
-> +  meta = {
-> +    description = "Index and navigate your code repository using vectorcode";
-> +    homepage = "https://github.com/Davidyz/VectorCode/blob/${version}/docs/neovim.md";
-
-Use `main` or `${src.tag}`.
+Merged into master as 1680e07b7f4902727e160dd93378200eeaa14524.

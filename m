@@ -1,30 +1,15 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.low-index: init at 1.2.1
-Date: Tue, 03 Jun 2025 03:43:45 +0000
-Message-ID: <411821.c2933297155@nixpkgs.nixlore.dev>
-In-Reply-To: <411821@nixpkgs.nixlore.dev>
-References: <411821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
+Date: Tue, 03 Jun 2025 05:35:20 +0000
+Message-ID: <411958.c2933524382@nixpkgs.nixlore.dev>
+In-Reply-To: <411958@nixpkgs.nixlore.dev>
+References: <411958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411821#issuecomment-2933297155
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#issuecomment-2933524382
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411821`
-Commit: `d7e10171c04e5b9e447e4419c9d00f6ad8ba5af1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.low-index
-- python312Packages.low-index.dist
-- python313Packages.low-index
-- python313Packages.low-index.dist
+Postgis will likely work in the next release as I'm testing their alpha and so far it's going great.

@@ -1,27 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
-Date: Tue, 03 Jun 2025 13:51:07 +0000
-Message-ID: <413589.rc2123891983@nixpkgs.nixlore.dev>
-In-Reply-To: <413589@nixpkgs.nixlore.dev>
-References: <413589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] manifold: 3.0.1 -> 3.1.0
+Date: Tue, 03 Jun 2025 13:51:32 +0000
+Message-ID: <413603.r2892490953@nixpkgs.nixlore.dev>
+In-Reply-To: <413603@nixpkgs.nixlore.dev>
+References: <413603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#discussion_r2123891983
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413603#pullrequestreview-2892490953
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foot/package.nix b/pkgs/by-name/fo/foot/package.nix
-> @@ -220,16 +220,16 @@ stdenv.mkDerivation {
-> [...]
-> -    maintainers = [
-> -      maintainers.sternenseemann
-> -      maintainers.abbe
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      lib.maintainers.sternenseemann
-> +      lib.maintainers.abbe
->      ];
+Approved.
 
-i think i found something very cursed
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>

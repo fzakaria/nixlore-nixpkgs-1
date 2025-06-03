@@ -1,194 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] animdl: move to pkgs/by-name
-Date: Tue, 03 Jun 2025 00:20:24 +0000
-Message-ID: <413426.patch.0726017b4fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <413426@nixpkgs.nixlore.dev>
-References: <413426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/postfix: replace tls cert/key options and allow removing settings from rendered main.cf
+Date: Tue, 03 Jun 2025 00:21:36 +0000
+Message-ID: <413427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413426/commits/0726017b4fcf2bece2d8702a6300092589ef57ab
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413427
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/animdl/default.nix | 81 ----------------------
- pkgs/by-name/an/animdl/package.nix         | 66 ++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 66 insertions(+), 83 deletions(-)
- delete mode 100644 pkgs/applications/video/animdl/default.nix
- create mode 100644 pkgs/by-name/an/animdl/package.nix
+See the individual commits for reasoning.
 
-diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
-deleted file mode 100644
-index ca7e3abec0ed..000000000000
---- a/pkgs/applications/video/animdl/default.nix
-+++ /dev/null
-@@ -1,81 +0,0 @@
--{
--  lib,
--  buildPythonApplication,
--  fetchFromGitHub,
--  poetry-core,
--  anchor-kr,
--  anitopy,
--  click,
--  cssselect,
--  httpx,
--  lxml,
--  packaging,
--  pkginfo,
--  pycryptodomex,
--  pyyaml,
--  regex,
--  rich,
--  tqdm,
--  yarl,
--}:
--buildPythonApplication {
--  pname = "animdl";
--  version = "1.7.27";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "justfoolingaround";
--    repo = "animdl";
--    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
--    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
--    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
--  };
--
--  pythonRemoveDeps = [
--    "comtypes" # windows only
--  ];
--
--  pythonRelaxDeps = [
--    "cssselect"
--    "httpx"
--    "lxml"
--    "packaging"
--    "pycryptodomex"
--    "regex"
--    "rich"
--    "tqdm"
--    "yarl"
--  ];
--
--  build-system = [
--    poetry-core
--  ];
--
--  dependencies = [
--    anchor-kr
--    anitopy
--    click
--    cssselect
--    httpx
--    lxml
--    packaging
--    pkginfo
--    pycryptodomex
--    pyyaml
--    regex
--    rich
--    tqdm
--    yarl
--  ];
--
--  doCheck = true;
--
--  meta = with lib; {
--    description = "Highly efficient, powerful and fast anime scraper";
--    homepage = "https://github.com/justfoolingaround/animdl";
--    license = licenses.gpl3Only;
--    mainProgram = "animdl";
--    maintainers = with maintainers; [ passivelemon ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
-diff --git a/pkgs/by-name/an/animdl/package.nix b/pkgs/by-name/an/animdl/package.nix
-new file mode 100644
-index 000000000000..28a2ecab20fd
---- /dev/null
-+++ b/pkgs/by-name/an/animdl/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+}:
-+python3Packages.buildPythonApplication {
-+  pname = "animdl";
-+  version = "1.7.27";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "justfoolingaround";
-+    repo = "animdl";
-+    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
-+    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
-+    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "comtypes" # windows only
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "cssselect"
-+    "httpx"
-+    "lxml"
-+    "packaging"
-+    "pycryptodomex"
-+    "regex"
-+    "rich"
-+    "tqdm"
-+    "yarl"
-+  ];
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    anchor-kr
-+    anitopy
-+    click
-+    cssselect
-+    httpx
-+    lxml
-+    packaging
-+    pkginfo
-+    pycryptodomex
-+    pyyaml
-+    regex
-+    rich
-+    tqdm
-+    yarl
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Highly efficient, powerful and fast anime scraper";
-+    homepage = "https://github.com/justfoolingaround/animdl";
-+    license = licenses.gpl3Only;
-+    mainProgram = "animdl";
-+    maintainers = with maintainers; [ passivelemon ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5accf1cff649..09c32d2f97c2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16931,8 +16931,6 @@ with pkgs;
- 
-   yaziPlugins = recurseIntoAttrs (callPackage ../by-name/ya/yazi/plugins { });
- 
--  animdl = python3Packages.callPackage ../applications/video/animdl { };
--
-   dillo = callPackage ../by-name/di/dillo/package.nix {
-     fltk = fltk13;
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413427
+base-commit: 83fe7b56588b34f0d905128b67a4ed0669f10ef0

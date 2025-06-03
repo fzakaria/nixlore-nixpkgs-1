@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yara-python: 4.5.2 -> 4.5.4
-Date: Mon, 02 Jun 2025 21:04:25 +0000
-Message-ID: <411247.merged.1748898265@nixpkgs.nixlore.dev>
-In-Reply-To: <411247@nixpkgs.nixlore.dev>
-References: <411247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plink: init at 2.4.6
+Date: Tue, 03 Jun 2025 04:35:55 +0000
+Message-ID: <411057.r2890578446@nixpkgs.nixlore.dev>
+In-Reply-To: <411057@nixpkgs.nixlore.dev>
+References: <411057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#pullrequestreview-2890578446
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7ff4b03821559298df33d04af4ff1e82ef53562.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

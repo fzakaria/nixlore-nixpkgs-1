@@ -1,21 +1,26 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boring: init at 0.11.4
-Date: Tue, 03 Jun 2025 18:28:50 +0000
-Message-ID: <413480.r2893639150@nixpkgs.nixlore.dev>
-In-Reply-To: <413480@nixpkgs.nixlore.dev>
-References: <413480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.26.2 -> 1.26.3
+Date: Tue, 03 Jun 2025 18:33:01 +0000
+Message-ID: <413454.c2936668137@nixpkgs.nixlore.dev>
+In-Reply-To: <413454@nixpkgs.nixlore.dev>
+References: <413454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413480#pullrequestreview-2893639150
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413454#issuecomment-2936668137
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-suggestion (non-blocking): Upstream is providing shell completions. How about adding it in this package?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/alebeck/boring/blob/b98c1b492cb2ad1cf90449eaaffdbce0d1054a89/README.md?plain=1#L116-L140
+Command: `nixpkgs-review pr 413454`
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freshrss

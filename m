@@ -1,53 +1,56 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pocket-id: 1.1.0 -> 1.2.0
-Date: Tue, 03 Jun 2025 21:21:49 +0000
-Message-ID: <413727.patch.f4249b03a9e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pocket-id: harden after backend-frontend merge
+Date: Tue, 03 Jun 2025 21:21:50 +0000
+Message-ID: <413727.patch.259a75fb1fff@nixpkgs.nixlore.dev>
 In-Reply-To: <413727@nixpkgs.nixlore.dev>
 References: <413727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413727/commits/f4249b03a9e53a392b0106a3fce1e1f1346c899d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413727/commits/259a75fb1fffd1ce6213ae32c2cfdf586ca405eb
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocket-id/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/security/pocket-id.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index abd96cd6c227..50728a63c42c 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pocket-id";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J/s8wpKAU7w8Djtd7rtamCzg/7176W0ybSoAB/vHOjs=";
-+    hash = "sha256-LydP89zyqMGpWbC7nEAyPMx0ARDrYh4qL9sH1i8a88M=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-jLwuBYiFZhUDIvG5uk78vXmo+wuqkFmyC5lAUZ3vUxU=";
-+  vendorHash = "sha256-U7FKU5WkU1EoXav+Q1i04uRSxBux/o4/9UzajT/hV/g=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
-@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
--    npmDepsHash = "sha256-ykoyJtnqFK1fK60SbzrL7nhRcKYa3qYdHf9kFOC3EwE=";
-+    npmDepsHash = "sha256-+KmNWKe5k/WuQL9B6XYZWDCLICyGWIg/vHLZr9T7SOc=";
-     npmFlags = [ "--legacy-peer-deps" ];
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
+index 62259a7959a4..c3a93869dd1e 100644
+--- a/nixos/modules/services/security/pocket-id.nix
++++ b/nixos/modules/services/security/pocket-id.nix
+@@ -174,12 +174,12 @@ in
+           CapabilityBoundingSet = "";
+           DeviceAllow = "";
+           DevicePolicy = "closed";
+-          #IPAddressDeny = "any"; # communicates with the frontend
++          #IPAddressDeny = "any"; # provides the service through network
+           LockPersonality = true;
+           MemoryDenyWriteExecute = true;
+           NoNewPrivileges = true;
+           PrivateDevices = true;
+-          PrivateNetwork = false; # communicates with the frontend
++          PrivateNetwork = false; # provides the service through network
+           PrivateTmp = true;
+           PrivateUsers = true;
+           ProcSubset = "pid";
+@@ -191,7 +191,8 @@ in
+           ProtectKernelModules = true;
+           ProtectKernelTunables = true;
+           ProtectProc = "invisible";
+-          ProtectSystem = "full"; # needs to write in cfg.dataDir
++          ProtectSystem = "strict";
++          ReadWritePaths = [ cfg.dataDir ];
+           RemoveIPC = true;
+           RestrictAddressFamilies = [
+             "AF_INET"
+@@ -212,7 +213,7 @@ in
+             "@privileged"
+             "@raw-io"
+             "@reboot"
+-            #"@resources" # vm test segfaults
++            "@resources"
+             "@swap"
+           ];
+           UMask = "0077";

@@ -1,108 +1,46 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dataclass-csv: init at 1.4.0
-Date: Tue, 03 Jun 2025 17:06:13 +0000
-Message-ID: <413655.patch.87499d4fba47@nixpkgs.nixlore.dev>
-In-Reply-To: <413655@nixpkgs.nixlore.dev>
-References: <413655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] firefox-{devedition,beta}{,-bin}-unwrapped: 140.0b3 -> 140.0b4
+Date: Tue, 03 Jun 2025 17:08:10 +0000
+Message-ID: <413656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413655/commits/87499d4fba47b8fd0a1cf7847735144ed60ead48
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dataclass-csv/default.nix  | 46 +++++++++++++++++++
- .../dataclass-csv/deprecated_dependency.patch | 15 ++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/dataclass-csv/default.nix
- create mode 100644 pkgs/development/python-modules/dataclass-csv/deprecated_dependency.patch
+## Things done
 
-diff --git a/pkgs/development/python-modules/dataclass-csv/default.nix b/pkgs/development/python-modules/dataclass-csv/default.nix
-new file mode 100644
-index 000000000000..d229b2d017d4
---- /dev/null
-+++ b/pkgs/development/python-modules/dataclass-csv/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  distutils,
-+  setuptools,
-+}:
-+buildPythonPackage rec {
-+  pname = "dataclass-csv";
-+  version = "1.4.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dfurtado";
-+    repo = "dataclass-csv";
-+    tag = version;
-+    hash = "sha256-XDvQrKUtg5ptkF36xGlykhc395pmjBP/19m0EPDyaOM=";
-+  };
-+
-+  patches = [
-+    ./deprecated_dependency.patch
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    distutils
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "dataclass_csv" ];
-+
-+  meta = {
-+    description = "Map CSV data into dataclasses";
-+    homepage = "https://github.com/dfurtado/dataclass-csv";
-+    changelog = "https://github.com/dfurtado/dataclass-csv/releases/tag/${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ theobori ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/dataclass-csv/deprecated_dependency.patch b/pkgs/development/python-modules/dataclass-csv/deprecated_dependency.patch
-new file mode 100644
-index 000000000000..32e518788892
---- /dev/null
-+++ b/pkgs/development/python-modules/dataclass-csv/deprecated_dependency.patch
-@@ -0,0 +1,15 @@
-+diff --git a/setup.py b/setup.py
-+index b998ace..4fa4b90 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -13,9 +13,7 @@ with open("HISTORY.md") as history_file:
-+ 
-+ requirements = []
-+ 
-+-setup_requirements = [
-+-    "pytest-runner",
-+-]
-++setup_requirements = []
-+ 
-+ test_requirements = [
-+     "pytest",
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd3bdbff8f8a..6f07217d973d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3323,6 +3323,8 @@ self: super: with self; {
- 
-   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
- 
-+  dataclass-csv = callPackage ../development/python-modules/dataclass-csv { };
-+
-   dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
- 
-   dataclass-wizard = callPackage ../development/python-modules/dataclass-wizard { };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413656
+base-commit: 3a0f9e256f287229ff3bba0ef62875394ce2553a

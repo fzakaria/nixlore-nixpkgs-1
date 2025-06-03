@@ -1,50 +1,66 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lowdown: 1.3.2 -> 2.0.2, nixVersions.nix_2_24: fix build against lowdown 2.0.2; lix: apply patches for lowdown >= 1.4
-Date: Tue, 03 Jun 2025 21:26:27 +0000
-Message-ID: <413730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lowdown: 1.3.2 -> 2.0.2
+Date: Tue, 03 Jun 2025 21:26:28 +0000
+Message-ID: <413730.patch.1033ce03b4c2@nixpkgs.nixlore.dev>
+In-Reply-To: <413730@nixpkgs.nixlore.dev>
+References: <413730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413730/commits/1033ce03b4c2ca08fa0ea66c255d8ef7d6737e24
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/368499. `lowdown` itself needs a switch from gmake to bmake because upstream has started using FreeBSD dialect.
-
-~~Draft because `lix` will fail to build. @RaitoBezarius, @lf- how should we go about this? Would pinning to `lowdown_1_3` be preferable or could lix get a patch similar to @trofi's https://github.com/NixOS/nix/pull/12115 backported?~~
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_4_0
+https://github.com/kristapsdz/lowdown/releases/tag/VERSION_2_0_0
+https://github.com/kristapsdz/lowdown/releases/tag/VERSION_2_0_2
 ---
+ pkgs/by-name/lo/lowdown/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413730
-base-commit: 07d49056669c31b5495e32c3f5968479ca687117
+diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
+index 8c393af15ac2..0ed05f596982 100644
+--- a/pkgs/by-name/lo/lowdown/package.nix
++++ b/pkgs/by-name/lo/lowdown/package.nix
+@@ -5,6 +5,7 @@
+   fixDarwinDylibNames,
+   which,
+   dieHook,
++  bmake,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+   enableDarwinSandbox ? true,
+@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
+   pname = "lowdown${
+     lib.optionalString (stdenv.hostPlatform.isDarwin && !enableDarwinSandbox) "-unsandboxed"
+   }";
+-  version = "1.3.2";
++  version = "2.0.2";
+ 
+   outputs = [
+     "out"
+@@ -27,12 +28,13 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
+-    hash = "sha512-IQmgPm2zE+B82Zdg+ldjtU/XI+qab9YRAzwzRMYv32KKjql0YLDEgc/m6DbgyCiNBkulD0dVExCtrTM+nBFHzw==";
++    hash = "sha512-cfzhuF4EnGmLJf5EGSIbWqJItY3npbRSALm+GarZ7SMU7Hr1xw0gtBFMpOdi5PBar4TgtvbnG4oRPh+COINGlA==";
+   };
+ 
+   nativeBuildInputs = [
+     which
+     dieHook
++    bmake # Uses FreeBSD's dialect
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+ 
+@@ -74,7 +76,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall =
+     let
+-      soVersion = "1";
++      soVersion = "2";
+     in
+ 
+     # Check that soVersion is up to date even if we are not on darwin

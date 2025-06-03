@@ -1,23 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: limit installer iso binary bootstraps
-Date: Tue, 03 Jun 2025 11:23:40 +0000
-Message-ID: <413539.rc2123518087@nixpkgs.nixlore.dev>
-In-Reply-To: <413539.rc2123482633@nixpkgs.nixlore.dev>
-References: <413539@nixpkgs.nixlore.dev> <413539.rc2123482633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: fix AGPL issues
+Date: Tue, 03 Jun 2025 11:33:57 +0000
+Message-ID: <413247.r2891935215@nixpkgs.nixlore.dev>
+In-Reply-To: <413247@nixpkgs.nixlore.dev>
+References: <413247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413539#discussion_r2123518087
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413247#pullrequestreview-2891935215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -863,6 +863,18 @@ in
->        )
->      ];
->  
-> +    nixpkgs.config.allowNonSource = false;
-> +    nixpkgs.config.allowNonSourcePredicate =
+Approved.
 
-hm, I was not aware `nixos-rebuild build-image` would use `installer/cd-dvd/iso-image.nix`
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

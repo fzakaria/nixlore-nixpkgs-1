@@ -1,49 +1,27 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xarchiver: enable on darwin
-Date: Tue, 03 Jun 2025 01:39:20 +0000
-Message-ID: <413440.patch.b08ea14f5ed4@nixpkgs.nixlore.dev>
-In-Reply-To: <413440@nixpkgs.nixlore.dev>
-References: <413440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: switch to podofo 0.10, adopt, refactor
+Date: Tue, 03 Jun 2025 01:43:28 +0000
+Message-ID: <413435.c2933079584@nixpkgs.nixlore.dev>
+In-Reply-To: <413435@nixpkgs.nixlore.dev>
+References: <413435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413440/commits/b08ea14f5ed40aff6e4e18628db186595387a7b5
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413435#issuecomment-2933079584
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
----
- pkgs/by-name/xa/xarchiver/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xa/xarchiver/package.nix b/pkgs/by-name/xa/xarchiver/package.nix
-index a2cf7b39fa38..dc6be6f6d251 100644
---- a/pkgs/by-name/xa/xarchiver/package.nix
-+++ b/pkgs/by-name/xa/xarchiver/package.nix
-@@ -17,6 +17,7 @@
-   gzip,
-   lhasa,
-   wrapGAppsHook3,
-+  desktopToDarwinBundle,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -35,7 +36,8 @@ stdenv.mkDerivation rec {
-     pkg-config
-     makeWrapper
-     wrapGAppsHook3
--  ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-+
-   buildInputs = [
-     gtk3
-     libxslt
-@@ -59,7 +61,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "GTK frontend to 7z,zip,rar,tar,bzip2, gzip,arj, lha, rpm and deb (open and extract only)";
-     homepage = "https://github.com/ib/xarchiver";
-     maintainers = [ lib.maintainers.domenkozar ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413435`
+Commit: `0f062e9aa5dad4e3356d8552aed042088ab3ff67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krename

@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python313Packages.manifold3d: 3.1.0 -> 3.1.1
-Date: Tue, 03 Jun 2025 13:57:05 +0000
-Message-ID: <413609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manifold: 3.1.0 -> 3.1.1
+Date: Tue, 03 Jun 2025 13:57:06 +0000
+Message-ID: <413609.patch.cdbf8c80331a@nixpkgs.nixlore.dev>
+In-Reply-To: <413609@nixpkgs.nixlore.dev>
+References: <413609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413609/commits/cdbf8c80331ab73aebeed28546921c366c6655a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413064.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/elalish/manifold/compare/v3.1.0...v3.1.1
+(cherry picked from commit 78415f13c1e0084cc9c3626f5e5d64da261a41c0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413609
-base-commit: cd205a413c5eae9a39df0569bb9ec13e1066ff11
+ pkgs/by-name/ma/manifold/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
+index 4a0edc05a35e..296953af1209 100644
+--- a/pkgs/by-name/ma/manifold/package.nix
++++ b/pkgs/by-name/ma/manifold/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "manifold";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elalish";
+     repo = "manifold";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-GymlaLs6LIG/252suYnFrgeT1jwrYeIXMo++LCjFHD4=";
++    hash = "sha256-dCCTjWRjXSyuEDxGI9ZS2UTmLdZVSmDOmHFnhox3N+4=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

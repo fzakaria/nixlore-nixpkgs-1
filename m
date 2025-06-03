@@ -1,48 +1,66 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xchm: enable on darwin
-Date: Tue, 03 Jun 2025 02:06:40 +0000
-Message-ID: <413448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xchm: enable on darwin
+Date: Tue, 03 Jun 2025 02:06:41 +0000
+Message-ID: <413448.patch.92471515db3d@nixpkgs.nixlore.dev>
+In-Reply-To: <413448@nixpkgs.nixlore.dev>
+References: <413448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413448/commits/92471515db3dfead334570d6a27523252c1d1e8c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xc/xchm/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413448
-base-commit: 1c0fb5eb567abaa9bc7085d681c6d46cd6c2344c
+diff --git a/pkgs/by-name/xc/xchm/package.nix b/pkgs/by-name/xc/xchm/package.nix
+index 3472dbfa0d57..cc53ca5f208d 100644
+--- a/pkgs/by-name/xc/xchm/package.nix
++++ b/pkgs/by-name/xc/xchm/package.nix
+@@ -5,6 +5,7 @@
+   autoreconfHook,
+   wxGTK32,
+   chmlib,
++  desktopToDarwinBundle,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,9 +19,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-UMn8ds4nheuYSu0PesxdGoyxyn5AcKq9WByeRUxxx3k=";
+   };
+ 
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
++  nativeBuildInputs =
++    [
++      autoreconfHook
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      desktopToDarwinBundle
++    ];
+ 
+   buildInputs = [
+     wxGTK32
+@@ -30,7 +35,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-wx-prefix=${wxGTK32}" ];
+ 
+   preConfigure = ''
+-    export LDFLAGS="$LDFLAGS $(${wxGTK32}/bin/wx-config --libs | sed -e s@-pthread@@) -lwx_gtk3u_aui-3.2"
++    export LDFLAGS="$LDFLAGS $(${wxGTK32}/bin/wx-config --libs std,aui | sed -e s@-pthread@@)"
+   '';
+ 
+   meta = with lib; {
+@@ -38,7 +43,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/rzvncj/xCHM";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ sikmir ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     mainProgram = "xchm";
+   };
+ }

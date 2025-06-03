@@ -1,48 +1,101 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc*Binary: work around com.apple.provenance xattr
-Date: Tue, 03 Jun 2025 02:14:12 +0000
-Message-ID: <413450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc*Binary: work around com.apple.provenance xattr
+Date: Tue, 03 Jun 2025 02:14:13 +0000
+Message-ID: <413450.patch.759f22430c78@nixpkgs.nixlore.dev>
+In-Reply-To: <413450@nixpkgs.nixlore.dev>
+References: <413450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413450/commits/759f22430c78267e863e583c79dd2269b51d1e5c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes the store can get infected with the `com.apple.provenance` xattr. There’s no practical way to remove it. This patch works around it when building GHC, which tries to clear the xattrs of `libiconv.dylib` in the store and fails.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 9 +++++++++
+ pkgs/development/compilers/ghc/8.6.5-binary.nix  | 9 +++++++++
+ pkgs/development/compilers/ghc/9.2.4-binary.nix  | 9 +++++++++
+ pkgs/development/compilers/ghc/9.6.3-binary.nix  | 9 +++++++++
+ 4 files changed, 36 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413450
-base-commit: 70e8bf7d38fc1c7af58c0bfc6ab94a9891a8f312
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index 40becff83767..dd892510f49f 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -388,6 +388,15 @@ stdenv.mkDerivation {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # GHC tries to remove xattrs when installing to work around Gatekeeper
++  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
++  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
++  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
++  # modified (such as target of the symlink to `libiconv.dylib`).
++  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
++  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
++  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
++
+   # Patch scripts to include runtime dependencies in $PATH.
+   postInstall = ''
+     for i in "$out/bin/"*; do
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 4ed8654a0bfa..82d7a11c7183 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -178,6 +178,15 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # GHC tries to remove xattrs when installing to work around Gatekeeper
++  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
++  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
++  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
++  # modified (such as target of the symlink to `libiconv.dylib`).
++  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
++  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
++  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
++
+   # Patch scripts to include runtime dependencies in $PATH.
+   postInstall = ''
+     for i in "$out/bin/"*; do
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+index 88b25c420632..fa1119654fee 100644
+--- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+@@ -342,6 +342,15 @@ stdenv.mkDerivation {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # GHC tries to remove xattrs when installing to work around Gatekeeper
++  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
++  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
++  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
++  # modified (such as target of the symlink to `libiconv.dylib`).
++  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
++  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
++  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
++
+   # Patch scripts to include runtime dependencies in $PATH.
+   postInstall = ''
+     for i in "$out/bin/"*; do
+diff --git a/pkgs/development/compilers/ghc/9.6.3-binary.nix b/pkgs/development/compilers/ghc/9.6.3-binary.nix
+index 73cdc3019418..ff6a6dba5478 100644
+--- a/pkgs/development/compilers/ghc/9.6.3-binary.nix
++++ b/pkgs/development/compilers/ghc/9.6.3-binary.nix
+@@ -326,6 +326,15 @@ stdenv.mkDerivation {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # GHC tries to remove xattrs when installing to work around Gatekeeper
++  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
++  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
++  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
++  # modified (such as target of the symlink to `libiconv.dylib`).
++  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
++  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
++  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
++
+   # Patch scripts to include runtime dependencies in $PATH.
+   postInstall =
+     ''

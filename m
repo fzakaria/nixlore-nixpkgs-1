@@ -1,19 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 2
-Date: Tue, 03 Jun 2025 17:11:11 +0000
-Message-ID: <413589.c2936360411@nixpkgs.nixlore.dev>
-In-Reply-To: <413589@nixpkgs.nixlore.dev>
-References: <413589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update _6543 by adding matrix contact
+Date: Tue, 03 Jun 2025 17:15:30 +0000
+Message-ID: <413659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413589#issuecomment-2936360411
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413659
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+metadata change ;)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413589`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413659
+base-commit: 8764efe0df6549727396160e7127cb9a29ba48c0

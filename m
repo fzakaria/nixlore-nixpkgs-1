@@ -1,52 +1,147 @@
-From: "baileylu121" <baileylu121@users.noreply.github.com>
+From: "Luke Bailey" <baileylu@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rp2040js: init at 1.1.1
-Date: Tue, 03 Jun 2025 22:00:29 +0000
-Message-ID: <413734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rp2040js: init at 1.1.1
+Date: Tue, 03 Jun 2025 22:00:30 +0000
+Message-ID: <413734.patch.c6601b36d38f@nixpkgs.nixlore.dev>
+In-Reply-To: <413734@nixpkgs.nixlore.dev>
+References: <413734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413734/commits/c6601b36d38fbc995b72032a64164d388862061e
 X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initialized the `rp2040js` package, a [javascript based emulator for the raspberry pi pico rp2040](https://github.com/wokwi/rp2040js).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-It should be mentioned that by default the original repository is mainly geared towards usage as a library. Hence, the main module of `index.ts` is not usable in any fashion from the command line, and instead `demo/emulator-run.ts` is, which is intended by the authors. Hence the `rp2040js` binary provided to this package maps to `npm run start`. This is accomplished via the patch to the `tsconfig.json` file.
-
-Also of note is that when no `--image` flag is provided it will look for a binary file called `hello_uart.hex` in the base of the project to run instead. This was not provided here as I believe it does not make sense to bake into this package considering `--image` makes the most sense for regular use
-
 ---
+ pkgs/by-name/rp/rp2040js/package.nix          | 71 +++++++++++++++++++
+ pkgs/by-name/rp/rp2040js/tsc-build-demo.patch | 43 +++++++++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/rp/rp2040js/package.nix
+ create mode 100644 pkgs/by-name/rp/rp2040js/tsc-build-demo.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413734
-base-commit: 033650103946e745ca4fcf708c3d4223c17bb3d2
+diff --git a/pkgs/by-name/rp/rp2040js/package.nix b/pkgs/by-name/rp/rp2040js/package.nix
+new file mode 100644
+index 000000000000..c5b97b15fd5b
+--- /dev/null
++++ b/pkgs/by-name/rp/rp2040js/package.nix
+@@ -0,0 +1,71 @@
++{
++  fetchFromGitHub,
++  lib,
++  makeWrapper,
++  nix-update-script,
++  testers,
++
++  buildNpmPackage,
++  typescript,
++  nodejs,
++}:
++buildNpmPackage (finalAttrs: {
++  pname = "rp2040js";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "wokwi";
++    repo = "rp2040js";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yra47Rg4xMmRX598LX4SvVhuS/ox5gS+j2mBk7E2nIY=";
++  };
++
++  nativeBuildInputs = [
++    typescript
++    makeWrapper
++  ];
++
++  patches = [ ./tsc-build-demo.patch ];
++
++  buildPhase = ''
++    tsc
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin/
++    mkdir -p $out/lib/rp2040js
++
++    cp -R ./dist/. $out/lib/rp2040js/
++    cp -R ./node_modules/ $out/lib/rp2040js/
++
++    makeWrapper ${nodejs}/bin/node $out/bin/rp2040js \
++      --add-flags "$out/lib/rp2040js/demo/emulator-run.js" \
++      --prefix NODE_PATH : "$out/lib/rp2040js/"
++  '';
++
++  dontFixup = true;
++
++  npmDepsHash = "sha256-sNMv/zoNwA+pIpDMNzCXcnLWEuBLgQrkdSeQjCELbqY=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      inherit (finalAttrs) version;
++    };
++  };
++
++  meta = {
++    description = "Raspberry Pi Pico (RP2040) Emulator";
++    homepage = "https://github.com/wokwi/rp2040js";
++    changelog = "https://github.com/wokwi/rp2040js/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [
++      lib.maintainers.baileylu
++    ];
++    mainProgram = "rp2040js";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++    ];
++  };
++})
+diff --git a/pkgs/by-name/rp/rp2040js/tsc-build-demo.patch b/pkgs/by-name/rp/rp2040js/tsc-build-demo.patch
+new file mode 100644
+index 000000000000..cf1008615e7f
+--- /dev/null
++++ b/pkgs/by-name/rp/rp2040js/tsc-build-demo.patch
+@@ -0,0 +1,43 @@
++From 4921fbf7168e82a1405a61008412f01721957879 Mon Sep 17 00:00:00 2001
++From: Luke Bailey <baileylu@tcd.ie>
++Date: Tue, 3 Jun 2025 22:20:12 +0100
++Subject: [PATCH] Include demo folder in build for command line package target
++
++---
++ tsconfig.json | 14 ++++++++++----
++ 1 file changed, 10 insertions(+), 4 deletions(-)
++
++diff --git a/tsconfig.json b/tsconfig.json
++index 494c2b4..59018de 100644
++--- a/tsconfig.json
+++++ b/tsconfig.json
++@@ -1,9 +1,9 @@
++ {
++   "compilerOptions": {
++-    "rootDir": "src",
+++    "rootDir": ".",
++     "target": "es2018",
++     "module": "NodeNext",
++-    "outDir": "./dist/esm" /* Redirect output structure to the directory. */,
+++    "outDir": "./dist" /* Redirect output structure to the directory. */,
++     "strict": true /* Enable all strict type-checking options. */,
++     "noFallthroughCasesInSwitch": true /* Report errors for fallthrough cases in switch statement. */,
++     "declaration": true,
++@@ -12,6 +12,12 @@
++     "forceConsistentCasingInFileNames": true /* Disallow inconsistently-cased references to the same file. */,
++     "useDefineForClassFields": false
++   },
++-  "include": ["src/**/*.ts"],
++-  "exclude": ["src/**/*.spec.ts"]
+++  "include": [
+++    "src/**/*.ts",
+++    "demo/**/*.ts"
+++  ],
+++  "exclude": [
+++    "src/**/*.spec.ts",
+++    "demo/**/*.spec.ts"
+++  ]
++ }
++-- 
++2.49.0
++

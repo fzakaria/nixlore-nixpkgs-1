@@ -1,17 +1,45 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_magnetic-catppuccin-gtk:_0-unstable-2024-11-06_?= =?utf-8?q?=E2=86=92_0-unstable-2025-04-25?=
-Date: Tue, 03 Jun 2025 19:38:20 +0000
-Message-ID: <413700.r2893850000@nixpkgs.nixlore.dev>
-In-Reply-To: <413700@nixpkgs.nixlore.dev>
-References: <413700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] ente-auth: 4.3.5 -> 4.3.6
+Date: Tue, 03 Jun 2025 19:46:02 +0000
+Message-ID: <413703.c2936926250@nixpkgs.nixlore.dev>
+In-Reply-To: <413703@nixpkgs.nixlore.dev>
+References: <413703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413700#pullrequestreview-2893850000
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413703#issuecomment-2936926250
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413703`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- expidus.calculator
+- expidus.calculator.debug
+- expidus.calculator.pubcache
+- expidus.file-manager
+- expidus.file-manager.debug
+- expidus.file-manager.pubcache
+
+  :white_check_mark: 9 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
+- hiddify-app
+- hiddify-app.debug
+- hiddify-app.pubcache
+- intiface-central
+- intiface-central.debug
+- intiface-central.pubcache
+
+Those packages are broken on release-25.05 and master, no new failures

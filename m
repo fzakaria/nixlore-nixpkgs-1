@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lowdown: 1.3.2 -> 2.0.2, nixVersions.nix_2_24: fix build against lowdown 2.0.2; lix: apply patches for lowdown >= 1.4
-Date: Tue, 03 Jun 2025 22:58:05 +0000
-Message-ID: <413730.c2937630228@nixpkgs.nixlore.dev>
-In-Reply-To: <413730@nixpkgs.nixlore.dev>
-References: <413730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_magnetic-catppuccin-gtk:_0-unstable-2024-11-06_?= =?utf-8?q?=E2=86=92_0-unstable-2025-04-25?=
+Date: Tue, 03 Jun 2025 22:59:26 +0000
+Message-ID: <413700.c2937632660@nixpkgs.nixlore.dev>
+In-Reply-To: <413700@nixpkgs.nixlore.dev>
+References: <413700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413730#issuecomment-2937630228
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413700#issuecomment-2937632660
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pinging us, I will be able to tend to this only starting next week if that's OK. If this is urgent, please let me know.
+Thanks for PR!

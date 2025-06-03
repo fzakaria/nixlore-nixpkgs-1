@@ -1,74 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] certificate-ripper: refactor to finalAttrs style
-Date: Tue, 03 Jun 2025 17:24:05 +0000
-Message-ID: <413663.patch.0f068090001d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] clj-kondo: refactor to finalAttrs style
+Date: Tue, 03 Jun 2025 17:24:06 +0000
+Message-ID: <413663.patch.9fbc73c29934@nixpkgs.nixlore.dev>
 In-Reply-To: <413663@nixpkgs.nixlore.dev>
 References: <413663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/0f068090001d7f850f6266480146f682d7973ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413663/commits/9fbc73c29934441173dbcf1930dc246c114e569d
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ce/certificate-ripper/package.nix | 22 +++++++------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ pkgs/by-name/cl/clj-kondo/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ce/certificate-ripper/package.nix b/pkgs/by-name/ce/certificate-ripper/package.nix
-index 97e43c693096..ece2a2fa1186 100644
---- a/pkgs/by-name/ce/certificate-ripper/package.nix
-+++ b/pkgs/by-name/ce/certificate-ripper/package.nix
-@@ -5,18 +5,18 @@
+diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
+index 1649ccada122..de4c204c81e8 100644
+--- a/pkgs/by-name/cl/clj-kondo/package.nix
++++ b/pkgs/by-name/cl/clj-kondo/package.nix
+@@ -1,21 +1,18 @@
+ {
+   lib,
    buildGraalvmNativeImage,
+-  graalvmPackages,
+   fetchurl,
  }:
  
--let
+-buildGraalvmNativeImage rec {
 +buildGraalvmNativeImage (finalAttrs: {
-   pname = "certificate-ripper";
-   version = "2.4.1";
+   pname = "clj-kondo";
+   version = "2025.06.05";
  
--  jar = maven.buildMavenPackage {
--    pname = "${pname}-jar";
--    inherit version;
-+  src = maven.buildMavenPackage {
-+    pname = "certificate-ripper-jar";
-+    inherit (finalAttrs) version;
- 
-     src = fetchFromGitHub {
-       owner = "Hakky54";
-       repo = "certificate-ripper";
--      tag = version;
-+      tag = finalAttrs.version;
-       hash = "sha256-qQ5BHH+DT1sGNDGzSbclqc6+byBxyP16qvm3k9E/Yks=";
-     };
- 
-@@ -46,13 +46,6 @@ let
-       install -Dm644 target/crip.jar $out
-     '';
+   src = fetchurl {
+-    url = "https://github.com/clj-kondo/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
++    url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
+     sha256 = "sha256-jmQFiL8MFIuMrHPSxW27E7yZIGf+k8J5nFVXgNGIKoM=";
    };
--in
--buildGraalvmNativeImage {
--  inherit pname version;
--
--  src = jar;
--
--  executable = "crip";
  
-   # Copied from pom.xml
+-  graalvmDrv = graalvmPackages.graalvm-ce;
+-
    extraNativeImageBuildArgs = [
-@@ -62,10 +55,11 @@ buildGraalvmNativeImage {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/Hakky54/certificate-ripper/releases/tag/${jar.src.tag}";
-+    changelog = "https://github.com/Hakky54/certificate-ripper/releases/tag/${finalAttrs.version}";
-     description = "CLI tool to extract server certificates";
-     homepage = "https://github.com/Hakky54/certificate-ripper";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ tomasajt ];
-+    mainProgram = "crip";
+     "-H:+ReportExceptionStackTraces"
+     "--no-fallback"
+@@ -26,11 +23,11 @@ buildGraalvmNativeImage rec {
+     homepage = "https://github.com/clj-kondo/clj-kondo";
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.epl10;
+-    changelog = "https://github.com/clj-kondo/clj-kondo/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/clj-kondo/clj-kondo/blob/v${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [
+       jlesquembre
+       bandresen
+     ];
+     mainProgram = "clj-kondo";
    };
 -}
 +})

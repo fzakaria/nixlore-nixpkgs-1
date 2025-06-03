@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "make-42" <make-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: init at 0.6.10
-Date: Tue, 03 Jun 2025 11:43:05 +0000
-Message-ID: <413395.merged.1748950985@nixpkgs.nixlore.dev>
-In-Reply-To: <413395@nixpkgs.nixlore.dev>
-References: <413395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Tue, 03 Jun 2025 11:46:44 +0000
+Message-ID: <413357.c2934862881@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413395
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2934862881
+X-GitHub-Login: make-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ad681d40b9f83e0d3fd3e62223d797d270949b.
+Maybe a bug in the wifi connectivity checking logic? I'll bump the version and do some digging when I get back home later today.

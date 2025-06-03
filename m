@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python3Packages.azure-mgmt-storage: 22.2.0 -> 23.0.0
-Date: Tue, 03 Jun 2025 07:06:10 +0000
-Message-ID: <413503.patch.7fba5a1d473d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] azure-cli: 2.73.0 -> 2.74.0
+Date: Tue, 03 Jun 2025 07:06:11 +0000
+Message-ID: <413503.patch.6774ccc0a89b@nixpkgs.nixlore.dev>
 In-Reply-To: <413503@nixpkgs.nixlore.dev>
 References: <413503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413503/commits/7fba5a1d473d068de953220201fef9c0bef612de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413503/commits/6774ccc0a89babf18037ebfc64fa963c8dbcc769
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azure-cli/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index e13baadc1fbf..656c1ddd798d 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index 1cc1ffc07535..be490aa33876 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-storage";
--  version = "22.2.0";
-+  version = "23.0.0";
-   pyproject = true;
+ let
+-  version = "2.73.0";
++  version = "2.74.0";
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_storage";
-     inherit version;
--    hash = "sha256-f+1DPSROJ20G3fNPn6e5uHE08IX8Y0YBr1tn8qAITYY=";
-+    hash = "sha256-HFlU1Zvdy5edBbxJ5DFxam4rL3VpCblrp8QyYQcq/L8=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     tag = "azure-cli-${version}";
+-    hash = "sha256-MLmTV/tg5fM3XFEMtBLPdvsiUS5Gj8CH/zvdehDoka0=";
++    hash = "sha256-wX1XKC3snnKEQeqlW+btshjdcMR/5m2Z69QtcJe2Opc=";
    };
  
-   build-system = [ setuptools ];
+   # put packages that needs to be overridden in the py package scope
+@@ -168,6 +168,7 @@ py.pkgs.toPythonApplication (
+         azure-keyvault-certificates
+         azure-keyvault-keys
+         azure-keyvault-secrets
++        azure-keyvault-securitydomain
+         azure-mgmt-advisor
+         azure-mgmt-apimanagement
+         azure-mgmt-appconfiguration

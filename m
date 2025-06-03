@@ -1,27 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antifennel: init at 0.3.1
-Date: Tue, 03 Jun 2025 03:47:40 +0000
-Message-ID: <411023.c2933308053@nixpkgs.nixlore.dev>
-In-Reply-To: <411023@nixpkgs.nixlore.dev>
-References: <411023@nixpkgs.nixlore.dev>
+Subject: Re: Bluemail: Can't launch without `--disable-gpu-sandbox` command line argument
+Date: Tue, 03 Jun 2025 06:30:38 +0000
+Message-ID: <410999.c2933705773@nixpkgs.nixlore.dev>
+In-Reply-To: <410999@nixpkgs.nixlore.dev>
+References: <410999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411023#issuecomment-2933308053
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410999#issuecomment-2933705773
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is there a way to extract what we need from an rpm (or snap) instead of deb?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Extracting from an RPM is trivial. But the RPM build also looks rather outdated (at least the file timestamps are older than a year).
 
-Command: `nixpkgs-review pr 411023`
-Commit: `68933e66de43ace402d0e2faf1354b071abcc939`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- antifennel
+If you can find a direct download link for the snap I could take a look. (Also, I don't think we have any snap-based packages in nixpkgs yet.)

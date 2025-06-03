@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.6 -> 4.0.3
+Subject: [PATCH 0/1] [Backport release-25.05] fluent-bit: 3.2.6 -> 4.0.3
 Date: Tue, 03 Jun 2025 09:07:17 +0000
-Message-ID: <413231.c2934264044@nixpkgs.nixlore.dev>
-In-Reply-To: <413231@nixpkgs.nixlore.dev>
-References: <413231@nixpkgs.nixlore.dev>
+Message-ID: <413533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413231#issuecomment-2934264044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413533
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413533
+Bot-based backport to `release-25.05`, triggered by a label in #413231.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413533
+base-commit: eb33925219fafe295f6a68781ecafe523188960d

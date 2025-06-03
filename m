@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cross-compiled glibc-nolibgcc-armv7l-unknown-linux-gnueabihf (on staging)
-Date: Tue, 03 Jun 2025 17:24:18 +0000
-Message-ID: <413620.c2936402247@nixpkgs.nixlore.dev>
-In-Reply-To: <413620@nixpkgs.nixlore.dev>
-References: <413620@nixpkgs.nixlore.dev>
+Subject: Re: Ofborg Darwin checks are taking a really long time to run
+Date: Tue, 03 Jun 2025 17:24:55 +0000
+Message-ID: <413633.c2936403683@nixpkgs.nixlore.dev>
+In-Reply-To: <413633@nixpkgs.nixlore.dev>
+References: <413633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413620#issuecomment-2936402247
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413633#issuecomment-2936403683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just finished my bisection, but it seems I'm late to the party: https://github.com/NixOS/nixpkgs/pull/399014#issuecomment-2934412190 .
+I'd say this is due to lack of darwin capacity.
+
+![Image](https://github.com/user-attachments/assets/362e7342-4c27-405b-9f44-c2238238e9cd)

@@ -1,27 +1,36 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Tue, 03 Jun 2025 20:27:07 +0000
-Message-ID: <406740.rc2124865523@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.patch.1a098ce362ae@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.patch.1a098ce362ae@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 20:29:44 +0000
+Message-ID: <406740.rc2124869454@nixpkgs.nixlore.dev>
+In-Reply-To: <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
+References: <406740@nixpkgs.nixlore.dev> <406740.patch.2a2c3d2a9752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124865523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2124869454
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/_rawManifests.nix b/pkgs/development/cuda-modules/packages/_rawManifests.nix
-> @@ -0,0 +1,318 @@
+> diff --git a/pkgs/development/cuda-modules/_cuda/db/json.nix b/pkgs/development/cuda-modules/_cuda/db/json.nix
+> @@ -0,0 +1,294 @@
 > [...]
-> +  mergeData = import ../_cuda/db;
-> +
-> +  keepOldOutputs =
-> +    { config, ... }:
-> +    {
-> +      # Keep (PName ⇒ OutputName ⇒ ()) around until we can generate it dynamically.
-> +      config.package.outputs = lib.filterAttrs (
-> +        pname: _: lib.hasAttr pname config.package.pname
+> +        license =
+> +          let
+> +            shortNames = lib.concatMapAttrs (
+> +              pname: perSystem:
+> +              let
+> +                shortName = licenseOf pname perSystem;
+> +              in
+> +              lib.optionalAttrs (shortName != null) { ${shortName} = 1; }
 
-Remind me, `config.package.pname` is an attribute set where the names are package names?
+```suggestion
+              { ${shortName} = 1; }
+```
+
+Attribute sets with keys which evaluate to `null` are omitted.
+
+```console
+~> nix eval --expr 'let x = null; in { ${x} = 1; }'
+{ }
+```

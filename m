@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] xdg-desktop-portal: 1.20.0 -> 1.20.3
-Date: Tue, 03 Jun 2025 15:27:30 +0000
-Message-ID: <413502.merged.1748964450@nixpkgs.nixlore.dev>
-In-Reply-To: <413502@nixpkgs.nixlore.dev>
-References: <413502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boring: init at 0.11.4
+Date: Tue, 03 Jun 2025 15:31:02 +0000
+Message-ID: <413480.rc2124253101@nixpkgs.nixlore.dev>
+In-Reply-To: <413480.patch.78c34e97c661@nixpkgs.nixlore.dev>
+References: <413480@nixpkgs.nixlore.dev> <413480.patch.78c34e97c661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413502
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413480#discussion_r2124253101
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9ff500cd9e123f46c55855eca64beccead29b152.
+> diff --git a/pkgs/by-name/bo/boring/package.nix b/pkgs/by-name/bo/boring/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +
+> +buildGoModule rec {
+
+```suggestion
+buildGoModule (finalAttrs: {
+```
+
+does buildGoModule support this? if yes please use it instead

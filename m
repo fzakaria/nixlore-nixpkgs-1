@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notation: use finalAttrs
-Date: Tue, 03 Jun 2025 11:13:56 +0000
-Message-ID: <413519.merged.1748949236@nixpkgs.nixlore.dev>
-In-Reply-To: <413519@nixpkgs.nixlore.dev>
-References: <413519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nugget-doom: init at 4.3.0
+Date: Tue, 03 Jun 2025 11:15:14 +0000
+Message-ID: <413068.r2891867872@nixpkgs.nixlore.dev>
+In-Reply-To: <413068@nixpkgs.nixlore.dev>
+References: <413068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413519
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413068#pullrequestreview-2891867872
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9d0c98d0899c65d16f55ab3496e6cdb2562e1f3.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

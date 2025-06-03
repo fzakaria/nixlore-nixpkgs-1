@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ted: enable on darwin
-Date: Tue, 03 Jun 2025 02:33:32 +0000
-Message-ID: <413439.r2890396421@nixpkgs.nixlore.dev>
-In-Reply-To: <413439@nixpkgs.nixlore.dev>
-References: <413439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] animdl: unpin cssselect
+Date: Tue, 03 Jun 2025 02:33:56 +0000
+Message-ID: <413426.merged.1748918036@nixpkgs.nixlore.dev>
+In-Reply-To: <413426@nixpkgs.nixlore.dev>
+References: <413426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413439#pullrequestreview-2890396421
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413426
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good at cursory glance. Don't have a darwin machine to test on
+Merged into master as 396c35b7c91dc30b11cd63f2866c2fd9c570d7c3.

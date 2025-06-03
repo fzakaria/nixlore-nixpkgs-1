@@ -1,40 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpx-animator: init at 1.8.2
-Date: Tue, 03 Jun 2025 02:30:45 +0000
-Message-ID: <409600.c2933155191@nixpkgs.nixlore.dev>
-In-Reply-To: <409600@nixpkgs.nixlore.dev>
-References: <409600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fish-lsp: 1.0.8-4 -> 1.0.9-1
+Date: Tue, 03 Jun 2025 04:22:59 +0000
+Message-ID: <409806.c2933358271@nixpkgs.nixlore.dev>
+In-Reply-To: <409806@nixpkgs.nixlore.dev>
+References: <409806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409600#issuecomment-2933155191
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409806#issuecomment-2933358271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Review 2 for pr 409600
-- Replace `stdenv` with `stdenvNoCC`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```patch
-diff --git a/pkgs/by-name/gp/gpx-animator/package.nix b/pkgs/by-name/gp/gpx-animator/package.nix
-index 8e6ecafd5aeb..e88693221330 100644
---- a/pkgs/by-name/gp/gpx-animator/package.nix
-+++ b/pkgs/by-name/gp/gpx-animator/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
-   gradle_8,
-   jdk17,
-   makeBinaryWrapper,
-   nix-update-script,
- }:
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gpx-animator";
-   version = "1.8.2";
-
-
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5540

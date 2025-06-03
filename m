@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.96.1 -> 1.100.0
-Date: Tue, 03 Jun 2025 07:53:07 +0000
-Message-ID: <412850.merged.1748937187@nixpkgs.nixlore.dev>
-In-Reply-To: <412850@nixpkgs.nixlore.dev>
-References: <412850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: init at 1.7.2.post1
+Date: Tue, 03 Jun 2025 08:01:30 +0000
+Message-ID: <412838.c2934023863@nixpkgs.nixlore.dev>
+In-Reply-To: <412838@nixpkgs.nixlore.dev>
+References: <412838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412850
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412838#issuecomment-2934023863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 787ba0ef7d5559ccd24462d7bb1f4249dfe952c9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5541

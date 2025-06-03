@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Tue, 03 Jun 2025 01:25:58 +0000
-Message-ID: <402198.rc2122422372@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2086281167@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2086281167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: 2024.3.1.1 -> 2025.1.1.1, refactor
+Date: Tue, 03 Jun 2025 03:58:51 +0000
+Message-ID: <402057.c2933323560@nixpkgs.nixlore.dev>
+In-Reply-To: <402057@nixpkgs.nixlore.dev>
+References: <402057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2122422372
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402057#issuecomment-2933323560
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  buildPackages,
-> +  extraMakeFlags ? [ ],
-> +}:
-> +# Absolute paths for compilers avoid any PATH-clobbering issues.
-> +[
-> +  "CC=${
-> +    if stdenv.cc.isClang then
-> +      lib.getExe' stdenv.cc.cc "clang"
-
-I just realized that this might be a bit difficult if we don't have a `meta.mainProgram` for every unwrapped CC. It is because we'd have to duplicate the CC detection logic from the CC wrapper.
+@theCapypara I have zero idea why `Directory /build/tmp creation was not successful for an unknown reason` would arise, but only for you, as I don't encounter any of such issue. I can only suspect there's something wrong with your environment that causes such failure.

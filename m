@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mjolnir: 1.9.2 -> 1.10.0, add RossComputerGuy as maintainer
-Date: Tue, 03 Jun 2025 01:18:43 +0000
-Message-ID: <410414.rc2122416465@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jun 2025 01:19:58 +0000
+Message-ID: <410414.rc2122417555@nixpkgs.nixlore.dev>
 In-Reply-To: <410414.rc2122414783@nixpkgs.nixlore.dev>
 References: <410414@nixpkgs.nixlore.dev> <410414.rc2122414783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410414#discussion_r2122416465
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410414#discussion_r2122417555
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ."${stdenv.hostPlatform.system}"
 > +      or (throw "Missing tfjs support for ${stdenv.hostPlatform.system}");
 
-Also, why are we pulling that instead of building https://github.com/tensorflow/tfjs from source?
+Yes, I traced it via looking at the yarn.lock and finding this: https://github.com/tensorflow/tfjs/blob/tfjs-v4.21.0/tfjs-node/scripts/deps-constants.js#L24-L25
+
+I am not sure if we are able to use anything newer because it builds against that library. If there's any ABI incompatibilities, we'll run into problems.

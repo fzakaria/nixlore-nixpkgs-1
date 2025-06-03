@@ -1,17 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plink: init at 2.4.6
-Date: Tue, 03 Jun 2025 08:17:16 +0000
-Message-ID: <411057.r2891241097@nixpkgs.nixlore.dev>
-In-Reply-To: <411057@nixpkgs.nixlore.dev>
-References: <411057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
+Date: Tue, 03 Jun 2025 10:26:32 +0000
+Message-ID: <411069.c2934564299@nixpkgs.nixlore.dev>
+In-Reply-To: <411069@nixpkgs.nixlore.dev>
+References: <411069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411057#pullrequestreview-2891241097
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#issuecomment-2934564299
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Ah, okay. Then maybe no need to mark it as broken (it would be a field in the meta section of the package). In that case this PR is good to go as far as I'm concerned.

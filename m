@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgmatic: do not use pg_dumpall when a format is set
-Date: Tue, 03 Jun 2025 18:04:51 +0000
-Message-ID: <413251.c2936553237@nixpkgs.nixlore.dev>
-In-Reply-To: <413251@nixpkgs.nixlore.dev>
-References: <413251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] yt-dlp: fix impersonation with curl-cffi
+Date: Tue, 03 Jun 2025 18:12:32 +0000
+Message-ID: <413385.c2936581012@nixpkgs.nixlore.dev>
+In-Reply-To: <413385@nixpkgs.nixlore.dev>
+References: <413385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413251#issuecomment-2936553237
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413385#issuecomment-2936581012
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bct Would you be able to open a PR with the addition to PATH like you're suggesting? I'm wondering whether `sudo` would actually work fine there, and am no longer using borgmatic myself so I don't have any way to test it, but it'd likely be the best option.
+@SuperSandro2000: The curl-impersonate package is very complex and difficult to maintain, and has gone through major breaking changes since v.1.0.0 (#369972). Nevertheless, yt-dlp only works correctly with the latest version of both curl-cffi and curl-impersonate.
+
+There are binary builds of curl-cffi without the curl-impersonate dependency, which is what I'm proposing to use here. This is what I'm currently using because it fixes yt-dlp for me, but I'm also willing to help to find a less hacky solution.

@@ -1,48 +1,40 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] qdiskinfo: 0.3-unstable-2025-05-08 -> 0.4
-Date: Tue, 03 Jun 2025 08:19:17 +0000
-Message-ID: <413518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdiskinfo: 0.3-unstable-2025-05-08 -> 0.3-unstable-2025-05-22
+Date: Tue, 03 Jun 2025 08:19:18 +0000
+Message-ID: <413518.patch.01bc7805f2ef@nixpkgs.nixlore.dev>
+In-Reply-To: <413518@nixpkgs.nixlore.dev>
+References: <413518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413518/commits/01bc7805f2efd4b6163c1e9fad3f8341528f7640
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #411092 and #412168
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4c740d8aa1c0712cf1e897690afd8e3b9d326714)
 ---
+ pkgs/by-name/qd/qdiskinfo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413518
-base-commit: 1fbbd7ad98e8048cf6b63eb00dfecac8026efc65
+diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
+index a102d6efe50e..60d1afe2a319 100644
+--- a/pkgs/by-name/qd/qdiskinfo/package.nix
++++ b/pkgs/by-name/qd/qdiskinfo/package.nix
+@@ -36,13 +36,13 @@ assert
+ 
+ stdenv.mkDerivation {
+   pname = "qdiskinfo";
+-  version = "0.3-unstable-2025-05-08";
++  version = "0.3-unstable-2025-05-22";
+ 
+   src = fetchFromGitHub {
+     owner = "edisionnano";
+     repo = "QDiskInfo";
+-    rev = "3416cc7ac19b25bb78eab135cf5e0b281e506de0";
+-    hash = "sha256-loL6fzOSoZyCmrs7joHQCsCStLGgKxmMuqFmtADWTW0=";
++    rev = "9b7f4fb44e888dde7c9d0e82300d275e8671769d";
++    hash = "sha256-GqHDTEeZ+dEmCeyFehaNKB8af5PN8ZTSKxm00mkqouk=";
+   };
+ 
+   nativeBuildInputs = [

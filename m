@@ -1,15 +1,15 @@
-From: "make-42" <make-42@users.noreply.github.com>
+From: "Lindenk" <Lindenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Tue, 03 Jun 2025 18:43:22 +0000
-Message-ID: <413357.c2936713223@nixpkgs.nixlore.dev>
-In-Reply-To: <413357@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/forgejo: change `cfg.database.createDatabase` default from `true` to `false`
+Date: Tue, 03 Jun 2025 18:48:18 +0000
+Message-ID: <413498.c2936725476@nixpkgs.nixlore.dev>
+In-Reply-To: <413498@nixpkgs.nixlore.dev>
+References: <413498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2936713223
-X-GitHub-Login: make-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413498#issuecomment-2936725476
+X-GitHub-Login: Lindenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will do, i wrote a fix for the issue we were encountering with it not detecting wifi connectivity on launch and requiring a network state change i'll try getting it merge upstream then will update this pr
+I agree, it would make sense to at least produce a warning if host is set to a remote address and createDatabase is also enabled, although I'm not sure how we'd determine whether or not the host is the same machine. In any case I have it changed for stateVersions >= 25.11

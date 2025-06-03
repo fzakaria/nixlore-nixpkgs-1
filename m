@@ -1,17 +1,23 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "k-soomro" <k-soomro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 11.1.0 -> 11.1.1
-Date: Mon, 02 Jun 2025 22:06:20 +0000
-Message-ID: <411344.c2932673997@nixpkgs.nixlore.dev>
-In-Reply-To: <411344@nixpkgs.nixlore.dev>
-References: <411344@nixpkgs.nixlore.dev>
+Subject: Re: yaziPlugins.smart-enter and yaziPlugins.smart-paste: collision when attempting to install together
+Date: Tue, 03 Jun 2025 00:21:09 +0000
+Message-ID: <411347.c2932965747@nixpkgs.nixlore.dev>
+In-Reply-To: <411347@nixpkgs.nixlore.dev>
+References: <411347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411344#issuecomment-2932673997
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411347#issuecomment-2932965747
+X-GitHub-Login: k-soomro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It indeed seems to have worked!
+I was trying to insatll them directly at first which wasn't working. So then I tried by providing them as arguments to `programs.yazi.plugins` as follows:
 
-And gg for the slow connection guess because I have indeed a seriously trash connection, and that's an understatement
+```nix
+programs.yazi.plugins = with pkgs.yaziPlugins; {
+        inherit smart-enter smart-filter full-border;
+      };
+```
+
+This works. Might I suggest that it should be mentioned in the package description that this is how they're meant to be installed?

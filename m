@@ -1,41 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] softhsm: fix and enable strictDeps
-Date: Tue, 03 Jun 2025 13:42:02 +0000
-Message-ID: <413602.patch.916d98f71ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <413602@nixpkgs.nixlore.dev>
-References: <413602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] manifold: 3.0.1 -> 3.1.0
+Date: Tue, 03 Jun 2025 13:44:29 +0000
+Message-ID: <413603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602/commits/916d98f71ff31cb95428a280a81bf37e7af55982
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413603
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/softhsm/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #407600.
 
-diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-index 48d64a0935d2..19be262667a4 100644
---- a/pkgs/by-name/so/softhsm/package.nix
-+++ b/pkgs/by-name/so/softhsm/package.nix
-@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
-     "--with-objectstore-backend-db"
-     "--sysconfdir=$out/etc"
-     "--localstatedir=$out/var"
-+    # The configure script checks for the sqlite3 command, but never uses it.
-+    # Provide an arbitrary executable file for cross scenarios.
-+    "ac_cv_path_SQLITE3=/"
-   ];
- 
-   buildInputs = [
-@@ -29,6 +32,8 @@ stdenv.mkDerivation rec {
-     sqlite
-   ];
- 
-+  strictDeps = true;
-+
-   postInstall = "rm -rf $out/var";
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413603
+base-commit: 16cbcfb5cb67d10a2f77e05bb59c5119c49b5543

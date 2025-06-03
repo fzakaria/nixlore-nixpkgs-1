@@ -1,51 +1,19 @@
-From: "Dhruv Gramopadhye" <dgramopadhye@gmail.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdcc: disable broken-on-darwin man pages output
-Date: Tue, 03 Jun 2025 09:16:17 +0000
-Message-ID: <413537.patch.b7fa64983042@nixpkgs.nixlore.dev>
-In-Reply-To: <413537@nixpkgs.nixlore.dev>
-References: <413537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.owslib: 0.33.0 -> 0.34.0
+Date: Tue, 03 Jun 2025 09:16:57 +0000
+Message-ID: <413376.r2891449769@nixpkgs.nixlore.dev>
+In-Reply-To: <413376@nixpkgs.nixlore.dev>
+References: <413376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413537/commits/b7fa64983042fcd7cf3a7652be63b95df6b183d7
-X-GitHub-Login: dgramop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413376#pullrequestreview-2891449769
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is necessary to mitigate the man-page output for sdcc failing on systems with case-insensitive file systems.
+Approved.
 
-This is caused by a regression in sdcc's own build scripts. Once the fix in sdcc is released, versions of sdcc with the fix can be built with man pages on darwin.
----
- pkgs/by-name/sd/sdcc/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Thanks for update Fabian. Looks good. nixpkgs-review result is ok.
 
-diff --git a/pkgs/by-name/sd/sdcc/package.nix b/pkgs/by-name/sd/sdcc/package.nix
-index d8361e04a744..78a452012c9b 100644
---- a/pkgs/by-name/sd/sdcc/package.nix
-+++ b/pkgs/by-name/sd/sdcc/package.nix
-@@ -39,11 +39,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1QMEN/tDa7HZOo29v7RrqqYGEzGPT7P1hx1ygV0e7YA=";
-   };
- 
--  outputs = [
--    "out"
--    "doc"
--    "man"
--  ];
-+  # TODO: sdcc version 4.5.0 does not currently produce a man output.
-+  # Until the fix to sdcc's makefiles is released, this workaround
-+  # conditionally withholds the man output on darwin.
-+  #
-+  # sdcc's tracking issue:
-+  # <https://sourceforge.net/p/sdcc/bugs/3848/>
-+  outputs =
-+    [
-+      "out"
-+      "doc"
-+    ]
-+    ++ lib.optionals (!stdenv.isDarwin) [
-+      "man"
-+    ];
- 
-   enableParallelBuilding = true;
- 
+Reviewed-by: imincik <imincik@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use https when meta.homepage redirects to https
-Date: Tue, 03 Jun 2025 22:09:13 +0000
-Message-ID: <413687.c2937365741@nixpkgs.nixlore.dev>
-In-Reply-To: <413687@nixpkgs.nixlore.dev>
-References: <413687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.19.4 -> 1.19.5
+Date: Tue, 03 Jun 2025 22:09:25 +0000
+Message-ID: <413676.c2937366016@nixpkgs.nixlore.dev>
+In-Reply-To: <413676@nixpkgs.nixlore.dev>
+References: <413676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413687#issuecomment-2937365741
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413676#issuecomment-2937366016
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed because I accidentally left in a non-trivial change that should go in the other PR.
+@NixOS/nixpkgs-merge-bot merge

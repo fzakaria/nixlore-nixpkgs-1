@@ -1,29 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpcleaner: init at 2.0.5-unstable-2025-04-25
-Date: Tue, 03 Jun 2025 07:09:40 +0000
-Message-ID: <406968.rc2122924553@nixpkgs.nixlore.dev>
-In-Reply-To: <406968.patch.6bacd9dad549@nixpkgs.nixlore.dev>
-References: <406968@nixpkgs.nixlore.dev> <406968.patch.6bacd9dad549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
+Date: Tue, 03 Jun 2025 13:26:19 +0000
+Message-ID: <407034.r2892362253@nixpkgs.nixlore.dev>
+In-Reply-To: <407034@nixpkgs.nixlore.dev>
+References: <407034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406968#discussion_r2122924553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#pullrequestreview-2892362253
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wp/wpcleaner/package.nix b/pkgs/by-name/wp/wpcleaner/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +      helping with translation of articles coming from other wikis.
-> +    '';
-> +    homepage = "https://wpcleaner.toolforge.org/";
-> +    downloadPage = "https://github.com/WPCleaner/wpcleaner";
-> +    license = lib.licenses.asl20;
-> +    mainProgram = "wpcleaner";
-> +    platforms = lib.platforms.all;
-> +    maintainers = with maintainers; [ jeancaspar ];
+Approved.
 
-```suggestion
-    maintainers = with lib.maintainers; [ jeancaspar ];
-```
+Let's not wait any longer, merge this and iterate for improvements.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,33 +1,25 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "brandishcode" <brandishcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
-Date: Mon, 02 Jun 2025 20:52:28 +0000
-Message-ID: <410912.rc2122132231@nixpkgs.nixlore.dev>
-In-Reply-To: <410912.rc2114335407@nixpkgs.nixlore.dev>
-References: <410912@nixpkgs.nixlore.dev> <410912.rc2114335407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
+Date: Tue, 03 Jun 2025 01:28:57 +0000
+Message-ID: <410796.c2933057188@nixpkgs.nixlore.dev>
+In-Reply-To: <410796@nixpkgs.nixlore.dev>
+References: <410796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2122132231
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2933057188
+X-GitHub-Login: brandishcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -272,22 +208,204 @@ let
-> [...]
-> +                    if builtins.match ''\[definition .*'' (last loc) != null then
-> +                      sublist 0 (length loc - 1) loc
-> +                    else
-> +                      loc;
-> +                in
-> +                orig.merge loc' defs;
-> +            in
-> +            orig // { inherit merge; };
+@toonn
 
-`options._module.args.loc` is the location of the `_module.args` option. This _happens_ to include the location of the submodule as its prefix.
+The way it fetches version is using the `git-describe` command.
 
-The location is `prefix ++ [ "_module" "args" ]`.
+Based on https://git-scm.com/docs/git-describe, this command finds the most recent tag that is reachable from a commit. Which in this case `1.9.3`.
 
-All option locations include the `prefix` passed to `evalModules`. There's nothing special about the `_module.args` option; I just chose it because all module evals have that option.
-
-We could also use `options._module.specialArgs.loc`, `options._module.check.loc`, `options.section.type.loc`, `options.section.name.loc`, or the location of any other option in the submodule.
+```bash
+      getLatestVersion() {
+          git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true
+      }
+```

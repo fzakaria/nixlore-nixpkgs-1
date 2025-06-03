@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapret: 70.6 -> 71
-Date: Tue, 03 Jun 2025 07:55:01 +0000
-Message-ID: <413515.patch.043ae5734c84@nixpkgs.nixlore.dev>
-In-Reply-To: <413515@nixpkgs.nixlore.dev>
-References: <413515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluemail: 1.140.8-1922 -> 1.140.93
+Date: Tue, 03 Jun 2025 07:57:39 +0000
+Message-ID: <413516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413515/commits/043ae5734c847bf01bf35ad191b88a6f16db498d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413516
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapret/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated to latest version, based on official snap.
+Updated `meta.maintainers` to reflect actual maintenance work.
 
-diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-index d603a00a4bbf..534effaa4ef2 100644
---- a/pkgs/by-name/za/zapret/package.nix
-+++ b/pkgs/by-name/za/zapret/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zapret";
--  version = "70.6";
-+  version = "71";
- 
-   src = fetchFromGitHub {
-     owner = "bol-van";
-     repo = "zapret";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VnC4UeR8Zxr8oKx9icZBTUNjVWpd16wLKyZ+zNShJQk=";
-+    hash = "sha256-OeOnzqYyRAQNRtjtPHwzDL/csuTAUgIRJKsPVr3iBac=";
-   };
- 
-   buildInputs = [
+See #411000 
+Fixes #410999 
+
+cc @johnnyfleet
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413516
+base-commit: 7ab490624e297ff96f52858bb32b504516b8bb61

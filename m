@@ -1,59 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.torch: 2.7.0 -> 2.7.1
-Date: Wed, 04 Jun 2025 21:50:41 +0000
-Message-ID: <414066.patch.7fe16a7df1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.torchaudio: 2.7.0 -> 2.7.1
+Date: Wed, 04 Jun 2025 21:50:42 +0000
+Message-ID: <414066.patch.b3def483ce7b@nixpkgs.nixlore.dev>
 In-Reply-To: <414066@nixpkgs.nixlore.dev>
 References: <414066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414066/commits/7fe16a7df1b57e95c0375868ce74c2551fc06525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414066/commits/b3def483ce7bbe4f470bc1f53c444fe760af8db5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/pytorch/compare/v2.7.0...v2.7.1
+Diff: https://github.com/pytorch/audio/compare/refs/tags/v2.7.0...refs/tags/v2.7.1
 
-Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.7.1
+Changelog: https://github.com/pytorch/audio/releases/tag/v2.7.1
 ---
- pkgs/development/python-modules/torch/source/default.nix | 2 +-
- pkgs/development/python-modules/torch/source/src.nix     | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/torchaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 46f0e7c1697a..b4a414b48d9d 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -268,7 +268,7 @@ in
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index b68d1e982e2a..44902a279cdf 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -77,7 +77,7 @@ let
+ in
  buildPythonPackage rec {
-   pname = "torch";
-   # Don't forget to update torch-bin to the same version.
+   pname = "torchaudio";
 -  version = "2.7.0";
 +  version = "2.7.1";
    pyproject = true;
  
-   stdenv = stdenv';
-diff --git a/pkgs/development/python-modules/torch/source/src.nix b/pkgs/development/python-modules/torch/source/src.nix
-index c4a716112b34..af0a47b4fd93 100644
---- a/pkgs/development/python-modules/torch/source/src.nix
-+++ b/pkgs/development/python-modules/torch/source/src.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   runCommand,
- }:
--assert version == "2.7.0";
-+assert version == "2.7.1";
- (rec {
-   src_asmjit = fetchFromGitHub {
-     owner = "asmjit";
-@@ -430,8 +430,8 @@ assert version == "2.7.0";
-   src_pytorch = fetchFromGitHub {
+   stdenv = torch.stdenv;
+@@ -86,7 +86,7 @@ buildPythonPackage rec {
      owner = "pytorch";
-     repo = "pytorch";
--    rev = "v2.7.0";
--    hash = "sha256-ReXyzy+OuYxEQwU+t2WL3+jqd7ItdW6w8MiS0f9t+aY=";
-+    rev = "v2.7.1";
-+    hash = "sha256-p/SkVM6N4XGr44WB9ZaMLu6nfJGcaKHfb1hDY6qbZBw=";
+     repo = "audio";
+     tag = "v${version}";
+-    hash = "sha256-/5XIVj0jLE7+A1LZxA3bFH3mdwNIcrV4XMOa4xznr/w=";
++    hash = "sha256-T1V+/Oho6Dblh3ah5PljpxKcndy2e1dAlVxC3ay4AM0=";
    };
-   src_sleef = fetchFromGitHub {
-     owner = "shibatch";
+ 
+   patches = [

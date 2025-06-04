@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 137.0.7151.55-1 -> 137.0.7151.68-1
-Date: Wed, 04 Jun 2025 00:07:09 +0000
-Message-ID: <413717.merged.1748995629@nixpkgs.nixlore.dev>
-In-Reply-To: <413717@nixpkgs.nixlore.dev>
-References: <413717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] pretix.plugins.sepadebit: init at 2.6.0
+Date: Wed, 04 Jun 2025 00:09:20 +0000
+Message-ID: <413754.merged.1748995760@nixpkgs.nixlore.dev>
+In-Reply-To: <413754@nixpkgs.nixlore.dev>
+References: <413754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413717
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413754
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8eb3b6a2366a7095939cd22f0dc0e9991313294b.
+Merged into release-25.05 as 26a54a5886c238b5df6f1e9ba0aa713434d73f06.

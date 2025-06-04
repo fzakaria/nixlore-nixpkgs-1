@@ -1,38 +1,34 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alloy6: 6.0.0 -> 6.2.0
-Date: Wed, 04 Jun 2025 15:16:33 +0000
-Message-ID: <413945.patch.82bd6b2a7889@nixpkgs.nixlore.dev>
-In-Reply-To: <413945@nixpkgs.nixlore.dev>
-References: <413945@nixpkgs.nixlore.dev>
+Subject: Re: gg-jj: gtk error dispatching to wayland display
+Date: Wed, 04 Jun 2025 15:17:47 +0000
+Message-ID: <413937.c2940433177@nixpkgs.nixlore.dev>
+In-Reply-To: <413937@nixpkgs.nixlore.dev>
+References: <413937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413945/commits/82bd6b2a78890f4a6d59c0ecddc4ef17bd9df8b4
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937#issuecomment-2940433177
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/alloy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm on KDE plasma. I don't really set anything weird so I have no idea why this happens.
 
-diff --git a/pkgs/development/tools/alloy/default.nix b/pkgs/development/tools/alloy/default.nix
-index 312d10a60c62..170c1705bd34 100644
---- a/pkgs/development/tools/alloy/default.nix
-+++ b/pkgs/development/tools/alloy/default.nix
-@@ -71,12 +71,12 @@ in
- rec {
-   alloy5 = generic {
-     version = "5.1.0";
--    sha256 = "02k9khs4k5nc86x9pp5k3vcb0kiwdgcin46mlap4fycnr673xd53";
-+    sha256 = "sha256-o7Q+jsmWeUeuotUQG9lrPE6w2B6z3Ju6QcyWSTScaQo=";
-   };
- 
-   alloy6 = generic {
--    version = "6.0.0";
--    sha256 = "sha256-rA7mNxcu0DWkykMyfV4JwFmQqg0HOIcwjjD4jCRxNww=";
-+    version = "6.2.0";
-+    sha256 = "sha256-a4wctbyTvt/HxhQ1xOGrbmiKJC3HAqOUYo2amAHtt40=";
-   };
- 
-   alloy = alloy5;
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix run nixpkgs#gitbutler --impure
+2025-06-04T15:16:34.168254Z  INFO crates/gitbutler-tauri/src/main.rs:79: system git executable for fetch/push: "git"
+2025-06-04T15:16:34.168457Z  INFO crates/gitbutler-tauri/src/main.rs:118: starting app version=0.14.19 name=GitButler
+Gdk-Message: 17:16:34.553: Error 71 (Protocol error) dispatching to Wayland display.
+
+$ nix run nixpkgs#rquickshare
+set_up_logging: level: Info
+2025-06-04T15:16:58Z  INFO rqs_lib: TcpListener on: 0.0.0.0:40767
+2025-06-04T15:16:58Z  INFO rqs_lib::manager: TcpServer: service starting
+2025-06-04T15:16:58Z  INFO rqs_lib::hdl::mdns: Broadcasting with: boomer
+2025-06-04T15:16:58Z  INFO rqs_lib::hdl::ble: BleListener: service starting
+2025-06-04T15:16:58Z  INFO rqs_lib::hdl::mdns: MDnsServer: service starting
+Gdk-Message: 17:16:59.042: Error 71 (Protocol error) dispatching to Wayland display.
+
+$ nix run nixpkgs#neohtop
+Gdk-Message: 17:17:04.395: Error 71 (Protocol error) dispatching to Wayland display.
+```

@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vaxerski" <vaxerski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tandoor-recipes: tandoor-recipes.service: Failed to determine user credentials: No such process
-Date: Wed, 04 Jun 2025 14:59:23 +0000
-Message-ID: <413936.c2940374370@nixpkgs.nixlore.dev>
-In-Reply-To: <413936@nixpkgs.nixlore.dev>
-References: <413936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprgraphics: revert switch to spng
+Date: Wed, 04 Jun 2025 14:59:56 +0000
+Message-ID: <413682.c2940376172@nixpkgs.nixlore.dev>
+In-Reply-To: <413682@nixpkgs.nixlore.dev>
+References: <413682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413936#issuecomment-2940374370
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413682#issuecomment-2940376172
+X-GitHub-Login: vaxerski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, because my pull request to fix it has been sitting unmerged since April: https://github.com/NixOS/nixpkgs/pull/394936
+cairo's parser is slow and would very often deny loading images. That's why we moved. Libspng loads more pngs ootb.

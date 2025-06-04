@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sfcgal: 2.0.0 -> 2.1.0
-Date: Wed, 04 Jun 2025 10:57:29 +0000
-Message-ID: <413849.rc2126312069@nixpkgs.nixlore.dev>
-In-Reply-To: <413849.patch.766e53e84408@nixpkgs.nixlore.dev>
-References: <413849@nixpkgs.nixlore.dev> <413849.patch.766e53e84408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gale: 1.5.12 -> 1.7.1
+Date: Wed, 04 Jun 2025 10:59:07 +0000
+Message-ID: <413865.merged.1749034747@nixpkgs.nixlore.dev>
+In-Reply-To: <413865@nixpkgs.nixlore.dev>
+References: <413865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413849#discussion_r2126312069
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413865
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
-> @@ -11,13 +11,13 @@
-> [...]
->    pname = "sfcgal";
-> -  version = "2.0.0";
-> +  version = "2.1.0";
->  
->    src = fetchFromGitLab {
->      owner = "sfcgal";
->      repo = "SFCGAL";
->      rev = "refs/tags/v${finalAttrs.version}";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Merged into release-25.05 as a91c78fe2729093430747db373b67046cc47d427.

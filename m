@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementsd-simplicity: drop
-Date: Wed, 04 Jun 2025 14:26:54 +0000
-Message-ID: <413918.r2896981382@nixpkgs.nixlore.dev>
-In-Reply-To: <413918@nixpkgs.nixlore.dev>
-References: <413918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: limit no-omit-leaf-frame-pointer to supported platforms
+Date: Wed, 04 Jun 2025 14:28:03 +0000
+Message-ID: <413673.merged.1749047283@nixpkgs.nixlore.dev>
+In-Reply-To: <413673@nixpkgs.nixlore.dev>
+References: <413673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413918#pullrequestreview-2896981382
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413673
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into staging-next as ef6847e2df0ca68554df3c4742a4aadd21375233.

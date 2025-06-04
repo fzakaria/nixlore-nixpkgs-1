@@ -1,48 +1,47 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [25.05] dust: 1.2.0 -> 1.2.1, enable tests, modernize, adopt
-Date: Wed, 04 Jun 2025 21:31:13 +0000
-Message-ID: <414061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] dust: use finalAttrs pattern
+Date: Wed, 04 Jun 2025 21:31:14 +0000
+Message-ID: <414061.patch.272fa255facd@nixpkgs.nixlore.dev>
+In-Reply-To: <414061@nixpkgs.nixlore.dev>
+References: <414061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414061/commits/272fa255facd48e8aaeeeeb71cced097553c70bf
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #410212 and #414023
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f644ca5a95e9ec6b04b165347a00631ea736eae2)
 ---
+ pkgs/by-name/du/dust/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414061
-base-commit: 29bd828a262a682ef0c9bbb1057785a026d1e829
+diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
+index 720bfee00efd..d3ab6b7d0acd 100644
+--- a/pkgs/by-name/du/dust/package.nix
++++ b/pkgs/by-name/du/dust/package.nix
+@@ -5,7 +5,7 @@
+   installShellFiles,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   # Originally, this package was under the attribute `du-dust`, since `dust` was taken.
+   # Since then, `dust` has been freed up, allowing this package to take that attribute.
+   # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "bootandy";
+     repo = "dust";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-MmlCTF7tZBBOCnyhUjTatDjajFMGd+Nk2kYyxjzZc04=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+@@ -43,4 +43,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ aaronjheng ];
+     mainProgram = "dust";
+   };
+-}
++})

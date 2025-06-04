@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-04-14 -> 0-unstable-2025-05-30
-Date: Wed, 04 Jun 2025 04:55:58 +0000
-Message-ID: <412566.merged.1749012958@nixpkgs.nixlore.dev>
-In-Reply-To: <412566@nixpkgs.nixlore.dev>
-References: <412566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intune-portal: 1.2405.17-jammy -> 1.2503.10-noble, fix openssl version mismatch
+Date: Wed, 04 Jun 2025 04:59:10 +0000
+Message-ID: <413038.c2938538515@nixpkgs.nixlore.dev>
+In-Reply-To: <413038@nixpkgs.nixlore.dev>
+References: <413038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412566
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413038#issuecomment-2938538515
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97d37c20b4fa88b44565e9a5c26998229f4e1a06.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413038`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- intune-portal

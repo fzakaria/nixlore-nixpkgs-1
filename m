@@ -1,37 +1,31 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libspng: disable broken tests
-Date: Wed, 04 Jun 2025 08:17:38 +0000
-Message-ID: <413837.patch.5db652bed396@nixpkgs.nixlore.dev>
-In-Reply-To: <413837@nixpkgs.nixlore.dev>
-References: <413837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighthouse: mark cross as broken
+Date: Wed, 04 Jun 2025 08:23:12 +0000
+Message-ID: <413838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413837/commits/5db652bed39675f3e86a3dbbdce1542471be9fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413838
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/randy408/libspng/issues/276
----
- pkgs/by-name/li/libspng/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Attempted x86_64-linux → aarch64-linux
+```
+  = note: /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libssl.so when searching for -lssl
+          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: cannot find -lssl: No such file or directory
+          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libssl.so when searching for -lssl
+          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libcrypto.so when searching for -lcrypto
+          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: cannot find -lcrypto: No such file or directory
+          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libcrypto.so when searching for -lcrypto
+          collect2: error: ld returned 1 exit status
+error: could not compile `deposit_contract` (build script) due to 1 previous error
+```
 
-diff --git a/pkgs/by-name/li/libspng/package.nix b/pkgs/by-name/li/libspng/package.nix
-index 15d8d7cf2a64..3e8b69041e93 100644
---- a/pkgs/by-name/li/libspng/package.nix
-+++ b/pkgs/by-name/li/libspng/package.nix
-@@ -21,6 +21,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-BiRuPQEKVJYYgfUsglIuxrBoJBFiQ0ygQmAFrVvCz4Q=";
-   };
- 
-+  # disable two tests broken after libpng update
-+  # https://github.com/randy408/libspng/issues/276
-+  postPatch = ''
-+    cat tests/images/meson.build | grep -v "'ch1n3p04'" | grep -v "'ch2n3p08'" > tests/images/meson.build-patched
-+    mv tests/images/meson.build-patched tests/images/meson.build
-+  '';
-+
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   mesonBuildType = "release";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413838
+base-commit: 1202389e9d4a676cbef0060454b14be20b14a64a

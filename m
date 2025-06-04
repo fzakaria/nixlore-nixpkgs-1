@@ -1,13 +1,13 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] testers.hasCmakeConfigModules: init
-Date: Wed, 04 Jun 2025 14:02:20 +0000
-Message-ID: <410516.rc2126687371@nixpkgs.nixlore.dev>
-In-Reply-To: <410516.patch.bb3d46c99436@nixpkgs.nixlore.dev>
-References: <410516@nixpkgs.nixlore.dev> <410516.patch.bb3d46c99436@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 14:53:47 +0000
+Message-ID: <410516.rc2126814899@nixpkgs.nixlore.dev>
+In-Reply-To: <410516.rc2126687371@nixpkgs.nixlore.dev>
+References: <410516@nixpkgs.nixlore.dev> <410516.rc2126687371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410516#discussion_r2126687371
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410516#discussion_r2126814899
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    ];
 > +    pkgConfigModules = [ "blosc2" ];
 
-This should be
-
-```
-    pkgConfigModules = [ "blosc" ];
-```
+Thanks for fixing me, I have opened a pr https://github.com/NixOS/nixpkgs/pull/413931 to partially revert this change in c-blosc.
+Still, i think we should propagate buildInputs in c-blosc2.

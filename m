@@ -1,15 +1,20 @@
-From: "z3k0sec" <z3k0sec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: burpsuite-pro: UI Glitch in Burp Suite Pro 2025.4.4 on NixOS - Unreadable Request Text Until Hover or Select
-Date: Wed, 04 Jun 2025 13:27:09 +0000
-Message-ID: <413767.closed.1749043629@nixpkgs.nixlore.dev>
-In-Reply-To: <413767@nixpkgs.nixlore.dev>
-References: <413767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] github-runner: 2.323.0 -> 2.324.0
+Date: Wed, 04 Jun 2025 13:28:06 +0000
+Message-ID: <413908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413767
-X-GitHub-Login: z3k0sec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-24.11`, triggered by a label in #409719.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413908
+base-commit: 9ab26df6ee63eeb81cfe2c8d46b3a27ccc0d841e

@@ -1,52 +1,52 @@
-From: "Ezri Zhu" <me@ezrizhu.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvisor: 20240401.0 -> 20250512.0
-Date: Wed, 04 Jun 2025 18:16:11 +0000
-Message-ID: <414004.patch.d840443d2e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <414004@nixpkgs.nixlore.dev>
-References: <414004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memogram: 0.2.4 -> 0.2.5
+Date: Wed, 04 Jun 2025 18:25:11 +0000
+Message-ID: <414005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414004/commits/d840443d2e3f41fed7b1c2db02dc72ff2a88f40d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414005
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d13b2705a1565aebdd8ee9615cf52e171c405f9)
----
- pkgs/by-name/gv/gvisor/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Minor update.
 
-diff --git a/pkgs/by-name/gv/gvisor/package.nix b/pkgs/by-name/gv/gvisor/package.nix
-index 3350afc8048b..33c183c9b52c 100644
---- a/pkgs/by-name/gv/gvisor/package.nix
-+++ b/pkgs/by-name/gv/gvisor/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule {
-   pname = "gvisor";
--  version = "20240401.0";
-+  version = "20250512.0";
- 
-   # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
-   # that can be used to build gvisor without bazel.
-@@ -21,8 +21,8 @@ buildGoModule {
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "gvisor";
--    rev = "9d995324d058812a5476f8c06b20167012511e9c";
--    hash = "sha256-idgUEbYAfnm/HphVs12Sj1FwG+jmL2BBr0PJnG9BC3A=";
-+    rev = "2a7b5c7dece9218a44afb8c56e28f2aae8038f6b";
-+    hash = "sha256-u2YMFesrtQX+eE0aKYiOr+4/khPtsH2P2EQWfvHs8nI=";
-   };
- 
-   # Replace the placeholder with the actual path to ldconfig
-@@ -31,7 +31,7 @@ buildGoModule {
-       --replace-fail '"/sbin/ldconfig"' '"${glibc}/bin/ldconfig"'
-   '';
- 
--  vendorHash = "sha256-jbMXeNXzvjfJcIfHjvf8I3ePjm6KFTXJ94ia4T2hUs4=";
-+  vendorHash = "sha256-3fKFr8viabGEwIHYxg9vjhKMVOxCjji3PDgs8wBBZzY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+[Release notes](https://github.com/usememos/telegram-integration/releases/tag/v0.2.5)
+
+[Changes](https://github.com/usememos/telegram-integration/compare/v0.2.4...v0.2.5)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414005
+base-commit: 9c09d5e27cd07348e2177fcca51badb0446f1a43

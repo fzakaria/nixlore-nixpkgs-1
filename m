@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: fix
-Date: Wed, 04 Jun 2025 16:24:57 +0000
-Message-ID: <413759.c2940651797@nixpkgs.nixlore.dev>
-In-Reply-To: <413759@nixpkgs.nixlore.dev>
-References: <413759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: assert on conflicts with postgresql.dataDir
+Date: Wed, 04 Jun 2025 16:25:05 +0000
+Message-ID: <413776.c2940652165@nixpkgs.nixlore.dev>
+In-Reply-To: <413776@nixpkgs.nixlore.dev>
+References: <413776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413759#issuecomment-2940651797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413776#issuecomment-2940652165
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg says it passes on x86_64-linux. The others are still queued.
+For context: https://github.com/NixOS/nixpkgs/pull/413498#issuecomment-2940651291

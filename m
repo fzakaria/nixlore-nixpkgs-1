@@ -1,46 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] countryfetch: 0.1.9 -> 0.2.0
-Date: Wed, 04 Jun 2025 13:49:45 +0000
-Message-ID: <413914.patch.f08e609a4955@nixpkgs.nixlore.dev>
-In-Reply-To: <413914@nixpkgs.nixlore.dev>
-References: <413914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprgraphics: revert switch to spng
+Date: Wed, 04 Jun 2025 13:49:59 +0000
+Message-ID: <413682.c2940120250@nixpkgs.nixlore.dev>
+In-Reply-To: <413682@nixpkgs.nixlore.dev>
+References: <413682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413914/commits/f08e609a495560088e4b1d119e6633b4dc776efe
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413682#issuecomment-2940120250
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/countryfetch/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/co/countryfetch/package.nix b/pkgs/by-name/co/countryfetch/package.nix
-index 22c8e43964ea..007d8ca7cb14 100644
---- a/pkgs/by-name/co/countryfetch/package.nix
-+++ b/pkgs/by-name/co/countryfetch/package.nix
-@@ -10,20 +10,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "countryfetch";
--  version = "0.1.9";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nik-rev";
-     repo = "countryfetch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KdFgY54vXLmq6IZfJzZ1IeZ2eQuNJoCRZUV3rVuPpcY=";
-+    hash = "sha256-povKd1Y/2Mi+6yJd9+RsJ4F19/wvXvBOK2Jgbs4UnP0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-XJI9k/5hdak8p0/J/x9u6lqJu/DIbX93Wwm3LALkAAw=";
-+  cargoHash = "sha256-0ZBhRheJGapPqVieXbIpoboVV4RLXan042u5SSgrYQk=";
- 
-   env = {
--    RUSTC_BOOTSTRAP = 1;
-     OPENSSL_NO_VENDOR = true;
-   };
- 
+I would prefer if we could maybe discuss this with upstream instead of assuming the burden of maintaining a patch? Could be a cheaper solution long-term.

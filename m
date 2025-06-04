@@ -1,47 +1,75 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Felix Kimmel" <felix.kimmel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: 10.9.1 -> 10.10.0 and moved to own directory
-Date: Wed, 04 Jun 2025 21:09:25 +0000
-Message-ID: <414054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.james-yu.latex-workshop: 10.9.1 -> 10.10.0 and moved to own directory
+Date: Wed, 04 Jun 2025 21:09:26 +0000
+Message-ID: <414054.patch.eb596f27244b@nixpkgs.nixlore.dev>
+In-Reply-To: <414054@nixpkgs.nixlore.dev>
+References: <414054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414054/commits/eb596f27244b545d976f01fb1c0df3fa88fc4065
 X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updated and moved to own directory for automatic updates.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     | 17 +--------------
+ .../james-yu.latex-workshop/default.nix       | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414054
-base-commit: c3f363fb4ee830768f9df840705f8e730731a7d8
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f5a44a5193af..c84c7e57aaf9 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2566,22 +2566,7 @@ let
+ 
+       jackmacwindows.craftos-pc = callPackage ./jackmacwindows.craftos-pc { };
+ 
+-      james-yu.latex-workshop = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "latex-workshop";
+-          publisher = "James-Yu";
+-          version = "10.9.1";
+-          sha256 = "sha256-R+tJ3k71rlzfxtz4Dib6JiU7Sipq/UTP38ERAhojY7c=";
+-        };
+-        meta = {
+-          changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+-          description = "LaTeX Workshop Extension";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop";
+-          homepage = "https://github.com/James-Yu/LaTeX-Workshop";
+-          license = lib.licenses.mit;
+-          maintainers = [ ];
+-        };
+-      };
++      james-yu.latex-workshop = callPackage ./james-yu.latex-workshop { };
+ 
+       jamesyang999.vscode-emacs-minimum = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
+new file mode 100644
+index 000000000000..c939b796b7b6
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  vscode-utils,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "latex-workshop";
++    publisher = "James-Yu";
++    version = "10.10.0";
++    hash = "sha256-3Rdoer5n2jf8PLRGgg/nqGRoRwQLCdcOXkmKay5uDWE=";
++  };
++  meta = {
++    changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
++    description = "LaTeX Workshop Extension";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop";
++    homepage = "https://github.com/James-Yu/LaTeX-Workshop";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.therobot2105 ];
++  };
++}

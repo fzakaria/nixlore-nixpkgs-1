@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: 8.4.1 -> 8.5.4
-Date: Wed, 04 Jun 2025 04:06:25 +0000
-Message-ID: <413786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: 8.4.1 -> 8.5.4
+Date: Wed, 04 Jun 2025 04:06:26 +0000
+Message-ID: <413786.patch.e674c64ff98d@nixpkgs.nixlore.dev>
+In-Reply-To: <413786@nixpkgs.nixlore.dev>
+References: <413786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413786/commits/e674c64ff98d5af905349712d60d199dd5de3355
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,85 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/google/zx/compare/8.4.1...8.5.4
 
 Changelog: https://github.com/google/zx/releases/tag/8.5.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zx/zx/package.nix | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413786
-base-commit: c87631dfed1fabe4e95791cf3dbdb3a9a8509982
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index a0dd9812b37e..72907cae3321 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -1,12 +1,11 @@
+ {
+   lib,
+   buildNpmPackage,
++  buildGoModule,
+   fetchFromGitHub,
+-  nix-update-script,
+-  versionCheckHook,
+-
+   esbuild,
+-  buildGoModule,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -16,44 +15,45 @@ let
+       buildGoModule (
+         args
+         // rec {
+-          version = "0.25.0";
++          version = "0.25.3";
+           src = fetchFromGitHub {
+             owner = "evanw";
+             repo = "esbuild";
+-            rev = "v${version}";
+-            hash = "sha256-L9jm94Epb22hYsU3hoq1lZXb5aFVD4FC4x2qNt0DljA=";
++            tag = "v${version}";
++            hash = "sha256-YYwvz6TCLAtVHsmXLGC+L/CQVAy5qSFU6JS1o5O5Zkg=";
+           };
+           vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+         }
+       );
+   };
+ in
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "zx";
+-  version = "8.4.1";
++  version = "8.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "zx";
+-    rev = version;
+-    hash = "sha256-jajkHUz+3ujKXbcsfN7y3pwHqAofTgdQHEC29srzs1M=";
++    tag = finalAttrs.version;
++    hash = "sha256-328I8SgBIeTCNFH3Ahm9Zb1OCxwGuhWE/iWmDHElbsA=";
+   };
+ 
+-  npmDepsHash = "sha256-OZuJ5akf6l+aVfoPNfYjWDLt1kUgZJv0qMpK/uiRl2Y=";
++  npmDepsHash = "sha256-R0pCoITmLQBj0T1iIXXN4clpEKDn9wkG5Ke0AedgnlQ=";
++
++  env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
+ 
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  ESBUILD_BINARY_PATH = lib.getExe esbuild';
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Tool for writing scripts using JavaScript";
+     homepage = "https://github.com/google/zx";
+-    changelog = "https://github.com/google/zx/releases/tag/${version}";
++    changelog = "https://github.com/google/zx/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jlbribeiro ];
+     mainProgram = "zx";
+   };
+-}
++})

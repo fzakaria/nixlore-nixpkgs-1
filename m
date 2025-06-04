@@ -1,15 +1,26 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone: 0.3.36 -> 0.3.37
-Date: Wed, 04 Jun 2025 22:23:30 +0000
-Message-ID: <413904.merged.1749075810@nixpkgs.nixlore.dev>
-In-Reply-To: <413904@nixpkgs.nixlore.dev>
-References: <413904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bagit: 1.8.1 -> 1.9b2
+Date: Wed, 04 Jun 2025 22:24:23 +0000
+Message-ID: <413903.rc2127539434@nixpkgs.nixlore.dev>
+In-Reply-To: <413903.patch.27145333ab14@nixpkgs.nixlore.dev>
+References: <413903@nixpkgs.nixlore.dev> <413903.patch.27145333ab14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413903#discussion_r2127539434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4efa3a2fe19397513de9cdf9a0203130289bce90.
+> diff --git a/pkgs/development/python-modules/bagit/default.nix b/pkgs/development/python-modules/bagit/default.nix
+> @@ -10,14 +10,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "bagit";
+> -  version = "1.8.1";
+> +  version = "1.9b2";
+>    format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```

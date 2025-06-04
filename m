@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] countryfetch: 0.1.9 -> 0.2.0
-Date: Wed, 04 Jun 2025 15:09:17 +0000
-Message-ID: <413914.merged.1749049757@nixpkgs.nixlore.dev>
-In-Reply-To: <413914@nixpkgs.nixlore.dev>
-References: <413914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
+Date: Wed, 04 Jun 2025 15:09:21 +0000
+Message-ID: <413925.c2940406270@nixpkgs.nixlore.dev>
+In-Reply-To: <413925@nixpkgs.nixlore.dev>
+References: <413925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413914
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#issuecomment-2940406270
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8ab31df1bf671b0cc8f8df1ff2bdddf0e6995e.
+> I'd recommend adding an evaluation warning if the option is set, unless too many modules configure it in-tree.
+
+This was my first reaction, as well.. I don't know how a user would migrate away from it until they receive notice. But, if the idea is to just add a description notice for in tree development while we wait for in tree migration, that is fine. However, a warning would also drive migration quicker :P

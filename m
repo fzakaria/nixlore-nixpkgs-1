@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonplus: 0.4.30 -> 0.4.31
-Date: Wed, 04 Jun 2025 04:35:14 +0000
-Message-ID: <412037.c2938463239@nixpkgs.nixlore.dev>
-In-Reply-To: <412037@nixpkgs.nixlore.dev>
-References: <412037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.50 -> 0.4.51
+Date: Wed, 04 Jun 2025 04:46:14 +0000
+Message-ID: <411642.merged.1749012374@nixpkgs.nixlore.dev>
+In-Reply-To: <411642@nixpkgs.nixlore.dev>
+References: <411642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412037#issuecomment-2938463239
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413796
+Merged into master as 6fab73b90f6530c3b52960362d9505c40df8e7ca.

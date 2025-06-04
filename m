@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] az-pim-cli: 1.6.0 -> 1.6.1
-Date: Wed, 04 Jun 2025 21:36:24 +0000
-Message-ID: <414002.c2941572559@nixpkgs.nixlore.dev>
-In-Reply-To: <414002@nixpkgs.nixlore.dev>
-References: <414002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfaketime: ignore a failing test on aarch64-darwin for now
+Date: Wed, 04 Jun 2025 21:47:59 +0000
+Message-ID: <413916.c2941634842@nixpkgs.nixlore.dev>
+In-Reply-To: <413916@nixpkgs.nixlore.dev>
+References: <413916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414002#issuecomment-2941572559
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413916#issuecomment-2941634842
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+applying that PR yield the same texlive issue. let's revert.

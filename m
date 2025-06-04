@@ -1,48 +1,207 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "Pierre-Etienne Meunier" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Rust/default-crate-overrides: add overrides for more Rust crates
-Date: Wed, 04 Jun 2025 10:37:08 +0000
-Message-ID: <413864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Rust/default-crate-overrides: add overrides for more Rust crates
+Date: Wed, 04 Jun 2025 10:37:09 +0000
+Message-ID: <413864.patch.51083c77a809@nixpkgs.nixlore.dev>
+In-Reply-To: <413864@nixpkgs.nixlore.dev>
+References: <413864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413864/commits/51083c77a809ad8d07a2f1d7a0d94dbc5c3c4533
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a few more overrides for Rust crates.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../rust/default-crate-overrides.nix          | 122 ++++++++++++++++++
+ 1 file changed, 122 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413864
-base-commit: a1ba3c5c21b2424ad0bd13bbbfa50ebfbd54823e
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index cee76b967d3b..d095b41ff66d 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -20,6 +20,7 @@
+   gmp,
+   gobject-introspection,
+   graphene,
++  gst_all_1,
+   gtk3,
+   gtk4,
+   libevdev,
+@@ -31,6 +32,7 @@
+   linux-pam,
+   llvmPackages,
+   nettle,
++  opencv,
+   openssl,
+   pango,
+   pkg-config,
+@@ -53,6 +55,31 @@
+     buildInputs = [ alsa-lib ];
+   };
+ 
++  aws-lc-sys = attrs: {
++    # aws-lc-sys vendors aws-lc, and there doesn't seem to be an easy
++    # way to override that in the builder script. However, the build
++    # script doesn't work on macos.
++    preConfigure = lib.strings.optionalString stdenv.isDarwin ''
++      cat <<EOF > bcm.c
++      #include <sys/types.h>
++      #include <sys/_types/_u_int.h>
++      #include <sys/_types/_u_char.h>
++      #include <sys/_types/_u_short.h>
++      EOF
++      cat aws-lc/crypto/fipsmodule/bcm.c >> bcm.c
++      mv bcm.c aws-lc/crypto/fipsmodule/bcm.c
++
++      cat <<EOF > cpu_aarch64_apple.c
++      #include <sys/types.h>
++      #include <sys/_types/_u_int.h>
++      #include <sys/_types/_u_char.h>
++      #include <sys/_types/_u_short.h>
++      EOF
++      cat aws-lc/crypto/fipsmodule/cpucap/cpu_aarch64_apple.c >> cpu_aarch64_apple.c
++      mv cpu_aarch64_apple.c aws-lc/crypto/fipsmodule/cpucap
++    '';
++  };
++
+   cairo-rs = attrs: {
+     buildInputs = [ cairo ];
+   };
+@@ -199,13 +226,86 @@
+     nativeBuildInputs = [ pkg-config ];
+   };
+ 
++  gstreamer-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-base-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-app-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-net-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-sdp-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-audio-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-video-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-rtsp-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-pbutils-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
++  gstreamer-rtsp-server-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = gst_plugins ++ [
++      gst_all_1.gstreamer
++    ];
++  };
++
+   libgit2-sys = attrs: {
+     LIBGIT2_SYS_USE_PKG_CONFIG = true;
++    # Prefer the system version.
++    LIBGIT2_NO_VENDOR = true;
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [
+       openssl
+       zlib
+       libgit2
++      libssh2
+     ];
+   };
+ 
+@@ -260,6 +360,11 @@
+     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
+   };
+ 
++  opencv = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ opencv ];
++  };
++
+   openssl = attrs: {
+     buildInputs = [ openssl ];
+   };
+@@ -267,6 +372,9 @@
+   openssl-sys = attrs: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ openssl ];
++    # On some versions of openssl-sys, the vendored version is
++    # preferred. Override that choice.
++    OPENSSL_NO_VENDOR = 1;
+   };
+ 
+   opentelemetry-proto = attrs: {
+@@ -295,6 +403,12 @@
+     nativeBuildInputs = [ protobuf ];
+   };
+ 
++  rav1e = attrs: {
++    # Temporary fix until CARGO_ENCODED_RUSTFLAGS is set by
++    # `buildRustCrate`.
++    CARGO_ENCODED_RUSTFLAGS = "";
++  };
++
+   rdkafka-sys = attr: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ rdkafka ];
+@@ -377,6 +491,14 @@
+     nativeBuildInputs = [ protobuf ];
+   };
+ 
++  validify = attrs: {
++    # `validify` wants to include_str! a README from a workspace,
++    # which for some reason doesn't fly with buildRustCrate.
++    preBuild = ''
++      sed -ie "s/.*CARGO_PKG_README.*//" src/lib.rs
++    '';
++  };
++
+   webkit2gtk-sys = attrs: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ webkitgtk_4_1 ];

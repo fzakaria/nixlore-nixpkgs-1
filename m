@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] firefox-{devedition,beta}{,-bin}-unwrapped: 140.0b3 -> 140.0b4
-Date: Wed, 04 Jun 2025 20:37:53 +0000
-Message-ID: <413656.c2941391788@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 20:37:54 +0000
+Message-ID: <413656.c2941391806@nixpkgs.nixlore.dev>
 In-Reply-To: <413656@nixpkgs.nixlore.dev>
 References: <413656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656#issuecomment-2941391788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656#issuecomment-2941391806
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

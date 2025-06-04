@@ -1,10 +1,12 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: remove dependency on hyprland/sway
-Date: Wed, 04 Jun 2025 09:15:52 +0000
-Message-ID: <413852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: remove dependency on hyperland/sway
+Date: Wed, 04 Jun 2025 09:15:53 +0000
+Message-ID: <413852.patch.d2dbbefc3f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <413852@nixpkgs.nixlore.dev>
+References: <413852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413852/commits/d2dbbefc3f6ebedc9d21d421458c46fce6863542
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,42 +17,60 @@ Both inputs aren't used anywhere in the output. I used diffoscope to check and t
 Requirement on sway was removed in 2020 afaict:
 https://github.com/Alexays/Waybar/commit/732ce7a27cbeb47fb3566768789c14d3123bb06c
 
-Previous discussion/change on hyperland input: https://github.com/NixOS/nixpkgs/pull/250551#discussion_r1300240071
-I can't find any mention of hyperland in git history of waybar, so I assume this was for the out-of-tree patches only.
-
-I made a quick test on sway, didn't test hyperland.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/by-name/wa/waybar/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413852
-base-commit: adec134fc27c6c2b698125c7ab3c20b864c11e51
+diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+index d2b27b317029..53a6abb425b3 100644
+--- a/pkgs/by-name/wa/waybar/package.nix
++++ b/pkgs/by-name/wa/waybar/package.nix
+@@ -12,7 +12,6 @@
+   gtk-layer-shell,
+   gtkmm3,
+   howard-hinnant-date,
+-  hyprland,
+   iniparser,
+   jsoncpp,
+   libcava,
+@@ -38,7 +37,6 @@
+   sndio,
+   spdlog,
+   systemdMinimal,
+-  sway,
+   udev,
+   upower,
+   versionCheckHook,
+@@ -51,7 +49,6 @@
+   enableManpages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+   evdevSupport ? true,
+   experimentalPatches ? true,
+-  hyprlandSupport ? true,
+   inputSupport ? true,
+   jackSupport ? true,
+   mpdSupport ? true,
+@@ -64,7 +61,6 @@
+   runTests ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+   sndioSupport ? true,
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
+-  swaySupport ? true,
+   traySupport ? true,
+   udevSupport ? true,
+   upowerSupport ? true,
+@@ -128,7 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
+       portaudio
+     ]
+     ++ lib.optional evdevSupport libevdev
+-    ++ lib.optional hyprlandSupport hyprland
+     ++ lib.optional inputSupport libinput
+     ++ lib.optional jackSupport libjack2
+     ++ lib.optional mpdSupport libmpdclient
+@@ -136,7 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional nlSupport libnl
+     ++ lib.optional pulseSupport libpulseaudio
+     ++ lib.optional sndioSupport sndio
+-    ++ lib.optional swaySupport sway
+     ++ lib.optional systemdSupport systemdMinimal
+     ++ lib.optional traySupport libdbusmenu-gtk3
+     ++ lib.optional udevSupport udev

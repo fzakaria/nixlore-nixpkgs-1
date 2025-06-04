@@ -1,19 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare/get-nixos-module-maintainers.nix: init
-Date: Wed, 04 Jun 2025 01:44:15 +0000
-Message-ID: <413097.c2938011749@nixpkgs.nixlore.dev>
-In-Reply-To: <413097@nixpkgs.nixlore.dev>
-References: <413097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boring: init at 0.11.4
+Date: Wed, 04 Jun 2025 01:49:29 +0000
+Message-ID: <413480.c2938031680@nixpkgs.nixlore.dev>
+In-Reply-To: <413480@nixpkgs.nixlore.dev>
+References: <413480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413097#issuecomment-2938011749
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413480#issuecomment-2938031680
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I improved the logic to support non-lambda modules and to handle missing inputs, now the only eval failures are the two invalid `meta.maintainers`.
+Oh, interesting behavior! Even with `versionCheckDontIgnoreEnvironment` or by setting `XDG_CONFIG_HOME` or `BORING_CONFIG`, it still raises an error:
 
-Result after running it on all files in module-list.nix:
+>panic: Home directory not found: $HOME is not defined
 
-https://gist.github.com/pbsds/72c02e03b1632baf2d7aa48a63a42267
+https://github.com/alebeck/boring/blob/b98c1b492cb2ad1cf90449eaaffdbce0d1054a89/internal/paths/paths.go#L11-L14
+https://github.com/alebeck/boring/blob/b98c1b492cb2ad1cf90449eaaffdbce0d1054a89/internal/config/config.go#L35-L53
+
+I don't think this will pass even if we use `versionCheckKeepEnvironment(still in staging)`. So, I agree to use `testers.testVersion` for this package. :+1:
+Thanks for your consideration. 🙏

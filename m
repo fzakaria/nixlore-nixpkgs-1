@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale-auth: restart on-failure and wait for tailscaled
-Date: Wed, 04 Jun 2025 11:21:06 +0000
-Message-ID: <393038.c2939643170@nixpkgs.nixlore.dev>
-In-Reply-To: <393038@nixpkgs.nixlore.dev>
-References: <393038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opentelemetry-collector: validate config
+Date: Wed, 04 Jun 2025 11:21:07 +0000
+Message-ID: <392701.c2939643193@nixpkgs.nixlore.dev>
+In-Reply-To: <392701@nixpkgs.nixlore.dev>
+References: <392701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393038#issuecomment-2939643170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392701#issuecomment-2939643193
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

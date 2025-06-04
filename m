@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mocket: fix darwin sandbox
-Date: Wed, 04 Jun 2025 19:29:07 +0000
-Message-ID: <414011.closed.1749065347@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 19:29:08 +0000
+Message-ID: <414011.reopened.1749065348@nixpkgs.nixlore.dev>
 In-Reply-To: <414011@nixpkgs.nixlore.dev>
 References: <414011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ente-auth: 4.3.5 -> 4.3.6
-Date: Wed, 04 Jun 2025 09:26:18 +0000
-Message-ID: <413174.closed.1749029178@nixpkgs.nixlore.dev>
-In-Reply-To: <413174@nixpkgs.nixlore.dev>
-References: <413174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
+Date: Wed, 04 Jun 2025 09:26:27 +0000
+Message-ID: <413332.c2939288203@nixpkgs.nixlore.dev>
+In-Reply-To: <413332@nixpkgs.nixlore.dev>
+References: <413332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413174
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#issuecomment-2939288203
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@marcusramberg since you merged the last PR, may I ask you to check this one as well? Please backport, since the tool is still not working with 25.05

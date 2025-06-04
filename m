@@ -1,31 +1,17 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sfcgal: switch platforms to unix as it builds on darwin
-Date: Wed, 04 Jun 2025 09:01:27 +0000
-Message-ID: <413849.patch.766e53e84408@nixpkgs.nixlore.dev>
-In-Reply-To: <413849@nixpkgs.nixlore.dev>
-References: <413849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-29
+Date: Wed, 04 Jun 2025 09:01:53 +0000
+Message-ID: <413847.r2895907163@nixpkgs.nixlore.dev>
+In-Reply-To: <413847@nixpkgs.nixlore.dev>
+References: <413847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413849/commits/766e53e84408664b5da0f1320339fb8d3800dd28
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413847#pullrequestreview-2895907163
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sf/sfcgal/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
-index f93082056821..db7a0e806a80 100644
---- a/pkgs/by-name/sf/sfcgal/package.nix
-+++ b/pkgs/by-name/sf/sfcgal/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://sfcgal.gitlab.io/SFCGAL/";
-     changelog = "https://gitlab.com/sfcgal/SFCGAL/-/releases/v${finalAttrs.version}";
-     license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ fqidz ];
-     teams = [ lib.teams.geospatial ];
-   };
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

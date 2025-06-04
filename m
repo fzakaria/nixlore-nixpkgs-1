@@ -1,62 +1,63 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/networking: deprecate networking.extraHosts and show eval warning
+Subject: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.3
 Date: Wed, 04 Jun 2025 14:29:39 +0000
-Message-ID: <413925.patch.8005d4913f13@nixpkgs.nixlore.dev>
-In-Reply-To: <413925@nixpkgs.nixlore.dev>
-References: <413925@nixpkgs.nixlore.dev>
+Message-ID: <413926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925/commits/8005d4913f13de407e233ff343f230d2b2b73fb9
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413926
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set it for removal in 26.05 so people are forced to use it.
+```
+jetbrains: 2025.1 -> 2025.1.3
+    
+jetbrains.clion: 2025.1.1 -> 2025.1.2
+jetbrains.datagrip: 2025.1.2 -> 2025.1.3
+jetbrains.dataspell: 2025.1 -> 2025.1.1
+jetbrains.gateway: 2025.1.1 -> 2025.1.2
+jetbrains.goland: 2025.1.1 -> 2025.1.2
+jetbrains.idea-community: 2025.1.1.1 -> 2025.1.2
+jetbrains.idea-ultimate: 2025.1.1.1 -> 2025.1.2
+jetbrains.phpstorm: 2025.1.1 -> 2025.1.2
+jetbrains.pycharm-community: 2025.1.1 -> 2025.1.2
+jetbrains.pycharm-professional: 2025.1.1 -> 2025.1.2
+jetbrains.ruby-mine: 2025.1.1 -> 2025.1.2
+jetbrains.rust-rover: 2025.1.2 -> 2025.1.3
+jetbrains.webstorm: 2025.1.1 -> 2025.1.2
+```
+## Things done
 
-Usage and occurances in tests on Nixpkgs can be migrated in seperate PRs.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 3 +++
- nixos/modules/config/networking.nix               | 9 +++++++++
- 2 files changed, 12 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index fa08bb988f7e..724119b801fa 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -46,5 +46,8 @@
- 
- - `services.dnscrypt-proxy2` gains a `package` option to specify dnscrypt-proxy package to use.
- 
-+- [](#opt-networking.extraHosts) has been deprecated in favor of [](#opt-networking.hosts) and is set to be removed in 26.05 release.
-+  This allows easier mapping of IP addresses to hostnames.
-+
- - `amdgpu` kernel driver overdrive mode can now be enabled by setting [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable) and customized through [hardware.amdgpu.overdrive.ppfeaturemask](#opt-hardware.amdgpu.overdrive.ppfeaturemask).
-   This allows for fine-grained control over the GPU's performance and maybe required by overclocking softwares like Corectrl and Lact. These new options replace old options such as {option}`programs.corectrl.gpuOverclock.enable` and {option}`programs.tuxclocker.enableAMD`.
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index 7c2b42aeffae..5efcd4a00bb4 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -53,11 +53,20 @@ in
- 
-     networking.extraHosts = lib.mkOption {
-       type = lib.types.lines;
-+      # TODO: Remove this 26.05 to force people to migrate to networking.hosts
-+      apply =
-+        v:
-+        lib.warnIf (v != "")
-+          "networking.extraHosts has been deprecated in favor of networking.hosts and is set to be removed in 26.05"
-+          v;
-       default = "";
-       example = "192.168.0.1 lanlocalhost";
-       description = ''
-         Additional verbatim entries to be appended to {file}`/etc/hosts`.
-         For adding hosts from derivation results, use {option}`networking.hostFiles` instead.
-+        ::: {.note}
-+        This option has been deprecated in favor of {option}`networking.hosts`.
-+        :::
-       '';
-     };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413926
+base-commit: 917dfafa27e48f77fb4e69211aef63a935e0eaba

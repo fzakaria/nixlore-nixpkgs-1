@@ -1,17 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
-Date: Wed, 04 Jun 2025 15:09:21 +0000
-Message-ID: <413925.c2940406270@nixpkgs.nixlore.dev>
-In-Reply-To: <413925@nixpkgs.nixlore.dev>
-References: <413925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] countryfetch: 0.1.9 -> 0.2.0
+Date: Wed, 04 Jun 2025 15:09:58 +0000
+Message-ID: <413941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#issuecomment-2940406270
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd recommend adding an evaluation warning if the option is set, unless too many modules configure it in-tree.
+Bot-based backport to `release-25.05`, triggered by a label in #413914.
 
-This was my first reaction, as well.. I don't know how a user would migrate away from it until they receive notice. But, if the idea is to just add a description notice for in tree development while we wait for in tree migration, that is fine. However, a warning would also drive migration quicker :P
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413941
+base-commit: 72ad518298e2c2e53051f351f7819ad9d92c60a4

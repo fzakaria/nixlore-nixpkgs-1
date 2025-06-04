@@ -1,186 +1,51 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gg-jj: gtk error dispatching to wayland display
-Date: Wed, 04 Jun 2025 15:00:20 +0000
-Message-ID: <413937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jujutsu: 0.29.0 -> 0.30.0
+Date: Wed, 04 Jun 2025 15:00:51 +0000
+Message-ID: <413938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413938
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://github.com/jj-vcs/jj/releases/tag/v0.30.0
+Diff: https://github.com/jj-vcs/jj/compare/v0.29.0...v0.30.0
 
-- Unstable (25.11)
+Changelog mentioned that several dependencies should be removed
 
-### Describe the bug
+## Things done
 
-When I run it, the window shows up for a split second and disappears immediately.
-
-### Steps to reproduce
-
-- `rm -rf ~/.config/gtk-{3,4}.0`
-- `rm ~/.gtkrc-2.0`
-- At this point, no files in `GTK_RC_FILES` or `GTK2_RC_FILES` exist anymore
-- `cd $(mktemp -d)
-- `jj git init`
-- Verify that `jj` isn't broken: `jj log`
-- `nix run nixpkgs#gg-jj` where `nixpkgs` is set through `nixpkgs.flake.setFlakeRegistry = true;`
-
-### Expected behaviour
-
-`gg` should open and show a log with the root commit and one empty commit on top of it
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/0e34908e-5fb7-4043-ba2e-1553a2b32d42)
-
-### Relevant log output
-```console
-Gdk-Message: 16:44:53.379: Error 71 (Protocol error) dispatching to Wayland display.
-```
-### Additional context
-
-This is huge because KDE Plasma adds a lot of seperate directories to a couple of envvars.
-
-Output of `env` before I ran `nix run`
-```
-SHELL=/run/current-system/sw/bin/bash
-SESSION_MANAGER=local/boomer:@/tmp/.ICE-unix/2302,unix/boomer:/tmp/.ICE-unix/2302
-WINDOWID=94040386831088
-__ETC_PROFILE_DONE=1
-__HM_SESS_VARS_SOURCED=1
-COLORTERM=truecolor
-SANE_CONFIG_DIR=/etc/sane-config
-XDG_CONFIG_DIRS=/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/etc/xdg:/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/etc/xdg:/home/tomvd/.config/kdedefaults:/nix/store/ds0sn43bjlg65036i13z2k4bb1cvc4p4-plasma-workspace-6.3.5/etc/xdg:/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/etc/xdg:/nix/store/mp2qhfjrpkw3qsrbbgcam6cd9kysab5s-baloo-6.14.0/etc/xdg:/home/tomvd/.config/kdedefaults:/etc/xdg:/home/tomvd/.local/share/flatpak/exports/etc/xdg:/var/lib/flatpak/exports/etc/xdg:/home/tomvd/.nix-profile/etc/xdg:/nix/profile/etc/xdg:/home/tomvd/.local/state/nix/profile/etc/xdg:/etc/profiles/per-user/tomvd/etc/xdg:/nix/var/nix/profiles/default/etc/xdg:/run/current-system/sw/etc/xdg
-ZELLIJ_SESSION_NAME=vitreous-xylophone
-KGLOBALACCELD_PLATFORM=org.kde.kwin
-XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session1
-HISTCONTROL=
-XDG_MENU_PREFIX=plasma-
-ICEAUTHORITY=/run/user/1000/iceauth_tnQObd
-SSH_AUTH_SOCK=/run/user/1000/gnupg/S.gpg-agent.ssh
-XCURSOR_PATH=~/.local/share/icons:~/.icons:/nix/store/ds0sn43bjlg65036i13z2k4bb1cvc4p4-plasma-workspace-6.3.5/share/icons:/home/tomvd/.nix-profile/share/icons:/home/tomvd/.icons:/home/tomvd/.local/share/icons:/home/tomvd/.local/share/flatpak/exports/share/icons:/home/tomvd/.local/share/flatpak/exports/share/pixmaps:/var/lib/flatpak/exports/share/icons:/var/lib/flatpak/exports/share/pixmaps:/home/tomvd/.nix-profile/share/icons:/home/tomvd/.nix-profile/share/pixmaps:/nix/profile/share/icons:/nix/profile/share/pixmaps:/home/tomvd/.local/state/nix/profile/share/icons:/home/tomvd/.local/state/nix/profile/share/pixmaps:/etc/profiles/per-user/tomvd/share/icons:/etc/profiles/per-user/tomvd/share/pixmaps:/nix/var/nix/profiles/default/share/icons:/nix/var/nix/profiles/default/share/pixmaps:/run/current-system/sw/share/icons:/run/current-system/sw/share/pixmaps:/usr/share/icons:/usr/share/pixmaps:/usr/X11R6/lib/X11/icons
-MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
-LOCALE_ARCHIVE_2_27=/nix/store/4blrfy4r48iv9838amm77qqizc8shd9p-glibc-locales-2.40-66/lib/locale/locale-archive
-DESKTOP_SESSION=plasma
-GDK_PIXBUF_MODULE_FILE=/nix/store/gn75fpbvqjdlz9dpvm3nischzmfkj5n8-gdk-pixbuf-loaders.cache
-GTK_RC_FILES=/etc/gtk/gtkrc:/home/tomvd/.gtkrc:/home/tomvd/.config/gtkrc
-NO_AT_BRIDGE=1
-XCURSOR_SIZE=24
-GPG_TTY=/dev/pts/2
-EDITOR=nvim
-XDG_SEAT=seat0
-PWD=/home/tomvd/puntbestanden
-NIX_PROFILES=/run/current-system/sw /nix/var/nix/profiles/default /etc/profiles/per-user/tomvd /home/tomvd/.local/state/nix/profile /nix/profile /home/tomvd/.nix-profile /var/lib/flatpak/exports /home/tomvd/.local/share/flatpak/exports
-XDG_SESSION_DESKTOP=KDE
-LOGNAME=tomvd
-ZELLIJ_PANE_ID=1
-XDG_SESSION_TYPE=wayland
-CUPS_DATADIR=/nix/store/g391qldzcyb9zalymf9yq3zsbb3yyb0d-cups-progs/share/cups
-NIX_PATH=nixpkgs=flake:nixpkgs
-SYSTEMD_EXEC_PID=2206
-NIXPKGS_CONFIG=/etc/nix/nixpkgs-config.nix
-XAUTHORITY=/run/user/1000/xauth_hrolRo
-XKB_DEFAULT_MODEL=pc104
-GTK2_RC_FILES=/etc/gtk-2.0/gtkrc:/home/tomvd/.gtkrc-2.0:/home/tomvd/.config/gtkrc-2.0
-NIXPKGS_QT6_QML_IMPORT_PATH=/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/qml:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/qml:/nix/store/06fz73h72472lxz6y7rr6zirz5qzyylv-plasma-activities-6.3.5/lib/qt-6/qml:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/qml:/nix/store/91br1gzq3gp2dncg9v78d3134jwgmfk1-ksvg-6.14.0/lib/qt-6/qml:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/lib/qt-6/qml:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/lib/qt-6/qml:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/lib/qt-6/qml:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/lib/qt-6/qml:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/qml:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/qml:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/lib/qt-6/qml:/nix/store/hzncaavrs4ir1k8afkbm81mq14v4jkb1-qt5compat-6.9.0/lib/qt-6/qml:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/lib/qt-6/qml:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/qml:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/qml:/nix/store/xwdixsvfxi2dk735i58chjjfici83bjc-kguiaddons-6.14.0/lib/qt-6/qml:/nix/store/2gm0wvdrv29459sm1mrwr9pqxgnw6i7x-kitemmodels-6.14.0/lib/qt-6/qml:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/qml:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/lib/qt-6/qml:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/lib/qt-6/qml:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/qml:/nix/store/b9j163nbsxbbx6jffj3yzfiw1vmadnxb-qtvirtualkeyboard-6.9.0/lib/qt-6/qml:/nix/store/yf7n36xxq29nfwj6da49ajvnf5f27l2h-qtsensors-6.9.0/lib/qt-6/qml:/nix/store/bsfl64csiqv8sqs0g6pq482n8pa8z4rq-qtquick3d-6.9.0/lib/qt-6/qml:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/qml:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/qml:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/qml:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/qml:/nix/store/06fz73h72472lxz6y7rr6zirz5qzyylv-plasma-activities-6.3.5/lib/qt-6/qml:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/qml:/nix/store/91br1gzq3gp2dncg9v78d3134jwgmfk1-ksvg-6.14.0/lib/qt-6/qml:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/lib/qt-6/qml:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/lib/qt-6/qml:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/lib/qt-6/qml:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/lib/qt-6/qml:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/qml:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/qml:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/lib/qt-6/qml:/nix/store/hzncaavrs4ir1k8afkbm81mq14v4jkb1-qt5compat-6.9.0/lib/qt-6/qml:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/lib/qt-6/qml:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/qml:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/qml:/nix/store/xwdixsvfxi2dk735i58chjjfici83bjc-kguiaddons-6.14.0/lib/qt-6/qml:/nix/store/2gm0wvdrv29459sm1mrwr9pqxgnw6i7x-kitemmodels-6.14.0/lib/qt-6/qml:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/qml:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/lib/qt-6/qml:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/lib/qt-6/qml:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/qml:/nix/store/b9j163nbsxbbx6jffj3yzfiw1vmadnxb-qtvirtualkeyboard-6.9.0/lib/qt-6/qml:/nix/store/yf7n36xxq29nfwj6da49ajvnf5f27l2h-qtsensors-6.9.0/lib/qt-6/qml:/nix/store/bsfl64csiqv8sqs0g6pq482n8pa8z4rq-qtquick3d-6.9.0/lib/qt-6/qml:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/qml:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/qml:/nix/store/ds0sn43bjlg65036i13z2k4bb1cvc4p4-plasma-workspace-6.3.5/lib/qt-6/qml:/nix/store/c3nk8462h7jspqkgn4nhfrmnnd1lswa6-prison-6.14.0/lib/qt-6/qml:/nix/store/fdz5lrkvv8wkcn54c7wkv2z27v72smw4-plasma5support-6.3.5/lib/qt-6/qml:/nix/store/124d5fx7cdhxr05hwa5p32sgyk44nl2j-networkmanager-qt-6.14.0/lib/qt-6/qml:/nix/store/pbwg8p5qailriaci6ds8c3kwr4f80qpk-plasma-nano-6.3.5/lib/qt-6/qml:/nix/store/0qn8k0xapafma2jwqwyskdcazz4wvhbp-milou-6.3.5/lib/qt-6/qml:/nix/store/dv6rvw33vrafccq67d53x3arcbn6cpbi-libksysguard-6.3.5/lib/qt-6/qml:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/qml:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/lib/qt-6/qml:/nix/store/j9i16rwm9a9sls7bwygmqmaj7yva1gw9-kuserfeedback-6.14.0/lib/qt-6/qml:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/qml:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/qml:/nix/store/91br1gzq3gp2dncg9v78d3134jwgmfk1-ksvg-6.14.0/lib/qt-6/qml:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/lib/qt-6/qml:/nix/store/2gm0wvdrv29459sm1mrwr9pqxgnw6i7x-kitemmodels-6.14.0/lib/qt-6/qml:/nix/store/vi969533zi7nygzsal6phki1031as59l-kirigami-addons-1.8.1/lib/qt-6/qml:/nix/store/r5ykiq78inx7rxzqsnfia9yv67kk7c58-syntax-highlighting-6.14.0/lib/qt-6/qml:/nix/store/06fz73h72472lxz6y7rr6zirz5qzyylv-plasma-activities-6.3.5/lib/qt-6/qml:/nix/store/wgibyjpqniv1wdqx5z2qmwy7bgn3qi3j-kholidays-6.14.0/lib/qt-6/qml:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/lib/qt-6/qml:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/lib/qt-6/qml:/nix/store/mp2qhfjrpkw3qsrbbgcam6cd9kysab5s-baloo-6.14.0/lib/qt-6/qml:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/lib/qt-6/qml:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/qml:/nix/store/az1gx3bjhrixhpxvalwq0r4lfflg5yzd-qqc2-breeze-style-6.3.5/lib/qt-6/qml:/nix/store/s2pj0954lh3xsp6j9mi2w9vs2szl9wmz-kquickcharts-6.14.0/lib/qt-6/qml:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/qml:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/qml:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/lib/qt-6/qml:/nix/store/hzncaavrs4ir1k8afkbm81mq14v4jkb1-qt5compat-6.9.0/lib/qt-6/qml:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/qml:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/lib/qt-6/qml:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/qml:/nix/store/xwdixsvfxi2dk735i58chjjfici83bjc-kguiaddons-6.14.0/lib/qt-6/qml:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/lib/qt-6/qml:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/qml:/nix/store/qwyk5xlh8pq30mhsw94sfjznl0ynj151-qtpositioning-6.9.0/lib/qt-6/qml:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/qml:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/qml
-HOME=/home/tomvd
-SSH_ASKPASS=
-LANG=en_US.UTF-8
-LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=01;31:*.rar=01;31:*.rpm=01;31:*.rz=01;31:*.sar=01;31:*.swm=01;31:*.t7z=01;31:*.tar=01;31:*.taz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tgz=01;31:*.tlz=01;31:*.txz=01;31:*.tz=01;31:*.tzo=01;31:*.tzst=01;31:*.udeb=01;31:*.war=01;31:*.whl=01;31:*.wim=01;31:*.xz=01;31:*.z=01;31:*.zip=01;31:*.zoo=01;31:*.zst=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.jxl=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
-XDG_CURRENT_DESKTOP=KDE
-NH_FLAKE=/home/tomvd/puntbestanden/
-MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/plasma-kwin_wayland.service/memory.pressure
-WAYLAND_DISPLAY=wayland-0
-GIO_EXTRA_MODULES=/nix/store/0rq9g4rvssd2ldp9x854h49fn0gb2l43-dconf-0.40.0-lib/lib/gio/modules
-XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
-INVOCATION_ID=932654f47c314fe887fc23d1cbd6efb0
-MANAGERPID=1945
-GTK_A11Y=none
-MOZ_DISABLE_RDD_SANDBOX=1
-KDE_SESSION_UID=1000
-NIX_USER_PROFILE_DIR=/nix/var/nix/profiles/per-user/tomvd
-ALACRITTY_SOCKET=/run/user/1000/Alacritty-wayland-0-5112.sock
-INFOPATH=/home/tomvd/.local/share/flatpak/exports/info:/home/tomvd/.local/share/flatpak/exports/share/info:/var/lib/flatpak/exports/info:/var/lib/flatpak/exports/share/info:/home/tomvd/.nix-profile/info:/home/tomvd/.nix-profile/share/info:/nix/profile/info:/nix/profile/share/info:/home/tomvd/.local/state/nix/profile/info:/home/tomvd/.local/state/nix/profile/share/info:/etc/profiles/per-user/tomvd/info:/etc/profiles/per-user/tomvd/share/info:/nix/var/nix/profiles/default/info:/nix/var/nix/profiles/default/share/info:/run/current-system/sw/info:/run/current-system/sw/share/info
-XKB_DEFAULT_LAYOUT=us
-XDG_SESSION_CLASS=user
-TERM=alacritty
-GTK_PATH=/home/tomvd/.local/share/flatpak/exports/lib/gtk-2.0:/home/tomvd/.local/share/flatpak/exports/lib/gtk-3.0:/home/tomvd/.local/share/flatpak/exports/lib/gtk-4.0:/var/lib/flatpak/exports/lib/gtk-2.0:/var/lib/flatpak/exports/lib/gtk-3.0:/var/lib/flatpak/exports/lib/gtk-4.0:/home/tomvd/.nix-profile/lib/gtk-2.0:/home/tomvd/.nix-profile/lib/gtk-3.0:/home/tomvd/.nix-profile/lib/gtk-4.0:/nix/profile/lib/gtk-2.0:/nix/profile/lib/gtk-3.0:/nix/profile/lib/gtk-4.0:/home/tomvd/.local/state/nix/profile/lib/gtk-2.0:/home/tomvd/.local/state/nix/profile/lib/gtk-3.0:/home/tomvd/.local/state/nix/profile/lib/gtk-4.0:/etc/profiles/per-user/tomvd/lib/gtk-2.0:/etc/profiles/per-user/tomvd/lib/gtk-3.0:/etc/profiles/per-user/tomvd/lib/gtk-4.0:/nix/var/nix/profiles/default/lib/gtk-2.0:/nix/var/nix/profiles/default/lib/gtk-3.0:/nix/var/nix/profiles/default/lib/gtk-4.0:/run/current-system/sw/lib/gtk-2.0:/run/current-system/sw/lib/gtk-3.0:/run/current-system/sw/lib/gtk-4.0
-USER=tomvd
-TZDIR=/etc/zoneinfo
-QT_WAYLAND_RECONNECT=1
-KDE_SESSION_VERSION=6
-PAM_KWALLET5_LOGIN=/run/user/1000/kwallet5.socket
-DISPLAY=:0
-SHLVL=2
-MOZ_ENABLE_WAYLAND=1
-PAGER=less
-QTWEBKIT_PLUGIN_PATH=/home/tomvd/.local/share/flatpak/exports/lib/mozilla/plugins/:/var/lib/flatpak/exports/lib/mozilla/plugins/:/home/tomvd/.nix-profile/lib/mozilla/plugins/:/nix/profile/lib/mozilla/plugins/:/home/tomvd/.local/state/nix/profile/lib/mozilla/plugins/:/etc/profiles/per-user/tomvd/lib/mozilla/plugins/:/nix/var/nix/profiles/default/lib/mozilla/plugins/:/run/current-system/sw/lib/mozilla/plugins/
-__NIXOS_SET_ENVIRONMENT_DONE=1
-XDG_VTNR=2
-XDG_SESSION_ID=2
-LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive
-ATUIN_SESSION=01973b66e4247493b9e5a617f0b5264d
-LESSKEYIN_SYSTEM=/nix/store/qlbfg75i4wz6sb2ipzh4n1k0p8gp4wjp-lessconfig
-QML2_IMPORT_PATH=/home/tomvd/.local/share/flatpak/exports/lib/qt-5.15.16/qml:/home/tomvd/.local/share/flatpak/exports/lib/qt-6/qml:/var/lib/flatpak/exports/lib/qt-5.15.16/qml:/var/lib/flatpak/exports/lib/qt-6/qml:/home/tomvd/.nix-profile/lib/qt-5.15.16/qml:/home/tomvd/.nix-profile/lib/qt-6/qml:/nix/profile/lib/qt-5.15.16/qml:/nix/profile/lib/qt-6/qml:/home/tomvd/.local/state/nix/profile/lib/qt-5.15.16/qml:/home/tomvd/.local/state/nix/profile/lib/qt-6/qml:/etc/profiles/per-user/tomvd/lib/qt-5.15.16/qml:/etc/profiles/per-user/tomvd/lib/qt-6/qml:/nix/var/nix/profiles/default/lib/qt-5.15.16/qml:/nix/var/nix/profiles/default/lib/qt-6/qml:/run/current-system/sw/lib/qt-5.15.16/qml:/run/current-system/sw/lib/qt-6/qml
-TERMINFO_DIRS=/home/tomvd/.local/share/flatpak/exports/share/terminfo:/var/lib/flatpak/exports/share/terminfo:/home/tomvd/.nix-profile/share/terminfo:/nix/profile/share/terminfo:/home/tomvd/.local/state/nix/profile/share/terminfo:/etc/profiles/per-user/tomvd/share/terminfo:/nix/var/nix/profiles/default/share/terminfo:/run/current-system/sw/share/terminfo
-LD_LIBRARY_PATH=/etc/sane-libs
-ATUIN_HISTORY_ID=01973b68a73e70738ac85da293cf88fb
-XDG_RUNTIME_DIR=/run/user/1000
-NIX_XDG_DESKTOP_PORTAL_DIR=/run/current-system/sw/share/xdg-desktop-portal/portals
-LC_TIME=C
-QT_AUTO_SCREEN_SCALE_FACTOR=0
-JOURNAL_STREAM=9:261183
-XCURSOR_THEME=Breeze
-XDG_DATA_DIRS=/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/share:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/share:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/share:/nix/store/j2ws83hav1ibvg04dcv90lyfdq5lbnch-kparts-6.14.0/share:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/share:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/share:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/share:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/share:/nix/store/nfrmc78smcbq0fs4dksghc0qwqylmvap-kdecoration-6.3.5/share:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/share:/nix/store/1v5qxp761v7gfs8as4j56sy0xyi0f9yf-oxygen-icons-6.1.0/share:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/share:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/share:/nix/store/mahya8hmzy5db9h872i2hgp7wb79anaa-kxmlgui-6.14.0/share:/nix/store/6i0qn21vy02r667dmbmys1f2lpa0aidd-ktextwidgets-6.14.0/share:/nix/store/b2bj5awlqb3ipqgm8ssnwy7via60k81l-kglobalaccel-6.14.0/share:/nix/store/5a2rsfzyg31hbmd1385fcp3dvhvkb3wg-kpackage-6.14.0/share:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/share:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/share:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/share:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/share:/nix/store/6knykalvgs384d9jicj1aggclq8m720d-solid-6.14.0/share:/nix/store/v111vjf8nnxlivm0mk0xmm06bg2kfy4x-kwallet-6.14.1/share:/nix/store/9z7wv6k9i38k83xpbgqcapaxhdkbaqhz-libgpg-error-1.51/share:/nix/store/n9qwm566za6c15crzcz66yxvphphcavn-kservice-6.14.0/share:/nix/store/9b0jfyy36abgcrfnqcnirbvbi40jd1wl-kjobwidgets-6.14.0/share:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/share:/nix/store/wlrcbicnjbvk968qijlls0bgc0lly0qk-kitemviews-6.14.0/share:/nix/store/bc013r7c3nn92fnhwykmza4blk10z7yy-kdoctools-6.14.0/share:/nix/store/cza6h6wgnlmm1wxqisqixwjwa6wvqs4g-kdbusaddons-6.14.0/share:/nix/store/1wkvqfq328mdap0hqcssxc5ixnp7wr5j-kcompletion-6.14.0/share:/nix/store/2gjvd3spgg7anq311f74icmz60a5llg8-kbookmarks-6.14.0/share:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/share:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/share:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/share:/nix/store/859bhzh2crv1w1ppgawj507qmrawijjg-karchive-6.14.0/share:/nix/store/wyjgkavzidsxa2v1klwald80120s2z10-breeze-icons-6.14.0/share:/nix/store/l9cd69f5slv0l2qiky4dnp6vbxl3vdq9-kconfigwidgets-6.14.0/share:/nix/store/gvbaskyhp4ynhl0n6gf13m06m2291i7r-kwidgetsaddons-6.14.0/share:/nix/store/2dl10i43k0x7gl0bcxc43f6b0534kmwn-kcodecs-6.14.0/share:/nix/store/b947hz9mdspxhvk6pbdwlymzdcp292z0-kcolorscheme-6.14.0/share:/nix/store/gdxhlqg9ivwhm4c9dgvhcs9w88fz5yhj-appstream-qt-1.0.4/share:/nix/store/lwmv9vlbhmnj4bvd7y7bwxnhfbwbwzi6-pipewire-1.4.2/share:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/share:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/share:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/share:/nix/store/flkqcm9hl1s6b4c8dvmgk16rn1la9fac-hunspell-1.7.2/share:/nix/store/1dca15318grmmab0jybganadpixapvxf-cups-2.4.11/share:/nix/store/dfrcqkg433x11sx4r27qy8pv0dcq9x2g-cups-2.4.11-lib/share:/nix/store/ldn53xpxivf489d7z673c95fkihs5l8r-fontconfig-2.16.0-lib/share:/nix/store/5c38fjjwfnlfjiiq62qyrr545q0n60ki-util-linux-2.41-lib/share:/nix/store/if9z6wmzmb07j63c02mvfkhn1mw1w5p4-systemd-257.5/share:/nix/store/bkpj51fz88rbyjd60i6lrp0xdax1b24g-glib-2.84.1/share:/nix/store/sdqvwr8gc74ms9cgf56yvy409xvl8hsf-gettext-0.22.5/share:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/share:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/share:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/share:/nix/store/j2ws83hav1ibvg04dcv90lyfdq5lbnch-kparts-6.14.0/share:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/share:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/share:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/share:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/share:/nix/store/nfrmc78smcbq0fs4dksghc0qwqylmvap-kdecoration-6.3.5/share:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/share:/nix/store/1v5qxp761v7gfs8as4j56sy0xyi0f9yf-oxygen-icons-6.1.0/share:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/share:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/share:/nix/store/mahya8hmzy5db9h872i2hgp7wb79anaa-kxmlgui-6.14.0/share:/nix/store/6i0qn21vy02r667dmbmys1f2lpa0aidd-ktextwidgets-6.14.0/share:/nix/store/b2bj5awlqb3ipqgm8ssnwy7via60k81l-kglobalaccel-6.14.0/share:/nix/store/5a2rsfzyg31hbmd1385fcp3dvhvkb3wg-kpackage-6.14.0/share:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/share:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/share:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/share:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/share:/nix/store/6knykalvgs384d9jicj1aggclq8m720d-solid-6.14.0/share:/nix/store/v111vjf8nnxlivm0mk0xmm06bg2kfy4x-kwallet-6.14.1/share:/nix/store/9z7wv6k9i38k83xpbgqcapaxhdkbaqhz-libgpg-error-1.51/share:/nix/store/n9qwm566za6c15crzcz66yxvphphcavn-kservice-6.14.0/share:/nix/store/9b0jfyy36abgcrfnqcnirbvbi40jd1wl-kjobwidgets-6.14.0/share:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/share:/nix/store/wlrcbicnjbvk968qijlls0bgc0lly0qk-kitemviews-6.14.0/share:/nix/store/bc013r7c3nn92fnhwykmza4blk10z7yy-kdoctools-6.14.0/share:/nix/store/cza6h6wgnlmm1wxqisqixwjwa6wvqs4g-kdbusaddons-6.14.0/share:/nix/store/1wkvqfq328mdap0hqcssxc5ixnp7wr5j-kcompletion-6.14.0/share:/nix/store/2gjvd3spgg7anq311f74icmz60a5llg8-kbookmarks-6.14.0/share:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/share:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/share:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/share:/nix/store/859bhzh2crv1w1ppgawj507qmrawijjg-karchive-6.14.0/share:/nix/store/wyjgkavzidsxa2v1klwald80120s2z10-breeze-icons-6.14.0/share:/nix/store/l9cd69f5slv0l2qiky4dnp6vbxl3vdq9-kconfigwidgets-6.14.0/share:/nix/store/gvbaskyhp4ynhl0n6gf13m06m2291i7r-kwidgetsaddons-6.14.0/share:/nix/store/2dl10i43k0x7gl0bcxc43f6b0534kmwn-kcodecs-6.14.0/share:/nix/store/b947hz9mdspxhvk6pbdwlymzdcp292z0-kcolorscheme-6.14.0/share:/nix/store/gdxhlqg9ivwhm4c9dgvhcs9w88fz5yhj-appstream-qt-1.0.4/share:/nix/store/lwmv9vlbhmnj4bvd7y7bwxnhfbwbwzi6-pipewire-1.4.2/share:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/share:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/share:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/share:/nix/store/flkqcm9hl1s6b4c8dvmgk16rn1la9fac-hunspell-1.7.2/share:/nix/store/1dca15318grmmab0jybganadpixapvxf-cups-2.4.11/share:/nix/store/dfrcqkg433x11sx4r27qy8pv0dcq9x2g-cups-2.4.11-lib/share:/nix/store/ldn53xpxivf489d7z673c95fkihs5l8r-fontconfig-2.16.0-lib/share:/nix/store/5c38fjjwfnlfjiiq62qyrr545q0n60ki-util-linux-2.41-lib/share:/nix/store/if9z6wmzmb07j63c02mvfkhn1mw1w5p4-systemd-257.5/share:/nix/store/bkpj51fz88rbyjd60i6lrp0xdax1b24g-glib-2.84.1/share:/nix/store/sdqvwr8gc74ms9cgf56yvy409xvl8hsf-gettext-0.22.5/share:/nix/store/ds0sn43bjlg65036i13z2k4bb1cvc4p4-plasma-workspace-6.3.5/share:/nix/store/fdz5lrkvv8wkcn54c7wkv2z27v72smw4-plasma5support-6.3.5/share:/nix/store/4jwa8pq2vi8cbng30rvcjj4ry6xvpghn-networkmanager-1.52.0/share:/nix/store/yba197xwc8vvxv9wmcrs9bngmmgp5njb-gnutls-3.8.9/share:/nix/store/pbwg8p5qailriaci6ds8c3kwr4f80qpk-plasma-nano-6.3.5/share:/nix/store/0qn8k0xapafma2jwqwyskdcazz4wvhbp-milou-6.3.5/share:/nix/store/dv6rvw33vrafccq67d53x3arcbn6cpbi-libksysguard-6.3.5/share:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/share:/nix/store/1vzyn3fxhvl3qy47h1cj3w2lfhhadlkz-kpipewire-6.3.5/share:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/share:/nix/store/nfrmc78smcbq0fs4dksghc0qwqylmvap-kdecoration-6.3.5/share:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/share:/nix/store/1v5qxp761v7gfs8as4j56sy0xyi0f9yf-oxygen-icons-6.1.0/share:/nix/store/j9i16rwm9a9sls7bwygmqmaj7yva1gw9-kuserfeedback-6.14.0/share:/nix/store/hzpw9qv0lbhgivv6hw3dmq94np2j93rb-kunitconversion-6.14.0/share:/nix/store/hsqbdsjvscbm6z4d6fra0cqbpqp6slk0-ktexteditor-6.14.0/share:/nix/store/5h0862jk17v6r88cbcq445cfhbxvkbr7-kstatusnotifieritem-6.14.0/share:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/share:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/share:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/share:/nix/store/j2ws83hav1ibvg04dcv90lyfdq5lbnch-kparts-6.14.0/share:/nix/store/3dkzr3955cv2hp8if2af4vcmg6b37cm2-knotifyconfig-6.14.0/share:/nix/store/37rdc7qilxa0v9yrqb8sfajn9pa9zpik-knewstuff-6.14.0/share:/nix/store/5a2rsfzyg31hbmd1385fcp3dvhvkb3wg-kpackage-6.14.0/share:/nix/store/vi969533zi7nygzsal6phki1031as59l-kirigami-addons-1.8.1/share:/nix/store/b0clliq55jyr73wpbisf6mwj3qsnfx5g-kio-extras-25.04.1/share:/nix/store/r5ykiq78inx7rxzqsnfia9yv67kk7c58-syntax-highlighting-6.14.0/share:/nix/store/l1xbf9546m9y6pp69cxwvcgviv4vmsyf-phonon-4.12.0/share:/nix/store/3idc94gxh2akv8ns85yga28k5z4afgqb-kdnssd-6.14.0/share:/nix/store/wgibyjpqniv1wdqx5z2qmwy7bgn3qi3j-kholidays-6.14.0/share:/nix/store/wvzgiih5mya4mv7dlncnmfwvxg5k1qpg-kdesu-6.14.0/share:/nix/store/9kghb9vkcw6i9mza7dl9bk8m7bdldpsj-kpty-6.14.0/share:/nix/store/jscv9iw0ha7hib22cyyss46pz7w06ckr-kdeclarative-6.14.0/share:/nix/store/mlh4g40g3pyl47l12qcr0z05x5j1w0yh-kcmutils-6.14.0/share:/nix/store/6h2x39wkhgc3b939bywa2sw9fhyk8ygl-kactivitymanagerd-6.3.5/share:/nix/store/mahya8hmzy5db9h872i2hgp7wb79anaa-kxmlgui-6.14.0/share:/nix/store/6i0qn21vy02r667dmbmys1f2lpa0aidd-ktextwidgets-6.14.0/share:/nix/store/b2bj5awlqb3ipqgm8ssnwy7via60k81l-kglobalaccel-6.14.0/share:/nix/store/l9cd69f5slv0l2qiky4dnp6vbxl3vdq9-kconfigwidgets-6.14.0/share:/nix/store/mp2qhfjrpkw3qsrbbgcam6cd9kysab5s-baloo-6.14.0/share:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/share:/nix/store/6knykalvgs384d9jicj1aggclq8m720d-solid-6.14.0/share:/nix/store/v111vjf8nnxlivm0mk0xmm06bg2kfy4x-kwallet-6.14.1/share:/nix/store/9z7wv6k9i38k83xpbgqcapaxhdkbaqhz-libgpg-error-1.51/share:/nix/store/n9qwm566za6c15crzcz66yxvphphcavn-kservice-6.14.0/share:/nix/store/9b0jfyy36abgcrfnqcnirbvbi40jd1wl-kjobwidgets-6.14.0/share:/nix/store/n0xzn5gdki9kfk0dv3qzi4329sy4qhkq-knotifications-6.14.0/share:/nix/store/wlrcbicnjbvk968qijlls0bgc0lly0qk-kitemviews-6.14.0/share:/nix/store/bc013r7c3nn92fnhwykmza4blk10z7yy-kdoctools-6.14.0/share:/nix/store/1wkvqfq328mdap0hqcssxc5ixnp7wr5j-kcompletion-6.14.0/share:/nix/store/2gjvd3spgg7anq311f74icmz60a5llg8-kbookmarks-6.14.0/share:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/share:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/share:/nix/store/841v4a5h4g4ixdgdbvw3zx0fk6a2idqk-kfilemetadata-6.14.0/share:/nix/store/6nkqdqzpa75514lhglgnjs5k4dklw4sb-libidn2-2.3.8/share:/nix/store/pa60s415p92gnhv5ffz1bmfgzzfvhvd8-xz-5.8.1/share:/nix/store/cza6h6wgnlmm1wxqisqixwjwa6wvqs4g-kdbusaddons-6.14.0/share:/nix/store/gdxhlqg9ivwhm4c9dgvhcs9w88fz5yhj-appstream-qt-1.0.4/share:/nix/store/lwmv9vlbhmnj4bvd7y7bwxnhfbwbwzi6-pipewire-1.4.2/share:/nix/store/sg39iagj1a0zddxpnw8pbf84lf6prs53-libqalculate-5.5.2/share:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/share:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/share:/nix/store/vjly73sc1lpq1jjci1icqrxvqmr068ld-kirigami-6.14.1/share:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/share:/nix/store/gvbaskyhp4ynhl0n6gf13m06m2291i7r-kwidgetsaddons-6.14.0/share:/nix/store/859bhzh2crv1w1ppgawj507qmrawijjg-karchive-6.14.0/share:/nix/store/wyjgkavzidsxa2v1klwald80120s2z10-breeze-icons-6.14.0/share:/nix/store/41by3fphqzww1z6c1cwn2hcg0qiqvwwl-kcoreaddons-6.14.0/share:/nix/store/b947hz9mdspxhvk6pbdwlymzdcp292z0-kcolorscheme-6.14.0/share:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/share:/nix/store/n4d8v6z266bls0dvgwij0d9lx8p5mi4p-kconfig-6.14.0/share:/nix/store/2dl10i43k0x7gl0bcxc43f6b0534kmwn-kcodecs-6.14.0/share:/nix/store/1dca15318grmmab0jybganadpixapvxf-cups-2.4.11/share:/nix/store/dfrcqkg433x11sx4r27qy8pv0dcq9x2g-cups-2.4.11-lib/share:/nix/store/ldn53xpxivf489d7z673c95fkihs5l8r-fontconfig-2.16.0-lib/share:/nix/store/5c38fjjwfnlfjiiq62qyrr545q0n60ki-util-linux-2.41-lib/share:/nix/store/if9z6wmzmb07j63c02mvfkhn1mw1w5p4-systemd-257.5/share:/nix/store/bkpj51fz88rbyjd60i6lrp0xdax1b24g-glib-2.84.1/share:/nix/store/sdqvwr8gc74ms9cgf56yvy409xvl8hsf-gettext-0.22.5/share:/nix/store/1lpvn8nv5f6iw0w4qnmf6hijnxqibnn9-desktops/share:/home/tomvd/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/home/tomvd/.nix-profile/share:/nix/profile/share:/home/tomvd/.local/state/nix/profile/share:/etc/profiles/per-user/tomvd/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share
-KDE_FULL_SESSION=true
-LIBEXEC_PATH=/home/tomvd/.local/share/flatpak/exports/libexec:/var/lib/flatpak/exports/libexec:/home/tomvd/.nix-profile/libexec:/nix/profile/libexec:/home/tomvd/.local/state/nix/profile/libexec:/etc/profiles/per-user/tomvd/libexec:/nix/var/nix/profiles/default/libexec:/run/current-system/sw/libexec
-PATH=/nix/store/rrv2yw2944x9hsaik6nvias5zxgnnj44-gg-0.27.0/bin:/run/wrappers/bin:/home/tomvd/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/home/tomvd/.nix-profile/bin:/nix/profile/bin:/home/tomvd/.local/state/nix/profile/bin:/etc/profiles/per-user/tomvd/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-ALACRITTY_LOG=/tmp/Alacritty-5112.log
-ZELLIJ=0
-DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
-KDE_APPLICATIONS_AS_SCOPE=1
-KPACKAGE_DEP_RESOLVERS_PATH=/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/libexec/kf6/kpackagehandlers
-QT_PLUGIN_PATH=/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/plugins:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/lib/qt-6/plugins:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/plugins:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/lib/qt-6/plugins:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/plugins:/nix/store/q362xzlrs1b4kxivh3jpgxjryrs454nw-kidletime-6.14.0/lib/qt-6/plugins:/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/lib/qt-6/plugins:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/lib/qt-6/plugins:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/lib/qt-6/plugins:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/plugins:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/plugins:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/lib/qt-6/plugins:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/lib/qt-6/plugins:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/plugins:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/plugins:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/plugins:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/plugins:/nix/store/b9j163nbsxbbx6jffj3yzfiw1vmadnxb-qtvirtualkeyboard-6.9.0/lib/qt-6/plugins:/nix/store/sfy6x5aw5azrzxb28fy29qbmd4jmxpw0-qttools-6.9.0/lib/qt-6/plugins:/nix/store/yf7n36xxq29nfwj6da49ajvnf5f27l2h-qtsensors-6.9.0/lib/qt-6/plugins:/nix/store/bsfl64csiqv8sqs0g6pq482n8pa8z4rq-qtquick3d-6.9.0/lib/qt-6/plugins:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/plugins:/nix/store/finbzkbmqr31v3j8vq47lya15l4nkq1g-qtsvg-6.9.0/lib/qt-6/plugins:/nix/store/8qs879yx84gng0yljdybwi4fbbgg3dyy-qtbase-6.9.0/lib/qt-6/plugins:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/plugins:/nix/store/7hcj4ajp62hh2yi8zqi2sz5q8w05zlsd-qtbase-6.9.0-only-plugins-qml/lib/qt-6/plugins:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/plugins:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/lib/qt-6/plugins:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/plugins:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/lib/qt-6/plugins:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/plugins:/nix/store/q362xzlrs1b4kxivh3jpgxjryrs454nw-kidletime-6.14.0/lib/qt-6/plugins:/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/lib/qt-6/plugins:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/lib/qt-6/plugins:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/lib/qt-6/plugins:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/plugins:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/plugins:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/lib/qt-6/plugins:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/lib/qt-6/plugins:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/plugins:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/plugins:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/plugins:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/plugins:/nix/store/b9j163nbsxbbx6jffj3yzfiw1vmadnxb-qtvirtualkeyboard-6.9.0/lib/qt-6/plugins:/nix/store/sfy6x5aw5azrzxb28fy29qbmd4jmxpw0-qttools-6.9.0/lib/qt-6/plugins:/nix/store/yf7n36xxq29nfwj6da49ajvnf5f27l2h-qtsensors-6.9.0/lib/qt-6/plugins:/nix/store/bsfl64csiqv8sqs0g6pq482n8pa8z4rq-qtquick3d-6.9.0/lib/qt-6/plugins:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/plugins:/nix/store/finbzkbmqr31v3j8vq47lya15l4nkq1g-qtsvg-6.9.0/lib/qt-6/plugins:/nix/store/8qs879yx84gng0yljdybwi4fbbgg3dyy-qtbase-6.9.0/lib/qt-6/plugins:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/plugins:/nix/store/7hcj4ajp62hh2yi8zqi2sz5q8w05zlsd-qtbase-6.9.0-only-plugins-qml/lib/qt-6/plugins:/nix/store/ds0sn43bjlg65036i13z2k4bb1cvc4p4-plasma-workspace-6.3.5/lib/qt-6/plugins:/nix/store/fdz5lrkvv8wkcn54c7wkv2z27v72smw4-plasma5support-6.3.5/lib/qt-6/plugins:/nix/store/dv6rvw33vrafccq67d53x3arcbn6cpbi-libksysguard-6.3.5/lib/qt-6/plugins:/nix/store/pf2lhkblgsnhyksfaxd91d9xrvx5yl6a-kwin-6.3.5/lib/qt-6/plugins:/nix/store/y0r7xsik2n7hqqiyz5q3xnaz4m4bki08-breeze-6.3.5/lib/qt-6/plugins:/nix/store/mcvvnpyj64dv4crrjmbwgx4i8wid4j90-frameworkintegration-6.14.0/lib/qt-6/plugins:/nix/store/hsqbdsjvscbm6z4d6fra0cqbpqp6slk0-ktexteditor-6.14.0/lib/qt-6/plugins:/nix/store/b5nh9f1kvc4sff2qjgq2aqndjqyzg8qp-kscreenlocker-6.3.5/lib/qt-6/plugins:/nix/store/ybg8lgiyq6wh3fbd3ri89pz2hrb155rv-libplasma-6.3.5/lib/qt-6/plugins:/nix/store/m94qb4maib202xm2ncv2bbdd5hrnbs6w-libkscreen-6.3.5/lib/qt-6/plugins:/nix/store/44ayx4d2igm05ngh6cnw2iqf58ly4lyd-layer-shell-qt-6.3.5/lib/qt-6/plugins:/nix/store/b0clliq55jyr73wpbisf6mwj3qsnfx5g-kio-extras-25.04.1/lib/qt-6/plugins:/nix/store/rjfwcv6fkrka322pmbf7mj277yqf46yb-kglobalacceld-6.3.5/lib/qt-6/plugins:/nix/store/6h2x39wkhgc3b939bywa2sw9fhyk8ygl-kactivitymanagerd-6.3.5/lib/qt-6/plugins:/nix/store/mp2qhfjrpkw3qsrbbgcam6cd9kysab5s-baloo-6.14.0/lib/qt-6/plugins:/nix/store/5jq4gwpsmlpc3hcd8hc3gb45alc5cyvw-kio-6.14.0/lib/qt-6/plugins:/nix/store/ij6wf1f819hp0lb85z85awzjzk6l01jn-kauth-6.14.0/lib/qt-6/plugins:/nix/store/zc0v1i2f3y1f9af64l6kcknmj1sjm9zx-kwindowsystem-6.14.0/lib/qt-6/plugins:/nix/store/q362xzlrs1b4kxivh3jpgxjryrs454nw-kidletime-6.14.0/lib/qt-6/plugins:/nix/store/841v4a5h4g4ixdgdbvw3zx0fk6a2idqk-kfilemetadata-6.14.0/lib/qt-6/plugins:/nix/store/az1gx3bjhrixhpxvalwq0r4lfflg5yzd-qqc2-breeze-style-6.3.5/lib/qt-6/plugins:/nix/store/fys7a55ssq6s1sfdfwbqpk3bqk93b6va-qqc2-desktop-style-6.14.0/lib/qt-6/plugins:/nix/store/axflj13kyhvz4qrz7vmw77ifgw41xmfn-sonnet-6.14.0/lib/qt-6/plugins:/nix/store/613bn7v2i7k8rjrgwli6ysgpbihn1q7k-kiconthemes-6.14.0/lib/qt-6/plugins:/nix/store/c3is8vi17ihlqyk73985f8mq9wvqwm5q-ki18n-6.14.0/lib/qt-6/plugins:/nix/store/kzi4kqkbh0xjab9mda8rqn8r317rdxj6-qtwayland-6.9.0/lib/qt-6/plugins:/nix/store/qwyk5xlh8pq30mhsw94sfjznl0ynj151-qtpositioning-6.9.0/lib/qt-6/plugins:/nix/store/smz7rlw4r4p5bqngzkb1svqb3m5gvc2w-qtdeclarative-6.9.0/lib/qt-6/plugins:/nix/store/finbzkbmqr31v3j8vq47lya15l4nkq1g-qtsvg-6.9.0/lib/qt-6/plugins:/nix/store/8qs879yx84gng0yljdybwi4fbbgg3dyy-qtbase-6.9.0/lib/qt-6/plugins:/nix/store/4hdfrdhja08869znqn4jdy1n423qayvw-qtwayland-6.9.0-only-plugins-qml/lib/qt-6/plugins:/nix/store/7hcj4ajp62hh2yi8zqi2sz5q8w05zlsd-qtbase-6.9.0-only-plugins-qml/lib/qt-6/plugins:/home/tomvd/.local/share/flatpak/exports/lib/qt-5.15.16/plugins:/home/tomvd/.local/share/flatpak/exports/lib/qt-6/plugins:/var/lib/flatpak/exports/lib/qt-5.15.16/plugins:/var/lib/flatpak/exports/lib/qt-6/plugins:/home/tomvd/.nix-profile/lib/qt-5.15.16/plugins:/home/tomvd/.nix-profile/lib/qt-6/plugins:/nix/profile/lib/qt-5.15.16/plugins:/nix/profile/lib/qt-6/plugins:/home/tomvd/.local/state/nix/profile/lib/qt-5.15.16/plugins:/home/tomvd/.local/state/nix/profile/lib/qt-6/plugins:/etc/profiles/per-user/tomvd/lib/qt-5.15.16/plugins:/etc/profiles/per-user/tomvd/lib/qt-6/plugins:/nix/var/nix/profiles/default/lib/qt-5.15.16/plugins:/nix/var/nix/profiles/default/lib/qt-6/plugins:/run/current-system/sw/lib/qt-5.15.16/plugins:/run/current-system/sw/lib/qt-6/plugins
-ATUIN_PREEXEC_BACKEND=2:bash-preexec
-ALACRITTY_WINDOW_ID=94040386831088
-XKB_DEFAULT_OPTIONS=terminate:ctrl_alt_bksp
-OLDPWD=/home/tomvd
-_=/run/current-system/sw/bin/env
-```
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.31, NixOS, 25.11 (Xantusia), 25.11.20250531.910796c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/dax78flrvcdir20swzlcm64va09nh5x8-source`
-
-`flake.lock`: https://github.com/dtomvan/puntbestanden/blob/34b368d9c7b3f5c0fde322104115503ea4ffeb0f/flake.lock#L357
-
-### Notify maintainers
-
-@pluiedev
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/413937
+GitHub: https://github.com/NixOS/nixpkgs/pull/413938
+base-commit: 7569eca88e82f75c4ddb1ed2def9b2975844179a

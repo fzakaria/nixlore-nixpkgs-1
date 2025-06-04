@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jujutsu: 0.29.0 -> 0.30.0
-Date: Wed, 04 Jun 2025 15:00:51 +0000
-Message-ID: <413938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jujutsu: 0.29.0 -> 0.30.0
+Date: Wed, 04 Jun 2025 15:00:52 +0000
+Message-ID: <413938.patch.df25ad823374@nixpkgs.nixlore.dev>
+In-Reply-To: <413938@nixpkgs.nixlore.dev>
+References: <413938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413938/commits/df25ad8233741ebaa4b333403bc3e0b153000be0
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jj-vcs/jj/releases/tag/v0.30.0
 Diff: https://github.com/jj-vcs/jj/compare/v0.29.0...v0.30.0
-
-Changelog mentioned that several dependencies should be removed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ju/jujutsu/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413938
-base-commit: 7569eca88e82f75c4ddb1ed2def9b2975844179a
+diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
+index 6a46439566f6..f01f4ae94198 100644
+--- a/pkgs/by-name/ju/jujutsu/package.nix
++++ b/pkgs/by-name/ju/jujutsu/package.nix
+@@ -4,10 +4,6 @@
+   rustPlatform,
+   fetchFromGitHub,
+   installShellFiles,
+-  pkg-config,
+-  libgit2,
+-  libssh2,
+-  openssl,
+   git,
+   gnupg,
+   openssh,
+@@ -18,29 +14,23 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jujutsu";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jj-vcs";
+     repo = "jj";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jyhjKppwK+emwLEXtOJKU0f4mPdLzDrQabnHhpyUzmw=";
++    hash = "sha256-l+E3os5At/PV4zKvUDSv4Aez9Bg0M+BZDvwVOHX+h9s=";
+   };
+ 
+   useFetchCargoVendor = true;
+ 
+-  cargoHash = "sha256-1bb7YWXExS62s83rprHa0byUBJUCdw6JDYkQ3VZcje8=";
++  cargoHash = "sha256-5H4yPbJ5364CM8YEt40rTbks3+tuQsrb6OQ0wRUQZRw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-    pkg-config
+   ];
+ 
+-  buildInputs = [
+-    libgit2
+-    libssh2
+-  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ openssl ];
+-
+   nativeCheckInputs = [
+     git
+     gnupg

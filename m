@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.7-zen1 -> 6.14.9-zen1, linuxKernel.kernels.linux_lqx: 6.14.7-lqx1 -> 6.14.9-lqx1
-Date: Wed, 04 Jun 2025 07:11:40 +0000
-Message-ID: <412497.c2938880852@nixpkgs.nixlore.dev>
-In-Reply-To: <412497@nixpkgs.nixlore.dev>
-References: <412497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rcu: 2025.001s -> 4.0.24
+Date: Wed, 04 Jun 2025 10:28:10 +0000
+Message-ID: <412379.merged.1749032890@nixpkgs.nixlore.dev>
+In-Reply-To: <412379@nixpkgs.nixlore.dev>
+References: <412379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412497#issuecomment-2938880852
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412379
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+Merged into release-24.11 as 94164baa35bd4ef72b111f79fdf629d1ab9f416b.

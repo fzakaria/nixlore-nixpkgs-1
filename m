@@ -1,71 +1,74 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.snappy-manifolds: init at 1.2.1
-Date: Wed, 04 Jun 2025 19:13:02 +0000
-Message-ID: <414018.patch.9e5b8cddbe85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.snappy-15-knots: init at 1.2.1
+Date: Wed, 04 Jun 2025 19:13:03 +0000
+Message-ID: <414018.patch.a6f532144788@nixpkgs.nixlore.dev>
 In-Reply-To: <414018@nixpkgs.nixlore.dev>
 References: <414018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414018/commits/9e5b8cddbe859b384e2a15d48bbc7513e1272112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414018/commits/a6f5321447887f5660962ace247c0bf7391ae1c0
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snappy-manifolds/default.nix              | 32 +++++++++++++++++++
+ .../snappy-15-knots/default.nix               | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/snappy-manifolds/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snappy-15-knots/default.nix
 
-diff --git a/pkgs/development/python-modules/snappy-manifolds/default.nix b/pkgs/development/python-modules/snappy-manifolds/default.nix
+diff --git a/pkgs/development/python-modules/snappy-15-knots/default.nix b/pkgs/development/python-modules/snappy-15-knots/default.nix
 new file mode 100644
-index 000000000000..4b37dbf3b566
+index 000000000000..5211109c9afe
 --- /dev/null
-+++ b/pkgs/development/python-modules/snappy-manifolds/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/snappy-15-knots/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  snappy-manifolds,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "snappy-manifolds";
++  pname = "snappy-15-knots";
 +  version = "1.2.1";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "snappy_manifolds";
++    repo = "snappy_15_knots";
 +    tag = "${version}_as_released";
-+    hash = "sha256-vxG3z6zWzG4S11fBxYGn4/c2f2sWOCIrzT+R27TR144=";
++    hash = "sha256-fhJhHZFf4XuW/0V6LOuV4qoFWke3oFP0KArDpXLWh9g=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "snappy_manifolds" ];
++  dependencies = [ snappy-manifolds ];
++
++  pythonImportsCheck = [ "snappy_15_knots" ];
 +
 +  meta = {
-+    description = "Database of snappy manifolds";
-+    changelog = "https://github.com/3-manifolds/snappy_manifolds/releases/tag/${src.tag}";
++    description = "Database of snappy manifolds with knots up to 15 crossings";
 +    homepage = "https://snappy.computop.org";
++    changelog = "https://github.com/3-manifolds/snappy_15_knots/releases/tag/${src.tag}";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index faf0040093ef..eaf0a9de3f19 100644
+index eaf0a9de3f19..1128deffe899 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -16297,6 +16297,8 @@ self: super: with self; {
  
    snapcast = callPackage ../development/python-modules/snapcast { };
  
-+  snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
++  snappy-15-knots = callPackage ../development/python-modules/snappy-15-knots { };
 +
-   snapshottest = callPackage ../development/python-modules/snapshottest { };
+   snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
  
-   snaptime = callPackage ../development/python-modules/snaptime { };
+   snapshottest = callPackage ../development/python-modules/snapshottest { };

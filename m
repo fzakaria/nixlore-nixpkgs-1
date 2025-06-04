@@ -1,36 +1,30 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos: meta.tests: Handle recurseIntoAttrs
-Date: Wed, 04 Jun 2025 12:55:49 +0000
-Message-ID: <413892.patch.77e4fc144695@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixos/acme: Add meta.tests
+Date: Wed, 04 Jun 2025 12:55:50 +0000
+Message-ID: <413892.patch.4bd3af5637d2@nixpkgs.nixlore.dev>
 In-Reply-To: <413892@nixpkgs.nixlore.dev>
 References: <413892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892/commits/77e4fc14469542baa2c1e06d33397bb67d4aced5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892/commits/4bd3af5637d25207018d9919c7e55393b5355dca
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/meta.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/security/acme/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
-index 585813c34e52..05b9a4a32d73 100644
---- a/nixos/modules/misc/meta.nix
-+++ b/nixos/modules/misc/meta.nix
-@@ -100,8 +100,11 @@ let
-       */
-       filterForNixBuild =
-         paths:
--        # Two calls to `attrValues` because we have exactly two layers to flatten.
--        lib.concatMap lib.attrValues (lib.attrValues (filter paths));
-+        let
-+          flattenPackageSet = ps: lib.attrValues (lib.removeAttrs ps [ "recurseForDerivations" ]);
-+        in
-+        # Two calls to `flattenPackageSet` because we have exactly two layers to flatten.
-+        lib.concatMap flattenPackageSet (flattenPackageSet (filter paths));
-     };
-   };
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 58ab3623223d..0a8c6f9f953c 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -1233,6 +1233,7 @@ in
  
+   meta = {
+     maintainers = lib.teams.acme.members;
++    tests = { nixosTests }: nixosTests.acme;
+     doc = ./default.md;
+   };
+ }

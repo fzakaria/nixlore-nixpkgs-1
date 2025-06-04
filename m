@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{devedition,beta}{,-bin}-unwrapped: 140.0b3 -> 140.0b4
-Date: Wed, 04 Jun 2025 15:50:39 +0000
-Message-ID: <413656.c2940548391@nixpkgs.nixlore.dev>
-In-Reply-To: <413656@nixpkgs.nixlore.dev>
-References: <413656@nixpkgs.nixlore.dev>
+Subject: Re: gg-jj: gtk error dispatching to wayland display
+Date: Wed, 04 Jun 2025 15:50:46 +0000
+Message-ID: <413937.c2940548783@nixpkgs.nixlore.dev>
+In-Reply-To: <413937@nixpkgs.nixlore.dev>
+References: <413937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656#issuecomment-2940548391
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937#issuecomment-2940548783
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Might be worth it to either set:
+- `WEBKIT_DISABLE_DMABUF_RENDERER=1`
+- `__GL_THREADED_OPTIMIZATIONS=0 __NV_DISABLE_EXPLICIT_SYNC=1`
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-413656-to-release-25.05 origin/release-25.05
-cd .worktree/backport-413656-to-release-25.05
-git switch --create backport-413656-to-release-25.05
-git cherry-pick -x 6451c665db7c9ab5512a50c40229a124abf0eb19 2393f60be3160d761e1702ab281ef0fbf7d89160 96605eadcd28496a9af76a5a290826293b0afb1f 2cb9a14a8724805f56e1736a1ecc85fc6750d365
-```
+in some wrapper for tauri apps

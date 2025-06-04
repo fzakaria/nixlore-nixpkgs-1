@@ -1,27 +1,30 @@
-From: "make-42" <make-42@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Wed, 04 Jun 2025 17:15:25 +0000
-Message-ID: <413357.rc2127079782@nixpkgs.nixlore.dev>
-In-Reply-To: <413357.rc2127039413@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev> <413357.rc2127039413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 25.4.0 -> 25.5.0
+Date: Wed, 04 Jun 2025 18:04:51 +0000
+Message-ID: <413135.c2940921533@nixpkgs.nixlore.dev>
+In-Reply-To: <413135@nixpkgs.nixlore.dev>
+References: <413135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#discussion_r2127079782
-X-GitHub-Login: make-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413135#issuecomment-2940921533
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packet/package.nix b/pkgs/by-name/pa/packet/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  libadwaita,
-> +  pango,
-> +  blueprint-compiler,
-> +  desktop-file-utils,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "packet";
-> +  version = "0.3.2";
+## `nixpkgs-review` result
 
-There was also appstream as an new needed nativeBuildInput
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413135`
+Commit: `a9eed0efde3f95e2031b0a705cf7fac95524a3cf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist

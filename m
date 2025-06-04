@@ -1,43 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.seedir: 0.5.0 -> 0.5.1
-Date: Wed, 04 Jun 2025 22:04:33 +0000
-Message-ID: <414074.patch.1d717d180a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <414074@nixpkgs.nixlore.dev>
-References: <414074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.73 -> 0.74
+Date: Wed, 04 Jun 2025 22:04:56 +0000
+Message-ID: <414068.c2941704036@nixpkgs.nixlore.dev>
+In-Reply-To: <414068@nixpkgs.nixlore.dev>
+References: <414068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414074/commits/1d717d180a3df6ca463c171f48ded69dd37b6074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414068#issuecomment-2941704036
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/earnestt1234/seedir/compare/refs/tags/v0.5.0...refs/tags/v0.5.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/earnestt1234/seedir/releases/tag/v0.5.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414068`
+Commit: `e2cb8c6cd519bd6fa95ac876306d8f4c730b9042`
+
 ---
- pkgs/development/python-modules/seedir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/seedir/default.nix b/pkgs/development/python-modules/seedir/default.nix
-index 5a2891df8e07..ea29422911f8 100644
---- a/pkgs/development/python-modules/seedir/default.nix
-+++ b/pkgs/development/python-modules/seedir/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "seedir";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "earnestt1234";
-     repo = "seedir";
-     tag = "v${version}";
--    hash = "sha256-ilL2KKN5sJclVcStO/kZoacsPoMgcFW1/8M/PQjxw/U=";
-+    hash = "sha256-o2CUK00WdoYyLqbDlh+wa30Q23ZkWZC+RvGDCSiCwH4=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 18 packages built:
+
+- arelle (python312Packages.arelle)
+- arelle.dist (python312Packages.arelle.dist)
+- arelle.doc (python312Packages.arelle.doc)
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist

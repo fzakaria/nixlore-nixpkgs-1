@@ -1,23 +1,60 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
-Date: Wed, 04 Jun 2025 23:12:34 +0000
-Message-ID: <414087.rc2127578875@nixpkgs.nixlore.dev>
-In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
-References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_code-cursor_0.50.5_=E2=86=92_1.0?=
+Date: Wed, 04 Jun 2025 23:12:45 +0000
+Message-ID: <414089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127578875
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414089
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commitlint-rs/package.nix b/pkgs/by-name/co/commitlint-rs/package.nix
-> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
->    meta = {
->      description = "Lint commit messages with conventional commit messages";
->      homepage = "https://keisukeyamashita.github.io/commitlint-rs";
-> -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
-> +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
+### Nixpkgs version
 
-I treat all `src.*` and `pname` as if they have finalAttrs, since any derivation is one PR away from migrating to it.
+- Unstable (25.11)
+
+### Package name
+
+code-cursor
+
+### Upstream version
+
+1.0
+
+### Nixpkgs version
+
+0.50.5
+
+### Changelog
+
+https://www.cursor.com/changelog/1-0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414089

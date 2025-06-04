@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluemail: Can't launch without `--disable-gpu-sandbox` command line argument
-Date: Wed, 04 Jun 2025 16:36:11 +0000
-Message-ID: <410999.closed.1749054971@nixpkgs.nixlore.dev>
-In-Reply-To: <410999@nixpkgs.nixlore.dev>
-References: <410999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.granian: use jemalloc hook to fix aarch64-linux
+Date: Wed, 04 Jun 2025 16:39:01 +0000
+Message-ID: <410611.c2940696538@nixpkgs.nixlore.dev>
+In-Reply-To: <410611@nixpkgs.nixlore.dev>
+References: <410611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410611#issuecomment-2940696538
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+please view https://github.com/NixOS/nixpkgs/pull/413971

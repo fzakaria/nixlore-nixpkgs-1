@@ -1,23 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pydevccu: 0.1.10 -> 0.1.11
-Date: Wed, 04 Jun 2025 22:34:14 +0000
-Message-ID: <414073.rc2127547852@nixpkgs.nixlore.dev>
-In-Reply-To: <414073.patch.14e063a3f93a@nixpkgs.nixlore.dev>
-References: <414073@nixpkgs.nixlore.dev> <414073.patch.14e063a3f93a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shh: 2025.4.12 -> 2025.6.4
+Date: Wed, 04 Jun 2025 22:36:14 +0000
+Message-ID: <414081.c2941785613@nixpkgs.nixlore.dev>
+In-Reply-To: <414081@nixpkgs.nixlore.dev>
+References: <414081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073#discussion_r2127547852
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414081#issuecomment-2941785613
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-> @@ -9,13 +9,13 @@
->  buildHomeAssistantComponent rec {
->    owner = "SukramJ";
->    domain = "homematicip_local";
-> -  version = "1.83.0";
-> +  version = "1.84.0b2";
+## `nixpkgs-review` result
 
-Let's wait until there's a proper release.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414081`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shh

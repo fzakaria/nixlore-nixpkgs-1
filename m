@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysmlight: 0.2.5 -> 0.2.6
-Date: Wed, 04 Jun 2025 23:17:35 +0000
-Message-ID: <414028.merged.1749079055@nixpkgs.nixlore.dev>
-In-Reply-To: <414028@nixpkgs.nixlore.dev>
-References: <414028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.6.12 -> 2.6.13
+Date: Wed, 04 Jun 2025 23:24:09 +0000
+Message-ID: <414013.r2898333021@nixpkgs.nixlore.dev>
+In-Reply-To: <414013@nixpkgs.nixlore.dev>
+References: <414013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414028
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414013#pullrequestreview-2898333021
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef40c77e57bd5d6a64ab58379f31b7e9fb4e8396.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfaketime: ignore a failing test on aarch64-darwin for now
-Date: Wed, 04 Jun 2025 14:45:33 +0000
-Message-ID: <413916.c2940329402@nixpkgs.nixlore.dev>
-In-Reply-To: <413916@nixpkgs.nixlore.dev>
-References: <413916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
+Date: Wed, 04 Jun 2025 14:47:32 +0000
+Message-ID: <413925.r2897069489@nixpkgs.nixlore.dev>
+In-Reply-To: <413925@nixpkgs.nixlore.dev>
+References: <413925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413916#issuecomment-2940329402
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#pullrequestreview-2897069489
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reported the failure upstream in https://github.com/wolfcw/libfaketime/issues/498, and ignored this test for us instead for now
+I'd recommend adding an evaluation warning if the option is set, unless too many modules configure it in-tree.

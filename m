@@ -1,15 +1,52 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy: pipewire dependency not available in macOS
-Date: Wed, 04 Jun 2025 03:58:48 +0000
-Message-ID: <407759.closed.1749009528@nixpkgs.nixlore.dev>
-In-Reply-To: <407759@nixpkgs.nixlore.dev>
-References: <407759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-download-manager: 0.1.3 -> 0.2.1
+Date: Wed, 04 Jun 2025 10:23:59 +0000
+Message-ID: <407706.c2939467428@nixpkgs.nixlore.dev>
+In-Reply-To: <407706@nixpkgs.nixlore.dev>
+References: <407706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407759
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407706#issuecomment-2939467428
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407706`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- lomiri.lomiri
+- lomiri.lomiri-calendar-app
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-content-hub
+- lomiri.lomiri-content-hub.dev
+- lomiri.lomiri-content-hub.doc
+- lomiri.lomiri-content-hub.examples
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-download-manager
+- lomiri.lomiri-download-manager.dev
+- lomiri.lomiri-download-manager.doc
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-mediaplayer-app
+- lomiri.lomiri-music-app
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.morph-browser
+- lomiri.morph-browser.doc
+- lomiri.teleports
+
+---
+
+All available `.passthru.tests` of impacted packages (that aren't known-broken) pass.

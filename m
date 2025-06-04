@@ -1,34 +1,54 @@
-From: "Benedikt Fein" <fein@fim.uni-passau.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] maintainers: add b-fein
-Date: Wed, 04 Jun 2025 18:14:01 +0000
-Message-ID: <414001.patch.8a975887b274@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] gentium: use finalAttrs
+Date: Wed, 04 Jun 2025 18:14:02 +0000
+Message-ID: <414001.patch.b3346866261b@nixpkgs.nixlore.dev>
 In-Reply-To: <414001@nixpkgs.nixlore.dev>
 References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001/commits/8a975887b274f3c16aa9d3505dc2f24f06220b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001/commits/b3346866261b6501257c5c53a99d0c51c915923d
 X-GitHub-Login: b-fein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ge/gentium/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5314a22833d1..1d93ed698c53 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2645,6 +2645,11 @@
-     githubId = 9315;
-     name = "Zhong Jianxin";
+diff --git a/pkgs/by-name/ge/gentium/package.nix b/pkgs/by-name/ge/gentium/package.nix
+index 1a1260657dfd..2288d2510b9f 100644
+--- a/pkgs/by-name/ge/gentium/package.nix
++++ b/pkgs/by-name/ge/gentium/package.nix
+@@ -4,12 +4,12 @@
+   fetchzip,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gentium";
+   version = "6.200";
+ 
+   src = fetchzip {
+-    url = "http://software.sil.org/downloads/r/gentium/GentiumPlus-${version}.zip";
++    url = "http://software.sil.org/downloads/r/gentium/GentiumPlus-${finalAttrs.version}.zip";
+     hash = "sha256-gpVOtmF4Kp3y1Rm00c4o3WQEskO7mY1Z5SVaYHI0hzg=";
    };
-+  b-fein = {
-+    github = "b-fein";
-+    githubId = 64250573;
-+    name = "Benedikt Fein";
-+  };
-   b-m-f = {
-     email = "maximilian@sodawa.com";
-     github = "b-m-f";
+ 
+@@ -17,8 +17,8 @@ stdenvNoCC.mkDerivation rec {
+     runHook preInstall
+ 
+     install -Dm644 *.ttf -t $out/share/fonts/truetype
+-    install -Dm644 FONTLOG.txt README.txt -t $out/share/doc/${pname}-${version}
+-    cp -r documentation $out/share/doc/${pname}-${version}
++    install -Dm644 FONTLOG.txt README.txt -t $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
++    cp -r documentation $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
+ 
+     runHook postInstall
+   '';
+@@ -49,4 +49,4 @@ stdenvNoCC.mkDerivation rec {
+     license = licenses.ofl;
+     platforms = platforms.all;
+   };
+-}
++})

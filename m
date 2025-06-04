@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: 0.20.0 -> 0.21.1
-Date: Wed, 04 Jun 2025 16:33:26 +0000
-Message-ID: <394863.merged.1749054806@nixpkgs.nixlore.dev>
-In-Reply-To: <394863@nixpkgs.nixlore.dev>
-References: <394863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.32 -> 1.5.34
+Date: Wed, 04 Jun 2025 16:34:52 +0000
+Message-ID: <394936.merged.1749054892@nixpkgs.nixlore.dev>
+In-Reply-To: <394936@nixpkgs.nixlore.dev>
+References: <394936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394863
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394936
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ad0e880f4e27ba97026ffd36a69e20a42e4bff.
+Merged into master as 7c912542a4c6ea66f855e37c44207cc88d22fc0e.

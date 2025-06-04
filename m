@@ -1,54 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xformers: mark as broken on darwin
-Date: Wed, 04 Jun 2025 07:03:27 +0000
-Message-ID: <413817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xformers: 0.0.28.post3 -> 0.0.30
+Date: Wed, 04 Jun 2025 07:03:28 +0000
+Message-ID: <413817.patch.135163f3d5de@nixpkgs.nixlore.dev>
+In-Reply-To: <413817@nixpkgs.nixlore.dev>
+References: <413817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413817/commits/135163f3d5de559a8094240e8b0c974cd30a83de
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.xformers: 0.0.28.post3 -> 0.0.30**
-- **python3Packages.xformers: mark as broken on darwin**
-
 Diff: https://github.com/facebookresearch/xformers/compare/refs/tags/v0.0.28.post3...refs/tags/v0.0.30
+
 Changelog: https://github.com/facebookresearch/xformers/blob/0.0.30/CHANGELOG.md
-
-cc @happysalada
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/xformers/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413817
-base-commit: 4900ff957e72777e37d2d28663b0b66b17cc0534
+diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+index 7b8e9a35f4d1..f54be287aaf6 100644
+--- a/pkgs/development/python-modules/xformers/default.nix
++++ b/pkgs/development/python-modules/xformers/default.nix
+@@ -30,7 +30,7 @@
+ }:
+ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+-  version = "0.0.28.post3";
++  version = "0.0.30";
+ in
+ buildPythonPackage {
+   pname = "xformers";
+@@ -43,8 +43,8 @@ buildPythonPackage {
+     owner = "facebookresearch";
+     repo = "xformers";
+     tag = "v${version}";
+-    hash = "sha256-23tnhCHK+Z0No8fqZxkgDFp2VIgXZR4jpM+pkb/vvmw=";
+     fetchSubmodules = true;
++    hash = "sha256-ozaw9z8qnGpZ28LQNtwmKeVnrn7KDWNeJKtT6g6Q/W0=";
+   };
+ 
+   patches = [ ./0001-fix-allow-building-without-git.patch ];
+@@ -117,11 +117,11 @@ buildPythonPackage {
+     # flash-attn
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Collection of composable Transformer building blocks";
+     homepage = "https://github.com/facebookresearch/xformers";
+     changelog = "https://github.com/facebookresearch/xformers/blob/${version}/CHANGELOG.md";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ happysalada ];
+   };
+ }

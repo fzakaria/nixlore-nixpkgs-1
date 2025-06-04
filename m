@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dpkg: 1.22.11 -> 1.22.19
-Date: Wed, 04 Jun 2025 12:32:55 +0000
-Message-ID: <370245.merged.1749040375@nixpkgs.nixlore.dev>
-In-Reply-To: <370245@nixpkgs.nixlore.dev>
-References: <370245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tilibs: update
+Date: Wed, 04 Jun 2025 16:07:18 +0000
+Message-ID: <370419.c2940600204@nixpkgs.nixlore.dev>
+In-Reply-To: <370419@nixpkgs.nixlore.dev>
+References: <370419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370245
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370419#issuecomment-2940600204
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57afa2783caf7d6713f63c8e29fba6c52a3a5300.
+Closed due to #413960

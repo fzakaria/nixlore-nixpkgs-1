@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: disable test that fails in sandbox on Darwin
-Date: Wed, 04 Jun 2025 12:09:45 +0000
-Message-ID: <413654.merged.1749038985@nixpkgs.nixlore.dev>
-In-Reply-To: <413654@nixpkgs.nixlore.dev>
-References: <413654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.79.118 -> 1.79.119
+Date: Wed, 04 Jun 2025 12:10:36 +0000
+Message-ID: <413749.merged.1749039036@nixpkgs.nixlore.dev>
+In-Reply-To: <413749@nixpkgs.nixlore.dev>
+References: <413749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413654
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413749
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfb092c5ea538b0d2f9246419d74e39b8ece9571.
+Merged into master as 6aa6b970ca90d78d663fce0f7cb70e562c7728da.

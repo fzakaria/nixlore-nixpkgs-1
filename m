@@ -1,42 +1,30 @@
 From: "Jan T. Sott" <jan-torben.sott@derstandard.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nsis: run nix fmt
-Date: Wed, 04 Jun 2025 14:49:10 +0000
-Message-ID: <413934.patch.ebf65fa21ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nsis: pass version to scons
+Date: Wed, 04 Jun 2025 14:49:11 +0000
+Message-ID: <413934.patch.07128f770004@nixpkgs.nixlore.dev>
 In-Reply-To: <413934@nixpkgs.nixlore.dev>
 References: <413934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413934/commits/ebf65fa21ab523a28bf5b7f6e3a4801fbd948b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413934/commits/07128f7700040bd2e2573f816da0306d870a584e
 X-GitHub-Login: idleberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ns/nsis/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ns/nsis/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ns/nsis/package.nix b/pkgs/by-name/ns/nsis/package.nix
-index 0476cd221768..88039df00db6 100644
+index 88039df00db6..7d93e463090e 100644
 --- a/pkgs/by-name/ns/nsis/package.nix
 +++ b/pkgs/by-name/ns/nsis/package.nix
-@@ -14,13 +14,13 @@ stdenv.mkDerivation rec {
-   version = "3.11";
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
+     "SKIPUTILS=all"
+     "SKIPMISC=all"
+     "NSIS_CONFIG_CONST_DATA=no"
++    "VERSION=${version}"
+   ] ++ lib.optional stdenv.hostPlatform.isDarwin "APPEND_LINKFLAGS=-liconv";
  
-   src = fetchurl {
--      url = "mirror://sourceforge/project/nsis/NSIS%203/${version}/nsis-${version}-src.tar.bz2";
--      sha256 = "19e72062676ebdc67c11dc032ba80b979cdbffd3886c60b04bb442cdd401ff4b";
--    };
-+    url = "mirror://sourceforge/project/nsis/NSIS%203/${version}/nsis-${version}-src.tar.bz2";
-+    sha256 = "19e72062676ebdc67c11dc032ba80b979cdbffd3886c60b04bb442cdd401ff4b";
-+  };
-   srcWinDistributable = fetchzip {
--      url = "mirror://sourceforge/project/nsis/NSIS%203/${version}/nsis-${version}.zip";
--      sha256 = "e574f335ab9d3ad73118f46615e5c9f2a52f3e4622ecbb7e5886badbc8601348";
--    };
-+    url = "mirror://sourceforge/project/nsis/NSIS%203/${version}/nsis-${version}.zip";
-+    sha256 = "e574f335ab9d3ad73118f46615e5c9f2a52f3e4622ecbb7e5886badbc8601348";
-+  };
- 
-   postUnpack = ''
-     mkdir -p $out/share/nsis
+   preBuild = ''

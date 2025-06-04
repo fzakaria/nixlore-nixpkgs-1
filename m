@@ -1,27 +1,33 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postfix: add slow domain
-Date: Tue, 03 Jun 2025 08:54:58 +0000
-Message-ID: <381789.c2934210916@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 00:51:52 +0000
+Message-ID: <381789.c2937908607@nixpkgs.nixlore.dev>
 In-Reply-To: <381789@nixpkgs.nixlore.dev>
 References: <381789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381789#issuecomment-2934210916
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381789#issuecomment-2937908607
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hiding behind the number of approvals from people who have no contributions to Postfix in nixpkgs
+> The turnaround time from PR submission and merge is 75 days. We could have let this one sit out more further, but I personally believe in a fast review approach and mild optimistic merging (a bit controversial) for better contributor experience.
 
-Admittedly, I do not even use this module so I tagged some users who use the service for their opinion.
+This didn't happen any faster, because we don't have any active maintainers on the Postfix module, and the state of the module reflects that.
 
-As commiters we regularly get tagged in PRs for review and request for merge. Sometimes when we are not familiar with the module, we review the patches by checking the diff, running some tests if they are available and mostly defer to approvals by maintainers or users of the module. If requirements for a commiter to merge a PR was "being an active user of the package/module", Nixpkgs would have slowed down considerably.
+Not sure what you were linking to Hintjens for, but I'm not sure how reading a 6000-word essay is helpful, when what's actually happened is that an open discussion and concern on day 75 was essentially steamrolled with a merge and backport.
 
-> discussion apparently could not be completed before a merge
+> If requirements for a commiter to merge a PR was "being an active user of the package/module", Nixpkgs would have slowed down considerably.
 
-The turnaround time from PR submission and merge is 75 days. We could have let this one sit out more further, but I personally believe in a fast review approach and mild optimistic merging (a bit controversial) for better contributor experience.[^1]
+That might be a reasonable approach to package updates, but less so for modules. Designing modules well requires actual domain knowledge to be aware of what should be in scope and what shouldn't.
 
-I don't think we should dogpile on @drupol, we are all humans after all. If there are objections, revert requests can be made and we can discuss it.
+Especially in a complex case such as with Postfix we could expose hundreds of options that make sense in a common mailserver configuration, but we won't, because that would make it unmaintainable.
 
-[^1]: https://hintjens.gitbooks.io/social-architecture/content/chapter4.html
+The unfortunate bit is that now a high-level feature was merged and backported, which means we need to either maintain this going forward or break potential consumers and ask them to implement this downstream.
+
+What should have happened instead is that the PR should have provided the generic interface and escape hatches to allow implementing such a feature, but not force the feature itself into the interface we provide.
+
+I think [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-2-balancing-module-option-count) (Part 2) is the best written guidance we have on module design, and if you want to review modules I suggest studying that.
+
+I hereby ask for a revert, and might do so myself if someone seconds that request.

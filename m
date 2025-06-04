@@ -1,19 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.0.2 -> 5.1.1
-Date: Tue, 03 Jun 2025 15:21:44 +0000
-Message-ID: <407851.c2935936325@nixpkgs.nixlore.dev>
-In-Reply-To: <407851@nixpkgs.nixlore.dev>
-References: <407851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: make db_path option writeable
+Date: Wed, 04 Jun 2025 00:19:03 +0000
+Message-ID: <407768.c2937827818@nixpkgs.nixlore.dev>
+In-Reply-To: <407768@nixpkgs.nixlore.dev>
+References: <407768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407851#issuecomment-2935936325
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407768#issuecomment-2937827818
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #405607 needs to be merged first
+Have you considered a bind mount to swap out the backing store below /var/lib/kanidm? If so, why doesn't that work for you?
 
-That's merged but upstream has broken our env support, see https://github.com/tchapi/davis/issues/203
-
-So this cannot be merged until that is fixed.
+Leaving the module as-is simplifies maintenance, because fewer considerations need to be made about the management of the `StateDirectory=`.

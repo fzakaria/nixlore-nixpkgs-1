@@ -1,60 +1,15 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_neohtop_1.1.2_=E2=86=92_1.2.0?=
-Date: Wed, 04 Jun 2025 16:24:38 +0000
-Message-ID: <413964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: fix
+Date: Wed, 04 Jun 2025 16:24:57 +0000
+Message-ID: <413759.c2940651797@nixpkgs.nixlore.dev>
+In-Reply-To: <413759@nixpkgs.nixlore.dev>
+References: <413759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413964
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413759#issuecomment-2940651797
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.05)
-
-### Package name
-
-neohtop
-
-### Upstream version
-
-1.2.0
-
-### Nixpkgs version
-
-1.1.2
-
-### Changelog
-
-https://github.com/Abdenasser/neohtop/compare/v1.1.3...v1.2.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@emaryn 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/413964
+@ofborg says it passes on x86_64-linux. The others are still queued.

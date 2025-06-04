@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chawan: 0-unstable-2025-04-18 -> 0-unstable-2025-05-25
-Date: Wed, 04 Jun 2025 04:25:10 +0000
-Message-ID: <406717.merged.1749011110@nixpkgs.nixlore.dev>
-In-Reply-To: <406717@nixpkgs.nixlore.dev>
-References: <406717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] taler: 0.14 -> 1.0
+Date: Wed, 04 Jun 2025 11:10:13 +0000
+Message-ID: <406967.c2939612746@nixpkgs.nixlore.dev>
+In-Reply-To: <406967@nixpkgs.nixlore.dev>
+References: <406967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406717
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406967#issuecomment-2939612746
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b87fdecd8ad4d6af3fa9cc533413436a296001.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2025-06-04-nix-ngi-team-update/65182/1

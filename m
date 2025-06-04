@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] miniupnpc: 2.3.2 -> 2.3.3
-Date: Wed, 04 Jun 2025 07:33:55 +0000
-Message-ID: <413818.c2938939173@nixpkgs.nixlore.dev>
-In-Reply-To: <413818@nixpkgs.nixlore.dev>
-References: <413818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcpm: init at 2.15.0
+Date: Wed, 04 Jun 2025 07:34:47 +0000
+Message-ID: <413778.r2895585118@nixpkgs.nixlore.dev>
+In-Reply-To: <413778@nixpkgs.nixlore.dev>
+References: <413778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413818#issuecomment-2938939173
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778#pullrequestreview-2895585118
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may have been too quick, https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15435891414/job/43442170379
-
-there are a lot of failures
+I have some comments that make the derivation easier. Some of them are minor.

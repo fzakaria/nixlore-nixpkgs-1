@@ -1,125 +1,82 @@
-From: "ooJaan" <ooJaan@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: vllm
-Date: Wed, 04 Jun 2025 07:54:52 +0000
-Message-ID: <413831@nixpkgs.nixlore.dev>
+Subject: Many GitHub Actions failing due to API rate limit
+Date: Wed, 04 Jun 2025 07:55:00 +0000
+Message-ID: <413832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831
-X-GitHub-Login: ooJaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413832
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Many workflows are currently failing due to hitting an API rate limit on GitHub side.
 
-- Stable (25.05)
+The error message reads similar like the following:
 
-### Steps to reproduce
-```nix
-environment.systemPackages = with pkgs; [
-    (pkgs.vllm.override { 
-        cudaSupport = true;
-    })
-];
-```
-### Can Hydra reproduce this build failure?
+  API rate limit exceeded for installation
+RequestError [HttpError]: API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID 4C32:E66A2:27EF37:4E976C:683F3085 and timestamp 2025-06-03 17:27:33 UTC.
+    at /home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:9537:21
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35424:16), <anonymous>:7:19)
+    at async main (/home/runner/work/_actions/actions/github-script/60a0d83039c74a4aee543508d2ffcb1c3799cdea/dist/index.js:35522:20) {
+  status: 403,
+  response: {
+    url: 'https://api.github.com/repos/NixOS/nixpkgs/pulls/413357',
+    status: 403,
+    headers: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset',
+      'content-encoding': 'gzip',
+      'content-security-policy': "default-src 'none'",
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Tue, 03 Jun 2025 17:27:33 GMT',
+      'referrer-policy': 'origin-when-cross-origin, strict-origin-when-cross-origin',
+      server: 'github.com',
+      'strict-transport-security': 'max-age=31536000; includeSubdomains; preload',
+      'transfer-encoding': 'chunked',
+      vary: 'Accept-Encoding, Accept, X-Requested-With',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'deny',
+      'x-github-media-type': 'github.v3; format=json',
+      'x-github-request-id': '4C32:E66A2:27EF37:4E976C:683F3085',
+      'x-ratelimit-limit': '5000',
+      'x-ratelimit-remaining': '0',
+      'x-ratelimit-reset': '1748972270',
+      'x-ratelimit-resource': 'core',
+      'x-ratelimit-used': '5001',
+      'x-xss-protection': '0'
+    },
+    data: {
+      message: 'API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID 4C32:E66A2:27EF37:4E976C:683F3085 and timestamp 2025-06-03 17:27:33 UTC.',
+      documentation_url: 'https://docs.github.com/rest/overview/rate-limits-for-the-rest-api',
+      status: '403'
+    }
+  },
+  request: {
+    method: 'GET',
+    url: 'https://api.github.com/repos/NixOS/nixpkgs/pulls/413357',
+    headers: {
+      accept: 'application/vnd.github.v3+json',
+      'user-agent': 'actions/github-script octokit-core.js/5.0.1 Node.js/20.19.1 (linux; arm64)',
+      authorization: 'token [REDACTED]'
+    },
+    request: {
+      agent: [Agent],
+      fetch: [Function: proxyFetch],
+      hook: [Function: bound bound register]
+    }
+  }
+}
 
-No, Hydra cannot reproduce this build failure.
+Some examples are
+- https://github.com/NixOS/nixpkgs/actions/runs/15423527345/job/43404642661?pr=413657
+- https://github.com/NixOS/nixpkgs/actions/runs/15421067214/job/43403525270?pr=413627
+- https://github.com/NixOS/nixpkgs/actions/runs/15423854848/job/43405719658?pr=413357
 
-### Link to Hydra build job
+I did not find any issue mentioning that and wanted to make sure this is brought up to attention.
 
-_No response_
-
-### Relevant log output
-```console
-Running phase: configurePhase
-Executing setupCUDAToolkitCompilers
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Setting SETUPTOOLS_SCM_PRETEND_VERSION to 0.8.3
-Including all tracked files automatically
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-Traceback (most recent call last):
-  File "/nix/store/0knxh6v0a78zlgnj1h0rni517cam4azm-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
-    main()
-  File "/nix/store/0knxh6v0a78zlgnj1h0rni517cam4azm-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 373, in main
-    json_out["return_val"] = hook(**hook_input["kwargs"])
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/0knxh6v0a78zlgnj1h0rni517cam4azm-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mzkzsbrp7vy4sx09ggqsa8i5v4gp50nc-python3.12-setuptools-78.1.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 334, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mzkzsbrp7vy4sx09ggqsa8i5v4gp50nc-python3.12-setuptools-78.1.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 304, in _get_build_requires
-    self.run_setup()
-  File "/nix/store/mzkzsbrp7vy4sx09ggqsa8i5v4gp50nc-python3.12-setuptools-78.1.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 320, in run_setup
-    exec(code, locals())
-  File "<string>", line 682, in <module>
-  File "<string>", line 585, in get_vllm_version
-RuntimeError: Unknown runtime environment
-
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel
-error: builder for '/nix/store/9y8dfy20rq2dzmwg5iqzg2mgm6azygw7-python3.12-vllm-0.8.3.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/wnx8yz3df132z6qzvpl85igf6s7p7n3x-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vhhp5d6fymz5bly5flxk8hkw6ckz7wim-nixos-system-nixos-llm-25.05.802985.a59eb7800787.drv' failed to build
-```
-### Additional context
-
-Nvidia drivers seem to be installed correctly and work with ollama:
-```console
-+-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 570.144                Driver Version: 570.144        CUDA Version: 12.8     |
-|-----------------------------------------+------------------------+----------------------+
-| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
-|                                         |                        |               MIG M. |
-|=========================================+========================+======================|
-|   0  NVIDIA GeForce RTX 3090        Off |   00000000:00:10.0 Off |                  N/A |
-| 33%   25C    P8              8W /  350W |       4MiB /  24576MiB |      0%      Default |
-|                                         |                        |                  N/A |
-+-----------------------------------------+------------------------+----------------------+
-                                                                                         
-+-----------------------------------------------------------------------------------------+
-| Processes:                                                                              |
-|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
-|        ID   ID                                                               Usage      |
-|=========================================================================================|
-|  No running processes found                                                             |
-+-----------------------------------------------------------------------------------------+
-```
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.31, NixOS, 25.05 (Warbler), 25.05.802985.a59eb7800787`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/5psbqk713yzsw3rd58x1vwvdh4q4k7lg-nixos-25.05.802985.a59eb7800787/nixos`
-
-### Notify maintainers
-
-@happysalada  @CertainLach
+I am pinging @wolfgangwalther, you are the one person working very hard on the action (thank you for that!) so you might have a better picture. Maybe you are already aware of this, then please disregard or other people should also be pinged.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/413831
+GitHub: https://github.com/NixOS/nixpkgs/issues/413832

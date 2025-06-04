@@ -1,16 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: 20240401.0 -> 20250512.0
-Date: Wed, 04 Jun 2025 18:16:11 +0000
-Message-ID: <412786.c2940954257@nixpkgs.nixlore.dev>
-In-Reply-To: <412786@nixpkgs.nixlore.dev>
-References: <412786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_8_0-bin: 8.0.409 -> 8.0.410
+Date: Wed, 04 Jun 2025 18:41:16 +0000
+Message-ID: <412722.c2941042835@nixpkgs.nixlore.dev>
+In-Reply-To: <412722@nixpkgs.nixlore.dev>
+References: <412722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412786#issuecomment-2940954257
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412722#issuecomment-2941042835
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #414004
+@mdarocha why did you close this?
+
+This is what I got from upstream:
+```
+With updated transitive MSBuild reference.
+
+----
+#### AI description  (iteration 1)
+#### PR Classification
+Dependency update.
+
+#### PR Summary
+This pull request updates the dotnet-format dependency to version 8.3.626607, adjusting its version details and repository references across configuration files.
+- `eng/Version.Details.xml`: Updated the dotnet-format version, SHA, and repository URI.
+- `NuGet.config`: Modified the package source key and URL for dotnet-format and added a new configuration entry.
+- `eng/Versions.props`: Updated the dotnet-format version property.
+<!-- GitOpsUserAgent=GitOps.Apps.Server.pullrequestcopilot -->
+```
+https://github.com/dotnet/sdk/commit/428582f330e31a0c194993af175149f9adc6a52a
+
+This seems to move dotnet-format from github to a private repository (https://dev.azure.com/dnceng/internal/_git/dotnet-format)?

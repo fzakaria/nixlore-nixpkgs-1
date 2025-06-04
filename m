@@ -1,31 +1,21 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "dgramop" <dgramop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Wed, 04 Jun 2025 07:27:36 +0000
-Message-ID: <413357.r2895603329@nixpkgs.nixlore.dev>
-In-Reply-To: <413357@nixpkgs.nixlore.dev>
-References: <413357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: Disable broken-on-darwin man pages output
+Date: Wed, 04 Jun 2025 07:31:39 +0000
+Message-ID: <413537.c2938932861@nixpkgs.nixlore.dev>
+In-Reply-To: <413537@nixpkgs.nixlore.dev>
+References: <413537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#pullrequestreview-2895603329
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413537#issuecomment-2938932861
+X-GitHub-Login: dgramop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bjornfor 
 
-## `nixpkgs-review` result
+It says this file is "unowned" but in nixOS search it lists you as a maintainer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Are you the correct person for me to reach out to with this fix? 
 
-Command: `nixpkgs-review pr 413357`
-Commit: `756843356645daf3ca1dd56162523972bcd62888`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- packet
-
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+I'm new to upstream, please forgive my ignorance if not

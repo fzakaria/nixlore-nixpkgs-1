@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: fix pypy39 removal
-Date: Sun, 01 Jun 2025 13:46:38 +0000
-Message-ID: <371901.c2927252842@nixpkgs.nixlore.dev>
-In-Reply-To: <371901@nixpkgs.nixlore.dev>
-References: <371901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.qtile: 0.29.0 -> 0.31.0 and python313Packages.qtile-extras: 0.29.0 -> 0.31.0
+Date: Wed, 04 Jun 2025 08:06:40 +0000
+Message-ID: <371737.c2939039053@nixpkgs.nixlore.dev>
+In-Reply-To: <371737@nixpkgs.nixlore.dev>
+References: <371737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371901#issuecomment-2927252842
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371737#issuecomment-2939039053
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #412950
+Ah this still breaks xwayland on qtile with wayland. Can we revert again? Or do we just live with broken xwayland on wayland? :D

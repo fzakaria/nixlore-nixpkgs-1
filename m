@@ -1,75 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.requests: fix netrc credential leak vulnerability
-Date: Wed, 04 Jun 2025 15:11:42 +0000
-Message-ID: <413942.patch.1d22f98be860@nixpkgs.nixlore.dev>
-In-Reply-To: <413942@nixpkgs.nixlore.dev>
-References: <413942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroic: 2.17.0 -> 2.17.1
+Date: Wed, 04 Jun 2025 15:11:52 +0000
+Message-ID: <413943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413942/commits/1d22f98be860df7023412ea2f7952d1be16c1080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413943
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches a disclosed unfixed vulnerability in the popular requests package
-where improper URL parsing could be fooled to disclose any credentials
-from a netrc configuration.
+Update to [Heroic 2.17.1](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.17.1)
+**Request:** Add back-port label for 25.05
 
-https://seclists.org/fulldisclosure/2025/Jun/2
+## Things done
 
-Fixes: CVE-2024-47081
+Updated and tested launch/games.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../requests/CVE-2024-47081.patch             | 28 +++++++++++++++++++
- .../python-modules/requests/default.nix       |  3 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests/CVE-2024-47081.patch
 
-diff --git a/pkgs/development/python-modules/requests/CVE-2024-47081.patch b/pkgs/development/python-modules/requests/CVE-2024-47081.patch
-new file mode 100644
-index 000000000000..61d722b9aa97
---- /dev/null
-+++ b/pkgs/development/python-modules/requests/CVE-2024-47081.patch
-@@ -0,0 +1,28 @@
-+From 57acb7c26d809cf864ec439b8bcd6364702022d5 Mon Sep 17 00:00:00 2001
-+From: Nate Prewitt <nate.prewitt@gmail.com>
-+Date: Wed, 25 Sep 2024 08:03:20 -0700
-+Subject: [PATCH] Only use hostname to do netrc lookup instead of netloc
-+
-+---
-+ src/requests/utils.py | 8 +-------
-+ 1 file changed, 1 insertion(+), 7 deletions(-)
-+
-+diff --git a/src/requests/utils.py b/src/requests/utils.py
-+index 699683e5d9..8a307ca8a0 100644
-+--- a/src/requests/utils.py
-++++ b/src/requests/utils.py
-+@@ -236,13 +236,7 @@ def get_netrc_auth(url, raise_errors=False):
-+             return
-+ 
-+         ri = urlparse(url)
-+-
-+-        # Strip port numbers from netloc. This weird `if...encode`` dance is
-+-        # used for Python 3.2, which doesn't support unicode literals.
-+-        splitstr = b":"
-+-        if isinstance(url, str):
-+-            splitstr = splitstr.decode("ascii")
-+-        host = ri.netloc.split(splitstr)[0]
-++        host = ri.hostname
-+ 
-+         try:
-+             _netrc = netrc(netrc_path).authenticators(host)
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index cc80e5bb0de0..99187427d880 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -33,6 +33,9 @@ buildPythonPackage rec {
-     # https://github.com/psf/requests/issues/6730
-     # https://github.com/psf/requests/pull/6731
-     ./ca-load-regression.patch
-+
-+    # https://seclists.org/fulldisclosure/2025/Jun/2
-+    ./CVE-2024-47081.patch
-   ];
- 
-   dependencies = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413943
+base-commit: 1e8ab31df1bf671b0cc8f8df1ff2bdddf0e6995e

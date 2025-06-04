@@ -1,19 +1,21 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove with lib Part 3
-Date: Wed, 04 Jun 2025 20:34:36 +0000
-Message-ID: <414003.c2941384265@nixpkgs.nixlore.dev>
-In-Reply-To: <414003@nixpkgs.nixlore.dev>
-References: <414003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
+Date: Wed, 04 Jun 2025 20:36:49 +0000
+Message-ID: <413925.c2941389487@nixpkgs.nixlore.dev>
+In-Reply-To: <413925@nixpkgs.nixlore.dev>
+References: <413925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414003#issuecomment-2941384265
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#issuecomment-2941389487
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is it something used in the CI config?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nope. In fact it is still used in
 
-Command: `nixpkgs-review pr 414003`
+https://github.com/NixOS/nixpkgs/blob/828045c92997e29eb9aa7c88df7cea2ce6ecca88/nixos/lib/testing/network.nix#L94-L110
+
+which got overlooked by me. If you can help migrating it to `networking.hosts`, I'll be grateful, otherwise I will take a look tommorrow. Signing off for the night!

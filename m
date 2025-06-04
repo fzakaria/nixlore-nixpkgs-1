@@ -1,27 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
-Date: Wed, 04 Jun 2025 18:39:19 +0000
-Message-ID: <413925.rc2127214749@nixpkgs.nixlore.dev>
-In-Reply-To: <413925.rc2126889569@nixpkgs.nixlore.dev>
-References: <413925@nixpkgs.nixlore.dev> <413925.rc2126889569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: 1.1.2 -> 1.2.0
+Date: Wed, 04 Jun 2025 18:41:27 +0000
+Message-ID: <413991.c2941043979@nixpkgs.nixlore.dev>
+In-Reply-To: <413991@nixpkgs.nixlore.dev>
+References: <413991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#discussion_r2127214749
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413991#issuecomment-2941043979
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -1084,14 +1084,12 @@ in
-> [...]
-> -          ) config.containers
-> -        );
-> +        networking.hosts = lib.mapAttrs (
-> +          name: cfg:
-> +          lib.mkIf (cfg.localAddress != null) {
-> +            ${head (splitString "/" cfg.localAddress)} = [ "${name}.containers" ];
-> +          }
-> +        ) config.containers;
+## `nixpkgs-review` result
 
-Yup, after a couple of tries I figured out the syntax of this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413991`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neohtop

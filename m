@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] proj: 9.6.0 -> 9.6.1
-Date: Wed, 04 Jun 2025 08:03:34 +0000
-Message-ID: <413834.patch.cd3ef2939bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] proj: fix changelog file URL
+Date: Wed, 04 Jun 2025 08:03:35 +0000
+Message-ID: <413834.patch.40ba443a8486@nixpkgs.nixlore.dev>
 In-Reply-To: <413834@nixpkgs.nixlore.dev>
 References: <413834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413834/commits/cd3ef2939bd2c60b978d0c55d9c39cc4741aba04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413834/commits/40ba443a8486a540bbbfd54470bba3f4089fa7f9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a372d31536f914500801e535c7e1bf135cc2d6ff)
+(cherry picked from commit 9aea39cab1cf070ad500047c5f08b49d6e9de43d)
 ---
- pkgs/development/libraries/proj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/proj/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index 4c26b6d854c8..0200ed5e496a 100644
+index 0200ed5e496a..be79b8659203 100644
 --- a/pkgs/development/libraries/proj/default.nix
 +++ b/pkgs/development/libraries/proj/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proj";
--  version = "9.6.0";
-+  version = "9.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "PROJ";
-     rev = finalAttrs.version;
--    hash = "sha256-sY3AIvsQnV2zi38nJs/U6zTsIgIv4/CaZaxinCg5nEs=";
-+    hash = "sha256-81wrwBB11SKhq2dTBrvbuUd97iYkTYYrYyKpk2IlHAA=";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
-   patches = [
+   meta = with lib; {
+-    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS";
++    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
+     description = "Cartographic Projections Library";
+     homepage = "https://proj.org/";
+     license = licenses.mit;

@@ -1,19 +1,19 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitify: update metadata
-Date: Wed, 04 Jun 2025 00:35:08 +0000
-Message-ID: <413598.r2894487924@nixpkgs.nixlore.dev>
-In-Reply-To: <413598@nixpkgs.nixlore.dev>
-References: <413598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.bim: 1.1.6 -> 1.1.7
+Date: Wed, 04 Jun 2025 00:37:25 +0000
+Message-ID: <413710.r2894491278@nixpkgs.nixlore.dev>
+In-Reply-To: <413710@nixpkgs.nixlore.dev>
+References: <413710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413598#pullrequestreview-2894487924
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413710#pullrequestreview-2894491278
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The CI seems to be showing results from the old name of the PR, but other than that LGTM.
+Passes all built-in unit tests.
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>

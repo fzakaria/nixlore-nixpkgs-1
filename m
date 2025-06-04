@@ -1,30 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
-Date: Wed, 04 Jun 2025 03:21:05 +0000
-Message-ID: <344503.rc2125464525@nixpkgs.nixlore.dev>
-In-Reply-To: <344503.patch.428d4f06ad0e@nixpkgs.nixlore.dev>
-References: <344503@nixpkgs.nixlore.dev> <344503.patch.428d4f06ad0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdarr-server: init at 2.25.01
+Date: Wed, 04 Jun 2025 08:36:46 +0000
+Message-ID: <344525.c2939129770@nixpkgs.nixlore.dev>
+In-Reply-To: <344525@nixpkgs.nixlore.dev>
+References: <344525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#discussion_r2125464525
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344525#issuecomment-2939129770
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
-> @@ -27,8 +27,8 @@ buildGoModule rec {
->  
->    ldflags = [
->      "-extldflags -static"
-> -    "-X github.com/ddev/ddev/pkg/versionconstants.DdevVersion=${version}"
-> -    "-X github.com/ddev/ddev/pkg/versionconstants.SegmentKey=${version}"
-> +    "-X github.com/ddev/ddev/pkg/versionconstants.DdevVersion=${src.rev}"
-> +    "-X github.com/ddev/ddev/pkg/versionconstants.SegmentKey=${src.rev}"
-
-This code is a `rev -> tag` drive-by PR away from breaking
-
-```suggestion
-    "-X github.com/ddev/ddev/pkg/versionconstants.DdevVersion=v${version}"
-    "-X github.com/ddev/ddev/pkg/versionconstants.SegmentKey=v${version}"
-```
+Hey guys, I am not going to finish this pull request, I will leave the branch up on my fork if anyone wants to continue on the work.

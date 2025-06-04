@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-klock: 0.8.0 -> 0.8.1
-Date: Wed, 04 Jun 2025 17:12:19 +0000
-Message-ID: <413873.merged.1749057139@nixpkgs.nixlore.dev>
-In-Reply-To: <413873@nixpkgs.nixlore.dev>
-References: <413873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] steam-unwrapped: 1.0.0.82 -> 1.0.0.83
+Date: Wed, 04 Jun 2025 17:13:16 +0000
+Message-ID: <413630.c2940796808@nixpkgs.nixlore.dev>
+In-Reply-To: <413630@nixpkgs.nixlore.dev>
+References: <413630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413873
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413630#issuecomment-2940796808
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c731d5ffb2df2aa04ac2f93a19f73b6655525906.
+Wait, should this get backported to 25.05?

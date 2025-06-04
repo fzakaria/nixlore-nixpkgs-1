@@ -1,62 +1,46 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ffmpy: 0.5.0 -> 0.6.0
-Date: Wed, 04 Jun 2025 04:10:54 +0000
-Message-ID: <413774.c2938403212@nixpkgs.nixlore.dev>
-In-Reply-To: <413774@nixpkgs.nixlore.dev>
-References: <413774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-powerlevel10k: 1.20.14 -> 1.20.15
+Date: Wed, 04 Jun 2025 04:17:29 +0000
+Message-ID: <413789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413774#issuecomment-2938403212
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413789
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413774 --extra-nixpkgs-config '{  }'`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- private-gpt
-- private-gpt.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 28 packages built:
-
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- rembg
-- rembg.dist
-- zotify
-- zotify.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413789
+base-commit: c0ac86376fb6d56b34dee3201b3c9847ce68ef28

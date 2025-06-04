@@ -1,77 +1,162 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/getaddrinfo: init
-Date: Wed, 04 Jun 2025 17:28:22 +0000
-Message-ID: <413986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/getaddrinfo: init
+Date: Wed, 04 Jun 2025 17:28:23 +0000
+Message-ID: <413986.patch.069c640f76ee@nixpkgs.nixlore.dev>
+In-Reply-To: <413986@nixpkgs.nixlore.dev>
+References: <413986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413986/commits/069c640f76eeb983ab07cc6d45b40f172c653769
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce a new NixOS module `networking.getaddrinfo` to allow declarative configuration of `/etc/gai.conf`, which controls address selection behavior for `getaddrinfo(3)` as defined in RFC 3484 and RFC 6724.
-
-### TODO:
- - [x] add a nixosTest for this module
-
-### Background
-
-The GNU C Library (glibc) uses [/etc/gai.conf](https://sourceware.org/git?p=glibc.git;a=blob;f=nss/getaddrinfo.c;h=6726ace6fdabdaaa64cd73f004b7ae3282e33c28;hb=HEAD#l1721) to override default address sorting preferences when resolving hostnames. These preferences are crucial in dual-stack environments (IPv4 + IPv6), where connection choices can affect latency, reachability, and policy compliance.
-
-Per the [gai.conf(5)](https://man7.org/linux/man-pages/man5/gai.conf.5.html) and [RFC 3484 §2.1](https://datatracker.ietf.org/doc/html/rfc3484#section-2.1), the address selection process considers:
-- Precedence values (to prefer e.g. native IPv6 over 6to4),
-- Scope and label rules (for local site routing preferences),
-- And optional runtime reloading (`reload` directive).
-
-### Implement
-
-This module:
-- Is enabled by default on glibc systems.
-- Exposes three customizable tables: `label`, `precedence`, and `scopev4`.
-- Skips generation if all tables are `null` (thus deferring to glibc's defaults).
-
-### References
-- RFC 3484: Default Address Selection for Internet Protocol Version 6 (IPv6)
-  https://datatracker.ietf.org/doc/html/rfc3484
-- RFC 6724: Updated Default Address Selection for IPv6
-  https://datatracker.ietf.org/doc/html/rfc6724
-- man 5 gai.conf: https://man7.org/linux/man-pages/man5/gai.conf.5.html
-- man 3 getaddrinfo: https://man7.org/linux/man-pages/man3/getaddrinfo.3.html
-
-----------
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit introduces a new NixOS module `networking.getaddrinfo` to allow
+declarative configuration of `/etc/gai.conf`, which controls address
+selection behavior for `getaddrinfo(3)` as defined in RFC 3484 and
+RFC 6724.
 ---
+ nixos/modules/config/getaddrinfo.nix | 120 +++++++++++++++++++++++++++
+ nixos/modules/module-list.nix        |   1 +
+ 2 files changed, 121 insertions(+)
+ create mode 100644 nixos/modules/config/getaddrinfo.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413986
-base-commit: 8a2b1ea115f696904d5b8e2960867adc0f697426
+diff --git a/nixos/modules/config/getaddrinfo.nix b/nixos/modules/config/getaddrinfo.nix
+new file mode 100644
+index 000000000000..f18651a9e031
+--- /dev/null
++++ b/nixos/modules/config/getaddrinfo.nix
+@@ -0,0 +1,120 @@
++{
++  pkgs,
++  lib,
++  config,
++  ...
++}:
++let
++  cfg = config.networking.getaddrinfo;
++
++  formatTableEntries =
++    tableName: table:
++    if table == null then
++      [ ]
++    else
++      lib.mapAttrsToList (cidr: val: "${tableName} ${cidr} ${toString val}") table;
++
++  gaiConfText = lib.concatStringsSep "\n" (
++    [
++      "# Generated by NixOS module networking.getaddrinfo"
++      "# Do not edit manually!"
++      "reload ${if cfg.reload then "yes" else "no"}"
++    ]
++    ++ formatTableEntries "label" cfg.label
++    ++ formatTableEntries "precedence" cfg.precedence
++    ++ formatTableEntries "scopev4" cfg.scopev4
++  );
++in
++{
++  options.networking.getaddrinfo = {
++    enable = lib.mkOption {
++      type = lib.types.bool;
++      default = pkgs.stdenv.hostPlatform.libc == "glibc";
++      defaultText = lib.literalExpression ''
++        pkgs.stdenv.hostPlatform.libc == "glibc"
++      '';
++      description = ''
++        Enables custom address sorting configuration for {manpage}`getaddrinfo(3)` according to RFC 3484.
++
++        This option generates a {file}`/etc/gai.conf` file to override the default address sorting tables,
++        as described in {manpage}`gai.conf(5)`.
++
++        This setting is only applicable when using the GNU C Library (glibc).
++        It has no effect with other libc implementations.
++      '';
++    };
++
++    reload = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Determines whether a process should detect changes to the configuration file since it was last read.
++
++        If enabled, the file is re-read automatically. This may cause issues in multithreaded applications
++        and is generally discouraged.
++      '';
++    };
++
++    label = lib.mkOption {
++      type = lib.types.nullOr (lib.types.attrsOf lib.types.int);
++      default = null;
++      description = ''
++        Adds entries to the label table, as described in section 2.1 of RFC 3484.
++
++        If any label entries are provided, the glibc’s default label table is ignored.
++      '';
++      example = {
++        "::/0" = 1;
++        "2002::/16" = 2;
++        "::/96" = 3;
++        "::ffff:0:0/96" = 4;
++        "fec0::/10" = 5;
++        "fc00::/7" = 6;
++        "2001:0::/32" = 7;
++      };
++    };
++
++    precedence = lib.mkOption {
++      type = lib.types.nullOr (lib.types.attrsOf lib.types.int);
++      default = null;
++      description = ''
++        Similar to {option}`networking.getaddrinfo.label`, but this option
++        defines entries for the precedence table instead.
++
++        See sections 2.1 and 10.3 of RFC 3484 for details.
++
++        Providing any value will disable the glibc's default precedence table.
++      '';
++      example = {
++        "::1/128" = 50;
++        "::/0" = 40;
++        "2002::/16" = 30;
++        "::/96" = 20;
++        "::ffff:0:0/96" = 10;
++      };
++    };
++
++    scopev4 = lib.mkOption {
++      type = lib.types.nullOr (lib.types.attrsOf lib.types.int);
++      default = null;
++      description = ''
++        Adds custom rules to the IPv4 scope table.
++
++        By default, the scope IDs described in section 3.2 of RFC 6724 are used.
++
++        Modifying these values is rarely necessary.
++      '';
++      example = {
++        "::ffff:169.254.0.0/112" = 2;
++        "::ffff:127.0.0.0/104" = 2;
++        "::ffff:0.0.0.0/96" = 14;
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.etc."gai.conf".text = gaiConfText;
++  };
++
++  meta.maintainers = with lib.maintainers; [ moraxyc ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 955bd480d6c7..cb41e5b4df00 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -8,6 +8,7 @@
+   ./config/fonts/fontdir.nix
+   ./config/fonts/ghostscript.nix
+   ./config/fonts/packages.nix
++  ./config/getaddrinfo.nix
+   ./config/gtk/gtk-icon-cache.nix
+   ./config/i18n.nix
+   ./config/iproute2.nix

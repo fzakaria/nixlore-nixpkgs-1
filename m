@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlint: 3.6.4 -> 3.6.6
-Date: Wed, 04 Jun 2025 08:00:17 +0000
-Message-ID: <413805.merged.1749024017@nixpkgs.nixlore.dev>
-In-Reply-To: <413805@nixpkgs.nixlore.dev>
-References: <413805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.41.1 -> 0.41.7
+Date: Wed, 04 Jun 2025 08:00:51 +0000
+Message-ID: <413790.merged.1749024051@nixpkgs.nixlore.dev>
+In-Reply-To: <413790@nixpkgs.nixlore.dev>
+References: <413790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413790
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f1b64449f15b79e38956a3b9152f1628587e43.
+Merged into master as eb1f17847dbc859f5976a991a36d3cd25a78826d.

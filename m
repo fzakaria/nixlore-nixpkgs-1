@@ -1,37 +1,48 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docu
-Date: Wed, 04 Jun 2025 11:05:35 +0000
-Message-ID: <413872.patch.b06b6d969f23@nixpkgs.nixlore.dev>
-In-Reply-To: <413872@nixpkgs.nixlore.dev>
-References: <413872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ameba-ls: init at 0.1.0
+Date: Wed, 04 Jun 2025 11:06:55 +0000
+Message-ID: <413869.c2939603110@nixpkgs.nixlore.dev>
+In-Reply-To: <413869@nixpkgs.nixlore.dev>
+References: <413869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872/commits/b06b6d969f23bd4f5ae47279772ffa7973ab92e7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413869#issuecomment-2939603110
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f5f844763c9b2895173d1f23e171fe4692df54c)
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 04557b36753b..13134c7a4112 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -21,12 +21,11 @@
- }:
- 
- let
-+  # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
-   # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
-   pythonCustom = python3.override {
-     self = pythonCustom;
-     packageOverrides = _: super: {
--      # include a compatible pyopenssl version: https://github.com/NixOS/nixpkgs/issues/379291
--      # remove ASAP: https://github.com/googleapis/google-api-python-client/issues/2554
-       pyopenssl = super.pyopenssl.overridePythonAttrs (old: rec {
-         version = "24.2.1";
-         src = old.src.override {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413869`
+Commit: `a65c5fdf23afc355706d601f52a1585c8d4d1b47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls

@@ -1,46 +1,106 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sfcgal: 2.0.0 -> 2.1.0
-Date: Wed, 04 Jun 2025 09:01:23 +0000
-Message-ID: <413849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sfcgal: 2.0.0 -> 2.1.0
+Date: Wed, 04 Jun 2025 09:01:24 +0000
+Message-ID: <413849.patch.f9dbeeb519dc@nixpkgs.nixlore.dev>
+In-Reply-To: <413849@nixpkgs.nixlore.dev>
+References: <413849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413849/commits/f9dbeeb519dcfd93fd1698fd4da7662088bc1ba3
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sf/sfcgal/cmake-fix.patch | 48 --------------------------
+ pkgs/by-name/sf/sfcgal/package.nix     |  9 ++---
+ 2 files changed, 2 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/sf/sfcgal/cmake-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413849
-base-commit: adec134fc27c6c2b698125c7ab3c20b864c11e51
+diff --git a/pkgs/by-name/sf/sfcgal/cmake-fix.patch b/pkgs/by-name/sf/sfcgal/cmake-fix.patch
+deleted file mode 100644
+index 1614fe6323f3..000000000000
+--- a/pkgs/by-name/sf/sfcgal/cmake-fix.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 07a6c2e5..37c33d92 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -221,7 +221,7 @@ if(NOT DEFINED CMAKE_INSTALL_LIBDIR)
+-   set(CMAKE_INSTALL_LIBDIR "${_LIBDIR_DEFAULT}" CACHE PATH "object code libraries (${_LIBDIR_DEFAULT})")
+- endif()
+- 
+--SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
+-+SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
+- SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+- #SET(CMAKE_MACOSX_RPATH ON)
+- 
+-@@ -260,6 +260,10 @@ if ( "${CMAKE_BUILD_TYPE}" STREQUAL "Debug" )
+- else()
+-   set( SFCGAL_LIB_NAME "SFCGAL" )
+- endif()
+-+
+-+if ( UNIX )
+-+  include(GNUInstallDirs)
+-+endif()
+- #set( SFCGAL_LIB_NAME ${${CMAKE_BUILD_TYPE}
+- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/sfcgal-config.in ${CMAKE_CURRENT_BINARY_DIR}/sfcgal-config @ONLY)
+- install( PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/sfcgal-config DESTINATION bin )
+-diff --git a/sfcgal-config.in b/sfcgal-config.in
+-index a0e992c5..49615c13 100755
+---- a/sfcgal-config.in
+-+++ b/sfcgal-config.in
+-@@ -1,6 +1,6 @@
+- #!/bin/sh
+- prefix=@CMAKE_INSTALL_PREFIX@
+--libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+-+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+- 
+- usage()
+- {
+-diff --git a/sfcgal.pc.in b/sfcgal.pc.in
+-index 968cb407..bf517d02 100644
+---- a/sfcgal.pc.in
+-+++ b/sfcgal.pc.in
+-@@ -1,6 +1,6 @@
+- prefix=@CMAKE_INSTALL_PREFIX@
+- exec_prefix=${prefix}
+--libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+-+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+- includedir=${prefix}/include
+- 
+- Name: sfcgal
+diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
+index dc2163ceb568..f863215740d0 100644
+--- a/pkgs/by-name/sf/sfcgal/package.nix
++++ b/pkgs/by-name/sf/sfcgal/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sfcgal";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitLab {
+     owner = "sfcgal";
+     repo = "SFCGAL";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-cx0QJCtAPR/WkWPpH+mZvq2803eDT7b+qlI5ma+CveE=";
++    hash = "sha256-m8oyfL3rF4qLugoEFa8iiqS5D1Oljg+x1qMp9KfiQ5c=";
+   };
+ 
+   buildInputs = [
+@@ -29,11 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  patches = [
+-    # https://gitlab.com/sfcgal/SFCGAL/-/merge_requests/384
+-    ./cmake-fix.patch
+-  ];
+-
+   meta = {
+     description = "C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations";
+     homepage = "https://sfcgal.gitlab.io/SFCGAL/";

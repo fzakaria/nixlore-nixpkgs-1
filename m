@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libusbmuxd: 2.1.0 -> 2.1.1
-Date: Wed, 04 Jun 2025 22:31:48 +0000
-Message-ID: <414082.patch.2935f0dbd441@nixpkgs.nixlore.dev>
-In-Reply-To: <414082@nixpkgs.nixlore.dev>
-References: <414082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pydevccu: 0.1.10 -> 0.1.11
+Date: Wed, 04 Jun 2025 22:34:14 +0000
+Message-ID: <414073.rc2127547852@nixpkgs.nixlore.dev>
+In-Reply-To: <414073.patch.14e063a3f93a@nixpkgs.nixlore.dev>
+References: <414073@nixpkgs.nixlore.dev> <414073.patch.14e063a3f93a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414082/commits/2935f0dbd4418f13541e8bcbee043c9052195df2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073#discussion_r2127547852
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libusbmuxd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+> @@ -9,13 +9,13 @@
+>  buildHomeAssistantComponent rec {
+>    owner = "SukramJ";
+>    domain = "homematicip_local";
+> -  version = "1.83.0";
+> +  version = "1.84.0b2";
 
-diff --git a/pkgs/by-name/li/libusbmuxd/package.nix b/pkgs/by-name/li/libusbmuxd/package.nix
-index 5b83647f9a3b..0c8ccdc34737 100644
---- a/pkgs/by-name/li/libusbmuxd/package.nix
-+++ b/pkgs/by-name/li/libusbmuxd/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libusbmuxd";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "libusbmuxd";
-     rev = version;
--    hash = "sha256-coQqNGPsqrOYbBjO0eQZQNK8ZTB+ZzfMWvQ6Z1by9PY=";
-+    hash = "sha256-o1EFY/cv+pQrGexvPOwMs5mz9KRcffnloXCQXMzbmDY=";
-   };
- 
-   nativeBuildInputs = [
+Let's wait until there's a proper release.

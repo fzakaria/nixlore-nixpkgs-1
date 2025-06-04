@@ -1,46 +1,140 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [haskell-updates] haskellPackages.persistent-test: pin to < 2.13.1.4, match persistent
-Date: Wed, 04 Jun 2025 12:19:49 +0000
-Message-ID: <413885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.persistent-test: pin to < 2.13.1.4, match persistent
+Date: Wed, 04 Jun 2025 12:19:50 +0000
+Message-ID: <413885.patch.c327ff43ba49@nixpkgs.nixlore.dev>
+In-Reply-To: <413885@nixpkgs.nixlore.dev>
+References: <413885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413885/commits/c327ff43ba4971f9bb980ad0d548c11ca7d37b4f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Since Stackage LTS doesn't run test suites, PVP legal updates can
+sometimes break test suites. This happened here. See the comment for
+details.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Presumably because of configuration ordering, there's no elegant way to
+override a constraint from stackage.yaml at the moment.
 ---
+ .../haskell-modules/configuration-common.nix  | 10 +++
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 70 +++++++++++++++++++
+ 3 files changed, 81 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413885
-base-commit: 443e53e24bdf47b4e9bd6e76ef779aa971920d05
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 49ceb97a6089..25224612555a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1581,6 +1581,16 @@ with haskellLib;
+       # https://github.com/NixOS/nixpkgs/issues/198495
+       (dontCheckIf (pkgs.postgresqlTestHook.meta.broken) super.persistent-postgresql);
+ 
++  # Downgrade persistent-test to a version that's compatible with
++  # persistent < 2.16 (which Stackage prescribed).  Unfortunately, the
++  # bad version of persistent-test slipped into Stackage LTS because
++  # PVP allows it and LTS doesn't continuously run test suites (contrary
++  # to nightly).
++  # See also https://github.com/yesodweb/persistent/pull/1584#issuecomment-2939756529
++  #          https://github.com/commercialhaskell/stackage/issues/7768
++  persistent-test_2_13_1_4 = dontDistribute super.persistent-test;
++  persistent-test = doDistribute self.persistent-test_2_13_1_3;
++
+   # Needs matching lsp-types
+   # Allow lens >= 5.3
+   lsp_2_4_0_0 = doDistribute (
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index beeb87c5306f..11c84166d813 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -107,6 +107,7 @@ extra-packages:
+   - ormolu == 0.5.2.0                   # 2023-08-08: preserve for ghc 9.0
+   - ormolu == 0.7.2.0                   # 2023-11-13: for ghc-lib-parser 9.6 compat
+   - ormolu == 0.7.7.0                   # 2025-01-27: for ghc 9.10 compat
++  - persistent-test < 2.13.1.4          # 2025-06-04: incompatible with persistent < 2.16, see conf*-common.nix
+   - postgresql-binary < 0.14            # 2025-01-19: Needed for building postgrest
+   - primitive-unlifted == 0.1.3.1       # 2024-03-16: preserve for ghc 9.2
+   - retrie < 1.2.0.0                    # 2022-12-30: preserve for ghc < 9.2
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 817205013460..3cbccd7b215a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -512280,6 +512280,76 @@ self: {
+     }
+   ) { };
+ 
++  "persistent-test_2_13_1_3" = callPackage (
++    {
++      mkDerivation,
++      aeson,
++      base,
++      blaze-html,
++      bytestring,
++      conduit,
++      containers,
++      exceptions,
++      hspec,
++      hspec-expectations,
++      http-api-data,
++      HUnit,
++      monad-control,
++      monad-logger,
++      mtl,
++      path-pieces,
++      persistent,
++      QuickCheck,
++      quickcheck-instances,
++      random,
++      resourcet,
++      text,
++      time,
++      transformers,
++      transformers-base,
++      unliftio,
++      unliftio-core,
++      unordered-containers,
++    }:
++    mkDerivation {
++      pname = "persistent-test";
++      version = "2.13.1.3";
++      sha256 = "0qqv00nlqpnfx4h3kkd8k0y41a8dfmgj0rc0smdf6p4kl2g1hrdl";
++      libraryHaskellDepends = [
++        aeson
++        base
++        blaze-html
++        bytestring
++        conduit
++        containers
++        exceptions
++        hspec
++        hspec-expectations
++        http-api-data
++        HUnit
++        monad-control
++        monad-logger
++        mtl
++        path-pieces
++        persistent
++        QuickCheck
++        quickcheck-instances
++        random
++        resourcet
++        text
++        time
++        transformers
++        transformers-base
++        unliftio
++        unliftio-core
++        unordered-containers
++      ];
++      description = "Tests for Persistent";
++      license = lib.licenses.mit;
++      hydraPlatforms = lib.platforms.none;
++    }
++  ) { };
++
+   "persistent-test" = callPackage (
+     {
+       mkDerivation,

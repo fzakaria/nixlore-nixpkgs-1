@@ -1,28 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spectre-meltdown-checker: update, updateScript, replace-fail
-Date: Wed, 04 Jun 2025 03:36:19 +0000
-Message-ID: <404003.rc2125502375@nixpkgs.nixlore.dev>
-In-Reply-To: <404003.patch.ccb9ae1decb8@nixpkgs.nixlore.dev>
-References: <404003@nixpkgs.nixlore.dev> <404003.patch.ccb9ae1decb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwl: init module
+Date: Wed, 04 Jun 2025 19:50:21 +0000
+Message-ID: <403978.rc2127326954@nixpkgs.nixlore.dev>
+In-Reply-To: <403978.patch.be1545fc17a6@nixpkgs.nixlore.dev>
+References: <403978@nixpkgs.nixlore.dev> <403978.patch.be1545fc17a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404003#discussion_r2125502375
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#discussion_r2127326954
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spectre-meltdown-checker/package.nix b/pkgs/by-name/sp/spectre-meltdown-checker/package.nix
-> @@ -1,26 +1,29 @@
+> diff --git a/nixos/modules/programs/wayland/dwl.nix b/nixos/modules/programs/wayland/dwl.nix
+> @@ -0,0 +1,102 @@
 > [...]
->    };
->  
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
->    prePatch = ''
->      substituteInPlace spectre-meltdown-checker.sh \
-> -      --replace /bin/echo ${coreutils}/bin/echo
-> +      --replace-fail /bin/echo ${coreutils}/bin/echo
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.programs.dwl;
+> +in
+> +{
 
 ```suggestion
-      --replace-fail /bin/echo ${lib.getExe' coreutils "echo"}
+{
+  meta.maintainers = with lib.maintainers; [ gurjaka ];
+```

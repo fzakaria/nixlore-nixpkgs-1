@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tasks/filesystems/btrfs: Use fully qualified lib namespace instead of inherit it
-Date: Tue, 03 Jun 2025 23:45:48 +0000
-Message-ID: <404393.c2937750423@nixpkgs.nixlore.dev>
-In-Reply-To: <404393@nixpkgs.nixlore.dev>
-References: <404393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: correct WMClass
+Date: Wed, 04 Jun 2025 09:34:10 +0000
+Message-ID: <404154.c2939313714@nixpkgs.nixlore.dev>
+In-Reply-To: <404154@nixpkgs.nixlore.dev>
+References: <404154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404393#issuecomment-2937750423
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404154#issuecomment-2939313714
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy I thought there was consensus as i was often asked to do so in the past for other pulls ... through I can not point to some doc - if there is no consensus we should move towards one ... I personally just wana have it explizite for the building layers and just be lazy on the "end user" side
+Hello! I'm the only active maintainer for this package. Could somebody merge please? Thanks!

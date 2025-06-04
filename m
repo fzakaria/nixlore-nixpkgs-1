@@ -1,41 +1,35 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] dust: enable tests
-Date: Wed, 04 Jun 2025 21:31:19 +0000
-Message-ID: <414061.patch.f4fdc977bb79@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] dust: add defelo as maintainer
+Date: Wed, 04 Jun 2025 21:31:20 +0000
+Message-ID: <414061.patch.bd8f2cd42587@nixpkgs.nixlore.dev>
 In-Reply-To: <414061@nixpkgs.nixlore.dev>
 References: <414061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414061/commits/f4fdc977bb7990211705ce0d94a4eff31dd5200c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414061/commits/bd8f2cd42587521511b7eda3e2e1202d1f0cfc57
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 813693e40cb544e0678533e55cda2a0ce2f01560)
+(cherry picked from commit 680dda8cf1f6efce2affeb2aeeb3f9d089c90e48)
 ---
- pkgs/by-name/du/dust/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/du/dust/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 5d5a33ce0db5..a0eb8ecc462d 100644
+index a0eb8ecc462d..bbcfa8fd96be 100644
 --- a/pkgs/by-name/du/dust/package.nix
 +++ b/pkgs/by-name/du/dust/package.nix
-@@ -31,7 +31,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  doCheck = false;
-+  checkFlags = [
-+    # disable tests that depend on the unicode files we removed above
-+    "--skip=test_show_files_by_type"
-+  ];
-+
-+  preCheck = ''
-+    # These tests depend on the disk format of the build host.
-+    rm tests/test_exact_output.rs
-+    rm tests/tests_symlinks.rs
-+  '';
- 
-   postInstall = ''
-     installManPage man-page/dust.1
+@@ -59,7 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/bootandy/dust";
+     changelog = "https://github.com/bootandy/dust/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ aaronjheng ];
++    maintainers = with lib.maintainers; [
++      aaronjheng
++      defelo
++    ];
+     mainProgram = "dust";
+   };
+ })

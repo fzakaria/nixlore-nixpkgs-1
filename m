@@ -1,47 +1,17 @@
-From: "Bloxx12" <charlie@charlieroot.dev>
+From: "mattfield" <mattfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nh: 4.1.0 -> 4.1.2
-Date: Wed, 04 Jun 2025 20:27:00 +0000
-Message-ID: <414046.patch.2cd30b1b7762@nixpkgs.nixlore.dev>
-In-Reply-To: <414046@nixpkgs.nixlore.dev>
-References: <414046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.21.0 -> 0.22.0
+Date: Wed, 04 Jun 2025 20:27:13 +0000
+Message-ID: <413815.r2898016185@nixpkgs.nixlore.dev>
+In-Reply-To: <413815@nixpkgs.nixlore.dev>
+References: <413815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414046/commits/2cd30b1b7762ac8c72c2ea1e178a0fb599d3db02
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413815#pullrequestreview-2898016185
+X-GitHub-Login: mattfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-index 85e860a9bbde..e2039517580b 100644
---- a/pkgs/by-name/nh/nh/package.nix
-+++ b/pkgs/by-name/nh/nh/package.nix
-@@ -18,13 +18,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nh";
--  version = "4.1.0";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OiuhBrJe1AyVxC+AV4HMJ+vhDvUfCyLpBmj+Fy7MDtM=";
-+    hash = "sha256-v02NsZ589zzPq5xsCxyrG1/ZkFbbMkUthly50QdmYKo=";
-   };
- 
-   strictDeps = true;
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-/tbmzGUd1b4oa+29+eFdkE4l8vxMoIdHx40YgErY9pY=";
-+  cargoHash = "sha256-R2S0gbT3DD/Dtx8edqhD0fpDqe8AJgyLmlPoNEKm4BA=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Reviewed-by: mattfield <mattfield@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "yunusnode" <yunusnode@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsc-safenet: 10.8.28 -> 10.8.1050
-Date: Thu, 29 May 2025 05:24:50 +0000
-Message-ID: <355186.c2918330502@nixpkgs.nixlore.dev>
-In-Reply-To: <355186@nixpkgs.nixlore.dev>
-References: <355186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: fixes for pkgsCross.aarch64-android-prebuilt
+Date: Wed, 04 Jun 2025 19:06:26 +0000
+Message-ID: <355543.merged.1749063986@nixpkgs.nixlore.dev>
+In-Reply-To: <355543@nixpkgs.nixlore.dev>
+References: <355543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355186#issuecomment-2918330502
-X-GitHub-Login: yunusnode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have e-signature belonging to safenet, I installed it. Safenet client was installed but unfortunately it does not work. The icon should appear in the status bar when the client is run and the client should see the signature when client tools is opened, but it is not working. I request it to be reviewed again. (In addition, I use hyprland)
+Merged into haskell-updates as a8e61853397f8cd41e4c02fb962f9047b956ee16.

@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rrvsh" <rrvsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
-Date: Wed, 04 Jun 2025 22:31:10 +0000
-Message-ID: <412913.c2941776550@nixpkgs.nixlore.dev>
-In-Reply-To: <412913@nixpkgs.nixlore.dev>
-References: <412913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librechat: init module
+Date: Wed, 04 Jun 2025 22:40:50 +0000
+Message-ID: <412668.c2941811481@nixpkgs.nixlore.dev>
+In-Reply-To: <412668@nixpkgs.nixlore.dev>
+References: <412668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#issuecomment-2941776550
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412668#issuecomment-2941811481
+X-GitHub-Login: rrvsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `libfaketime` on darwin:
-```
-# Begin functests/test_exclude_mono.sh
-# PLATFORM=mac
-out= When not faking monotonic time, timestamps should be different ref= - bad
-# functests/test_exclude_mono.sh summary: 0 succeeded, 1 failed
-testframe.sh: error: functests/test_exclude_mono.sh run exit_status=1!
-# End functests/test_exclude_mono.sh - BAD
+@niklaskorz @74k1 Could you try out this module and let me know if it works and if I should make any changes? Thanks!

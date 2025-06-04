@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pihole-ftl: 6.2.2 -> 6.2.3
-Date: Wed, 04 Jun 2025 19:15:56 +0000
-Message-ID: <414020.patch.6aac339df80a@nixpkgs.nixlore.dev>
-In-Reply-To: <414020@nixpkgs.nixlore.dev>
-References: <414020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snappy-15-knots: init at 1.2.1
+Date: Wed, 04 Jun 2025 19:18:20 +0000
+Message-ID: <414018.c2941167915@nixpkgs.nixlore.dev>
+In-Reply-To: <414018@nixpkgs.nixlore.dev>
+References: <414018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414020/commits/6aac339df80a309bc23dde808775c30a95d13171
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414018#issuecomment-2941167915
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pihole-ftl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
-index 1f9d054cfb7f..855e3d01087e 100644
---- a/pkgs/by-name/pi/pihole-ftl/package.nix
-+++ b/pkgs/by-name/pi/pihole-ftl/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pihole-ftl";
--  version = "6.2.2";
-+  version = "6.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "pi-hole";
-     repo = "FTL";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VFoltLlzKJCeJWQ2SzbvQxcYNBhZtWqFjzO3rjuBAdE=";
-+    hash = "sha256-d1kpkBKuc30oIT1dRac8gkzh36Yyg80cizNRbyZ4424=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414018`
+Commit: `e00ebd2ce854745bd87672cfc8dfdecdd3a5c2fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.snappy-15-knots
+- python312Packages.snappy-15-knots.dist
+- python312Packages.snappy-manifolds
+- python312Packages.snappy-manifolds.dist
+- python313Packages.snappy-15-knots
+- python313Packages.snappy-15-knots.dist
+- python313Packages.snappy-manifolds
+- python313Packages.snappy-manifolds.dist

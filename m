@@ -1,19 +1,15 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podofo: adopt, clean up version names, change default version, init 1.0, 0.10.4 -> 0.10.5, etc
-Date: Wed, 04 Jun 2025 11:18:09 +0000
-Message-ID: <412792.r2896330917@nixpkgs.nixlore.dev>
-In-Reply-To: <412792@nixpkgs.nixlore.dev>
-References: <412792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.ollama: 0.4.8 -> 0.5.1
+Date: Wed, 04 Jun 2025 12:16:47 +0000
+Message-ID: <412766.r2896505844@nixpkgs.nixlore.dev>
+In-Reply-To: <412766@nixpkgs.nixlore.dev>
+References: <412766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412792#pullrequestreview-2896330917
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412766#pullrequestreview-2896505844
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested `horizon-eda`. The PDF export is still functional.
-
-Reviewed-by: jue89 <jue89@users.noreply.github.com>
+@fabaff Can we fix frigate?

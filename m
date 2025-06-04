@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-metrics: init at 0.2.6
-Date: Wed, 04 Jun 2025 13:25:22 +0000
-Message-ID: <412961.c2940039536@nixpkgs.nixlore.dev>
-In-Reply-To: <412961@nixpkgs.nixlore.dev>
-References: <412961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensnitch: 1.6.9 -> 1.7.0.0
+Date: Wed, 04 Jun 2025 13:30:30 +0000
+Message-ID: <412616.c2940056844@nixpkgs.nixlore.dev>
+In-Reply-To: <412616@nixpkgs.nixlore.dev>
+References: <412616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412961#issuecomment-2940039536
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412616#issuecomment-2940056844
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412961`
-Commit: `8a7602273eaba7c142f4109f9d97b5bdceb772af`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-metrics
+Hmm... that might have been fixed in https://github.com/evilsocket/opensnitch/commit/159494d1e242c1ad8ac81c4be128e97324630ec2 again... Kinda hard to bisect something that is not just broken and works, but has multiple versions of broke and working, not necessarily attached...

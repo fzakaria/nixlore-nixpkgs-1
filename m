@@ -1,26 +1,19 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recordbox: 0.9.3 -> 0.10.2
-Date: Wed, 04 Jun 2025 15:41:05 +0000
-Message-ID: <413952.c2940517456@nixpkgs.nixlore.dev>
-In-Reply-To: <413952@nixpkgs.nixlore.dev>
-References: <413952@nixpkgs.nixlore.dev>
+Subject: Re: gg-jj: gtk error dispatching to wayland display
+Date: Wed, 04 Jun 2025 15:42:08 +0000
+Message-ID: <413937.c2940520921@nixpkgs.nixlore.dev>
+In-Reply-To: <413937@nixpkgs.nixlore.dev>
+References: <413937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413952#issuecomment-2940517456
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937#issuecomment-2940520921
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Already upstream: https://github.com/tauri-apps/tauri/issues/10702
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sorry for not looking there first 😅 
 
-Command: `nixpkgs-review pr 413952`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- recordbox
+The suggested workaround of `WEBKIT_DISABLE_DMABUF_RENDERER=1 gg` works :tada:

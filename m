@@ -1,34 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.reflex: 0.7.12 -> 0.7.14
-Date: Tue, 03 Jun 2025 19:41:07 +0000
-Message-ID: <411277.c2936900270@nixpkgs.nixlore.dev>
-In-Reply-To: <411277@nixpkgs.nixlore.dev>
-References: <411277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs.writers: update `writeNginxConfig` and add `writeProcessComposeConfig`
+Date: Wed, 04 Jun 2025 01:07:28 +0000
+Message-ID: <411275.rc2125222521@nixpkgs.nixlore.dev>
+In-Reply-To: <411275.patch.0f9ca74796e3@nixpkgs.nixlore.dev>
+References: <411275@nixpkgs.nixlore.dev> <411275.patch.0f9ca74796e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411277#issuecomment-2936900270
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411275#discussion_r2125222521
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+> @@ -1088,28 +1087,62 @@ rec {
+> [...]
+> +        text = builtins.toJSON value;
+> +        nativeBuildInputs = with pkgs; [
+> +          jq
+> +          process-compose
+> +        ];
+> +      } # sh
+> +      ''
+> +        jq . < "$textPath" > "$out"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 411277 --extra-nixpkgs-config '{  }'`
-Commit: `0b2173118682fda6141d2d39d5e7125c5f369f97`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
+I'd probably just use the YAML writer in Nixpkgs here (I don't have the attribute name offhand unfortunately).

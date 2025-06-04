@@ -1,61 +1,31 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.certbot-dns-inwx: add missing dependency, fix typo and remove usage of with lib
-Date: Wed, 04 Jun 2025 13:44:55 +0000
-Message-ID: <413912.patch.1ac8b0d42095@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] certbot-full: add certbot-dns-inwx
+Date: Wed, 04 Jun 2025 13:44:56 +0000
+Message-ID: <413912.patch.7d3ebead0065@nixpkgs.nixlore.dev>
 In-Reply-To: <413912@nixpkgs.nixlore.dev>
 References: <413912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413912/commits/1ac8b0d420956a66408c7afe5af595a5df4aeeb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413912/commits/7d3ebead0065ca00f23717cd6faa21f8e8a72750
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bf209e2fc10073bdda8abfd16405b6bdf0fa76b)
+(cherry picked from commit 2437df377415eefcf586a2a6be4f092172b95652)
 ---
- .../python-modules/certbot-dns-inwx/default.nix      | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/certbot-dns-inwx/default.nix b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-index 88e0f0c58cb6..d04b7b04391f 100644
---- a/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-+++ b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   acme,
-   certbot,
-+  inwx-domrobot,
- }:
- 
- buildPythonPackage rec {
-@@ -21,23 +22,24 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     acme
-     certbot
-+    inwx-domrobot
-   ];
- 
-   # Doesn't have any tests
-   doCheck = false;
- 
--  pytestImportsCheck = [ "certbot_dns_inwx" ];
-+  pythonImportsCheck = [ "certbot_dns_inwx" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "INWX DNS Authenticator plugin for Certbot";
-     homepage = "https://github.com/oGGy990/certbot-dns-inwx";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
--    maintainers = with maintainers; [ onny ];
-+    maintainers = with lib.maintainers; [ onny ];
-   };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f5fe3c98a04..d50cbd1d4361 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7943,6 +7943,7 @@ with pkgs;
+     cp: with cp; [
+       # FIXME unbreak certbot-dns-cloudflare
+       certbot-dns-google
++      certbot-dns-inwx
+       certbot-dns-ovh
+       certbot-dns-rfc2136
+       certbot-dns-route53

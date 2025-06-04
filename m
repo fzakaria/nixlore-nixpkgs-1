@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunar-client: 3.3.8 -> 3.3.9
-Date: Wed, 04 Jun 2025 18:06:24 +0000
-Message-ID: <413955.c2940925344@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 18:06:33 +0000
+Message-ID: <413955.merged.1749060393@nixpkgs.nixlore.dev>
 In-Reply-To: <413955@nixpkgs.nixlore.dev>
 References: <413955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413955#issuecomment-2940925344
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413955
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 968c06a67be7aaea803dd1f47944597fd394e065.

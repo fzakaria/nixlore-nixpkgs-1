@@ -1,47 +1,18 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "komar007" <komar007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic-unwrapped: 2.17.0 -> 2.17.1
-Date: Wed, 04 Jun 2025 14:47:45 +0000
-Message-ID: <413933.patch.f1d85a79074a@nixpkgs.nixlore.dev>
-In-Reply-To: <413933@nixpkgs.nixlore.dev>
-References: <413933@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux: black screen/freeze after wake up from hibernate on amdgpu/framework laptop 13
+Date: Wed, 04 Jun 2025 14:48:50 +0000
+Message-ID: <413932.c2940340456@nixpkgs.nixlore.dev>
+In-Reply-To: <413932@nixpkgs.nixlore.dev>
+References: <413932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413933/commits/f1d85a79074a6d3fb245e3f0015fb3587ad3dd5e
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413932#issuecomment-2940340456
+X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/refs/tags/v2.17.0...refs/tags/v2.17.1
+Yes, I have reproduced the problem on 6.12.30 from 25.05. That is https://github.com/NixOS/nixpkgs/commit/7282cb574e0607e65224d33be8241eae7cfe0979 (as in [`flake.lock`](https://github.com/komar007/komar-os/blob/145a120087f81d12c22873b26b7fda60193c807f/flake.lock#L251) from my config above.
+However, I just updated nixpkgs source a few minutes ago and I cannot reproduce it any more on 6.12.31.
 
-Changelog: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases
----
- pkgs/by-name/he/heroic-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 90cce11b353d..944936fbe444 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -22,18 +22,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.17.0";
-+  version = "2.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tjme43vw+aIjyXBIsaNE8+bWrLKpIDJZpQaKb/bJYFQ=";
-+    hash = "sha256-8vmFgLtFvS9JtbQbUNdSHr9zZaTZnQ2ntSueLcCICaE=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-cV0+HZb6g65kGu1zOBueY954ol1bLGW8ddCniwAVWcw=";
-+    hash = "sha256-9WCIdQ91IU8pfq6kpbmmn6APBTNwpCi9ovgRuWYUad8=";
-   };
- 
-   nativeBuildInputs = [
+The specific version I am using now which I have confirmed to work correctly is https://github.com/NixOS/nixpkgs/commit/10d7f8d34e5eb9c0f9a0485186c1ca691d2c5922

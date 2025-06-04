@@ -1,28 +1,23 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/wstunnel: remove unneeded function args
-Date: Wed, 04 Jun 2025 23:21:06 +0000
-Message-ID: <414091.patch.e9e9db0de64e@nixpkgs.nixlore.dev>
-In-Reply-To: <414091@nixpkgs.nixlore.dev>
-References: <414091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
+Date: Wed, 04 Jun 2025 23:21:29 +0000
+Message-ID: <414087.rc2127586036@nixpkgs.nixlore.dev>
+In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
+References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414091/commits/e9e9db0de64e4bdddcf8b8c789b75ccaa56d7085
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127586036
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/wstunnel.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/co/commitlint-rs/package.nix b/pkgs/by-name/co/commitlint-rs/package.nix
+> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = {
+>      description = "Lint commit messages with conventional commit messages";
+>      homepage = "https://keisukeyamashita.github.io/commitlint-rs";
+> -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
+> +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
 
-diff --git a/nixos/tests/wstunnel.nix b/nixos/tests/wstunnel.nix
-index 12547213f20b..7a0a8ce3496a 100644
---- a/nixos/tests/wstunnel.nix
-+++ b/nixos/tests/wstunnel.nix
-@@ -1,5 +1,3 @@
--{ lib, ... }:
--
- let
-   certs = import ./common/acme/server/snakeoil-certs.nix;
-   domain = certs.domain;
+I agree and I have strong preference for something that doesn't require changing the changelog URL whenever the tag format changes, especially since @r-ryantm does the latter automatically.

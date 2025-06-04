@@ -1,24 +1,68 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgraphics: revert switch to spng
-Date: Wed, 04 Jun 2025 14:29:25 +0000
-Message-ID: <413682.c2940265584@nixpkgs.nixlore.dev>
-In-Reply-To: <413682@nixpkgs.nixlore.dev>
-References: <413682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
+Date: Wed, 04 Jun 2025 14:29:37 +0000
+Message-ID: <413925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413682#issuecomment-2940265584
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. So currently, `libspng` is failing to build, see the log of CI: https://hydra.nixos.org/build/298695966/log
-So, some fix is needed, or hyprland will be *hard* broken (as in, build failure broken). While this is technically only a test failure of spng, it shows obvious bitrot. Which is obviously problematic.
+There is already `networking.hosts` that replicates its features with the added benefit of defining multiple hostnames for same IP in a list.
 
-`libspng` is an alternative implementation of `libpng`. `libpng` has seen countless CVEs in the past, and there is no good reason why spng would magically not have similar issues. If there were an actual reasoning in the original commit adding this new external dependency, maybe this patch wouldn't have been the first choice. As it stands, the upstream commit was at best neglectful, at worst malicious.
+Something like;
+```nix
+  networking.extraHosts = ''
+    169.254.169.254 metadata.google.internal metadata
+  '';
+```
+can be changed to:
+```nix
+  networking.hosts = {
+    "169.254.169.254" = [
+      "metadata.google.internal"
+      "metadata"
+    ];
+  };
+```
+All modules in `nixos/modules/**` has been migrated to `networking.hosts`.
+Usage and occurances in tests on Nixpkgs can be migrated in seperate PRs.
 
-Yes, the cairo api is a "toy api" indeed - But you are not using any features of `spng` not present in cairo, and you did introduce (though, adimittedly, also fix) security issues.
+After a [discussion on Matrix](https://matrix.to/#/!CTCrFzsBPYmDLmrja4:0upti.me/$3sr1nJxGdSyLgbSLUPdcGyva6pCsB0PmsTMGk2brCaw?via=nixos.org&via=matrix.org&via=tchncs.de) with K900, it's best we deprecate this. This option is set to be removed in 26.05. 1 year of deprecation period allows consumers to be migrated safely.
 
-From a packager perspective, we are responsible for keeping our users safe. That includes not packaging questionably bitrotten dependencies into central software such as a WM.
+## Things done
 
-Clearly this patch can't be upstreamed as is. But at least, try to explain why you absolutely *need* spng. Specifically: Why is cairo not currently sufficient, and why not use the *maintained* `libpng` for advanced png functionality?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413925
+base-commit: dd90a8666b501e6068a1d56fe6f0b1da85ccac06

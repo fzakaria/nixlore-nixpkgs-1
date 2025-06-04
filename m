@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
-Date: Wed, 04 Jun 2025 23:21:29 +0000
-Message-ID: <414087.rc2127586036@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 23:22:28 +0000
+Message-ID: <414087.rc2127586979@nixpkgs.nixlore.dev>
 In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
 References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127586036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127586979
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
 > +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
 
-I agree and I have strong preference for something that doesn't require changing the changelog URL whenever the tag format changes, especially since @r-ryantm does the latter automatically.
+~Anyway, since there is no consensus this PR has no right to make a treewide change.~
+EDIT: I didn't realize the PR only fixes instances where the changelog is already broken.

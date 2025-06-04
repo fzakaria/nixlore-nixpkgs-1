@@ -1,46 +1,81 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: Extend prometheus-pair test to verify first compaction
-Date: Wed, 04 Jun 2025 17:34:01 +0000
-Message-ID: <413988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: Extend prometheus-pair test to verify first compaction succeeds
+Date: Wed, 04 Jun 2025 17:34:02 +0000
+Message-ID: <413988.patch.ddf9a3eba5d0@nixpkgs.nixlore.dev>
+In-Reply-To: <413988@nixpkgs.nixlore.dev>
+References: <413988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413988/commits/ddf9a3eba5d0ce359f283f0b0b32a35b7aa6ba28
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/prometheus/prometheus-pair.nix | 38 ++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413988
-base-commit: c731d5ffb2df2aa04ac2f93a19f73b6655525906
+diff --git a/nixos/tests/prometheus/prometheus-pair.nix b/nixos/tests/prometheus/prometheus-pair.nix
+index 6d8d5900480f..48300f926858 100644
+--- a/nixos/tests/prometheus/prometheus-pair.nix
++++ b/nixos/tests/prometheus/prometheus-pair.nix
+@@ -14,6 +14,9 @@
+         services.prometheus = {
+           enable = true;
+           globalConfig.scrape_interval = "2s";
++          extraFlags = [
++            "--storage.tsdb.min-block-duration=15s"
++          ];
+           scrapeConfigs = [
+             {
+               job_name = "prometheus";
+@@ -40,6 +43,9 @@
+         services.prometheus = {
+           enable = true;
+           globalConfig.scrape_interval = "2s";
++          extraFlags = [
++            "--storage.tsdb.min-block-duration=15s"
++          ];
+           scrapeConfigs = [
+             {
+               job_name = "prometheus";
+@@ -86,6 +92,38 @@
+         + "jq '.data.result[0].value[1]' | grep '\"2\"'"
+       )
+ 
++      machine.wait_until_succeeds(
++        "curl -sf 'http://127.0.0.1:9090/api/v1/query?query=prometheus_tsdb_head_series_created_total\{instance=\"prometheus1:9090\"\}' | "
++        + "jq '.data.result[0].value[1]' | grep -v '\"0\"'"
++      )
++
++    with subtest("Compaction verification"):
++      for machine in prometheus1, prometheus2:
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep -E '(log=ERROR|write block)'")
++
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep 'Head GC completed'")
++
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep 'Creating checkpoint'")
++
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep 'WAL checkpoint complete'")
++
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep 'compact blocks'")
++
++        machine.wait_until_succeeds("journalctl -o cat -u prometheus.service | grep 'Deleting obsolete block'")
++
++        machine.wait_until_succeeds(
++          "curl -sf 'http://127.0.0.1:9090/api/v1/query?query=prometheus_tsdb_compactions_total\{instance=\"prometheus1:9090\"\}' | "
++          + "jq '.data.result[0].value[1]' | grep -v '\"0\"'"
++        )
++
++        machine.wait_until_succeeds(
++          "curl -sf 'http://127.0.0.1:9090/api/v1/query?query=prometheus_tsdb_compactions_failed_total\{instance=\"prometheus1:9090\"\}' | "
++          + "jq '.data.result[0].value[1]' | grep '\"0\"'"
++        )
++
++    for machine in prometheus1, prometheus2:
++      machine.fail("journalctl -o cat -u prometheus.service | grep 'level=ERROR'")
++
+     prometheus1.log(prometheus1.succeed("systemd-analyze security prometheus.service | grep -v '✓'"))
+   '';
+ }

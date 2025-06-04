@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc: fix missing include
-Date: Wed, 04 Jun 2025 17:49:18 +0000
-Message-ID: <413829.merged.1749059358@nixpkgs.nixlore.dev>
-In-Reply-To: <413829@nixpkgs.nixlore.dev>
-References: <413829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] miniupnpc: fix missing include
+Date: Wed, 04 Jun 2025 17:49:55 +0000
+Message-ID: <413994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413829
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2042e66898343fc14582de9f4f834ae825b9c3ce.
+Bot-based backport to `release-25.05`, triggered by a label in #413829.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413994
+base-commit: cbf3e8b771ad064234bee0907301c029bd832fdf

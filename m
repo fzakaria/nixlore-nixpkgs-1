@@ -1,17 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: disable test that fails in sandbox on Darwin
-Date: Wed, 04 Jun 2025 03:34:51 +0000
-Message-ID: <413654.r2894953846@nixpkgs.nixlore.dev>
-In-Reply-To: <413654@nixpkgs.nixlore.dev>
-References: <413654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] autopsy: fix java.lang.UnsatisfiedLinkError
+Date: Wed, 04 Jun 2025 03:43:14 +0000
+Message-ID: <413780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413654#pullrequestreview-2894953846
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #404797.
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413780
+base-commit: 8eb3b6a2366a7095939cd22f0dc0e9991313294b

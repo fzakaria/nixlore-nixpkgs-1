@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_actual-server_25.5.0_=E2=86=92_25.6.0?=
-Date: Wed, 04 Jun 2025 22:56:52 +0000
-Message-ID: <414050.c2941850275@nixpkgs.nixlore.dev>
-In-Reply-To: <414050@nixpkgs.nixlore.dev>
-References: <414050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
+Date: Wed, 04 Jun 2025 22:58:13 +0000
+Message-ID: <414031.r2898285864@nixpkgs.nixlore.dev>
+In-Reply-To: <414031@nixpkgs.nixlore.dev>
+References: <414031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414050#issuecomment-2941850275
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031#pullrequestreview-2898285864
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In tandem with this update, the expression should also be migrated to the `yarnBerryConfigHook`.
+Removing the update script should be a separate commit

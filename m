@@ -1,31 +1,32 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lighthouse: mark cross as broken
-Date: Wed, 04 Jun 2025 08:23:12 +0000
-Message-ID: <413838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighthouse: mark cross as broken
+Date: Wed, 04 Jun 2025 08:23:13 +0000
+Message-ID: <413838.patch.301880e89d66@nixpkgs.nixlore.dev>
+In-Reply-To: <413838@nixpkgs.nixlore.dev>
+References: <413838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413838/commits/301880e89d666847746985507b72e4a2cf837076
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempted x86_64-linux → aarch64-linux
-```
-  = note: /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libssl.so when searching for -lssl
-          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: cannot find -lssl: No such file or directory
-          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libssl.so when searching for -lssl
-          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libcrypto.so when searching for -lcrypto
-          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: cannot find -lcrypto: No such file or directory
-          /nix/store/fpz5h4ar7bi32q1flhkjjkwbkl0zhb9a-binutils-2.44/bin/ld: skipping incompatible /nix/store/ni3k23n2h5w0rh22qr5m6pp3zk28dzrg-openssl-aarch64-unknown-linux-gnu-3.4.1/lib/libcrypto.so when searching for -lcrypto
-          collect2: error: ld returned 1 exit status
-error: could not compile `deposit_contract` (build script) due to 1 previous error
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413838
-base-commit: 1202389e9d4a676cbef0060454b14be20b14a64a
+ pkgs/by-name/li/lighthouse/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/lighthouse/package.nix b/pkgs/by-name/li/lighthouse/package.nix
+index c024b07db1ab..81b73c29ef06 100644
+--- a/pkgs/by-name/li/lighthouse/package.nix
++++ b/pkgs/by-name/li/lighthouse/package.nix
+@@ -141,6 +141,8 @@ rustPlatform.buildRustPackage rec {
+       pmw
+     ];
+     mainProgram = "lighthouse";
+-    broken = stdenv.hostPlatform.isDarwin;
++    # can't compile build script with host libraries
++    broken =
++      stdenv.hostPlatform.isDarwin || !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
+   };
+ }

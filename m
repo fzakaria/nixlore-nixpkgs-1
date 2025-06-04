@@ -1,23 +1,81 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc: fix missing include
-Date: Wed, 04 Jun 2025 14:01:56 +0000
-Message-ID: <413829.r2896870525@nixpkgs.nixlore.dev>
-In-Reply-To: <413829@nixpkgs.nixlore.dev>
-References: <413829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countryfetch: 0.1.9 -> 0.2.0
+Date: Wed, 04 Jun 2025 14:02:20 +0000
+Message-ID: <413914.c2940164884@nixpkgs.nixlore.dev>
+In-Reply-To: <413914@nixpkgs.nixlore.dev>
+References: <413914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413829#pullrequestreview-2896870525
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413914#issuecomment-2940164884
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-except elementsd-simplicity (already broken before miniupnpc update to 2.3.3) all packages build on [aarch64-linux](https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15437111191/job/43445949861)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-in the gha runner nixpkgs-review for this on x86_64-linux is unlikely to finish before the 6h limit. previous [run](https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15435891414/job/43442170344) for the update pr
+Command: `nixpkgs-review pr 413914`
 
-maybe [darwin](https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15444114391) runners will be able to.
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15444115275
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-413914-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/zq9gkgq5vqgggjfqfmw6jqfq0rf4smpp-countryfetch-0.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-413914-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/bwm79bh5dffi0f2ws52hv8mgkyfhrk9s-countryfetch-0.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-413914-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/42583aji7cdh33ry26ww7f404p96qv6a-countryfetch-0.2.0
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- countryfetch
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- countryfetch
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- countryfetch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- countryfetch

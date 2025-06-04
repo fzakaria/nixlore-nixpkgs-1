@@ -1,83 +1,100 @@
 From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.rich-gradient: init at 0.3.13
-Date: Wed, 04 Jun 2025 03:23:32 +0000
-Message-ID: <413778.patch.261dae2ba4b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mcpm: init at 2.15.0
+Date: Wed, 04 Jun 2025 03:23:33 +0000
+Message-ID: <413778.patch.06fc7294df6c@nixpkgs.nixlore.dev>
 In-Reply-To: <413778@nixpkgs.nixlore.dev>
 References: <413778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778/commits/261dae2ba4b6f651cf4bde2c59b7ed6f5c3a9c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778/commits/06fc7294df6c09cbf2bed83cc576a2c076dc1d48
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Package v2 against nixpkgs' fastmcp 3.4 (relaxed from the upstream pin
+of 2.13.0): the APIs mcpm uses (FastMCP.as_proxy, MCPConfig, middleware,
+get_http_headers) are unchanged in 3.x. Verified via pythonImportsCheck
+on mcpm.cli (imports the whole command graph) plus a runtime smoke test
+assembling a proxy with MCPM middleware.
 ---
- .../python-modules/rich-gradient/default.nix  | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/rich-gradient/default.nix
+ pkgs/by-name/mc/mcpm/package.nix | 70 ++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcpm/package.nix
 
-diff --git a/pkgs/development/python-modules/rich-gradient/default.nix b/pkgs/development/python-modules/rich-gradient/default.nix
+diff --git a/pkgs/by-name/mc/mcpm/package.nix b/pkgs/by-name/mc/mcpm/package.nix
 new file mode 100644
-index 000000000000..c5abad3b4c86
+index 000000000000..896d9388703f
 --- /dev/null
-+++ b/pkgs/development/python-modules/rich-gradient/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/mc/mcpm/package.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  hatchling,
-+  loguru,
 +  nix-update-script,
-+  requests,
-+  rich,
-+  rich-color-ext,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rich-gradient";
-+  version = "0.3.13";
++python3Packages.buildPythonApplication rec {
++  pname = "mcpm";
++  version = "2.15.0";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "maxludden";
-+    repo = "rich-gradient";
++    owner = "pathintegral-institute";
++    repo = "mcpm.sh";
 +    tag = "v${version}";
-+    hash = "sha256-blCvJErQMsj+nV/Djw4ltbaC0kGtkIkeNTooJTF5HkM=";
++    hash = "sha256-969MuoEgUvPc5GWNCCctqf7gKYYjXIpX61+X7DatY0Y=";
 +  };
 +
-+  build-system = [ hatchling ];
++  # mcpm.cli creates its config directories at import time.
++  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
 +
-+  dependencies = [
-+    loguru
-+    requests
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    click
 +    rich
-+    rich-color-ext
++    rich-click
++    requests
++    pydantic
++    mcp
++    fastmcp
++    ruamel-yaml
++    watchfiles
++    duckdb
++    psutil
++    prompt-toolkit
++    deprecated
++    inquirerpy
++    rich-gradient
++    tomli
++    tomli-w
++    jsonschema
 +  ];
 +
-+  pythonImportsCheck = [ "rich_gradient" ];
++  # Upstream pins pydantic <2.12.0 and fastmcp ==2.13.0, but the APIs mcpm
++  # uses (FastMCP.as_proxy, MCPConfig, middleware, get_http_headers) are
++  # unchanged in fastmcp 3.x, and pydantic 2.13 works fine.
++  pythonRelaxDeps = [
++    "pydantic"
++    "fastmcp"
++  ];
++
++  # mcpm.cli eagerly imports the whole command graph, including the
++  # fastmcp integration modules, so this guards the fastmcp 3.x compat.
++  pythonImportsCheck = [ "mcpm.cli" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Text gradient generator for the Rich library";
-+    homepage = "https://github.com/maxludden/rich-gradient";
++    description = "Package manager for Model Context Protocol (MCP) servers";
++    homepage = "https://mcpm.sh";
++    changelog = "https://github.com/pathintegral-institute/mcpm.sh/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.luochen1990 ];
++    mainProgram = "mcpm";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de83bc39b0e4..8bb54968be37 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18251,6 +18251,8 @@ self: super: with self; {
- 
-   rich-color-ext = callPackage ../development/python-modules/rich-color-ext { };
- 
-+  rich-gradient = callPackage ../development/python-modules/rich-gradient { };
-+
-   rich-pixels = callPackage ../development/python-modules/rich-pixels { };
- 
-   rich-rst = callPackage ../development/python-modules/rich-rst { };

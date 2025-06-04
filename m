@@ -1,141 +1,62 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] treewide: migrate nixos modules to networking.hosts
-Date: Wed, 04 Jun 2025 14:29:38 +0000
-Message-ID: <413925.patch.817101993033@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networking: deprecate networking.extraHosts and show eval warning
+Date: Wed, 04 Jun 2025 14:29:39 +0000
+Message-ID: <413925.patch.8005d4913f13@nixpkgs.nixlore.dev>
 In-Reply-To: <413925@nixpkgs.nixlore.dev>
 References: <413925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925/commits/81710199303393456e0ced8d42ebf8795684fc0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925/commits/8005d4913f13de407e233ff343f230d2b2b73fb9
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Set it for removal in 26.05 so people are forced to use it.
+
+Usage and occurances in tests on Nixpkgs can be migrated in seperate PRs.
+
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- nixos/lib/testing/network.nix                 | 23 +++++++++----------
- .../services/cluster/kubernetes/pki.nix       |  9 +++++---
- .../virtualisation/google-compute-config.nix  | 10 ++++----
- .../virtualisation/nixos-containers.nix       | 12 ++++------
- 4 files changed, 27 insertions(+), 27 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 3 +++
+ nixos/modules/config/networking.nix               | 9 +++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index 5caea2710754..2a188e480ecb 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -3,15 +3,15 @@
- let
-   inherit (lib)
-     attrNames
--    concatMap
-+    concatMapAttrs
-     concatMapStrings
--    flip
-     forEach
-     head
-     listToAttrs
-     mkDefault
-     mkOption
-     nameValuePair
-+    optionalAttrs
-     optionalString
-     range
-     toLower
-@@ -91,23 +91,22 @@ let
-         # interfaces, use the IP address corresponding to
-         # the first interface (i.e. the first network in its
-         # virtualisation.vlans option).
--        networking.extraHosts = flip concatMapStrings (attrNames nodes) (
--          m':
-+        networking.hosts = concatMapAttrs (
-+          name: config:
-           let
--            config = nodes.${m'};
-             hostnames =
-               optionalString (
-                 config.networking.domain != null
-               ) "${config.networking.hostName}.${config.networking.domain} "
-               + "${config.networking.hostName}\n";
-           in
--          optionalString (
--            config.networking.primaryIPAddress != ""
--          ) "${config.networking.primaryIPAddress} ${hostnames}"
--          + optionalString (config.networking.primaryIPv6Address != "") (
--            "${config.networking.primaryIPv6Address} ${hostnames}"
--          )
--        );
-+          optionalAttrs (config.networking.primaryIPAddress != "") {
-+            "${config.networking.primaryIPAddress}" = [ hostnames ];
-+          }
-+          // optionalAttrs (config.networking.primaryIPv6Address != "") {
-+            "${config.networking.primaryIPv6Address}" = [ hostnames ];
-+          }
-+        ) nodes;
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index fa08bb988f7e..724119b801fa 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -46,5 +46,8 @@
  
-         virtualisation.qemu.options = qemuOptions;
-         boot.initrd.services.udev.rules = concatMapStrings (x: x + "\n") udevRules;
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index e4f8cf44e703..0453091fb9b6 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -365,9 +365,12 @@ in
-         keyFile = mkDefault key;
-         trustedCaFile = mkDefault caCert;
-       };
--      networking.extraHosts = mkIf (config.services.etcd.enable) ''
--        127.0.0.1 etcd.${top.addons.dns.clusterDomain} etcd.local
--      '';
-+      networking.hosts = mkIf (config.services.etcd.enable) {
-+        "127.0.0.1" = [
-+          "etcd.${top.addons.dns.clusterDomain}"
-+          "etcd.local"
-+        ];
-+      };
+ - `services.dnscrypt-proxy2` gains a `package` option to specify dnscrypt-proxy package to use.
  
-       services.flannel = with cfg.certs.flannelClient; {
-         kubeconfig = top.lib.mkKubeConfig "flannel" {
-diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-index 8f9e2b4f4075..3b6387a3a565 100644
---- a/nixos/modules/virtualisation/google-compute-config.nix
-+++ b/nixos/modules/virtualisation/google-compute-config.nix
-@@ -70,10 +70,12 @@ in
-   # Rely on GCP's firewall instead
-   networking.firewall.enable = mkDefault false;
++- [](#opt-networking.extraHosts) has been deprecated in favor of [](#opt-networking.hosts) and is set to be removed in 26.05 release.
++  This allows easier mapping of IP addresses to hostnames.
++
+ - `amdgpu` kernel driver overdrive mode can now be enabled by setting [hardware.amdgpu.overdrive.enable](#opt-hardware.amdgpu.overdrive.enable) and customized through [hardware.amdgpu.overdrive.ppfeaturemask](#opt-hardware.amdgpu.overdrive.ppfeaturemask).
+   This allows for fine-grained control over the GPU's performance and maybe required by overclocking softwares like Corectrl and Lact. These new options replace old options such as {option}`programs.corectrl.gpuOverclock.enable` and {option}`programs.tuxclocker.enableAMD`.
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index 7c2b42aeffae..5efcd4a00bb4 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -53,11 +53,20 @@ in
  
--  # Configure default metadata hostnames
--  networking.extraHosts = ''
--    169.254.169.254 metadata.google.internal metadata
--  '';
-+  networking.hosts = {
-+    "169.254.169.254" = [
-+      "metadata.google.internal"
-+      "metadata"
-+    ];
-+  };
+     networking.extraHosts = lib.mkOption {
+       type = lib.types.lines;
++      # TODO: Remove this 26.05 to force people to migrate to networking.hosts
++      apply =
++        v:
++        lib.warnIf (v != "")
++          "networking.extraHosts has been deprecated in favor of networking.hosts and is set to be removed in 26.05"
++          v;
+       default = "";
+       example = "192.168.0.1 lanlocalhost";
+       description = ''
+         Additional verbatim entries to be appended to {file}`/etc/hosts`.
+         For adding hosts from derivation results, use {option}`networking.hostFiles` instead.
++        ::: {.note}
++        This option has been deprecated in favor of {option}`networking.hosts`.
++        :::
+       '';
+     };
  
-   networking.timeServers = [ "metadata.google.internal" ];
- 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index e5a0d37d6a9c..1854a279285d 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -1084,14 +1084,10 @@ in
-           ) config.containers;
- 
-         # Generate /etc/hosts entries for the containers.
--        networking.extraHosts = concatStrings (
--          mapAttrsToList (
--            name: cfg:
--            optionalString (cfg.localAddress != null) ''
--              ${head (splitString "/" cfg.localAddress)} ${name}.containers
--            ''
--          ) config.containers
--        );
-+        networking.hosts = lib.mapAttrs' (name: cfg: {
-+          name = head (splitString "/" cfg.localAddress);
-+          value = lib.optionals (cfg.localAddress != null) [ "${name}.containers" ];
-+        }) config.containers;
- 
-         networking.dhcpcd.denyInterfaces = [
-           "ve-*"

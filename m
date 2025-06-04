@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare: refactor meta and pname
-Date: Wed, 04 Jun 2025 19:55:34 +0000
-Message-ID: <414025.r2897939450@nixpkgs.nixlore.dev>
-In-Reply-To: <414025@nixpkgs.nixlore.dev>
-References: <414025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 04 Jun 2025 19:55:40 +0000
+Message-ID: <413995.c2941288346@nixpkgs.nixlore.dev>
+In-Reply-To: <413995@nixpkgs.nixlore.dev>
+References: <413995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414025#pullrequestreview-2897939450
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413995#issuecomment-2941288346
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Built electron_{34,35,36} on aarch64-linux :heavy_check_mark:

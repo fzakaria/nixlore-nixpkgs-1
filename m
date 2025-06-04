@@ -1,15 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis: add sequential upgrade path through 8.1
-Date: Wed, 04 Jun 2025 09:56:24 +0000
-Message-ID: <409138.c2939386190@nixpkgs.nixlore.dev>
-In-Reply-To: <409138@nixpkgs.nixlore.dev>
-References: <409138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dep-logic: 0.5.0 -> 0.5.1
+Date: Wed, 04 Jun 2025 18:09:06 +0000
+Message-ID: <409181.c2940934189@nixpkgs.nixlore.dev>
+In-Reply-To: <409181@nixpkgs.nixlore.dev>
+References: <409181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409138#issuecomment-2939386190
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409181#issuecomment-2940934189
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhankas @danth  Feel free to review, if you aren't interested in this package anymore feel free to tell me, and I'll stop pinging y'all :)
+@NixOS/nixpkgs-merge-bot merge

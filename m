@@ -1,19 +1,31 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pmp-library: init at 3.0.0
-Date: Wed, 04 Jun 2025 02:27:44 +0000
-Message-ID: <405747.c2938110915@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 03:59:15 +0000
+Message-ID: <405747.c2938369008@nixpkgs.nixlore.dev>
 In-Reply-To: <405747@nixpkgs.nixlore.dev>
 References: <405747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405747#issuecomment-2938110915
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405747#issuecomment-2938369008
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @normalcea for your detailed review!
+Your welcome,
 
-I’d prefer to keep the current official description, as it doesn’t violate the [nixpkgs contribution conventions]() and clearly reflects the library’s purpose and name.
+Regarding package description as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
 
-Also, I noticed that the package uses [an MIT-style license](https://github.com/pmp-library/pmp-library?tab=License-1-ov-file), which isn’t [currently reflected in nixpkgs](https://github.com/NixOS/nixpkgs/blob/9c6b20ddc8c8dbebbf615ca0a6defc2ed9dc6d12/lib/licenses.nix#L924). Should I go ahead and update the license field?
+> Not start with the package name.
+>
+> More generally, it should not refer to the package name.
+
+"Polygon Mesh Processing Library" is the expanded acronym of the package's project name (`pmp-library`).
+
+"Library for processing and visualizing polygon surface meshes" is better for describing the package itself. "C++ Library for processing and visualizing polygon surface meshes" would also work as well. This is also taken from the project homepage (https://www.pmp-library.org/)
+
+> MIT-style license
+
+Agh, well that's not good. I think we have to contact upstream in this case since this is a legal issue now. If you wish to open up an issue in upstream's GitHub issue tracker that's up to you since this possibly blocks inclusion into nixpkgs until this is settled.
+
+Otherwise someone in nixpkgs legal should look at this since I'm not a lawyer.

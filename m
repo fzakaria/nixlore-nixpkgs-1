@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: 1.26.2 -> 1.26.3
-Date: Wed, 04 Jun 2025 20:37:42 +0000
-Message-ID: <413454.merged.1749069462@nixpkgs.nixlore.dev>
-In-Reply-To: <413454@nixpkgs.nixlore.dev>
-References: <413454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Wed, 04 Jun 2025 20:37:43 +0000
+Message-ID: <413357.r2898041978@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413454
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#pullrequestreview-2898041978
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af751cc15df6da97d9c3be44429caa6ab1908750.
+Approved.
+
+Reviewed-by: thtrf <thtrf@users.noreply.github.com>

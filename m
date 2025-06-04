@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: make db_path option writeable
-Date: Wed, 04 Jun 2025 02:14:04 +0000
-Message-ID: <407768.c2938084754@nixpkgs.nixlore.dev>
-In-Reply-To: <407768@nixpkgs.nixlore.dev>
-References: <407768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy: exclude pipewire on darwin; mopidy-tidal: 0.3.2 -> 0.3.9
+Date: Wed, 04 Jun 2025 03:58:47 +0000
+Message-ID: <407886.merged.1749009527@nixpkgs.nixlore.dev>
+In-Reply-To: <407886@nixpkgs.nixlore.dev>
+References: <407886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407768#issuecomment-2938084754
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407886
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What exactly do you mean about StateDirectory?
-
-It lets a module provision a state directory without much fuss and in a way that works for most users.
-
-> That's what I've done as a temporary solution
-
-I think that is actually a great permanent solution. It allows keeping modules lean and simple, while allowing all the needed flexibility of choosing where things get stored in the end. It has just become a standard pattern for me to mount ZFS datasets as required and systemd supports that really well:
-
-> Units with WorkingDirectory=, RootDirectory=, RootImage=, RuntimeDirectory=, StateDirectory=, CacheDirectory=, LogsDirectory= or ConfigurationDirectory= set automatically gain dependencies of type Requires= and After= on all mount units required to access the specified paths. This is equivalent to having them listed explicitly in RequiresMountsFor=.
-
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+Merged into master as b3f90f1dc6d5b91058fc890579e89ce9166c07c9.

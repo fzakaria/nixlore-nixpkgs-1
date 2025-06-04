@@ -1,15 +1,15 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "mwlaboratories" <mwlaboratories@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm-ez80: init at 0-unstable-2023-12-13
-Date: Wed, 04 Jun 2025 16:07:42 +0000
-Message-ID: <356022.closed.1749053262@nixpkgs.nixlore.dev>
-In-Reply-To: <356022@nixpkgs.nixlore.dev>
-References: <356022@nixpkgs.nixlore.dev>
+Subject: Re: Bambu Studio / OrcaSlicer cannot find printers on local network
+Date: Wed, 04 Jun 2025 19:23:06 +0000
+Message-ID: <355821.c2941178677@nixpkgs.nixlore.dev>
+In-Reply-To: <355821@nixpkgs.nixlore.dev>
+References: <355821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356022
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355821#issuecomment-2941178677
+X-GitHub-Login: mwlaboratories
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried out that fix but orca still crashes when trying to get to the ratrig mainsail interface. Tried a lot of versions, I'm on unstable right now.

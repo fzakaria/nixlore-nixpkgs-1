@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spacelift: 1.22.0 -> 1.24.0
-Date: Wed, 04 Jun 2025 20:51:55 +0000
-Message-ID: <413770.r2898071947@nixpkgs.nixlore.dev>
-In-Reply-To: <413770@nixpkgs.nixlore.dev>
-References: <413770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-documents: 0.7.2 -> 0.7.3
+Date: Wed, 04 Jun 2025 20:52:00 +0000
+Message-ID: <413944.c2941422848@nixpkgs.nixlore.dev>
+In-Reply-To: <413944@nixpkgs.nixlore.dev>
+References: <413944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413770#pullrequestreview-2898071947
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413944#issuecomment-2941422848
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Requires netbox 4.3 (breaking changes in plugin system) -> convert to draft please

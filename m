@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwmenu: init at 0.2.0
-Date: Wed, 04 Jun 2025 14:43:37 +0000
-Message-ID: <412301.r2897055595@nixpkgs.nixlore.dev>
-In-Reply-To: <412301@nixpkgs.nixlore.dev>
-References: <412301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.8.2502 -> 1.8.2505
+Date: Wed, 04 Jun 2025 14:51:09 +0000
+Message-ID: <412484.r2897081927@nixpkgs.nixlore.dev>
+In-Reply-To: <412484@nixpkgs.nixlore.dev>
+References: <412484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412301#pullrequestreview-2897055595
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412484#pullrequestreview-2897081927
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Builds and amdvlk also still builds with it.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

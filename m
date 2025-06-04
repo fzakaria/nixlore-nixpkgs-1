@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cargo-component_0.20.0_=E2=86=92_0.21.1?=
-Date: Wed, 04 Jun 2025 16:33:27 +0000
-Message-ID: <394124.closed.1749054807@nixpkgs.nixlore.dev>
-In-Reply-To: <394124@nixpkgs.nixlore.dev>
-References: <394124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
+Date: Wed, 04 Jun 2025 21:49:34 +0000
+Message-ID: <394294.c2941641579@nixpkgs.nixlore.dev>
+In-Reply-To: <394294@nixpkgs.nixlore.dev>
+References: <394294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394124
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#issuecomment-2941641579
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@alyssais Is there anything else missing in this PR, before it's ready to merge? If it's roughly in the state you want it in, then I was considering getting started on fixing up pwntools to use it

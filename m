@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ArchiSteamFarm: 6.1.5.2 -> 6.1.6.7
-Date: Wed, 04 Jun 2025 14:44:03 +0000
-Message-ID: <413639.merged.1749048243@nixpkgs.nixlore.dev>
-In-Reply-To: <413639@nixpkgs.nixlore.dev>
-References: <413639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfaketime: ignore a failing test on aarch64-darwin for now
+Date: Wed, 04 Jun 2025 14:45:33 +0000
+Message-ID: <413916.c2940329402@nixpkgs.nixlore.dev>
+In-Reply-To: <413916@nixpkgs.nixlore.dev>
+References: <413916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413916#issuecomment-2940329402
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 72ad518298e2c2e53051f351f7819ad9d92c60a4.
+I reported the failure upstream in https://github.com/wolfcw/libfaketime/issues/498, and ignored this test for us instead for now

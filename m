@@ -1,20 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postfix: add slow domain
-Date: Wed, 04 Jun 2025 01:21:43 +0000
-Message-ID: <381789.c2937965820@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 06:18:23 +0000
+Message-ID: <381789.c2938724244@nixpkgs.nixlore.dev>
 In-Reply-To: <381789@nixpkgs.nixlore.dev>
 References: <381789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381789#issuecomment-2937965820
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381789#issuecomment-2938724244
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-2-balancing-module-option-count) (Part 2) is the best written guidance we have on module design, and if you want to review modules I suggest studying that.
-> 
-> I hereby ask for a revert, and might do so myself if someone seconds that request.
+Thank you all for your feedback. It's unfortunate that it came only after the original PR was merged (75 days is quite a long time). This could have spared us a lot of unnecessary back-and-forth. I genuinely hope we can improve our review process moving forward. I do not feel responsible for what happened here, but I would prefer to avoid similar situation in the future, please raise your voice in time.
 
-I agree that any new options should follow our RFCs, that's what they're for.
-Thus I second your revert request.
+The revert PRs are ready and will be merged shortly, once the final sanity checks pass.
+
+edit: revert PRs are now merged.

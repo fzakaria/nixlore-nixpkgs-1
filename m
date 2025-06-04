@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cadkin" <cadkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/trivial: add boolToYesNo
-Date: Wed, 04 Jun 2025 14:02:17 +0000
-Message-ID: <413036.c2940164748@nixpkgs.nixlore.dev>
-In-Reply-To: <413036@nixpkgs.nixlore.dev>
-References: <413036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipper2: 1.5.2 -> 1.5.4_DLL
+Date: Wed, 04 Jun 2025 15:21:30 +0000
+Message-ID: <413003.c2940445842@nixpkgs.nixlore.dev>
+In-Reply-To: <413003@nixpkgs.nixlore.dev>
+References: <413003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413036#issuecomment-2940164748
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413003#issuecomment-2940445842
+X-GitHub-Login: cadkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe this doesn't belong under systemd lib...? as you said, it is used in other places too
+Wrong version again, #410582 should be merged instead.

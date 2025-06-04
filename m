@@ -1,30 +1,35 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: 25.4.0 -> 25.5.0
-Date: Wed, 04 Jun 2025 18:04:51 +0000
-Message-ID: <413135.c2940921533@nixpkgs.nixlore.dev>
-In-Reply-To: <413135@nixpkgs.nixlore.dev>
-References: <413135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet: init at 0.3.4
+Date: Wed, 04 Jun 2025 18:18:28 +0000
+Message-ID: <413357.c2940960623@nixpkgs.nixlore.dev>
+In-Reply-To: <413357@nixpkgs.nixlore.dev>
+References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413135#issuecomment-2940921533
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2940960623
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 413135`
-Commit: `a9eed0efde3f95e2031b0a705cf7fac95524a3cf`
+Command: `nixpkgs-review pr 413357`
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15449560822
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
+- packet
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- packet

@@ -1,22 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Casey Link" <unnamedrambler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgraphics: revert switch to spng
+Subject: [PATCH 1/1] clojure-lsp: 2025.03.27-20.21.36 -> 2025.05.27-13.56.57
 Date: Wed, 04 Jun 2025 15:19:28 +0000
-Message-ID: <413682.c2940438923@nixpkgs.nixlore.dev>
-In-Reply-To: <413682@nixpkgs.nixlore.dev>
-References: <413682@nixpkgs.nixlore.dev>
+Message-ID: <413946.patch.6dcec350cce7@nixpkgs.nixlore.dev>
+In-Reply-To: <413946@nixpkgs.nixlore.dev>
+References: <413946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413682#issuecomment-2940438923
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413946/commits/6dcec350cce73ff014bd9421b182a92a7537b096
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright will do :+1:
+Changelog: https://github.com/clojure-lsp/clojure-lsp/releases/tag/2025.05.27-13.56.57
+---
+ pkgs/by-name/cl/clojure-lsp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-If we won't be stuck for all eternity on a bitrotten `spng` i am happy.
-
-There are a total of three packages still depending on `spng` in nixpkgs, `hyprgraphics` is one of them. The goal is to get rid of these wonky unmaintained libs, not make them more load-bearing. I was a bit disappointed to see the commit adding the extra dep just in January this year, but if it can be fixed then patching `spng` tests (https://github.com/NixOS/nixpkgs/pull/413837) is the better interim solution.
-
-Conjecture:
-`spng` seems to have broken because of PNGv3 support in `libpng` - it stands to reason `spng` therefore (now) violates the specification, also impacting compatibility and highlighting its lack of maintenance. Without having reproduced this, color space on PNGv3 pngs is therefore probably wrong in hyprgraphics.
+diff --git a/pkgs/by-name/cl/clojure-lsp/package.nix b/pkgs/by-name/cl/clojure-lsp/package.nix
+index 695ada8c5491..ccee2301ff0b 100644
+--- a/pkgs/by-name/cl/clojure-lsp/package.nix
++++ b/pkgs/by-name/cl/clojure-lsp/package.nix
+@@ -10,18 +10,18 @@
+ 
+ buildGraalvmNativeImage rec {
+   pname = "clojure-lsp";
+-  version = "2025.03.27-20.21.36";
++  version = "2025.05.27-13.56.57";
+ 
+   src = fetchFromGitHub {
+     owner = "clojure-lsp";
+     repo = "clojure-lsp";
+     rev = version;
+-    hash = "sha256-xS/WVTJFCdktYxBvey855PW5Heqlx4EhpDAMHQ5Bj5M=";
++    hash = "sha256-BRwas8QjDDdKR8cWmqM6x/jzh0xCzx2z66F0T0sD2IY=";
+   };
+ 
+   jar = fetchurl {
+     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
+-    hash = "sha256-g8jX+41gojvoJHV/xMcP+4ROc9LewCUTuDTQcpHQ6+E=";
++    hash = "sha256-CIly8eufuI/ENgiamKfhnFe+0dssDKEl4MYDJf4Sm/k=";
+   };
+ 
+   extraNativeImageBuildArgs = [

@@ -1,48 +1,99 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "z3k0sec" <z3k0sec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.100.23258 -> 1.100.33714
-Date: Wed, 04 Jun 2025 02:03:32 +0000
-Message-ID: <413766.patch.f0238f9ae6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <413766@nixpkgs.nixlore.dev>
-References: <413766@nixpkgs.nixlore.dev>
+Subject: burpsuite-pro: UI Glitch in Burp Suite Pro 2025.4.4 on NixOS - Unreadable Request Text Until Hover or Select
+Date: Wed, 04 Jun 2025 02:15:15 +0000
+Message-ID: <413767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413766/commits/f0238f9ae6e892f227338ea7da43cb9b6f21727f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413767
+X-GitHub-Login: z3k0sec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index f2c2c072bf92..e72dacf46971 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -26,11 +26,11 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-6/ECgQbl7r4KI66BApOijIdJJP4nlDEgRE1JEMJcSDk=";
--      x86_64-darwin = "sha256-t68Wkwo6p/S0hTf8BiR95nHC4qOLVtBkU0u3dco+jEc=";
--      aarch64-linux = "sha256-KJ74qd0xOQV9EkoIdWGLCr57ZYJ9U0F2zyW6y9zWSY4=";
--      aarch64-darwin = "sha256-CPPIYDxDiF07SdRaOe2Cp8fl4YvbVPeaVqobo0PZyrY=";
--      armv7l-linux = "sha256-ob2Xlgvsk6KFo9stlmuGTPPRyXQpBUACuq5q48haGxs=";
-+      x86_64-linux = "sha256-4zLMqwIFMfeZBuHDmaORx+BK9vqxe0SMwSKUyqVYtb8=";
-+      x86_64-darwin = "sha256-RzvRknMzZPdM2sd/nRIYSWN7TUJ/uBl3NL4H3+ckAUI=";
-+      aarch64-linux = "sha256-rfsfgWmX24783VM9srcCZHNIeCSV1I9J7NoFjtXqdBc=";
-+      aarch64-darwin = "sha256-3fcO8Wy0703j4y2TCe6O5tSuAMSW3kLzxrZ5ztgN9r8=";
-+      armv7l-linux = "sha256-7Qk0V7sZeBohqCp1ciEtccGj073ZYXvvLsxMZ40ZqFg=";
-     }
-     .${system} or throwSystem;
- 
-@@ -41,7 +41,7 @@ callPackage ./generic.nix rec {
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.100.23258";
-+  version = "1.100.33714";
-   pname = "vscodium";
- 
-   executableName = "codium";
+- Stable (25.05)
+
+### Describe the bug
+
+**Burp Suite Version:** burpsuite_pro_v2025.4.4.jar
+
+**Operating System:**
+NixOS (rolling release) running in VMWare Workstation
+Window Manager: i3
+
+**Java version:**
+```
+openjdk version "21.0.7" 2025-04-15  
+OpenJDK Runtime Environment (build 21.0.7+6-nixos)  
+OpenJDK 64-Bit Server VM (build 21.0.7+6-nixos, mixed mode, sharing)
+```
+
+**Bug Description:**
+When launching Burp Suite, the UI appears glitched and the text in various areas (notably the Repeater > Request panel) is unreadable. The text becomes visible only when hovered over with the mouse or selected using keyboard shortcuts like Ctrl + A.
+
+### Steps to reproduce
+
+**Steps to Reproduce:**
+
+1. Launch burpsuite_pro_v2025.4.4.jar on NixOS with i3 window manager
+2. Navigate to the Repeater tab
+3. Send a request via browser and intercept it
+4. Observe that the request content is not visible unless selected or hovered over
+
+**Reproducibility:**
+Consistently reproducible on NixOS (i3 WM).
+Does not occur on Arch Linux with the same Java version.
+
+### Expected behaviour
+
+UI elements and request content should be immediately visible and readable without requiring selection or mouse hover.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/f2b2b3df-6579-4d84-907e-f310c1a51523)
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.31, NixOS, 25.05 (Warbler), 25.05.803297.10d7f8d34e5e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"home-manager-25.05.tar.gz, nixos-25.05"`
+ - nixpkgs: `/nix/store/8fbwrdjnkysqayqwc19y2gcw082jd5rq-nixos-25.05/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413767

@@ -1,29 +1,22 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tldx: init at 1.2.6
-Date: Wed, 04 Jun 2025 22:08:03 +0000
-Message-ID: <412998.rc2127523666@nixpkgs.nixlore.dev>
-In-Reply-To: <412998.patch.df69de18617a@nixpkgs.nixlore.dev>
-References: <412998@nixpkgs.nixlore.dev> <412998.patch.df69de18617a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfaketime: 0.9.10 -> 0.9.11
+Date: Wed, 04 Jun 2025 22:31:10 +0000
+Message-ID: <412913.c2941776550@nixpkgs.nixlore.dev>
+In-Reply-To: <412913@nixpkgs.nixlore.dev>
+References: <412913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412998#discussion_r2127523666
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412913#issuecomment-2941776550
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  vendorHash = "sha256-+I1fFsHnOMK8oW810fj2cmD3jdunSFL/btaxLZCXcts=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=v${finalAttrs.version}"
-> +    "-X main.commit=${finalAttrs.src.tag}"
-
-Using `finalAttrs.src.tag` is bad practice because someone could override src to something that doesn't have a tag attribute. It would be best to just remove this, or if it's really needed set it to `finalAttrs.version`.
-```suggestion
+This broke `libfaketime` on darwin:
 ```
+# Begin functests/test_exclude_mono.sh
+# PLATFORM=mac
+out= When not faking monotonic time, timestamps should be different ref= - bad
+# functests/test_exclude_mono.sh summary: 0 succeeded, 1 failed
+testframe.sh: error: functests/test_exclude_mono.sh run exit_status=1!
+# End functests/test_exclude_mono.sh - BAD

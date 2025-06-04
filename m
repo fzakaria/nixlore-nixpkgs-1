@@ -1,48 +1,42 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc94: Fix installPhase race
-Date: Wed, 04 Jun 2025 21:41:20 +0000
-Message-ID: <414063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc94: fix installPhase race
+Date: Wed, 04 Jun 2025 21:41:21 +0000
+Message-ID: <414063.patch.695fe27b2974@nixpkgs.nixlore.dev>
+In-Reply-To: <414063@nixpkgs.nixlore.dev>
+References: <414063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414063/commits/695fe27b29744294eaccb8768e502697046ea158
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a minimal compiler, `make install` occasionally runs commands in a problematic order, causing the build to fail. This most notably happens when cross-compiling GHC.
+When building a compiler with some of the features disabled (e.g. when
+cross-compiling GHC), the installPhase occasionally fails due to what
+seems to be a race condition where $out/lib/ghc-$version doesn't yet
+exist.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We work around the problem by creating the directory in preInstall.
 ---
+ .../compilers/ghc/common-make-native-bignum.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414063
-base-commit: e0938856bd1ba66a93fde1debbc06bcbd073f4e2
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 03ad68c392a1..c9267b37279f 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -593,6 +593,13 @@ stdenv.mkDerivation (
+     # Hydra which already warrants a significant speedup
+     requiredSystemFeatures = [ "big-parallel" ];
+ 
++    # Install occasionally fails due to a race condition in minimal builds.
++    # > /nix/store/wyzpysxwgs3qpvmylm9krmfzh2plicix-coreutils-9.7/bin/install -c -m 755 -d "/nix/store/xzb3390rhvhg2a0cvzmrvjspw1d8nf8h-ghc-riscv64-unknown-linux-gnu-9.4.8/bin"
++    # > install: cannot create regular file '/nix/store/xzb3390rhvhg2a0cvzmrvjspw1d8nf8h-ghc-riscv64-unknown-linux-gnu-9.4.8/lib/ghc-9.4.8': No such file or directory
++    preInstall = ''
++      mkdir -p "$out/lib/${passthru.haskellCompilerName}"
++    '';
++
+     postInstall =
+       ''
+         settingsFile="$out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings"

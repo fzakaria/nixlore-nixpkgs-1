@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-metrics: init at 0.2.6
-Date: Wed, 04 Jun 2025 07:16:44 +0000
-Message-ID: <412961.r2895570636@nixpkgs.nixlore.dev>
-In-Reply-To: <412961@nixpkgs.nixlore.dev>
-References: <412961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zam-plugins: 4.3 -> 4.4
+Date: Wed, 04 Jun 2025 07:54:46 +0000
+Message-ID: <412871.merged.1749023686@nixpkgs.nixlore.dev>
+In-Reply-To: <412871@nixpkgs.nixlore.dev>
+References: <412871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412961#pullrequestreview-2895570636
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412871
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as e14f5fef8363f49790c936a70ad611a8ef790d16.

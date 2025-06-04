@@ -1,27 +1,27 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "joshprk" <joshprk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efficient-compression-tool: 0.9.1 -> 0.9.5
-Date: Wed, 04 Jun 2025 18:14:32 +0000
-Message-ID: <412472.rc2127174367@nixpkgs.nixlore.dev>
-In-Reply-To: <412472.rc2125579792@nixpkgs.nixlore.dev>
-References: <412472@nixpkgs.nixlore.dev> <412472.rc2125579792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonup-rs: init at 0.9.0
+Date: Wed, 04 Jun 2025 19:12:56 +0000
+Message-ID: <412257.rc2127269293@nixpkgs.nixlore.dev>
+In-Reply-To: <412257.rc2115268563@nixpkgs.nixlore.dev>
+References: <412257@nixpkgs.nixlore.dev> <412257.rc2115268563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412472#discussion_r2127174367
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412257#discussion_r2127269293
+X-GitHub-Login: joshprk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ef/efficient-compression-tool/package.nix b/pkgs/by-name/ef/efficient-compression-tool/package.nix
-> @@ -6,27 +6,41 @@
+> diff --git a/pkgs/by-name/pr/protonup-rs/package.nix b/pkgs/by-name/pr/protonup-rs/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> -    rev = "v${version}";
-> -    hash = "sha256-TSV5QXf6GuHAwQrde3Zo9MA1rtpAhtRg0UTzMkBnHB8=";
+> +    repo = "Protonup-rs";
 > +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-mlqRDYwgLiB/mRaXkkPTCLiDGxTXqEgu5Nz5jhr1Hsg=";
->      fetchSubmodules = true;
->    };
->  
-> +  postPatch = ''
+> +    hash = "sha256-wD0R1aVYcLwTg21k3fHu+asTjYq9vI0X9GzyVg5yAvw=";
+> +  };
+> +
+> +  cargoHash = "sha256-6FQDpL74h13eughrB+ZDnWQ3zb2XDRwe/TtOYY4PK9I=";
+> +
+> +  doCheck = false;
 
-Done.
+Made the first change and tested it. Thanks for letting me know about the flags!

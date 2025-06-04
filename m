@@ -1,15 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
-Date: Wed, 04 Jun 2025 22:58:13 +0000
-Message-ID: <414031.r2898285864@nixpkgs.nixlore.dev>
-In-Reply-To: <414031@nixpkgs.nixlore.dev>
-References: <414031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atf: fix cross build
+Date: Wed, 04 Jun 2025 22:58:24 +0000
+Message-ID: <414036.rc2127567981@nixpkgs.nixlore.dev>
+In-Reply-To: <414036.patch.fd6bfb9f14eb@nixpkgs.nixlore.dev>
+References: <414036@nixpkgs.nixlore.dev> <414036.patch.fd6bfb9f14eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031#pullrequestreview-2898285864
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414036#discussion_r2127567981
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the update script should be a separate commit
+> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
+> @@ -47,6 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      "CXXFLAGS=-std=c++14"
+>    ];
+>  
+> +  configureFlags = lib.optionals stdenv.hostPlatform.isStatic [
+
+This issue appears to fix non-static cross-compilation as well. Might also want to include a comment explaining why these are needed for cross-compilation.
+
+```suggestion
+  configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+```

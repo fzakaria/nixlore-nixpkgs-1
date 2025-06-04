@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubectl-ai: init at v0.0.9
-Date: Wed, 04 Jun 2025 12:49:23 +0000
-Message-ID: <408030.rc2126520260@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 12:56:36 +0000
+Message-ID: <408030.rc2126535076@nixpkgs.nixlore.dev>
 In-Reply-To: <408030.rc2094156621@nixpkgs.nixlore.dev>
 References: <408030@nixpkgs.nixlore.dev> <408030.rc2094156621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030#discussion_r2126520260
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408030#discussion_r2126535076
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ pilz ];
 > +    mainProgram = "kubectl-ai";
 
-@pilz0 that is a highly unprofessional response with an emoji and then proceeding to resolve the conversation with no discussion whatsover.
-
-I kind of agree with @LordGrimmauld's take here, but I feel like someone who will use it on purpose would know this already (about the security implications).
-
-We traditionally use knownVulnerabilities for CVEs and such, so I am not sure if we should apply this suggestion.
+(cross-posted from matrix)
+i know pilz, she is an entity frequenting my local hackerspace - We had a chat about it, and while my review was maybe more polemic than it needed to be, i don't particularly like making the problem of "copy command and execute" any worse by making the commands come from a basically unreviewed source. The tool itself asks for confirmation before each command that is being run. It is not completely unsupervised - if it were, i'd have insisted on that knownVuln note.

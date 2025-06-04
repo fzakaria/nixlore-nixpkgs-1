@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizincide: add desktop file
-Date: Wed, 04 Jun 2025 11:50:20 +0000
-Message-ID: <413875.r2896427754@nixpkgs.nixlore.dev>
-In-Reply-To: <413875@nixpkgs.nixlore.dev>
-References: <413875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: fix build
+Date: Wed, 04 Jun 2025 11:52:18 +0000
+Message-ID: <413721.c2939744232@nixpkgs.nixlore.dev>
+In-Reply-To: <413721@nixpkgs.nixlore.dev>
+References: <413721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413875#pullrequestreview-2896427754
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413721#issuecomment-2939744232
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello and welcome to nixpkgs! Thanks for making this PR.
-
-Please amend and force push any changes you make.
+We should probably remove stuff from the inputs at the top of the file too, but I figure it's good to get this merged as a fix and deal with cleanliness whenever.

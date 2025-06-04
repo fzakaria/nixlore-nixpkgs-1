@@ -1,92 +1,56 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tp_smapi: remove update script
-Date: Wed, 04 Jun 2025 19:45:58 +0000
-Message-ID: <414031.patch.32ddfbc9e7f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26
+Date: Wed, 04 Jun 2025 19:45:59 +0000
+Message-ID: <414031.patch.3e454d9affa7@nixpkgs.nixlore.dev>
 In-Reply-To: <414031@nixpkgs.nixlore.dev>
 References: <414031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031/commits/32ddfbc9e7f3b7344ba722ca57f107bd4a4c17ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031/commits/3e454d9affa7decc061c154e9837b77b6ca846e2
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/tp_smapi/default.nix | 20 ---------------
- pkgs/os-specific/linux/tp_smapi/update.nix  | 28 ---------------------
- 2 files changed, 48 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/tp_smapi/update.nix
+ pkgs/os-specific/linux/tp_smapi/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
-index 0c80a69f4888..90cdbeafca6a 100644
+index 90cdbeafca6a..0e27fb45b547 100644
 --- a/pkgs/os-specific/linux/tp_smapi/default.nix
 +++ b/pkgs/os-specific/linux/tp_smapi/default.nix
-@@ -4,13 +4,6 @@
+@@ -2,30 +2,20 @@
+   stdenv,
+   lib,
    fetchFromGitHub,
-   fetchpatch,
+-  fetchpatch,
    kernel,
--  writeScript,
--  coreutils,
--  gnugrep,
--  jq,
--  curl,
--  common-updater-scripts,
--  runtimeShell,
  }:
  
  stdenv.mkDerivation rec {
-@@ -53,19 +46,6 @@ stdenv.mkDerivation rec {
+   name = "tp_smapi-${version}-${kernel.version}";
+-  version = "0.43";
++  version = "0.44-unstable-2025-05-26";
  
-   enableParallelBuilding = true;
+   src = fetchFromGitHub {
+     owner = "linux-thinkpad";
+     repo = "tp_smapi";
+-    rev = "tp-smapi/${version}";
+-    sha256 = "1rjb0njckczc2mj05cagvj0lkyvmyk6bw7wkiinv81lw8m90g77g";
++    rev = "a6122c0840c36bf232250afd1da30aaedaf24910";
++    hash = "sha256-4bVyhTVj29ni9hduN20+VEl5/N0BAoMNMBw+k4yl8Y0=";
+   };
  
--  passthru.updateScript = import ./update.nix {
--    inherit
--      lib
--      writeScript
--      coreutils
--      gnugrep
--      jq
--      curl
--      common-updater-scripts
--      runtimeShell
--      ;
--  };
+-  patches = [
+-    # update DEFINE_SEMAPHORE usage for linux 6.4+
+-    # https://github.com/linux-thinkpad/tp_smapi/pull/45
+-    (fetchpatch {
+-      url = "https://github.com/linux-thinkpad/tp_smapi/commit/0c3398b1acf2a2cabd9cee91dc3fe3d35805fa8b.patch";
+-      hash = "sha256-J/WvijrpHGwFOZMMxnHdNin5eh8vViTcNb4nwsCqsLs=";
+-    })
+-  ];
 -
-   meta = {
-     description = "IBM ThinkPad hardware functions driver";
-     homepage = "https://github.com/linux-thinkpad/tp_smapi";
-diff --git a/pkgs/os-specific/linux/tp_smapi/update.nix b/pkgs/os-specific/linux/tp_smapi/update.nix
-deleted file mode 100644
-index 8b6fde3c0eaa..000000000000
---- a/pkgs/os-specific/linux/tp_smapi/update.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  writeScript,
--  coreutils,
--  curl,
--  gnugrep,
--  jq,
--  common-updater-scripts,
--  runtimeShell,
--}:
--
--writeScript "update-tp_smapi" ''
--  #!${runtimeShell}
--  PATH=${
--    lib.makeBinPath [
--      common-updater-scripts
--      coreutils
--      curl
--      gnugrep
--      jq
--    ]
--  }
--
--  tags=`curl -s https://api.github.com/repos/evgeni/tp_smapi/tags`
--  latest_tag=`echo $tags | jq -r '.[] | .name' | grep -oP "^tp-smapi/\K.*" | sort --version-sort | tail -1`
--
--  update-source-version linuxPackages.tp_smapi "$latest_tag"
--''
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   hardeningDisable = [ "pic" ];

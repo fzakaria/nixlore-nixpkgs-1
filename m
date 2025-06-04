@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libosinfo:_1.11.0_=E2=86=92_1.12.0?=
-Date: Tue, 03 Jun 2025 23:57:21 +0000
-Message-ID: <413412.c2937773759@nixpkgs.nixlore.dev>
-In-Reply-To: <413412@nixpkgs.nixlore.dev>
-References: <413412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pretix.plugins.sepadebit: init at 2.6.0
+Date: Wed, 04 Jun 2025 00:02:29 +0000
+Message-ID: <413139.merged.1748995349@nixpkgs.nixlore.dev>
+In-Reply-To: <413139@nixpkgs.nixlore.dev>
+References: <413139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413412#issuecomment-2937773759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413139
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #413752
+Merged into master as 5de35192a6acc6d8d20e11e49dda6afeeab26c30.

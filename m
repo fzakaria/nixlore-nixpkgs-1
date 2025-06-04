@@ -1,27 +1,28 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsleuth: init at 1.1.5
-Date: Wed, 04 Jun 2025 20:24:01 +0000
-Message-ID: <413976.rc2127379410@nixpkgs.nixlore.dev>
-In-Reply-To: <413976.rc2127376460@nixpkgs.nixlore.dev>
-References: <413976@nixpkgs.nixlore.dev> <413976.rc2127376460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parsedmarc: 8.18.1 -> 8.18.5
+Date: Wed, 04 Jun 2025 20:24:36 +0000
+Message-ID: <414041.c2941360430@nixpkgs.nixlore.dev>
+In-Reply-To: <414041@nixpkgs.nixlore.dev>
+References: <414041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413976#discussion_r2127379410
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414041#issuecomment-2941360430
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netsleuth/package.nix b/pkgs/by-name/ne/netsleuth/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  dontWrapGApps = true;
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}") # prevent double wrapping
-> +  '';
-> +
-> +  meta = {
-> +    description = "A simple utility for the calculation and analysis of IP subnet values, designed to simplify network configuration tasks.";
+## `nixpkgs-review` result
 
-Ok. Interesting
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414041`
+Commit: `bc13b4bae18f47eba0d56d05e3e23953c918e44d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- parsedmarc
+- parsedmarc.dist

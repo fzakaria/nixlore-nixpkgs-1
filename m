@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xformers: mark as broken on darwin
-Date: Wed, 04 Jun 2025 15:32:58 +0000
-Message-ID: <413817.merged.1749051178@nixpkgs.nixlore.dev>
-In-Reply-To: <413817@nixpkgs.nixlore.dev>
-References: <413817@nixpkgs.nixlore.dev>
+Subject: Re: gg-jj: gtk error dispatching to wayland display
+Date: Wed, 04 Jun 2025 15:33:04 +0000
+Message-ID: <413937.c2940487549@nixpkgs.nixlore.dev>
+In-Reply-To: <413937@nixpkgs.nixlore.dev>
+References: <413937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413817
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937#issuecomment-2940487549
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14a0e0b05f5d34feb823ad7275710bde6cce504d.
+Then I think you should open an issue under Tauri, since the only common factor here is that none of the Tauri apps ran. Then they can figure out what exactly went wrong.

@@ -1,39 +1,44 @@
 From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] renode: use buildDotnetModule
-Date: Wed, 04 Jun 2025 18:00:54 +0000
-Message-ID: <413997.patch.4469a34d9757@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] renode-unstable: use buildDotnetModule
+Date: Wed, 04 Jun 2025 18:00:55 +0000
+Message-ID: <413997.patch.fb9d32d63b15@nixpkgs.nixlore.dev>
 In-Reply-To: <413997@nixpkgs.nixlore.dev>
 References: <413997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413997/commits/4469a34d97571f2657981ca9ce608a722509d760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413997/commits/fb9d32d63b15f3b4ab3c40f91c4d6d085517e758
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/renode/deps.json   | 992 +++++++++++++++++++++++++++++
- pkgs/by-name/re/renode/package.nix | 141 ++--
- 2 files changed, 1066 insertions(+), 67 deletions(-)
- create mode 100644 pkgs/by-name/re/renode/deps.json
+ pkgs/by-name/re/renode-unstable/deps.json   | 1082 +++++++++++++++++++
+ pkgs/by-name/re/renode-unstable/package.nix |  168 ++-
+ 2 files changed, 1215 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/re/renode-unstable/deps.json
 
-diff --git a/pkgs/by-name/re/renode/deps.json b/pkgs/by-name/re/renode/deps.json
+diff --git a/pkgs/by-name/re/renode-unstable/deps.json b/pkgs/by-name/re/renode-unstable/deps.json
 new file mode 100644
-index 000000000000..7c8ce1a53e1d
+index 000000000000..8e21a4e26c11
 --- /dev/null
-+++ b/pkgs/by-name/re/renode/deps.json
-@@ -0,0 +1,992 @@
++++ b/pkgs/by-name/re/renode-unstable/deps.json
+@@ -0,0 +1,1082 @@
 +[
 +  {
++    "pname": "AsyncIO",
++    "version": "0.1.69",
++    "hash": "sha256-JQKq/U71NQTfPuUqj7z5bALe+d7G1o3GcI8kvVDxy6o="
++  },
++  {
 +    "pname": "AtkSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-GrOzO4YDMKJNHAnqLF+c44iGYlvazGTOuRLUnuLbwco="
++    "version": "3.24.24.95",
++    "hash": "sha256-NgdWbXToBHhEVbvPrFcwXeit5iaqbBmNPQiC0jPKlnQ="
 +  },
 +  {
 +    "pname": "CairoSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-/80xbYSPU8+6twoXRjES8PtV7dKB6fQoe6EqBmawzV8="
++    "version": "3.24.24.95",
++    "hash": "sha256-ycdgmQyQ1uSshI/9uMaqn5OBxRF8RADf4Tn/TptE2BU="
 +  },
 +  {
 +    "pname": "Castle.Core",
@@ -42,8 +47,8 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "DynamicLanguageRuntime",
-+    "version": "1.3.0",
-+    "hash": "sha256-G7NnTIXi4/xo9sQ+G8DEOG3j3ZAarqpf5AQTGwaQxjA="
++    "version": "1.3.5",
++    "hash": "sha256-8spaocJ0jH4suK7EQKjMOH0+pdhapV44ZxBFUBKl3h0="
 +  },
 +  {
 +    "pname": "Dynamitey",
@@ -52,28 +57,23 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "GdkSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-pQOp2jft19vVN+gSjD0tHfNGucss7ruy1xyys6IHHWQ="
++    "version": "3.24.24.95",
++    "hash": "sha256-NYjADgZG9TUQDIZiSSXDAxj5PyX/B7oKRo9f8Oyb4vI="
 +  },
 +  {
 +    "pname": "GioSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-/fZBfaKXlrdBuNh1/h0s1++5Ek4OnznXvzJx0uTbHQo="
++    "version": "3.24.24.95",
++    "hash": "sha256-5THx4af5PghPnQxXdnsC+wtVcoslh+0636WkB1FaPYg="
 +  },
 +  {
 +    "pname": "GLibSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-eAYUYNHF37nIJnk7aRffzBj8b/rluqXERYy358YAd08="
++    "version": "3.24.24.95",
++    "hash": "sha256-1pDRkKoUI9fLJBcTA2DBlpVccJl2GyAdL+VKjsFbttA="
 +  },
 +  {
 +    "pname": "GtkSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-i0XZfzUt9GNaZD1uXNd8x+pb1mPJqYrxQd15XOuHSAA="
-+  },
-+  {
-+    "pname": "IronPython",
-+    "version": "2.7.11",
-+    "hash": "sha256-bYJ0TbB+FhzAgrxLOq5NZMrC1b1kBJwkxrbnBLBR5hM="
++    "version": "3.24.24.95",
++    "hash": "sha256-sBvk5Ecf2i6c2fYVjMBVoXz0I6IlucOWeE2czZH9QHg="
 +  },
 +  {
 +    "pname": "IronPython",
@@ -82,18 +82,18 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "IronPython.StdLib",
-+    "version": "2.7.11",
-+    "hash": "sha256-JKU+00/lcBA6Clt+QTWuqbF9Ik1LSrM2z/vK2zszF5c="
++    "version": "2.7.12",
++    "hash": "sha256-LfGg7EMJCVl2MiQjVD2dr8nOZKSqS/I42lO364YtzcA="
 +  },
 +  {
-+    "pname": "Microsoft.Build.Framework",
-+    "version": "16.9.0",
-+    "hash": "sha256-jpGlW5fUWfXLqMt9J1RlzVAgWPxw4MbMROIKhIPArfk="
++    "pname": "K4os.Compression.LZ4",
++    "version": "1.3.8",
++    "hash": "sha256-OmT3JwO4qpkZDL7XqiFqZCyxySj64s9t+mXcN1T+IyA="
 +  },
 +  {
-+    "pname": "Microsoft.Build.Utilities.Core",
-+    "version": "16.9.0",
-+    "hash": "sha256-THRb4oxK8FGyJmMzrQEOWuNbeFW6/PainWsM+W+FBTw="
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "5.0.0",
++    "hash": "sha256-bpJjcJSUSZH0GeOXoZI12xUQOf2SRtxG7sZV0dWS5TI="
 +  },
 +  {
 +    "pname": "Microsoft.CodeAnalysis.Analyzers",
@@ -144,6 +144,16 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "Microsoft.DotNet.InternalAbstractions",
 +    "version": "1.0.0",
 +    "hash": "sha256-HX3iOXH75I1L7eNihCbMNDDpcotfZpfQUdqdRTGM6FY="
++  },
++  {
++    "pname": "Microsoft.Extensions.ObjectPool",
++    "version": "5.0.10",
++    "hash": "sha256-tAjiU3w0hdPAGUitszxZ6jtEilRn977MY7N5eZMx0x0="
++  },
++  {
++    "pname": "Microsoft.Extensions.ObjectPool",
++    "version": "6.0.16",
++    "hash": "sha256-+b3/mTZkFXTAC+dLeCfN6B3XuTDT8e+/N6xkzwgZRi4="
 +  },
 +  {
 +    "pname": "Microsoft.IdentityModel.Logging",
@@ -241,11 +251,6 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-ZumsykAAIYKmVtP4QI5kZ0J10n2zcOZZ69PmAK0SEiE="
 +  },
 +  {
-+    "pname": "Microsoft.Win32.Registry",
-+    "version": "4.7.0",
-+    "hash": "sha256-+jWCwRqU/J/jLdQKDFm93WfIDrDMXMJ984UevaQMoi8="
-+  },
-+  {
 +    "pname": "Microsoft.Win32.SystemEvents",
 +    "version": "4.7.0",
 +    "hash": "sha256-GHxnD1Plb32GJWVWSv0Y51Kgtlb+cdKgOYVBYZSgVF4="
@@ -261,14 +266,29 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-QxJcRt3eYy7R0mc25F/hM5n4qVqBAlZChsEKn+Y9nXU="
 +  },
 +  {
-+    "pname": "Mono.Posix.NETStandard",
-+    "version": "1.0.0",
-+    "hash": "sha256-/F61k7MY/fu2FcfW7CkyjuUroKwlYAXPQFVeDs1QknY="
++    "pname": "Mono.Posix",
++    "version": "7.1.0-final.1.21458.1",
++    "hash": "sha256-kbpbruyWKfWfRg9IX0wR8UirykgJdLZl2d5PqUgFxz4="
++  },
++  {
++    "pname": "Mono.Unix",
++    "version": "7.1.0-final.1.21458.1",
++    "hash": "sha256-tm3niOm4OFCe/kL5M5zwCZgfHEaPtmDqsOLN6GExYHs="
 +  },
 +  {
 +    "pname": "Moq",
 +    "version": "4.18.1",
 +    "hash": "sha256-Qe3wOHdnTAKRUiqj9BeqOUOiFC6L9lCTCSkvkXrEnEM="
++  },
++  {
++    "pname": "NaCl.Net",
++    "version": "0.1.13",
++    "hash": "sha256-Zy9ckPxrBcKy31g2pKc5uxF22jayw3ZmbrvDBW3MIlk="
++  },
++  {
++    "pname": "NetMQ",
++    "version": "4.0.1.12",
++    "hash": "sha256-O38SQuMRpTCz3YScEu0T9jw9DrVeQW5pAeHexYyooH8="
 +  },
 +  {
 +    "pname": "NETStandard.Library",
@@ -297,8 +317,8 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "PangoSharp",
-+    "version": "3.24.24.34",
-+    "hash": "sha256-/KdH3SA/11bkwPe/AXRph4v4a2cjbUjDvo4+OhkJEOQ="
++    "version": "3.24.24.95",
++    "hash": "sha256-YhltIz1jisJqR2ZxvbYy0ybi4oGw6qR2SkjF/2aWiBQ="
 +  },
 +  {
 +    "pname": "runtime.any.System.Collections",
@@ -472,8 +492,8 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "System.CodeDom",
-+    "version": "4.7.0",
-+    "hash": "sha256-4lO4CQyyqvwSG/EtNsRTQsbwyiY5pr225kAQXvlDkNE="
++    "version": "8.0.0",
++    "hash": "sha256-uwVhi3xcvX7eiOGQi7dRETk3Qx1EfHsUfchZsEto338="
 +  },
 +  {
 +    "pname": "System.Collections",
@@ -521,11 +541,6 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-PSDiPYt8PgTdTUBz+GH6lHCaM1YgfObneHnZsc8Fz54="
 +  },
 +  {
-+    "pname": "System.Configuration.ConfigurationManager",
-+    "version": "4.7.0",
-+    "hash": "sha256-rYjp/UmagI4ZULU1ocia/AiXxLNL8uhMV8LBF4QFW10="
-+  },
-+  {
 +    "pname": "System.Diagnostics.Debug",
 +    "version": "4.0.11",
 +    "hash": "sha256-P+rSQJVoN6M56jQbs76kZ9G3mAWFdtF27P/RijN8sj4="
@@ -562,8 +577,8 @@ index 000000000000..7c8ce1a53e1d
 +  },
 +  {
 +    "pname": "System.Drawing.Common",
-+    "version": "5.0.2",
-+    "hash": "sha256-+g0aHEpoLVNfmFY3/CaFiM6aMLiZQt0B4hDy8riPbyI="
++    "version": "5.0.0",
++    "hash": "sha256-8PgFBZ3Agd+UI9IMxr4fRIW8IA1hqCl15nqlLTJETzk="
 +  },
 +  {
 +    "pname": "System.Drawing.Common",
@@ -574,6 +589,16 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "System.Dynamic.Runtime",
 +    "version": "4.0.11",
 +    "hash": "sha256-qWqFVxuXioesVftv2RVJZOnmojUvRjb7cS3Oh3oTit4="
++  },
++  {
++    "pname": "System.Formats.Asn1",
++    "version": "5.0.0",
++    "hash": "sha256-9nL3dN4w/dZ49W1pCkTjRqZm6Dh0mMVExNungcBHrKs="
++  },
++  {
++    "pname": "System.Formats.Asn1",
++    "version": "6.0.0",
++    "hash": "sha256-KaMHgIRBF7Nf3VwOo+gJS1DcD+41cJDPWFh+TDQ8ee8="
 +  },
 +  {
 +    "pname": "System.Globalization",
@@ -654,6 +679,11 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "System.Private.ServiceModel",
 +    "version": "4.8.1",
 +    "hash": "sha256-d/Mw1lVN0Gb2+pHltqM4qjBOO67vFGfI5zRK5MHa2rg="
++  },
++  {
++    "pname": "System.Private.ServiceModel",
++    "version": "4.9.0",
++    "hash": "sha256-AbJKAZzZDxKVXm5761XE+nhlkiDqX9eb6+Y9d4Hq+4Q="
 +  },
 +  {
 +    "pname": "System.Private.Uri",
@@ -816,6 +846,16 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-/9ZCPIHLdhzq7OW4UKqTsR0O93jjHd6BRG1SRwgHE1g="
 +  },
 +  {
++    "pname": "System.Security.AccessControl",
++    "version": "5.0.0",
++    "hash": "sha256-ueSG+Yn82evxyGBnE49N4D+ngODDXgornlBtQ3Omw54="
++  },
++  {
++    "pname": "System.Security.AccessControl",
++    "version": "6.0.0",
++    "hash": "sha256-qOyWEBbNr3EjyS+etFG8/zMbuPjA+O+di717JP9Cxyg="
++  },
++  {
 +    "pname": "System.Security.Cryptography.Cng",
 +    "version": "4.5.0",
 +    "hash": "sha256-9llRbEcY1fHYuTn3vGZaCxsFxSAqXl4bDA6Rz9b0pN4="
@@ -826,19 +866,39 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-MvVSJhAojDIvrpuyFmcSVRSZPl3dRYOI9hSptbA+6QA="
 +  },
 +  {
++    "pname": "System.Security.Cryptography.Cng",
++    "version": "5.0.0",
++    "hash": "sha256-nOJP3vdmQaYA07TI373OvZX6uWshETipvi5KpL7oExo="
++  },
++  {
 +    "pname": "System.Security.Cryptography.Pkcs",
 +    "version": "4.7.0",
 +    "hash": "sha256-lZMmOxtg5d7Oyoof8p6awVALUsYQstc2mBNNrQr9m9c="
 +  },
 +  {
-+    "pname": "System.Security.Cryptography.ProtectedData",
-+    "version": "4.7.0",
-+    "hash": "sha256-dZfs5q3Ij1W1eJCfYjxI2o+41aSiFpaAugpoECaCOug="
++    "pname": "System.Security.Cryptography.Pkcs",
++    "version": "5.0.0",
++    "hash": "sha256-kq/tvYQSa24mKSvikFK2fKUAnexSL4PO4LkPppqtYkE="
++  },
++  {
++    "pname": "System.Security.Cryptography.Pkcs",
++    "version": "6.0.1",
++    "hash": "sha256-OJ4NJ8E/8l86aR+Hsw+k/7II63Y/zPS+MgC+UfeCXHM="
 +  },
 +  {
 +    "pname": "System.Security.Cryptography.Xml",
 +    "version": "4.7.0",
 +    "hash": "sha256-67k24CjNisMJUtnyWb08V/t7mBns+pxLyNhBG5YXiCE="
++  },
++  {
++    "pname": "System.Security.Cryptography.Xml",
++    "version": "5.0.0",
++    "hash": "sha256-0LyU7KmpFRFZFCugAgDnp93Unw3rL4hFSqx6GNqov9o="
++  },
++  {
++    "pname": "System.Security.Cryptography.Xml",
++    "version": "6.0.1",
++    "hash": "sha256-spXV8cWZu0V3liek1936REtdpvS4fQwc98JvacO1oJU="
 +  },
 +  {
 +    "pname": "System.Security.Permissions",
@@ -851,6 +911,11 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-BGgXMLUi5rxVmmChjIhcXUxisJjvlNToXlyaIbUxw40="
 +  },
 +  {
++    "pname": "System.Security.Permissions",
++    "version": "5.0.0",
++    "hash": "sha256-BI1Js3L4R32UkKOLMTAVpXzGlQ27m+oaYHSV3J+iQfc="
++  },
++  {
 +    "pname": "System.Security.Principal.Windows",
 +    "version": "4.4.0",
 +    "hash": "sha256-lwNBM33EW45j6o8bM4hKWirEUZCvep0VYFchc50JOYc="
@@ -859,6 +924,11 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "System.Security.Principal.Windows",
 +    "version": "4.7.0",
 +    "hash": "sha256-rWBM2U8Kq3rEdaa1MPZSYOOkbtMGgWyB8iPrpIqmpqg="
++  },
++  {
++    "pname": "System.Security.Principal.Windows",
++    "version": "5.0.0",
++    "hash": "sha256-CBOQwl9veFkrKK2oU8JFFEiKIh/p+aJO+q9Tc2Q/89Y="
 +  },
 +  {
 +    "pname": "System.ServiceModel.Duplex",
@@ -876,6 +946,11 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-pgLvBQk2FnJbTETUKZag2LeGSXDBK6WnPYsfDbcPhLk="
 +  },
 +  {
++    "pname": "System.ServiceModel.Http",
++    "version": "6.0.0",
++    "hash": "sha256-jy3bGKjvrQF5l3zn8/MiYwBqlkes6kWnNHUUJxPho/s="
++  },
++  {
 +    "pname": "System.ServiceModel.NetTcp",
 +    "version": "4.8.1",
 +    "hash": "sha256-MQGtgKRV4XuIVPV4iABY+ABIx+C4I+J74p5ohclSj7Y="
@@ -884,6 +959,16 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "System.ServiceModel.Primitives",
 +    "version": "4.8.1",
 +    "hash": "sha256-sZEzX9vgwtckMrTPwNg8s+bZErDv5/Yakeg5c6nUWis="
++  },
++  {
++    "pname": "System.ServiceModel.Primitives",
++    "version": "4.9.0",
++    "hash": "sha256-DguxLLRrYNn99rYxCGIljZTdZqrVC+VxJNahkFUy9NM="
++  },
++  {
++    "pname": "System.ServiceModel.Primitives",
++    "version": "6.0.0",
++    "hash": "sha256-XKKDaDp32Igr+cSPviNjUVlSjgzuGBQNCiTZUBinawY="
 +  },
 +  {
 +    "pname": "System.ServiceModel.Security",
@@ -899,11 +984,6 @@ index 000000000000..7c8ce1a53e1d
 +    "pname": "System.Text.Encoding",
 +    "version": "4.3.0",
 +    "hash": "sha256-GctHVGLZAa/rqkBNhsBGnsiWdKyv6VDubYpGkuOkBLg="
-+  },
-+  {
-+    "pname": "System.Text.Encoding.CodePages",
-+    "version": "4.0.1",
-+    "hash": "sha256-wxtwWQSTv5tuFP79KhUAhaL6bL4d8lSzSWkCn9aolwM="
 +  },
 +  {
 +    "pname": "System.Text.Encoding.CodePages",
@@ -981,9 +1061,19 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-wW0QdvssRoaOfQLazTGSnwYTurE4R8FxDx70pYkL+gg="
 +  },
 +  {
++    "pname": "System.ValueTuple",
++    "version": "4.5.0",
++    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
++  },
++  {
 +    "pname": "System.Windows.Extensions",
 +    "version": "4.7.0",
 +    "hash": "sha256-yW+GvQranReaqPw5ZFv+mSjByQ5y1pRLl05JIEf3tYU="
++  },
++  {
++    "pname": "System.Windows.Extensions",
++    "version": "5.0.0",
++    "hash": "sha256-fzWnaRBCDuoq3hQsGIi0PvCEJN7yGaaJvlU6pq4052A="
 +  },
 +  {
 +    "pname": "System.Xml.ReaderWriter",
@@ -1016,141 +1106,111 @@ index 000000000000..7c8ce1a53e1d
 +    "hash": "sha256-NWPne5KQuqUt7WvaRT1KX3kkpWv6EPTHcI6CO/GBNME="
 +  }
 +]
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index 888f29cfb5ac..3b96405d8625 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -1,99 +1,106 @@
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index 4f3dbc2f2dff..9b02fd8963a8 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -1,38 +1,136 @@
  {
--  stdenv,
--  lib,
-+  buildDotnetModule,
-+  dotnet-runtime_6,
-+  dotnet-sdk_6,
-   fetchFromGitHub,
+-  renode,
 -  fetchurl,
--  autoPatchelfHook,
--  makeWrapper,
--  nix-update-script,
+-  writeScript,
++  buildDotnetModule,
++  cmake,
++  fetchFromGitHub,
 +  gcc,
 +  git,
-   glibcLocales,
--  python3Packages,
--  dotnetCorePackages,
--  gtk-sharp-3_0,
--  gtk3-x11,
--  dconf,
 +  gtk3,
 +  lib,
 +  mono,
-+  nix-update-script,
++  unstableGitUpdater,
  }:
  
- let
--  pythonLibs =
--    with python3Packages;
--    makePythonPath [
--      construct
--      psutil
--      pyyaml
--      requests
--      tkinter
+-renode.overrideAttrs (
+-  finalAttrs: _: {
+-    pname = "renode-unstable";
+-    version = "1.15.3+20250507git91a4bb342";
 -
--      # from tools/csv2resd/requirements.txt
--      construct
+-    src = fetchurl {
+-      url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
+-      hash = "sha256-x0g7wsaDCi3QUTEQcw/gGtzkWTmJB7ZZVqCE9fOyCFI=";
+-    };
 -
--      # from tools/execution_tracer/requirements.txt
--      pyelftools
+-    passthru.updateScript =
+-      let
+-        versionRegex = "[0-9\\.\\+]+[^\\+]*.";
+-      in
+-      writeScript "${finalAttrs.pname}-updater" ''
+-        #!/usr/bin/env nix-shell
+-        #!nix-shell -i bash -p common-updater-scripts curl gnugrep gnused pup
 -
--      (robotframework.overrideDerivation (oldAttrs: {
--        src = fetchFromGitHub {
--          owner = "robotframework";
--          repo = "robotframework";
--          rev = "v6.1";
--          hash = "sha256-l1VupBKi52UWqJMisT2CVnXph3fGxB63mBVvYdM1NWE=";
--        };
--      }))
--    ];
+-        latestVersion=$(
+-          curl -sS https://builds.renode.io \
+-            | pup 'a text{}' \
+-            | egrep 'renode-${versionRegex}\.linux-dotnet\.tar\.gz' \
+-            | head -n1 \
+-            | sed -e 's,renode-\(.*\)\.linux-dotnet\.tar\.gz,\1,g'
+-        )
+-
+-        update-source-version ${finalAttrs.pname} "$latestVersion" \
+-          --file=pkgs/by-name/re/${finalAttrs.pname}/package.nix \
+-          --system=x86_64-linux
+-      '';
+-  }
+-)
++let
 +  resources = fetchFromGitHub {
 +    owner = "renode";
 +    repo = "renode-resources";
 +    rev = "d3d69f8f17ed164ee23e46f0c06844a69bf4c004";
 +    hash = "sha256-wR3heL58NOQLENwCzL4lPM4KuvT/ON7dlc/KUqrlRjg=";
 +  };
- in
--stdenv.mkDerivation (finalAttrs: {
++in
 +buildDotnetModule rec {
-   pname = "renode";
-   version = "1.15.3";
- 
--  src = fetchurl {
--    url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
--    hash = "sha256-0CZWIwIG85nT7uSHhmBkH21S5mTx2womYWV0HG+g8Mk=";
++  pname = "renode";
++  version = "1.15.3-unstable-2025-06-18";
++
 +  src = fetchFromGitHub {
 +    owner = "renode";
 +    repo = "renode";
-+    tag = "v${version}";
-+    hash = "sha256-sZhO332seVPuYhk6Cx5UEPyGWfN9TkuavvpVyLJU2Sw=";
++    rev = "08e83a23c4e0976dde65c502d15c8c965105c943";
++    hash = "sha256-l+TIpe2enxLXEZ1twAp2C0bX4dv3kr0/tMOZqyu4l9E=";
 +    fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [
--    autoPatchelfHook
--    makeWrapper
--  ];
++  };
++
++  projectFile = "Renode_NET.sln";
++
 +  postPatch = ''
-+    # https://github.com/dotnet/roslyn/issues/37379#issuecomment-513371985
 +    cat << EOF > Directory.Build.props
-+    <Project>
-+      <ItemGroup>
-+        <SourceRoot Include="$(MSBuildThisFileDirectory)/"/>
-+    </ItemGroup>
-+    </Project>
++      <Project>
++        <ItemGroup>
++          <SourceRoot Include="$(MSBuildThisFileDirectory)/"/>
++        </ItemGroup>
++      </Project>
 +    EOF
 +
 +    patchShebangs build.sh tools/
 +
-+    # To fix determinism build error.
-+    sed -i 's/AssemblyVersion("%VERSION%.*")/AssemblyVersion("${version}")/g' src/Renode/Properties/AssemblyInfo.template
-+    sed -i 's/AssemblyVersion("1.0.*")/AssemblyVersion("1.0.0.0")/g' lib/AntShell/AntShell/Properties/AssemblyInfo.cs lib/CxxDemangler/CxxDemangler/Properties/AssemblyInfo.cs
++    sed -i 's/AssemblyVersion("%VERSION%.*")/AssemblyVersion("1.0.0.0")/g' src/Renode/Properties/AssemblyInfo.template
++    sed -i 's/AssemblyVersion("1.0.*")/AssemblyVersion("1.0.0.0")/g' lib/AntShell/AntShell/Properties/AssemblyInfo.cs lib/CxxDemangler/CxxDemangler/Properties/AssemblyInfo.cs #to fix determinism build error
++
++    rm -rf src/Directory.Build.targets # To fix value "" error in element <Import>
 +  '';
- 
--  propagatedBuildInputs = [
--    gtk-sharp-3_0
-+  projectFile = [
-+    "lib/cctask/CCTask_NET.sln"
-+    "Renode_NET.sln"
-   ];
- 
--  strictDeps = true;
++
++  dontUseCmakeConfigure = true;
++
 +  nugetDeps = ./deps.json;
- 
--  installPhase = ''
--    runHook preInstall
-+  dotnet-runtime = dotnet-runtime_6;
-+  dotnet-sdk = dotnet-sdk_6;
- 
--    mkdir -p $out/{bin,libexec/renode}
-+  # https://github.com/NixOS/nixpkgs/issues/38991
-+  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-+  env.LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
- 
--    mv * $out/libexec/renode
--    mv .renode-root $out/libexec/renode
-+  buildInputs = [ git ]; # needed for createAsemblyInfo.cs right
- 
--    makeWrapper "$out/libexec/renode/renode" "$out/bin/renode" \
--      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
--      --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
--      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
--      --prefix PYTHONPATH : "${pythonLibs}" \
--      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
--    makeWrapper "$out/libexec/renode/renode-test" "$out/bin/renode-test" \
--      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
--      --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
--      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
--      --prefix PYTHONPATH : "${pythonLibs}" \
--      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
++
++  dotnetFlags = [ "-p:TargetFrameworks=net8.0" ];
++
++  enableParallelBuilding = false;
++
++  nativeBuildInputs = [
++    git
++    cmake
++    gcc
++  ];
++
 +  runtimeDeps = [
 +    gtk3
 +    mono
@@ -1164,33 +1224,61 @@ index 888f29cfb5ac..3b96405d8625 100644
 +    mv src/Infrastructure/src/Emulator/Cores/linux-properties.csproj output/properties.csproj
 +    sed -i "s#/usr/bin/gcc#${gcc}/bin/gcc#g" output/properties.csproj
 +    sed -i "s#/usr/bin/ar#${gcc}/bin/ar#g" output/properties.csproj
++
++    # Build tlib
++    CORES_PATH=$PWD/src/Infrastructure/src/Emulator/Cores
++    CORES_BUILD_PATH="$CORES_PATH/obj/Release"
++    CORES_BIN_PATH="$CORES_PATH/bin/Release"
++    CORES=(arm.le arm.be arm64.le arm-m.le arm-m.be ppc.le ppc.be ppc64.le ppc64.be i386.le x86_64.le riscv.le riscv64.le sparc.le sparc.be xtensa.le)
++
++    for core_config in ''${CORES[@]}
++    do
++      CORE="$(echo $core_config | cut -d '.' -f 1)"
++      ENDIAN="$(echo $core_config | cut -d '.' -f 2)"
++      BITS=32
++
++      if [[ $CORE =~ "64" ]]; then
++        BITS=64
++      fi
++
++      CMAKE_CONF_FLAGS="-DTARGET_ARCH=$CORE -DTARGET_WORD_SIZE=$BITS -DCMAKE_BUILD_TYPE=Release"
++      CORE_DIR=$CORES_BUILD_PATH/$CORE/$ENDIAN
++      mkdir -p $CORE_DIR
++      pushd $CORE_DIR
++      if [[ $ENDIAN == "be" ]]; then
++          CMAKE_CONF_FLAGS+=" -DTARGET_WORDS_BIGENDIAN=1"
++      fi
++      cmake $CMAKE_CONF_FLAGS -DHOST_ARCH=i386 $CORES_PATH
++      cmake --build . -j$NIX_BUILD_CORES
++      CORE_BIN_DIR=$CORES_BIN_PATH/lib
++      mkdir -p $CORE_BIN_DIR
++      mv tlib/*.so $CORE_BIN_DIR/
++      echo $CORE_BIN_DIR
++      popd
++    done
 +  '';
 +
-+  dotnetInstallFlags = [ "-p:TargetFramework=net6.0" ];
++  dotnetInstallFlags = [ "-p:TargetFramework=net8.0" ];
 +
-+  preInstall = ''
-+    dotnetProjectFiles=(Renode_NET.sln)
-+  '';
- 
--    substituteInPlace "$out/libexec/renode/renode-test" \
--      --replace '$PYTHON_RUNNER' '${python3Packages.python}/bin/python3'
 +  executables = [ "Renode" ];
- 
--    runHook postInstall
++
 +  postFixup = ''
 +    mv .renode-root $out/lib/renode
-   '';
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
++  '';
++
++  passthru.updateScript = unstableGitUpdater {
++    url = meta.downloadPage;
++    branch = "master";
++    tagPrefix = "v";
++  };
++
++  meta = {
 +    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
-     description = "Virtual development framework for complex embedded systems";
++    description = "Virtual development framework for complex embedded systems";
 +    downloadPage = "https://github.com/renode/renode";
-     homepage = "https://renode.io";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ otavio ];
-     platforms = [ "x86_64-linux" ];
-   };
--})
++    homepage = "https://renode.io";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ otavio ];
++    platforms = [ "x86_64-linux" ];
++  };
 +}

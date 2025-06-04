@@ -1,28 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "matt-at-bunny" <matt-at-bunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] parsedmarc: 8.18.1 -> 8.18.5
-Date: Wed, 04 Jun 2025 20:26:19 +0000
-Message-ID: <414041.c2941364121@nixpkgs.nixlore.dev>
-In-Reply-To: <414041@nixpkgs.nixlore.dev>
-References: <414041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.21.0 -> 0.22.0
+Date: Wed, 04 Jun 2025 20:26:29 +0000
+Message-ID: <413815.r2898013789@nixpkgs.nixlore.dev>
+In-Reply-To: <413815@nixpkgs.nixlore.dev>
+References: <413815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414041#issuecomment-2941364121
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413815#pullrequestreview-2898013789
+X-GitHub-Login: matt-at-bunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414041`
-Commit: `bc13b4bae18f47eba0d56d05e3e23953c918e44d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- parsedmarc
-- parsedmarc.dist
+Reviewed-by: matt-at-bunny <matt-at-bunny@users.noreply.github.com>

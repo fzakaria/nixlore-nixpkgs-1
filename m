@@ -1,34 +1,36 @@
-From: "K900" <me@0upti.me>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] linux_6_12: 6.12.31 -> 6.12.32
+Subject: [PATCH 1/1] linux/common-config: Enable ACPI_DEBUG
 Date: Wed, 04 Jun 2025 17:07:16 +0000
-Message-ID: <413979.patch.fd6a1901cd86@nixpkgs.nixlore.dev>
-In-Reply-To: <413979@nixpkgs.nixlore.dev>
-References: <413979@nixpkgs.nixlore.dev>
+Message-ID: <413980.patch.6987ba095332@nixpkgs.nixlore.dev>
+In-Reply-To: <413980@nixpkgs.nixlore.dev>
+References: <413980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413979/commits/fd6a1901cd86d5fe27c3ce185043d66473c95493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413980/commits/6987ba095332bb08fd9db51b81c9eea9cae0606e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e21df292407fcce5215ab402645847ae143cffac)
+(cherry picked from commit fb78afbbd0ea83eed2e02d6f8d5a43719fb438df)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index c14a1556301c..1231306b9ad1 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:1v1pq9yzxrlaxx4y4cj5q3wska0jbv2inc7phqfw70fj88kai0hx"
-     },
-     "6.12": {
--        "version": "6.12.31",
--        "hash": "sha256:19sba8zak31gn89pzfa3kb9rv7y9z8kybvyikigamq7nblz5nk5h"
-+        "version": "6.12.32",
-+        "hash": "sha256:0w3a6k0cbdanknlha3qjyvvmhh3xks9d6xq1043laf3q2xr21c59"
-     },
-     "6.13": {
-         "version": "6.13.12",
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2a396189558d..407bd347ffac 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -134,6 +134,12 @@ let
+         # APEI Generic Hardware Error Source
+         ACPI_APEI_GHES = (option yes);
+ 
++        # Without this, on some hardware the kernel fails at some
++        # point after the EFI stub has executed but before a console
++        # is set up. Regardless, it's good to have the extra debug
++        # anyway.
++        ACPI_DEBUG = yes;
++
+         # Enable lazy RCUs for power savings:
+         # https://lore.kernel.org/rcu/20221019225138.GA2499943@paulmck-ThinkPad-P17-Gen-1/
+         # RCU_LAZY depends on RCU_NOCB_CPU depends on NO_HZ_FULL

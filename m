@@ -1,17 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
-Date: Tue, 03 Jun 2025 22:37:57 +0000
-Message-ID: <397817.r2894301232@nixpkgs.nixlore.dev>
-In-Reply-To: <397817@nixpkgs.nixlore.dev>
-References: <397817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
+Date: Wed, 04 Jun 2025 02:40:20 +0000
+Message-ID: <397787.c2938151269@nixpkgs.nixlore.dev>
+In-Reply-To: <397787@nixpkgs.nixlore.dev>
+References: <397787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817#pullrequestreview-2894301232
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#issuecomment-2938151269
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 6543 <6543@users.noreply.github.com>
+It seems 6.1.0 is on `staging` via `python-updates`

@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groovy: 4.0.26 -> 4.0.27
-Date: Wed, 04 Jun 2025 23:13:28 +0000
-Message-ID: <414090.patch.db55547f812b@nixpkgs.nixlore.dev>
-In-Reply-To: <414090@nixpkgs.nixlore.dev>
-References: <414090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
+Date: Wed, 04 Jun 2025 23:16:48 +0000
+Message-ID: <414087.rc2127582130@nixpkgs.nixlore.dev>
+In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
+References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414090/commits/db55547f812ba45924c479fc997b1ab084019f58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127582130
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/groovy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/commitlint-rs/package.nix b/pkgs/by-name/co/commitlint-rs/package.nix
+> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = {
+>      description = "Lint commit messages with conventional commit messages";
+>      homepage = "https://keisukeyamashita.github.io/commitlint-rs";
+> -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
+> +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
 
-diff --git a/pkgs/by-name/gr/groovy/package.nix b/pkgs/by-name/gr/groovy/package.nix
-index a75050a2ae49..13ef94b916f3 100644
---- a/pkgs/by-name/gr/groovy/package.nix
-+++ b/pkgs/by-name/gr/groovy/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "groovy";
--  version = "4.0.26";
-+  version = "4.0.27";
- 
-   src = fetchurl {
-     url = "mirror://apache/groovy/${version}/distribution/apache-groovy-binary-${version}.zip";
--    sha256 = "sha256-O+aIDG3nDq2i8/XGnh6UlT4LDE4zxGBMEEDQXd3q7ZI=";
-+    sha256 = "sha256-vJF8i7AbKDLxJKe9Y6PHK6XoPvfwVmUN/ZoveUSWBoU=";
-   };
- 
-   nativeBuildInputs = [
+Sure, but then the changelog URL is most likely broken anyway and it's actually good that it breaks loudly.

@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] pnpm_10: 10.11.0 -> 10.11.1
-Date: Wed, 04 Jun 2025 12:55:53 +0000
-Message-ID: <413893@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/postgresql: Simplify meta.tests
+Date: Wed, 04 Jun 2025 12:55:54 +0000
+Message-ID: <413892.patch.1c7117ceca89@nixpkgs.nixlore.dev>
+In-Reply-To: <413892@nixpkgs.nixlore.dev>
+References: <413892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413892/commits/1c7117ceca8911245270d1302c72cdd099da1624
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #413698.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/413893
-base-commit: 5657e29a2ffddd06d2f1e6812fba0436c877a7ba
+ nixos/modules/services/databases/postgresql.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 118676cf131f..50391f3f4d77 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -944,9 +944,5 @@ in
+ 
+   meta.doc = ./postgresql.md;
+   meta.maintainers = pkgs.postgresql.meta.maintainers;
+-  meta.tests =
+-    { nixosTests }:
+-    {
+-      inherit (nixosTests) postgresql;
+-    };
++  meta.tests = { nixosTests }: nixosTests.postgresql;
+ }

@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
-Date: Wed, 04 Jun 2025 23:22:28 +0000
-Message-ID: <414087.rc2127586979@nixpkgs.nixlore.dev>
-In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
-References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: adjust meta descriptions to avoid definite or indefinite articles
+Date: Wed, 04 Jun 2025 23:31:41 +0000
+Message-ID: <414083.c2941954378@nixpkgs.nixlore.dev>
+In-Reply-To: <414083@nixpkgs.nixlore.dev>
+References: <414083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127586979
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414083#issuecomment-2941954378
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commitlint-rs/package.nix b/pkgs/by-name/co/commitlint-rs/package.nix
-> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
->    meta = {
->      description = "Lint commit messages with conventional commit messages";
->      homepage = "https://keisukeyamashita.github.io/commitlint-rs";
-> -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
-> +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
-
-~Anyway, since there is no consensus this PR has no right to make a treewide change.~
-EDIT: I didn't realize the PR only fixes instances where the changelog is already broken.
+I shouldn't have done the `with lib;` changes. Reverting those.

@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataclass-csv: init at 1.4.0
-Date: Wed, 04 Jun 2025 03:15:45 +0000
-Message-ID: <413655.r2894883426@nixpkgs.nixlore.dev>
-In-Reply-To: <413655@nixpkgs.nixlore.dev>
-References: <413655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek: 0.4.0 -> 0.5.0
+Date: Wed, 04 Jun 2025 03:18:27 +0000
+Message-ID: <413738.c2938246413@nixpkgs.nixlore.dev>
+In-Reply-To: <413738@nixpkgs.nixlore.dev>
+References: <413738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413655#pullrequestreview-2894883426
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413738#issuecomment-2938246413
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge

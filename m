@@ -1,23 +1,17 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc94: Fix installPhase race
-Date: Wed, 04 Jun 2025 21:58:46 +0000
-Message-ID: <414063.rc2127514243@nixpkgs.nixlore.dev>
-In-Reply-To: <414063.patch.695fe27b2974@nixpkgs.nixlore.dev>
-References: <414063@nixpkgs.nixlore.dev> <414063.patch.695fe27b2974@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 21:58:50 +0000
+Message-ID: <414063.r2898222347@nixpkgs.nixlore.dev>
+In-Reply-To: <414063@nixpkgs.nixlore.dev>
+References: <414063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414063#discussion_r2127514243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414063#pullrequestreview-2898222347
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-> @@ -593,6 +593,12 @@ stdenv.mkDerivation (
->      # Hydra which already warrants a significant speedup
->      requiredSystemFeatures = [ "big-parallel" ];
->  
-> +    # Install occasionally fails due to a race condition in minimal builds.
-> +    # See https://hydra.nixos.org/build/299142554/nixlog/48
+Approved.
 
-Unfortunately, that log will be garbage collected.
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

@@ -1,48 +1,71 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.snappy-15-knots: init at 1.2.1
-Date: Wed, 04 Jun 2025 19:13:01 +0000
-Message-ID: <414018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.snappy-manifolds: init at 1.2.1
+Date: Wed, 04 Jun 2025 19:13:02 +0000
+Message-ID: <414018.patch.9e5b8cddbe85@nixpkgs.nixlore.dev>
+In-Reply-To: <414018@nixpkgs.nixlore.dev>
+References: <414018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414018/commits/9e5b8cddbe859b384e2a15d48bbc7513e1272112
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[snappy-15-knots](https://github.com/3-manifolds/snappy_15_knots) is an extended manifold database for [SnapPy](https://snappy.computop.org/) that includes knots with 15 crossings. This depends on [snappy-manifolds](https://github.com/NixOS/nixpkgs/pull/412071).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../snappy-manifolds/default.nix              | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snappy-manifolds/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414018
-base-commit: 22477d473cf51a1849b618378d216bfdfcb6e1b6
+diff --git a/pkgs/development/python-modules/snappy-manifolds/default.nix b/pkgs/development/python-modules/snappy-manifolds/default.nix
+new file mode 100644
+index 000000000000..4b37dbf3b566
+--- /dev/null
++++ b/pkgs/development/python-modules/snappy-manifolds/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "snappy-manifolds";
++  version = "1.2.1";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "3-manifolds";
++    repo = "snappy_manifolds";
++    tag = "${version}_as_released";
++    hash = "sha256-vxG3z6zWzG4S11fBxYGn4/c2f2sWOCIrzT+R27TR144=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "snappy_manifolds" ];
++
++  meta = {
++    description = "Database of snappy manifolds";
++    changelog = "https://github.com/3-manifolds/snappy_manifolds/releases/tag/${src.tag}";
++    homepage = "https://snappy.computop.org";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ noiioiu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index faf0040093ef..eaf0a9de3f19 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16297,6 +16297,8 @@ self: super: with self; {
+ 
+   snapcast = callPackage ../development/python-modules/snapcast { };
+ 
++  snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
++
+   snapshottest = callPackage ../development/python-modules/snapshottest { };
+ 
+   snaptime = callPackage ../development/python-modules/snaptime { };

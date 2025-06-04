@@ -1,46 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/vaultwarden: fix
-Date: Wed, 04 Jun 2025 01:06:26 +0000
-Message-ID: <413759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/vaultwarden: fix
+Date: Wed, 04 Jun 2025 01:06:27 +0000
+Message-ID: <413759.patch.d624852d0cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <413759@nixpkgs.nixlore.dev>
+References: <413759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413759/commits/d624852d0cd426d4bfe311390463ccc7250585a6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/vaultwarden.nix | 31 ++++++++++++-------------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413759
-base-commit: 9c6b20ddc8c8dbebbf615ca0a6defc2ed9dc6d12
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index ce1e1de21abe..69436044ce47 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -53,45 +53,38 @@ let
+               driver = Firefox(options=options)
+ 
+               driver.implicitly_wait(20)
+-              driver.get('http://localhost:8080/#/register')
++              driver.get('http://localhost:8080/#/signup')
+ 
+               wait = WebDriverWait(driver, 10)
+ 
+               wait.until(EC.title_contains("Vaultwarden Web"))
+ 
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_email').send_keys(
+                   '${userEmail}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#register-start_form_input_name').send_keys(
+                   'A Cat'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
++              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_new-password').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
++              driver.find_element(By.CSS_SELECTOR, 'input#input-password-form_confirm-new-password').send_keys(
+                   '${userPassword}'
+               )
+-              if driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').is_selected():
+-                  driver.find_element(By.CSS_SELECTOR, 'input#checkForBreaches').click()
++              if driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').is_selected():
++                  driver.find_element(By.XPATH, '//input[@formcontrolname="checkForBreaches"]').click()
+ 
+               driver.find_element(By.XPATH, "//button[contains(., 'Create account')]").click()
+ 
+-              wait.until_not(EC.title_contains("Create account"))
+-
+-              driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
+-
+-              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
+-                  '${userPassword}'
+-              )
+-              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
++              wait.until_not(EC.title_contains("Set a strong password"))
+ 
+-              click_when_unobstructed((By.CSS_SELECTOR, 'button#newItemDropdown'))
+-              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
++              click_when_unobstructed((By.XPATH, "//button[contains(., 'New item')]"))
+ 
+-              driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="name"]').send_keys(
+                   'secrets'
+               )
+-              driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
++              driver.find_element(By.XPATH, '//input[@formcontrolname="password"]').send_keys(
+                   '${storedPassword}'
+               )
+ 

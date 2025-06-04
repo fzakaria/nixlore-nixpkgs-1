@@ -1,58 +1,57 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.google-api-core: cleanup, add sarahec as maintainer
-Date: Wed, 04 Jun 2025 20:08:04 +0000
-Message-ID: <414038.patch.7e602ea895c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.google-api-python-client: cleanup, add sarahec as maintainer
+Date: Wed, 04 Jun 2025 20:08:05 +0000
+Message-ID: <414038.patch.20620c644af0@nixpkgs.nixlore.dev>
 In-Reply-To: <414038@nixpkgs.nixlore.dev>
 References: <414038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414038/commits/7e602ea895c2f6c3927eae8f781d7a355c8352d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414038/commits/20620c644af04409378c4bf6e134d275e63a9a00
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-api-core/default.nix        | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/google-api-python-client/default.nix  | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
-index 76b7f78528eb..c5ba4b1172ee 100644
---- a/pkgs/development/python-modules/google-api-core/default.nix
-+++ b/pkgs/development/python-modules/google-api-core/default.nix
-@@ -12,7 +12,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index a55ef23f27ec..27ca63d2a103 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -8,7 +8,6 @@
+   httplib2,
+   uritemplate,
    setuptools,
+-  pythonOlder,
  }:
-@@ -22,8 +21,6 @@ buildPythonPackage rec {
-   version = "2.24.2";
+ 
+ buildPythonPackage rec {
+@@ -16,8 +15,6 @@ buildPythonPackage rec {
+   version = "2.166.0";
    pyproject = true;
  
 -  disabled = pythonOlder "3.7";
 -
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-api-core";
-@@ -79,15 +76,15 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "google_api_python_client";
+     inherit version;
+@@ -39,7 +36,7 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "google.api_core" ];
+   pythonImportsCheck = [ "googleapiclient" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Core Library for Google Client Libraries";
+     description = "Official Python client library for Google's discovery based APIs";
      longDescription = ''
-       This library is not meant to stand-alone. Instead it defines common
-       helpers used by all Google API clients.
+       These client libraries are officially supported by Google. However, the
+@@ -49,7 +46,7 @@ buildPythonPackage rec {
      '';
-     homepage = "https://github.com/googleapis/python-api-core";
--    changelog = "https://github.com/googleapis/python-api-core/blob/v${version}/CHANGELOG.md";
+     homepage = "https://github.com/google/google-api-python-client";
+     changelog = "https://github.com/googleapis/google-api-python-client/releases/tag/v${version}";
 -    license = licenses.asl20;
 -    maintainers = [ ];
-+    changelog = "https://github.com/googleapis/python-api-core/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.sarahec ];
    };

@@ -1,140 +1,46 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.persistent-test: pin to < 2.13.1.4, match persistent
-Date: Wed, 04 Jun 2025 12:19:50 +0000
-Message-ID: <413885.patch.c327ff43ba49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-annex: update sha256 for 10.20250520
+Date: Wed, 04 Jun 2025 12:19:51 +0000
+Message-ID: <413885.patch.1265c0f2927e@nixpkgs.nixlore.dev>
 In-Reply-To: <413885@nixpkgs.nixlore.dev>
 References: <413885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413885/commits/c327ff43ba4971f9bb980ad0d548c11ca7d37b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413885/commits/1265c0f2927ebeba39c4eec57c7e463dcf8c86a6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Stackage LTS doesn't run test suites, PVP legal updates can
-sometimes break test suites. This happened here. See the comment for
-details.
-
-Presumably because of configuration ordering, there's no elegant way to
-override a constraint from stackage.yaml at the moment.
+Update the link to the mentioned issue and summarize upstream's
+response.
 ---
- .../haskell-modules/configuration-common.nix  | 10 +++
- .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/hackage-packages.nix      | 70 +++++++++++++++++++
- 3 files changed, 81 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 49ceb97a6089..25224612555a 100644
+index 25224612555a..e8f0c604ccb6 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1581,6 +1581,16 @@ with haskellLib;
-       # https://github.com/NixOS/nixpkgs/issues/198495
-       (dontCheckIf (pkgs.postgresqlTestHook.meta.broken) super.persistent-postgresql);
+@@ -490,8 +490,10 @@ with haskellLib;
+   # https://github.com/FPtje/GLuaFixer/issues/165
+   glualint = dontCheck super.glualint;
  
-+  # Downgrade persistent-test to a version that's compatible with
-+  # persistent < 2.16 (which Stackage prescribed).  Unfortunately, the
-+  # bad version of persistent-test slipped into Stackage LTS because
-+  # PVP allows it and LTS doesn't continuously run test suites (contrary
-+  # to nightly).
-+  # See also https://github.com/yesodweb/persistent/pull/1584#issuecomment-2939756529
-+  #          https://github.com/commercialhaskell/stackage/issues/7768
-+  persistent-test_2_13_1_4 = dontDistribute super.persistent-test;
-+  persistent-test = doDistribute self.persistent-test_2_13_1_3;
-+
-   # Needs matching lsp-types
-   # Allow lens >= 5.3
-   lsp_2_4_0_0 = doDistribute (
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index beeb87c5306f..11c84166d813 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -107,6 +107,7 @@ extra-packages:
-   - ormolu == 0.5.2.0                   # 2023-08-08: preserve for ghc 9.0
-   - ormolu == 0.7.2.0                   # 2023-11-13: for ghc-lib-parser 9.6 compat
-   - ormolu == 0.7.7.0                   # 2025-01-27: for ghc 9.10 compat
-+  - persistent-test < 2.13.1.4          # 2025-06-04: incompatible with persistent < 2.16, see conf*-common.nix
-   - postgresql-binary < 0.14            # 2025-01-19: Needed for building postgrest
-   - primitive-unlifted == 0.1.3.1       # 2024-03-16: preserve for ghc 9.2
-   - retrie < 1.2.0.0                    # 2022-12-30: preserve for ghc < 9.2
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 817205013460..3cbccd7b215a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -512280,6 +512280,76 @@ self: {
-     }
-   ) { };
- 
-+  "persistent-test_2_13_1_3" = callPackage (
-+    {
-+      mkDerivation,
-+      aeson,
-+      base,
-+      blaze-html,
-+      bytestring,
-+      conduit,
-+      containers,
-+      exceptions,
-+      hspec,
-+      hspec-expectations,
-+      http-api-data,
-+      HUnit,
-+      monad-control,
-+      monad-logger,
-+      mtl,
-+      path-pieces,
-+      persistent,
-+      QuickCheck,
-+      quickcheck-instances,
-+      random,
-+      resourcet,
-+      text,
-+      time,
-+      transformers,
-+      transformers-base,
-+      unliftio,
-+      unliftio-core,
-+      unordered-containers,
-+    }:
-+    mkDerivation {
-+      pname = "persistent-test";
-+      version = "2.13.1.3";
-+      sha256 = "0qqv00nlqpnfx4h3kkd8k0y41a8dfmgj0rc0smdf6p4kl2g1hrdl";
-+      libraryHaskellDepends = [
-+        aeson
-+        base
-+        blaze-html
-+        bytestring
-+        conduit
-+        containers
-+        exceptions
-+        hspec
-+        hspec-expectations
-+        http-api-data
-+        HUnit
-+        monad-control
-+        monad-logger
-+        mtl
-+        path-pieces
-+        persistent
-+        QuickCheck
-+        quickcheck-instances
-+        random
-+        resourcet
-+        text
-+        time
-+        transformers
-+        transformers-base
-+        unliftio
-+        unliftio-core
-+        unordered-containers
-+      ];
-+      description = "Tests for Persistent";
-+      license = lib.licenses.mit;
-+      hydraPlatforms = lib.platforms.none;
-+    }
-+  ) { };
-+
-   "persistent-test" = callPackage (
-     {
-       mkDerivation,
+-  # The Hackage tarball is purposefully broken, because it's not intended to be, like, useful.
+-  # https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
++  # Hackage tarball only includes what is supported by `cabal install git-annex`,
++  # but we want e.g. completions as well. See
++  # https://web.archive.org/web/20160724083703/https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
++  # or git-annex @ 3571b077a1244330cc736181ee04b4d258a78476 doc/bugs/bash_completion_file_is_missing*
+   git-annex = lib.pipe super.git-annex (
+     [
+       (overrideCabal (drv: {
+@@ -499,7 +501,7 @@ with haskellLib;
+           name = "git-annex-${super.git-annex.version}-src";
+           url = "git://git-annex.branchable.com/";
+           rev = "refs/tags/" + super.git-annex.version;
+-          sha256 = "10prmih74h31fwv14inqavzmm25hmlr24h49h9lpxqd88dn3r9cd";
++          sha256 = "0d968aciaxmblahk79x2m708rvbg19flj5naxzg0zdp9j2jwlcqf";
+           # delete android and Android directories which cause issues on
+           # darwin (case insensitive directory). Since we don't need them
+           # during the build process, we can delete it to prevent a hash

@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayugram-desktop: 5.12.3 -> 5.14.3
-Date: Wed, 04 Jun 2025 13:48:33 +0000
-Message-ID: <409854.c2940115445@nixpkgs.nixlore.dev>
-In-Reply-To: <409854@nixpkgs.nixlore.dev>
-References: <409854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sigil: 2.4.2 -> 2.5.0
+Date: Wed, 04 Jun 2025 17:51:40 +0000
+Message-ID: <410038.c2940889559@nixpkgs.nixlore.dev>
+In-Reply-To: <410038@nixpkgs.nixlore.dev>
+References: <410038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409854#issuecomment-2940115445
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410038#issuecomment-2940889559
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda weird how they depend on each other: when you update `telegram-desktop`, you need to move the forks along or they will probably not build (this time because of the upstreamed patch). But if you update a fork, you need to update the normal telegram as well... Just a thought: Does it make sense to just set `inherit (previousAttrs) version;` and add a comment so that it's clear from the file that these need to be updated in sync?
+Thanks @luzpaz, just tested that and it's still broken on x86_64-linux, I think I'll just open a new PR with the fix only.

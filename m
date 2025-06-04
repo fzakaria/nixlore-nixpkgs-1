@@ -1,28 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcpm: init at 2.15.0
-Date: Wed, 04 Jun 2025 07:30:20 +0000
-Message-ID: <413778.rc2125887328@nixpkgs.nixlore.dev>
-In-Reply-To: <413778.patch.06fc7294df6c@nixpkgs.nixlore.dev>
-References: <413778@nixpkgs.nixlore.dev> <413778.patch.06fc7294df6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] miniupnpc: 2.3.2 -> 2.3.3
+Date: Wed, 04 Jun 2025 07:30:23 +0000
+Message-ID: <413818.merged.1749022223@nixpkgs.nixlore.dev>
+In-Reply-To: <413818@nixpkgs.nixlore.dev>
+References: <413818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778#discussion_r2125887328
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413818
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcpm/package.nix b/pkgs/by-name/mc/mcpm/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    toml
-> +    python-dotenv
-> +    packaging
-> +    colorama
-> +  ];
-> +
-> +  # Disable tests for now
-> +  #doCheck = false;
-
-```suggestion
-```
+Merged into release-25.05 as 07b5ebe5ddedde43bb5a147908b5c2e61189adbc.

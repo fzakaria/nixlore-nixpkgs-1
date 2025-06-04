@@ -1,17 +1,17 @@
-From: "rastarr" <rastarr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krusader: file associations missing
-Date: Wed, 04 Jun 2025 02:48:05 +0000
-Message-ID: <410767.c2938162509@nixpkgs.nixlore.dev>
-In-Reply-To: <410767@nixpkgs.nixlore.dev>
-References: <410767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsync: 0.6.2-unstable-2017-04-25 -> 0.6.3-unstable-2025-05-29
+Date: Wed, 04 Jun 2025 05:42:47 +0000
+Message-ID: <410983.r2895293077@nixpkgs.nixlore.dev>
+In-Reply-To: <410983@nixpkgs.nixlore.dev>
+References: <410983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410767#issuecomment-2938162509
-X-GitHub-Login: rastarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410983#pullrequestreview-2895293077
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So should we add my temporary fix to krusader package or investigate why krusader requires the file even?
+Approved.
 
-I would imagine that's up to the maintainer whenever they choose to investigate why it's broken. at least it's working for me now with your overlay.
+Reviewed-by: ghost <ghost@users.noreply.github.com>

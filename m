@@ -1,16 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.11.0 -> 10.11.1
+Subject: [PATCH 1/1] pnpm_10: 10.11.0 -> 10.11.1
 Date: Wed, 04 Jun 2025 12:55:36 +0000
-Message-ID: <413698.c2939937787@nixpkgs.nixlore.dev>
-In-Reply-To: <413698@nixpkgs.nixlore.dev>
-References: <413698@nixpkgs.nixlore.dev>
+Message-ID: <413891.patch.47b12e6fc196@nixpkgs.nixlore.dev>
+In-Reply-To: <413891@nixpkgs.nixlore.dev>
+References: <413891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413698#issuecomment-2939937787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413891/commits/47b12e6fc1969254f0358e0bccafefd1f2234b22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #413891
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 8f17b9e5af85759e74f80f59b8e7f91e5a59f928)
+---
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 01950cb9a86e..9634a8d857ef 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -16,8 +16,8 @@ let
+       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
+     };
+     "10" = {
+-      version = "10.11.0";
+-      hash = "sha256-pp6csHfaQZ1H0Y8d1S4gckWynKxuB2rO2+uL47Gme9c=";
++      version = "10.11.1";
++      hash = "sha256-IR6ZkBSElcn8MLflg5b37tqD2SQ+t1QH6k+GUPsWH3w=";
+     };
+   };
+ 

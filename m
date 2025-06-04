@@ -1,78 +1,45 @@
-From: "Benedikt Fein" <fein@fim.uni-passau.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] gentium: init at 7.000
-Date: Wed, 04 Jun 2025 18:14:06 +0000
-Message-ID: <414001.patch.8aad240124d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixosTests.fontconfig-default-fonts: use Gentium font
+Date: Wed, 04 Jun 2025 18:14:07 +0000
+Message-ID: <414001.patch.9dd340e3083d@nixpkgs.nixlore.dev>
 In-Reply-To: <414001@nixpkgs.nixlore.dev>
 References: <414001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001/commits/8aad240124d02c68097efa2f31afe6e28c422253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001/commits/9dd340e3083d45895097969f1f314ca361a9800b
 X-GitHub-Login: b-fein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As GentiumPlus will probably never be updated further by upstream.
 ---
- pkgs/by-name/ge/gentium/package.nix | 53 +++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ge/gentium/package.nix
+ nixos/tests/fontconfig-default-fonts.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gentium/package.nix b/pkgs/by-name/ge/gentium/package.nix
-new file mode 100644
-index 000000000000..86af847e9793
---- /dev/null
-+++ b/pkgs/by-name/ge/gentium/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "gentium";
-+  version = "7.000";
-+
-+  src = fetchzip {
-+    url = "http://software.sil.org/downloads/r/gentium/Gentium-${finalAttrs.version}.zip";
-+    hash = "sha256-RBBecFdi/yyFfBk1CcQebOuAdKNUczpwOP52zVtbc2o=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 *.ttf -t $out/share/fonts/truetype
-+    install -Dm644 FONTLOG.txt README.txt -t $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
-+    cp -r documentation $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://software.sil.org/gentium/";
-+    description = "High-quality typeface family for Latin, Cyrillic, and Greek";
-+    longDescription = ''
-+      Gentium is a typeface family designed to enable the diverse ethnic groups
-+      around the world who use the Latin, Cyrillic and Greek scripts to produce
-+      readable, high-quality publications. It supports a wide range of Latin and
-+      Cyrillic-based alphabets.
-+
-+      The design is intended to be highly readable, reasonably compact, and
-+      visually attractive. The additional ‘extended’ Latin letters are designed
-+      to naturally harmonize with the traditional 26 ones. Diacritics are
-+      treated with careful thought and attention to their use. Gentium also
-+      supports both polytonic and monotonic Greek.
-+
-+      This package contains the regular and italic styles for the Gentium font
-+      family, along with documentation.
-+    '';
-+    downloadPage = "https://software.sil.org/gentium/download/";
-+    maintainers = with lib.maintainers; [
-+      b-fein
-+      raskin
-+      rycee
-+    ];
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+  };
-+})
+diff --git a/nixos/tests/fontconfig-default-fonts.nix b/nixos/tests/fontconfig-default-fonts.nix
+index e3af3aa39f99..4a46b3e17172 100644
+--- a/nixos/tests/fontconfig-default-fonts.nix
++++ b/nixos/tests/fontconfig-default-fonts.nix
+@@ -15,10 +15,10 @@
+         cantarell-fonts
+         twitter-color-emoji
+         source-code-pro
+-        gentium-plus
++        gentium
+       ];
+       fonts.fontconfig.defaultFonts = {
+-        serif = [ "Gentium Plus" ];
++        serif = [ "Gentium" ];
+         sansSerif = [ "Cantarell" ];
+         monospace = [ "Source Code Pro" ];
+         emoji = [ "Twitter Color Emoji" ];
+@@ -26,7 +26,7 @@
+     };
+ 
+   testScript = ''
+-    machine.succeed("fc-match serif | grep '\"Gentium Plus\"'")
++    machine.succeed("fc-match serif | grep '\"Gentium\"'")
+     machine.succeed("fc-match sans-serif | grep '\"Cantarell\"'")
+     machine.succeed("fc-match monospace | grep '\"Source Code Pro\"'")
+     machine.succeed("fc-match emoji | grep '\"Twitter Color Emoji\"'")

@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
-Date: Wed, 04 Jun 2025 23:16:48 +0000
-Message-ID: <414087.rc2127582130@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 23:19:50 +0000
+Message-ID: <414087.rc2127584366@nixpkgs.nixlore.dev>
 In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
 References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127582130
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2127584366
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
 > +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
 
-Sure, but then the changelog URL is most likely broken anyway and it's actually good that it breaks loudly.
+to my understanding nix-update migrates to `src.tag`, which is a slow mass-migration in the other direction of this and the prior PR. I think we should come to a treewide preference on this one.

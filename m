@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.40.2 -> 2.40.3
-Date: Wed, 04 Jun 2025 23:08:59 +0000
-Message-ID: <414044.reopened.1749078539@nixpkgs.nixlore.dev>
-In-Reply-To: <414044@nixpkgs.nixlore.dev>
-References: <414044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysmlight: 0.2.5 -> 0.2.6
+Date: Wed, 04 Jun 2025 23:16:41 +0000
+Message-ID: <414028.r2898324499@nixpkgs.nixlore.dev>
+In-Reply-To: <414028@nixpkgs.nixlore.dev>
+References: <414028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414044
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414028#pullrequestreview-2898324499
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hackneyed: 0.9.1 -> 0.9.3
-Date: Wed, 04 Jun 2025 05:42:01 +0000
-Message-ID: <412632.c2938642174@nixpkgs.nixlore.dev>
-In-Reply-To: <412632@nixpkgs.nixlore.dev>
-References: <412632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-metrics: init at 0.2.6
+Date: Wed, 04 Jun 2025 07:16:44 +0000
+Message-ID: <412961.r2895570636@nixpkgs.nixlore.dev>
+In-Reply-To: <412961@nixpkgs.nixlore.dev>
+References: <412961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412632#issuecomment-2938642174
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412961#pullrequestreview-2895570636
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@somasis merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

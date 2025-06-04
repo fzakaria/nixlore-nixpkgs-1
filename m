@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.corefreq: 2.0.3 -> 2.0.5
-Date: Wed, 04 Jun 2025 20:49:30 +0000
-Message-ID: <413787.r2898066366@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 20:49:35 +0000
+Message-ID: <413787.merged.1749070175@nixpkgs.nixlore.dev>
 In-Reply-To: <413787@nixpkgs.nixlore.dev>
 References: <413787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413787#pullrequestreview-2898066366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413787
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 677f31953cf4a5bc086d27b2f10faeeee455676a.

@@ -1,27 +1,15 @@
-From: "ruffsl" <ruffsl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Wed, 04 Jun 2025 02:10:30 +0000
-Message-ID: <406725.rc2125316082@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 24.11.4 -> 25.23.3
+Date: Wed, 04 Jun 2025 04:23:58 +0000
+Message-ID: <406808.merged.1749011038@nixpkgs.nixlore.dev>
+In-Reply-To: <406808@nixpkgs.nixlore.dev>
+References: <406808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2125316082
-X-GitHub-Login: ruffsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406808
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
-> @@ -0,0 +1,56 @@
-> [...]
-> +{
-> +  services.nordvpn.enable = true;
-> +  networking.firewall.enable = false;
-> +}
-> +```
-> +
-> +Currently, the NixOS firewall must be disabled to connect to the NordVPN service,
-> +as its rules conflict with NordVPN’s firewall requirements.
-
-Could you explain a little more about this firewall issue? I'm not sure know what the conflict is here. Thanks!
+Merged into master as 523e24c2b7a9686784cf2926107a339bff5760f6.

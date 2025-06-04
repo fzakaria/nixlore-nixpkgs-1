@@ -1,50 +1,92 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
-Date: Wed, 04 Jun 2025 19:45:57 +0000
-Message-ID: <414031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tp_smapi: remove update script
+Date: Wed, 04 Jun 2025 19:45:58 +0000
+Message-ID: <414031.patch.32ddfbc9e7f3@nixpkgs.nixlore.dev>
+In-Reply-To: <414031@nixpkgs.nixlore.dev>
+References: <414031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031/commits/32ddfbc9e7f3b7344ba722ca57f107bd4a4c17ff
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #413998
-
-The fix for 6.15 is present in master but was not tagged yet. I have also removed the update script, since it doesn't really work with untagged upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/tp_smapi/default.nix | 20 ---------------
+ pkgs/os-specific/linux/tp_smapi/update.nix  | 28 ---------------------
+ 2 files changed, 48 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/tp_smapi/update.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414031
-base-commit: 3ba41fcb4a4a5e5150001b093ce872f6d34320f7
+diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
+index 0c80a69f4888..90cdbeafca6a 100644
+--- a/pkgs/os-specific/linux/tp_smapi/default.nix
++++ b/pkgs/os-specific/linux/tp_smapi/default.nix
+@@ -4,13 +4,6 @@
+   fetchFromGitHub,
+   fetchpatch,
+   kernel,
+-  writeScript,
+-  coreutils,
+-  gnugrep,
+-  jq,
+-  curl,
+-  common-updater-scripts,
+-  runtimeShell,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -53,19 +46,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru.updateScript = import ./update.nix {
+-    inherit
+-      lib
+-      writeScript
+-      coreutils
+-      gnugrep
+-      jq
+-      curl
+-      common-updater-scripts
+-      runtimeShell
+-      ;
+-  };
+-
+   meta = {
+     description = "IBM ThinkPad hardware functions driver";
+     homepage = "https://github.com/linux-thinkpad/tp_smapi";
+diff --git a/pkgs/os-specific/linux/tp_smapi/update.nix b/pkgs/os-specific/linux/tp_smapi/update.nix
+deleted file mode 100644
+index 8b6fde3c0eaa..000000000000
+--- a/pkgs/os-specific/linux/tp_smapi/update.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  writeScript,
+-  coreutils,
+-  curl,
+-  gnugrep,
+-  jq,
+-  common-updater-scripts,
+-  runtimeShell,
+-}:
+-
+-writeScript "update-tp_smapi" ''
+-  #!${runtimeShell}
+-  PATH=${
+-    lib.makeBinPath [
+-      common-updater-scripts
+-      coreutils
+-      curl
+-      gnugrep
+-      jq
+-    ]
+-  }
+-
+-  tags=`curl -s https://api.github.com/repos/evgeni/tp_smapi/tags`
+-  latest_tag=`echo $tags | jq -r '.[] | .name' | grep -oP "^tp-smapi/\K.*" | sort --version-sort | tail -1`
+-
+-  update-source-version linuxPackages.tp_smapi "$latest_tag"
+-''

@@ -1,27 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.custom-sidebar: init at 10.2.0
-Date: Wed, 04 Jun 2025 20:18:18 +0000
-Message-ID: <414029.rc2127371203@nixpkgs.nixlore.dev>
-In-Reply-To: <414029.patch.c912c0f3210d@nixpkgs.nixlore.dev>
-References: <414029@nixpkgs.nixlore.dev> <414029.patch.c912c0f3210d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: rename williamvds -> averyvigolo
+Date: Wed, 04 Jun 2025 20:18:26 +0000
+Message-ID: <414043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414029#discussion_r2127371203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414043
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  '';
-> +
-> +  passthru.entrypoint = "custom-sidebar-yaml.js";
-> +
-> +  meta = with lib; {
-> +    description = "Custom plugin that allows you to personalise the Home Assistant's sidebar per user or device basis";
-> +    homepage = "https://elchininet.github.io/custom-sidebar";
-> +    changelog = "https://github.com/elchininet/custom-sidebar/releases/tag/v${version}";
+## Things done
 
-Give the github repo as the `downloadPage`, please.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414043
+base-commit: 709c549ad09fe1b5d826dd47a2cea70f693a044a

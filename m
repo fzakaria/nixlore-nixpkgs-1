@@ -1,17 +1,22 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: burpsuite-pro: UI Glitch in Burp Suite Pro 2025.4.4 on NixOS - Unreadable Request Text Until Hover or Select
-Date: Wed, 04 Jun 2025 08:50:24 +0000
-Message-ID: <413767.c2939178240@nixpkgs.nixlore.dev>
-In-Reply-To: <413767@nixpkgs.nixlore.dev>
-References: <413767@nixpkgs.nixlore.dev>
+Subject: Remove uses of 2to3 (removed in Python 3.13)
+Date: Wed, 04 Jun 2025 08:52:02 +0000
+Message-ID: <413845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413767#issuecomment-2939178240
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413845
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you able to reproduce this issue under Wayland ? (Sway is the closest to I3WM)
+2to3 was removed in Python 3.13. Since we will eventually remove Python 3.12, all usages of 2to3 have to be replaced.
 
-Also I believe this issue would affect any editions of Burpsuite Community or Pro editions
+- [ ] doclifter (no maintainers)
+- [ ] gnome2.GConf (no maintainers)
+- [ ] swiften (@Twey)
+
+This list is probably incomplete.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/413845

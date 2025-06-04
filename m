@@ -1,15 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.79.118 -> 1.79.119
-Date: Wed, 04 Jun 2025 12:10:36 +0000
-Message-ID: <413749.merged.1749039036@nixpkgs.nixlore.dev>
-In-Reply-To: <413749@nixpkgs.nixlore.dev>
-References: <413749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_brave_1.79.118_=E2=86=92_1.79.119?=
+Date: Wed, 04 Jun 2025 12:10:37 +0000
+Message-ID: <413740.closed.1749039037@nixpkgs.nixlore.dev>
+In-Reply-To: <413740@nixpkgs.nixlore.dev>
+References: <413740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413740
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aa6b970ca90d78d663fce0f7cb70e562c7728da.
+Closed.

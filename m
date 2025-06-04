@@ -1,19 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgraphics: revert switch to spng
-Date: Wed, 04 Jun 2025 14:22:17 +0000
-Message-ID: <413682.c2940238127@nixpkgs.nixlore.dev>
-In-Reply-To: <413682@nixpkgs.nixlore.dev>
-References: <413682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meson-python: disable failing Darwin tests
+Date: Wed, 04 Jun 2025 14:22:46 +0000
+Message-ID: <413750.c2940239871@nixpkgs.nixlore.dev>
+In-Reply-To: <413750@nixpkgs.nixlore.dev>
+References: <413750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413682#issuecomment-2940238127
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413750#issuecomment-2940239871
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is: `libspng` is unmaintained and currently broken on `staging-next`. There is https://github.com/NixOS/nixpkgs/pull/413837 a PR to disable the broken tests, but as time passes by aging and unmaintained softwares become incompatible with other libraries and dependencies.
+Two things about this change make it less than ideal to merge:
 
-Upstream issue about this: https://github.com/randy408/libspng/issues/276 which hasn't been addressed for two months.
+- The upstream conclusion was that we could just make the tests ignore the environment variable
+- The change causes a hefty number of rebuilds of already succeding builds on Linux
 
-We will likely fix spng build on Nixpkgs by disabling the tests, but more issues may pop up in the future causing it's removal.
+I propose https://github.com/NixOS/nixpkgs/pull/413899 as an alternative.

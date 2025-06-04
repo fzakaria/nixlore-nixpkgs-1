@@ -1,15 +1,15 @@
-From: "brandishcode" <brandishcode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: use unstable version instead of 1.9.4 (broken build)
-Date: Wed, 04 Jun 2025 07:43:39 +0000
-Message-ID: <410796.c2938964965@nixpkgs.nixlore.dev>
-In-Reply-To: <410796@nixpkgs.nixlore.dev>
-References: <410796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.2.10 -> 6.2.16
+Date: Wed, 04 Jun 2025 07:54:09 +0000
+Message-ID: <410888.merged.1749023649@nixpkgs.nixlore.dev>
+In-Reply-To: <410888@nixpkgs.nixlore.dev>
+References: <410888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410796#issuecomment-2938964965
-X-GitHub-Login: brandishcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410888
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be on the same page. We are just waiting for the last check to be done, then this is okay for merging?
+Merged into master as bd30cca8b4aec3fa36a2e239f3af5e6cd6fddffe.

@@ -1,31 +1,27 @@
-From: "different-error" <different-error@users.noreply.github.com>
+From: "JeanCASPAR" <JeanCASPAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Wed, 04 Jun 2025 12:04:12 +0000
-Message-ID: <406725.rc2126434345@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.rc2125316082@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.rc2125316082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpcleaner: init at 2.0.5-unstable-2025-04-25
+Date: Wed, 04 Jun 2025 21:34:18 +0000
+Message-ID: <406968.rc2127478416@nixpkgs.nixlore.dev>
+In-Reply-To: <406968.rc2122922102@nixpkgs.nixlore.dev>
+References: <406968@nixpkgs.nixlore.dev> <406968.rc2122922102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2126434345
-X-GitHub-Login: different-error
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406968#discussion_r2127478416
+X-GitHub-Login: JeanCASPAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/wp/wpcleaner/package.nix b/pkgs/by-name/wp/wpcleaner/package.nix
+> @@ -0,0 +1,116 @@
 > [...]
-> +{
-> +  services.nordvpn.enable = true;
-> +  networking.firewall.enable = false;
-> +}
-> +```
+> +    rev = "7fd357cf26349658183517658139870dd45eaedc";
+> +    hash = "sha256-iaAP/5Z+ghvMAn4ke7lhRqKov/3jXr0LMwbPDZ052j0=";
+> +  };
 > +
-> +Currently, the NixOS firewall must be disabled to connect to the NordVPN service,
-> +as its rules conflict with NordVPN’s firewall requirements.
+> +  wpcleanerJar = "$out/share/wpcleaner/WikipediaCleaner.jar";
+> +  clientScript = "$out/bin/wpcleaner";
+> +  botScript = "$out/bin/wpcleaner-bot";
+> +  runTaskScript = "$out/bin/wpcleaner-run-task";
 
-Well, I don't fully understand it just yet either. But the nixos firewall adds some rules to the firewall on its own (i.e. it does it without the user specifying those rules in their configuration). I tried a few things like opening ports and adding forwarding rules, but wasn't able to get it to work.
-
-Others in the community have expressed similar sentiment [here](https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-1514360289) and [here](https://github.com/NordSecurity/nordvpn-linux/issues/355#issuecomment-2486424885).
-
-I'm planning to give it another shot this weekend! But I'd like this PR merged to get early feedback asap.
+I thought that `let/in` statements should be avoided, as they cannot be overridden (cf. [https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/4 for instance](https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/4).

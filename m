@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlint: 3.6.4 -> 3.6.6
-Date: Wed, 04 Jun 2025 05:53:39 +0000
-Message-ID: <413805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlint: 3.6.4 -> 3.6.6
+Date: Wed, 04 Jun 2025 05:53:40 +0000
+Message-ID: <413805.patch.b64be5af0eab@nixpkgs.nixlore.dev>
+In-Reply-To: <413805@nixpkgs.nixlore.dev>
+References: <413805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413805/commits/b64be5af0eabf1aeca0317df811bcb3588b1db26
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,76 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zmap/zlint/compare/refs/tags/v3.6.4...refs/tags/v3.6.6
 
 Changelog: https://github.com/zmap/zlint/releases/tag/v3.6.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zl/zlint/package.nix | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413805
-base-commit: 8e10b6becd963037646572a32cb4b67b6ffb8797
+diff --git a/pkgs/by-name/zl/zlint/package.nix b/pkgs/by-name/zl/zlint/package.nix
+index 3268ecc734c2..1368ef17f563 100644
+--- a/pkgs/by-name/zl/zlint/package.nix
++++ b/pkgs/by-name/zl/zlint/package.nix
+@@ -6,34 +6,33 @@
+   zlint,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "zlint";
+-  version = "3.6.4";
++  version = "3.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "zmap";
+     repo = "zlint";
+-    tag = "v${version}";
+-    hash = "sha256-FFgBRuNvm4Cnjls9y+L256vMGGNu10x7Vh+V9HBon70=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-e17cMR2Zlhramv7RG3oriWTDR+UBjXUl+t8lZtqc34Q=";
+   };
+ 
+   modRoot = "v3";
+ 
+-  vendorHash = "sha256-RX7B9RyNmEO9grMR9Mqn1jXDH5sgT0QDvdhXgY1HYtQ=";
++  vendorHash = "sha256-AdJxcJ/qjY6lzoK4PGNjR+7lYAypgCOk6Nt5sqP+ayA=";
+ 
+   postPatch = ''
+     # Remove a package which is not declared in go.mod.
+     rm -rf v3/cmd/genTestCerts
++    rm -rf v3/cmd/gen_test_crl
+   '';
+ 
+-  excludedPackages = [
+-    "lints"
+-  ];
++  excludedPackages = [ "lints" ];
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=main.version=${version}"
++    "-X=main.version=${finalAttrs.version}"
+   ];
+ 
+   passthru.tests.version = testers.testVersion {
+@@ -41,7 +40,7 @@ buildGoModule rec {
+     command = "zlint -version";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "X.509 Certificate Linter focused on Web PKI standards and requirements";
+     longDescription = ''
+       ZLint is a X.509 certificate linter written in Go that checks for
+@@ -49,8 +48,8 @@ buildGoModule rec {
+       requirements (e.g. CA/Browser Forum Baseline Requirements).
+     '';
+     homepage = "https://github.com/zmap/zlint";
+-    changelog = "https://github.com/zmap/zlint/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ baloo ];
++    changelog = "https://github.com/zmap/zlint/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ baloo ];
+   };
+-}
++})

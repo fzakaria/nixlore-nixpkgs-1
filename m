@@ -1,17 +1,15 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigpemu: 1.18 -> 1.19
-Date: Wed, 04 Jun 2025 04:02:02 +0000
-Message-ID: <413453.c2938380507@nixpkgs.nixlore.dev>
-In-Reply-To: <413453@nixpkgs.nixlore.dev>
-References: <413453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tkinter-gl: init at 1.0
+Date: Wed, 04 Jun 2025 04:03:14 +0000
+Message-ID: <413285.merged.1749009794@nixpkgs.nixlore.dev>
+In-Reply-To: <413285@nixpkgs.nixlore.dev>
+References: <413285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413453#issuecomment-2938380507
-X-GitHub-Login: Tombert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver You wouldn't happen to know anyone with an ARM Linux laptop who would be willing to test it if I added ARM support would you? 
-
-bigpemu 1.19 added Linux ARM support and I would like to add it to this but I don't own any Linux ARM laptops so I don't really have a means of testing it.
+Merged into master as 9e2a622ae02b3db6ca0591d162f41fcdda707a3f.

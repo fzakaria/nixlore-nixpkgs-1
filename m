@@ -1,72 +1,58 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zgrviewer: 0.9.0 -> 0.10.0
-Date: Wed, 04 Jun 2025 22:08:00 +0000
-Message-ID: <414075.patch.f819e2709af0@nixpkgs.nixlore.dev>
-In-Reply-To: <414075@nixpkgs.nixlore.dev>
-References: <414075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/man-db: build cache per package
+Date: Wed, 04 Jun 2025 22:13:52 +0000
+Message-ID: <414076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414075/commits/f819e2709af0bf7a6492850f1bc5e94c28ce2c92
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414076
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zg/zgrviewer/package.nix | 28 ++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+This should yield a fairly substantial speed up of subsequent builds of the man cache.
 
-diff --git a/pkgs/by-name/zg/zgrviewer/package.nix b/pkgs/by-name/zg/zgrviewer/package.nix
-index 2acac587ebc5..5bb081c10636 100644
---- a/pkgs/by-name/zg/zgrviewer/package.nix
-+++ b/pkgs/by-name/zg/zgrviewer/package.nix
-@@ -6,27 +6,33 @@
-   unzip,
-   runtimeShell,
- }:
--stdenv.mkDerivation rec {
--  version = "0.9.0";
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zgrviewer";
-+  version = "0.10.0";
-+
-   src = fetchurl {
--    url = "mirror://sourceforge/zvtm/${pname}/${version}/${pname}-${version}.zip";
--    sha256 = "1yg2rck81sqqrgfi5kn6c1bz42dr7d0zqpcsdjhicssi1y159f23";
-+    url = "mirror://sourceforge/zvtm/zgrviewer/${finalAttrs.version}/zgrviewer-${finalAttrs.version}.zip";
-+    hash = "sha256-0CrioPNtpUa8uCZOXpe2q/QOo90kYO7mC2s9x3ymP7I=";
-   };
-+
-   nativeBuildInputs = [ unzip ];
-+
-   buildInputs = [ jre ];
--  buildPhase = "";
--  installPhase = ''
--    mkdir -p "$out"/{bin,share/java/zvtm/plugins,share/doc/zvtm}
- 
--    cp overview.html *.license.* "$out/share/doc/zvtm"
-+  installPhase = ''
-+    runHook preInstall
- 
-+    mkdir -p "$out"/{bin,share/java/zvtm/plugins,share/doc/zvtm}
-+    cp *.license.* "$out/share/doc/zvtm"
-     cp -r target/* "$out/share/java/zvtm/"
--
-     echo '#!${runtimeShell}' > "$out/bin/zgrviewer"
--    echo "${jre}/bin/java -jar '$out/share/java/zvtm/zgrviewer-${version}.jar' \"\$@\"" >> "$out/bin/zgrviewer"
-+    echo "${lib.getExe jre} -jar '$out/share/java/zvtm/zgrviewer-${finalAttrs.version}.jar' \"\$@\"" >> "$out/bin/zgrviewer"
-     chmod a+x "$out/bin/zgrviewer"
-+
-+    runHook postInstall
-   '';
-+
-   meta = {
-     # Quicker to unpack locally than load Hydra
-     hydraPlatforms = [ ];
-@@ -37,4 +43,4 @@ stdenv.mkDerivation rec {
-     platforms = with lib.platforms; unix;
-     mainProgram = "zgrviewer";
-   };
--}
-+})
+Marking this as a draft as it:
+ - Doesn't yet respect `cfg.manualPages`.
+ - And produces slightly different output compared to what it replaces, I haven't looked deeply into why.
+
+To inspect a built db you can use `$ gdbmtool -r /path/to/index.db list/count/whatever`.
+
+Closes https://github.com/NixOS/nixpkgs/issues/384499.
+
+Note that `generateMandb` is based on `generateCompletions` from `nixos/modules/progams/fish.nix`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414076
+base-commit: 2249d8a03827e2c6d5d2a3734964873f130be667

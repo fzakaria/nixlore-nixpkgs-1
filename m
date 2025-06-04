@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] steam-unwrapped: 1.0.0.82 -> 1.0.0.83
-Date: Wed, 04 Jun 2025 17:13:16 +0000
-Message-ID: <413630.c2940796808@nixpkgs.nixlore.dev>
-In-Reply-To: <413630@nixpkgs.nixlore.dev>
-References: <413630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2025.03.27-20.21.36 -> 2025.05.27-13.56.57
+Date: Wed, 04 Jun 2025 17:13:54 +0000
+Message-ID: <413946.r2897510463@nixpkgs.nixlore.dev>
+In-Reply-To: <413946@nixpkgs.nixlore.dev>
+References: <413946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413630#issuecomment-2940796808
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413946#pullrequestreview-2897510463
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, should this get backported to 25.05?
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>

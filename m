@@ -1,19 +1,36 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rinf_cli: init at 8.8.1
-Date: Wed, 04 Jun 2025 20:54:09 +0000
-Message-ID: <413223.r2898077050@nixpkgs.nixlore.dev>
-In-Reply-To: <413223@nixpkgs.nixlore.dev>
-References: <413223@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/boot/luksroot.nix: cryptsetup-askpass never exits
+Date: Wed, 04 Jun 2025 21:10:58 +0000
+Message-ID: <413165.c2941488923@nixpkgs.nixlore.dev>
+In-Reply-To: <413165@nixpkgs.nixlore.dev>
+References: <413165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413223#pullrequestreview-2898077050
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413165#issuecomment-2941488923
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For reference, the relevant options of my configurations are:
+```nix
+boot.initrd.network.enable = true;
 
-Approved automatically following the successful run of `nixpkgs-review`.
+boot.initrd.network.ssh = {
+  enable = true;
+  authorizedKeys = [ ... ];
+  hostKeys = [ ... ];
+};
 
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+boot.initrd.luks.devices.crypt = {
+  device  = "/dev/disk/by-uuid/...";
+  bypassWorkqueues = true;
+  fallbackToPassword = true;
+  preOpenCommands = ''
+    mkdir /mnt
+    waitDevice /dev/disk/by-label/usb
+    mount -t ext4 /dev/disk/by-label/usb /mnt
+  '';
+  keyFile = "/mnt/boot.key";
+}
+```

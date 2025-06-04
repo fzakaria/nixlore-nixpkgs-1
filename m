@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] az-pim-cli: 1.6.0 -> 1.6.1
+Subject: Re: [PATCH 0/1] geist-font: 1.4.01 -> 1.5.0
 Date: Wed, 04 Jun 2025 21:36:23 +0000
-Message-ID: <414002.merged.1749072983@nixpkgs.nixlore.dev>
-In-Reply-To: <414002@nixpkgs.nixlore.dev>
-References: <414002@nixpkgs.nixlore.dev>
+Message-ID: <414055.r2898172390@nixpkgs.nixlore.dev>
+In-Reply-To: <414055@nixpkgs.nixlore.dev>
+References: <414055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414002
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414055#pullrequestreview-2898172390
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70b8b393e3f00ed167203902e3f58fecdcb6441a.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

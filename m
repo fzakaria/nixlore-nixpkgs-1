@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "CrumblyLiquid" <CrumblyLiquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.21.0 -> 0.22.0
-Date: Wed, 04 Jun 2025 20:28:10 +0000
-Message-ID: <413815.c2941369075@nixpkgs.nixlore.dev>
-In-Reply-To: <413815@nixpkgs.nixlore.dev>
-References: <413815@nixpkgs.nixlore.dev>
+Subject: Re: vimix-cursors: Produces empty files
+Date: Wed, 04 Jun 2025 20:28:36 +0000
+Message-ID: <414042.closed.1749068916@nixpkgs.nixlore.dev>
+In-Reply-To: <414042@nixpkgs.nixlore.dev>
+References: <414042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413815#issuecomment-2941369075
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414042
+X-GitHub-Login: CrumblyLiquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed.

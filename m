@@ -1,19 +1,28 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: deprecate networking.extraHosts
-Date: Wed, 04 Jun 2025 20:21:11 +0000
-Message-ID: <413925.c2941352670@nixpkgs.nixlore.dev>
-In-Reply-To: <413925@nixpkgs.nixlore.dev>
-References: <413925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netsleuth: init at 1.1.5
+Date: Wed, 04 Jun 2025 20:21:58 +0000
+Message-ID: <413976.rc2127376460@nixpkgs.nixlore.dev>
+In-Reply-To: <413976.patch.dfa0b0d296d4@nixpkgs.nixlore.dev>
+References: <413976@nixpkgs.nixlore.dev> <413976.patch.dfa0b0d296d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413925#issuecomment-2941352670
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413976#discussion_r2127376460
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know some anime-styled games alternative-launchers that expect to see some very specific commentaries in /etc/hosts before launching/patching. How are we going to inject those comments without this field that allows abstract values?
+> diff --git a/pkgs/by-name/ne/netsleuth/package.nix b/pkgs/by-name/ne/netsleuth/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}") # prevent double wrapping
+> +  '';
+> +
+> +  meta = {
+> +    description = "A simple utility for the calculation and analysis of IP subnet values, designed to simplify network configuration tasks.";
 
-FIY: This was attempted before https://github.com/NixOS/nixpkgs/pull/27791
-
-EDIT: This seems more like a problem of vocabulary, misleading to bad usage patterns. Instead, this option should be renamed to something that does not mention “hosts”, like `appendAbstractly`, and document it to “use it as a last resource for automation”.
+Just wondering if there is a convention to not start the description with an article?
+Removed it btw

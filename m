@@ -1,48 +1,111 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zim: 0.75.2 -> 0.76.3
-Date: Wed, 04 Jun 2025 22:01:21 +0000
-Message-ID: <414071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zim: 0.75.2 -> 0.76.3
+Date: Wed, 04 Jun 2025 22:01:22 +0000
+Message-ID: <414071.patch.884c0201e754@nixpkgs.nixlore.dev>
+In-Reply-To: <414071@nixpkgs.nixlore.dev>
+References: <414071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414071/commits/884c0201e754375fdf96f1c1edada39b05bace15
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/0.76.3/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zi/zim/package.nix | 48 +++++++++++++++++++++------------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414071
-base-commit: f64072cc7ad8341df63a6f2f095c961a7050dbc0
+diff --git a/pkgs/by-name/zi/zim/package.nix b/pkgs/by-name/zi/zim/package.nix
+index 8330816d8e55..a44a875af451 100644
+--- a/pkgs/by-name/zi/zim/package.nix
++++ b/pkgs/by-name/zi/zim/package.nix
+@@ -7,6 +7,8 @@
+   gobject-introspection,
+   wrapGAppsHook3,
+   adwaita-icon-theme,
++  writableTmpDirAsHomeHook,
++  xvfb-run,
+ }:
+ 
+ # TODO: Declare configuration options for the following optional dependencies:
+@@ -16,33 +18,43 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "zim";
+-  version = "0.75.2";
++  version = "0.76.3";
+ 
+   src = fetchurl {
+     url = "https://zim-wiki.org/downloads/zim-${version}.tar.gz";
+-    hash = "sha256-QIkNsFsWeNHEcXhGHHZyJDMMW2lNvdwMJLGxeCZaLdI=";
++    hash = "sha256-St8J6z8HcTj+Vb8m8T5sTZk2Fv5CSnmdG6a+CYzk6wU=";
+   };
+ 
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook3
++  ];
++
+   buildInputs = [
+     gtk3
+     adwaita-icon-theme
+   ];
+-  propagatedBuildInputs = with python3Packages; [
++
++  dependencies = with python3Packages; [
+     pyxdg
+     pygobject3
+   ];
+-  nativeBuildInputs = [
+-    gobject-introspection
+-    wrapGAppsHook3
++
++  # (test.py:800): GLib-GIO-ERROR **: 20:59:45.754:
++  # No GSettings schemas are installed on the system
++  doCheck = false;
++
++  nativeCheckInputs = [
++    xvfb-run
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  dontWrapGApps = true;
++  checkPhase = ''
++    runHook preCheck
+ 
+-  preFixup = ''
+-    makeWrapperArgs+=(--prefix XDG_DATA_DIRS : $out/share)
+-    makeWrapperArgs+=(--prefix XDG_DATA_DIRS : ${adwaita-icon-theme}/share)
+-    makeWrapperArgs+=(--argv0 $out/bin/.zim-wrapped)
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    xvfb-run ${python3Packages.python.interpreter} test.py
++
++    runHook postCheck
+   '';
+ 
+   postInstall = ''
+@@ -54,16 +66,18 @@ python3Packages.buildPythonApplication rec {
+         size=''${size%.svg}
+         dimensions="''${size}x''${size}"
+         mkdir -p $out/share/icons/hicolor/$dimensions/apps
+-        cp $img $out/share/icons/hicolor/$dimensions/apps/${pname}.png
++        cp $img $out/share/icons/hicolor/$dimensions/apps/zim.png
+       done
+     )
+   '';
+ 
+-  # RuntimeError: could not create GtkClipboard object
+-  doCheck = false;
++  dontWrapGApps = true;
+ 
+-  checkPhase = ''
+-    ${python3Packages.python.interpreter} test.py
++  preFixup = ''
++    makeWrapperArgs+=(--prefix XDG_DATA_DIRS : $out/share)
++    makeWrapperArgs+=(--prefix XDG_DATA_DIRS : ${adwaita-icon-theme}/share)
++    makeWrapperArgs+=(--argv0 $out/bin/.zim-wrapped)
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+   meta = {

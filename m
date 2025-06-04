@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Wed, 04 Jun 2025 00:03:23 +0000
-Message-ID: <406740.rc2125148372@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.rc2124995069@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.rc2124995069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Wed, 04 Jun 2025 02:10:30 +0000
+Message-ID: <406725.rc2125316082@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2125148372
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2125316082
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/lib/db.nix b/pkgs/development/cuda-modules/_cuda/lib/db.nix
+> diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
+> @@ -0,0 +1,56 @@
+> [...]
+> +{
+> +  services.nordvpn.enable = true;
+> +  networking.firewall.enable = false;
+> +}
+> +```
+> +
+> +Currently, the NixOS firewall must be disabled to connect to the NordVPN service,
+> +as its rules conflict with NordVPN’s firewall requirements.
 
-Yes, it used to be just a file with the greedy solver before I moved it to `lib/`
+Could you explain a little more about this firewall issue? I'm not sure know what the conflict is here. Thanks!

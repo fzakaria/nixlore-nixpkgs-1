@@ -1,15 +1,19 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: enable frame pointers by default.
-Date: Tue, 03 Jun 2025 17:57:11 +0000
-Message-ID: <399014.c2936512686@nixpkgs.nixlore.dev>
-In-Reply-To: <399014@nixpkgs.nixlore.dev>
-References: <399014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shell-gpt: 1.4.4 -> 1.4.5
+Date: Wed, 04 Jun 2025 05:07:26 +0000
+Message-ID: <398777.r2895173924@nixpkgs.nixlore.dev>
+In-Reply-To: <398777@nixpkgs.nixlore.dev>
+References: <398777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399014#issuecomment-2936512686
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398777#pullrequestreview-2895173924
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR in https://github.com/NixOS/nixpkgs/pull/413673. Adding commenters as reviewers.
+Approved.
+
+Built and tested together with `ollama-cuda`. Works as expected
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>

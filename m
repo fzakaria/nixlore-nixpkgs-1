@@ -1,49 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.hahomematic: 2025.4.1 -> 2025.5.2
-Date: Wed, 04 Jun 2025 22:04:24 +0000
-Message-ID: <414073.patch.40f61bf5afde@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-components.homematicip_local: 1.83.0 -> 1.84.0b2
+Date: Wed, 04 Jun 2025 22:04:25 +0000
+Message-ID: <414073.patch.14e063a3f93a@nixpkgs.nixlore.dev>
 In-Reply-To: <414073@nixpkgs.nixlore.dev>
 References: <414073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073/commits/40f61bf5afde6880deb49b41f740a612e00fb60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073/commits/14e063a3f93ae31e35b3f1ff98de1e38a00be231
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SukramJ/hahomematic/blob/2025.5.2/changelog.md
----
- pkgs/development/python-modules/hahomematic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/SukramJ/custom_homematic/compare/refs/tags/1.83.0...refs/tags/1.84.0b2
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index df23cbae5af0..4f7e378bce04 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -17,7 +17,7 @@
+Changelog: https://github.com/SukramJ/custom_homematic/blob/1.84.0b2/changelog.md
+---
+ .../custom-components/homematicip_local/package.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index fc2440562dcc..835b23a09b07 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -9,13 +9,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "SukramJ";
+   domain = "homematicip_local";
+-  version = "1.83.0";
++  version = "1.84.0b2";
  
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2025.4.1";
-+  version = "2025.5.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -26,14 +26,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SukramJ";
-     repo = "hahomematic";
+     repo = "custom_homematic";
      tag = version;
--    hash = "sha256-cJpt5OjC2zXsKIxYZ+5TQORDuhLsQ+6MBzXD9ygG5Os=";
-+    hash = "sha256-iBAnY3VIHUgHf1eUgZHmZ2HPp+bo50kVXwRd9gsKwVE=";
+-    hash = "sha256-F26Q7nfikw5NSa84L0LKwTSQDmqEdxwYyyzBNzSMWPw=";
++    hash = "sha256-WGZTRqJ3+iyG5vinIa6F9ED34xn/ik74ZXCzBpaPFCc=";
    };
  
-   __darwinAllowLocalNetworking = true;
- 
    postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==78.1.0" "setuptools" \
-+      --replace-fail "setuptools==80.9.0" "setuptools" \
-   '';
- 
-   build-system = [ setuptools ];

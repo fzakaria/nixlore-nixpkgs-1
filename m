@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sfcgal: 2.0.0 -> 2.1.0
-Date: Wed, 04 Jun 2025 12:08:20 +0000
-Message-ID: <413849.r2896481768@nixpkgs.nixlore.dev>
-In-Reply-To: <413849@nixpkgs.nixlore.dev>
-References: <413849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: disable test that fails in sandbox on Darwin
+Date: Wed, 04 Jun 2025 12:09:25 +0000
+Message-ID: <413654.r2896484749@nixpkgs.nixlore.dev>
+In-Reply-To: <413654@nixpkgs.nixlore.dev>
+References: <413654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413849#pullrequestreview-2896481768
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413654#pullrequestreview-2896484749
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

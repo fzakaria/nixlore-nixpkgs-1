@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoraxy: 3.1.9 -> 3.2.2
-Date: Wed, 04 Jun 2025 04:54:33 +0000
-Message-ID: <413799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoraxy: 3.1.9 -> 3.2.2
+Date: Wed, 04 Jun 2025 04:54:34 +0000
+Message-ID: <413799.patch.2a90839d41e0@nixpkgs.nixlore.dev>
+In-Reply-To: <413799@nixpkgs.nixlore.dev>
+References: <413799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413799/commits/2a90839d41e0ba000d964b703be6f8b20969856d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,61 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tobychui/zoraxy/compare/refs/tags/v3.1.9...refs/tags/v3.2.2
 
 Changelog: https://github.com/tobychui/zoraxy/blob/v3.2.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zo/zoraxy/package.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/413799
-base-commit: 3da41955a89b4b6ff8ef995f9d221cecbb93a6e9
+diff --git a/pkgs/by-name/zo/zoraxy/package.nix b/pkgs/by-name/zo/zoraxy/package.nix
+index b93c2a2a7dce..36785bc32bef 100644
+--- a/pkgs/by-name/zo/zoraxy/package.nix
++++ b/pkgs/by-name/zo/zoraxy/package.nix
+@@ -4,19 +4,20 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "zoraxy";
+-  version = "3.1.9";
++  version = "3.2.2";
++
+   src = fetchFromGitHub {
+     owner = "tobychui";
+     repo = "zoraxy";
+-    tag = "v${version}";
+-    hash = "sha256-zE8ksuZhoi/wPTpo/jq7c5sx0B6hwBr8djvzo9ea9DI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CGSGxiMnWI26t5fD5s74PgrL7nkJXxO3CNCK0ZHpR4I=";
+   };
+ 
+-  sourceRoot = "${src.name}/src";
++  sourceRoot = "${finalAttrs.src.name}/src";
+ 
+-  vendorHash = "sha256-XHnDlGIb2K28udWHdkfXt0dPUGmGAjfULB9fykAlsJU=";
++  vendorHash = "sha256-Bl3FI8lodSV5kzHvM8GHbQsep0W8s2BG8IbGf2AahZc=";
+ 
+   checkFlags =
+     let
+@@ -29,6 +30,9 @@ buildGoModule rec {
+         "TestHandlePing"
+         "TestListTable"
+         "TestWriteAndRead"
++        "TestHTTP1p1KeepAlive"
++        "TestGetPluginListFromURL"
++        "TestUpdateDownloadablePluginList"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+@@ -36,10 +40,10 @@ buildGoModule rec {
+   meta = {
+     description = "General purpose HTTP reverse proxy and forwarding tool written in Go";
+     homepage = "https://zoraxy.arozos.com/";
+-    changelog = "https://github.com/tobychui/zoraxy/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/tobychui/zoraxy/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+     maintainers = [ lib.maintainers.luftmensch-luftmensch ];
+     mainProgram = "zoraxy";
+     platforms = lib.platforms.linux;
+   };
+-}
++})

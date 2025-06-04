@@ -1,41 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.granian: only use rust-jemalloc-sys on aarch64
-Date: Wed, 04 Jun 2025 16:38:53 +0000
-Message-ID: <413971.patch.4410ac3485f7@nixpkgs.nixlore.dev>
-In-Reply-To: <413971@nixpkgs.nixlore.dev>
-References: <413971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tandoor-recipes: 1.5.32 -> 1.5.34
+Date: Wed, 04 Jun 2025 16:40:02 +0000
+Message-ID: <413972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413971/commits/4410ac3485f7f692baf480793171580e03672124
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/granian/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #394936.
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 2698683c3a55..6c9b5ceba619 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   cacert,
-@@ -40,9 +41,10 @@ buildPythonPackage rec {
-     maturinBuildHook
-   ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals (stdenv.hostPlatform.isAarch64) [
-     # fix "Unsupported system page size" on aarch64-linux with 16k pages
-     # https://github.com/NixOS/nixpkgs/issues/410572
-+    # only enabled on aarch64 due to https://github.com/NixOS/nixpkgs/pull/410611#issuecomment-2939564567
-     (rust-jemalloc-sys.overrideAttrs (
-       { configureFlags, ... }:
-       {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413972
+base-commit: cc6017e5accc2bb9c1fa51a7c83576ca86187c1c

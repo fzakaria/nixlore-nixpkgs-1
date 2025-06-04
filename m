@@ -1,60 +1,53 @@
-From: "vegaelle" <vegaelle@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_uv_0.7.9_=E2=86=92_0.7.11?=
-Date: Wed, 04 Jun 2025 21:05:41 +0000
-Message-ID: <414053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_17: 17.4.8 -> 17.5.0
+Date: Wed, 04 Jun 2025 21:06:04 +0000
+Message-ID: <414047.c2941466693@nixpkgs.nixlore.dev>
+In-Reply-To: <414047@nixpkgs.nixlore.dev>
+References: <414047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414053
-X-GitHub-Login: vegaelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414047#issuecomment-2941466693
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 414047`
 
-uv
-
-### Upstream version
-
-0.7.11
-
-### Nixpkgs version
-
-0.7.9
-
-### Changelog
-
-https://github.com/astral-sh/uv/releases/tag/0.7.11
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@GaetanLepage 
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15452130918
 
 ---
+### `x86_64-linux` (sandbox = true)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414053
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)

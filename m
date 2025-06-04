@@ -1,17 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gg-jj: gtk error dispatching to wayland display
-Date: Wed, 04 Jun 2025 17:46:19 +0000
-Message-ID: <413937.c2940876223@nixpkgs.nixlore.dev>
-In-Reply-To: <413937@nixpkgs.nixlore.dev>
-References: <413937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: 2025-05-17 -> 2025-06-04
+Date: Wed, 04 Jun 2025 17:48:01 +0000
+Message-ID: <413984.r2897600018@nixpkgs.nixlore.dev>
+In-Reply-To: <413984@nixpkgs.nixlore.dev>
+References: <413984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413937#issuecomment-2940876223
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413984#pullrequestreview-2897600018
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yesterday someone discovered that the second set of options in my comment above is less of a hit on performance: https://github.com/tauri-apps/tauri/issues/10702#issuecomment-2934968558
+Approved.
 
-I don't know how to test that though. All I know is that both fix the issue for me and as `gg` doesn't have any animations it's fine for me.
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>

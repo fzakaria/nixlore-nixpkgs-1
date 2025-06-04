@@ -1,35 +1,19 @@
 From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packet: init at 0.3.4
-Date: Wed, 04 Jun 2025 18:18:28 +0000
-Message-ID: <413357.c2940960623@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2025 18:18:29 +0000
+Message-ID: <413357.r2897687996@nixpkgs.nixlore.dev>
 In-Reply-To: <413357@nixpkgs.nixlore.dev>
 References: <413357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#issuecomment-2940960623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413357#pullrequestreview-2897687996
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 413357`
-
-Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15449560822
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- packet
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- packet
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>

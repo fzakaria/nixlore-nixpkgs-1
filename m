@@ -1,17 +1,46 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] reposilite: 3.5.23 -> 3.5.24
+Subject: [PATCH 5/9] electron_36-bin: 36.3.2 -> 36.4.0
 Date: Wed, 04 Jun 2025 17:52:35 +0000
-Message-ID: <413981.r2897610781@nixpkgs.nixlore.dev>
-In-Reply-To: <413981@nixpkgs.nixlore.dev>
-References: <413981@nixpkgs.nixlore.dev>
+Message-ID: <413995.patch.8ffd2edfff30@nixpkgs.nixlore.dev>
+In-Reply-To: <413995@nixpkgs.nixlore.dev>
+References: <413995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413981#pullrequestreview-2897610781
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413995/commits/8ffd2edfff305a286f5b3519c97d660ba7efc26e
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Changelog: https://github.com/electron/electron/releases/tag/v36.4.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v36.3.2...v36.4.0
+- Fixes CVE-2025-5419
+---
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index d7980b762dc0..91b5a1b967af 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -34,13 +34,13 @@
+     },
+     "36": {
+         "hashes": {
+-            "aarch64-darwin": "2b51b3001a0e79d9130a379d5276b87c22c054ddf4f19413fd9e0aa2983b4a9e",
+-            "aarch64-linux": "0e68a05932d1c662ec8c33a2773aea5575eae1081514cf6ce1c4efe331b772bf",
+-            "armv7l-linux": "216d0c8b6a76ef78e7c3b82a45cda251e5d6b038de89bc62f32a7317590d3995",
+-            "headers": "1s0didlyil9vzxjkmnf49h7k99319l71m37fdz6zj45v5dnqqj7g",
+-            "x86_64-darwin": "460d54a596a3a8a04c6414fb7866e453b7075c1a848bc3230aa01b6d566e8b03",
+-            "x86_64-linux": "d124c39544faf125f45f3adccf83e53ca23589d9f35115f69644cfc5c8133e4e"
++            "aarch64-darwin": "33744982d4f182df72b8b22c20fc83942a1bdadcd2358deb83000ca578dd767d",
++            "aarch64-linux": "27bf37e1cecc7683575140730cbcd4e1b0847bace2d5a705c69e6d1bcd1c0f4c",
++            "armv7l-linux": "5953b7f3747d657334b07bc47971cdbfa1b37ef807e21ef5001637aaaa43f635",
++            "headers": "0zww9rwrvi6g5vjpmxsvp1cqqkmx9rnl6yzwba8kyvyapk5daz8d",
++            "x86_64-darwin": "4d33e24a87df1f839053eba4dc8500026df46cc62b7e57c39d5ec2edecddab91",
++            "x86_64-linux": "d2ef32b2bff3fe2594774fca81abda8d617d5f6c0c40529e39900296309e4a3c"
+         },
+-        "version": "36.3.2"
++        "version": "36.4.0"
+     }
+ }

@@ -1,15 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prophet: 1.1.6 -> 1.1.7
-Date: Wed, 04 Jun 2025 11:03:52 +0000
-Message-ID: <413744.merged.1749035032@nixpkgs.nixlore.dev>
-In-Reply-To: <413744@nixpkgs.nixlore.dev>
-References: <413744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] google-cloud-sdk: 2nd fix for pyopenssl
+Date: Wed, 04 Jun 2025 11:05:33 +0000
+Message-ID: <413872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413744
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d310175a717d84ecb271cd21424223ab8763e8a.
+Bot-based backport to `release-25.05`, triggered by a label in #413332.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413872
+base-commit: a91c78fe2729093430747db373b67046cc47d427

@@ -1,17 +1,20 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.41.1 -> 0.41.7
-Date: Wed, 04 Jun 2025 04:34:53 +0000
-Message-ID: <413790.r2895105947@nixpkgs.nixlore.dev>
-In-Reply-To: <413790@nixpkgs.nixlore.dev>
-References: <413790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protonplus: 0.4.30 -> 0.4.31
+Date: Wed, 04 Jun 2025 04:35:14 +0000
+Message-ID: <413796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413790#pullrequestreview-2895105947
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #412037.
 
-Reviewed-by: mahyarmirrashed <mahyarmirrashed@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413796
+base-commit: 117f579a9aebab28c3619f2396304b618e6cd5ed

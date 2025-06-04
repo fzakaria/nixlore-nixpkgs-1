@@ -1,27 +1,17 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tkinter-gl: init at 1.0
-Date: Wed, 04 Jun 2025 11:57:54 +0000
-Message-ID: <413285.rc2126423975@nixpkgs.nixlore.dev>
-In-Reply-To: <413285.rc2125451573@nixpkgs.nixlore.dev>
-References: <413285@nixpkgs.nixlore.dev> <413285.rc2125451573@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/boot/luksroot.nix: cryptsetup-askpass never exits
+Date: Wed, 04 Jun 2025 12:13:23 +0000
+Message-ID: <413165.c2939804071@nixpkgs.nixlore.dev>
+In-Reply-To: <413165@nixpkgs.nixlore.dev>
+References: <413165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413285#discussion_r2126423975
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413165#issuecomment-2939804071
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools-scm ];
-> +
-> +  dependencies = [ tkinter ];
-> +
-> +  pythonImportsCheck = [ "tkinter_gl" ];
-> +
-
-They are really examples, not pytest tests. They should work correctly now.
+I just tested and the remote unlock seems to be working correctly for me.
+To unlock I use this command (because the "passphrase" is a random string stored in a file):
+`ssh root@host 'cat > /crypt-ramfs/passphrase' < boot.key`

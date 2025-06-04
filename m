@@ -1,15 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcpm: init at 2.15.0
-Date: Wed, 04 Jun 2025 07:34:47 +0000
-Message-ID: <413778.r2895585118@nixpkgs.nixlore.dev>
-In-Reply-To: <413778@nixpkgs.nixlore.dev>
-References: <413778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wizer: 8.0.0 -> 9.0.0
+Date: Wed, 04 Jun 2025 07:34:57 +0000
+Message-ID: <413772.r2895624145@nixpkgs.nixlore.dev>
+In-Reply-To: <413772@nixpkgs.nixlore.dev>
+References: <413772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778#pullrequestreview-2895585118
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413772#pullrequestreview-2895624145
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some comments that make the derivation easier. Some of them are minor.
+Approved.
+
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

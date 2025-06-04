@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{devedition,beta}{,-bin}-unwrapped: 140.0b3 -> 140.0b4
-Date: Wed, 04 Jun 2025 16:21:48 +0000
-Message-ID: <413656.c2940643182@nixpkgs.nixlore.dev>
-In-Reply-To: <413656@nixpkgs.nixlore.dev>
-References: <413656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] firefox-beta-unwrapped: 140.0b2 -> 140.0b3
+Date: Wed, 04 Jun 2025 16:24:26 +0000
+Message-ID: <413963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413656#issuecomment-2940643182
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-firefox-beta-unwrapped is still sitting on 140.0b2
+Bot-based backport to `release-25.05`, triggered by a label in #412505.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/413963
+base-commit: cc6017e5accc2bb9c1fa51a7c83576ca86187c1c

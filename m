@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.certbot-dns-inwx: Missing dependency inwx-domrobot
-Date: Wed, 04 Jun 2025 13:44:15 +0000
-Message-ID: <413164.closed.1749044655@nixpkgs.nixlore.dev>
-In-Reply-To: <413164@nixpkgs.nixlore.dev>
-References: <413164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
+Date: Wed, 04 Jun 2025 14:08:19 +0000
+Message-ID: <413332.c2940185277@nixpkgs.nixlore.dev>
+In-Reply-To: <413332@nixpkgs.nixlore.dev>
+References: <413332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413164
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#issuecomment-2940185277
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Oof. I wish GitHub had a way to mark a PR as "must merge with squash" or "must rebase merge" so you can make this decision *before* you have to hit the button.

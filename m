@@ -1,43 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.pydevccu: 0.1.10 -> 0.1.11
-Date: Wed, 04 Jun 2025 22:04:23 +0000
-Message-ID: <414073.patch.b01ae6425b25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.hahomematic: 2025.4.1 -> 2025.5.2
+Date: Wed, 04 Jun 2025 22:04:24 +0000
+Message-ID: <414073.patch.40f61bf5afde@nixpkgs.nixlore.dev>
 In-Reply-To: <414073@nixpkgs.nixlore.dev>
 References: <414073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073/commits/b01ae6425b25bb9849d40c01440b3f0ccbeb6d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414073/commits/40f61bf5afde6880deb49b41f740a612e00fb60b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/pydevccu/compare/refs/tags/0.1.10...refs/tags/0.1.11
-
-Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.1.11
+Changelog: https://github.com/SukramJ/hahomematic/blob/2025.5.2/changelog.md
 ---
- pkgs/development/python-modules/pydevccu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hahomematic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
-index dc96c6b41d57..3441611d1f0b 100644
---- a/pkgs/development/python-modules/pydevccu/default.nix
-+++ b/pkgs/development/python-modules/pydevccu/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+index df23cbae5af0..4f7e378bce04 100644
+--- a/pkgs/development/python-modules/hahomematic/default.nix
++++ b/pkgs/development/python-modules/hahomematic/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "pydevccu";
--  version = "0.1.10";
-+  version = "0.1.11";
+   pname = "hahomematic";
+-  version = "2025.4.1";
++  version = "2025.5.2";
    pyproject = true;
  
    disabled = pythonOlder "3.13";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -26,14 +26,14 @@ buildPythonPackage rec {
      owner = "SukramJ";
-     repo = "pydevccu";
+     repo = "hahomematic";
      tag = version;
--    hash = "sha256-MUMJjFCBJx1rps+/1Wx8RVmlA3Y4Cgflljs2u4nRMBk=";
-+    hash = "sha256-Ar9KNOkiy60HTGKz8br701v8xF470dz1jv8sp/CZbpw=";
+-    hash = "sha256-cJpt5OjC2zXsKIxYZ+5TQORDuhLsQ+6MBzXD9ygG5Os=";
++    hash = "sha256-iBAnY3VIHUgHf1eUgZHmZ2HPp+bo50kVXwRd9gsKwVE=";
    };
  
+   __darwinAllowLocalNetworking = true;
+ 
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools==78.1.0" "setuptools" \
++      --replace-fail "setuptools==80.9.0" "setuptools" \
+   '';
+ 
+   build-system = [ setuptools ];

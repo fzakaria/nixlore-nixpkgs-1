@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: fix nvidia runtime hook
-Date: Thu, 05 Jun 2025 13:57:41 +0000
-Message-ID: <411282.c2944521606@nixpkgs.nixlore.dev>
-In-Reply-To: <411282@nixpkgs.nixlore.dev>
-References: <411282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typescript: 5.8.2 -> 5.8.3
+Date: Thu, 05 Jun 2025 16:46:15 +0000
+Message-ID: <411350.rc2129288326@nixpkgs.nixlore.dev>
+In-Reply-To: <411350.patch.9efcbeb33797@nixpkgs.nixlore.dev>
+References: <411350@nixpkgs.nixlore.dev> <411350.patch.9efcbeb33797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411282#issuecomment-2944521606
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411350#discussion_r2129288326
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #414238
+> diff --git a/pkgs/by-name/ty/typescript/package.nix b/pkgs/by-name/ty/typescript/package.nix
+> @@ -1,40 +1,72 @@
+> [...]
+> +    hash = "sha256-cuddvrksLm65o0y1nXT6tcLubzKgMkqJQF9hZdWgg3Q=";
+>    };
+>  
+> -  patches = [
+> -    ./disable-dprint-dstBundler.patch
+> -  ];
+> +  postPatch = ''
+> +    ln -s '${./package-lock.json}' package-lock.json
+
+At least fetch the lock file from GitHub rather than vendoring thousands of lines!

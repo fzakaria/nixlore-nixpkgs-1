@@ -1,19 +1,26 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Thu, 05 Jun 2025 16:07:05 +0000
-Message-ID: <413872.c2945116266@nixpkgs.nixlore.dev>
-In-Reply-To: <413872@nixpkgs.nixlore.dev>
-References: <413872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoraxy: 3.1.9 -> 3.2.2
+Date: Thu, 05 Jun 2025 16:09:17 +0000
+Message-ID: <413799.c2945122075@nixpkgs.nixlore.dev>
+In-Reply-To: <413799@nixpkgs.nixlore.dev>
+References: <413799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872#issuecomment-2945116266
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413799#issuecomment-2945122075
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we have a policy for this situation so it might be worth opening an issue to discuss this. I think the best thing to do is to change the second commit message. Squashing the commits won't work here because then the "cherry-picked from" information would be lost.
+## `nixpkgs-review` result
 
-we need a more pragmatic approach, my colleagues can not work because of an issue which is open for 4 months already and the backport is still missing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-http://github.com/NixOS/nixpkgs/pull/414271
+Command: `nixpkgs-review pr 413799`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zoraxy

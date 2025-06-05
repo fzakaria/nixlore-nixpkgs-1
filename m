@@ -1,17 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render50: init at 9.2.7
-Date: Thu, 05 Jun 2025 16:46:30 +0000
-Message-ID: <411292.c2945223429@nixpkgs.nixlore.dev>
-In-Reply-To: <411292@nixpkgs.nixlore.dev>
-References: <411292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typescript: 5.8.2 -> 5.8.3
+Date: Thu, 05 Jun 2025 17:04:25 +0000
+Message-ID: <411350.rc2129366605@nixpkgs.nixlore.dev>
+In-Reply-To: <411350.rc2129288326@nixpkgs.nixlore.dev>
+References: <411350@nixpkgs.nixlore.dev> <411350.rc2129288326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411292#issuecomment-2945223429
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411350#discussion_r2129366605
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't even have that path. The most recent commit's path for me is `/nix/store/isb8z4pf2wvr8g42c9hbc7290jbs9i0v-render50-9.2.8/bin/render50`
+> diff --git a/pkgs/by-name/ty/typescript/package.nix b/pkgs/by-name/ty/typescript/package.nix
+> @@ -1,40 +1,72 @@
+> [...]
+> +    hash = "sha256-cuddvrksLm65o0y1nXT6tcLubzKgMkqJQF9hZdWgg3Q=";
+>    };
+>  
+> -  patches = [
+> -    ./disable-dprint-dstBundler.patch
+> -  ];
+> +  postPatch = ''
+> +    ln -s '${./package-lock.json}' package-lock.json
 
-The derivation should not build for you if it cannot be executed as `versionCheckHook` should catch the execution fail?
+The `package-lock.json` on GitHub did not match the `package.json` on npmjs. I apologize for not noting this earlier. While more investigation might have shown how to avoid saving a lockfile, I didn't see that path at the time.

@@ -1,19 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "typescript: 5.8.2 -> 5.8.3"
-Date: Thu, 05 Jun 2025 19:15:18 +0000
-Message-ID: <414309.c2945790051@nixpkgs.nixlore.dev>
-In-Reply-To: <414309@nixpkgs.nixlore.dev>
-References: <414309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: backport an upstream patch for handling of attachments' filenames
+Date: Thu, 05 Jun 2025 19:22:25 +0000
+Message-ID: <414181.c2945819587@nixpkgs.nixlore.dev>
+In-Reply-To: <414181@nixpkgs.nixlore.dev>
+References: <414181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414309#issuecomment-2945790051
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414181#issuecomment-2945819587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your comment.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
->Lockfile will likely be removed in the next bump if upstream fixes it.
-
-However, I'm not confident in the upstream project's lockfile maintenance policy. They haven't released patch updates for this problem and suggest using npmjs. So, even if they fix the package-lock.json in the next release, the problem might reoccur.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-414181-to-release-24.11 origin/release-24.11
+cd .worktree/backport-414181-to-release-24.11
+git switch --create backport-414181-to-release-24.11
+git cherry-pick -x a8b64551c5f11f7fe4700c94d50758b4c1baf5d3
+```

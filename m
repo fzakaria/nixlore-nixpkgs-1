@@ -1,17 +1,22 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] clorinde: 0.15.2 -> 0.16.0
-Date: Thu, 05 Jun 2025 10:09:26 +0000
-Message-ID: <414189.r2899702734@nixpkgs.nixlore.dev>
-In-Reply-To: <414189@nixpkgs.nixlore.dev>
-References: <414189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cli-visualizer: drop
+Date: Thu, 05 Jun 2025 10:09:48 +0000
+Message-ID: <414190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414189#pullrequestreview-2899702734
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414190
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes #370877
+Closes #371072 
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414190
+base-commit: bdd494834906cf5826cc04bf59ac484ab053e447

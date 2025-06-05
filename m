@@ -1,81 +1,70 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.knot-floer-homology: init at 1.2.2
-Date: Thu, 05 Jun 2025 16:12:50 +0000
-Message-ID: <414273.patch.5d647bfcce74@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.snappy-manifolds: init at 1.2.1
+Date: Thu, 05 Jun 2025 16:12:51 +0000
+Message-ID: <414273.patch.042e8accc2dc@nixpkgs.nixlore.dev>
 In-Reply-To: <414273@nixpkgs.nixlore.dev>
 References: <414273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273/commits/5d647bfcce74059a1615b4bc6a59223be33fde95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273/commits/042e8accc2dc9c8e05570b6c4553545b301e67c8
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../knot-floer-homology/default.nix           | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/knot-floer-homology/default.nix
+ .../snappy-manifolds/default.nix              | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snappy-manifolds/default.nix
 
-diff --git a/pkgs/development/python-modules/knot-floer-homology/default.nix b/pkgs/development/python-modules/knot-floer-homology/default.nix
+diff --git a/pkgs/development/python-modules/snappy-manifolds/default.nix b/pkgs/development/python-modules/snappy-manifolds/default.nix
 new file mode 100644
-index 000000000000..b483f3146bf3
+index 000000000000..b5fb336f3b63
 --- /dev/null
-+++ b/pkgs/development/python-modules/knot-floer-homology/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/snappy-manifolds/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  python,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  cython,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "knot-floer-homology";
-+  version = "1.2.2";
++  pname = "snappy-manifolds";
++  version = "1.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "knot_floer_homology";
++    repo = "snappy_manifolds";
 +    tag = "${version}_as_released";
-+    hash = "sha256-Gw9k9AaUVTBzE+ERUH8VgS//aVT03DdKozpL8xLG4No=";
++    hash = "sha256-vxG3z6zWzG4S11fBxYGn4/c2f2sWOCIrzT+R27TR144=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    cython
-+  ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "knot_floer_homology" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m knot_floer_homology.test
-+    runHook postCheck
-+  '';
++  pythonImportsCheck = [ "snappy_manifolds" ];
 +
 +  meta = {
-+    description = "Python wrapper for Zoltán Szabó's HFK Calculator";
-+    changelog = "https://github.com/3-manifolds/knot_floer_homology/releases/tag/${src.tag}";
-+    homepage = "https://github.com/3-manifolds/knot_floer_homology";
++    description = "Database of snappy manifolds";
++    changelog = "https://github.com/3-manifolds/snappy_manifolds/releases/tag/${src.tag}";
++    homepage = "https://snappy.computop.org";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c3c6b1c512f7..e5905b4b534c 100644
+index e5905b4b534c..39a380866478 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7582,6 +7582,8 @@ self: super: with self; {
+@@ -16309,6 +16309,8 @@ self: super: with self; {
  
-   knocki = callPackage ../development/python-modules/knocki { };
+   snapcast = callPackage ../development/python-modules/snapcast { };
  
-+  knot-floer-homology = callPackage ../development/python-modules/knot-floer-homology { };
++  snappy-manifolds = callPackage ../development/python-modules/snappy-manifolds { };
 +
-   knx-frontend = callPackage ../development/python-modules/knx-frontend { };
+   snapshottest = callPackage ../development/python-modules/snapshottest { };
  
-   kombu = callPackage ../development/python-modules/kombu { };
+   snaptime = callPackage ../development/python-modules/snaptime { };

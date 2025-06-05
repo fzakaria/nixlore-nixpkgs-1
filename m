@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hotspot: Use Qt 6, move to by-name, add kgraphviewer and qcustomplot dependencies
-Date: Thu, 05 Jun 2025 22:29:18 +0000
-Message-ID: <412125.merged.1749162558@nixpkgs.nixlore.dev>
-In-Reply-To: <412125@nixpkgs.nixlore.dev>
-References: <412125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/thelounge: fix eval by disabling theme test
+Date: Thu, 05 Jun 2025 23:34:55 +0000
+Message-ID: <412199.c2946935726@nixpkgs.nixlore.dev>
+In-Reply-To: <412199@nixpkgs.nixlore.dev>
+References: <412199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412199#issuecomment-2946935726
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd5314101cf9c9408936d691723e3be84adcefd1.
+@ofborg test thelounge

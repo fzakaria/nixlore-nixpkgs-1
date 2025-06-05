@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networkd: update valid KeepConfiguration values
-Date: Thu, 05 Jun 2025 23:17:48 +0000
-Message-ID: <395621.merged.1749165468@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 23:18:31 +0000
+Message-ID: <395621.c2946855097@nixpkgs.nixlore.dev>
 In-Reply-To: <395621@nixpkgs.nixlore.dev>
 References: <395621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395621
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395621#issuecomment-2946855097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1755d9399ba6cdee75ec8684fe4483566ebf2e73.
+Successfully created backport PR for `release-25.05`:
+- #414374

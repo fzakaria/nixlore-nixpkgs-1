@@ -1,87 +1,65 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "stalwart-mail: build against system jemalloc"
-Date: Thu, 05 Jun 2025 13:11:39 +0000
-Message-ID: <414235.patch.7103bfc8f01a@nixpkgs.nixlore.dev>
-In-Reply-To: <414235@nixpkgs.nixlore.dev>
-References: <414235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
+Date: Thu, 05 Jun 2025 13:19:12 +0000
+Message-ID: <414234.c2944288489@nixpkgs.nixlore.dev>
+In-Reply-To: <414234@nixpkgs.nixlore.dev>
+References: <414234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414235/commits/7103bfc8f01a085c304e92a3464ea48f64c49d2b
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2944288489
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 23 +++--------------------
- 1 file changed, 3 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 6aa5c143921e..f60bc10cfe64 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -9,7 +9,6 @@
-   sqlite,
-   foundationdb,
-   zstd,
--  rust-jemalloc-sys-unprefixed,
-   stdenv,
+I'm currently testing 
+```patch
+diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+index 6c9b5ceba619..77b5a22cacc4 100644
+--- a/pkgs/development/python-modules/granian/default.nix
++++ b/pkgs/development/python-modules/granian/default.nix
+@@ -19,6 +19,17 @@
    nix-update-script,
-   nixosTests,
-@@ -19,9 +18,6 @@
-   stalwartEnterprise ? false,
  }:
  
--let
--  rocksdbJemalloc = rocksdb.override { enableJemalloc = true; };
--in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
-   version = "0.12.2";
-@@ -33,17 +29,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-P19jeEzFE8Gu6hqHZJiPoJ70r+zOmzOpEwfFqPQczZY=";
-   };
++let
++  rust-jemalloc-sys' = rust-jemalloc-sys.override (old: {
++    jemalloc = old.jemalloc.override {
++      # "libjemalloc.so.2: cannot allocate memory in static TLS block"
++      disableInitExecTls = true;
++    };
++  });
++in
++
++assert builtins.elem "--disable-initial-exec-tls" rust-jemalloc-sys'.configureFlags;
++
+ buildPythonPackage rec {
+   pname = "granian";
+   version = "2.3.2";
+@@ -41,20 +52,11 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ];
  
--  # rocksdb does not properly distinguish between pointers it has allocated itself
--  # and pointers which were passed in and might be registered with a different
--  # allocator, so we enable the unprefixed_malloc_on_supported_platforms to use
--  # jemalloc implicitly in the entire process.
--  postPatch = ''
--    for file in crates/main/Cargo.toml tests/Cargo.toml; do
--      substituteInPlace $file --replace-fail \
--        'jemallocator = "0.5.0"' 'jemallocator = { version = "0.5.0", features = ["unprefixed_malloc_on_supported_platforms"] }'
--    done
--  '';
--
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-WVvDapCA9pTgOtPpbsK78u2AC2hUfo3sOejZ6pJSlQk=";
+-  buildInputs = lib.optionals (stdenv.hostPlatform.isAarch64) [
++  buildInputs = [
+     # fix "Unsupported system page size" on aarch64-linux with 16k pages
+     # https://github.com/NixOS/nixpkgs/issues/410572
+-    # only enabled on aarch64 due to https://github.com/NixOS/nixpkgs/pull/410611#issuecomment-2939564567
+-    (rust-jemalloc-sys.overrideAttrs (
+-      { configureFlags, ... }:
+-      {
+-        configureFlags = configureFlags ++ [
+-          # otherwise import check fails with:
+-          # ImportError: {{storeDir}}/lib/libjemalloc.so.2: cannot allocate memory in static TLS block
+-          "--disable-initial-exec-tls"
+-        ];
+-      }
+-    ))
++    # Another alternative may be to try `mimalloc`
++    rust-jemalloc-sys'
+   ];
  
-@@ -58,8 +43,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-     sqlite
-     zstd
--    rust-jemalloc-sys-unprefixed
--    rocksdbJemalloc
-   ] ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
- 
-   # Issue: https://github.com/stalwartlabs/stalwart/issues/1104
-@@ -80,8 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env = {
-     OPENSSL_NO_VENDOR = true;
-     ZSTD_SYS_USE_PKG_CONFIG = true;
--    ROCKSDB_INCLUDE_DIR = "${rocksdbJemalloc}/include";
--    ROCKSDB_LIB_DIR = "${rocksdbJemalloc}/lib";
-+    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-+    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-   };
- 
-   postInstall = ''
-@@ -172,7 +155,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    rocksdb = rocksdbJemalloc; # make used rocksdb version available (e.g., for backup scripts)
-+    inherit rocksdb; # make used rocksdb version available (e.g., for backup scripts)
-     webadmin = callPackage ./webadmin.nix { };
-     updateScript = nix-update-script { };
-     tests.stalwart-mail = nixosTests.stalwart-mail;
+   dependencies = [
+```
+
+but this is also a sound approach

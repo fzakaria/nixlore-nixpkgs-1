@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 19:10:41 +0000
-Message-ID: <414273.rc2129923423@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2129338623@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2129338623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] buffer: 0.9.10 -> 0.10.0
+Date: Thu, 05 Jun 2025 19:12:49 +0000
+Message-ID: <414308.r2901832344@nixpkgs.nixlore.dev>
+In-Reply-To: <414308@nixpkgs.nixlore.dev>
+References: <414308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2129923423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414308#pullrequestreview-2901832344
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    networkx
-> +    decorator
-> +    snappy-manifolds
-> +    knot-floer-homology
-> +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
+Approved.
 
-Just add `optional-dependencies` before upstream does so.
+Tested on x86_64-linux
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>

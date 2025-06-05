@@ -1,29 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-touch-detector: 1.12.5 -> 1.13.0
-Date: Thu, 05 Jun 2025 02:42:12 +0000
-Message-ID: <414115.rc2127831953@nixpkgs.nixlore.dev>
-In-Reply-To: <414115.patch.816cfd86f48e@nixpkgs.nixlore.dev>
-References: <414115@nixpkgs.nixlore.dev> <414115.patch.816cfd86f48e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yuview: 2.13 -> 2.14
+Date: Thu, 05 Jun 2025 02:43:59 +0000
+Message-ID: <414111.rc2127833355@nixpkgs.nixlore.dev>
+In-Reply-To: <414111.patch.feda583a3432@nixpkgs.nixlore.dev>
+References: <414111@nixpkgs.nixlore.dev> <414111.patch.feda583a3432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414115#discussion_r2127831953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414111#discussion_r2127833355
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yu/yubikey-touch-detector/package.nix b/pkgs/by-name/yu/yubikey-touch-detector/package.nix
-> @@ -11,15 +11,15 @@
-> [...]
->    pname = "yubikey-touch-detector";
-> -  version = "1.12.5";
-> +  version = "1.13.0";
+> diff --git a/pkgs/applications/video/yuview/default.nix b/pkgs/applications/video/yuview/default.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
 >  
->    src = fetchFromGitHub {
->      owner = "maximbaz";
->      repo = "yubikey-touch-detector";
->      rev = version;
+>    enableParallelBuilding = true;
+>  
+> -  meta = with lib; {
+> +  meta = {
 
 ```suggestion
-    tag = version;
+  meta = {
+    changelog = "https://github.com/IENT/YUView/releases/tag/${finalAttrs.src.tag}"
 ```

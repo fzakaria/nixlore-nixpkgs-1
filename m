@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.meson-python
-Date: Thu, 05 Jun 2025 00:12:12 +0000
-Message-ID: <413252.closed.1749082332@nixpkgs.nixlore.dev>
-In-Reply-To: <413252@nixpkgs.nixlore.dev>
-References: <413252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc*Binary: work around com.apple.provenance xattr
+Date: Thu, 05 Jun 2025 01:24:27 +0000
+Message-ID: <413450.merged.1749086667@nixpkgs.nixlore.dev>
+In-Reply-To: <413450@nixpkgs.nixlore.dev>
+References: <413450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413252
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413450
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 02821c6a4d5ef8e860ff41f41508b0ec342e2ce6.

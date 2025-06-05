@@ -1,15 +1,29 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Omnissa Horizon Client
-Date: Sun, 25 May 2025 15:20:28 +0000
-Message-ID: <370931.c2907888094@nixpkgs.nixlore.dev>
-In-Reply-To: <370931@nixpkgs.nixlore.dev>
-References: <370931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.13 -> 6.0-alpha.3
+Date: Thu, 05 Jun 2025 08:15:57 +0000
+Message-ID: <370839.rc2128235926@nixpkgs.nixlore.dev>
+In-Reply-To: <370839.patch.30c482a0a2c6@nixpkgs.nixlore.dev>
+References: <370839@nixpkgs.nixlore.dev> <370839.patch.30c482a0a2c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931#issuecomment-2907888094
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370839#discussion_r2128235926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we will need this soon, because the current Horizon Client  does not support Wayland, but the upcoming version should be the first version to support Wayland.
+> diff --git a/pkgs/by-name/ja/jabref/package.nix b/pkgs/by-name/ja/jabref/package.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +  gradleUpdateScript = ''
+> +    runHook preBuild
+> +
+> +    gradle assemble -Dos.arch=amd64
+> +    gradle assemble -Dos.arch=aarch64
+> +  '';
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```

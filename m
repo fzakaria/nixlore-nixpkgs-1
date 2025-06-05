@@ -1,195 +1,79 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] animdl: move to pkgs/by-name
-Date: Thu, 05 Jun 2025 23:15:20 +0000
-Message-ID: <414371.patch.a261f9d0c52d@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] chromium,chromedriver: 137.0.7151.55 -> 137.0.7151.68
+Date: Thu, 05 Jun 2025 23:15:21 +0000
+Message-ID: <414371.patch.73bc182859c5@nixpkgs.nixlore.dev>
 In-Reply-To: <414371@nixpkgs.nixlore.dev>
 References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/a261f9d0c52d0d2ceb431039fbba911898281575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/73bc182859c529a20592af0279dc72e1020eda95
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0726017b4fcf2bece2d8702a6300092589ef57ab)
----
- pkgs/applications/video/animdl/default.nix | 81 ----------------------
- pkgs/by-name/an/animdl/package.nix         | 66 ++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 66 insertions(+), 83 deletions(-)
- delete mode 100644 pkgs/applications/video/animdl/default.nix
- create mode 100644 pkgs/by-name/an/animdl/package.nix
+https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
-deleted file mode 100644
-index ca7e3abec0ed..000000000000
---- a/pkgs/applications/video/animdl/default.nix
-+++ /dev/null
-@@ -1,81 +0,0 @@
--{
--  lib,
--  buildPythonApplication,
--  fetchFromGitHub,
--  poetry-core,
--  anchor-kr,
--  anitopy,
--  click,
--  cssselect,
--  httpx,
--  lxml,
--  packaging,
--  pkginfo,
--  pycryptodomex,
--  pyyaml,
--  regex,
--  rich,
--  tqdm,
--  yarl,
--}:
--buildPythonApplication {
--  pname = "animdl";
--  version = "1.7.27";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "justfoolingaround";
--    repo = "animdl";
--    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
--    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
--    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
--  };
--
--  pythonRemoveDeps = [
--    "comtypes" # windows only
--  ];
--
--  pythonRelaxDeps = [
--    "cssselect"
--    "httpx"
--    "lxml"
--    "packaging"
--    "pycryptodomex"
--    "regex"
--    "rich"
--    "tqdm"
--    "yarl"
--  ];
--
--  build-system = [
--    poetry-core
--  ];
--
--  dependencies = [
--    anchor-kr
--    anitopy
--    click
--    cssselect
--    httpx
--    lxml
--    packaging
--    pkginfo
--    pycryptodomex
--    pyyaml
--    regex
--    rich
--    tqdm
--    yarl
--  ];
--
--  doCheck = true;
--
--  meta = with lib; {
--    description = "Highly efficient, powerful and fast anime scraper";
--    homepage = "https://github.com/justfoolingaround/animdl";
--    license = licenses.gpl3Only;
--    mainProgram = "animdl";
--    maintainers = with maintainers; [ passivelemon ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
-diff --git a/pkgs/by-name/an/animdl/package.nix b/pkgs/by-name/an/animdl/package.nix
-new file mode 100644
-index 000000000000..28a2ecab20fd
---- /dev/null
-+++ b/pkgs/by-name/an/animdl/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+}:
-+python3Packages.buildPythonApplication {
-+  pname = "animdl";
-+  version = "1.7.27";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "justfoolingaround";
-+    repo = "animdl";
-+    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
-+    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
-+    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "comtypes" # windows only
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "cssselect"
-+    "httpx"
-+    "lxml"
-+    "packaging"
-+    "pycryptodomex"
-+    "regex"
-+    "rich"
-+    "tqdm"
-+    "yarl"
-+  ];
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    anchor-kr
-+    anitopy
-+    click
-+    cssselect
-+    httpx
-+    lxml
-+    packaging
-+    pkginfo
-+    pycryptodomex
-+    pyyaml
-+    regex
-+    rich
-+    tqdm
-+    yarl
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Highly efficient, powerful and fast anime scraper";
-+    homepage = "https://github.com/justfoolingaround/animdl";
-+    license = licenses.gpl3Only;
-+    mainProgram = "animdl";
-+    maintainers = with maintainers; [ passivelemon ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad800ead8ce3..8f5fe3c98a04 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16973,8 +16973,6 @@ with pkgs;
- 
-   yaziPlugins = recurseIntoAttrs (callPackage ../by-name/ya/yazi/plugins { });
- 
--  animdl = python3Packages.callPackage ../applications/video/animdl { };
--
-   dillo = callPackage ../by-name/di/dillo/package.nix {
-     fltk = fltk13;
-   };
+This update includes 3 security fixes. Google is aware that an exploit
+for CVE-2025-5419 exists in the wild.
+
+CVEs:
+CVE-2025-5419 CVE-2025-5068
+
+(cherry picked from commit 17423823a78628824f494c73025e0e8385a69a88)
+---
+ .../networking/browsers/chromium/info.json    | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index f499bdc271af..5a20483448ed 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,10 +1,10 @@
+ {
+   "chromium": {
+-    "version": "137.0.7151.55",
++    "version": "137.0.7151.68",
+     "chromedriver": {
+-      "version": "137.0.7151.56",
+-      "hash_darwin": "sha256-z4GTPrONaXARP0d8vInJdFxR052PuuI6IJy1PEv2RNg=",
+-      "hash_darwin_aarch64": "sha256-wlSDfCiBTdLWwabpHwOiM8Y3asn7ueHGSMh2AANaE+A="
++      "version": "137.0.7151.69",
++      "hash_darwin": "sha256-G88jte6xraXrrfEvCj7zndpQ7nxyzappuu4oZ79XY8U=",
++      "hash_darwin_aarch64": "sha256-wbOD/sVjLVcpPzrbAGu8b8YMbUOKkOt7eNxJDLKRjxo="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -20,8 +20,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "254bc711794d7ad269495f3d419a209935b78cad",
+-        "hash": "sha256-dB81lgjgVK0qXWgAddB7G4L7rsJpZp+0VsjDKvGugEs=",
++        "rev": "2989ffee9373ea8b8623bd98b3cb350a8e95cadc",
++        "hash": "sha256-lPmmXVCNUa9of8d52hUejImPSEfOz7v7PlovZS4cfIE=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -241,8 +241,8 @@
+       },
+       "src/third_party/devtools-frontend/src": {
+         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
+-        "rev": "a54ed1df191a9e2aff2e9ef453ee6fdc959dd125",
+-        "hash": "sha256-E6sx2ioDZRWJljbS17ztRwz+gsDhIHiluvkUx1rRZcw="
++        "rev": "fdc8ca697612f90e7ddf2621dffbc43733d2d238",
++        "hash": "sha256-jKYldgZJwJeTQavmcM9enTdGN8+zt/EG7K1E9wQYIBA="
+       },
+       "src/third_party/dom_distiller_js/dist": {
+         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
+@@ -791,8 +791,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "44fdd9108308773dd3f4fa040de5f4f75edf671f",
+-        "hash": "sha256-BkLOmb97p2NcAIuQiDjIoVAe49h9iv79rC5G8wyD1as="
++        "rev": "e398f9bf6d5c8a768ab736f46146d7349cf31547",
++        "hash": "sha256-cJx8IgUB3UA3jEPvb5aDvHLYmAnHydK1qR11q6Y5PnA="
+       }
+     }
+   },

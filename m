@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-control: 6.11.9 -> 6.12.1
-Date: Thu, 05 Jun 2025 02:48:32 +0000
-Message-ID: <413484.c2942575222@nixpkgs.nixlore.dev>
-In-Reply-To: <413484@nixpkgs.nixlore.dev>
-References: <413484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio-client: 2025-04-16T18-13-26Z -> 2025-05-21T01-59-54Z
+Date: Thu, 05 Jun 2025 03:39:43 +0000
+Message-ID: <413167.c2942635039@nixpkgs.nixlore.dev>
+In-Reply-To: <413167@nixpkgs.nixlore.dev>
+References: <413167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413484#issuecomment-2942575222
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413167#issuecomment-2942635039
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a regression https://github.com/better-ecosystem/better-control/issues/143 but we have already updated to the version with the issue. We have nothing to do about it.
+Hey, this broke at least five more tests that were using this removed call.
 
-Also `libpulseaudio` is incorrect. Its `out` doesn't include `pactl`. We should replace it with `pulseaudio` here
+Fixed in [`3fdac78` (#414119)](https://github.com/NixOS/nixpkgs/pull/414119/commits/3fdac78c28427afd3d2a52872439999d4e06d870)

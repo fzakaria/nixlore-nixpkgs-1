@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 6.0.5 -> 6.1.5
-Date: Thu, 05 Jun 2025 22:32:40 +0000
-Message-ID: <413861.c2946620116@nixpkgs.nixlore.dev>
-In-Reply-To: <413861@nixpkgs.nixlore.dev>
-References: <413861@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vllm
+Date: Thu, 05 Jun 2025 22:37:45 +0000
+Message-ID: <413831.c2946645272@nixpkgs.nixlore.dev>
+In-Reply-To: <413831@nixpkgs.nixlore.dev>
+References: <413831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413861#issuecomment-2946620116
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831#issuecomment-2946645272
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Note that cuda packages are not cached on cache.nixos.org, and because of that, the build of vllm takes very long time, around 2 hours for me on threadripper CPU.

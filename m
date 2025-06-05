@@ -1,31 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] python3Packages.simple-parsing: disable benchmarking
-Date: Thu, 05 Jun 2025 23:56:47 +0000
-Message-ID: <414378.patch.271fc29fddc8@nixpkgs.nixlore.dev>
-In-Reply-To: <414378@nixpkgs.nixlore.dev>
-References: <414378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tree-sitter: 0.25.4 -> 0.25.6, update grammars
+Date: Thu, 05 Jun 2025 23:56:55 +0000
+Message-ID: <414233.c2947052961@nixpkgs.nixlore.dev>
+In-Reply-To: <414233@nixpkgs.nixlore.dev>
+References: <414233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414378/commits/271fc29fddc899b2a06128ffbac068173fb5d075
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233#issuecomment-2947052961
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simple-parsing/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/simple-parsing/default.nix b/pkgs/development/python-modules/simple-parsing/default.nix
-index 5192030544f2..8943716ef4b6 100644
---- a/pkgs/development/python-modules/simple-parsing/default.nix
-+++ b/pkgs/development/python-modules/simple-parsing/default.nix
-@@ -66,6 +66,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pytestFlagsArray = [ "--benchmark-disable" ];
-+
-   disabledTests = [
-     # AssertionError
-     # https://github.com/lebrice/SimpleParsing/issues/338
+Also, does this need to target staging? #394870 doesn't. I guess because the rebuild count comes from the vim plugins which isn't deemed as heavy for hydra?

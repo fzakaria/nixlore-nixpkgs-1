@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-play: 1.7.4 -> 1.7.5
-Date: Thu, 05 Jun 2025 16:33:01 +0000
-Message-ID: <414202.r2901002846@nixpkgs.nixlore.dev>
-In-Reply-To: <414202@nixpkgs.nixlore.dev>
-References: <414202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Gear 25.04.1 -> 25.04.2
+Date: Thu, 05 Jun 2025 16:33:52 +0000
+Message-ID: <414244.merged.1749141232@nixpkgs.nixlore.dev>
+In-Reply-To: <414244@nixpkgs.nixlore.dev>
+References: <414244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414202#pullrequestreview-2901002846
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414244
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Merged into master as 2377a24e8d42acaef1f60249daff0310b7c48704.

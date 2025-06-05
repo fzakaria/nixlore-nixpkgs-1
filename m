@@ -1,82 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: distrobox: issue with selinux
-Date: Thu, 05 Jun 2025 04:20:13 +0000
-Message-ID: <414135@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: issue with selinux
+Date: Thu, 05 Jun 2025 04:21:46 +0000
+Message-ID: <414135.c2942688488@nixpkgs.nixlore.dev>
+In-Reply-To: <414135@nixpkgs.nixlore.dev>
+References: <414135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414135
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414135#issuecomment-2942688488
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- Stable (25.05)
-
-### Describe the bug
-
-https://discourse.nixos.org/t/distrobox-selinux-oci-permission-error/64943
-
-tldr; bisected to https://github.com/NixOS/nixpkgs/pull/407748
-
-
-### Steps to reproduce
-
-```
-distrobox-enter
-```
-
-### Expected behaviour
-
-distrobox should work on nixos stable and unstable
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-# with distrobox: Error: unable to start container "...": crun: mkdir `/sys/fs/selinux`: Permission denied: OCI permission denied
-Error: crun: mkdir `/sys/fs/selinux`: Permission denied: OCI permission denied
-```
-
-### Additional context
-
-- temporary fix that worked for me `security.lsm = lib.mkForce [ ];`
-- I am running nixos unstable but the same issue occurs on nixos stable 25.05 due to backport.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.31, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/dax78flrvcdir20swzlcm64va09nh5x8-source`
-
-### Notify maintainers
-
-cc @RossComputerGuy @AtilaSaraiva
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/414135
+https://discourse.nixos.org/t/distrobox-selinux-oci-permission-error/64943/13

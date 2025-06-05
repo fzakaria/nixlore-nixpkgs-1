@@ -1,27 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fish-lsp: 1.0.8-4 -> 1.0.9-1
-Date: Thu, 05 Jun 2025 15:22:21 +0000
-Message-ID: <409806.rc2129115717@nixpkgs.nixlore.dev>
-In-Reply-To: <409806.rc2124733910@nixpkgs.nixlore.dev>
-References: <409806@nixpkgs.nixlore.dev> <409806.rc2124733910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyrender: use llvmpipeHook
+Date: Thu, 05 Jun 2025 23:36:22 +0000
+Message-ID: <409603.merged.1749166582@nixpkgs.nixlore.dev>
+In-Reply-To: <409603@nixpkgs.nixlore.dev>
+References: <409603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409806#discussion_r2129115717
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409603
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
-> @@ -13,20 +13,21 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "ndonfris";
->      repo = "fish-lsp";
-> -    tag = "v${version}";
-> -    hash = "sha256-rtogxbcnmOEFT1v7aK+pzt9Z4B2O4rFwH3pTNVLTxiA=";
-> +
-> +    rev = "v${finalAttrs.version}";
-
-Oops, missed this - will do today.
+Merged into master as 7d4080f5c78359ffdf4c0d9a0e9a1e9ac2feb173.

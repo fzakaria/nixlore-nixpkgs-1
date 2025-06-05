@@ -1,31 +1,27 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] binutilsNoLibc: fix cross
-Date: Thu, 05 Jun 2025 18:25:24 +0000
-Message-ID: <414299.patch.101bb13d4804@nixpkgs.nixlore.dev>
-In-Reply-To: <414299@nixpkgs.nixlore.dev>
-References: <414299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
+Date: Thu, 05 Jun 2025 18:26:19 +0000
+Message-ID: <414273.rc2129738541@nixpkgs.nixlore.dev>
+In-Reply-To: <414273.rc2129338623@nixpkgs.nixlore.dev>
+References: <414273@nixpkgs.nixlore.dev> <414273.rc2129338623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299/commits/101bb13d4804c81b1ec56ada646c437ecff16ff8
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2129738541
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  dependencies = [
+> +    networkx
+> +    decorator
+> +    snappy-manifolds
+> +    knot-floer-homology
+> +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f324b91b7ffa..b19d15bfca4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6981,7 +6981,7 @@ with pkgs;
-   });
-   binutilsNoLibc = wrapBintoolsWith {
-     bintools = binutils-unwrapped;
--    libc = targetPackages.preLibcHeaders;
-+    libc = targetPackages.preLibcHeaders or preLibcHeaders;
-   };
- 
-   libbfd = callPackage ../development/tools/misc/binutils/libbfd.nix { };
+Does this just require patching `pyproject.toml`?

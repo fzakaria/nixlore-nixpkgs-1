@@ -1,27 +1,29 @@
-From: "valodzka" <valodzka@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat: `Source locally installed gems is ignoring because it is missing extensions`
-Date: Wed, 04 Jun 2025 19:05:12 +0000
-Message-ID: <400243.c2941126635@nixpkgs.nixlore.dev>
-In-Reply-To: <400243@nixpkgs.nixlore.dev>
-References: <400243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/draupnir: init, nixosTests.draupnir: init
+Date: Thu, 05 Jun 2025 15:52:33 +0000
+Message-ID: <400194.rc2129174269@nixpkgs.nixlore.dev>
+In-Reply-To: <400194.patch.4b153aad5d36@nixpkgs.nixlore.dev>
+References: <400194@nixpkgs.nixlore.dev> <400194.patch.4b153aad5d36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400243#issuecomment-2941126635
-X-GitHub-Login: valodzka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400194#discussion_r2129174269
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For global workaround - install this overlay:
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +            readOnly = true;
+> +            default = "/var/lib/draupnir";
+> +            description = ''
+> +              The path Draupnir will store its state/data in.
+> +
+> +              ::: {.warning}
+> +              This option is read-only.
+> +              :::
 
-```
-final: prev: {
-  bundler = prev.bundler.overrideAttrs ({ postFixup ? "", ... }: {
-    postFixup = postFixup + ''
-      stubSpec=$(find $out -path '*bundler/stub_specification.rb')
-      substituteInPlace $stubSpec \
-        --replace-fail 'warn "Source #{source} is ignoring #{self} because it is missing extensions"' '# redacted because of https://github.com/NixOS/nixpkgs/issues/40024'
-    '';
-  });
-}
-```
+I added this warning, because unlike the option reference in the manual, https://search.nixos.org/options hides the fact that this is a read-only option.
+
+E.g. https://nixos.org/manual/nixos/unstable/options#opt-services.kanidm.serverSettings.db_path vs https://search.nixos.org/options?channel=unstable&show=services.kanidm.serverSettings.db_path

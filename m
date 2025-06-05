@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dep-logic: 0.5.0 -> 0.5.1
-Date: Wed, 04 Jun 2025 22:39:14 +0000
-Message-ID: <409181.merged.1749076754@nixpkgs.nixlore.dev>
-In-Reply-To: <409181@nixpkgs.nixlore.dev>
-References: <409181@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: microsoft/edit
+Date: Thu, 05 Jun 2025 00:18:57 +0000
+Message-ID: <409392.c2942150461@nixpkgs.nixlore.dev>
+In-Reply-To: <409392@nixpkgs.nixlore.dev>
+References: <409392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409181
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409392#issuecomment-2942150461
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07e055581b4d801709645c9fdc03733e6924fbd.
+I put in in the NUR (not synced yet but it will in a couple hours) as `nur.repos.dtomvan.microsoft-edit` (after the linked PR) that pulls in rustc nightly as binaries through fenix (optionally from `nix-community.cachix.org`) so you don't have to rebuild the world if you want to try it.

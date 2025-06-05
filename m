@@ -1,68 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.chromadb: fixes
-Date: Wed, 04 Jun 2025 22:26:37 +0000
-Message-ID: <412528.c2941769430@nixpkgs.nixlore.dev>
-In-Reply-To: <412528@nixpkgs.nixlore.dev>
-References: <412528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efficient-compression-tool: 0.9.1 -> 0.9.5
+Date: Thu, 05 Jun 2025 00:23:31 +0000
+Message-ID: <412472.merged.1749083011@nixpkgs.nixlore.dev>
+In-Reply-To: <412472@nixpkgs.nixlore.dev>
+References: <412472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412528#issuecomment-2941769430
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412472
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 412528`
-Commit: `63c6d5b4426d71972b1b0fb49781f1bb67f825b0`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 38 packages built:
-
-- nixpkgs-manual
-- open-webui
-- open-webui.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.chromadb_0
-- python312Packages.chromadb_0.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.chromadb_0
-- python313Packages.chromadb_0.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
-- seagoat
-- seagoat.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+Merged into master as f7cbcfd083517a88d11e38dab560a65235faca92.

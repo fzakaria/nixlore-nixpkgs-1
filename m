@@ -1,15 +1,26 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: FontAsset.cs and Liberation Sans Do Not Exist
-Date: Thu, 05 Jun 2025 07:53:58 +0000
-Message-ID: <412803.c2943134342@nixpkgs.nixlore.dev>
-In-Reply-To: <412803@nixpkgs.nixlore.dev>
-References: <412803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Migrate from nodePackages
+Date: Thu, 05 Jun 2025 09:49:43 +0000
+Message-ID: <412589.c2943504416@nixpkgs.nixlore.dev>
+In-Reply-To: <412589@nixpkgs.nixlore.dev>
+References: <412589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412803#issuecomment-2943134342
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412589#issuecomment-2943504416
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, using `steam-run` does seem to fix it for me, but only if I use the one installed on my system, and not if I use comma to run it (`, steam-run`)... though maybe that's expected. This does imply some kind of issue with the FHSEnv, perhaps some dependency.
+This PR broke the `esbenp.prettier-vscode` VSCode extension.
+
+Especially this snippet:
+
+```
+  postInstall = ''
+    cd "$out/$installPrefix"
+    jq '.contributes.configuration.properties."prettier.prettierPath".default = "${prettier}/lib/node_modules/prettier"' package.json | sponge package.json
+  '';
+```
+
+The path `${prettier}/lib/node_modules/prettier` does not exist any longer.

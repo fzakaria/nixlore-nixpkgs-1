@@ -1,98 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytcc: 2.6.1 -> 2.7.2
-Date: Thu, 05 Jun 2025 03:24:11 +0000
-Message-ID: <414124.patch.925f6afe25c5@nixpkgs.nixlore.dev>
-In-Reply-To: <414124@nixpkgs.nixlore.dev>
-References: <414124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yokadi: 1.2.0 -> 1.3.0
+Date: Thu, 05 Jun 2025 03:28:54 +0000
+Message-ID: <414125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414124/commits/925f6afe25c538d5d211f1ecf2f4daf7917a1c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414125
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/woefe/ytcc/compare/v2.6.1...v2.7.2
----
- pkgs/by-name/yt/ytcc/package.nix | 37 +++++++++++++++++++-------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/yt/ytcc/package.nix b/pkgs/by-name/yt/ytcc/package.nix
-index 4fb2f6db9399..9831cd461c77 100644
---- a/pkgs/by-name/yt/ytcc/package.nix
-+++ b/pkgs/by-name/yt/ytcc/package.nix
-@@ -4,38 +4,43 @@
-   fetchFromGitHub,
-   gettext,
-   installShellFiles,
-+  versionCheckHook,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytcc";
--  version = "2.6.1";
-+  version = "2.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "woefe";
-     repo = "ytcc";
--    rev = "v${version}";
--    hash = "sha256-pC2uoog+nev/Xa6UbXX4vX00VQQLHtZzbVkxrxO/Pg8=";
-+    tag = "v${version}";
-+    hash = "sha256-PNSkIp6CJvgirO3k2lB0nOVEC1+znhn3/OyRIJ1EANI=";
-   };
- 
--  nativeBuildInputs =
--    [
--      gettext
--      installShellFiles
--    ]
--    ++ (with python3Packages; [
--      setuptools
--    ]);
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  nativeBuildInputs = [
-+    gettext
-+    installShellFiles
-+  ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     yt-dlp
-     click
-     wcwidth
-+    defusedxml
-   ];
- 
--  nativeCheckInputs = with python3Packages; [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs =
-+    with python3Packages;
-+    [
-+      pytestCheckHook
-+    ]
-+    ++ [ versionCheckHook ];
-+
-+  versionCheckProgramArg = "--version";
- 
-   # Disable tests that touch network or shell out to commands
-   disabledTests = [
-@@ -49,6 +54,7 @@ python3Packages.buildPythonApplication rec {
-     "test_import_duplicate"
-     "test_update"
-     "test_download"
-+    "test_comma_list_error"
-   ];
- 
-   postInstall = ''
-@@ -63,6 +69,7 @@ python3Packages.buildPythonApplication rec {
-     description = "Command Line tool to keep track of your favourite YouTube channels without signing up for a Google account";
-     homepage = "https://github.com/woefe/ytcc";
-     license = lib.licenses.gpl3Plus;
-+    mainProgram = "ytcc";
-     maintainers = with lib.maintainers; [ marius851000 ];
-   };
- }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414125
+base-commit: f034044c2605cb6b6399251096f4eeb52e1bbee4

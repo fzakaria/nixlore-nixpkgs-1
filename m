@@ -1,29 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typescript: 5.8.2 -> 5.8.3
-Date: Thu, 05 Jun 2025 19:51:20 +0000
-Message-ID: <411350.rc2130096061@nixpkgs.nixlore.dev>
-In-Reply-To: <411350.rc2129288326@nixpkgs.nixlore.dev>
-References: <411350@nixpkgs.nixlore.dev> <411350.rc2129288326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] solarus{,-quest-editor}: update, modernize and adopt; solarus-launcher: init at 2.0.0
+Date: Thu, 05 Jun 2025 22:49:04 +0000
+Message-ID: <411457.c2946704535@nixpkgs.nixlore.dev>
+In-Reply-To: <411457@nixpkgs.nixlore.dev>
+References: <411457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411350#discussion_r2130096061
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411457#issuecomment-2946704535
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript/package.nix b/pkgs/by-name/ty/typescript/package.nix
-> @@ -1,40 +1,72 @@
-> [...]
-> +    hash = "sha256-cuddvrksLm65o0y1nXT6tcLubzKgMkqJQF9hZdWgg3Q=";
->    };
->  
-> -  patches = [
-> -    ./disable-dprint-dstBundler.patch
-> -  ];
-> +  postPatch = ''
-> +    ln -s '${./package-lock.json}' package-lock.json
+## `nixpkgs-review` result
 
-> I sent the reverting PR in #414309
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't think we should revert this unless future versions of typescript are going to work with upstream's lock file.
+Command: `nixpkgs-review pr 411457`
+Commit: `00447db15e4c869ca9cf63dc6d0ca97241e76b73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- solarus
+- solarus-launcher
+- solarus-quest-editor
+- solarus.dev
+- solarus.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- solarus
+- solarus-launcher
+- solarus-quest-editor
+- solarus.dev
+- solarus.lib
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-411457]$ results/solarus-launcher-x86_64-linux/bin/solarus-launcher
+results/solarus-launcher-x86_64-linux/bin/solarus-launcher: error while loading shared libraries: libQt6Svg.so.6: cannot open shared object file: No such file or directory
+
+[nix-shell:~/.cache/nixpkgs-review/pr-411457]$ results/solarus-quest-editor-x86_64-linux/bin/solarus-editor
+results/solarus-quest-editor-x86_64-linux/bin/solarus-editor: error while loading shared libraries: libQt6Svg.so.6: cannot open shared object file: No such file or directory
+```

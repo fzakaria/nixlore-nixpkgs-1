@@ -1,34 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] percona-server: 8.4.4-4 -> 8.4.5-5
-Date: Thu, 05 Jun 2025 21:18:19 +0000
-Message-ID: <414334.r2902410624@nixpkgs.nixlore.dev>
-In-Reply-To: <414334@nixpkgs.nixlore.dev>
-References: <414334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
+Date: Thu, 05 Jun 2025 21:18:45 +0000
+Message-ID: <414062.c2946309848@nixpkgs.nixlore.dev>
+In-Reply-To: <414062@nixpkgs.nixlore.dev>
+References: <414062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414334#pullrequestreview-2902410624
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#issuecomment-2946309848
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Uhh, 5.15.{1,2} doesn't build, should I revert again to 5.15.0 for the time being?:
 
-Quick test, seems good to me.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414334`
-Commit: `7e64c90cdfe9bab35f269d1e1b15f52af659d2f4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- percona-server (percona-server_8_4)
-- percona-server.static (percona-server_8_4.static)
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+```
+> /nix/store/v63bxfiacw082c7ijshf60alvvrpfxsq-binutils-2.44/bin/ld: cmake/external/qt/qt_static_plugins/kimageformats/CMakeFiles/external_qt_static_plugins_kimageformats_init.dir/./init.cpp.o: in function `_GLOBAL__sub_I_init.cpp':
+       > init.cpp:(.text.startup+0x19): undefined reference to `qt_static_plugin_QAVIFPlugin()'
+       > /nix/store/v63bxfiacw082c7ijshf60alvvrpfxsq-binutils-2.44/bin/ld: init.cpp:(.text.startup+0x44): undefined reference to `qt_static_plugin_HEIFPlugin()'
+       > /nix/store/v63bxfiacw082c7ijshf60alvvrpfxsq-binutils-2.44/bin/ld: init.cpp:(.text.startup+0x6f): undefined reference to `qt_static_plugin_QJpegXLPlugin()'
+       > collect2: error: ld returned 1 exit status
+```

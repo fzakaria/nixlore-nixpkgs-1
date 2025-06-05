@@ -1,19 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Thu, 05 Jun 2025 14:14:23 +0000
-Message-ID: <413872.c2944638081@nixpkgs.nixlore.dev>
-In-Reply-To: <413872@nixpkgs.nixlore.dev>
-References: <413872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tp_smapi: 0.43 -> 0.44-unstable-2025-05-26; remove update script
+Date: Thu, 05 Jun 2025 14:16:38 +0000
+Message-ID: <414031.rc2128972627@nixpkgs.nixlore.dev>
+In-Reply-To: <414031.patch.3e454d9affa7@nixpkgs.nixlore.dev>
+References: <414031@nixpkgs.nixlore.dev> <414031.patch.3e454d9affa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872#issuecomment-2944638081
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414031#discussion_r2128972627
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what do you suggest now? i dont have permission to squash the commits in this particular PR and the history is now polluted on master. Is it sufficient that we learned our lesson or do you have something concrete in mind to do?
+> diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
+> @@ -2,37 +2,20 @@
+> [...]
+>    kernel,
+> -  writeScript,
+> -  coreutils,
+> -  gnugrep,
+> -  jq,
+> -  curl,
+> -  common-updater-scripts,
+> -  runtimeShell,
 
-I don't think we have a policy for this situation so it might be worth opening an issue to discuss this.
-I think the best thing to do is to change the second commit message.
-Squashing the commits won't work here because then the "cherry-picked from" information would be lost.
+Should get removed in the update script commit not the version update

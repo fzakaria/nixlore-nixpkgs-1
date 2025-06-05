@@ -1,37 +1,27 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/man-db: build cache per package
-Date: Thu, 05 Jun 2025 17:50:27 +0000
-Message-ID: <414076.rc2129588651@nixpkgs.nixlore.dev>
-In-Reply-To: <414076.rc2129144425@nixpkgs.nixlore.dev>
-References: <414076@nixpkgs.nixlore.dev> <414076.rc2129144425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-05-24 -> 0-unstable-2025-06-03
+Date: Thu, 05 Jun 2025 17:55:20 +0000
+Message-ID: <414211.c2945496318@nixpkgs.nixlore.dev>
+In-Reply-To: <414211@nixpkgs.nixlore.dev>
+References: <414211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414076#discussion_r2129588651
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414211#issuecomment-2945496318
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
-> @@ -7,6 +7,67 @@
-> [...]
-> +        mkdir -p $out
-> +
-> +        for in in $packages; do
-> +          find "$in" -type f -name index.db -printf '%P\n' | while IFS="" read -r db; do
-> +            mkdir -p "$out/$(dirname $db)"
-> +            gdbm_dump "$in/$db" | gdbm_load --update --replace --no-meta - "$out/$db"
-> +          done
-> +        done
+## `nixpkgs-review` result
 
-Don't know if I would say this is really an improvement though, as the string produced by something like:
-```nix
-        + (lib.concatMapStringsSep "\n" (input: ''
-          find "${input}" -type f -name index.db -printf '%P\n' | while IFS="" read -r db; do
-            mkdir -p "$out/$(dirname $db)"
-            gdbm_dump "${input}/$db" | gdbm_load --update --replace --no-meta - "$out/$db"
-          done
-        '') packages)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Will be filled up with `gdbm_dump "${input}/$db" | gdbm_load ...` lines referencing empty man caches for packages without man pages that will never run.
+Command: `nixpkgs-review pr 414211`
+Commit: `11930b4e1eea595b9ff130cb573816e8c6399a5b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ladybird

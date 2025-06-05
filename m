@@ -1,48 +1,129 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
-Date: Thu, 05 Jun 2025 03:55:24 +0000
-Message-ID: <414128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yodl: 4.03.03 -> 4.05.00
+Date: Thu, 05 Jun 2025 03:55:25 +0000
+Message-ID: <414128.patch.b87b889cb37b@nixpkgs.nixlore.dev>
+In-Reply-To: <414128@nixpkgs.nixlore.dev>
+References: <414128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128/commits/b87b889cb37bc79f4c433a2572575b731a221c01
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/fbb-git/yodl/-/compare/4.03.03...4.05.00
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/yodl/package.nix | 70 +++++++++++++++++++++++---------
+ 1 file changed, 51 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414128
-base-commit: e863e0fe1e9e24fc58e17e7abac6ce0024e87e7b
+diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
+index cf967a7893b2..00c10f8f0ba0 100644
+--- a/pkgs/by-name/yo/yodl/package.nix
++++ b/pkgs/by-name/yo/yodl/package.nix
+@@ -5,55 +5,87 @@
+   perl,
+   icmake,
+   util-linux,
++  bash,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "yodl";
+-  version = "4.03.03";
+-
+-  nativeBuildInputs = [ icmake ];
+-
+-  buildInputs = [ perl ];
++  version = "4.05.00";
+ 
+   src = fetchFromGitLab {
+-    hash = "sha256-MeD/jjhwoiWTb/G8pHrnEEX22h+entPr9MhJ6WHO3DM=";
+-    rev = version;
+-    repo = "yodl";
+     owner = "fbb-git";
++    repo = "yodl";
++    tag = finalAttrs.version;
++    hash = "sha256-QnEjMHuZHj+iPlmiPsAcaNF8RRd/Ld59PA1neuzo1Go=";
+   };
+ 
+   setSourceRoot = ''
+     sourceRoot=$(echo */yodl)
+   '';
+ 
+-  preConfigure = ''
++  postPatch = ''
++    for header in media/media.h stack/stack.h message/message.h symbol/symbol.ih symbol/sysp.c hashitem/hashitem.h args/args.h ostream/ostream.h; do
++      sed -i '1i#include <stdbool.h>' "$header"
++    done
+     patchShebangs ./build
+     patchShebangs scripts/
+-    substituteInPlace INSTALL.im --replace /usr $out
+-    substituteInPlace macros/rawmacros/startdoc.pl --replace /usr/bin/perl ${perl}/bin/perl
+-    substituteInPlace scripts/yodl2whatever.in --replace getopt ${util-linux}/bin/getopt
++    substituteInPlace INSTALL.im \
++      --replace-fail "/usr" "$out"
++    substituteInPlace macros/rawmacros/startdoc.pl \
++      --replace-fail "/usr/bin/perl" "${lib.getExe perl}"
++    substituteInPlace scripts/yodl2whatever.in \
++      --replace-fail "getopt" "${lib.getExe' util-linux "getopt"}"
++    substituteInPlace icmake/stdcpp \
++      --replace-fail "printf << \"    \" << file << '\n';" 'printf("    " + file + "\n");'
+   '';
+ 
++  nativeBuildInputs = [
++    icmake
++    perl
++    bash
++  ];
++
+   # Set TERM because icmbuild calls tput.
+-  TERM = "xterm";
++  env.TERM = "xterm";
+ 
+   buildPhase = ''
++    runHook preBuild
++
++    CXXFLAGS+=' --std=c++20'
++    export CXXFLAGS
+     ./build programs
+     ./build macros
+     ./build man
++    ./build html
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     ./build install programs
+     ./build install macros
+     ./build install man
++    # dangling symlinks
++    rm $out/share/man/man1/yodl2xml.1
++    rm $out/share/man/man1/yodl2txt.1
++    rm $out/share/man/man1/yodl2man.1
++    rm $out/share/man/man1/yodl2latex.1
++    rm $out/share/man/man1/yodl2html.1
++    rm $out/share/man/man1/yodl2whatever.1
++    ./build install manual
++
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://gitlab.com/fbb-git/yodl/-/blob/${finalAttrs.src.tag}/yodl/changelog";
+     description = "Package that implements a pre-document language and tools to process it";
+     homepage = "https://fbb-git.gitlab.io/yodl/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ pSub ];
+-    platforms = platforms.linux;
++    mainProgram = "yodl";
++    license = lib.licenses.agpl3Only; # Upstream did not clarify the license used. https://gitlab.com/fbb-git/yodl/-/issues/4
++    maintainers = with lib.maintainers; [ pSub ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

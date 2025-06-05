@@ -1,37 +1,44 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xsimd: add a few new lines for readability
-Date: Thu, 05 Jun 2025 21:49:36 +0000
-Message-ID: <414349.patch.6c3e2e996366@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xsimd: no with lib; in meta
+Date: Thu, 05 Jun 2025 21:49:37 +0000
+Message-ID: <414349.patch.fc4e894af293@nixpkgs.nixlore.dev>
 In-Reply-To: <414349@nixpkgs.nixlore.dev>
 References: <414349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414349/commits/6c3e2e99636689e49f9f0ff0f279a3cd5604e4be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414349/commits/fc4e894af2930185114dd5f47455f24a479479a3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xs/xsimd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/xs/xsimd/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/xs/xsimd/package.nix b/pkgs/by-name/xs/xsimd/package.nix
-index b5df45942bab..e09480900e78 100644
+index e09480900e78..a464d3ca7ac6 100644
 --- a/pkgs/by-name/xs/xsimd/package.nix
 +++ b/pkgs/by-name/xs/xsimd/package.nix
-@@ -10,12 +10,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xsimd";
-   version = "13.0.0";
-+
-   src = fetchFromGitHub {
-     owner = "xtensor-stack";
-     repo = "xsimd";
-     tag = finalAttrs.version;
-     hash = "sha256-qElJYW5QDj3s59L3NgZj5zkhnUMzIP2mBa1sPks3/CE=";
+@@ -56,17 +56,17 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+   checkTarget = "xtest";
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/xtensor-stack/xsimd/blob/${finalAttrs.version}/Changelog.rst#${
+       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }";
+     description = "C++ wrappers for SIMD intrinsics";
+     homepage = "https://github.com/xtensor-stack/xsimd";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
+       tobim
+       doronbehar
+     ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
    };
-+
-   patches =
-     [
-       # Fix of https://github.com/xtensor-stack/xsimd/pull/1024 for
+ })

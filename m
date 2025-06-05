@@ -1,165 +1,21 @@
-From: "sengedev" <136069154+sengedev@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Create Typora repository for Chinese repo
-Date: Thu, 05 Jun 2025 09:32:01 +0000
-Message-ID: <414183.patch.3c51ac9ff30b@nixpkgs.nixlore.dev>
-In-Reply-To: <414183@nixpkgs.nixlore.dev>
-References: <414183@nixpkgs.nixlore.dev>
+Subject: wikiman: build actual sources
+Date: Thu, 05 Jun 2025 09:32:53 +0000
+Message-ID: <414184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414183/commits/3c51ac9ff30bc686c8dab65bd5182865c60271cb
-X-GitHub-Login: chickun-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414184
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typoracn/package.nix | 140 +++++++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
- create mode 100644 pkgs/by-name/ty/typoracn/package.nix
+The current wikiman implementation into nixpkgs is missing most of its sources by default. This is by design — on most mutable distributions, [upstream](https://github.com/filiparag/wikiman) advises to download and operate on a makefile directly to fetch the wikis yourself. Said makefile is intended to build and copy the documentation to `/usr/share/doc`. This would obviously not work on NixOS.
 
-diff --git a/pkgs/by-name/ty/typoracn/package.nix b/pkgs/by-name/ty/typoracn/package.nix
-new file mode 100644
-index 000000000000..e5d5829347b7
---- /dev/null
-+++ b/pkgs/by-name/ty/typoracn/package.nix
-@@ -0,0 +1,140 @@
-+{
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  lib,
-+  glib,
-+  nss,
-+  nspr,
-+  cups,
-+  dbus,
-+  libdrm,
-+  gtk3,
-+  pango,
-+  cairo,
-+  libxkbcommon,
-+  libgbm,
-+  expat,
-+  alsa-lib,
-+  buildFHSEnv,
-+  writeTextFile,
-+}:
-+
-+let
-+  pname = "typora";
-+  version = "1.10.8";
-+  src = fetchurl {
-+    url = "https://download.typoraio.cn/linux/typora_${version}_amd64.deb";
-+    hash = "sha256-7auxTtdVafvM2fIpQVvEey1Q6eLVG3mLdjdZXcqSE/Q=";
-+  };
-+
-+  typoraBase = stdenv.mkDerivation {
-+    inherit pname version src;
-+
-+    nativeBuildInputs = [ dpkg ];
-+
-+    dontConfigure = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/bin $out/share
-+      mv usr/share $out
-+      ln -s $out/share/typora/Typora $out/bin/Typora
-+
-+      runHook postInstall
-+    '';
-+  };
-+
-+  typoraFHS = buildFHSEnv {
-+    pname = "typora-fhs";
-+    inherit version;
-+    targetPkgs =
-+      pkgs:
-+      (with pkgs; [
-+        typoraBase
-+        udev
-+        alsa-lib
-+        glib
-+        nss
-+        nspr
-+        atk
-+        cups
-+        dbus
-+        gtk3
-+        libdrm
-+        pango
-+        cairo
-+        libgbm
-+        libGL
-+        expat
-+        libxkbcommon
-+      ])
-+      ++ (with pkgs.xorg; [
-+        libX11
-+        libXcursor
-+        libXrandr
-+        libXcomposite
-+        libXdamage
-+        libXext
-+        libXfixes
-+        libxcb
-+      ]);
-+    runScript = ''
-+      Typora "$@"
-+    '';
-+  };
-+
-+  launchScript = writeTextFile {
-+    name = "typora-launcher";
-+    executable = true;
-+    text = ''
-+      #!${stdenv.shell}
-+
-+      # Configuration directory setup
-+      XDG_CONFIG_HOME=''${XDG_CONFIG_HOME:-~/.config}
-+      TYPORA_CONFIG_DIR="$XDG_CONFIG_HOME/Typora"
-+      TYPORA_DICT_DIR="$TYPORA_CONFIG_DIR/typora-dictionaries"
-+
-+      # Create config directories with proper permissions
-+      mkdir -p "$TYPORA_DICT_DIR"
-+      chmod 755 "$TYPORA_CONFIG_DIR"
-+      chmod 755 "$TYPORA_DICT_DIR"
-+
-+      # Read user flags if they exist
-+      if [ -f "$XDG_CONFIG_HOME/typora-flags.conf" ]; then
-+        TYPORA_USER_FLAGS="$(sed 's/#.*//' "$XDG_CONFIG_HOME/typora-flags.conf" | tr '\n' ' ')"
-+      fi
-+
-+      exec ${typoraFHS}/bin/typora-fhs "$@" $TYPORA_USER_FLAGS
-+    '';
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ln -s ${launchScript} $out/bin/typora
-+    ln -s ${typoraBase}/share/ $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Markdown editor, a markdown reader, build by Chinese repository.";
-+    homepage = "https://typoraio.cn/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ npulidomateo ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "typora";
-+  };
-+}
+I see two ways of fixing that:
+
+1. Patching wikiman and its Makefile to operate on `/var` (dynamically updated documentation has a place in `/var`, in my opinion) and bundling a helper script that allows to fetch the docs manually via the official makefile;
+2. Making wikiman overridable with wikis to bake into it at build time. Let the user decide what wikis they need, and the next rebuild would fetch it for them. This would be more nix-friendly, but difficult to pull off as there is no way I know of to grab concrete snapshots of the docs wikiman uses
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414184

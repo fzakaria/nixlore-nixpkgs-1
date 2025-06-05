@@ -1,65 +1,15 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2025.424.0 -> 2025.605.3
-Date: Thu, 05 Jun 2025 08:42:43 +0000
-Message-ID: <414172.patch.b4b768e44e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <414172@nixpkgs.nixlore.dev>
-References: <414172@nixpkgs.nixlore.dev>
+Subject: Re: transmission: 3.00 fails to build on NixOS 25.05 when enabling services.transmission
+Date: Thu, 05 Jun 2025 08:42:45 +0000
+Message-ID: <414072.c2943276970@nixpkgs.nixlore.dev>
+In-Reply-To: <414072@nixpkgs.nixlore.dev>
+References: <414072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414172/commits/b4b768e44e9d7aa1024614ec0f3835469a48c4a0
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414072#issuecomment-2943276970
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 8 ++++----
- pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 18dd9bca29e3..b78a98c0bd35 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -651,8 +651,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2025.419.0",
--    "hash": "sha256-fsuEdzD4pzBID7I7DNAYs4JGrCkm/ALtZkEu5/QgKVQ="
-+    "version": "2025.604.1",
-+    "hash": "sha256-TnxNneBVR6YYuaUbU1sHewwVzy15qmCpudSopHol1tM="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -666,8 +666,8 @@
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2025.321.0",
--    "hash": "sha256-vjNwUVBSOrWEc8z8QXD+CPSZMj9BCKuKIQZXxqaXldc="
-+    "version": "2025.605.0",
-+    "hash": "sha256-t9uNvlimF81LNECTBnhLidSmN8cOXi3Sn0rqI3na3zQ="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index f24e49e6ca3e..49bff7b68c97 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2025.424.0";
-+  version = "2025.605.3";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = version;
--    hash = "sha256-+r7YeaNrUkoYoMzGqhqT+bqdO1UohvJRlAcAskF7vn4=";
-+    hash = "sha256-hzD2OX+bnJ4cvq09wXQ1rINZ3DI97BwSrZ/yxyjWKoM=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+you need to update your channels or flake

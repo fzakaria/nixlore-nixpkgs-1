@@ -1,19 +1,15 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Thu, 05 Jun 2025 20:11:16 +0000
-Message-ID: <412880.c2946018224@nixpkgs.nixlore.dev>
-In-Reply-To: <412880@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2025-04-02 -> 0-unstable-2025-05-29
+Date: Thu, 05 Jun 2025 22:17:33 +0000
+Message-ID: <412883.r2902667708@nixpkgs.nixlore.dev>
+In-Reply-To: <412883@nixpkgs.nixlore.dev>
+References: <412883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#issuecomment-2946018224
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412883#pullrequestreview-2902667708
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~A bit later~~ I'll try to figure out why `--version` gives an empty version. It's really useful to have `versionCheckHook` working: it 
-prevents Nix from using stale hashes from old versions, it helps ensure `nix-update-script` is functioning properly, and it act as a very basic test that the binary can run at all. It does, however, need `version` to be a substring of the output.
-
-EDIT:
-I won’t be able to get to this tonight.
+I think you with this can drop `inherit pcsx2 duckstation;` from passthru?

@@ -1,52 +1,86 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: =?utf-8?q?Luka_Bla=C5=A1kovi=C4=87?= <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-orc: 2.1.1 -> 2.1.2
-Date: Thu, 05 Jun 2025 05:53:04 +0000
-Message-ID: <414148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-orc: 2.1.1 -> 2.1.2
+Date: Thu, 05 Jun 2025 05:53:05 +0000
+Message-ID: <414148.patch.2decf39605da@nixpkgs.nixlore.dev>
+In-Reply-To: <414148@nixpkgs.nixlore.dev>
+References: <414148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414148/commits/2decf39605da9a93d37f5a1b8c9fe2b0164a3de5
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix for https://github.com/NixOS/nixpkgs/pull/412425
-
-Bump to 2.1.2, drop the patch and fix build by using older version of protobuf.
-
-see: https://github.com/apache/orc/releases/tag/v2.1.2
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/apache-orc/package.nix | 25 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414148
-base-commit: 3e58565f9d928ce0bf1b059d6f74f94dc2a92554
+diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
+index b64b6683c2b1..8dec8815ffba 100644
+--- a/pkgs/by-name/ap/apache-orc/package.nix
++++ b/pkgs/by-name/ap/apache-orc/package.nix
+@@ -7,7 +7,7 @@
+   cmake,
+   gtest,
+   lz4,
+-  protobuf,
++  protobuf_30,
+   snappy,
+   zlib,
+   zstd,
+@@ -15,31 +15,22 @@
+ 
+ let
+   orc-format = fetchurl {
+-    name = "orc-format-1.0.0.tar.gz";
+-    url = "https://www.apache.org/dyn/closer.lua/orc/orc-format-1.0.0/orc-format-1.0.0.tar.gz?action=download";
+-    hash = "sha256-c5+uX/lLH4ErQTB3KANhBFv5LlEO8Es0phDiOpRdjNU=";
++    name = "orc-format-1.1.0.tar.gz";
++    url = "https://www.apache.org/dyn/closer.lua/orc/orc-format-1.1.0/orc-format-1.1.0.tar.gz?action=download";
++    hash = "sha256-1KesdsVEKr9xGeLLhOcbZ34HWv9TUYqoZgVeLq0EUNc=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apache-orc";
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "orc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ib02mIUQaLEVwIBv5xdKDyX+FeI8vhh9+5hM7miKwHo=";
++    hash = "sha256-hNKzqNOagBJOWQRebkVHIuvqfpk9Mi30bu4z7dGbsxk=";
+   };
+ 
+-  patches = [
+-    # Patch that adds 2 missing imports in source files
+-    # To be removed this PR land: https://github.com/apache/orc/pull/2175
+-    (fetchpatch {
+-      url = "https://github.com/apache/orc/commit/fb20db2440226da6b92d38ce260e5b850d2f0092.patch";
+-      hash = "sha256-rHGECXJoBPgZ62yZciYdSMq4pGnVt75lxkHyO46IiyQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -47,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     gtest
+     lz4
+-    protobuf
++    protobuf_30
+     snappy
+     zlib
+     zstd
+@@ -64,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     GTEST_HOME = gtest.dev;
+     LZ4_ROOT = lz4;
+     ORC_FORMAT_URL = orc-format;
+-    PROTOBUF_HOME = protobuf;
++    PROTOBUF_HOME = protobuf_30;
+     SNAPPY_ROOT = snappy.dev;
+     ZLIB_ROOT = zlib.dev;
+     ZSTD_ROOT = zstd.dev;

@@ -1,46 +1,70 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] jenkins: 2.504.1 -> 2.504.2
-Date: Thu, 05 Jun 2025 23:14:04 +0000
-Message-ID: <414371@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/libeufin: update BASE_URL
+Date: Thu, 05 Jun 2025 23:14:05 +0000
+Message-ID: <414371.patch.19ed46dc3c9f@nixpkgs.nixlore.dev>
+In-Reply-To: <414371@nixpkgs.nixlore.dev>
+References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/19ed46dc3c9f7af43b6b3e8097ac4796c50239ad
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+which is now required to have a valid protocol.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e04f8bb993051a831a77ddbff1326cf26e610801)
 ---
+ nixos/modules/services/finance/libeufin/common.nix | 3 ++-
+ nixos/tests/taler/common/nodes.nix                 | 2 +-
+ nixos/tests/taler/common/scripts.nix               | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414371
-base-commit: 7d4fcb1622747ccd42eb01144b21e07f8bef7717
+diff --git a/nixos/modules/services/finance/libeufin/common.nix b/nixos/modules/services/finance/libeufin/common.nix
+index d5e72b8ad0c5..4e0a6bffe02f 100644
+--- a/nixos/modules/services/finance/libeufin/common.nix
++++ b/nixos/modules/services/finance/libeufin/common.nix
+@@ -35,6 +35,7 @@ libeufinComponent:
+           cfg.settings."libeufin-${libeufinComponent}db-postgres".CONFIG;
+ 
+       bankPort = cfg.settings."${if isNexus then "nexus-httpd" else "libeufin-bank"}".PORT;
++      bankHost = lib.elemAt (lib.splitString "/" cfg.settings.libeufin-bank.BASE_URL) 2;
+     in
+     lib.mkIf cfg.enable {
+       services.libeufin.settings = cfg.settings;
+@@ -82,7 +83,7 @@ libeufinComponent:
+                 args = lib.cli.toGNUCommandLineShell { } {
+                   c = configFile;
+                   inherit (account) username password name;
+-                  payto_uri = "payto://x-taler-bank/bank:${toString bankPort}/${account.username}?receiver-name=${account.name}";
++                  payto_uri = "payto://x-taler-bank/${bankHost}/${account.username}?receiver-name=${account.name}";
+                   exchange = lib.toLower account.username == "exchange";
+                 };
+               in
+diff --git a/nixos/tests/taler/common/nodes.nix b/nixos/tests/taler/common/nodes.nix
+index 3e8b81ed5179..fcfcb6d6648f 100644
+--- a/nixos/tests/taler/common/nodes.nix
++++ b/nixos/tests/taler/common/nodes.nix
+@@ -103,7 +103,7 @@ rec {
+                 # WIRE_TYPE = "iban";
+                 X_TALER_BANK_PAYTO_HOSTNAME = "bank:8082";
+                 # IBAN_PAYTO_BIC = "SANDBOXX";
+-                BASE_URL = "bank:8082";
++                BASE_URL = "http://bank:8082/";
+ 
+                 # Allow creating new accounts
+                 ALLOW_REGISTRATION = "yes";
+diff --git a/nixos/tests/taler/common/scripts.nix b/nixos/tests/taler/common/scripts.nix
+index 3860ae229070..98487c76ccf6 100644
+--- a/nixos/tests/taler/common/scripts.nix
++++ b/nixos/tests/taler/common/scripts.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   cfgNodes = pkgs.callPackage ./nodes.nix { inherit lib; };
+-  bankConfig = nodes.bank.config.environment.etc."libeufin/libeufin.conf".source;
++  bankConfig = nodes.bank.environment.etc."libeufin/libeufin.conf".source;
+ 
+   inherit (cfgNodes) CURRENCY FIAT_CURRENCY;
+ in

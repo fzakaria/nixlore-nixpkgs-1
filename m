@@ -1,38 +1,31 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jenkins: 2.504.1 -> 2.504.2
-Date: Thu, 05 Jun 2025 23:15:33 +0000
-Message-ID: <414372.patch.a71f755075dd@nixpkgs.nixlore.dev>
-In-Reply-To: <414372@nixpkgs.nixlore.dev>
-References: <414372@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] evillimiter: add missing input
+Date: Thu, 05 Jun 2025 23:15:34 +0000
+Message-ID: <414371.patch.7a10ae514aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <414371@nixpkgs.nixlore.dev>
+References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414372/commits/a71f755075ddfd713e3a616e4b5f0e35d2cfe940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/7a10ae514aa371eed9177b0dff330d369ea41bd4
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit a6f173ecc2021433b54d71ee002cd2a645a62cf4)
+(cherry picked from commit 4e466b224d874ae7b7c8fa006f7a11463b8f79cd)
 ---
- pkgs/by-name/je/jenkins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ev/evillimiter/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
-index 9a284e9e6881..09fbba262277 100644
---- a/pkgs/by-name/je/jenkins/package.nix
-+++ b/pkgs/by-name/je/jenkins/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jenkins";
--  version = "2.504.1";
-+  version = "2.504.2";
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
--    hash = "sha256-gQJtsYsMSq1rYs9AjkxC5Xl2YbQcUXs332BiOOibnfE=";
-+    hash = "sha256-5SNHwB3TkRbDZPt+ureNFWvOj2rdKEhP9XH+DQ+uq/Y=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/by-name/ev/evillimiter/package.nix b/pkgs/by-name/ev/evillimiter/package.nix
+index b5d79f882ce7..5909e8f74468 100644
+--- a/pkgs/by-name/ev/evillimiter/package.nix
++++ b/pkgs/by-name/ev/evillimiter/package.nix
+@@ -26,6 +26,7 @@ python3Packages.buildPythonApplication rec {
+     iptables
+     netaddr
+     netifaces
++    setuptools
+     scapy
+     terminaltables
+     tqdm

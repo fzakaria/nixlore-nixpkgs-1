@@ -1,27 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcCross: Remove!
-Date: Thu, 05 Jun 2025 20:10:42 +0000
-Message-ID: <414321.rc2130169655@nixpkgs.nixlore.dev>
-In-Reply-To: <414321.rc2130110796@nixpkgs.nixlore.dev>
-References: <414321@nixpkgs.nixlore.dev> <414321.rc2130110796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
+Date: Thu, 05 Jun 2025 20:10:54 +0000
+Message-ID: <414281.rc2130170300@nixpkgs.nixlore.dev>
+In-Reply-To: <414281.patch.7534a8ad2cc5@nixpkgs.nixlore.dev>
+References: <414281@nixpkgs.nixlore.dev> <414281.patch.7534a8ad2cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414321#discussion_r2130169655
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2130170300
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8183,73 +8183,88 @@ with pkgs;
+> diff --git a/pkgs/development/ocaml-modules/patricia-tree/default.nix b/pkgs/development/ocaml-modules/patricia-tree/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
->    libcCross =
->      if stdenv.targetPlatform == stdenv.buildPlatform then
->        null
->      else
-> -      libcCrossChooser stdenv.targetPlatform.libc;
-> +      libcChooser stdenv.targetPlatform targetPackages
-> +        # Someday this expression below will be used to define `libc =`,
-> +        # and we will get rid of these `*Cross*` attributes.
+> +    hash = "sha256-lpmU0KhsyIHxPBiw38ssA7XFEMsRvOT03MByoJG88Xs=";
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    mdx
+> +  ];
 
-I am trying that next :)
+```suggestion
+  nativeCheckInputs = [
+    mdx.bin
+  ];
+```

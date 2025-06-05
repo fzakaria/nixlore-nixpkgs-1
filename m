@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gi0baro" <gi0baro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cef-binary: 136.1.6 -> 137.0.17
-Date: Thu, 05 Jun 2025 20:20:07 +0000
-Message-ID: <414328.patch.b9e70ab8647d@nixpkgs.nixlore.dev>
-In-Reply-To: <414328@nixpkgs.nixlore.dev>
-References: <414328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
+Date: Thu, 05 Jun 2025 20:29:59 +0000
+Message-ID: <414234.c2946100792@nixpkgs.nixlore.dev>
+In-Reply-To: <414234@nixpkgs.nixlore.dev>
+References: <414234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414328/commits/b9e70ab8647d9a71fe5b0ec8c341b337a17755a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2946100792
+X-GitHub-Login: gi0baro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcef/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> I understand the performance concerns here, but also, "it works on x86-manylinux", as you can see, is clearly not enough.
 
-diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
-index f8ce4771f886..db3445a45604 100644
---- a/pkgs/development/libraries/libcef/default.nix
-+++ b/pkgs/development/libraries/libcef/default.nix
-@@ -92,14 +92,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcef";
--  version = "136.1.6";
--  gitRevision = "1ac1b14";
--  chromiumVersion = "136.0.7103.114";
-+  version = "137.0.17";
-+  gitRevision = "f354b0e";
-+  chromiumVersion = "137.0.7151.104";
-   buildType = "Release";
- 
-   srcHash = selectSystem {
--    aarch64-linux = "sha256-PC6vwjusN4GQJvwYEuBtXVkwhhdnEePcXR435pRnB6w=";
--    x86_64-linux = "sha256-Uq17X9psYzetSYQvXm62+9+XugCW3tGxnqGVsj6Hogs=";
-+    aarch64-linux = "sha256-C9P4+TpzjyMD5z2qLbzubbrIr66usFjRx7QqiAxI2D8=";
-+    x86_64-linux = "sha256-iDC3a/YN0NqjX/b2waKvUAZCaR0lkLmUPqBJphE037Q=";
-   };
- 
-   src = fetchurl {
+I can't ensure that on 3rd party builds. I was talking about the official wheels produced by the project.
+Also, why you need to recompile the whole thing? Is it because the the following dyn links are not avail on nix?
+
+```
+((.venv) ) root@98f8095abb14:/# ldd .venv/lib/python3.12/site-packages/granian/_granian.cpython-312-x86_64-linux-gnu.so
+        libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ffffed2e000)
+        librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007ffffed29000)
+        libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ffffed24000)
+        libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ffffec44000)
+        libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007ffffec3f000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ffffea5e000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007ffffffcb000)
+```

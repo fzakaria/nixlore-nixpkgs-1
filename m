@@ -1,15 +1,17 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sqruff:_0.20.2_=E2=86=92_0.25.28?=
-Date: Wed, 04 Jun 2025 03:02:01 +0000
-Message-ID: <387266.c2938198526@nixpkgs.nixlore.dev>
-In-Reply-To: <387266@nixpkgs.nixlore.dev>
-References: <387266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
+Date: Thu, 05 Jun 2025 17:07:18 +0000
+Message-ID: <387363.c2945312571@nixpkgs.nixlore.dev>
+In-Reply-To: <387363@nixpkgs.nixlore.dev>
+References: <387363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387266#issuecomment-2938198526
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-2945312571
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstreaming progress is slow because the upstream codebase... uhhh, doesn't follow best practices. I'm trying to clean up the tests now, and if upstream are receptive I'll see about upstreaming these changes 😅
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5544

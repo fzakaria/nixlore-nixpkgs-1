@@ -1,10 +1,10 @@
 From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Python3Packages.pyside6-fluent-widgets
-Date: Thu, 05 Jun 2025 18:48:23 +0000
-Message-ID: <414304@nixpkgs.nixlore.dev>
+Subject: Package Request: Python3Packages.pysidesix-frameless-window
+Date: Thu, 05 Jun 2025 18:48:30 +0000
+Message-ID: <414305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414305
 X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the proposed module
 
- A fluent design widgets library based on PySide6 
+ A cross-platform frameless window based on PySide6 
 
 
 
@@ -24,8 +24,8 @@ I need it for packaging. >> https://github.com/NixOS/nixpkgs/pull/413855
 
 ### Additional context
 
-https://pypi.org/project/PySide6-Fluent-Widgets/
-https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6
+https://pypi.org/project/PySideSix-Frameless-Window/
+https://github.com/zhiyiYo/PyQt-Frameless-Window/tree/PySide6
 
 ### Notify maintainers
 
@@ -50,4 +50,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414304
+GitHub: https://github.com/NixOS/nixpkgs/issues/414305

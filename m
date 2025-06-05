@@ -1,81 +1,39 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: backport an upstream patch for handling of attachments' filenames
-Date: Thu, 05 Jun 2025 09:40:43 +0000
-Message-ID: <414181.c2943475976@nixpkgs.nixlore.dev>
-In-Reply-To: <414181@nixpkgs.nixlore.dev>
-References: <414181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.10 -> 0.7.11
+Date: Thu, 05 Jun 2025 09:42:08 +0000
+Message-ID: <414159.c2943480438@nixpkgs.nixlore.dev>
+In-Reply-To: <414159@nixpkgs.nixlore.dev>
+References: <414159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414181#issuecomment-2943475976
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414159#issuecomment-2943480438
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 414181`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/15463654455
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-414181-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/4mh9sy08616gymppb1nf2i63q6nlbdwc-aerc-0.20.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-414181-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9cg2fvl99n8054ad8bl50sf07c8cfl8l-aerc-0.20.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-414181-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/lwly0hhs86r40w2bi6xf9p24a46wj3vz-aerc-0.20.1
-```
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aerc
+Command: `nixpkgs-review pr 414159 --skip-package-regex home-assistant.*`
+Commit: `6a42e78cc3be97f53ee4307c3c79bfaca4c02ece`
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 13 packages built:
 
-- aerc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aerc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- aerc
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- uv

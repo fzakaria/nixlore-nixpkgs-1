@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.11.12 -> 0.11.13
-Date: Thu, 05 Jun 2025 23:50:35 +0000
-Message-ID: <414356.c2947020154@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 23:56:19 +0000
+Message-ID: <414356.c2947049829@nixpkgs.nixlore.dev>
 In-Reply-To: <414356@nixpkgs.nixlore.dev>
 References: <414356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414356#issuecomment-2947020154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414356#issuecomment-2947049829
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -139,11 +139,10 @@ ERROR tests/test_sse_real_transport.py::test_sse_tool_call[asyncio] - RuntimeErr
 ERROR tests/test_sse_real_transport.py::test_raw_sse_connection[trio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_sse_basic_connection[trio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_sse_tool_call[trio] - RuntimeError: Server failed to start after 20 attempts
-================== 75 passed, 2 warnings, 6 errors in 28.13s ===================</pre>
+================== 75 passed, 2 warnings, 6 errors in 29.53s ===================</pre>
 
 python313Packages.fastapi-mcp
-<pre>=============================== warnings summary ===============================
-../../../../nix/store/4j9iv86xx8mfmzwyvc1mrxb9giijm5y7-python3.13-pydantic-2.11.1/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:2331
+<pre>../../../../nix/store/4j9iv86xx8mfmzwyvc1mrxb9giijm5y7-python3.13-pydantic-2.11.1/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:2331
   /nix/store/4j9iv86xx8mfmzwyvc1mrxb9giijm5y7-python3.13-pydantic-2.11.1/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:2331: PydanticDeprecatedSince211: The `__get_pydantic_core_schema__` method of the `BaseModel` class is deprecated. If you are calling `super().__get_pydantic_core_schema__` when overriding the method on a Pydantic model, consider using `handler(source)` instead. However, note that overriding this method on models can lead to unexpected side effects. Deprecated in Pydantic V2.11 to be removed in V3.0.
     schema = annotation_get_schema(source, get_inner_schema)
 
@@ -157,8 +156,9 @@ tests/test_types_validation.py::TestOAuthMetadata::test_model_dump_excludes_none
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 ERROR tests/test_sse_real_transport.py::test_raw_sse_connection[asyncio] - RuntimeError: Server failed to start after 20 attempts
+ERROR tests/test_sse_real_transport.py::test_sse_basic_connection[asyncio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_sse_tool_call[asyncio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_raw_sse_connection[trio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_sse_basic_connection[trio] - RuntimeError: Server failed to start after 20 attempts
 ERROR tests/test_sse_real_transport.py::test_sse_tool_call[trio] - RuntimeError: Server failed to start after 20 attempts
-================== 76 passed, 2 warnings, 5 errors in 29.77s ===================</pre>
+================== 75 passed, 2 warnings, 6 errors in 29.23s ===================</pre>

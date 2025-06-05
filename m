@@ -1,62 +1,34 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] taler-{exchange,merchant}: add passthru.tests
-Date: Thu, 05 Jun 2025 23:14:16 +0000
-Message-ID: <414371.patch.533a9f7b565b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] doc/rl-2505: add GNU Taler entry
+Date: Thu, 05 Jun 2025 23:14:17 +0000
+Message-ID: <414371.patch.23b73f36c686@nixpkgs.nixlore.dev>
 In-Reply-To: <414371@nixpkgs.nixlore.dev>
 References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/533a9f7b565ba647921372d43b8546ca0899d4f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/23b73f36c6868277768b198a0ccf1efa0f871ed8
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c87f40c6795e29fbf85f0c916bb60615e811e7e)
+(cherry picked from commit db0b526f9698cb7db9852b73d949bb63f22c8edd)
 ---
- pkgs/by-name/ta/taler-exchange/package.nix | 3 +++
- pkgs/by-name/ta/taler-merchant/package.nix | 3 +++
- 2 files changed, 6 insertions(+)
+ doc/release-notes/rl-2505.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
-index dc4bc7fac66c..185af90a718b 100644
---- a/pkgs/by-name/ta/taler-exchange/package.nix
-+++ b/pkgs/by-name/ta/taler-exchange/package.nix
-@@ -19,6 +19,7 @@
-   gettext,
-   texinfo,
-   libtool,
-+  nixosTests,
- }:
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 8a395089426d..73bfea0370de 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -28,6 +28,10 @@
+   - Applications linked against different Mesa versions than installed on the system should now work correctly going forward (however, applications against older Mesa, e.g. from Nixpkgs releases before 25.05, remain broken)
+   - Packages that used to depend on Mesa for libgbm or libdri should use `libgbm` or `dri-pkgconfig-stub` as inputs, respectively
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -109,6 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkTarget = "check";
- 
-+  passthru.tests = nixosTests.taler.basic;
++- GNU Taler has been updated to version 1.0.
++  This marks a significant milestone as the GNU Taler payment system is now available in Swiss Francs for individuals and businesses in Switzerland.
++  For more details, see the [upstream release notes](https://www.taler.net/en/news/2025-01.html).
 +
-   meta = {
-     description = "Exchange component for the GNU Taler electronic payment system";
-     longDescription = ''
-diff --git a/pkgs/by-name/ta/taler-merchant/package.nix b/pkgs/by-name/ta/taler-merchant/package.nix
-index d6b620dbaf18..90bfac3411bb 100644
---- a/pkgs/by-name/ta/taler-merchant/package.nix
-+++ b/pkgs/by-name/ta/taler-merchant/package.nix
-@@ -14,6 +14,7 @@
-   libgcrypt,
-   texinfo,
-   curl,
-+  nixosTests,
- }:
+ - OpenSSH has been updated from 9.9p2 to 10.0p2, dropping support for DSA keys and adding a new `ssh-auth` binary to handle user authentication in a different address space from unauthenticated sessions. See the [full changelog](https://www.openwall.com/lists/oss-security/2025/04/09/1) for more details.
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -98,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkTarget = "check";
- 
-+  passthru.tests = nixosTests.taler.basic;
-+
-   meta = {
-     description = "Merchant component for the GNU Taler electronic payment system";
-     longDescription = ''
+ - Emacs has been updated to 30.1.

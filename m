@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.17.0 -> 2.17.1
-Date: Thu, 05 Jun 2025 22:07:13 +0000
-Message-ID: <413933.c2946504152@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 22:07:15 +0000
+Message-ID: <413933.c2946504384@nixpkgs.nixlore.dev>
 In-Reply-To: <413933@nixpkgs.nixlore.dev>
 References: <413933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413933#issuecomment-2946504152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413933#issuecomment-2946504384
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.35.1 -> 0.36.1
-Date: Thu, 05 Jun 2025 15:28:21 +0000
-Message-ID: <414264.patch.eaf1de36c14a@nixpkgs.nixlore.dev>
-In-Reply-To: <414264@nixpkgs.nixlore.dev>
-References: <414264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.2.2 -> 7.3
+Date: Thu, 05 Jun 2025 15:30:57 +0000
+Message-ID: <414175.rc2129132861@nixpkgs.nixlore.dev>
+In-Reply-To: <414175.rc2129115115@nixpkgs.nixlore.dev>
+References: <414175@nixpkgs.nixlore.dev> <414175.rc2129115115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414264/commits/eaf1de36c14abb9edabb3053ae64ccfe49e825b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414175#discussion_r2129132861
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-azuretools.vscode-bicep/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+> @@ -31,7 +31,7 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = {
+> -    changelog = "https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-${version}.rst";
+> +    changelog = "https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-${src.tag}.rst";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-index 2b8a3b4a72fa..fe4664ade4b1 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-azuretools";
-     name = "vscode-bicep";
--    version = "0.35.1";
--    hash = "sha256-Ggp3Z3pxPMEDxgzjPYNr830wx+upkBP4YAbKiOivbYs=";
-+    version = "0.36.1";
-+    hash = "sha256-yrSIHTGHZ1m6fLGrtVlT4UHyWpKuzGKdywBDsMepd4g=";
-   };
- 
-   buildInputs = [
+@ryantm: Are you the right person to ping for @r-ryantm's mistakes? :smile:

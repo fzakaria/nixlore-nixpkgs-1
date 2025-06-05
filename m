@@ -1,77 +1,78 @@
 From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.low-index: init at 1.2.1
-Date: Thu, 05 Jun 2025 16:12:47 +0000
-Message-ID: <414273.patch.c7c30f47c201@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.plink: init at 2.4.6
+Date: Thu, 05 Jun 2025 16:12:48 +0000
+Message-ID: <414273.patch.f98c76b988a1@nixpkgs.nixlore.dev>
 In-Reply-To: <414273@nixpkgs.nixlore.dev>
 References: <414273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273/commits/c7c30f47c201e10f509e0778d1237d8a5071ed83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273/commits/f98c76b988a185a8a0683a31d5ea86376a225f11
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/low-index/default.nix      | 38 +++++++++++++++++++
+ .../python-modules/plink/default.nix          | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/low-index/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plink/default.nix
 
-diff --git a/pkgs/development/python-modules/low-index/default.nix b/pkgs/development/python-modules/low-index/default.nix
+diff --git a/pkgs/development/python-modules/plink/default.nix b/pkgs/development/python-modules/plink/default.nix
 new file mode 100644
-index 000000000000..7d21f3602b02
+index 000000000000..062d438058a4
 --- /dev/null
-+++ b/pkgs/development/python-modules/low-index/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/plink/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
-+  python,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  sphinx,
++  tkinter,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "low-index";
-+  version = "1.2.1";
++  pname = "plink";
++  version = "2.4.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "3-manifolds";
-+    repo = "low_index";
-+    tag = "v${version}_as_released";
-+    hash = "sha256-T8hzC9ulikQ1pUdbXgjuKAX5oMJEycPvXWv74rCkQGY=";
++    repo = "plink";
++    tag = "${version}_as_released";
++    hash = "sha256-+WUyQvQY9Fx47GikzJ4gcCpSIjvk5756FP0bDdF6Ack=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    sphinx
++  ];
 +
-+  pythonImportsCheck = [ "low_index" ];
++  dependencies = [ tkinter ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m low_index.test
-+    runHook postCheck
-+  '';
++  pythonImportsCheck = [ "plink" ];
 +
 +  meta = {
-+    description = "Enumerates low index subgroups of a finitely presented group";
-+    changelog = "https://github.com/3-manifolds/low_index/releases/tag/${src.tag}";
-+    homepage = "https://github.com/3-manifolds/low_index";
++    description = "Full featured Tk-based knot and link editor";
++    mainProgram = "plink";
++    homepage = "https://3-manifolds.github.io/PLink";
++    changelog = "https://github.com/3-manifolds/PLink/releases/tag/${src.tag}";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ noiioiu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0864b3030c3a..e2a09f9b2ef9 100644
+index e2a09f9b2ef9..ec0e0cba8bd0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8463,6 +8463,8 @@ self: super: with self; {
+@@ -11441,6 +11441,8 @@ self: super: with self; {
  
-   lottie = callPackage ../development/python-modules/lottie { };
+   plfit = toPythonModule (pkgs.plfit.override { inherit (self) python; });
  
-+  low-index = callPackage ../development/python-modules/low-index { };
++  plink = callPackage ../development/python-modules/plink { };
 +
-   lox = callPackage ../development/python-modules/lox { };
+   plone-testing = callPackage ../development/python-modules/plone-testing { };
  
-   lpc-checksum = callPackage ../development/python-modules/lpc-checksum { };
+   ploomber-core = callPackage ../development/python-modules/ploomber-core { };

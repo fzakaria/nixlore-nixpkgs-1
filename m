@@ -1,10 +1,12 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgadmin: 9.3 -> 9.4
-Date: Thu, 05 Jun 2025 04:37:45 +0000
-Message-ID: <414137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgadmin: 9.3 -> 9.4
+Date: Thu, 05 Jun 2025 04:37:46 +0000
+Message-ID: <414137.patch.59a08084f2a8@nixpkgs.nixlore.dev>
+In-Reply-To: <414137@nixpkgs.nixlore.dev>
+References: <414137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414137/commits/59a08084f2a8e46ab024ce4d1cf9e26f2ca534f8
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 also fix update.sh
 
-https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_9_4.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/tools/admin/pgadmin/default.nix | 7 +++----
+ pkgs/tools/admin/pgadmin/update.sh   | 1 +
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414137
-base-commit: 63dd26ed0d3666186c249121cf92d33002afeebf
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+index ab78cdeee48c..1bd7de472492 100644
+--- a/pkgs/tools/admin/pgadmin/default.nix
++++ b/pkgs/tools/admin/pgadmin/default.nix
+@@ -22,14 +22,14 @@
+ 
+ let
+   pname = "pgadmin";
+-  version = "9.3";
+-  yarnHash = "sha256-T6RKWuAAoJgbzJKef4ioOoUDtoGM9s9BFqxFdy5EtyQ=";
++  version = "9.4";
++  yarnHash = "sha256-AlAyHtadjmKZb0rHNIlaPtEcGFQ15Fc6rExMsNFGwDc=";
+ 
+   src = fetchFromGitHub {
+     owner = "pgadmin-org";
+     repo = "pgadmin4";
+     rev = "REL-${lib.versions.major version}_${lib.versions.minor version}";
+-    hash = "sha256-4uupF1dw6OE/briAI5PWiQ7h6RPx1sUqf8PB8cJsNSU=";
++    hash = "sha256-oslp9g63mYeP9CmpCzF80nlyqF1ftGbMRIsp6goJOx4=";
+   };
+ 
+   mozjpeg-bin = fetchFromGitHub {
+@@ -247,7 +247,6 @@ pythonPackages.buildPythonApplication rec {
+     azure-identity
+     sphinxcontrib-youtube
+     dnspython
+-    speaklater3
+     google-auth-oauthlib
+     google-api-python-client
+     keyring
+diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
+index 0205b654e437..ef09e7250f75 100755
+--- a/pkgs/tools/admin/pgadmin/update.sh
++++ b/pkgs/tools/admin/pgadmin/update.sh
+@@ -41,6 +41,7 @@ pushd $TMPDIR
+ wget -c $url
+ tar -xzf "pgadmin4-$newest_version.tar.gz"
+ cd "pgadmin4-$newest_version/web"
++patch -u yarn.lock ${scriptDir}/mozjpeg.patch
+ 
+ printf "Will now generate the hash. This will download the packages to the nix store and also take some time\n"
+ yarn-berry-fetcher missing-hashes yarn.lock

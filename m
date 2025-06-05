@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Move optional gems to Gemfile.local
-Date: Thu, 05 Jun 2025 17:38:47 +0000
-Message-ID: <412665.c2945425621@nixpkgs.nixlore.dev>
-In-Reply-To: <412665@nixpkgs.nixlore.dev>
-References: <412665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Update_request:_proxmox-backup-client_3.3.2?= =?utf-8?q?_=E2=86=92_3.4.0?=
+Date: Thu, 05 Jun 2025 17:40:40 +0000
+Message-ID: <412778.closed.1749145240@nixpkgs.nixlore.dev>
+In-Reply-To: <412778@nixpkgs.nixlore.dev>
+References: <412778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412665#issuecomment-2945425621
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412778
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything left for merging?
+Closed.

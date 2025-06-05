@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
-Date: Thu, 05 Jun 2025 18:10:23 +0000
-Message-ID: <414128.rc2129669347@nixpkgs.nixlore.dev>
-In-Reply-To: <414128.rc2128031115@nixpkgs.nixlore.dev>
-References: <414128@nixpkgs.nixlore.dev> <414128.rc2128031115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.13.9 -> 0.13.10
+Date: Thu, 05 Jun 2025 18:10:29 +0000
+Message-ID: <414294.merged.1749147029@nixpkgs.nixlore.dev>
+In-Reply-To: <414294@nixpkgs.nixlore.dev>
+References: <414294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128#discussion_r2129669347
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414294
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
-> @@ -5,55 +5,77 @@
-> [...]
-> +    changelog = "https://gitlab.com/fbb-git/yodl/-/blob/${finalAttrs.src.tag}/yodl/changelog";
->      description = "Package that implements a pre-document language and tools to process it";
->      homepage = "https://fbb-git.gitlab.io/yodl/";
-> -    license = licenses.gpl3;
-> -    maintainers = with maintainers; [ pSub ];
-> -    platforms = platforms.linux;
-> +    mainProgram = "yodl";
-> +    license = lib.licenses.agpl3Plus;
-
-Sure, also link to that issue in a comment.
+Merged into master as 489336866ce0e05d0ca458ace60d7161ba012a5b.

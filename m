@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.9 -> 2.0.12
-Date: Wed, 04 Jun 2025 23:48:29 +0000
-Message-ID: <409742.c2942006844@nixpkgs.nixlore.dev>
-In-Reply-To: <409742@nixpkgs.nixlore.dev>
-References: <409742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stockfish: 17 -> 17.1 by adding updateScript
+Date: Thu, 05 Jun 2025 02:53:41 +0000
+Message-ID: <409849.r2898718754@nixpkgs.nixlore.dev>
+In-Reply-To: <409849@nixpkgs.nixlore.dev>
+References: <409849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409742#issuecomment-2942006844
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409849#pullrequestreview-2898718754
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have had a quick look, but I don't know yet how to fix the test. I'm not sure when I will.
+Approved.
+
+might as well remove with lib; use finalAttrs etc. but LGTM without those.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

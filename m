@@ -1,41 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [25.05] openscad-unstable: 2025-02-07 -> 2025-06-04
-Date: Thu, 05 Jun 2025 07:14:25 +0000
-Message-ID: <414157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openscad-unstable: 2025-02-07 -> 2025-05-17
+Date: Thu, 05 Jun 2025 07:14:26 +0000
+Message-ID: <414157.patch.19c06fb105b8@nixpkgs.nixlore.dev>
+In-Reply-To: <414157@nixpkgs.nixlore.dev>
+References: <414157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414157/commits/19c06fb105b8f83119cf7c837143e12bf8ff9158
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last commit will fail the cherry-pick check (due to #413621)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d14319bdd95a69083286d578101a7648cb0e8531)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/414157
-base-commit: 4792576cb003c994bd7cc1edada3129def20b27d
+ pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index 2e357632851a..973770cab6ef 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -46,12 +46,12 @@
+ # clang consume much less RAM than GCC
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  version = "2025-02-07";
++  version = "2025-05-17";
+   src = fetchFromGitHub {
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "1308a7d476facb466bf9fae1e77666c35c8e3c8f";
+-    hash = "sha256-+0cQ5mgRzOPfP6nl/rfC/hnw3V7yvGJCyLU8hOmlGOc=";
++    rev = "c76900f9a62fcb98c503dcc5ccce380db8ac564b";
++    hash = "sha256-R2/8T5+BugVTRIUVLaz6SxKQ1YrtyAGbiE4K1Fuc6bg=";
+     # Unfortunately, we can't selectively fetch submodules. It would be good
+     # to see that we don't accidentally depend on it.
+     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD

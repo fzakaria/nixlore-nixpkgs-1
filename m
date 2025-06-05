@@ -1,17 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: Add hook for rewriting/filtering URLs
-Date: Thu, 05 Jun 2025 12:06:28 +0000
-Message-ID: <410186.c2943932295@nixpkgs.nixlore.dev>
-In-Reply-To: <410186@nixpkgs.nixlore.dev>
-References: <410186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.7.2 -> 3.9.1
+Date: Thu, 05 Jun 2025 17:27:17 +0000
+Message-ID: <410305.rc2129472243@nixpkgs.nixlore.dev>
+In-Reply-To: <410305.patch.9435c037d339@nixpkgs.nixlore.dev>
+References: <410305@nixpkgs.nixlore.dev> <410305.patch.9435c037d339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410186#issuecomment-2943932295
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410305#discussion_r2129472243
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The hammers I'm thinking of equate to an overlay replacing fetchurl.
+> diff --git a/pkgs/development/python-modules/snowflake-core/default.nix b/pkgs/development/python-modules/snowflake-core/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  nativeCheckInputs = [ ]; # TODO
+> +
+> +  disabledTestPaths = [ ]; # TODO
+> +
+> +  disabledTests = [ ]; # TODO
+> +
+> +  pythonImportsCheck = [
+> +    "snowflake.core" # TODO
 
-I'd like to note that that wouldn't work for `fetchurlBoot`, while this change transparently works for both `fetchurl` and `fetchurlBoot`.
+please address all your todos

@@ -1,19 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zasm: 4.4.7 -> 4.4.17
-Date: Thu, 05 Jun 2025 08:37:41 +0000
-Message-ID: <414109.r2899377401@nixpkgs.nixlore.dev>
-In-Reply-To: <414109@nixpkgs.nixlore.dev>
-References: <414109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: 3.2.14 -> 3.2.16
+Date: Thu, 05 Jun 2025 08:38:28 +0000
+Message-ID: <414169.c2943264270@nixpkgs.nixlore.dev>
+In-Reply-To: <414169@nixpkgs.nixlore.dev>
+References: <414169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414109#pullrequestreview-2899377401
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414169#issuecomment-2943264270
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
+Because of android changes i wanted to build `pkgsCross.aarch64-android.sdl3`, but that is broken very deep down at elfutils and compiler-rt, so i won't bother.

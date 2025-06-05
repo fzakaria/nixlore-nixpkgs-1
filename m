@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosMinimal: init - nixos with minimal modules
-Date: Wed, 04 Jun 2025 12:59:52 +0000
-Message-ID: <401751.c2939950774@nixpkgs.nixlore.dev>
-In-Reply-To: <401751@nixpkgs.nixlore.dev>
-References: <401751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvr-scan: init at 1.8.2
+Date: Thu, 05 Jun 2025 17:29:12 +0000
+Message-ID: <401564.c2945390899@nixpkgs.nixlore.dev>
+In-Reply-To: <401564@nixpkgs.nixlore.dev>
+References: <401564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401751#issuecomment-2939950774
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564#issuecomment-2945390899
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- opened #413892 to make a start on necessary CI tooling
+Hey! Anyone has some time to review the PR? Thanks ^^

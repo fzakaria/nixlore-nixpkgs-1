@@ -1,27 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telegram-desktop: 5.14.3 -> 5.15.2
-Date: Thu, 05 Jun 2025 23:30:06 +0000
-Message-ID: <414062.rc2130913130@nixpkgs.nixlore.dev>
-In-Reply-To: <414062.patch.2d4fc12f1e89@nixpkgs.nixlore.dev>
-References: <414062@nixpkgs.nixlore.dev> <414062.patch.2d4fc12f1e89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport release-25.05] jenkins: 2.504.1 -> 2.504.2
+Date: Thu, 05 Jun 2025 23:32:59 +0000
+Message-ID: <414372.rc2130922293@nixpkgs.nixlore.dev>
+In-Reply-To: <414372.rc2130902034@nixpkgs.nixlore.dev>
+References: <414372@nixpkgs.nixlore.dev> <414372.rc2130902034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414062#discussion_r2130913130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414372#discussion_r2130922293
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-> @@ -98,6 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        (tdlib.override { tde2eOnly = true; })
-> +      # even though the last 3 dependencies are already in `kimageformats`,
-> +      # because of a logic error in the cmake files, in td 5.15.{1,2} it
-> +      # doesn't link when you don't add them explicitly
-> +      kimageformats
-> +      libavif
-> +      libheif
-> +      libjxl
+> diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+> @@ -16,13 +16,13 @@
+>    curl,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "jenkins";
+> -  version = "2.504.1";
+> +  version = "2.504.2";
 
-Any upstream issue on this?
+I mean to ask whether this value is unused since `finalAttrs.version` is used throughout the rest of the derivation.

@@ -1,15 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmox-backup-client: 3.3.2 -> 3.4.2
-Date: Thu, 05 Jun 2025 17:40:39 +0000
-Message-ID: <414192.merged.1749145239@nixpkgs.nixlore.dev>
-In-Reply-To: <414192@nixpkgs.nixlore.dev>
-References: <414192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/man-db: build cache per package
+Date: Thu, 05 Jun 2025 17:41:59 +0000
+Message-ID: <414076.rc2129543000@nixpkgs.nixlore.dev>
+In-Reply-To: <414076.rc2129144425@nixpkgs.nixlore.dev>
+References: <414076@nixpkgs.nixlore.dev> <414076.rc2129144425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414192
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414076#discussion_r2129543000
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07edb95aa376e116e1f8ccca9521c8cb64a95c5c.
+> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+> @@ -7,6 +7,67 @@
+> [...]
+> +        mkdir -p $out
+> +
+> +        for in in $packages; do
+> +          find "$in" -type f -name index.db -printf '%P\n' | while IFS="" read -r db; do
+> +            mkdir -p "$out/$(dirname $db)"
+> +            gdbm_dump "$in/$db" | gdbm_load --update --replace --no-meta - "$out/$db"
+> +          done
+> +        done
+
+I did try that yesterday to avoid the nested loop but was hit by nix complaining about `expecting expression`, which now that I'm looking at it again was due to me trying to use `in` as an identifier.

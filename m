@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] tests.cuda.db: init
-Date: Thu, 05 Jun 2025 17:47:42 +0000
-Message-ID: <406740.rc2129575123@nixpkgs.nixlore.dev>
-In-Reply-To: <406740.rc2124430074@nixpkgs.nixlore.dev>
-References: <406740@nixpkgs.nixlore.dev> <406740.rc2124430074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minizip-ng: 4.0.9 -> 4.1.0
+Date: Thu, 05 Jun 2025 18:11:46 +0000
+Message-ID: <406607.c2945556051@nixpkgs.nixlore.dev>
+In-Reply-To: <406607@nixpkgs.nixlore.dev>
+References: <406607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740#discussion_r2129575123
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406607#issuecomment-2945556051
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix b/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix
-> @@ -23,16 +22,18 @@ let
-> [...]
-> -      cudaTooOld = cudaOlder finalAttrs.passthru.featureRelease.minCudaVersion;
-> -      cudaTooNew =
-> -        (finalAttrs.passthru.featureRelease.maxCudaVersion != null)
-> -        && strings.versionOlder finalAttrs.passthru.featureRelease.maxCudaVersion cudaMajorMinorVersion;
-> -      cudnnVersionIsSpecified = finalAttrs.passthru.featureRelease.cudnnVersion != null;
-> -      cudnnVersionSpecified = versions.majorMinor finalAttrs.passthru.featureRelease.cudnnVersion;
-> +      cudaTooOld = cudaOlder constraints.cuda.">=" or cudaMajorMinorVersion;
-> +      cudaTooNew = strings.versionAtLeast constraints.cuda."<" or "" cudaMajorMinorVersion;
-
-Whoa learning so much about nixlang here (didn't know `?` supports nested attrs)
+@wegank Why was this marked as a draft?

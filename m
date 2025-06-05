@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.48.2_=E2=86=92_2.48.3?=
-Date: Thu, 05 Jun 2025 15:08:08 +0000
-Message-ID: <413282.c2944927167@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 15:08:24 +0000
+Message-ID: <413282.c2944927975@nixpkgs.nixlore.dev>
 In-Reply-To: <413282@nixpkgs.nixlore.dev>
 References: <413282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413282#issuecomment-2944927167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413282#issuecomment-2944927975
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #414254
+Successfully created backport PR for `release-25.05`:
+- #414255

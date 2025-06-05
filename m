@@ -1,48 +1,38 @@
 From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xtl: 0.7.7 -> 0.8.0
-Date: Thu, 05 Jun 2025 18:53:17 +0000
-Message-ID: <414307.patch.daaa37871195@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xtensor: remove with lib
+Date: Thu, 05 Jun 2025 18:53:18 +0000
+Message-ID: <414307.patch.ab0c637472e6@nixpkgs.nixlore.dev>
 In-Reply-To: <414307@nixpkgs.nixlore.dev>
 References: <414307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414307/commits/daaa37871195cc5767414640fc0298a2365d143f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414307/commits/ab0c637472e6e406ffe16f0fdafe04e3e2140320
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xt/xtl/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/xt/xtensor/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xt/xtl/package.nix b/pkgs/by-name/xt/xtl/package.nix
-index 488dc13d6547..ec5195a7bb7b 100644
---- a/pkgs/by-name/xt/xtl/package.nix
-+++ b/pkgs/by-name/xt/xtl/package.nix
-@@ -5,15 +5,15 @@
-   cmake,
-   doctest,
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xtl";
--  version = "0.7.7";
-+  version = "0.8.0";
+diff --git a/pkgs/by-name/xt/xtensor/package.nix b/pkgs/by-name/xt/xtensor/package.nix
+index 6a83fd42353a..9daa6659a6f8 100644
+--- a/pkgs/by-name/xt/xtensor/package.nix
++++ b/pkgs/by-name/xt/xtensor/package.nix
+@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   checkTarget = "xtest";
  
-   src = fetchFromGitHub {
-     owner = "xtensor-stack";
-     repo = "xtl";
--    rev = version;
--    hash = "sha256-f8qYh8ibC/ToHsUv3OF1ujzt3fUe7kW9cNpGyLqsgqw=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-hhXM2fG3Yl4KeEJlOAcNPVLJjKy9vFlI63lhbmIAsT8=";
+-  meta = with lib; {
++  meta = {
+     description = "Multi-dimensional arrays with broadcasting and lazy computing";
+     homepage = "https://github.com/xtensor-stack/xtensor";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ cpcloud ];
+-    platforms = platforms.all;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ cpcloud ];
++    platforms = lib.platforms.all;
    };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -31,4 +31,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ cpcloud ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+ })

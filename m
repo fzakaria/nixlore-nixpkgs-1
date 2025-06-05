@@ -1,15 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename williamvds -> averyvigolo
-Date: Thu, 05 Jun 2025 06:36:44 +0000
-Message-ID: <414043.merged.1749105404@nixpkgs.nixlore.dev>
-In-Reply-To: <414043@nixpkgs.nixlore.dev>
-References: <414043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: hardcode pname values
+Date: Thu, 05 Jun 2025 06:37:27 +0000
+Message-ID: <413658.rc2128064398@nixpkgs.nixlore.dev>
+In-Reply-To: <413658.patch.4febc8fce709@nixpkgs.nixlore.dev>
+References: <413658@nixpkgs.nixlore.dev> <413658.patch.4febc8fce709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414043
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413658#discussion_r2128064398
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e626e61ab8b3677836866355b9a8ad8bef5f7e63.
+> diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
+> @@ -67,9 +67,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        ];
+>  
+>        runtimeEnv = {
+> -        PNAME = finalAttrs.pname;
+> +        PNAME = "fishnet";
+>          PKG_FILE = builtins.toString ./package.nix;
+> -        GITHUB_REPOSITORY = "${finalAttrs.src.owner}/${finalAttrs.src.repo}";
+> +        GITHUB_REPOSITORY = "lichess-org/fishnet";
+
+This doesn't help overriding, I think

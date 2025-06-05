@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: replace `git` with `gitMinimal`
-Date: Thu, 05 Jun 2025 09:21:47 +0000
-Message-ID: <414034.merged.1749115307@nixpkgs.nixlore.dev>
-In-Reply-To: <414034@nixpkgs.nixlore.dev>
-References: <414034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackhole: init at 0.6.1
+Date: Thu, 05 Jun 2025 09:25:35 +0000
+Message-ID: <413992.rc2128386576@nixpkgs.nixlore.dev>
+In-Reply-To: <413992@nixpkgs.nixlore.dev>
+References: <413992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414034
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413992#discussion_r2128386576
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9265cf1983ad7f888f740c31bda220e46045bedf.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+It needed to have a modification like blackhole-2ch to only build with 2ch if you think there is a better way with out modifying this file please provide it.

@@ -1,12 +1,12 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] bc-decaf: unstable-2022-07-20 -> linphone-5.2.6
-Date: Thu, 05 Jun 2025 22:40:03 +0000
-Message-ID: <414360.patch.eedb734bb594@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] bcunit: linphone-4.4.1 -> 5.3.79
+Date: Thu, 05 Jun 2025 22:40:04 +0000
+Message-ID: <414360.patch.0e3a518140c2@nixpkgs.nixlore.dev>
 In-Reply-To: <414360@nixpkgs.nixlore.dev>
 References: <414360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414360/commits/eedb734bb5948fbf425f49f077f071a1953e384e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414360/commits/0e3a518140c2df8167b291720a100935c522848f
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/bc/bc-decaf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bc/bcunit/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/bc/bc-decaf/package.nix b/pkgs/by-name/bc/bc-decaf/package.nix
-index 30535e1206c6..d0ca36d74d8f 100644
---- a/pkgs/by-name/bc/bc-decaf/package.nix
-+++ b/pkgs/by-name/bc/bc-decaf/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/bc/bcunit/package.nix b/pkgs/by-name/bc/bcunit/package.nix
+index 67eda14c47c9..ea3958b83a50 100644
+--- a/pkgs/by-name/bc/bcunit/package.nix
++++ b/pkgs/by-name/bc/bcunit/package.nix
+@@ -5,9 +5,9 @@
+   stdenv,
+ }:
  
- stdenv.mkDerivation {
-   pname = "bc-decaf";
--  version = "unstable-2022-07-20";
-+  version = "linphone-5.2.6";
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bcunit";
+-  version = "linphone-4.4.1";
++  version = "5.3.79";
  
    nativeBuildInputs = [ cmake ];
-   buildInputs = [
-@@ -20,8 +20,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitLab {
+@@ -15,8 +15,8 @@ stdenv.mkDerivation {
+     owner = "public";
      group = "BC";
-     owner = "public/external";
-     repo = "decaf";
--    rev = "876ddb4d465c94f97beba1be450e8538d866cc5d";
--    sha256 = "sha256-QFOAgLiPbG2ZdwKoCOrVD5/sPq9IH4rtAWnnk/rZWcs=";
-+    rev = "63ad363f92eb50bc09ed3be8574f84650ed377a9";
-+    sha256 = "sha256-KgjRSif/aG5AITXgH4aDsFdJ0moj/mT9z9d2iEVoioI=";
+     repo = "bcunit";
+-    rev = "c5eebcc7f794e9567d3c72d15d3f28bffe6bfd0f";
+-    sha256 = "sha256-8DSfqHerx/V00SJjTSQaG9Rjqx330iG6sGivBDUvQfA=";
++    rev = finalAttrs.version;
++    sha256 = "sha256-awfkUvhJAfX5Ls93V5ttU/2AyEp3Ze3KBWc4Kldi82Y=";
    };
  
-   # Do not build static libraries and do not enable -Werror
+   meta = with lib; {
+@@ -29,4 +29,4 @@ stdenv.mkDerivation {
+     ];
+     platforms = platforms.all;
+   };
+-}
++})

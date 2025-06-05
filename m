@@ -1,10 +1,10 @@
 From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Python3Packages.filesplit
-Date: Thu, 05 Jun 2025 18:48:13 +0000
-Message-ID: <414302@nixpkgs.nixlore.dev>
+Subject: Package Request: Python3Packages.wordsegment
+Date: Thu, 05 Jun 2025 18:48:20 +0000
+Message-ID: <414303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414303
 X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the proposed module
 
-File splitting and merging made easy for python programmers!
-
-This module
-
-        Can split files of any size into multiple chunks and also merge them back.
-        Can handle both structured and unstructured files.
+English word segmentation module
 
 
 
@@ -29,8 +24,7 @@ I need it for packaging. >> https://github.com/NixOS/nixpkgs/pull/413855
 
 ### Additional context
 
-https://pypi.org/project/filesplit/
-https://github.com/ram-jayapalan/filesplit
+https://pypi.org/project/wordsegment/
 
 ### Notify maintainers
 
@@ -55,4 +49,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414302
+GitHub: https://github.com/NixOS/nixpkgs/issues/414303

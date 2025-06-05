@@ -1,53 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doom64ex-minus: init at 1
-Date: Thu, 05 Jun 2025 20:05:59 +0000
-Message-ID: <303690.r2902094536@nixpkgs.nixlore.dev>
-In-Reply-To: <303690@nixpkgs.nixlore.dev>
-References: <303690@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 20:42:20 +0000
+Message-ID: <303690.rc2130291085@nixpkgs.nixlore.dev>
+In-Reply-To: <303690.patch.2e63e5e51d23@nixpkgs.nixlore.dev>
+References: <303690@nixpkgs.nixlore.dev> <303690.patch.2e63e5e51d23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#pullrequestreview-2902094536
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#discussion_r2130291085
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/do/doom64ex-minus/package.nix b/pkgs/by-name/do/doom64ex-minus/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      DOOM 64 Remastered release. To extract it from the GOG
+> +      installer, run:
+> +      ``` bash
+> +      nix-shell -p innoextract.out --run \
+> +      'innoextract -g /path/to/installer.exe \
+> +      -I DOOM64.WAD -d ~/.local/share/doom64ex-minus'
+> +      ```
+> +    '';
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 303690`
-
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/15475305042
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doom64ex-minus
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doom64ex-minus
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doom64ex-minus
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doom64ex-minus
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Is it possible to add a fixed output derivation , that pins said input to a specific hash value? I would feel much more comfortable running this, if I knew we would agree on the data file hash.

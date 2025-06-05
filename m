@@ -1,27 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
-Date: Thu, 05 Jun 2025 06:07:50 +0000
-Message-ID: <414128.rc2128024797@nixpkgs.nixlore.dev>
-In-Reply-To: <414128.patch.b87b889cb37b@nixpkgs.nixlore.dev>
-References: <414128@nixpkgs.nixlore.dev> <414128.patch.b87b889cb37b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripunzip: 2.0.2 -> 2.0.3
+Date: Thu, 05 Jun 2025 06:09:24 +0000
+Message-ID: <414138.r2898988235@nixpkgs.nixlore.dev>
+In-Reply-To: <414138@nixpkgs.nixlore.dev>
+References: <414138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128#discussion_r2128024797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414138#pullrequestreview-2898988235
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
-> @@ -5,55 +5,77 @@
-> [...]
->    buildPhase = ''
-> +    runHook preBuild
-> +
-> +    CXXFLAGS+=' --std=c++20'
-> +    export CXXFLAGS
->      ./build programs
->      ./build macros
-> -    ./build man
+Approved.
 
-Are there no man pages anymore?
+Build fine, functional testing shows no issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414138`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ripunzip
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

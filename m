@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] treewide: avoid using finalAttrs.pname
-Date: Sat, 31 May 2025 02:59:36 +0000
-Message-ID: <387725.c2924073216@nixpkgs.nixlore.dev>
-In-Reply-To: <387725@nixpkgs.nixlore.dev>
-References: <387725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Thu, 05 Jun 2025 22:14:36 +0000
+Message-ID: <387625.c2946533616@nixpkgs.nixlore.dev>
+In-Reply-To: <387625@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387725#issuecomment-2924073216
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#issuecomment-2946533616
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you may want to `pkg.overrideAttrs (old: { env.ENABLE_FOO = "1"; pname = old.pname + "-with-foo"; })`, but if pname is used in say the `repo` field of a git fetcher or as the `meta.mainProgram` then this override will silently break the FOD or make `lib.getExe` incorrect. There is rarely a correct use of `pname` instead of hardcoding the correct string in multiple places
+@M0ustach3 Hello! Do you still intend to maintain this? I’d love to work on this when I get some free time soon, but I’m not sure yet whether it’d be best to coördinate here or open a new PR.

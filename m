@@ -1,92 +1,48 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zasm: 4.4.7 -> 4.4.17
-Date: Thu, 05 Jun 2025 01:44:32 +0000
-Message-ID: <414109.patch.2a773a1b68b4@nixpkgs.nixlore.dev>
-In-Reply-To: <414109@nixpkgs.nixlore.dev>
-References: <414109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zcc-helper: init at 3.5.2
+Date: Thu, 05 Jun 2025 01:52:49 +0000
+Message-ID: <414110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414109/commits/2a773a1b68b49d02efe02c9f0639d8aa4ffc1fd8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414110
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/megatokio/zasm/compare/4.4.7...4.4.17
----
- pkgs/by-name/za/zasm/package.nix | 39 +++++++++++++-------------------
- 1 file changed, 16 insertions(+), 23 deletions(-)
+https://rc.home-assistant.io/blog/2025/05/26/release-20256/#new-integrations
 
-diff --git a/pkgs/by-name/za/zasm/package.nix b/pkgs/by-name/za/zasm/package.nix
-index 0eaf0992e6f6..c813b9827edc 100644
---- a/pkgs/by-name/za/zasm/package.nix
-+++ b/pkgs/by-name/za/zasm/package.nix
-@@ -4,24 +4,17 @@
-   fetchFromGitHub,
-   zlib,
- }:
--let
--  libs-src = fetchFromGitHub {
--    owner = "megatokio";
--    repo = "Libraries";
--    # 2021-02-02
--    rev = "c5cb3ed512c677db6f33e2d3539dfbb6e547030b";
--    sha256 = "sha256-GiplhZf640uScVdKL6E/fegOgtC9SE1xgBqcX86XADk=";
--  };
--in
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zasm";
--  version = "4.4.7";
-+  version = "4.4.17";
- 
-   src = fetchFromGitHub {
-     owner = "megatokio";
-     repo = "zasm";
--    rev = version;
--    sha256 = "sha256-Zbno8kmzss1H2FjwzHB4U7UXxa6oDfsPV80MVVFfM68=";
-+    tag = finalAttrs.version;
-+    fetchSubmodules = true;
-+    hash = "sha256-nc8hlGfix9eVTP5ZimmLKv22cdfsKRfrG70brpUh6CA=";
-     postFetch = ''
-       # remove folder containing files with weird names (causes the hash to turn out differently under macOS vs. Linux)
-       rm -rv $out/Test
-@@ -30,10 +23,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib ];
- 
--  configurePhase = ''
--    ln -sf ${libs-src} Libraries
--  '';
--
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
-     "CXX=${stdenv.cc.targetPrefix}c++"
-@@ -42,16 +31,20 @@ stdenv.mkDerivation rec {
-   ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -Dm755 -t $out/bin zasm
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Z80 / 8080 / Z180 assembler (for unix-style OS)";
-     mainProgram = "zasm";
-     homepage = "https://k1.spdns.de/Develop/Projects/zasm/Distributions/";
--    license = licenses.bsd2;
--    maintainers = [ maintainers.turbomack ];
--    platforms = platforms.unix;
--    badPlatforms = platforms.aarch64;
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.turbomack ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.aarch64;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414110
+base-commit: da5af46a09eeb2b1c8f4193d626727d5b7460601

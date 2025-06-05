@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_17: 17.4.8 -> 17.5.0
-Date: Thu, 05 Jun 2025 12:34:07 +0000
-Message-ID: <414047.r2900145661@nixpkgs.nixlore.dev>
-In-Reply-To: <414047@nixpkgs.nixlore.dev>
-References: <414047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: address CVE-2025-4517, CVE-2025-4330, CVE-2025-4138, CVE-2024-12718, CVE-2025-4435
+Date: Thu, 05 Jun 2025 12:40:37 +0000
+Message-ID: <413689.closed.1749127237@nixpkgs.nixlore.dev>
+In-Reply-To: <413689@nixpkgs.nixlore.dev>
+References: <413689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414047#pullrequestreview-2900145661
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Closed without merging.

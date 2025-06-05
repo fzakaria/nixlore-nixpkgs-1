@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] miniserve: 0.28.0 -> 0.29.0, modernize, adopt
-Date: Thu, 05 Jun 2025 07:10:10 +0000
-Message-ID: <412193.c2943018010@nixpkgs.nixlore.dev>
-In-Reply-To: <412193@nixpkgs.nixlore.dev>
-References: <412193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeliner: init at 0-unstable-2024-08-05
+Date: Thu, 05 Jun 2025 07:35:11 +0000
+Message-ID: <412417.c2943084939@nixpkgs.nixlore.dev>
+In-Reply-To: <412417@nixpkgs.nixlore.dev>
+References: <412417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412193#issuecomment-2943018010
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412417#issuecomment-2943084939
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds The build only succeeds on Darwin if the sandbox is disabled (which is the default on non-Linux systems). See my nixpkgs-review run above and the ofborg logs for `aarch64-linux` (before the force push to resolve the merge conflicts).
+> I'm concerned about the maintainability of this tool.
+> 
+> It [heavily relies](https://github.com/airbus-cert/timeliner/blob/a41292eec4bb99e5c253343b4e426dee1858906c/README.md?plain=1#L7) on `govaluate`, which was [archived three months ago](https://github.com/Knetic/govaluate/commit/7625b7f8c03df11d0ec9b5617b0ea21e8b8af61b).
+
+Good point

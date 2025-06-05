@@ -1,45 +1,39 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.tree-sitter-yaml: 0.7.0 -> 0.7.1
-Date: Thu, 05 Jun 2025 13:04:37 +0000
-Message-ID: <414233.patch.dec3de4f57b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.tree-sitter-markdown: 0.4.1 -> 0.5.0
+Date: Thu, 05 Jun 2025 13:04:38 +0000
+Message-ID: <414233.patch.63ec21e3e607@nixpkgs.nixlore.dev>
 In-Reply-To: <414233@nixpkgs.nixlore.dev>
 References: <414233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233/commits/dec3de4f57b58146abb9610e893f1e4b164f8b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233/commits/63ec21e3e60749619581441980225bab48b24ab5
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/tree-sitter-yaml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/tree-sitter-markdown/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-yaml/default.nix b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
-index e212ea8b0e0d..261118b68894 100644
---- a/pkgs/development/python-modules/tree-sitter-yaml/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/development/python-modules/tree-sitter-markdown/default.nix b/pkgs/development/python-modules/tree-sitter-markdown/default.nix
+index 394b5467a537..37c3e506e4ce 100644
+--- a/pkgs/development/python-modules/tree-sitter-markdown/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-markdown/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "tree-sitter-yaml";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "tree-sitter-markdown";
+-  version = "0.4.1";
++  version = "0.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "tree-sitter-grammars";
-     repo = "tree-sitter-yaml";
+     repo = "tree-sitter-markdown";
      tag = "v${version}";
--    hash = "sha256-23/zcjnQUQt32N2EdQMzWM9srkXfQxlBvOo7FWH6rnw=";
-+    hash = "sha256-Z2L/aQWIyZ8cSqbfjm/i10fJP++yZ2tZgho0U3asA0g=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-Rxjimtp5Lg0x8wgWvyyCepMJipPdc0TplxznrF9COtM=";
-+    hash = "sha256-QvqvyjnCgSuSiiY4SB5nB9S7LnGP1F+tySxue359SWY=";
+-    hash = "sha256-Oe2iL5b1Cyv+dK0nQYFNLCCOCe+93nojxt6ukH2lEmU=";
++    hash = "sha256-I9KDE1yZce8KIGPLG5tmv5r/NCWwN95R6fIyvGdx+So=";
    };
  
    build-system = [

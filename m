@@ -1,42 +1,40 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] python313Packages.netbox-attachments: 7.2.0 -> 8.0.4
-Date: Thu, 05 Jun 2025 22:57:54 +0000
-Message-ID: <414367.patch.becc327d6ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] python312Packages.netbox-contract: only build for python version of netbox
+Date: Thu, 05 Jun 2025 22:57:55 +0000
+Message-ID: <414367.patch.2b2728c7774f@nixpkgs.nixlore.dev>
 In-Reply-To: <414367@nixpkgs.nixlore.dev>
 References: <414367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367/commits/becc327d6ed30d2c3cbe7b85f70ac35a9019d5bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367/commits/2b2728c7774f40d57a19594afab50341ee8a7b20
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/Kani999/netbox-attachments/releases/tag/8.0.4
-Full changelog: https://github.com/Kani999/netbox-attachments/compare/7.2.0...8.0.4
 ---
- .../development/python-modules/netbox-attachments/default.nix | 4 ++--
+ pkgs/development/python-modules/netbox-contract/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netbox-attachments/default.nix b/pkgs/development/python-modules/netbox-attachments/default.nix
-index cdc92b007688..1464f6ca3be1 100644
---- a/pkgs/development/python-modules/netbox-attachments/default.nix
-+++ b/pkgs/development/python-modules/netbox-attachments/default.nix
-@@ -10,7 +10,7 @@
- }:
- buildPythonPackage rec {
-   pname = "netbox-attachments";
--  version = "7.2.0";
-+  version = "8.0.4";
+diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
+index 4ce0be97692b..5239111b6c91 100644
+--- a/pkgs/development/python-modules/netbox-contract/default.nix
++++ b/pkgs/development/python-modules/netbox-contract/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonAtLeast,
++  python,
+   fetchFromGitHub,
+   setuptools,
+   python-dateutil,
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "2.3.2";
    pyproject = true;
  
-   disabled = python.pythonVersion != netbox.python.pythonVersion;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Kani999";
-     repo = "netbox-attachments";
-     tag = version;
--    hash = "sha256-EYf1PbFIFyCb2fYrnn/T8dnXz3dHmDOLI8Wbnef8V8M=";
-+    hash = "sha256-wVTI0FAj6RaEaE6FhvHq4ophnCspobqL2SnTYVynlxs=";
-   };
+-  disabled = pythonAtLeast "3.13";
++  disabled = python.pythonVersion != netbox.python.pythonVersion;
  
-   build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "mlebreuil";

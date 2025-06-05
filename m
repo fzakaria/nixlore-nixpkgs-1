@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 21:25:57 +0000
-Message-ID: <414273.rc2130456354@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2129329069@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2129329069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2503a -> 2506
+Date: Thu, 05 Jun 2025 21:26:25 +0000
+Message-ID: <414336.c2946342006@nixpkgs.nixlore.dev>
+In-Reply-To: <414336@nixpkgs.nixlore.dev>
+References: <414336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2130456354
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414336#issuecomment-2946342006
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/knot-floer-homology/default.nix b/pkgs/development/python-modules/knot-floer-homology/default.nix
+## `nixpkgs-review` result
 
-Do `rm -r cypari` in `preCheck`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414336`
+Commit: `b6ca294c8d6efe9c90aa23fdf249b01fc5ea36ef`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu

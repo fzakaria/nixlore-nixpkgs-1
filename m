@@ -1,27 +1,15 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 22:29:29 +0000
-Message-ID: <414273.rc2130696878@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2129338623@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2129338623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-play: 1.7.4 -> 1.7.5
+Date: Thu, 05 Jun 2025 22:29:43 +0000
+Message-ID: <414202.merged.1749162583@nixpkgs.nixlore.dev>
+In-Reply-To: <414202@nixpkgs.nixlore.dev>
+References: <414202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2130696878
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414202
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    networkx
-> +    decorator
-> +    snappy-manifolds
-> +    knot-floer-homology
-> +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
-
-Ok.
+Merged into master as 0277b3dfedfe00d536d6988fb5e23350f9ed0178.

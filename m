@@ -1,48 +1,94 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lua-ml: 0.9.2 -> 0.9.4
-Date: Thu, 05 Jun 2025 14:41:22 +0000
-Message-ID: <414245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lua-ml: 0.9.2 -> 0.9.4
+Date: Thu, 05 Jun 2025 14:41:23 +0000
+Message-ID: <414245.patch.4168f7e18586@nixpkgs.nixlore.dev>
+In-Reply-To: <414245@nixpkgs.nixlore.dev>
+References: <414245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414245/commits/4168f7e18586083223db3342214cde79fcab672e
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/lindig/lua-ml/compare/0.9.2...0.9.4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/lua-ml/default.nix          | 66 ++++++-------------
+ 1 file changed, 21 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414245
-base-commit: 3ac4bb3a27a38f3aab7026bcf4f65119d90e7aa0
+diff --git a/pkgs/development/ocaml-modules/lua-ml/default.nix b/pkgs/development/ocaml-modules/lua-ml/default.nix
+index 1ea40e57d002..45c0637e5de3 100644
+--- a/pkgs/development/ocaml-modules/lua-ml/default.nix
++++ b/pkgs/development/ocaml-modules/lua-ml/default.nix
+@@ -1,49 +1,25 @@
+ {
+-  stdenv,
+   lib,
+   fetchFromGitHub,
+-  ocaml,
+-  findlib,
+-  ocamlbuild,
+-  opaline,
++  buildDunePackage,
+ }:
+-
+-if lib.versionOlder ocaml.version "4.07" then
+-  throw "lua-ml is not available for OCaml ${ocaml.version}"
+-else
+-
+-  stdenv.mkDerivation rec {
+-    pname = "lua-ml";
+-    name = "ocaml${ocaml.version}-${pname}-${version}";
+-    version = "0.9.2";
+-
+-    src = fetchFromGitHub {
+-      owner = "lindig";
+-      repo = pname;
+-      rev = version;
+-      sha256 = "sha256-xkjsjKD89W7Y5XK8kfL/ZErYKS14z0u0QCARN0DbTC8=";
+-    };
+-
+-    nativeBuildInputs = [
+-      opaline
+-      ocaml
+-      findlib
+-      ocamlbuild
+-    ];
+-
+-    strictDeps = true;
+-
+-    buildFlags = [ "lib" ];
+-
+-    installPhase = ''
+-      opaline -prefix $out -libdir $OCAMLFIND_DESTDIR
+-    '';
+-
+-    meta = {
+-      description = "Embeddable Lua 2.5 interpreter implemented in OCaml";
+-      inherit (src.meta) homepage;
+-      inherit (ocaml.meta) platforms;
+-      license = lib.licenses.bsd2;
+-      maintainers = [ lib.maintainers.vbgl ];
+-    };
+-  }
++buildDunePackage rec {
++  pname = "lua-ml";
++  version = "0.9.4";
++
++  minimalOCamlVersion = "4.07";
++
++  src = fetchFromGitHub {
++    owner = "lindig";
++    repo = "lua-ml";
++    tag = version;
++    hash = "sha256-kMBTHzmlrRWNpWwG321jYcM61rE1J3YQkygSrfnZ6Wc=";
++  };
++
++  meta = {
++    description = "Embeddable Lua 2.5 interpreter implemented in OCaml";
++    inherit (src.meta) homepage;
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}

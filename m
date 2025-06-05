@@ -1,19 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flycast
-Date: Thu, 05 Jun 2025 08:36:07 +0000
-Message-ID: <414098.c2943257556@nixpkgs.nixlore.dev>
-In-Reply-To: <414098@nixpkgs.nixlore.dev>
-References: <414098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zasm: 4.4.7 -> 4.4.17
+Date: Thu, 05 Jun 2025 08:37:41 +0000
+Message-ID: <414109.r2899377401@nixpkgs.nixlore.dev>
+In-Reply-To: <414109@nixpkgs.nixlore.dev>
+References: <414109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414098#issuecomment-2943257556
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414109#pullrequestreview-2899377401
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be fixed now, https://github.com/NixOS/nixpkgs/pull/413994
+Approved.
 
-close this issue if it works.
+LGTM
 
-you need to update your channels or flake
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>

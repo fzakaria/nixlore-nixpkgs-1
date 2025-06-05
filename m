@@ -1,43 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.48.2_=E2=86=92_2.48.3?=
-Date: Thu, 05 Jun 2025 15:08:24 +0000
-Message-ID: <414255.patch.a29b809b3fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <414255@nixpkgs.nixlore.dev>
-References: <414255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firefly-iii: 6.2.10 -> 6.2.16
+Date: Thu, 05 Jun 2025 15:09:14 +0000
+Message-ID: <414136.r2900740791@nixpkgs.nixlore.dev>
+In-Reply-To: <414136@nixpkgs.nixlore.dev>
+References: <414136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414255/commits/a29b809b3fc06891a3a5a414f90927a56ab60d1c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414136#pullrequestreview-2900740791
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2025/05/28/webkitgtk2.48.3-released.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.48.2...webkitgtk-2.48.3
-(cherry picked from commit b62b7136cb8dad6b7aeedf8c6b24f86cc9cb62e1)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 5b91295cf992..cdba05f195ad 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -80,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.48.2";
-+  version = "2.48.3";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-7Fj238JdOzYDiOGS+GUGjWmqsJtNffAh+Q4xTS+lTzc=";
-+    hash = "sha256-1NxZcPD8alKf9/1nvL+rK7tekb54my6SeWQLMhengsM=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

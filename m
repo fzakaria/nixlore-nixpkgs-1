@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alienzj" <alienzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
-Date: Thu, 05 Jun 2025 02:58:08 +0000
-Message-ID: <409262.rc2127844797@nixpkgs.nixlore.dev>
-In-Reply-To: <409262.patch.e340fef5de52@nixpkgs.nixlore.dev>
-References: <409262@nixpkgs.nixlore.dev> <409262.patch.e340fef5de52@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 03:45:18 +0000
+Message-ID: <409262.rc2127879957@nixpkgs.nixlore.dev>
+In-Reply-To: <409262.rc2127844797@nixpkgs.nixlore.dev>
+References: <409262@nixpkgs.nixlore.dev> <409262.rc2127844797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2127844797
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2127879957
+X-GitHub-Login: alienzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      libXtst
 > +    librsvg
 
-Have you tested that yourself?
+How to test locally?

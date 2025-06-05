@@ -1,17 +1,20 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.1.8 -> 7.1.10
-Date: Thu, 05 Jun 2025 12:05:37 +0000
-Message-ID: <414106.r2900049773@nixpkgs.nixlore.dev>
-In-Reply-To: <414106@nixpkgs.nixlore.dev>
-References: <414106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] teleport_17: 17.4.8 -> 17.5.0
+Date: Thu, 05 Jun 2025 12:06:38 +0000
+Message-ID: <414217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414106#pullrequestreview-2900049773
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #414047.
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414217
+base-commit: 6350bbc7f7bfbddf191742ca55c1d18994549851

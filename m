@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 3.0.6.1 -> 3.0.7.0
-Date: Thu, 05 Jun 2025 11:32:58 +0000
-Message-ID: <413042.c2943824199@nixpkgs.nixlore.dev>
-In-Reply-To: <413042@nixpkgs.nixlore.dev>
-References: <413042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane-backends: more accurate systemd support check
+Date: Thu, 05 Jun 2025 11:34:40 +0000
+Message-ID: <412937.merged.1749123280@nixpkgs.nixlore.dev>
+In-Reply-To: <412937@nixpkgs.nixlore.dev>
+References: <412937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413042#issuecomment-2943824199
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412937
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 6c76fd5f512e3225ecff578ded7cbe74347253cc.

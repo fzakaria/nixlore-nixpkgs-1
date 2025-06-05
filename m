@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xsimd: 13.0.0 -> 13.2.0
-Date: Thu, 05 Jun 2025 22:34:51 +0000
-Message-ID: <414349.reopened.1749162891@nixpkgs.nixlore.dev>
-In-Reply-To: <414349@nixpkgs.nixlore.dev>
-References: <414349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcWithPackages: check for existence of dylib dir before find
+Date: Thu, 05 Jun 2025 22:35:54 +0000
+Message-ID: <414242.c2946635307@nixpkgs.nixlore.dev>
+In-Reply-To: <414242@nixpkgs.nixlore.dev>
+References: <414242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414349
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414242#issuecomment-2946635307
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+cc @KireinaHoro

@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.16.1 -> 3.16.3
-Date: Thu, 05 Jun 2025 18:46:10 +0000
-Message-ID: <414301.patch.b0af966fa8fb@nixpkgs.nixlore.dev>
-In-Reply-To: <414301@nixpkgs.nixlore.dev>
-References: <414301@nixpkgs.nixlore.dev>
+Subject: Package Request: Python3Packages.filesplit
+Date: Thu, 05 Jun 2025 18:48:13 +0000
+Message-ID: <414302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414301/commits/b0af966fa8fb7305791dc187d930540fba6fce82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414302
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexget/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index 3dc3eda4c780..9a20815265e6 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.16.1";
-+  version = "3.16.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     tag = "v${version}";
--    hash = "sha256-IqkzMbWc8GiSo00sMrTugE+G552769WFz+GJbYIPOvs=";
-+    hash = "sha256-07dCSwRLIf/cmNsFuNHs9XXFGuJvwUNWgLuxRsMOXo4=";
-   };
- 
-   pythonRelaxDeps = true;
+- Unstable (25.11)
+
+### Describe the proposed module
+
+File splitting and merging made easy for python programmers!
+
+This module
+
+        Can split files of any size into multiple chunks and also merge them back.
+        Can handle both structured and unstructured files.
+
+
+
+I need it for packaging. >> https://github.com/NixOS/nixpkgs/pull/413855
+
+### Additional context
+
+https://pypi.org/project/filesplit/
+https://github.com/ram-jayapalan/filesplit
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414302

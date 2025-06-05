@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nheko: libcurl is not build properly with it
-Date: Thu, 05 Jun 2025 17:03:55 +0000
-Message-ID: <412915.c2945297769@nixpkgs.nixlore.dev>
-In-Reply-To: <412915@nixpkgs.nixlore.dev>
-References: <412915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: Fix build error with current Qt6
+Date: Thu, 05 Jun 2025 17:19:09 +0000
+Message-ID: <413051.merged.1749143949@nixpkgs.nixlore.dev>
+In-Reply-To: <413051@nixpkgs.nixlore.dev>
+References: <413051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412915#issuecomment-2945297769
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413051
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So the fix is to pin libcurl to a specific version?
-
-Might be fixed when the new curl version hits nixpkgs
+Merged into master as d3d2d80a2191a73d1e86456a751b83aa13085d7d.

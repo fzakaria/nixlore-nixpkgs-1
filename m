@@ -1,89 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests: migrate `mc config host add` to `mc alias set`
-Date: Thu, 05 Jun 2025 03:02:04 +0000
-Message-ID: <414119.patch.3fdac78c2842@nixpkgs.nixlore.dev>
-In-Reply-To: <414119@nixpkgs.nixlore.dev>
-References: <414119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django_4: 4.2.21 -> 4.2.22
+Date: Thu, 05 Jun 2025 03:05:53 +0000
+Message-ID: <414120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414119/commits/3fdac78c28427afd3d2a52872439999d4e06d870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414120
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The former command was deprecated in 2020 and removed in one of the last
-releases.
----
- nixos/tests/atticd.nix                     | 2 +-
- nixos/tests/nextcloud/with-objectstore.nix | 2 +-
- nixos/tests/outline.nix                    | 2 +-
- nixos/tests/thanos.nix                     | 2 +-
- nixos/tests/web-apps/lasuite-docs.nix      | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+https://docs.djangoproject.com/en/4.2/releases/4.2.22/
 
-diff --git a/nixos/tests/atticd.nix b/nixos/tests/atticd.nix
-index 4193d75d2a92..dd0790fe65e7 100644
---- a/nixos/tests/atticd.nix
-+++ b/nixos/tests/atticd.nix
-@@ -78,7 +78,7 @@ in
-           s3.wait_for_unit("minio.service")
-           s3.wait_for_open_port(9000)
-           s3.succeed(
--              "mc config host add minio "
-+              "mc alias set minio "
-               + "http://localhost:9000 "
-               + "${accessKey} ${secretKey} --api s3v4",
-               "mc mb minio/attic",
-diff --git a/nixos/tests/nextcloud/with-objectstore.nix b/nixos/tests/nextcloud/with-objectstore.nix
-index 53800b8238bc..c652df46b1c4 100644
---- a/nixos/tests/nextcloud/with-objectstore.nix
-+++ b/nixos/tests/nextcloud/with-objectstore.nix
-@@ -126,7 +126,7 @@ runTest (
- 
-         with subtest("Check if file is in S3"):
-             nextcloud.succeed(
--                "mc config host add minio https://acme.test ${accessKey} ${secretKey} --api s3v4"
-+                "mc alias set minio https://acme.test ${accessKey} ${secretKey} --api s3v4"
-             )
-             files = nextcloud.succeed('mc ls minio/nextcloud|sort').strip().split('\n')
- 
-diff --git a/nixos/tests/outline.nix b/nixos/tests/outline.nix
-index e2691c205056..58c751d66f78 100644
---- a/nixos/tests/outline.nix
-+++ b/nixos/tests/outline.nix
-@@ -44,7 +44,7 @@ in
- 
-     # Create a test bucket on the server
-     machine.succeed(
--        "mc config host add minio http://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
-+        "mc alias set minio http://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
-     )
-     machine.succeed("mc mb minio/outline")
- 
-diff --git a/nixos/tests/thanos.nix b/nixos/tests/thanos.nix
-index bfdee16a6f9b..c0c10854e73f 100644
---- a/nixos/tests/thanos.nix
-+++ b/nixos/tests/thanos.nix
-@@ -234,7 +234,7 @@ import ./make-test-python.nix {
-       s3.wait_for_unit("minio.service")
-       s3.wait_for_open_port(${toString minioPort})
-       s3.succeed(
--          "mc config host add minio "
-+          "mc alias set minio "
-           + "http://localhost:${toString minioPort} "
-           + "${s3.accessKey} ${s3.secretKey} --api s3v4",
-           "mc mb minio/thanos-bucket",
-diff --git a/nixos/tests/web-apps/lasuite-docs.nix b/nixos/tests/web-apps/lasuite-docs.nix
-index 49af73a7f604..42629ebba9d6 100644
---- a/nixos/tests/web-apps/lasuite-docs.nix
-+++ b/nixos/tests/web-apps/lasuite-docs.nix
-@@ -141,7 +141,7 @@ in
-       machine.wait_for_unit("lasuite-docs-collaboration-server.service")
- 
-     with subtest("Create S3 bucket"):
--      machine.succeed("mc config host add minio http://${s3Domain} ${minioAccessKey} ${minioSecretKey} --api s3v4")
-+      machine.succeed("mc alias set minio http://${s3Domain} ${minioAccessKey} ${minioSecretKey} --api s3v4")
-       machine.succeed("mc mb lasuite-docs")
- 
-     with subtest("Wait for web servers to start"):
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414120
+base-commit: 02821c6a4d5ef8e860ff41f41508b0ec342e2ce6

@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] matrix-synapse-plugins.synapse-http-antispam: 0.3.0 -> 0.4.0
-Date: Thu, 05 Jun 2025 23:15:37 +0000
-Message-ID: <414371.patch.48f5a9c56a38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] jenkins: 2.504.1 -> 2.504.2
+Date: Thu, 05 Jun 2025 23:15:38 +0000
+Message-ID: <414371.c2946841755@nixpkgs.nixlore.dev>
 In-Reply-To: <414371@nixpkgs.nixlore.dev>
 References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/48f5a9c56a386a888b797d9ba35517d29e62898d
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371#issuecomment-2946841755
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1d1a9dc273b62c9906d5d5b5165bad32e6f0aee)
----
- .../plugins/synapse-http-antispam.nix                         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-index f09938a98ec7..35cc6fcf54a3 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "synapse-http-antispam";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "synapse-http-antispam";
-     tag = "v${version}";
--    hash = "sha256-wWm23+3o+/nx3xGkyShJm28mDPTbOhPbKgW3WfuB0Ng=";
-+    hash = "sha256-YvgHIZ5Kr9WsX30QN8W5OJ4sxLB7EsLqUmCye3x+JQA=";
-   };
- 
-   build-system = [ hatchling ];
+The PR's base branch is set to master, but 1983 commits from the release-25.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-25.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-25.05
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 1f5b7d22e5e7b7a0e237e6db33515bb145637433
+  git push --force-with-lease
+  ```

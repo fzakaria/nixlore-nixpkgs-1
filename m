@@ -1,33 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wikiman: package sources
-Date: Thu, 05 Jun 2025 22:24:47 +0000
-Message-ID: <414346.rc2130678817@nixpkgs.nixlore.dev>
-In-Reply-To: <414346.patch.aa9a75dda6cb@nixpkgs.nixlore.dev>
-References: <414346@nixpkgs.nixlore.dev> <414346.patch.aa9a75dda6cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] ytdl-sub: 2025.05.23 -> 2025.06.01.post1, fix updateScript
+Date: Thu, 05 Jun 2025 22:25:03 +0000
+Message-ID: <414352.merged.1749162303@nixpkgs.nixlore.dev>
+In-Reply-To: <414352@nixpkgs.nixlore.dev>
+References: <414352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414346#discussion_r2130678817
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414352
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wikiman/package.nix b/pkgs/by-name/wi/wikiman/package.nix
-> @@ -55,7 +65,35 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +          dontBuild = true;
-> +
-> +          installPhase = ''
-> +            runHook preInstall
-> +            mkdir -p $out/share
-> +            cp -r $src/share/doc $out/share
-> +            runHook postInstall
-> +          '';
-
-```suggestion
-          '';
-          # hotfix for noBrokenSymlinks
-          postFixup = lib.optionalString (v.name == "tldr-pages") ''
-            rm -vf $out/share/doc/tldr-pages/en/pages.en
-          '';
-```
+Merged into release-25.05 as f07b44ec40c18debe3778cf3d57eea9f43d69912.

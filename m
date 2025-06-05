@@ -1,25 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pinact: ignore pre-release versions in updateScript
-Date: Thu, 05 Jun 2025 18:04:53 +0000
-Message-ID: <399436.rc2129648036@nixpkgs.nixlore.dev>
-In-Reply-To: <399436.rc2129426471@nixpkgs.nixlore.dev>
-References: <399436@nixpkgs.nixlore.dev> <399436.rc2129426471@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 18:05:04 +0000
+Message-ID: <399436.merged.1749146704@nixpkgs.nixlore.dev>
+In-Reply-To: <399436@nixpkgs.nixlore.dev>
+References: <399436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399436#discussion_r2129648036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399436
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-> @@ -34,7 +34,11 @@ buildGoModule {
->    versionCheckProgramArg = "version";
->  
->    passthru = {
-> -    updateScript = nix-update-script { };
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--version-regex=^v([\\d\\.]+)$"
-
-ah, i read the `[]` as `()`, LGTM
+Merged into master as 760e2e6ca6babe399baed417d3f0b46aa48842b1.

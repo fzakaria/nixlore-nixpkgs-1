@@ -1,17 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] efficient-compression-tool: 0.9.1 -> 0.9.5
-Date: Thu, 05 Jun 2025 11:32:19 +0000
-Message-ID: <414094.r2899930703@nixpkgs.nixlore.dev>
-In-Reply-To: <414094@nixpkgs.nixlore.dev>
-References: <414094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.1.8 -> 7.1.10
+Date: Thu, 05 Jun 2025 11:34:11 +0000
+Message-ID: <414106.c2943827334@nixpkgs.nixlore.dev>
+In-Reply-To: <414106@nixpkgs.nixlore.dev>
+References: <414106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414094#pullrequestreview-2899930703
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414106#issuecomment-2943827334
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could it be because I also have virtualisation.libvirtd.enable = true;? Are these two options supposed to be mutually exclusive?
 
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+Yes, this doesn't seem like a good combination. If KVM is loaded before the vbox kmods, I don't expect them to work.

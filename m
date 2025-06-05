@@ -1,15 +1,15 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "lukasaa050" <lukasaa050@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hiprt: init at 2.5.a21e075.3
-Date: Thu, 05 Jun 2025 15:17:18 +0000
-Message-ID: <411736.c2944956863@nixpkgs.nixlore.dev>
-In-Reply-To: <411736@nixpkgs.nixlore.dev>
-References: <411736@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc-overlay: broken with Linux 6.15 on bcachefs systems
+Date: Thu, 05 Jun 2025 15:59:30 +0000
+Message-ID: <411910.c2945094419@nixpkgs.nixlore.dev>
+In-Reply-To: <411910@nixpkgs.nixlore.dev>
+References: <411910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411736#issuecomment-2944956863
-X-GitHub-Login: justinkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411910#issuecomment-2945094419
+X-GitHub-Login: lukasaa050
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you add the /lib subdirectory of the rocmPackages.clr derivation to LD_LIBRARY_PATH, the examples seem to work. Still working to see what the deal is with the sizes of those hipfb and bc files, how big are they for you?
+Wine has casefolding, but if there is a case conflict it may or may not select the right file.

@@ -1,41 +1,26 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbedtls_2: 2.28.9 -> 2.28.10
-Date: Thu, 05 Jun 2025 19:43:30 +0000
-Message-ID: <414320.patch.ec2b95cf8654@nixpkgs.nixlore.dev>
-In-Reply-To: <414320@nixpkgs.nixlore.dev>
-References: <414320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Revert "libfaketime: 0.9.10 -> 0.9.11"
+Date: Thu, 05 Jun 2025 19:44:16 +0000
+Message-ID: <414065.c2945899779@nixpkgs.nixlore.dev>
+In-Reply-To: <414065@nixpkgs.nixlore.dev>
+References: <414065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414320/commits/ec2b95cf8654a8c1f531f22626a7ffd7a59555e1
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414065#issuecomment-2945899779
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/development/libraries/mbedtls/2.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> Thanks, I thought I already did this
 
-diff --git a/pkgs/development/libraries/mbedtls/2.nix b/pkgs/development/libraries/mbedtls/2.nix
-index 8c20144c0f63..31105350e6cb 100644
---- a/pkgs/development/libraries/mbedtls/2.nix
-+++ b/pkgs/development/libraries/mbedtls/2.nix
-@@ -1,15 +1,6 @@
- { callPackage, fetchpatch }:
- 
- callPackage ./generic.nix {
--  version = "2.28.9";
--  hash = "sha256-/Bm05CvS9t7WSh4qoMconCaD7frlmA/H9YDyJOuGuFE=";
--  patches = [
--    # https://github.com/Mbed-TLS/mbedtls/pull/9529
--    # switch args to calloc in test macro to fix build with gcc-14
--    (fetchpatch {
--      name = "gcc-14-fixes.patch";
--      url = "https://github.com/Mbed-TLS/mbedtls/commit/990a88cd53d40ff42481a2c200b05f656507f326.patch";
--      hash = "sha256-Ki8xjm4tbzLZGNUr4hRbf+dlp05ejvl44ddroWJZY4w=";
--    })
--  ];
-+  version = "2.28.10";
-+  hash = "sha256-09XWds45TFH7GORrju8pVQQQQomU8MlFAq1jJXrLW0s=";
- }
+He means in the commit's description. Example:
+```
+Revert "libfaketime: 0.9.10 -> 0.9.11"
+
+Reverts https://github.com/NixOS/nixpkgs/pull/412913, as it breaks texlive on darwin.
+
+ref. https://github.com/NixOS/nixpkgs/pull/413916
+```
+
+We're all used to `git commit -m -"..."` (or `jj commit -m`) and a single-line message. But you can enter multiple lines or use an editor to enter the whole thing.

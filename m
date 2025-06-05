@@ -1,47 +1,35 @@
-From: "dio-rz" <dio-rz@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: typstPackages.shiroa: shiroa CLI not being installed
-Date: Thu, 05 Jun 2025 04:17:57 +0000
-Message-ID: <414134@nixpkgs.nixlore.dev>
+Subject: distrobox: issue with selinux
+Date: Thu, 05 Jun 2025 04:20:13 +0000
+Message-ID: <414135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414134
-X-GitHub-Login: dio-rz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414135
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.11)
+- Stable (25.05)
 
 ### Describe the bug
 
-I'm reporting an issue encountered when installing the `shiroa` Typst package through Home Manager. While the package installs without explicit errors, the `shiroa` CLI command is not available, indicating its binary is not being properly fetched or installed into the system's PATH.
+https://discourse.nixos.org/t/distrobox-selinux-oci-permission-error/64943
+
+tldr; bisected to https://github.com/NixOS/nixpkgs/pull/407748
+
 
 ### Steps to reproduce
 
-I've attempted two declaration methods in my Home Manager configuration:
-
-1.  Directly adding `typstPackages.shiroa`:
-
-    ```nix
-    typst
-    typstPackages.shiroa
-    ```
-
-2.  Including it within `typst.withPackages`:
-
-    ```nix
-    (typst.withPackages (ps: [
-      ps.shiroa
-    ]))
-    ```
-
-In both cases, installation completes without warnings or errors, but the `shiroa` command remains inaccessible in my shell. 
+```
+distrobox-enter
+```
 
 ### Expected behaviour
 
-I should be able to use the `shiroa` command in my shell
+distrobox should work on nixos stable and unstable
 
 ### Screenshots
 
@@ -50,39 +38,27 @@ _No response_
 ### Relevant log output
 
 ```console
-
+# with distrobox: Error: unable to start container "...": crun: mkdir `/sys/fs/selinux`: Permission denied: OCI permission denied
+Error: crun: mkdir `/sys/fs/selinux`: Permission denied: OCI permission denied
 ```
 
 ### Additional context
 
-*EDIT:* I've been able to install it temporarily with
-```nix
-  (pkgs.runCommand "shiroa" {
-    src = pkgs.fetchzip {
-      url = "https://github.com/Myriad-Dreamin/shiroa/releases/download/v0.3.0/shiroa-x86_64-unknown-linux-gnu.tar.gz";
-      sha256 = "sha256-5T9xZRVritz+mq+nrD2/FXwQKjPEtrXVlbMEh9mwH5w=";
-    };
-  } ''
-    mkdir -p $out/bin
-    cp $src/shiroa $out/bin/
-    chmod +x $out/bin/shiroa
-  '')
-```
-Any improvement on the declaration is welcome 😃.
+- temporary fix that worked for me `security.lsm = lib.mkForce [ ];`
+- I am running nixos unstable but the same issue occurs on nixos stable 25.05 due to backport.
 
 ### System metadata
 
-❯ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.28, NixOS, 25.11 (Xantusia), 25.11.20250518.292fa7d`
+ - host os: `Linux 6.12.31, NixOS, 25.11 (Xantusia), 25.11pre-git`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/wkjmkjrfr9ik1blw8zmv9g5xjl412py8-source`
+ - nixpkgs: `/nix/store/dax78flrvcdir20swzlcm64va09nh5x8-source`
 
 ### Notify maintainers
 
-@cherrypiejam (thanks for including the packages for Typst, much appreciated!)
+cc @RossComputerGuy @AtilaSaraiva
 
 ---
 
@@ -103,4 +79,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414134
+GitHub: https://github.com/NixOS/nixpkgs/issues/414135

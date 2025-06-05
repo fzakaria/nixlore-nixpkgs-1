@@ -1,27 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate `rev = "refs/tags/..."` to `tag`
-Date: Thu, 05 Jun 2025 13:49:31 +0000
-Message-ID: <414087.rc2128907264@nixpkgs.nixlore.dev>
-In-Reply-To: <414087.rc2127572254@nixpkgs.nixlore.dev>
-References: <414087@nixpkgs.nixlore.dev> <414087.rc2127572254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] openvswitch: 3.5.0 -> 3.5.1
+Date: Thu, 05 Jun 2025 13:51:14 +0000
+Message-ID: <414237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414087#discussion_r2128907264
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commitlint-rs/package.nix b/pkgs/by-name/co/commitlint-rs/package.nix
-> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
->    meta = {
->      description = "Lint commit messages with conventional commit messages";
->      homepage = "https://keisukeyamashita.github.io/commitlint-rs";
-> -    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/${src.rev}";
-> +    changelog = "https://github.com/KeisukeYamashita/commitlint-rs/releases/tag/v${version}";
+Bot-based backport to `release-25.05`, triggered by a label in #388164.
 
-> I agree and I have strong preference for something that doesn't require changing the changelog URL whenever the tag format changes, especially since @r-ryantm does the latter automatically.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Unsurprisingly I also agree and want a treewide preference. The tag format changing happens far less than I expected.
-
-Maybe the point of leverage is the update script and a test inside of that, at the time that the script was run, the change log did not 404.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414237
+base-commit: a774d525e9ec6024b10b1f7dca3d20229e0dadb3

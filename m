@@ -1,15 +1,15 @@
 From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs/redirects: implement mass move of identifiers
-Date: Thu, 05 Jun 2025 11:41:27 +0000
-Message-ID: <411426.reopened.1749123687@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 11:41:46 +0000
+Message-ID: <411426.c2943846960@nixpkgs.nixlore.dev>
 In-Reply-To: <411426@nixpkgs.nixlore.dev>
 References: <411426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411426#issuecomment-2943846960
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed due to missclick.

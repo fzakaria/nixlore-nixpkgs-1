@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcWithPackages: check for existence of dylib dir before find
-Date: Thu, 05 Jun 2025 23:46:05 +0000
-Message-ID: <414242.r2903066955@nixpkgs.nixlore.dev>
-In-Reply-To: <414242@nixpkgs.nixlore.dev>
-References: <414242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protobuf: 6.31.0 -> 6.31.1
+Date: Thu, 05 Jun 2025 23:47:40 +0000
+Message-ID: <414300.c2947004010@nixpkgs.nixlore.dev>
+In-Reply-To: <414300@nixpkgs.nixlore.dev>
+References: <414300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414242#pullrequestreview-2903066955
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414300#issuecomment-2947004010
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NickCao It was already updated (i.e. is currently v31.1).

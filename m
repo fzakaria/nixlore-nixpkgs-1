@@ -1,17 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-orc: 2.1.1 -> 2.1.2
-Date: Thu, 05 Jun 2025 06:00:41 +0000
-Message-ID: <414148.r2898972170@nixpkgs.nixlore.dev>
-In-Reply-To: <414148@nixpkgs.nixlore.dev>
-References: <414148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
+Date: Thu, 05 Jun 2025 06:05:33 +0000
+Message-ID: <414128.rc2128022198@nixpkgs.nixlore.dev>
+In-Reply-To: <414128.patch.b87b889cb37b@nixpkgs.nixlore.dev>
+References: <414128@nixpkgs.nixlore.dev> <414128.patch.b87b889cb37b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414148#pullrequestreview-2898972170
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128#discussion_r2128022198
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
+> @@ -5,55 +5,77 @@
+> [...]
+>      patchShebangs scripts/
+> -    substituteInPlace INSTALL.im --replace /usr $out
+> -    substituteInPlace macros/rawmacros/startdoc.pl --replace /usr/bin/perl ${perl}/bin/perl
+> -    substituteInPlace scripts/yodl2whatever.in --replace getopt ${util-linux}/bin/getopt
+> +    substituteInPlace INSTALL.im \
+> +      --replace-fail "/usr" "$out"
+> +    substituteInPlace macros/rawmacros/startdoc.pl \
+> +      --replace-fail "/usr/bin/perl" "${perl}/bin/perl"
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+```suggestion
+      --replace-fail "/usr/bin/perl" "${lib.getExe perl}"
+```

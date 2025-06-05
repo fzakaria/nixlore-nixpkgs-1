@@ -1,13 +1,13 @@
-From: "alienzj" <alienzj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
-Date: Thu, 05 Jun 2025 02:52:12 +0000
-Message-ID: <409262.rc2127839732@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 02:54:58 +0000
+Message-ID: <409262.rc2127842362@nixpkgs.nixlore.dev>
 In-Reply-To: <409262.rc2104144365@nixpkgs.nixlore.dev>
 References: <409262@nixpkgs.nixlore.dev> <409262.rc2104144365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2127839732
-X-GitHub-Login: alienzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2127842362
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preFixup = ''
 > +    gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
 
-So we just remove below code ?
-
-```
-preFixup = ''
-    gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
-'';
-```
+Yes

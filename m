@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dakhnod" <dakhnod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_uv_0.7.9_=E2=86=92_0.7.11?=
-Date: Thu, 05 Jun 2025 09:54:21 +0000
-Message-ID: <414053.closed.1749117261@nixpkgs.nixlore.dev>
-In-Reply-To: <414053@nixpkgs.nixlore.dev>
-References: <414053@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ntpd: No auto-restart of ntpd daemon
+Date: Thu, 05 Jun 2025 09:55:00 +0000
+Message-ID: <413939.c2943524020@nixpkgs.nixlore.dev>
+In-Reply-To: <413939@nixpkgs.nixlore.dev>
+References: <413939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414053
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413939#issuecomment-2943524020
+X-GitHub-Login: dakhnod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@felbinger sorry, my bad. How did you find out the mainteiner?

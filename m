@@ -1,120 +1,106 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "dio-rz" <dio-rz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owi: init at 0.2-unstable-2025-05-05
-Date: Thu, 05 Jun 2025 04:14:53 +0000
-Message-ID: <414133.patch.c8d48f733f56@nixpkgs.nixlore.dev>
-In-Reply-To: <414133@nixpkgs.nixlore.dev>
-References: <414133@nixpkgs.nixlore.dev>
+Subject: typstPackages.shiroa: shiroa CLI not being installed
+Date: Thu, 05 Jun 2025 04:17:57 +0000
+Message-ID: <414134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414133/commits/c8d48f733f562151d0e56eadad8e7a6f2dec17f8
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414134
+X-GitHub-Login: dio-rz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NLNet project: https://nlnet.nl/project/OWI/
+### Nixpkgs version
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+- Unstable (25.11)
+
+### Describe the bug
+
+I'm reporting an issue encountered when installing the `shiroa` Typst package through Home Manager. While the package installs without explicit errors, the `shiroa` CLI command is not available, indicating its binary is not being properly fetched or installed into the system's PATH.
+
+### Steps to reproduce
+
+I've attempted two declaration methods in my Home Manager configuration:
+
+1.  Directly adding `typstPackages.shiroa`:
+
+    ```nix
+    typst
+    typstPackages.shiroa
+    ```
+
+2.  Including it within `typst.withPackages`:
+
+    ```nix
+    (typst.withPackages (ps: [
+      ps.shiroa
+    ]))
+    ```
+
+In both cases, installation completes without warnings or errors, but the `shiroa` command remains inaccessible in my shell. 
+
+### Expected behaviour
+
+I should be able to use the `shiroa` command in my shell
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+*EDIT:* I've been able to install it temporarily with
+```nix
+  (pkgs.runCommand "shiroa" {
+    src = pkgs.fetchzip {
+      url = "https://github.com/Myriad-Dreamin/shiroa/releases/download/v0.3.0/shiroa-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-5T9xZRVritz+mq+nrD2/FXwQKjPEtrXVlbMEh9mwH5w=";
+    };
+  } ''
+    mkdir -p $out/bin
+    cp $src/shiroa $out/bin/
+    chmod +x $out/bin/shiroa
+  '')
+```
+Any improvement on the declaration is welcome 😃.
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.28, NixOS, 25.11 (Xantusia), 25.11.20250518.292fa7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/wkjmkjrfr9ik1blw8zmv9g5xjl412py8-source`
+
+### Notify maintainers
+
+@cherrypiejam (thanks for including the packages for Typst, much appreciated!)
+
 ---
- pkgs/by-name/ow/owi/package.nix | 92 +++++++++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/ow/owi/package.nix
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-new file mode 100644
-index 000000000000..65d1729540ef
---- /dev/null
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  ocaml-ng,
-+  fetchFromGitHub,
-+  llvmPackages,
-+  rustc,
-+  zig,
-+  makeWrapper,
-+  unstableGitUpdater,
-+}:
-+
-+let
-+  ocamlPackages = ocaml-ng.ocamlPackages_5_1;
-+in
-+ocamlPackages.buildDunePackage rec {
-+  pname = "owi";
-+  version = "0.2-unstable-2025-05-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "ocamlpro";
-+    repo = "owi";
-+    rev = "e4c2e85f1364714a77a925ec29321cf9b8fe90f4";
-+    fetchSubmodules = true;
-+    hash = "sha256-ewaAkSyxtiiE8WcHusOyZDesqI61kCEN3pMb99R7Dkw=";
-+  };
-+
-+  nativeBuildInputs = with ocamlPackages; [
-+    findlib
-+    menhir
-+    # unwrapped because wrapped tries to enforce a target and the build
-+    # script wants to do its own thing
-+    llvmPackages.clang-unwrapped
-+    # lld + llc isn't included in unwrapped, so we pull it in here
-+    llvmPackages.bintools-unwrapped
-+    rustc
-+    zig
-+    makeWrapper
-+  ];
-+
-+  buildInputs = with ocamlPackages; [
-+    bos
-+    cmdliner
-+    digestif
-+    dolmen_type
-+    dune-build-info
-+    dune-site
-+    hc
-+    integers
-+    menhir
-+    menhirLib
-+    ocaml_intrinsics
-+    patricia-tree
-+    prelude
-+    processor
-+    pyml
-+    re2
-+    scfg
-+    sedlex
-+    smtml
-+    uutf
-+    xmlm
-+    yojson
-+    z3
-+    zarith
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/owi \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          llvmPackages.bintools-unwrapped
-+          llvmPackages.clang-unwrapped
-+          rustc
-+          zig
-+        ]
-+      }
-+  '';
-+
-+  doCheck = false;
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Symbolic execution for Wasm, C, C++, Rust and Zig";
-+    homepage = "https://ocamlpro.github.io/owi/";
-+    downloadPage = "https://github.com/OCamlPro/owi";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [ lib.maintainers.ethancedwards8 ];
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "owi";
-+  };
-+}
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414134

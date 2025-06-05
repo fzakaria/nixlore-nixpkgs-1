@@ -1,27 +1,17 @@
-From: "jezcope" <jezcope@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bagit: 1.8.1 -> 1.9b2
-Date: Thu, 05 Jun 2025 13:39:43 +0000
-Message-ID: <413903.rc2128885193@nixpkgs.nixlore.dev>
-In-Reply-To: <413903.rc2127540117@nixpkgs.nixlore.dev>
-References: <413903@nixpkgs.nixlore.dev> <413903.rc2127540117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `stdenv.is` with `stdenv.hostPlatform.is`
+Date: Thu, 05 Jun 2025 13:40:18 +0000
+Message-ID: <413977.r2900387856@nixpkgs.nixlore.dev>
+In-Reply-To: <413977@nixpkgs.nixlore.dev>
+References: <413977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413903#discussion_r2128885193
-X-GitHub-Login: jezcope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413977#pullrequestreview-2900387856
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bagit/default.nix b/pkgs/development/python-modules/bagit/default.nix
-> @@ -10,14 +10,14 @@
-> [...]
->      owner = "LibraryOfCongress";
->      repo = "bagit-python";
->      rev = "v${version}";
-> -    hash = "sha256-t01P7MPWgOrktuW2zF0TIzt6u/jkLmrpD2OnqawhJaI=";
-> +    hash = "sha256-IkRMsCrtX8nS0nrxs5B9csMq1YrI75QLDuT8eTPILkw=";
->    };
->  
->    nativeBuildInputs = [
+Approved.
 
-Added this too :)
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

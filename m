@@ -1,24 +1,27 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth: .so not working with PAM on aarch64-linux
-Date: Tue, 03 Jun 2025 12:20:57 +0000
-Message-ID: <386392.c2934979287@nixpkgs.nixlore.dev>
-In-Reply-To: <386392@nixpkgs.nixlore.dev>
-References: <386392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rott: move to pkgs/by-name tree and add shareware data
+Date: Thu, 05 Jun 2025 22:49:42 +0000
+Message-ID: <386473.c2946708042@nixpkgs.nixlore.dev>
+In-Reply-To: <386473@nixpkgs.nixlore.dev>
+References: <386473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386392#issuecomment-2934979287
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386473#issuecomment-2946708042
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upgrading to 25.05 I am having this issue as well. I was able to find a fix / workaround for it
+## `nixpkgs-review` result
 
-```
-    fixupPhase = ''
-      patchelf --add-needed ${prev.libgcc}/lib/libgcc_s.so.1 $out/libexec/pam_ssh_agent_auth.so
-    '';
-```
-(see https://github.com/pSub/configs/blob/master/nixos/server/overlays/pam_ssh_agent_auth.nix for the complete code)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However, calling patchelf directly does not look like a good solution. I tried many variants listed in this email-thread (https://releases.nixos.org/nix-dev/2013-October/011891.html), but none of those worked for me.
+Command: `nixpkgs-review pr 386473`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rott
+- rott-shareware

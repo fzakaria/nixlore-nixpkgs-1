@@ -1,15 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: freeswitch
-Date: Thu, 05 Jun 2025 01:58:22 +0000
-Message-ID: <412481.c2942495303@nixpkgs.nixlore.dev>
-In-Reply-To: <412481@nixpkgs.nixlore.dev>
-References: <412481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeliner: init at 0-unstable-2024-08-05
+Date: Thu, 05 Jun 2025 07:08:05 +0000
+Message-ID: <412417.r2899111730@nixpkgs.nixlore.dev>
+In-Reply-To: <412417@nixpkgs.nixlore.dev>
+References: <412417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412481#issuecomment-2942495303
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412417#pullrequestreview-2899111730
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug report https://github.com/signalwire/freeswitch/issues/2495, Fix in https://github.com/signalwire/freeswitch/pull/2496.
+I'm concerned about the maintainability of this tool.
+
+It [heavily relies](https://github.com/airbus-cert/timeliner/blob/a41292eec4bb99e5c253343b4e426dee1858906c/README.md?plain=1#L7) on `govaluate`, which was [archived three months ago](https://github.com/Knetic/govaluate/commit/7625b7f8c03df11d0ec9b5617b0ea21e8b8af61b).

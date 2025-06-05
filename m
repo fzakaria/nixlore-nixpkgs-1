@@ -1,33 +1,53 @@
-From: "thkoch2001" <thkoch2001@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: borgbackup 2.x beta
-Date: Thu, 05 Jun 2025 12:42:57 +0000
-Message-ID: <414164.c2944109650@nixpkgs.nixlore.dev>
-In-Reply-To: <414164@nixpkgs.nixlore.dev>
-References: <414164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teleport_17: 17.4.8 -> 17.5.0
+Date: Thu, 05 Jun 2025 12:48:26 +0000
+Message-ID: <414217.c2944134592@nixpkgs.nixlore.dev>
+In-Reply-To: <414217@nixpkgs.nixlore.dev>
+References: <414217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414164#issuecomment-2944109650
-X-GitHub-Login: thkoch2001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414217#issuecomment-2944134592
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to "package" it locally by copying the borg_1 package.nix, adapting `version` and `hash` and adding the file via `(callPackage ./borg2.nix {})`.
+## `nixpkgs-review` result
 
-However borgbackup_2 adds two new python libraries, "borgstore" and "borghash" that I'd also need to "package" somehow.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-So I gave up and did some more research:
+Command: `nixpkgs-review pr 414217`
 
-- When I started using borg two years ago I was mislead by the "beta" label and thought it'd be an acceptable risk to start with version 2. Now it's two years later and borg 2 is still beta and there is a clear statement that there could still be breaking changes between beta releases. - In my understanding beta is something that is pretty much ready and out there for people to try it before it becomes the new stable version.
-- Borgbackup has only one active contributor at the moment.
-- Borgbackup is written in Python.
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/15466586667
 
-I discovered https://github.com/rustic-rs/rustic
+---
+### `x86_64-linux` (sandbox = true)
 
-- A compatible rewrite of [restic](https://restic.net/) (Go) in rust
-- Also only one active contributor, but has restic as fallback
-- packaged in nixpkgs
-- strongly typed language
-- not yet a 1.0 version but [considered usable for interactive use](https://github.com/rustic-rs/rustic/issues/110)
+  :white_check_mark: 2 packages built:
 
-I retract my package request and apologize for the noise. However you might want to keep this issue open for reference for others like me?
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)

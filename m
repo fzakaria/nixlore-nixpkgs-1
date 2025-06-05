@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
-Date: Thu, 05 Jun 2025 14:33:56 +0000
-Message-ID: <414128.rc2129011678@nixpkgs.nixlore.dev>
-In-Reply-To: <414128.rc2128031115@nixpkgs.nixlore.dev>
-References: <414128@nixpkgs.nixlore.dev> <414128.rc2128031115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezstream: 0.6.0 -> 1.0.2
+Date: Thu, 05 Jun 2025 14:36:44 +0000
+Message-ID: <414113.merged.1749134204@nixpkgs.nixlore.dev>
+In-Reply-To: <414113@nixpkgs.nixlore.dev>
+References: <414113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128#discussion_r2129011678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414113
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
-> @@ -5,55 +5,77 @@
-> [...]
-> +    changelog = "https://gitlab.com/fbb-git/yodl/-/blob/${finalAttrs.src.tag}/yodl/changelog";
->      description = "Package that implements a pre-document language and tools to process it";
->      homepage = "https://fbb-git.gitlab.io/yodl/";
-> -    license = licenses.gpl3;
-> -    maintainers = with maintainers; [ pSub ];
-> -    platforms = platforms.linux;
-> +    mainProgram = "yodl";
-> +    license = lib.licenses.agpl3Plus;
-
-That's just an explanation of what "or later" would mean.
+Merged into master as 818845307ec7ccf7503a437fe940cbc2351767f2.

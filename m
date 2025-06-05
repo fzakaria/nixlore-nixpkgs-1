@@ -1,20 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] perlPackages.FileFindRule: patch for CVE-2011-10007
-Date: Thu, 05 Jun 2025 20:03:34 +0000
-Message-ID: <414324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FileFindRule: patch for CVE-2011-10007
+Date: Thu, 05 Jun 2025 20:03:35 +0000
+Message-ID: <414324.patch.671a72cd607b@nixpkgs.nixlore.dev>
+In-Reply-To: <414324@nixpkgs.nixlore.dev>
+References: <414324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414324/commits/671a72cd607bc6bd10e4a8a29eb8e1fee134e568
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #414219.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 01885ade5348ff2502e384f2a07c26ff7582230f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/414324
-base-commit: 0355dea456929a0bcecaa4b85dcafa26a32f8a2d
+ .../FileFindRule-CVE-2011-10007.patch         | 25 +++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              |  3 +++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/FileFindRule-CVE-2011-10007.patch
+
+diff --git a/pkgs/development/perl-modules/FileFindRule-CVE-2011-10007.patch b/pkgs/development/perl-modules/FileFindRule-CVE-2011-10007.patch
+new file mode 100644
+index 000000000000..dd8492c60f21
+--- /dev/null
++++ b/pkgs/development/perl-modules/FileFindRule-CVE-2011-10007.patch
+@@ -0,0 +1,25 @@
++From ca70a73bb147549e62e74751d924b1dbb59d1707 Mon Sep 17 00:00:00 2001
++From: Stig Palmquist <stig@stig.io>
++Date: Thu, 5 Jun 2025 03:45:50 +0200
++Subject: [PATCH] Fix CVE-2011-10007
++
++---
++ lib/File/Find/Rule.pm | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/lib/File/Find/Rule.pm b/lib/File/Find/Rule.pm
++index feccc76..d4dc475 100644
++--- a/lib/File/Find/Rule.pm
+++++ b/lib/File/Find/Rule.pm
++@@ -420,7 +420,7 @@ sub grep {
++ 
++     $self->exec( sub {
++         local *FILE;
++-        open FILE, $_ or return;
+++        open FILE, '<', $_ or return;
++         local ($_, $.);
++         while (<FILE>) {
++             for my $p (@pattern) {
++-- 
++2.49.0
++
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 0ed1d7d89973..36da89ac0647 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13318,6 +13318,9 @@ with self;
+       url = "mirror://cpan/authors/id/R/RC/RCLAMP/File-Find-Rule-0.34.tar.gz";
+       hash = "sha256-fm8WzDPrHyn/Jb7lHVE/S4qElHu/oY7bLTzECi1kyv4=";
+     };
++    patches = [
++      ../development/perl-modules/FileFindRule-CVE-2011-10007.patch
++    ];
+     propagatedBuildInputs = [
+       NumberCompare
+       TextGlob

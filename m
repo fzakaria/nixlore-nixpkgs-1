@@ -1,15 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Thu, 05 Jun 2025 07:15:13 +0000
-Message-ID: <413332.c2943030606@nixpkgs.nixlore.dev>
-In-Reply-To: <413332@nixpkgs.nixlore.dev>
-References: <413332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: Disable broken-on-darwin man pages output
+Date: Thu, 05 Jun 2025 07:27:38 +0000
+Message-ID: <413537.r2899162721@nixpkgs.nixlore.dev>
+In-Reply-To: <413537@nixpkgs.nixlore.dev>
+References: <413537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413332#issuecomment-2943030606
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413537#pullrequestreview-2899162721
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda what do you suggest now? i dont have permission to squash the commits in this particular backport PR and the history is now polluted on master. Is it sufficient that we learned our lesson or do you have something concrete in mind to do?
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

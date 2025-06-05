@@ -1,54 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bagr: init at 0.3.0
-Date: Thu, 05 Jun 2025 05:10:26 +0000
-Message-ID: <414033.r2898883360@nixpkgs.nixlore.dev>
-In-Reply-To: <414033@nixpkgs.nixlore.dev>
-References: <414033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.05.28.08.11.stable_02 -> 0.2025.05.28.08.11.stable_03
+Date: Thu, 05 Jun 2025 05:24:39 +0000
+Message-ID: <413593.merged.1749101079@nixpkgs.nixlore.dev>
+In-Reply-To: <413593@nixpkgs.nixlore.dev>
+References: <413593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414033#pullrequestreview-2898883360
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413593
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This diff and build result look good to me :+1:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414033`
-Commit: `53cbb6a3763c571795a077b133df3884700e0a40`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bagr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bagr
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bagr
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bagr
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Merged into master as b5cfb30b7027c9c5188f45ebeee035a2596946d7.

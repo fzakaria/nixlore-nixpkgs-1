@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/dwl: init module
-Date: Thu, 05 Jun 2025 17:44:42 +0000
-Message-ID: <403978.rc2129558343@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 17:46:59 +0000
+Message-ID: <403978.rc2129571709@nixpkgs.nixlore.dev>
 In-Reply-To: <403978.rc2129508061@nixpkgs.nixlore.dev>
 References: <403978@nixpkgs.nixlore.dev> <403978.rc2129508061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#discussion_r2129558343
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#discussion_r2129571709
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  passthru = {
 > -    tests.version = testers.testVersion {
 
-The version test checks that the package is actually updated (it's possible to update the version and not update the source hash) and completely unrelated to the NixOS test
+ah okay

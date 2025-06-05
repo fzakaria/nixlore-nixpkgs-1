@@ -1,46 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 33.7.1 -> 33.7.2
-Date: Thu, 05 Jun 2025 21:40:27 +0000
-Message-ID: <414347.patch.1e422c37983d@nixpkgs.nixlore.dev>
-In-Reply-To: <414347@nixpkgs.nixlore.dev>
-References: <414347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2503a -> 2506
+Date: Thu, 05 Jun 2025 21:45:13 +0000
+Message-ID: <414336.r2902529206@nixpkgs.nixlore.dev>
+In-Reply-To: <414336@nixpkgs.nixlore.dev>
+References: <414336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414347/commits/1e422c37983d81e275d9b005b2791dafc61f9530
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414336#pullrequestreview-2902529206
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.palemoon.org/releasenotes.shtml#v33.7.2
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 5defd3f14dd5..476f8c8d9dbd 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.7.1";
-+  version = "33.7.2";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -174,11 +174,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-80L93pQaozdyqMnIswWnS+gNo+xVYv5eFVNnLiK/rcU=";
-+          hash = "sha256-GE45GZ+OmNNwRLTD2pcZpqRA66k4q/+lkQnGJG+z6nQ=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-dnDQKRCqADzdotJRUeETqaGV+S+M6/de5LuBgMYYvPE=";
-+          hash = "sha256-yJPmmQ9IkGzort9OPPWzv+LSeJci8VNoso3NLYev51Q=";
-         };
-       };
- 
+Tested locally & working fine.
+
+## `nixpkgs-review` result for [#414336](https://github.com/NixOS/nixpkgs/pull/414336)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 414336`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/15477467601
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

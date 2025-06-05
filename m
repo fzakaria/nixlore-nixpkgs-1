@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests/fscrypt: f2fs auxiliary mount test
-Date: Thu, 05 Jun 2025 00:36:00 +0000
-Message-ID: <414045.r2898565989@nixpkgs.nixlore.dev>
-In-Reply-To: <414045@nixpkgs.nixlore.dev>
-References: <414045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mocket: fix darwin sandbox
+Date: Thu, 05 Jun 2025 00:39:17 +0000
+Message-ID: <414011.merged.1749083957@nixpkgs.nixlore.dev>
+In-Reply-To: <414011@nixpkgs.nixlore.dev>
+References: <414011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414045#pullrequestreview-2898565989
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into staging as a94d9d119f63c5be02cf2644b7c161a8d897ae20.

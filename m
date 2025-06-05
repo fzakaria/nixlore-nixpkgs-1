@@ -1,25 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vllm
-Date: Thu, 05 Jun 2025 20:55:46 +0000
-Message-ID: <413831.c2946209852@nixpkgs.nixlore.dev>
-In-Reply-To: <413831@nixpkgs.nixlore.dev>
-References: <413831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-electron: init at 1.1.1
+Date: Thu, 05 Jun 2025 21:07:19 +0000
+Message-ID: <413696.c2946264224@nixpkgs.nixlore.dev>
+In-Reply-To: <413696@nixpkgs.nixlore.dev>
+References: <413696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831#issuecomment-2946209852
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413696#issuecomment-2946264224
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-    (pkgs.vllm.override { 
-        cudaSupport = true;
-    })
-```
-
-You can't just enable cudaSupport for one package, every dependency (at least torch in this case) should have cuda support enabled. For simplicity, it can be enabled globally:
-
-```nix
-nixpkgs.config.cudaSupport = true;
-```
+@emaryn Thanks for the review, is there anything else of your concern, or you can approve and we can request a merge?

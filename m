@@ -1,50 +1,49 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Ophestra Umiker" <contrib@ophivana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] samba: 4.20.4 -> 4.20.8; ldb: 2.9.1 -> 2.9.2
-Date: Thu, 05 Jun 2025 07:34:56 +0000
-Message-ID: <414158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] samba: fix broken tarball URLs
+Date: Thu, 05 Jun 2025 07:34:57 +0000
+Message-ID: <414158.patch.2afbfbb3148e@nixpkgs.nixlore.dev>
+In-Reply-To: <414158@nixpkgs.nixlore.dev>
+References: <414158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414158/commits/2afbfbb3148e26340501a676a2fc3d71e30dc198
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the same UAF fixed by #414048.
+Samba and cifs-utils source tarballs have been silently moved to
+https://download.samba.org/ without redirects.
 
-Note that samba bumped the ldp version it looks for to >=2.9.2 so we will backport that one as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit cdc2e32ea44cc80433848f75607ca5a76d613310)
 ---
+ pkgs/by-name/ci/cifs-utils/package.nix | 2 +-
+ pkgs/servers/samba/4.x.nix             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414158
-base-commit: eb72ea0b5cc62d4a12727a66825d7c26957091d5
+diff --git a/pkgs/by-name/ci/cifs-utils/package.nix b/pkgs/by-name/ci/cifs-utils/package.nix
+index b96298aa2cd9..0deb89ea46bc 100644
+--- a/pkgs/by-name/ci/cifs-utils/package.nix
++++ b/pkgs/by-name/ci/cifs-utils/package.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   version = "7.1";
+ 
+   src = fetchurl {
+-    url = "mirror://samba/pub/linux-cifs/cifs-utils/${pname}-${version}.tar.bz2";
++    url = "https://download.samba.org/pub/linux-cifs/cifs-utils/${pname}-${version}.tar.bz2";
+     sha256 = "sha256-ohEj92pKajbJZTGJukkY6988/NP5CScwpH/zRQtbWyo=";
+   };
+ 
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index e8e830f23f0e..10946a0803d4 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "4.20.4";
+ 
+   src = fetchurl {
+-    url = "mirror://samba/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
++    url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
+     hash = "sha256-OpLpfq6zRbazIjL1A+FNNPA6eqZMRR/owlihG72pCOU=";
+   };
+ 

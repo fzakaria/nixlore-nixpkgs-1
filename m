@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-server: 8.4.4-4 -> 8.4.5-5
-Date: Thu, 05 Jun 2025 20:48:20 +0000
-Message-ID: <413561.c2946180374@nixpkgs.nixlore.dev>
-In-Reply-To: <413561@nixpkgs.nixlore.dev>
-References: <413561@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vllm
+Date: Thu, 05 Jun 2025 20:55:46 +0000
+Message-ID: <413831.c2946209852@nixpkgs.nixlore.dev>
+In-Reply-To: <413831@nixpkgs.nixlore.dev>
+References: <413831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413561#issuecomment-2946180374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831#issuecomment-2946209852
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+```nix
+    (pkgs.vllm.override { 
+        cudaSupport = true;
+    })
+```
+
+You can't just enable cudaSupport for one package, every dependency (at least torch in this case) should have cuda support enabled. For simplicity, it can be enabled globally:
+
+```nix
+nixpkgs.config.cudaSupport = true;
+```

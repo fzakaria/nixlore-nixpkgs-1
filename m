@@ -1,38 +1,25 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "rkunschke" <rkunschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "level-zero: 1.21.9 -> 1.22.3"
-Date: Thu, 05 Jun 2025 11:54:38 +0000
-Message-ID: <414215.patch.976e324947d1@nixpkgs.nixlore.dev>
-In-Reply-To: <414215@nixpkgs.nixlore.dev>
-References: <414215@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_trilium-next-desktop_and_trilium-next-serve?= =?utf-8?q?r_0.93.0_=E2=86=92_0.94.0?=
+Date: Thu, 05 Jun 2025 11:55:46 +0000
+Message-ID: <414207.c2943891553@nixpkgs.nixlore.dev>
+In-Reply-To: <414207@nixpkgs.nixlore.dev>
+References: <414207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414215/commits/976e324947d107638a4309f17f83c8b3809256dc
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414207#issuecomment-2943891553
+X-GitHub-Login: rkunschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/level-zero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'd rather wait for 0.94.1, 0.94 has a few critical bugs like [TriliumNext/trilium#5761](https://github.com/TriliumNext/trilium/issues/5761)
 
-diff --git a/pkgs/by-name/le/level-zero/package.nix b/pkgs/by-name/le/level-zero/package.nix
-index 214052fae46f..489c12d049e9 100644
---- a/pkgs/by-name/le/level-zero/package.nix
-+++ b/pkgs/by-name/le/level-zero/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.22.3";
-+  version = "1.21.9";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     tag = "v${version}";
--    hash = "sha256-yCrfaAoxvsDngfayw13/HqL4RW/gC+eRls6WgIELWHE=";
-+    hash = "sha256-I9jCS4ZDEfOH/2kgIgeNne96Z5YZdzsmUGXza8PmXZI=";
-   };
- 
-   nativeBuildInputs = [
+That is a valid reason. I close the issue as not planed. Thank you for that quick response. 
+
+> [@rkunschke](https://github.com/rkunschke) , a release will be coming soon.
+> 
+> In the meantime you can use the freshly baked Nix flake (special thanks to [@FliegendeWurst](https://github.com/FliegendeWurst)) to target the upcoming release candidate:
+> 
+> nix run github:TriliumNext/Notes/develop
+
+That is a good option to check the development version and report bugs before they get released. Good to see that available to nixos.

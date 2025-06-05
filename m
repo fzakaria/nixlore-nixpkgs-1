@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: remove `--preserve=mode` from `cp` in `defaultUnpack`
-Date: Thu, 05 Jun 2025 00:07:56 +0000
-Message-ID: <413959.r2898460264@nixpkgs.nixlore.dev>
-In-Reply-To: <413959@nixpkgs.nixlore.dev>
-References: <413959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-synapse-plugins.synapse-http-antispam: 0.3.0 -> 0.4.0
+Date: Thu, 05 Jun 2025 00:10:17 +0000
+Message-ID: <413592.merged.1749082217@nixpkgs.nixlore.dev>
+In-Reply-To: <413592@nixpkgs.nixlore.dev>
+References: <413592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413959#pullrequestreview-2898460264
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413592
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think I buy it, not just on the provided grounds but also because of [`dontMakeSourcesWritable`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-dontMakeSourcesWritable) -- which, unless it is set, which is rare -- paves over the modes created in unpack with `chmod -R u+w -- "$sourceRoot"`.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into release-25.05 as 85f9b3f49ffd5d91db37b7e1791222097dec2e44.

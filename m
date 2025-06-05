@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: 1.3.1 -> 1.4.0
-Date: Thu, 05 Jun 2025 02:11:36 +0000
-Message-ID: <414114.patch.17a870ecc6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <414114@nixpkgs.nixlore.dev>
-References: <414114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wstunnel: 10.3.0 -> 10.4.2
+Date: Thu, 05 Jun 2025 02:14:27 +0000
+Message-ID: <414091.rc2127809184@nixpkgs.nixlore.dev>
+In-Reply-To: <414091.r2898674994@nixpkgs.nixlore.dev>
+References: <414091@nixpkgs.nixlore.dev> <414091.r2898674994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414114/commits/17a870ecc6c77e51ff8b6aeabf4b171fecc33406
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414091#discussion_r2127809184
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+> @@ -394,6 +400,7 @@ let
+>                  socket-so-mark = soMark;
+>                  http-upgrade-path-prefix = upgradePathPrefix;
+>                  tls-sni-override = tlsSNI;
+> +                tls-ech-enable = tlsEch;
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 2777e107511a..78f4507e939b 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sane-backends";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "sane-project";
-     repo = "backends";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4mwPGeRsyzngDxBQ8/48mK+VR9LYV6082xr8lTrUZrk=";
-+    hash = "sha256-e7Wjda+CobYatblvVCGkMAO2aWrdSCp7q+qIEGnGDCY=";
-   };
- 
-   postPatch = ''
+Can we use https://github.com/NixOS/rfcs/pull/42 instead?

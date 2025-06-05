@@ -1,25 +1,29 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "wgordon17" <wgordon17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traccar: Rework configuration file creation.
-Date: Thu, 05 Jun 2025 17:09:20 +0000
-Message-ID: <413653.rc2129390518@nixpkgs.nixlore.dev>
-In-Reply-To: <413653.rc2127438195@nixpkgs.nixlore.dev>
-References: <413653@nixpkgs.nixlore.dev> <413653.rc2127438195@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vllm
+Date: Thu, 05 Jun 2025 17:11:00 +0000
+Message-ID: <413831.c2945325076@nixpkgs.nixlore.dev>
+In-Reply-To: <413831@nixpkgs.nixlore.dev>
+References: <413831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413653#discussion_r2129390518
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413831#issuecomment-2945325076
+X-GitHub-Login: wgordon17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
-> @@ -65,7 +83,7 @@ in
->  
->    config =
->      let
-> -      configuration = mkConfig cfg.settings;
-> +      configuration = if cfg.settingsPath != null then cfg.settingsPath else mkConfig cfg.settings;
+Although building with an overridden version didn't appear to help 😞 
 
-I test such module changes by cherry-picking the commit to my nixos-unstable and building the configuration.
-
-In this case, it's already rolled out to my personal traccar instance.
+```
+    (
+      (pkgs.vllm.overrideAttrs (old: rec {
+        version = "0.9.0.1";
+        src = pkgs.fetchFromGitHub {
+          owner = "vllm-project";
+          repo = "vllm";
+          tag = "v${version}";
+          hash = "sha256-gNe/kdsDQno8Fd6mo29feWmbyC0c2+kljlVxY4v7R9U=";
+        };
+      })).override { cudaSupport = true; }
+    )
+```

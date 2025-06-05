@@ -1,48 +1,42 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] nixos/tests/netbox: Adjust (upgrade) test for 4.3.0+, drop tests for 3.7
-Date: Thu, 05 Jun 2025 22:57:52 +0000
-Message-ID: <414367.patch.8a244f67c68d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python312Packages.netbox-attachments: only build for python version of netbox
+Date: Thu, 05 Jun 2025 22:57:53 +0000
+Message-ID: <414367.patch.c314d6fbe8df@nixpkgs.nixlore.dev>
 In-Reply-To: <414367@nixpkgs.nixlore.dev>
 References: <414367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367/commits/8a244f67c68d02861f58381b6c84e13a44020e5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367/commits/c314d6fbe8df5f2ac64a4be13118a442742cd08e
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix               | 2 +-
- nixos/tests/web-apps/netbox-upgrade.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/netbox-attachments/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f2071a9f68e8..f9fc10ec18e9 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -913,9 +913,9 @@ in
-   networking.scripted = handleTest ./networking/networkd-and-scripted.nix { networkd = false; };
-   networking.networkd = handleTest ./networking/networkd-and-scripted.nix { networkd = true; };
-   networking.networkmanager = handleTest ./networking/networkmanager.nix { };
--  netbox_3_7 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_3_7; };
-   netbox_4_1 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_1; };
-   netbox_4_2 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_2; };
-+  netbox_4_3 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_3; };
-   netbox-upgrade = runTest ./web-apps/netbox-upgrade.nix;
-   # TODO: put in networking.nix after the test becomes more complete
-   networkingProxy = runTest ./networking-proxy.nix;
-diff --git a/nixos/tests/web-apps/netbox-upgrade.nix b/nixos/tests/web-apps/netbox-upgrade.nix
-index 1a8c9599206d..29b553829dcb 100644
---- a/nixos/tests/web-apps/netbox-upgrade.nix
-+++ b/nixos/tests/web-apps/netbox-upgrade.nix
-@@ -1,7 +1,7 @@
- { lib, pkgs, ... }:
- let
--  oldNetbox = "netbox_4_1";
--  newNetbox = "netbox_4_2";
-+  oldNetbox = "netbox_4_2";
-+  newNetbox = "netbox_4_3";
+diff --git a/pkgs/development/python-modules/netbox-attachments/default.nix b/pkgs/development/python-modules/netbox-attachments/default.nix
+index 88fbf9a619ba..cdc92b007688 100644
+--- a/pkgs/development/python-modules/netbox-attachments/default.nix
++++ b/pkgs/development/python-modules/netbox-attachments/default.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonAtLeast,
+   fetchFromGitHub,
+   setuptools,
++  python,
+   netbox,
+   django,
+   netaddr,
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "7.2.0";
+   pyproject = true;
  
-   apiVersion =
-     version:
+-  disabled = pythonAtLeast "3.13";
++  disabled = python.pythonVersion != netbox.python.pythonVersion;
+ 
+   src = fetchFromGitHub {
+     owner = "Kani999";

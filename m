@@ -1,19 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.6 -> 1.0.11
-Date: Thu, 05 Jun 2025 07:51:43 +0000
-Message-ID: <413858.c2943127995@nixpkgs.nixlore.dev>
-In-Reply-To: <413858@nixpkgs.nixlore.dev>
-References: <413858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velero: remove with lib;
+Date: Thu, 05 Jun 2025 07:54:51 +0000
+Message-ID: <414006.r2899243644@nixpkgs.nixlore.dev>
+In-Reply-To: <414006@nixpkgs.nixlore.dev>
+References: <414006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413858#issuecomment-2943127995
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414006#pullrequestreview-2899243644
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> According to https://registry.npmjs.org/@anthropic-ai/claude-code/
-> 
-> 1.0.11 is out now; notably it features support for the "pro" plan
+Approved.
 
-Good point, updated the PR to be 1.0.11
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

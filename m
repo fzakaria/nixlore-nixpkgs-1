@@ -1,15 +1,27 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
-Date: Tue, 03 Jun 2025 22:44:25 +0000
-Message-ID: <395169.c2937537712@nixpkgs.nixlore.dev>
-In-Reply-To: <395169@nixpkgs.nixlore.dev>
-References: <395169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nusmw: 2.6.0 -> 2.7.0
+Date: Thu, 05 Jun 2025 17:15:02 +0000
+Message-ID: <395267.c2945337903@nixpkgs.nixlore.dev>
+In-Reply-To: <395267@nixpkgs.nixlore.dev>
+References: <395267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2937537712
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395267#issuecomment-2945337903
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. And you're right @emilazy, I set `dummy = "foo";` in libarchive _without_ the `ld64` patch, and got the same error. I just forgot that fact amidst all the other changes I've tried recently. The patch looks good, in other words. I'll stop taking up more space in this channel with the libarchive discussion.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395267`
+Commit: `07a75f055e26a607ffff0d955109a8918479acca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nusmv

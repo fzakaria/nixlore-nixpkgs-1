@@ -1,19 +1,15 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.50.5 -> 1.0.0
-Date: Thu, 05 Jun 2025 16:41:35 +0000
-Message-ID: <414117.r2901034491@nixpkgs.nixlore.dev>
-In-Reply-To: <414117@nixpkgs.nixlore.dev>
-References: <414117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Revert "libfaketime: 0.9.10 -> 0.9.11"
+Date: Thu, 05 Jun 2025 16:42:24 +0000
+Message-ID: <414065.c2945207417@nixpkgs.nixlore.dev>
+In-Reply-To: <414065@nixpkgs.nixlore.dev>
+References: <414065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414117#pullrequestreview-2901034491
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414065#issuecomment-2945207417
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. ty!
-
-Reviewed-by: aspauldingcode <aspauldingcode@users.noreply.github.com>
+Thanks, I thought I already did this

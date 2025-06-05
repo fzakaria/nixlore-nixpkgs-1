@@ -1,30 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "esp0xdeadbeef" <esp0xdeadbeef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
-Date: Thu, 05 Jun 2025 20:06:12 +0000
-Message-ID: <414281.rc2130152405@nixpkgs.nixlore.dev>
-In-Reply-To: <414281.patch.7534a8ad2cc5@nixpkgs.nixlore.dev>
-References: <414281@nixpkgs.nixlore.dev> <414281.patch.7534a8ad2cc5@nixpkgs.nixlore.dev>
+Subject: Re: lxc: unpriv containers fail to start on 25.05 with "Failed to preserve net namespace"
+Date: Thu, 05 Jun 2025 20:07:27 +0000
+Message-ID: <414057.c2946001524@nixpkgs.nixlore.dev>
+In-Reply-To: <414057@nixpkgs.nixlore.dev>
+References: <414057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2130152405
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414057#issuecomment-2946001524
+X-GitHub-Login: esp0xdeadbeef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/patricia-tree/default.nix b/pkgs/development/ocaml-modules/patricia-tree/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    owner = "codex-semantics-library";
-> +    repo = "patricia-tree";
-> +    tag = "v${version}";
-> +    hash = "sha256-lpmU0KhsyIHxPBiw38ssA7XFEMsRvOT03MByoJG88Xs=";
-> +  };
-> +
-> +  strictDeps = true;
-> +
+It never built correctly on 25.05, at least if I'm interpreting the [Hydra logs for 25.05 LXC tests](https://hydra.nixos.org/job/nixos/release-25.05/nixos.tests.lxc.x86_64-linux/all) correctly.
+The commit you're referencing is newer than this bug.
 
-```suggestion
-```
+Just to be clear - I'm not a developer, just an LXC-unprivileged user.
 
-This line is redundant.
+EDIT: 
+You might be right - it looks like trunk (unstable) started building successfully about a week ago.

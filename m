@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: fix type of mapHashBucketSize
-Date: Thu, 05 Jun 2025 11:51:51 +0000
-Message-ID: <413269.rc2128666173@nixpkgs.nixlore.dev>
-In-Reply-To: <413269.patch.4a2a4193f9f3@nixpkgs.nixlore.dev>
-References: <413269@nixpkgs.nixlore.dev> <413269.patch.4a2a4193f9f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval/compare/get-nixos-module-maintainers.nix: init
+Date: Thu, 05 Jun 2025 11:58:58 +0000
+Message-ID: <413097.c2943902110@nixpkgs.nixlore.dev>
+In-Reply-To: <413097@nixpkgs.nixlore.dev>
+References: <413097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413269#discussion_r2128666173
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413097#issuecomment-2943902110
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1002,13 +1002,7 @@ in
-> [...]
-> -            64
-> -            128
-> -          ]
-> -        );
-> +        type = types.nullOr (types.ints.positive);
->          default = null;
->          description = ''
->            Sets the bucket size for the map variables hash tables. Default
+I managed to get `nix-instantiate` working with `--strict` (TIL), which enables a shebang-based solution. I believe the single file, simplicity and faster evaluation times (no nix-shell shebang) outweights any benefit a `module-list.nix` presence check would bring.
 
-Maybe we can add https://nginx.org/en/docs/hash.html to the description? Otherwise LGTM
+I fixed two `meta.maintainer` errors in `nixos/` and ran some testing: https://gist.github.com/pbsds/d6d656327abdde6493be172d1185eddf

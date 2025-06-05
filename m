@@ -1,27 +1,29 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 18:51:31 +0000
-Message-ID: <414273.rc2129843483@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2129338623@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2129338623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] veilid: 0.4.6 -> 0.4.7
+Date: Thu, 05 Jun 2025 18:52:11 +0000
+Message-ID: <414287.c2945693112@nixpkgs.nixlore.dev>
+In-Reply-To: <414287@nixpkgs.nixlore.dev>
+References: <414287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2129843483
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414287#issuecomment-2945693112
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    networkx
-> +    decorator
-> +    snappy-manifolds
-> +    knot-floer-homology
-> +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
+## `nixpkgs-review` result
 
-In that case it won't be available until the next release, so what should I do before then?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414287`
+Commit: `d8aee5106305650a446b39ca6b74636186233456`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib

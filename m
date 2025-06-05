@@ -1,15 +1,20 @@
-From: "phucisstupid" <phucisstupid@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Darwin] glibc-nolibgcc-2.38-27 not available on the requested hostPlatform
-Date: Wed, 14 May 2025 01:54:16 +0000
-Message-ID: <272016.c2878395976@nixpkgs.nixlore.dev>
-In-Reply-To: <272016@nixpkgs.nixlore.dev>
-References: <272016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
+Date: Thu, 05 Jun 2025 23:03:49 +0000
+Message-ID: <271762.c2946783031@nixpkgs.nixlore.dev>
+In-Reply-To: <271762@nixpkgs.nixlore.dev>
+References: <271762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272016#issuecomment-2878395976
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#issuecomment-2946783031
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WE NEED FIX
+I should have time to review this soon.
+
+@ShamrockLee:
+
+1. What other PRs should I take a look at first?
+2. What other PRs should I take a look at after this?

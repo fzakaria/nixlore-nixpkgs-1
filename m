@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gentium: 6.200 -> 7.000
-Date: Thu, 05 Jun 2025 15:47:00 +0000
-Message-ID: <414001.rc2129163612@nixpkgs.nixlore.dev>
-In-Reply-To: <414001.patch.c93299fd4476@nixpkgs.nixlore.dev>
-References: <414001@nixpkgs.nixlore.dev> <414001.patch.c93299fd4476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] google-cloud-sdk: 2nd fix for pyopenssl
+Date: Thu, 05 Jun 2025 16:07:05 +0000
+Message-ID: <413872.c2945116266@nixpkgs.nixlore.dev>
+In-Reply-To: <413872@nixpkgs.nixlore.dev>
+References: <413872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414001#discussion_r2129163612
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872#issuecomment-2945116266
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gentium-plus/package.nix b/pkgs/by-name/ge/gentium-plus/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    install -Dm644 *.ttf -t $out/share/fonts/truetype
-> +    install -Dm644 FONTLOG.txt README.txt -t $out/share/doc/${pname}-${version}
-> +    cp -r documentation $out/share/doc/${pname}-${version}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+> I don't think we have a policy for this situation so it might be worth opening an issue to discuss this. I think the best thing to do is to change the second commit message. Squashing the commits won't work here because then the "cherry-picked from" information would be lost.
 
-Nit: It'd be nice to apply the `with lib;` and `finalAttrs` comments on the simply renamed file.
+we need a more pragmatic approach, my colleagues can not work because of an issue which is open for 4 months already and the backport is still missing.
+
+http://github.com/NixOS/nixpkgs/pull/414271

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: 10.9.1 -> 10.10.0 and moved to own directory
-Date: Thu, 05 Jun 2025 04:47:11 +0000
-Message-ID: <414054.merged.1749098831@nixpkgs.nixlore.dev>
-In-Reply-To: <414054@nixpkgs.nixlore.dev>
-References: <414054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.ffmpeg: 1.2.1 -> 1.2.5
+Date: Thu, 05 Jun 2025 04:50:30 +0000
+Message-ID: <413753.r2898805786@nixpkgs.nixlore.dev>
+In-Reply-To: <413753@nixpkgs.nixlore.dev>
+References: <413753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414054
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413753#pullrequestreview-2898805786
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be60c33b8347c788014f77eb21695b345b888c3e.
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>

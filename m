@@ -1,27 +1,34 @@
-From: "Brisingr05" <Brisingr05@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2025.3 -> 2025.6
-Date: Thu, 05 Jun 2025 16:55:57 +0000
-Message-ID: <413876.c2945268839@nixpkgs.nixlore.dev>
-In-Reply-To: <413876@nixpkgs.nixlore.dev>
-References: <413876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.11 -> 2.4.12
+Date: Thu, 05 Jun 2025 17:01:09 +0000
+Message-ID: <413713.r2901152387@nixpkgs.nixlore.dev>
+In-Reply-To: <413713@nixpkgs.nixlore.dev>
+References: <413713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413876#issuecomment-2945268839
-X-GitHub-Login: Brisingr05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413713#pullrequestreview-2901152387
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+#### Review per https://github.com/NixOS/nixpkgs/tree/c2a03962b8e24e669fb37b7df10e7c79531ff1a4/pkgs#package-updates
 
-Command: `nixpkgs-review pr 413876`
-Commit: `5daa0703d6c17e5f9e4c2f392663919fdffc35cc`
+##### Reviewed points
 
----
-### `x86_64-linux`
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [ ] executables tested on `x86_64-linux`
+- [x] any change of upstream are verified
+- [ ] all depending packages build
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
 
-  :white_check_mark: 1 package built:
+More (tested after cherry-picking onto [recent `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/c2a03962b8e24e669fb37b7df10e7c79531ff1a4/pkgs#package-updates)):
 
-- mullvad
+- [x] `cups.tests` pass
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>

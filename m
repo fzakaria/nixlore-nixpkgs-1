@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfilemanager: drop
-Date: Thu, 05 Jun 2025 01:35:46 +0000
-Message-ID: <413566.merged.1749087346@nixpkgs.nixlore.dev>
-In-Reply-To: <413566@nixpkgs.nixlore.dev>
-References: <413566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.20.4 -> 4.20.8
+Date: Thu, 05 Jun 2025 02:26:44 +0000
+Message-ID: <414048.c2942545850@nixpkgs.nixlore.dev>
+In-Reply-To: <414048@nixpkgs.nixlore.dev>
+References: <414048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413566
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414048#issuecomment-2942545850
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da5af46a09eeb2b1c8f4193d626727d5b7460601.
+> Fix heap-user-after-free with association groups.
+
+I think this should be backported.

@@ -1,107 +1,50 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: use testers.testVersion instead of versionCheckHook
-Date: Thu, 05 Jun 2025 05:00:20 +0000
-Message-ID: <414140.c2942752495@nixpkgs.nixlore.dev>
-In-Reply-To: <414140@nixpkgs.nixlore.dev>
-References: <414140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yamlfmt: 0.16.0 -> 0.17.0
+Date: Thu, 05 Jun 2025 05:04:58 +0000
+Message-ID: <414143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414140#issuecomment-2942752495
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414143
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/google/yamlfmt/compare/refs/tags/v0.16.0...refs/tags/v0.17.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/google/yamlfmt/releases/tag/v0.17.0
 
-Command: `nixpkgs-review pr 414140 --package jq.tests --package tests.stdenv`
-Commit: `c3ffb4899181c2da441ca29c02ae837e1bb2a230`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 81 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- jq.tests.version
-- tests.stdenv.hooks.compress-man-pages
-- tests.stdenv.hooks.make-symlinks-relative
-- tests.stdenv.hooks.make-symlinks-relative.man (tests.stdenv.hooks.make-symlinks-relative.man.man)
-- tests.stdenv.hooks.move-docs
-- tests.stdenv.hooks.move-lib64
-- tests.stdenv.hooks.move-sbin
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.hooks.patch-shebangs
-- tests.stdenv.hooks.prune-libtool-files
-- tests.stdenv.hooks.reproducible-builds
-- tests.stdenv.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.outputs-no-out
-- tests.stdenv.structuredAttrsByDefault.hooks.compress-man-pages
-- tests.stdenv.structuredAttrsByDefault.hooks.make-symlinks-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.make-symlinks-relative.man (tests.stdenv.structuredAttrsByDefault.hooks.make-symlinks-relative.man.man)
-- tests.stdenv.structuredAttrsByDefault.hooks.move-docs
-- tests.stdenv.structuredAttrsByDefault.hooks.move-lib64
-- tests.stdenv.structuredAttrsByDefault.hooks.move-sbin
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.patch-shebangs
-- tests.stdenv.structuredAttrsByDefault.hooks.prune-libtool-files
-- tests.stdenv.structuredAttrsByDefault.hooks.reproducible-builds
-- tests.stdenv.structuredAttrsByDefault.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info (tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.info, tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.man)
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man (tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.info, tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.man)
-- tests.stdenv.structuredAttrsByDefault.test-concat-strings-sep
-- tests.stdenv.structuredAttrsByDefault.test-concat-to
-- tests.stdenv.structuredAttrsByDefault.test-golden-example-structuredAttrs
-- tests.stdenv.structuredAttrsByDefault.test-prepend-append-to-var
-- tests.stdenv.structuredAttrsByDefault.test-structured-env-attrset
-- tests.stdenv.test-cc-wrapper-substitutions
-- tests.stdenv.test-cc-wrapper-substitutions.info (tests.stdenv.test-cc-wrapper-substitutions.info.info, tests.stdenv.test-cc-wrapper-substitutions.info.man)
-- tests.stdenv.test-cc-wrapper-substitutions.man (tests.stdenv.test-cc-wrapper-substitutions.man.info, tests.stdenv.test-cc-wrapper-substitutions.man.man)
-- tests.stdenv.test-concat-strings-sep
-- tests.stdenv.test-concat-to
-- tests.stdenv.test-env-attrset
-- tests.stdenv.test-env-derivation
-- tests.stdenv.test-inputDerivation
-- tests.stdenv.test-inputDerivation-fixed-output
-- tests.stdenv.test-prepend-append-to-var
-- tests.stdenv.test-structured-env-attrset
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414143
+base-commit: e863e0fe1e9e24fc58e17e7abac6ce0024e87e7b

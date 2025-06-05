@@ -1,27 +1,28 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 18:26:19 +0000
-Message-ID: <414273.rc2129738541@nixpkgs.nixlore.dev>
-In-Reply-To: <414273.rc2129338623@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev> <414273.rc2129338623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.16.4 -> 3.16.5
+Date: Thu, 05 Jun 2025 18:27:41 +0000
+Message-ID: <414220.c2945610180@nixpkgs.nixlore.dev>
+In-Reply-To: <414220@nixpkgs.nixlore.dev>
+References: <414220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2129738541
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414220#issuecomment-2945610180
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    networkx
-> +    decorator
-> +    snappy-manifolds
-> +    knot-floer-homology
-> +  ] ++ lib.optionals include15CrossingKnots [ snappy-15-knots ];
+## `nixpkgs-review` result
 
-Does this just require patching `pyproject.toml`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414220`
+Commit: `79f10f152cdb33b22ba88eb0a2e0c9bae15d551a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nextcloud-client
+- nextcloud-client.dev

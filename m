@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.4 -> 4.20.8
-Date: Thu, 05 Jun 2025 02:26:44 +0000
-Message-ID: <414048.c2942545850@nixpkgs.nixlore.dev>
-In-Reply-To: <414048@nixpkgs.nixlore.dev>
-References: <414048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] python3Packages.requests: fix netrc credential leak vulnerability
+Date: Thu, 05 Jun 2025 02:39:40 +0000
+Message-ID: <413954.merged.1749091180@nixpkgs.nixlore.dev>
+In-Reply-To: <413954@nixpkgs.nixlore.dev>
+References: <413954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414048#issuecomment-2942545850
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413954
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fix heap-user-after-free with association groups.
-
-I think this should be backported.
+Merged into staging-25.05 as 4861675a33309f594b1d458b96bb011be116611a.

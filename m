@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackhole: init at 0.6.1
-Date: Thu, 05 Jun 2025 09:33:08 +0000
-Message-ID: <413992.rc2128401520@nixpkgs.nixlore.dev>
-In-Reply-To: <413992.rc2128386576@nixpkgs.nixlore.dev>
-References: <413992@nixpkgs.nixlore.dev> <413992.rc2128386576@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_uv_0.7.9_=E2=86=92_0.7.11?=
+Date: Thu, 05 Jun 2025 09:54:21 +0000
+Message-ID: <414053.closed.1749117261@nixpkgs.nixlore.dev>
+In-Reply-To: <414053@nixpkgs.nixlore.dev>
+References: <414053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413992#discussion_r2128401520
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414053
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-thats not even the issue.... You formatted the whole thing with obviously the wrong formatter.
-
-Also: i said overrides are the way. I did *NOT* say to put aliases to those overrides into `all-packages.nix`. You could have just let the user set the overrides...
+Closed.

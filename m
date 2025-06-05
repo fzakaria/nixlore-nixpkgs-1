@@ -1,16 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_5_1: 5.1.9 -> 5.1.10
+Subject: [PATCH 1/1] python3Packages.django_5_1: 5.1.9 -> 5.1.10
 Date: Thu, 05 Jun 2025 12:30:22 +0000
-Message-ID: <414118.c2944054043@nixpkgs.nixlore.dev>
-In-Reply-To: <414118@nixpkgs.nixlore.dev>
-References: <414118@nixpkgs.nixlore.dev>
+Message-ID: <414226.patch.b46979eb0eca@nixpkgs.nixlore.dev>
+In-Reply-To: <414226@nixpkgs.nixlore.dev>
+References: <414226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414118#issuecomment-2944054043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414226/commits/b46979eb0eca9bc310b7f2a9f290018b3d776262
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #414226
+https://docs.djangoproject.com/en/5.1/releases/5.1.10/
+https://www.djangoproject.com/weblog/2025/jun/04/security-releases/
+
+Fixes: CVE-2025-48432
+(cherry picked from commit 00d8ed7ae2c235763b514308104fa803eecc24ec)
+---
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index eb671dc26524..db7c77093cfa 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.1.9";
++  version = "5.1.10";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-uBP6MoVjPUtNu6KxLjaYmKTN42JIUCTJSuSnQWSxyQU=";
++    hash = "sha256-+VsTrlff1eBGaVBqRHNOivVXqBkfjZvY2dzawE1sOOQ=";
+   };
+ 
+   patches =

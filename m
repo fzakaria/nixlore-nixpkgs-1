@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gvisor: 20240401.0 -> 20250512.0
-Date: Thu, 05 Jun 2025 22:46:46 +0000
-Message-ID: <414004.c2946693580@nixpkgs.nixlore.dev>
-In-Reply-To: <414004@nixpkgs.nixlore.dev>
-References: <414004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bagit: 1.8.1 -> 1.9b2
+Date: Thu, 05 Jun 2025 22:47:32 +0000
+Message-ID: <413903.c2946697965@nixpkgs.nixlore.dev>
+In-Reply-To: <413903@nixpkgs.nixlore.dev>
+References: <413903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414004#issuecomment-2946693580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413903#issuecomment-2946697965
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 414004`
-Commit: `d840443d2e3f41fed7b1c2db02dc72ff2a88f40d`
+Command: `nixpkgs-review pr 413903`
+Commit: `27145333ab14bd6a7955272fb0b386905b130773`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- gvisor
+- cwltool
+- cwltool.dist
+- python312Packages.bagit
+- python312Packages.bagit.dist
+- python313Packages.bagit
+- python313Packages.bagit.dist

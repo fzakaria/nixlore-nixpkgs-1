@@ -1,21 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "stalwart-mail: build against system jemalloc"
-Date: Thu, 05 Jun 2025 13:58:49 +0000
-Message-ID: <414235.c2944532580@nixpkgs.nixlore.dev>
-In-Reply-To: <414235@nixpkgs.nixlore.dev>
-References: <414235@nixpkgs.nixlore.dev>
+Subject: Re: lxc: unpriv containers fail to start on 25.05 with "Failed to preserve net namespace"
+Date: Thu, 05 Jun 2025 13:59:02 +0000
+Message-ID: <414057.c2944533860@nixpkgs.nixlore.dev>
+In-Reply-To: <414057@nixpkgs.nixlore.dev>
+References: <414057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414235#issuecomment-2944532580
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414057#issuecomment-2944533860
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It passed in ofborg at the time.
-> 
-> Sad...
+This works on unstable, but not on 25.05? How long has this arrangement persisted? I guess it's possible https://github.com/NixOS/nixpkgs/pull/411282 affects this, so I've marked it for backport.
 
-Yeah, that's kind of annoying. I'm uncertain what exactly made it pass, but fail on my system + other systems. I know my friend tried to compile it at least two times on his system, and I did the same, and the same on my server. But either way, I appreciate the hard work you've put into the PR, and your prompt response on this PR as well. Hopefully it can be fixed in the future :)
-
-Feel free to ping me, if you give it another shot, and need me to build it in the future :)
+Admittedly I know very little about using bare lxc containers. I maintain the lxc package primarily for use with incus, so I lean on users of bare lxc to help troubleshoot things with their use.

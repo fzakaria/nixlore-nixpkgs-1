@@ -1,17 +1,15 @@
-From: "zoriya" <zoriya@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csharpier: 0.30.6 -> 1.0.2
-Date: Thu, 05 Jun 2025 08:41:22 +0000
-Message-ID: <413857.r2899389196@nixpkgs.nixlore.dev>
-In-Reply-To: <413857@nixpkgs.nixlore.dev>
-References: <413857@nixpkgs.nixlore.dev>
+Subject: Re: vscode.fhs: Transparent window
+Date: Thu, 05 Jun 2025 09:06:27 +0000
+Message-ID: <414012.c2943358481@nixpkgs.nixlore.dev>
+In-Reply-To: <414012@nixpkgs.nixlore.dev>
+References: <414012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413857#pullrequestreview-2899389196
-X-GitHub-Login: zoriya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414012#issuecomment-2943358481
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zoriya <zoriya@users.noreply.github.com>
+All I can say is somewhere in your config there is that environment variable. You have to remove that line, or you can set it explicitly equal to 0.

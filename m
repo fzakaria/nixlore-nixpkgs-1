@@ -1,50 +1,46 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
-Date: Thu, 05 Jun 2025 16:37:11 +0000
-Message-ID: <414281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ocamlPackages.pyml: fix tests in sandbox
+Date: Thu, 05 Jun 2025 16:37:12 +0000
+Message-ID: <414281.patch.eec273f625a7@nixpkgs.nixlore.dev>
+In-Reply-To: <414281@nixpkgs.nixlore.dev>
+References: <414281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281/commits/eec273f625a701ffbc39c9a4ad7e631c48a76123
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-OCaml dependies for the `owi` package: https://github.com/NixOS/nixpkgs/pull/414133
-The `owi` package only builds on ocaml version 5.3, not 5.1. However, I have to use 5.1 because the `stdcompat` library does not build on 5.3 and I am waiting on upstream to support it. It is in the works. I thought I would add the package deps so that they are in nixpkgs and available for as many people as possible.
+This package is disabled on the latest ocaml version, so its test
+failures went under the radar. I discovered it by trying to build it
+with ocaml-ng.ocamlPackages_5_1.pyml.
 
-This work is in preparation for Summer of Nix 2025, funded by the NLNet and NixOS Foundation, among others.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/development/ocaml-modules/pyml/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414281
-base-commit: 1617f5ee30b462b3851a2cb694375fd25daa7cff
+diff --git a/pkgs/development/ocaml-modules/pyml/default.nix b/pkgs/development/ocaml-modules/pyml/default.nix
+index 2d63152d9f6b..52e00de5846e 100644
+--- a/pkgs/development/ocaml-modules/pyml/default.nix
++++ b/pkgs/development/ocaml-modules/pyml/default.nix
+@@ -5,6 +5,7 @@
+   utop,
+   python3,
+   stdcompat,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildDunePackage rec {
+@@ -18,6 +19,10 @@ buildDunePackage rec {
+     sha256 = "sha256-0Yy5T/S3Npwt0XJmEsdXGg5AXYi9vV9UG9nMSzz/CEc=";
+   };
+ 
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   buildInputs = [
+     utop
+   ];

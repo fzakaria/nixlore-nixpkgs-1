@@ -1,81 +1,110 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zet: 1.0.0 -> 2.0.1
-Date: Thu, 05 Jun 2025 00:33:28 +0000
-Message-ID: <414097.patch.eb69fe3666c4@nixpkgs.nixlore.dev>
-In-Reply-To: <414097@nixpkgs.nixlore.dev>
-References: <414097@nixpkgs.nixlore.dev>
+Subject: Build failure: flycast
+Date: Thu, 05 Jun 2025 00:47:33 +0000
+Message-ID: <414098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414097/commits/eb69fe3666c44e465ab6bcf98cbc3212586b9ddb
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414098
+X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yarrow/zet/compare/v1.0.0...v2.0.1
+### Nixpkgs version
 
-Changelog: https://github.com/yarrow/zet/blob/v2.0.1/CHANGELOG.md
+- Stable (25.05)
+
+### Describe the bug
+
+I receive the following output when trying to run `sudo nixos-rebuild switch --upgrade`:
+
+```
+[ 74%] Building CXX object CMakeFiles/flycast.dir/core/network/naomi_network.cpp.o
+make[2]: *** [CMakeFiles/flycast.dir/build.make:2585: CMakeFiles/flycast.dir/core/network/miniupnp.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:522: CMakeFiles/flycast.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+error: builder for '/nix/store/r3jh2pnywygygp1ajhwfzc5glcxk08jm-flycast-2.4.drv' failed with exit code 2
+error: 1 dependencies of derivation '/nix/store/ab8rvz734b48r4rjacv4fh703cmnig9a-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/j8pdapdrm7h42n43r4zazcgzl9xcph5j-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qamj50hz4qs4yayrii1hjq253jcx9c7c-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d9hhn37wx4766y099mkim589arjimrjz-nixos-system-nixos-25.05.803396.8f1b52b04f2c.drv' failed to build
+
+```
+
+I know there's no maintainer at the moment, but I wanted to put this out there.
+
+Does anyone know if this gets fixed in Flycast version 2.5? I see it's available in `unstable`.
+
+I may consider using the `flatpak` version for now....
+
+### Steps to reproduce
+
+Have `pkgs.flycast` in your nixos config file.
+
+Run `sudo nixos-rebuild switch --upgrade`
+
+### Expected behaviour
+
+You'll get the output mentioned above
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[ 74%] Building CXX object CMakeFiles/flycast.dir/core/network/naomi_network.cpp.o
+make[2]: *** [CMakeFiles/flycast.dir/build.make:2585: CMakeFiles/flycast.dir/core/network/miniupnp.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:522: CMakeFiles/flycast.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+error: builder for '/nix/store/r3jh2pnywygygp1ajhwfzc5glcxk08jm-flycast-2.4.drv' failed with exit code 2
+error: 1 dependencies of derivation '/nix/store/ab8rvz734b48r4rjacv4fh703cmnig9a-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/j8pdapdrm7h42n43r4zazcgzl9xcph5j-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qamj50hz4qs4yayrii1hjq253jcx9c7c-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d9hhn37wx4766y099mkim589arjimrjz-nixos-system-nixos-25.05.803396.8f1b52b04f2c.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.9, NixOS, 25.05 (Warbler), 25.05.803396.8f1b52b04f2c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/cx77jv4ryh7hkh2r041cf9hnf9y3q2i7-nixos-25.05/nixos`
+
+
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/ze/zet/package.nix | 30 ++++++++++--------------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zet/package.nix b/pkgs/by-name/ze/zet/package.nix
-index 747659a22ca4..1b1992aa553c 100644
---- a/pkgs/by-name/ze/zet/package.nix
-+++ b/pkgs/by-name/ze/zet/package.nix
-@@ -2,45 +2,35 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  fetchpatch2,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zet";
--  version = "1.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "yarrow";
-     repo = "zet";
--    rev = "v${version}";
--    hash = "sha256-IjM+jSb+kdML0zZGuz9+9wrFzQCujn/bg9/vaTzMtUs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WnB2kxfWdWZCRqlSUL0cV4l9dIUr+cm7QCXF6F1ktt0=";
-   };
- 
--  patches = [
--    # fix unused_qualifications lint with rust 1.78+
--    # https://github.com/yarrow/zet/commit/b6a0c67f6ac76fb7bf8234951678b77fbac12d76
--    (fetchpatch2 {
--      url = "https://github.com/yarrow/zet/commit/b6a0c67f6ac76fb7bf8234951678b77fbac12d76.patch?full_index=1";
--      hash = "sha256-HojhKM7UJh5xpD9a18Wh0hiiUDOE+jK0BKGYozYjMBc=";
--    })
--  ];
--
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-1nuYdaQ6p0tnd7a7/H8wVtzOCGr0pCTcsT+Q0X9/DGc=";
-+  cargoHash = "sha256-EIj2BUVS1tbY+kxUnpu1C+0+n68gTFZbp45f5UNidtY=";
- 
-   # tests fail with `--release`
-   # https://github.com/yarrow/zet/pull/7
-   checkType = "debug";
- 
--  meta = with lib; {
-+  meta = {
-     description = "CLI utility to find the union, intersection, set difference, etc of files considered as sets of lines";
-     mainProgram = "zet";
-     homepage = "https://github.com/yarrow/zet";
--    changelog = "https://github.com/yarrow/zet/blob/${src.rev}/CHANGELOG.md";
--    license = with licenses; [
-+    changelog = "https://github.com/yarrow/zet/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
--    maintainers = with maintainers; [ figsoda ];
-+    maintainers = with lib.maintainers; [ figsoda ];
-   };
--}
-+})
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414098

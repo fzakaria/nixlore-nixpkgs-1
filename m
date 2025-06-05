@@ -1,17 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fish-lsp: 1.0.8-4 -> 1.0.9-1
-Date: Thu, 05 Jun 2025 11:55:18 +0000
-Message-ID: <409806.c2943889435@nixpkgs.nixlore.dev>
-In-Reply-To: <409806@nixpkgs.nixlore.dev>
-References: <409806@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 15:22:21 +0000
+Message-ID: <409806.rc2129115717@nixpkgs.nixlore.dev>
+In-Reply-To: <409806.rc2124733910@nixpkgs.nixlore.dev>
+References: <409806@nixpkgs.nixlore.dev> <409806.rc2124733910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409806#issuecomment-2943889435
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409806#discussion_r2129115717
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit: commit message:
+> diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
+> @@ -13,20 +13,21 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "ndonfris";
+>      repo = "fish-lsp";
+> -    tag = "v${version}";
+> -    hash = "sha256-rtogxbcnmOEFT1v7aK+pzt9Z4B2O4rFwH3pTNVLTxiA=";
+> +
+> +    rev = "v${finalAttrs.version}";
 
-fish-lsp: add myself as maintainer -> fish-lsp: add llakala as maintainer
+Oops, missed this - will do today.

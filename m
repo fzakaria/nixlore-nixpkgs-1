@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safety-cli: 3.5.1 -> 3.5.2
-Date: Thu, 05 Jun 2025 06:19:32 +0000
-Message-ID: <414151.merged.1749104372@nixpkgs.nixlore.dev>
-In-Reply-To: <414151@nixpkgs.nixlore.dev>
-References: <414151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 4.68.0 -> 4.68.1
+Date: Thu, 05 Jun 2025 06:21:06 +0000
+Message-ID: <414064.c2942917198@nixpkgs.nixlore.dev>
+In-Reply-To: <414064@nixpkgs.nixlore.dev>
+References: <414064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414151
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414064#issuecomment-2942917198
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48975d7f9b9960ed33c4e8561bcce20cc0c2de5b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414064`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fleet
+- fleetctl

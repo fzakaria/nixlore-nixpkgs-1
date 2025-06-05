@@ -1,39 +1,45 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.tree-sitter-rust: 0.23.2 -> 0.24.0
-Date: Thu, 05 Jun 2025 13:04:36 +0000
-Message-ID: <414233.patch.56cca54190e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.tree-sitter-yaml: 0.7.0 -> 0.7.1
+Date: Thu, 05 Jun 2025 13:04:37 +0000
+Message-ID: <414233.patch.dec3de4f57b5@nixpkgs.nixlore.dev>
 In-Reply-To: <414233@nixpkgs.nixlore.dev>
 References: <414233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233/commits/56cca54190e87044fa8d3e863b8bb217ecd53e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233/commits/dec3de4f57b58146abb9610e893f1e4b164f8b6e
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tree-sitter-rust/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/tree-sitter-yaml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-rust/default.nix b/pkgs/development/python-modules/tree-sitter-rust/default.nix
-index 8820bd0680b4..f720341200b1 100644
---- a/pkgs/development/python-modules/tree-sitter-rust/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-rust/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/tree-sitter-yaml/default.nix b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
+index e212ea8b0e0d..261118b68894 100644
+--- a/pkgs/development/python-modules/tree-sitter-yaml/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
+@@ -12,19 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "tree-sitter-rust";
--  version = "0.23.2";
-+  version = "0.24.0";
+   pname = "tree-sitter-yaml";
+-  version = "0.7.0";
++  version = "0.7.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter-rust";
+     owner = "tree-sitter-grammars";
+     repo = "tree-sitter-yaml";
      tag = "v${version}";
--    hash = "sha256-aT+tlrEKMgWqTEq/NHh8Vj92h6i1aU6uPikDyaP2vfc=";
-+    hash = "sha256-y3sJURlSTM7LRRN5WGIAeslsdRZU522Tfcu6dnXH/XQ=";
+-    hash = "sha256-23/zcjnQUQt32N2EdQMzWM9srkXfQxlBvOo7FWH6rnw=";
++    hash = "sha256-Z2L/aQWIyZ8cSqbfjm/i10fJP++yZ2tZgho0U3asA0g=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-Rxjimtp5Lg0x8wgWvyyCepMJipPdc0TplxznrF9COtM=";
++    hash = "sha256-QvqvyjnCgSuSiiY4SB5nB9S7LnGP1F+tySxue359SWY=";
    };
  
    build-system = [

@@ -1,20 +1,20 @@
-From: "gi0baro" <gi0baro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.granian: don't force a custom allocator
-Date: Thu, 05 Jun 2025 17:27:21 +0000
-Message-ID: <414234.c2945384388@nixpkgs.nixlore.dev>
-In-Reply-To: <414234@nixpkgs.nixlore.dev>
-References: <414234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] veilid: 0.4.6 -> 0.4.7
+Date: Thu, 05 Jun 2025 17:28:42 +0000
+Message-ID: <414287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234#issuecomment-2945384388
-X-GitHub-Login: gi0baro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Honestly forcing a global allocator at library level will never be a good idea, for any reason.
+Bot-based backport to `release-25.05`, triggered by a label in #413665.
 
-Granian maintainer here. I'm not a big fan of _never_/_always_ takes.
-There are valid reasons behind the choice of using custom allocators in Granian, those are not there just because *it was fun*.
-I could make a similar take saying "honestly patching whatever piece of sw 'cause your build process is broken will never be a good idea" but that won't be much productive, am I right?
-Given the wheels produced by Granian build process work on any manylinux x86 target, I would just say IMHO the way to fix this should be to just copy the build process you can find in the CI code in the Granian repo. But also, I'm not a nix expert, so I will just stay out of this.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414287
+base-commit: cc0f73b7ca8e5901421283069527751c505ab564

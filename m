@@ -1,20 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "libfaketime: 0.9.10 -> 0.9.11"
-Date: Thu, 05 Jun 2025 16:39:49 +0000
-Message-ID: <414065.c2945200828@nixpkgs.nixlore.dev>
-In-Reply-To: <414065@nixpkgs.nixlore.dev>
-References: <414065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.50.5 -> 1.0.0
+Date: Thu, 05 Jun 2025 16:41:35 +0000
+Message-ID: <414117.r2901034491@nixpkgs.nixlore.dev>
+In-Reply-To: <414117@nixpkgs.nixlore.dev>
+References: <414117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414065#issuecomment-2945200828
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414117#pullrequestreview-2901034491
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Reverts #412913, as it break texlive on darwin
-> > ref. #413916
-> 
-> Please include this info in the commit.
+Approved.
 
-Friendly reminder.
+LGTM. ty!
+
+Reviewed-by: aspauldingcode <aspauldingcode@users.noreply.github.com>

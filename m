@@ -1,13 +1,13 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [backport release-25.05] jenkins: 2.504.1 -> 2.504.2
-Date: Thu, 05 Jun 2025 23:32:59 +0000
-Message-ID: <414372.rc2130922293@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 23:34:52 +0000
+Message-ID: <414372.rc2130928146@nixpkgs.nixlore.dev>
 In-Reply-To: <414372.rc2130902034@nixpkgs.nixlore.dev>
 References: <414372@nixpkgs.nixlore.dev> <414372.rc2130902034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414372#discussion_r2130922293
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414372#discussion_r2130928146
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "2.504.1";
 > +  version = "2.504.2";
 
-I mean to ask whether this value is unused since `finalAttrs.version` is used throughout the rest of the derivation.
+No, it's used.

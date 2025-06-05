@@ -1,15 +1,15 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
-Date: Thu, 05 Jun 2025 18:01:06 +0000
-Message-ID: <412863.c2945519100@nixpkgs.nixlore.dev>
-In-Reply-To: <412863@nixpkgs.nixlore.dev>
-References: <412863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-dart: 21.1.2 -> 22.3.0
+Date: Thu, 05 Jun 2025 18:01:36 +0000
+Message-ID: <412996.merged.1749146496@nixpkgs.nixlore.dev>
+In-Reply-To: <412996@nixpkgs.nixlore.dev>
+References: <412996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#issuecomment-2945519100
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412996
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan No probs. Reverted in https://github.com/NixOS/nixpkgs/commit/de8144a7e356e0adfcae232d3a3bd25522e75ad1 . Thanks for the thorough check. I appreciate it. 😊
+Merged into master as 92270ca78c28e5e1a89a366eed7dafe4134e91ef.

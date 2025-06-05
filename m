@@ -1,53 +1,48 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] netbox_4_3: init at 4.3.2
-Date: Thu, 05 Jun 2025 22:57:47 +0000
-Message-ID: <414367@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] python3Packages.strawberry-graphql: 0.263.1 -> 0.271.0
+Date: Thu, 05 Jun 2025 22:57:48 +0000
+Message-ID: <414367.patch.929e944c38f7@nixpkgs.nixlore.dev>
+In-Reply-To: <414367@nixpkgs.nixlore.dev>
+References: <414367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414367/commits/929e944c38f79a9ff1434523b0c30f6270dd327c
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Add `netbox_4_3` package
-  - Update python dependencies `strawberry-graphql` and `strawberry-django`
-- Adjust nixos (upgrade) tests for `netbox_4_3`
-- drop the `netbox_3_7` upgrade test, apparently a left-over from https://github.com/NixOS/nixpkgs/pull/401110
-
-Attempting to continue this from https://github.com/NixOS/nixpkgs/pull/405880#issuecomment-2940757749
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/strawberry-graphql/default.nix            | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414367
-base-commit: 7178a0ca3b16d5e4d5388f07c8e5e23a95f2ec3b
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 760f8ac7f913..dd2390b50a6f 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.263.1";
++  version = "0.271.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     tag = version;
+-    hash = "sha256-w36KY1zl/OguRFs6sM6K4F17bYQcA+bA6XS62VhRgA8=";
++    hash = "sha256-ypGv0ICGqCisOK0xVLWQXIZb5mF6wt3RukcUo0qM2nQ=";
+   };
+ 
+   postPatch = ''
+@@ -152,6 +152,7 @@ buildPythonPackage rec {
+     "tests/schema/extensions/"
+     "tests/schema/test_dataloaders.py"
+     "tests/schema/test_lazy/"
++    "tests/sanic/test_file_upload.py"
+     "tests/test_dataloaders.py"
+     "tests/utils/test_pretty_print.py"
+     "tests/websockets/test_graphql_transport_ws.py"

@@ -1,62 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/influxdb2: liveness check is broken when listening on 0.0.0.0 with port different from 8086
-Date: Thu, 05 Jun 2025 23:44:44 +0000
-Message-ID: <414261.c2946988615@nixpkgs.nixlore.dev>
-In-Reply-To: <414261@nixpkgs.nixlore.dev>
-References: <414261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcWithPackages: check for existence of dylib dir before find
+Date: Thu, 05 Jun 2025 23:45:27 +0000
+Message-ID: <414242.rc2130960572@nixpkgs.nixlore.dev>
+In-Reply-To: <414242.patch.242e1bd4e52a@nixpkgs.nixlore.dev>
+References: <414242@nixpkgs.nixlore.dev> <414242.patch.242e1bd4e52a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414261#issuecomment-2946988615
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414242#discussion_r2130960572
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work for you?
-(Do we have a nix function for parsing host:port tuples?)
+> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+> @@ -160,7 +160,9 @@ else
+>            fi
+>  
+>            for d in $(grep -Poz "dynamic-library-dirs:\s*\K .+\n" $packageConfDir/*|awk '{print $2}'|sort -u); do
+> -            find "$d" -name '*.dylib' -exec ln -s {} "$dynamicLinksDir" \;
+> +            if [[ -x "$d" ]]; then
 
-```diff
-diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
-index 3dea70f6b848..403a2ed81bad 100644
---- a/nixos/modules/services/databases/influxdb2.nix
-+++ b/nixos/modules/services/databases/influxdb2.nix
-@@ -17,7 +17,7 @@ let
-     flip
-     getExe
-     hasAttr
--    hasInfix
-+    hasPrefix
-     listToAttrs
-     literalExpression
-     mapAttrsToList
-@@ -72,16 +72,18 @@ let
-     }
-   );
- 
--  influxHost = "http://${
--    escapeShellArg (
--      if
--        !hasAttr "http-bind-address" cfg.settings || hasInfix "0.0.0.0" cfg.settings.http-bind-address
--      then
--        "localhost:8086"
--      else
--        cfg.settings.http-bind-address
--    )
--  }";
-+  influxHost =
-+    let
-+      scheme =
-+        if hasAttr "tls-cert" cfg.settings && hasAttr "tls-key" cfg.settings then "https" else "http";
-+      bind-address =
-+        if hasAttr "http-bind-address" cfg.settings then
-+          cfg.settings.http-bind-address
-+        else
-+          "localhost:8086";
-+      address = if hasPrefix ":" bind-address then "localhost${bind-address}" else bind-address;
-+    in
-+    escapeShellArg "${scheme}://${address}";
- 
-   waitUntilServiceIsReady = pkgs.writeShellScript "wait-until-service-is-ready" ''
-     set -euo pipefail
-
+```suggestion
+            if [[ -d "$d" ]]; then
 ```

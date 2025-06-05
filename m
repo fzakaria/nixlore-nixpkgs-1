@@ -1,39 +1,29 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] victoriametrics: 1.117.1 -> 1.118.0
-Date: Thu, 05 Jun 2025 17:32:18 +0000
-Message-ID: <414290.patch.bf090c27c1de@nixpkgs.nixlore.dev>
-In-Reply-To: <414290@nixpkgs.nixlore.dev>
-References: <414290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
+Date: Thu, 05 Jun 2025 17:32:57 +0000
+Message-ID: <414273.c2945405202@nixpkgs.nixlore.dev>
+In-Reply-To: <414273@nixpkgs.nixlore.dev>
+References: <414273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414290/commits/bf090c27c1de03abcf73735ef58ad76f148abc68
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#issuecomment-2945405202
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02071f39e370bd5ade093278a7dbb0126f32d138)
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > > This pull request depends on:
+> > > [fxrays](https://github.com/NixOS/nixpkgs/pull/411630)
+> > > [low-index](https://github.com/NixOS/nixpkgs/pull/411821)
+> > > [plink](https://github.com/NixOS/nixpkgs/pull/411057)
+> > > [cypari](https://github.com/NixOS/nixpkgs/pull/411812)
+> > > [knot-floer-homology](https://github.com/NixOS/nixpkgs/pull/411365)
+> > > [snappy-manifolds](https://github.com/NixOS/nixpkgs/pull/412071)
+> > > [snappy-15-knots](https://github.com/NixOS/nixpkgs/pull/414018)
+> > 
+> > 
+> > Why don't you use a single PR for all of them?
+> 
+> I [originally](https://github.com/NixOS/nixpkgs/pull/409968) did but I was told that it would be easier with one pull request for each package.
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 3bda816fd16f..62fab4ed0ae6 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.117.1";
-+  version = "1.118.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y3Ai5e9bJnGlWfxOMWMhesJ/eHrklSbR+YmR1EgzFS0=";
-+    hash = "sha256-a84n9fuGdiG0o/1/9q3etTwoFbOL01y88ubTI/yIIBA=";
-   };
- 
-   vendorHash = null;
+You decide but please either close this PR or all the others so there is a single source of truth.

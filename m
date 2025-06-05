@@ -1,46 +1,41 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] tests/taler: adjust currency wire fees
-Date: Thu, 05 Jun 2025 23:14:11 +0000
-Message-ID: <414371.patch.67edee17b5a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] tests/taler: fix currency withdrawal confirmation
+Date: Thu, 05 Jun 2025 23:14:12 +0000
+Message-ID: <414371.patch.ed8763998216@nixpkgs.nixlore.dev>
 In-Reply-To: <414371@nixpkgs.nixlore.dev>
 References: <414371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/67edee17b5a6d8ad0f887e19bc94f4ed530c9fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414371/commits/ed876399821655e91387ac3066465c53ba7c76b9
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because making a withdrawal fails if the fees are 0, for some reason.
-
-(cherry picked from commit c1fe104a778c25eab8a1ec9e65be0fc28bb67da0)
+(cherry picked from commit b24910bccf3e1ee6a85b5ac1ff32fbf525dcfa81)
 ---
- nixos/tests/taler/tests/basic.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/tests/taler/tests/basic.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/taler/tests/basic.nix b/nixos/tests/taler/tests/basic.nix
-index a27e80357a26..c8b860701506 100644
+index c8b860701506..ec9f592269a9 100644
 --- a/nixos/tests/taler/tests/basic.nix
 +++ b/nixos/tests/taler/tests/basic.nix
-@@ -97,8 +97,8 @@ import ../../make-test-python.nix (
-             exchange.succeed('taler-exchange-offline -c "${configFile}" upload < ${exchangeAccount}')
+@@ -189,11 +189,16 @@ import ../../make-test-python.nix (
  
-             # Set up wire fees, needed in order to deposit coins/pay merchant
--            exchange.succeed('taler-exchange-offline -c "${configFile}" wire-fee now x-taler-bank "${CURRENCY}:0" "${CURRENCY}:0" upload')
--            exchange.succeed('taler-exchange-offline -c "${configFile}" global-fee now "${CURRENCY}:0" "${CURRENCY}:0" "${CURRENCY}:0" 1h 6a 0 upload')
-+            exchange.succeed('taler-exchange-offline -c "${configFile}" wire-fee now x-taler-bank "${CURRENCY}:0.01" "${CURRENCY}:0.01" upload')
-+            exchange.succeed('taler-exchange-offline -c "${configFile}" global-fee now "${CURRENCY}:0.01" "${CURRENCY}:0.0" "${CURRENCY}:0" 1h 6a 0 upload')
+             # Accept & confirm withdrawal
+             with subtest("Accept & confirm withdrawal"):
+-                wallet_cli(f"withdraw accept-uri {withdrawal["taler_withdraw_uri"]} --exchange http://exchange:8081/")
++                # the withdrawal can only be confirmed if this is executed twice, for some reason
++                for i in range(2):
++                    wallet_cli(f"withdraw accept-uri {withdrawal["taler_withdraw_uri"]} --exchange 'http://exchange:8081/'")
++                    client.sleep(5) # needs some time to process things
++
+                 succeed(client, [
+                     "curl -X POST",
+                     f"-H 'Authorization: Bearer {accessTokenUser}'",
+                     "-H 'Content-Type: application/json'",
++                    f"""--data '{{"amount": "{balanceWanted}"}}'""", # double brackets escapes them
+                     f"-sSfL 'http://bank:8082/accounts/${TUSER}/withdrawals/{withdrawal["withdrawal_id"]}/confirm'"
+                 ])
  
- 
-         # Verify that exchange keys exist
-@@ -204,7 +204,8 @@ import ../../make-test-python.nix (
- 
- 
-         with subtest("Pay for an order"):
--            balanceWanted = "${CURRENCY}:9" # after paying
-+            # after paying (1 for the order and 0.1 as fee)
-+            balanceWanted = "${CURRENCY}:8.9"
- 
-             # Create an order to be paid
-             response = json.loads(

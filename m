@@ -1,133 +1,98 @@
-From: "K900" <me@0upti.me>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.granian: don't force a custom allocator
-Date: Thu, 05 Jun 2025 13:04:39 +0000
-Message-ID: <414234.patch.324ca26eba51@nixpkgs.nixlore.dev>
-In-Reply-To: <414234@nixpkgs.nixlore.dev>
-References: <414234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "stalwart-mail: build against system jemalloc"
+Date: Thu, 05 Jun 2025 13:11:38 +0000
+Message-ID: <414235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414234/commits/324ca26eba519d5ee7b2d650050e4083b573d80b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414235
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/granian/default.nix        | 26 +++-------
- .../python-modules/granian/no-alloc.patch     | 50 +++++++++++++++++++
- 2 files changed, 58 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/granian/no-alloc.patch
+After the changes done in https://github.com/NixOS/nixpkgs/pull/411265 , I'm unable to build Stalwart at all from the unstable branch. I've tried on multiple systems (Intel and AMD), and have had other people try without any success.
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 6c9b5ceba619..2d9abab99bdc 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   cacert,
-@@ -14,7 +13,6 @@
-   pytest-asyncio,
-   websockets,
-   httpx,
--  rust-jemalloc-sys,
-   sniffio,
-   nix-update-script,
- }:
-@@ -31,6 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-qJ65ILj7xLqOWmpn1UzNQHUnzFg714gntVSmYHpI65I=";
-   };
- 
-+  # Granian forces a custom allocator for all the things it runs,
-+  # which breaks some libraries in funny ways. Make it not do that,
-+  # and allow the final application to make the allocator decision
-+  # via LD_PRELOAD or similar.
-+  patches = [
-+    ./no-alloc.patch
-+  ];
-+
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
-     hash = "sha256-swfqKp8AsxNAUc7dlce6J4dNQbNGWrCcUDc31AhuMmI=";
-@@ -41,22 +47,6 @@ buildPythonPackage rec {
-     maturinBuildHook
-   ];
- 
--  buildInputs = lib.optionals (stdenv.hostPlatform.isAarch64) [
--    # fix "Unsupported system page size" on aarch64-linux with 16k pages
--    # https://github.com/NixOS/nixpkgs/issues/410572
--    # only enabled on aarch64 due to https://github.com/NixOS/nixpkgs/pull/410611#issuecomment-2939564567
--    (rust-jemalloc-sys.overrideAttrs (
--      { configureFlags, ... }:
--      {
--        configureFlags = configureFlags ++ [
--          # otherwise import check fails with:
--          # ImportError: {{storeDir}}/lib/libjemalloc.so.2: cannot allocate memory in static TLS block
--          "--disable-initial-exec-tls"
--        ];
--      }
--    ))
--  ];
--
-   dependencies = [
-     click
-   ];
-diff --git a/pkgs/development/python-modules/granian/no-alloc.patch b/pkgs/development/python-modules/granian/no-alloc.patch
-new file mode 100644
-index 000000000000..d3dc138fb293
---- /dev/null
-+++ b/pkgs/development/python-modules/granian/no-alloc.patch
-@@ -0,0 +1,50 @@
-+diff --git a/Cargo.toml b/Cargo.toml
-+index 4e6676f..1657d61 100644
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -40,7 +40,6 @@ hyper = { version = "=1.6", features = ["http1", "http2", "server"] }
-+ hyper-util = { version = "=0.1", features = ["server-auto", "tokio"] }
-+ itertools = "0.14"
-+ log = "0.4"
-+-mimalloc = { version = "0.1.43", default-features = false, features = ["local_dynamic_tls"], optional = true }
-+ mime_guess = "=2.0"
-+ pem = "=3.0"
-+ percent-encoding = "=2.3"
-+@@ -56,15 +55,9 @@ tokio-stream = "0.1"
-+ tokio-tungstenite = "=0.26"
-+ tokio-util = { version = "0.7", features = ["codec", "rt"] }
-+ 
-+-[target.'cfg(not(any(target_env = "musl", target_os = "freebsd", target_os = "openbsd", target_os = "windows")))'.dependencies]
-+-tikv-jemallocator = { version = "0.6.0", default-features = false, features = ["disable_initial_exec_tls"] }
-+-
-+ [build-dependencies]
-+ pyo3-build-config = "=0.25"
-+ 
-+-[features]
-+-mimalloc = ["dep:mimalloc"]
-+-
-+ [profile.release]
-+ codegen-units = 1
-+ debug = false
-+diff --git a/src/lib.rs b/src/lib.rs
-+index 9172842..6c41005 100644
-+--- a/src/lib.rs
-++++ b/src/lib.rs
-+@@ -1,17 +1,3 @@
-+-#[cfg(not(any(
-+-    target_env = "musl",
-+-    target_os = "freebsd",
-+-    target_os = "openbsd",
-+-    target_os = "windows",
-+-    feature = "mimalloc"
-+-)))]
-+-#[global_allocator]
-+-static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
-+-
-+-#[cfg(feature = "mimalloc")]
-+-#[global_allocator]
-+-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
-+-
-+ use pyo3::prelude::*;
-+ use std::sync::OnceLock;
-+ 
+If I revert these changes, I can build without any errors.
+
+Tagging original PR owner and committer:
+
+- @yuyuyureka
+- @happysalada
+
+Error log:
+```
+running 9 tests
+test modules::html::tests::test_html_to_tokens_comment ... ok
+test modules::html::tests::test_html_to_tokens_start_tag ... ok
+test modules::html::tests::test_html_to_tokens_end_tag ... ok
+test modules::html::tests::test_html_to_tokens_text ... ok
+test modules::html::tests::test_html_to_tokens_mixed ... ok
+test modules::pyzor::test::send_message ... ignored
+test modules::html::tests::test_html_to_tokens_with_attributes ... ok
+test modules::pyzor::test::message_pyzor ... ok
+test modules::pyzor::test::digest_pyzor ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/x86_64-unknown-linux-gnu/release/deps/stalwart-958a08e6dbe82a48)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/x86_64-unknown-linux-gnu/release/deps/stalwart_cli-395efe8f936b92ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/x86_64-unknown-linux-gnu/release/deps/store-940b46dbbd812c2e)
+
+running 2 tests
+test fts::postings::tests::postings_match_positions ... ok
+test write::bitpack::tests::bitpack_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/x86_64-unknown-linux-gnu/release/deps/tests-16eaaaccff7c1ed9)
+free(): invalid pointer
+error: test failed, to rerun pass `-p tests --lib`
+
+Caused by:
+  process didn't exit successfully: `/build/source/target/x86_64-unknown-linux-gnu/release/deps/tests-16eaaaccff7c1ed9 '--skip=directory::imap::imap_directory' '--skip=directory::internal::internal_directory' '--skip=directory::ldap::ldap_directory' '--skip=directory::sql::sql_directory' '--skip=directory::oidc::oidc_directory' '--skip=store::blob::blob_tests' '--skip=store::lookup::lookup_tests' '--skip=smtp::lookup::sql::lookup_sql' '--skip=directory::smtp::lmtp_directory' '--skip=imap::imap_tests' '--skip=jmap::jmap_tests' '--skip=smtp::inbound::data::data' '--skip=smtp::inbound::scripts::sieve_scripts' '--skip=smtp::outbound::lmtp::lmtp_delivery' '--skip=smtp::outbound::extensions::extensions' '--skip=smtp::outbound::smtp::smtp_delivery' '--skip=smtp::outbound::lmtp::lmtp_delivery' '--skip=smtp::queue::retry::queue_retry' '--skip=store::store_tests' '--skip=cluster::cluster_tests' '--skip=webdav::webdav_tests' '--skip=config::parser::tests::toml_parse' '--skip=backend::sqlite::pool::SqliteConnectionManager::with_init' '--skip=smtp::reporting::analyze::report_analyze' '--skip=smtp::inbound::dmarc::dmarc' '--skip=smtp::queue::concurrent::concurrent_queue' '--skip=smtp::inbound::auth::auth' '--skip=smtp::inbound::antispam::antispam' '--skip=smtp::inbound::vrfy::vrfy_expn' '--skip=smtp::management::queue::manage_queue'` (signal: 6, SIGABRT: process abort signal)
+```
+## Things done
+Reverted changes made in #411265
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414235
+base-commit: 47718fe8858fa4642cd6a4f0b5a1173bad9ce8df

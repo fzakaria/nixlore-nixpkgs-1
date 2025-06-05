@@ -1,27 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 33.7.1 -> 33.7.2
-Date: Thu, 05 Jun 2025 21:57:07 +0000
-Message-ID: <414347.c2946467010@nixpkgs.nixlore.dev>
-In-Reply-To: <414347@nixpkgs.nixlore.dev>
-References: <414347@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: native messaging hosts stopped working in 138
+Date: Thu, 05 Jun 2025 21:57:20 +0000
+Message-ID: <414205.c2946468224@nixpkgs.nixlore.dev>
+In-Reply-To: <414205@nixpkgs.nixlore.dev>
+References: <414205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414347#issuecomment-2946467010
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414205#issuecomment-2946468224
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh yeah, I saw this suggestion floating around on a few other tickets like the home-manager one. Of course it's a perfectly good workaround. I filed this issue so we can fix it properly in nixpkgs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414347`
-Commit: `1e422c37983d81e275d9b005b2791dafc61f9530`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- palemoon-bin
+From what I can see, the `MOZ_SYSTEM` patch was always the "proper" way this was intended to work, writing symlinks into user's homedir is just a fallback for the pre-built firefox packages that do not have the `MOZ_SYSTEM` patch. But the librewolf package should ideally be using `MOZ_SYSTEM` as well.

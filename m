@@ -1,31 +1,16 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add note about leaking into RPATH
-Date: Thu, 05 Jun 2025 19:28:17 +0000
-Message-ID: <414317.patch.4fe25a04939a@nixpkgs.nixlore.dev>
-In-Reply-To: <414317@nixpkgs.nixlore.dev>
-References: <414317@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Python3Packages.filesplit
+Date: Thu, 05 Jun 2025 19:29:20 +0000
+Message-ID: <414302.c2945845492@nixpkgs.nixlore.dev>
+In-Reply-To: <414302@nixpkgs.nixlore.dev>
+References: <414302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414317/commits/4fe25a04939a00a83bb75bc3abc7063a5295edf9
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414302#issuecomment-2945845492
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 4c7db9d149e9..fd96aa1a5c4e 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -85,7 +85,7 @@ in
-   enableSharedLibraries ?
-     !stdenv.hostPlatform.isStatic
-     && (ghc.enableShared or false)
--    && !stdenv.hostPlatform.useAndroidPrebuilt,
-+    && !stdenv.hostPlatform.useAndroidPrebuilt, # TODO: figure out why /build leaks into RPATH
-   enableDeadCodeElimination ? (!stdenv.hostPlatform.isDarwin), # TODO: use -dead_strip for darwin
-   # Disabling this for ghcjs prevents this crash: https://gitlab.haskell.org/ghc/ghc/-/issues/23235
-   enableStaticLibraries ?
+https://github.com/nix-community/nix-init is usually a good start for packaging Python packages.
+Also make sure to read https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#building-packages-and-applications-building-packages-and-applications.

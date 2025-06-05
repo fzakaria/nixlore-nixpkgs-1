@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "libfaketime: 0.9.10 -> 0.9.11"
-Date: Thu, 05 Jun 2025 07:21:02 +0000
-Message-ID: <414065.c2943044185@nixpkgs.nixlore.dev>
-In-Reply-To: <414065@nixpkgs.nixlore.dev>
-References: <414065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.05] openscad-unstable: 2025-02-07 -> 2025-06-04
+Date: Thu, 05 Jun 2025 07:27:55 +0000
+Message-ID: <414157.r2899163452@nixpkgs.nixlore.dev>
+In-Reply-To: <414157@nixpkgs.nixlore.dev>
+References: <414157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414065#issuecomment-2943044185
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414157#pullrequestreview-2899163452
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just remembered that reverting back to 0.9.10 will break quartus-prime-lite. Is there an upstream issue I can track, because I want to have working quartus-prime-lite...
+Approved.
+
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>

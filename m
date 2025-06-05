@@ -1,20 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odoorpc: init at 0.10.1
-Date: Wed, 04 Jun 2025 11:07:40 +0000
-Message-ID: <375506.c2939605121@nixpkgs.nixlore.dev>
-In-Reply-To: <375506@nixpkgs.nixlore.dev>
-References: <375506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
+Date: Thu, 05 Jun 2025 16:46:22 +0000
+Message-ID: <375330.c2945222857@nixpkgs.nixlore.dev>
+In-Reply-To: <375330@nixpkgs.nixlore.dev>
+References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#issuecomment-2939605121
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2945222857
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 It's best to recommend people to use the command CI shows, which is either one of these:
-- `nix-shell --run treefmt`
-- `nix develop --command treefmt`
-- `nix fmt`
-
-@yajo Running any above command will fix the CI failure
+Rebased + redid the way the infinite recursion was worked around. Now it shouldn't break every time someone adds something to python.

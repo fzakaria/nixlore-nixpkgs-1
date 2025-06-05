@@ -1,15 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] google-cloud-sdk: 2nd fix for pyopenssl
-Date: Thu, 05 Jun 2025 12:44:53 +0000
-Message-ID: <413872.c2944118338@nixpkgs.nixlore.dev>
-In-Reply-To: <413872@nixpkgs.nixlore.dev>
-References: <413872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.granian: only use rust-jemalloc-sys on aarch64
+Date: Thu, 05 Jun 2025 13:00:55 +0000
+Message-ID: <413971.c2944200502@nixpkgs.nixlore.dev>
+In-Reply-To: <413971@nixpkgs.nixlore.dev>
+References: <413971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413872#issuecomment-2944118338
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413971#issuecomment-2944200502
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcusramberg would it be possible to resolve this deadlock that you squash this PR?
+It also segfaults on aarch64.

@@ -1,50 +1,60 @@
-From: "Nick Ionata" <n.ionata129@gmail.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vector: add graceful shutdown limit option
-Date: Thu, 05 Jun 2025 19:02:57 +0000
-Message-ID: <414311.patch.25a40ead28cb@nixpkgs.nixlore.dev>
-In-Reply-To: <414311@nixpkgs.nixlore.dev>
-References: <414311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_paddlepaddle_2.5.0_=E2=86=92_3.0.0?=
+Date: Thu, 05 Jun 2025 19:03:15 +0000
+Message-ID: <414312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414311/commits/25a40ead28cb77bc49a5fa9e7213fbf538fe25d0
-X-GitHub-Login: nionata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414312
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a NixOS module option to configure the Vector cli option
-`--graceful-shutdown-limit-secs`,
-https://vector.dev/docs/reference/cli/#vector_graceful_shutdown_limit_secs.
----
- nixos/modules/services/logging/vector.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/logging/vector.nix b/nixos/modules/services/logging/vector.nix
-index dd9aa769ee59..5e5d4efd1630 100644
---- a/nixos/modules/services/logging/vector.nix
-+++ b/nixos/modules/services/logging/vector.nix
-@@ -22,6 +22,15 @@ in
-       '';
-     };
- 
-+    gracefulShutdownLimitSecs = lib.mkOption {
-+      type = lib.types.ints.positive;
-+      default = 60;
-+      description = ''
-+        Set the duration in seconds to wait for graceful shutdown after SIGINT or SIGTERM are received.
-+        After the duration has passed, Vector will force shutdown.
-+      '';
-+    };
-+
-     settings = lib.mkOption {
-       type = (pkgs.formats.json { }).type;
-       default = { };
-@@ -56,7 +65,7 @@ in
-               '';
-         in
-         {
--          ExecStart = "${lib.getExe cfg.package} --config ${validateConfig conf}";
-+          ExecStart = "${lib.getExe cfg.package} --config ${validateConfig conf} --graceful-shutdown-limit-secs ${builtins.toString cfg.gracefulShutdownLimitSecs}";
-           DynamicUser = true;
-           Restart = "always";
-           StateDirectory = "vector";
+- Unstable (25.11)
+
+### Package name
+
+paddlepaddle
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.5.0
+
+### Changelog
+
+https://github.com/PaddlePaddle/Paddle/wiki/Overview-of-PaddlePaddle-3.0-Official-Version
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@happysalada 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/414312

@@ -1,15 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.2.14 -> 3.2.16
-Date: Thu, 05 Jun 2025 08:38:28 +0000
-Message-ID: <414169.c2943264270@nixpkgs.nixlore.dev>
-In-Reply-To: <414169@nixpkgs.nixlore.dev>
-References: <414169@nixpkgs.nixlore.dev>
+Subject: Re: transmission: 3.00 fails to build on NixOS 25.05 when enabling services.transmission
+Date: Thu, 05 Jun 2025 08:39:59 +0000
+Message-ID: <414072.c2943268789@nixpkgs.nixlore.dev>
+In-Reply-To: <414072@nixpkgs.nixlore.dev>
+References: <414072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414169#issuecomment-2943264270
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414072#issuecomment-2943268789
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because of android changes i wanted to build `pkgsCross.aarch64-android.sdl3`, but that is broken very deep down at elfutils and compiler-rt, so i won't bother.
+> should be fixed now, https://github.com/NixOS/nixpkgs/pull/413994
+>
+> close this issue if it works.
+
+It still fails on my system. Also, it builds fine when importing nixpkgs in nix-shell (`nix-shell -p "(import <nixos> {}).transmission_3" --run ""`)

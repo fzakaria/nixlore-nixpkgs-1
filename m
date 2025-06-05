@@ -1,23 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 4.1.0 -> 4.1.2
-Date: Thu, 05 Jun 2025 05:35:41 +0000
-Message-ID: <414046.c2942820548@nixpkgs.nixlore.dev>
-In-Reply-To: <414046@nixpkgs.nixlore.dev>
-References: <414046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fediwall: init at 0.4.0
+Date: Thu, 05 Jun 2025 06:14:15 +0000
+Message-ID: <413666.r2898996925@nixpkgs.nixlore.dev>
+In-Reply-To: <413666@nixpkgs.nixlore.dev>
+References: <413666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414046#issuecomment-2942820548
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413666#pullrequestreview-2898996925
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh wait
-> 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/6r8gcimgx8vvnrhw5h0d94lpxiv4daj0-nh-4.1.1-vendor-staging.drv':
->          specified: sha256-/tbmzGUd1b4oa+29+eFdkE4l8vxMoIdHx40YgErY9pY=
->             got:    sha256-FCE50Ali6r6s8UE2m7uT6U+LQmMHztB/8OFwmbLNkvo=
-> ```
+Approved.
 
-My bad, I seem to have forgotten to update the `cargoHash`.
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tree-sitter: 0.25.4 -> 0.25.6, update grammars
-Date: Thu, 05 Jun 2025 14:24:11 +0000
-Message-ID: <414233.closed.1749133451@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 14:24:12 +0000
+Message-ID: <414233.reopened.1749133452@nixpkgs.nixlore.dev>
 In-Reply-To: <414233@nixpkgs.nixlore.dev>
 References: <414233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

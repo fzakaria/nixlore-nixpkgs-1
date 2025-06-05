@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio-client: 2025-04-16T18-13-26Z -> 2025-05-21T01-59-54Z
-Date: Thu, 05 Jun 2025 13:53:02 +0000
-Message-ID: <413167.c2944491992@nixpkgs.nixlore.dev>
-In-Reply-To: <413167@nixpkgs.nixlore.dev>
-References: <413167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: fix type of mapHashBucketSize
+Date: Thu, 05 Jun 2025 13:58:32 +0000
+Message-ID: <413269.r2900467555@nixpkgs.nixlore.dev>
+In-Reply-To: <413269@nixpkgs.nixlore.dev>
+References: <413269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413167#issuecomment-2944491992
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413269#pullrequestreview-2900467555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a bot account, it will not reply.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

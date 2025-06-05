@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] efficient-compression-tool: 0.9.1 -> 0.9.5
-Date: Thu, 05 Jun 2025 13:35:19 +0000
-Message-ID: <414094.merged.1749130519@nixpkgs.nixlore.dev>
-In-Reply-To: <414094@nixpkgs.nixlore.dev>
-References: <414094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_21?= =?utf-8?q?.0.0-unstable-2025-05-25_->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Thu, 05 Jun 2025 13:36:57 +0000
+Message-ID: <414236.merged.1749130617@nixpkgs.nixlore.dev>
+In-Reply-To: <414236@nixpkgs.nixlore.dev>
+References: <414236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414094
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414236
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9d2d03b49dc69d70c4ec22ab6feebfa8afa4a89f.
+Merged into release-25.05 as a774d525e9ec6024b10b1f7dca3d20229e0dadb3.

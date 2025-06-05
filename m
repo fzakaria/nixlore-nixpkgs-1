@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_zcash_5.4.2_=E2=86=92_6.2.0?=
-Date: Thu, 05 Jun 2025 01:23:17 +0000
-Message-ID: <414104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zettlr_3.4.4_=E2=86=92_3.5.0?=
+Date: Thu, 05 Jun 2025 01:26:26 +0000
+Message-ID: <414105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414105
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-zcash
+zettlr
 
 ### Upstream version
 
-6.2.0
+3.5.0
 
 ### Nixpkgs version
 
-5.4.2
+3.4.4
 
 ### Changelog
 
-https://github.com/zcash/zcash/compare/v5.4.2...v6.2.0
+https://github.com/Zettlr/Zettlr/compare/v3.4.4...v3.5.0
 
 ### Additional context
 
 _No response_
 
 ### Notify maintainers
-@rht
-@tkerber
-@centromere
+
+@tfmoraes
 
 ---
 
@@ -58,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/414104
+GitHub: https://github.com/NixOS/nixpkgs/issues/414105

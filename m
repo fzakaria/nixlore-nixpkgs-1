@@ -1,42 +1,33 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "thkoch2001" <thkoch2001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimageTools: Drop gtk2
-Date: Thu, 05 Jun 2025 12:32:53 +0000
-Message-ID: <414230.patch.25a38ebfb0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <414230@nixpkgs.nixlore.dev>
-References: <414230@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: borgbackup 2.x beta
+Date: Thu, 05 Jun 2025 12:42:57 +0000
+Message-ID: <414164.c2944109650@nixpkgs.nixlore.dev>
+In-Reply-To: <414164@nixpkgs.nixlore.dev>
+References: <414164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414230/commits/25a38ebfb0b41519e6755f73063d316caec381cb
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414164#issuecomment-2944109650
+X-GitHub-Login: thkoch2001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should work since it's not in the linked excludelist anymore: https://github.com/AppImageCommunity/pkg2appimage/blob/master/excludelist
-Ref: https://github.com/NixOS/nixpkgs/issues/410814
+I tried to "package" it locally by copying the borg_1 package.nix, adapting `version` and `hash` and adding the file via `(callPackage ./borg2.nix {})`.
 
-Tested by running `joplin-desktop`
----
- pkgs/build-support/appimage/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+However borgbackup_2 adds two new python libraries, "borgstore" and "borghash" that I'd also need to "package" somehow.
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 9d72bfe6ed98..2faf818d24ea 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -149,7 +149,6 @@ rec {
-         xorg.libpciaccess
- 
-         glib
--        gtk2
-         bzip2
-         zlib
-         gdk-pixbuf
-@@ -218,7 +217,6 @@ rec {
-         speex
-         SDL2_ttf
-         SDL2_mixer
--        libappindicator-gtk2
-         libcaca
-         libcanberra
-         libgcrypt
+So I gave up and did some more research:
+
+- When I started using borg two years ago I was mislead by the "beta" label and thought it'd be an acceptable risk to start with version 2. Now it's two years later and borg 2 is still beta and there is a clear statement that there could still be breaking changes between beta releases. - In my understanding beta is something that is pretty much ready and out there for people to try it before it becomes the new stable version.
+- Borgbackup has only one active contributor at the moment.
+- Borgbackup is written in Python.
+
+I discovered https://github.com/rustic-rs/rustic
+
+- A compatible rewrite of [restic](https://restic.net/) (Go) in rust
+- Also only one active contributor, but has restic as fallback
+- packaged in nixpkgs
+- strongly typed language
+- not yet a 1.0 version but [considered usable for interactive use](https://github.com/rustic-rs/rustic/issues/110)
+
+I retract my package request and apologize for the noise. However you might want to keep this issue open for reference for others like me?

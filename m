@@ -1,27 +1,19 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meraki-cli: modernize, fix cross build
-Date: Thu, 05 Jun 2025 08:23:14 +0000
-Message-ID: <414154.c2943221221@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 08:23:20 +0000
+Message-ID: <414154.r2899332852@nixpkgs.nixlore.dev>
 In-Reply-To: <414154@nixpkgs.nixlore.dev>
 References: <414154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414154#issuecomment-2943221221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414154#pullrequestreview-2899332852
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 414154`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- meraki-cli
-- meraki-cli.dist
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>

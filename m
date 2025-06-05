@@ -1,42 +1,19 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.11.11 -> 1.11.13
-Date: Thu, 05 Jun 2025 17:39:16 +0000
-Message-ID: <414293.patch.fa4a777e6b17@nixpkgs.nixlore.dev>
-In-Reply-To: <414293@nixpkgs.nixlore.dev>
-References: <414293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-backup-client: 3.3.2 -> 3.4.2
+Date: Thu, 05 Jun 2025 17:40:16 +0000
+Message-ID: <414192.r2901375479@nixpkgs.nixlore.dev>
+In-Reply-To: <414192@nixpkgs.nixlore.dev>
+References: <414192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414293/commits/fa4a777e6b17c5a6a558325959f729050300b09d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414192#pullrequestreview-2901375479
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 867dc573e195..79f8481ad63f 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.11.11";
-+  version = "1.11.13";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hdYYjKBXnTqScYTUCfMmXozDD8GtIorLXnsU2Fmwg/c=";
-+    hash = "sha256-Pq5ElVDNJTeT4h6ZrupnKlCydxfJ2wAxk/9eZblT4d4=";
-   };
- 
--  vendorHash = "sha256-/0pwsZbMbyAFXCrukbNf2RmQjQJ1E/ZUwzrC+5NEZcc=";
-+  vendorHash = "sha256-/awpe9v+J1O0DKMvi6CNAgJ0mFJaWoXPHzRAk98nQ+Y=";
- 
-   tags = [
-     "with_quic"
+Diff LGTM
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

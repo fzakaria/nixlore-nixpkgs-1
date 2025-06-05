@@ -1,24 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.spherogram: init at 2.2.1
-Date: Thu, 05 Jun 2025 16:54:20 +0000
-Message-ID: <414273.c2945262207@nixpkgs.nixlore.dev>
-In-Reply-To: <414273@nixpkgs.nixlore.dev>
-References: <414273@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jun 2025 16:54:48 +0000
+Message-ID: <414273.rc2129325631@nixpkgs.nixlore.dev>
+In-Reply-To: <414273.patch.5d647bfcce74@nixpkgs.nixlore.dev>
+References: <414273@nixpkgs.nixlore.dev> <414273.patch.5d647bfcce74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#issuecomment-2945262207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414273#discussion_r2129325631
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This pull request depends on:
-> [fxrays](https://github.com/NixOS/nixpkgs/pull/411630)
-> [low-index](https://github.com/NixOS/nixpkgs/pull/411821)
-> [plink](https://github.com/NixOS/nixpkgs/pull/411057)
-> [cypari](https://github.com/NixOS/nixpkgs/pull/411812)
-> [knot-floer-homology](https://github.com/NixOS/nixpkgs/pull/411365)
-> [snappy-manifolds](https://github.com/NixOS/nixpkgs/pull/412071)
-> [snappy-15-knots](https://github.com/NixOS/nixpkgs/pull/414018)
+> diff --git a/pkgs/development/python-modules/knot-floer-homology/default.nix b/pkgs/development/python-modules/knot-floer-homology/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  setuptools,
+> +  cython,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "knot-floer-homology";
+> +  version = "1.2.2";
+> +
 
-Why don't you use a single PR for all of them?
+```suggestion
+```

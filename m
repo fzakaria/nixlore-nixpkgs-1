@@ -1,74 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaml-language-server: 1.17.0 -> 1.18.0
-Date: Thu, 05 Jun 2025 08:17:21 +0000
-Message-ID: <414167.patch.c025fb0d8261@nixpkgs.nixlore.dev>
-In-Reply-To: <414167@nixpkgs.nixlore.dev>
-References: <414167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.4.6 -> 4.4.7
+Date: Thu, 05 Jun 2025 08:22:02 +0000
+Message-ID: <414130.c2943217995@nixpkgs.nixlore.dev>
+In-Reply-To: <414130@nixpkgs.nixlore.dev>
+References: <414130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414167/commits/c025fb0d826178b01c0e464d6784e32c13e047b1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414130#issuecomment-2943217995
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/redhat-developer/yaml-language-server/compare/refs/tags/1.17.0...refs/tags/1.18.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/redhat-developer/yaml-language-server/blob/refs/tags/1.18.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414130`
+
 ---
- pkgs/by-name/ya/yaml-language-server/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ya/yaml-language-server/package.nix b/pkgs/by-name/ya/yaml-language-server/package.nix
-index 03d0655b1fd5..831c2589c255 100644
---- a/pkgs/by-name/ya/yaml-language-server/package.nix
-+++ b/pkgs/by-name/ya/yaml-language-server/package.nix
-@@ -1,28 +1,28 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   fetchYarnDeps,
-   fixup-yarn-lock,
-   makeWrapper,
-   nodejs,
-   writableTmpDirAsHomeHook,
--  stdenv,
-   yarn,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "yaml-language-server";
--  version = "1.17.0";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "redhat-developer";
-     repo = "yaml-language-server";
--    tag = version;
--    hash = "sha256-YGPktMZxYi6eihCDc8JIfN/Ht2uu3wGKoKPJWlDKu+g=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-HBhoadWIebeuHZXSdnFiPMSmDla77yhrTNMdz8si88c=";
-   };
- 
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = "sha256-2OVxvvijnfB8Bytgoaybyx4p66nD/aahtyjxLf8womE=";
-   };
- 
-@@ -72,11 +72,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/redhat-developer/yaml-language-server/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/redhat-developer/yaml-language-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     description = "Language Server for YAML Files";
-     homepage = "https://github.com/redhat-developer/yaml-language-server";
-     license = lib.licenses.mit;
-     mainProgram = "yaml-language-server";
-     maintainers = [ ];
-   };
--}
-+})
+  :white_check_mark: 24 packages built:
+
+- compactor
+- dbmonster
+- hfinger
+- hfinger.dist
+- ostinato
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.manuf
+- python312Packages.manuf.dist
+- python312Packages.pyshark
+- python312Packages.pyshark.dist
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.manuf
+- python313Packages.manuf.dist
+- python313Packages.pyshark
+- python313Packages.pyshark.dist
+- termshark
+- tshark (wireshark-cli)
+- tshark.dev (wireshark-cli.dev)
+- wifite2
+- wifite2.dist
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)

@@ -1,15 +1,16 @@
-From: "randormi" <randormi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.9 -> 1.20.11
-Date: Thu, 05 Jun 2025 00:59:14 +0000
-Message-ID: <410712.c2942309675@nixpkgs.nixlore.dev>
-In-Reply-To: <410712@nixpkgs.nixlore.dev>
-References: <410712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.2.10 -> 6.2.16
+Date: Thu, 05 Jun 2025 04:28:29 +0000
+Message-ID: <410888.c2942698459@nixpkgs.nixlore.dev>
+In-Reply-To: <410888@nixpkgs.nixlore.dev>
+References: <410888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410712#issuecomment-2942309675
-X-GitHub-Login: randormi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410888#issuecomment-2942698459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commenting as the commit changed for 1.20.11, builds and runs.
+Successfully created backport PR for `release-25.05`:
+- #414136

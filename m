@@ -1,16 +1,23 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_17: 17.4.8 -> 17.5.0
-Date: Fri, 06 Jun 2025 06:59:40 +0000
-Message-ID: <414047.c2948293066@nixpkgs.nixlore.dev>
-In-Reply-To: <414047@nixpkgs.nixlore.dev>
-References: <414047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlitestudio: include official plugins
+Date: Fri, 06 Jun 2025 07:03:44 +0000
+Message-ID: <413765.rc2131634088@nixpkgs.nixlore.dev>
+In-Reply-To: <413765.rc2131620151@nixpkgs.nixlore.dev>
+References: <413765@nixpkgs.nixlore.dev> <413765.rc2131620151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414047#issuecomment-2948293066
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413765#discussion_r2131634088
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will do a manual backport as I already stated, because there was a major structural change that didn't get backported. 
-It has to target staging though, as a newer Go version is needed, that did not go through a staging cycle yet.
+> diff --git a/pkgs/by-name/sq/sqlitestudio/package.nix b/pkgs/by-name/sq/sqlitestudio/package.nix
+> @@ -8,6 +8,8 @@
+>    python3,
+>    copyDesktopItems,
+>    makeDesktopItem,
+> +
+> +  sqlitestudio-plugins,
+
+Yes, I can definitely add an option here and make it default to true. (The upstream package includes these plugins by default)

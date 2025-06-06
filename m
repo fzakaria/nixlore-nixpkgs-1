@@ -1,15 +1,20 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
-Date: Fri, 06 Jun 2025 16:51:52 +0000
-Message-ID: <414472.c2949863403@nixpkgs.nixlore.dev>
-In-Reply-To: <414472@nixpkgs.nixlore.dev>
-References: <414472@nixpkgs.nixlore.dev>
+Subject: Re: recoll: illegal instruction on Intel i3
+Date: Fri, 06 Jun 2025 16:56:41 +0000
+Message-ID: <414499.c2949875128@nixpkgs.nixlore.dev>
+In-Reply-To: <414499@nixpkgs.nixlore.dev>
+References: <414499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#issuecomment-2949863403
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414499#issuecomment-2949875128
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible long term solution: convince Freedesktop Group to add something like `xdg-alert` to the `xdg-utils` -> wait for all major distros to pick it up -> convince SDL authors to switch from `zenity` to `xdg-alert`.
+> Hi @woffs can you test if https://github.com/NixOS/nixpkgs/pull/414547 
+> works for you?
+
+Thank you, yes, with the patch applied to nixos-unstable the build result 
+does not crash. 🎉 I hope that it does not matter where the package gets 
+build (on hydra or on the local i3).

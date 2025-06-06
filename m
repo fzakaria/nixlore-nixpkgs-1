@@ -1,48 +1,42 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/refind: init module
-Date: Fri, 06 Jun 2025 01:47:12 +0000
-Message-ID: <414394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] refind: add RossComputerGuy as maintainer
+Date: Fri, 06 Jun 2025 01:47:13 +0000
+Message-ID: <414394.patch.82d7ca065caf@nixpkgs.nixlore.dev>
+In-Reply-To: <414394@nixpkgs.nixlore.dev>
+References: <414394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394/commits/82d7ca065cafd0c8b9515a76517e7072092dfdaf
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds a rEFInd module which provides UEFI bootloader support. Adds a test to ensure the bootloader works. The `refind-install` script was based on how `limine-install` works but heavily adjusted for rEFInd so good jobs to the Limine folks.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/refind/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414394
-base-commit: a50c9f77d238909b5f96d97dab0f69d1c9abefa8
+diff --git a/pkgs/by-name/re/refind/package.nix b/pkgs/by-name/re/refind/package.nix
+index dbb7c622a76e..3340cdac8b09 100644
+--- a/pkgs/by-name/re/refind/package.nix
++++ b/pkgs/by-name/re/refind/package.nix
+@@ -163,6 +163,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = {
+     uefiCdrom = nixosTests.boot.uefiCdrom;
++    inherit (nixosTests) refind;
+   };
+ 
+   meta = with lib; {
+@@ -183,7 +184,10 @@ stdenv.mkDerivation rec {
+       Linux kernels that provide EFI stub support.
+     '';
+     homepage = "http://refind.sourceforge.net/";
+-    maintainers = with maintainers; [ johnrtitor ];
++    maintainers = with maintainers; [
++      johnrtitor
++      RossComputerGuy
++    ];
+     platforms = [
+       "i686-linux"
+       "x86_64-linux"

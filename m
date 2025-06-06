@@ -1,15 +1,21 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.six: set PYTHON_PATH
-Date: Fri, 06 Jun 2025 02:03:43 +0000
-Message-ID: <385153.c2947794869@nixpkgs.nixlore.dev>
-In-Reply-To: <385153@nixpkgs.nixlore.dev>
-References: <385153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: create music folder with systemd.tmpfiles
+Date: Fri, 06 Jun 2025 12:02:48 +0000
+Message-ID: <385295.c2949038997@nixpkgs.nixlore.dev>
+In-Reply-To: <385295@nixpkgs.nixlore.dev>
+References: <385295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385153#issuecomment-2947794869
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385295#issuecomment-2949038997
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NP. Thanks for merging. :+1:
+Just as a note for others, this does in fact break existing setups if you are using a MusicFolder that isn't /var/lib.. need to add it to your serviceConfig ReadOnlyPaths now.
+
+```
+systemd.services.navidrome.serviceConfig.ReadOnlyPaths = [
+      config.services.navidrome.settings.MusicFolder
+];
+```

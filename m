@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jazz2: 3.2.0 -> 3.3.0
-Date: Thu, 05 Jun 2025 17:37:15 +0000
-Message-ID: <409133.merged.1749145035@nixpkgs.nixlore.dev>
-In-Reply-To: <409133@nixpkgs.nixlore.dev>
-References: <409133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: install desktop and icon file
+Date: Fri, 06 Jun 2025 01:24:00 +0000
+Message-ID: <409262.rc2131259721@nixpkgs.nixlore.dev>
+In-Reply-To: <409262.rc2127844797@nixpkgs.nixlore.dev>
+References: <409262@nixpkgs.nixlore.dev> <409262.rc2127844797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409133
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409262#discussion_r2131259721
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a537c74d1071ca48aa835f731998094a4058a6f3.
+> diff --git a/pkgs/by-name/la/lan-mouse/package.nix b/pkgs/by-name/la/lan-mouse/package.nix
+> @@ -45,11 +46,22 @@ rustPlatform.buildRustPackage rec {
+>      libadwaita
+>      libX11
+>      libXtst
+> +    librsvg
+
+`nix-build -A lan-mouse` in nixpkgs root

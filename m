@@ -1,23 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softhsm: fix and enable strictDeps
-Date: Fri, 06 Jun 2025 06:59:24 +0000
-Message-ID: <413602.rc2131628014@nixpkgs.nixlore.dev>
-In-Reply-To: <413602.rc2131488092@nixpkgs.nixlore.dev>
-References: <413602@nixpkgs.nixlore.dev> <413602.rc2131488092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_17: 17.4.8 -> 17.5.0
+Date: Fri, 06 Jun 2025 06:59:40 +0000
+Message-ID: <414047.c2948293066@nixpkgs.nixlore.dev>
+In-Reply-To: <414047@nixpkgs.nixlore.dev>
+References: <414047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602#discussion_r2131628014
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414047#issuecomment-2948293066
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-> @@ -24,11 +24,17 @@ stdenv.mkDerivation rec {
->      "--localstatedir=$out/var"
->    ];
->  
-> +  nativeBuildInputs = [
-> +    sqlite
-
-Well, it does check that the file is executable, so perhaps `/` would work.
+I will do a manual backport as I already stated, because there was a major structural change that didn't get backported. 
+It has to target staging though, as a newer Go version is needed, that did not go through a staging cycle yet.

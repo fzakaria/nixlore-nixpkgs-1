@@ -1,33 +1,68 @@
-From: "Daniel Schaefer" <dhs@frame.work>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] framework-tool: add johnazoidberg as maintainer
-Date: Fri, 06 Jun 2025 08:53:05 +0000
-Message-ID: <414461.patch.1619e5a32a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <414461@nixpkgs.nixlore.dev>
-References: <414461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-machineid: 0.7.0 -> 0.8.0
+Date: Fri, 06 Jun 2025 08:53:49 +0000
+Message-ID: <414416.c2948555274@nixpkgs.nixlore.dev>
+In-Reply-To: <414416@nixpkgs.nixlore.dev>
+References: <414416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414461/commits/1619e5a32a1be662cfedd07337d6c231346ddc55
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414416#issuecomment-2948555274
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm the upstream maintainer as well.
+## `nixpkgs-review` result
 
-Signed-off-by: Daniel Schaefer <dhs@frame.work>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414416`
+Commit: `c706234790eff09667d224371b09821aec6f2e19`
+
 ---
- pkgs/by-name/fr/framework-tool/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/framework-tool/package.nix b/pkgs/by-name/fr/framework-tool/package.nix
-index f88442c72309..c90e1025f4cc 100644
---- a/pkgs/by-name/fr/framework-tool/package.nix
-+++ b/pkgs/by-name/fr/framework-tool/package.nix
-@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage rec {
-       nickcao
-       leona
-       kloenk
-+      johnazoidberg
-     ];
-     mainProgram = "framework_tool";
-   };
+  :white_check_mark: 6 packages built:
+
+- python312Packages.py-machineid
+- python312Packages.py-machineid.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python313Packages.py-machineid
+- python313Packages.py-machineid.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.py-machineid
+- python312Packages.py-machineid.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python313Packages.py-machineid
+- python313Packages.py-machineid.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.py-machineid
+- python312Packages.py-machineid.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python313Packages.py-machineid
+- python313Packages.py-machineid.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.py-machineid
+- python312Packages.py-machineid.dist
+- python312Packages.sparsezoo
+- python312Packages.sparsezoo.dist
+- python313Packages.py-machineid
+- python313Packages.py-machineid.dist

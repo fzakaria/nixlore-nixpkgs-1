@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.anthropic: 0.51.0 -> 0.52.2
-Date: Fri, 06 Jun 2025 04:05:32 +0000
-Message-ID: <413651.merged.1749182732@nixpkgs.nixlore.dev>
-In-Reply-To: <413651@nixpkgs.nixlore.dev>
-References: <413651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
+Date: Fri, 06 Jun 2025 04:14:07 +0000
+Message-ID: <413785.r2903722694@nixpkgs.nixlore.dev>
+In-Reply-To: <413785@nixpkgs.nixlore.dev>
+References: <413785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413651
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#pullrequestreview-2903722694
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c0095f818fb1d6f880ba1a00dcea403f99b73c3.
+https://github.com/NixOS/nixpkgs/pull/414117 has been merged, please abandon the version bump commit.

@@ -1,69 +1,17 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_radicle-{explorer,httpd}:_0.18.2_=E2=86=92_0.19.1?=
-Date: Fri, 06 Jun 2025 12:05:53 +0000
-Message-ID: <414501.patch.d0a93ecbda81@nixpkgs.nixlore.dev>
-In-Reply-To: <414501@nixpkgs.nixlore.dev>
-References: <414501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: chore replace 'with' statements
+Date: Fri, 06 Jun 2025 12:07:43 +0000
+Message-ID: <414466.r2904725279@nixpkgs.nixlore.dev>
+In-Reply-To: <414466@nixpkgs.nixlore.dev>
+References: <414466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414501/commits/d0a93ecbda813d2e80afa5b15d63dc3c74c14514
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414466#pullrequestreview-2904725279
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 4 ++--
- pkgs/by-name/ra/radicle-httpd/package.nix    | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index a6eb1001ea5e..6c467f96b1e1 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -63,7 +63,7 @@ lib.fix (
-   self:
-   lib.makeOverridable (
-     {
--      npmDepsHash ? "sha256-pPbN/goBsRHGAnDzof50PlQtS0RMux4dq1b8Gn5jEP4=",
-+      npmDepsHash ? "sha256-7/DH0p66FTfC0N42FhWTqehg5m/yq929ANhL4jAt7Ss=",
-       patches ? [ ],
-     }@args:
-     buildNpmPackage {
-@@ -77,7 +77,7 @@ lib.fix (
-       # separate hash.
-       src = fetchgit {
-         inherit (radicle-httpd.src) url rev;
--        hash = "sha256-jxiGL9gEbl4n+GmFeRc8cVljfD8hrFRfSrA9GnOeE40=";
-+        hash = "sha256-HRSrLdiDETTWNF+Rzvlg1XQerXcCE2xaY+6Xbq5pItI=";
-       };
- 
-       postPatch = ''
-diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index 23be36f33645..365992ca2b1f 100644
---- a/pkgs/by-name/ra/radicle-httpd/package.nix
-+++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -12,20 +12,20 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "radicle-httpd";
--  version = "0.18.2";
-+  version = "0.19.1";
-   env.RADICLE_VERSION = version;
- 
-   # You must update the radicle-explorer source hash when changing this.
-   src = fetchgit {
-     url = "https://seed.radicle.xyz/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git";
-     rev = "refs/namespaces/z6MkkfM3tPXNPrPevKr3uSiQtHPuwnNhu2yUVjgd2jXVsVz5/refs/tags/v${version}";
--    hash = "sha256-s4QZi3/EEKzlvfhlU9KMuSeH8Al4kFnhADk10WLUilA=";
-+    hash = "sha256-RDF36bEJg54DG/YgORGo+BwrHMfmd12FRCrP6fVvHPg=";
-     sparseCheckout = [ "radicle-httpd" ];
-   };
- 
-   sourceRoot = "${src.name}/radicle-httpd";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ILsrDrpBMY8X3ZpfyUdf342agP6E8d32LEQTYtV869o=";
-+  cargoHash = "sha256-wSz0kM2XU717A0+mU+3eOHJWlRGdG9KjvfUkUq5bv14=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

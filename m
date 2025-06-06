@@ -1,32 +1,27 @@
-From: "alkasm" <alkasm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
-Date: Fri, 06 Jun 2025 17:08:25 +0000
-Message-ID: <413747.rc2132563719@nixpkgs.nixlore.dev>
-In-Reply-To: <413747.rc2132248313@nixpkgs.nixlore.dev>
-References: <413747@nixpkgs.nixlore.dev> <413747.rc2132248313@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 17:10:40 +0000
+Message-ID: <413747.rc2132566311@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.patch.1b951d5f0ba0@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.patch.1b951d5f0ba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132563719
-X-GitHub-Login: alkasm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132566311
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
-> @@ -0,0 +1,97 @@
+> diff --git a/pkgs/development/python-modules/nominal-api-protos/default.nix b/pkgs/development/python-modules/nominal-api-protos/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    hash = "sha256-GPwxDUHZSqlAQQrDiPO++/lRtW271mnawyiAnjoNMoM=";
-> +  };
-> +  build-system = [ hatchling ];
-> +  nativeCheckInputs = [
-> +    polars
-> +    ruff
-> +    pytest
-> +    pytest-cov
+> +
+> +  dependencies = [ protobuf ];
+> +
+> +  pythonImportsCheck = [ "nominal_api_protos" ];
+> +
+> +  meta = {
+> +    description = "Generated protobuf client for the Nominal API";
+> +    homepage = "https://github.com/nominal-io/nominal-client";
 
-with just `pytest-cov-stub`, my checkPhase failed with:
-```
-       > Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for nominal-1.58.0-py3-none-any.whl
-       >   - coverage not installed
-```
+This is another repo.

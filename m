@@ -1,56 +1,48 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozhi: init at 0-unstable-2025-04-14
-Date: Fri, 06 Jun 2025 14:53:09 +0000
-Message-ID: <414537.patch.234470277fed@nixpkgs.nixlore.dev>
-In-Reply-To: <414537@nixpkgs.nixlore.dev>
-References: <414537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-container-toolkit: hardcode pname to string to improve readibility
+Date: Fri, 06 Jun 2025 14:53:34 +0000
+Message-ID: <414538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414537/commits/234470277fed6814e814289baa1b81e21605a67e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414538
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2844748c4bdf9d001079c225b309df7d5a3b9d2d)
----
- pkgs/by-name/mo/mozhi/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/mo/mozhi/package.nix
+Hardcode pname to string to improve readability, refactor meta section and change rev -> tag.
 
-diff --git a/pkgs/by-name/mo/mozhi/package.nix b/pkgs/by-name/mo/mozhi/package.nix
-new file mode 100644
-index 000000000000..0f5fdeb998aa
---- /dev/null
-+++ b/pkgs/by-name/mo/mozhi/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitea,
-+  unstableGitUpdater,
-+}:
-+buildGoModule {
-+  pname = "mozhi";
-+  version = "0-unstable-2025-04-14";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "aryak";
-+    repo = "mozhi";
-+    rev = "c2c14988c09e6c5fae5a8ac59c07a650f0997a5a";
-+    hash = "sha256-xJw9BkdKlN1VToKyDlkW8UUZB94gzD9nclNciDmVIkk=";
-+  };
-+
-+  vendorHash = "sha256-ptwP+ZuuzxRpIuNDoXnAML1KYEh9zTBcOs9YTI8z63A=";
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    homepage = "https://codeberg.org/aryak/mozhi";
-+    description = "Alternative-frontend for many translation engines, fork of SimplyTranslate";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+    mainProgram = "mozhi";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414538
+base-commit: 56856ab2ecd85e66894aaad784839c7a15b52eb9

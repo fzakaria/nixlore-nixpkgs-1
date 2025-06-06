@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] doc/rust: pass cargoRoot to fetcher in example
-Date: Fri, 06 Jun 2025 06:47:16 +0000
-Message-ID: <413547.merged.1749192436@nixpkgs.nixlore.dev>
-In-Reply-To: <413547@nixpkgs.nixlore.dev>
-References: <413547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.23 -> 3.2.4
+Date: Fri, 06 Jun 2025 06:57:40 +0000
+Message-ID: <413404.merged.1749193060@nixpkgs.nixlore.dev>
+In-Reply-To: <413404@nixpkgs.nixlore.dev>
+References: <413404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413404
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c8a0a68c3ba10a579531d02df634f7fd912ff39d.
+Merged into master as 6452f8e92dcc4f74cf31f44dedd275f3a810f186.

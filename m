@@ -1,30 +1,31 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] expo-orbit: init at 2.0.4
-Date: Fri, 06 Jun 2025 13:56:05 +0000
-Message-ID: <413657.rc2132250004@nixpkgs.nixlore.dev>
-In-Reply-To: <413657.patch.f85ca20785a6@nixpkgs.nixlore.dev>
-References: <413657@nixpkgs.nixlore.dev> <413657.patch.f85ca20785a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages: init nominal and dependencies
+Date: Fri, 06 Jun 2025 13:56:23 +0000
+Message-ID: <413747.rc2132250503@nixpkgs.nixlore.dev>
+In-Reply-To: <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
+References: <413747@nixpkgs.nixlore.dev> <413747.patch.4ad7d58513de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413657#discussion_r2132250004
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413747#discussion_r2132250503
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/expo-orbit/package.nix b/pkgs/by-name/ex/expo-orbit/package.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/development/python-modules/conjure-python-client/default.nix b/pkgs/development/python-modules/conjure-python-client/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
 > +
-> +    passthru.updateScript = ./update.sh;
-> +
-> +    meta = {
-> +      homepage = "https://expo.dev/orbit";
-> +      description = "Accelerate your development workflow with one-click build launches and simulator management from your menu bar ";
-> +      changelog = "https://github.com/expo/orbit/releases/tag/expo-orbit-v${version}";
-> +      sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
+> +  src = fetchPypi {
+> +    inherit version;
+> +    # Note: version <3.0 uses dashes, version >=3.0 uses underscores for pname on pypi
+> +    pname = "conjure_python_client";
+> +    hash = "sha256-LQPbRWeHLJqLdJJHhvauUUU58gGJsdkRexpmIfRugnQ=";
+> +  };
+> +  build-system = [ setuptools ];
 
-Needs to be reformatted via `nixfmt-rfc-style`, which puts spaces in between brackets
 ```suggestion
-      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+
+  build-system = [ setuptools ];
+
 ```

@@ -1,53 +1,20 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trimesh: 4.6.10 -> 4.6.11
-Date: Fri, 06 Jun 2025 18:27:47 +0000
-Message-ID: <414564.c2950105612@nixpkgs.nixlore.dev>
-In-Reply-To: <414564@nixpkgs.nixlore.dev>
-References: <414564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] llvmPackages_20: 20.1.5 -> 20.1.6
+Date: Fri, 06 Jun 2025 18:33:01 +0000
+Message-ID: <414566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414564#issuecomment-2950105612
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #412518.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414564`
-Commit: `2391076a095589e0c8ba000a7c7bed116943be93`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- inkscape-extensions.inkstitch
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.gdsfactory
-- python312Packages.gdsfactory.dist
-- python312Packages.manifold3d
-- python312Packages.manifold3d.dist
-- python312Packages.mujoco-mjx
-- python312Packages.mujoco-mjx.dist
-- python312Packages.pyrender
-- python312Packages.pyrender.dist
-- python312Packages.trimesh
-- python312Packages.trimesh.dist
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.gdsfactory
-- python313Packages.gdsfactory.dist
-- python313Packages.manifold3d
-- python313Packages.manifold3d.dist
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.pyrender
-- python313Packages.pyrender.dist
-- python313Packages.trimesh
-- python313Packages.trimesh.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/414566
+base-commit: 7a556e7312f51160a96dcb8e7792265b4fde315f

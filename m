@@ -1,109 +1,89 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] libpulsar: pin asio or boost version
-Date: Fri, 06 Jun 2025 09:54:16 +0000
-Message-ID: <414478.patch.8f71b2636634@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] crow: 1.2.1.2 -> 1.3.0.0
+Date: Fri, 06 Jun 2025 09:54:17 +0000
+Message-ID: <414478.patch.7f7853ff7af6@nixpkgs.nixlore.dev>
 In-Reply-To: <414478@nixpkgs.nixlore.dev>
 References: <414478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/8f71b2636634f4be78d3e14577e3bf590c3ef34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478/commits/7f7853ff7af63c2c637003b0a4e7c0b84e1e0cbe
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix build after io_service removal in asio (as well as boost::asio)
 ---
- .../libraries/libpulsar/default.nix           | 54 +++++++++----------
- 1 file changed, 24 insertions(+), 30 deletions(-)
+ pkgs/by-name/cr/crow/cpm.patch   | 20 +++++++++++++++++---
+ pkgs/by-name/cr/crow/package.nix |  6 ++++--
+ 2 files changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpulsar/default.nix b/pkgs/development/libraries/libpulsar/default.nix
-index a6c7f0ec37a4..d9761c457462 100644
---- a/pkgs/development/libraries/libpulsar/default.nix
-+++ b/pkgs/development/libraries/libpulsar/default.nix
-@@ -1,8 +1,9 @@
- {
-   lib,
-   asioSupport ? true,
--  asio,
-+  asio_1_32_0,
-   boost,
-+  boost186,
-   log4cxxSupport ? false,
-   log4cxx,
-   snappySupport ? false,
-@@ -23,30 +24,6 @@
-   stdenv,
- }:
+diff --git a/pkgs/by-name/cr/crow/cpm.patch b/pkgs/by-name/cr/crow/cpm.patch
+index 20122fb3cc34..d5a6b5b8ce6f 100644
+--- a/pkgs/by-name/cr/crow/cpm.patch
++++ b/pkgs/by-name/cr/crow/cpm.patch
+@@ -1,6 +1,20 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 7dbc2c3..cfdd98d 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -11,7 +11,6 @@ project(Crow
++ 
++ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
++ 
++-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/CPM.cmake)
++ 
++ # Make sure Findasio.cmake module is found
++ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
++diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
++index 67c458c..2873530 100644
+ --- a/tests/CMakeLists.txt
+ +++ b/tests/CMakeLists.txt
+-@@ -5,18 +5,9 @@
++@@ -5,18 +5,9 @@ set(CMAKE_POLICY_DEFAULT_CMP0077 new)
+  set(CMAKE_POLICY_WARNING_CMP0126 new)
+  
+  include(${CMAKE_SOURCE_DIR}/cmake/compiler_options.cmake)
+@@ -9,7 +23,7 @@
+ +find_package(Catch2 REQUIRED)
+  
+ -CPMAddPackage(Catch2
+--  VERSION 3.7.0
++-  VERSION 3.10.0
+ -  GITHUB_REPOSITORY catchorg/Catch2
+ -  OPTIONS
+ -  "CATCH_INSTALL_DOCS Off"
+@@ -19,4 +33,4 @@
+ -  
+  enable_testing()
+  
+- set(TEST_SRCS
++ # list the test sources
+diff --git a/pkgs/by-name/cr/crow/package.nix b/pkgs/by-name/cr/crow/package.nix
+index ec2898d65c10..65ed605821db 100644
+--- a/pkgs/by-name/cr/crow/package.nix
++++ b/pkgs/by-name/cr/crow/package.nix
+@@ -10,13 +10,13 @@
  
--let
--  /*
--    Check if null or false
--    Example:
--    let result = enableFeature null
--    => "OFF"
--    let result = enableFeature false
--    => "OFF"
--    let result = enableFeature «derivation»
--    => "ON"
--  */
--  enableCmakeFeature = p: if (p == null || p == false) then "OFF" else "ON";
--
--  defaultOptionals = [
--    protobuf
--  ]
--  ++ lib.optional snappySupport snappy.dev
--  ++ lib.optional zlibSupport zlib
--  ++ lib.optional zstdSupport zstd
--  ++ lib.optional log4cxxSupport log4cxx
--  ++ lib.optional asioSupport asio
--  ++ lib.optional (!asioSupport) boost;
--
--in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libpulsar";
-   version = "3.7.2";
-@@ -61,21 +38,38 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    protobuf # protoc
-   ]
--  ++ defaultOptionals
-   ++ lib.optional gtestSupport gtest.dev;
+   pname = "crow";
+-  version = "1.2.1.2";
++  version = "1.3.0.0";
  
-   buildInputs = [
-     jsoncpp
-     openssl
-     curl
-+    protobuf
-+  ]
-+  ++ lib.optional snappySupport snappy.dev
-+  ++ lib.optional zlibSupport zlib
-+  ++ lib.optional zstdSupport zstd
-+  ++ lib.optional log4cxxSupport log4cxx
-+  ++ lib.optionals asioSupport [
-+    # io_service was removed in 1.33.0
-+    asio_1_32_0
-+    boost
-   ]
--  ++ defaultOptionals;
-+  ++ lib.optionals (!asioSupport) [
-+    # io_service was removed in 1.87.0
-+    boost186
-+  ];
-+
-+  strictDeps = true;
+   src = fetchFromGitHub {
+     owner = "CrowCpp";
+     repo = "Crow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iQ2owNry4LOmMxyO5L7O7XZB5vwUf+ZuZL76hZ6FThk=";
++    hash = "sha256-QLYQ0RouqDDvhnBF79O/9M7IwlF0eQ3HTqR6bXWm574=";
+   };
+ 
+   patches = [
+@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    cmakeFlags = [
--    "-DBUILD_TESTS=${enableCmakeFeature gtestSupport}"
--    "-DUSE_LOG4CXX=${enableCmakeFeature log4cxxSupport}"
--    "-DUSE_ASIO=${enableCmakeFeature asioSupport}"
-+    (lib.cmakeBool "BUILD_TESTS" gtestSupport)
-+    (lib.cmakeBool "USE_LOG4CXX" log4cxxSupport)
-+    # We enable USE_ASIO here so at least we can
-+    # have newer boost minus boost::asio
-+    (lib.cmakeBool "USE_ASIO" asioSupport)
+     (lib.cmakeBool "CROW_BUILD_EXAMPLES" false)
++    # Requires more non-trivial patches to get around CPM
++    (lib.cmakeBool "CROW_GENERATE_SBOM" false)
    ];
  
-   doInstallCheck = true;
+   doCheck = true;

@@ -1,80 +1,27 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-container-toolkit: convert pname to string, refactor meta sections, and rev -> tag
-Date: Fri, 06 Jun 2025 14:53:35 +0000
-Message-ID: <414538.patch.7c0fcaf5e46d@nixpkgs.nixlore.dev>
-In-Reply-To: <414538@nixpkgs.nixlore.dev>
-References: <414538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
+Date: Fri, 06 Jun 2025 14:56:16 +0000
+Message-ID: <414472.rc2132354877@nixpkgs.nixlore.dev>
+In-Reply-To: <414472.patch.9149a3a6ed14@nixpkgs.nixlore.dev>
+References: <414472@nixpkgs.nixlore.dev> <414472.patch.9149a3a6ed14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414538/commits/7c0fcaf5e46df7c9336189960eb34538921c0281
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#discussion_r2132354877
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nv/nvidia-container-toolkit/nvidia-docker.nix    | 12 ++++++------
- pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 10 +++++-----
- 2 files changed, 11 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -51,23 +51,32 @@
+> [...]
+>    sndioSupport ? false,
+>    testSupport ? true,
+> +  traySupport ? true,
+>    waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+>    x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+> +  # sdl3 will default to dbus and fail gracefully if zenity is not available.
+> +  # sdl3 can still use zenity if available in $PATH
+> +  withZenity ? false,
 
-diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/nvidia-docker.nix b/pkgs/by-name/nv/nvidia-container-toolkit/nvidia-docker.nix
-index aedeb2b39599..78877052cb43 100644
---- a/pkgs/by-name/nv/nvidia-container-toolkit/nvidia-docker.nix
-+++ b/pkgs/by-name/nv/nvidia-container-toolkit/nvidia-docker.nix
-@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "nvidia-docker";
-+    tag = "v${version}";
-     hash = "sha256-kHzwFnN/DbpOe1sYDJkrRMxXE1bMiyuCPsbPGq07M9g=";
-   };
- 
-@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
-     cp bin/nvidia-docker $out/bin
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/NVIDIA/nvidia-docker";
-     description = "NVIDIA container runtime for Docker";
--    license = licenses.bsd3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ cpcloud ];
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ cpcloud ];
-   };
- }
-diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-index f8df68b9452c..ce83863f44e9 100644
---- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-+++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-@@ -32,7 +32,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nvidia-container-toolkit";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-B17cPxdrQ8qMNgFh4XcDwwKryukMrn0GV2LNPHM7kBo=";
- 
-   };
-@@ -122,12 +122,12 @@ buildGoModule rec {
-         --subst-var-by glibcbin ${lib.getBin glibc}
-     '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://gitlab.com/nvidia/container-toolkit/container-toolkit";
-     description = "NVIDIA Container Toolkit";
--    license = licenses.asl20;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-       cpcloud
-       christoph-heiss
-     ];
+If we are defaulting it to `false` then I would drop this entirely: It is much easier to provide it via PATH than to recompile the whole package just to replace some strings.

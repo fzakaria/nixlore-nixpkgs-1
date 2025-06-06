@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] treewide: disable benchmarking
-Date: Fri, 06 Jun 2025 15:56:43 +0000
-Message-ID: <414378.merged.1749225403@nixpkgs.nixlore.dev>
-In-Reply-To: <414378@nixpkgs.nixlore.dev>
-References: <414378@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Python3Packages.paddlepaddle-gpu
+Date: Fri, 06 Jun 2025 15:58:57 +0000
+Message-ID: <414306.c2949733135@nixpkgs.nixlore.dev>
+In-Reply-To: <414306@nixpkgs.nixlore.dev>
+References: <414306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414378
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414306#issuecomment-2949733135
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ff1644446da122440bd03c733506903b8fed16a.
+Isn't this already covered by `paddlepaddle.override { cudaSupport = true; }`?

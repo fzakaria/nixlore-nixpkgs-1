@@ -1,29 +1,55 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sdl{2-compat,3}: clean up dependencies
-Date: Fri, 06 Jun 2025 16:10:22 +0000
-Message-ID: <414472.c2949761426@nixpkgs.nixlore.dev>
-In-Reply-To: <414472@nixpkgs.nixlore.dev>
-References: <414472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recoll: 1.39.1 -> 1.43.2
+Date: Fri, 06 Jun 2025 16:14:03 +0000
+Message-ID: <414547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414472#issuecomment-2949761426
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414547
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> About libdecor: good point. Would that be wrapGAppsHook3-only, or gtk4 too?
+Resolves https://github.com/NixOS/nixpkgs/issues/414499.
 
-Not sure, I'm not very familiar with these hooks.
+Release notes:
+- https://www.recoll.org/pages/release-1.43.html
+- https://www.recoll.org/pages/release-1.42.html
+- https://www.recoll.org/pages/release-1.41.html
+- https://www.recoll.org/pages/release-1.40.html
+- https://www.recoll.org/pages/release-1.39.html
 
-> And: Do you want to take a look at that, or do you want me to poke when i have time?
+## Things done
 
-I'll take a stab at it over the weekend.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> I suppose we should then keep zenity default-enabled then...
+---
 
-Well, we have the option to just ignore it and hope the user has it in PATH. Arch doesn't list zenity in sdl3 deps, neither does Debian. It's also not mentioned anywhere in the SDL3 docs as a required dependency, you have to read the code to realize that it's actually required for this functionality. It's a subpar experience for Wayland users but it's an option.
+Add a :+1: [reaction] to [pull requests you find important].
 
-> only SDL_messagebox.h ends up in the include directory, but i have yet to check whether it can use different backends than just zenity.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-If I recall correctly it'll call only zenity if the video driver is wayland. The issue with this interface is that it assumes that the OS provides some generic message box that can be used for catastrophic app failures. This is true for Windows, macOS or Android but on Linux this assumption fails. On X11 SDL3 [draws a simple message box itself](https://github.com/libsdl-org/SDL/blob/45eb6310a8500e2e9e2eaa5598a616265896462b/include/SDL3/SDL_messagebox.h#L156-L157), on Wayland it hopes zenity is in PATH and on KMSDRM just does [nothing](https://github.com/libsdl-org/SDL/blob/45eb6310a8500e2e9e2eaa5598a616265896462b/src/video/kmsdrm/SDL_kmsdrmvideo.c#L335). Not really sure if there's a principled fix for this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/414547
+base-commit: 71c09d9c9a993f2a4795593a72254631b69c3057

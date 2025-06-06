@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-gui: 0.15.0 -> 0.15.1
-Date: Fri, 06 Jun 2025 02:39:14 +0000
-Message-ID: <377594.c2947877732@nixpkgs.nixlore.dev>
-In-Reply-To: <377594@nixpkgs.nixlore.dev>
-References: <377594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/pdns-recursor: generate configuration in YAML
+Date: Fri, 06 Jun 2025 05:53:32 +0000
+Message-ID: <377801.closed.1749189212@nixpkgs.nixlore.dev>
+In-Reply-To: <377801@nixpkgs.nixlore.dev>
+References: <377801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377594#issuecomment-2947877732
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build owmods-gui
+Closed without merging.

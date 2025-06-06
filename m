@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aiven: 4.40.0 -> 4.41.0
-Date: Fri, 06 Jun 2025 06:48:02 +0000
-Message-ID: <414442.patch.926b5c4e3e11@nixpkgs.nixlore.dev>
-In-Reply-To: <414442@nixpkgs.nixlore.dev>
-References: <414442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: restrict X-mount.subdir to real mounts
+Date: Fri, 06 Jun 2025 06:48:24 +0000
+Message-ID: <414405.c2948272846@nixpkgs.nixlore.dev>
+In-Reply-To: <414405@nixpkgs.nixlore.dev>
+References: <414405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414442/commits/926b5c4e3e11ba419775a72cf64c992597373533
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414405#issuecomment-2948272846
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5b73a0df83c4..5eb5857580e4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -36,13 +36,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
-   },
-   "aiven": {
--    "hash": "sha256-XZXyeWSgJ5h+dkxYNqb49BrdlmpbfMIxY7UgP2yAtoI=",
-+    "hash": "sha256-XIBaAzQWuKbLIkjSqBS3hVOtXlZzt9AonSgE+qTmU8Q=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.40.0",
-+    "rev": "v4.41.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-T2yIUO8DAuUC5s/bBxgsn99fCjJO1y6TzmPTuhT08FY="
-+    "vendorHash": "sha256-lzih59OW98HRfl8ENCdGDeocNZjnWvHjNWmd0djPoEM="
-   },
-   "akamai": {
-     "hash": "sha256-JALEVzmBVmHtCG4B1jNeNdSWb+SGZWDSZgUQ5voMQPg=",
+Yeah, staging is the right place for this. I believe there is a cycle running right now with a util-linux fix that broke Kubernetes, so this will be in the next one.

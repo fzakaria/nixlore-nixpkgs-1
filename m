@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2025.3.0 -> 2025.4.0
-Date: Wed, 04 Jun 2025 22:00:10 +0000
-Message-ID: <404843.closed.1749074410@nixpkgs.nixlore.dev>
-In-Reply-To: <404843@nixpkgs.nixlore.dev>
-References: <404843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 2.0.43 -> 2.0.47, factorio-experimental: 2.0.45 -> 2.0.47
+Date: Fri, 06 Jun 2025 00:59:55 +0000
+Message-ID: <404917.c2947465596@nixpkgs.nixlore.dev>
+In-Reply-To: <404917@nixpkgs.nixlore.dev>
+References: <404917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404843
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404917#issuecomment-2947465596
+X-GitHub-Login: ChandlerSwift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Likely superseded by https://github.com/NixOS/nixpkgs/pull/414381

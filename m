@@ -1,27 +1,36 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: init at 0.0.33
-Date: Fri, 06 Jun 2025 03:50:43 +0000
-Message-ID: <412880.rc2131451665@nixpkgs.nixlore.dev>
-In-Reply-To: <412880.rc2130100262@nixpkgs.nixlore.dev>
-References: <412880@nixpkgs.nixlore.dev> <412880.rc2130100262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrefly: init at 0.17.1
+Date: Fri, 06 Jun 2025 04:06:13 +0000
+Message-ID: <412863.c2948017707@nixpkgs.nixlore.dev>
+In-Reply-To: <412863@nixpkgs.nixlore.dev>
+References: <412863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412880#discussion_r2131451665
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412863#issuecomment-2948017707
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix b/pkgs/by-name/cr/crowdsec-firewall-bouncer/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    owner = "crowdsecurity";
-> +    repo = "cs-firewall-bouncer";
-> +    rev = "v${version}";
-> +    hash = "sha256-59MWll8v00CF4WA53gjHZSTFc8hpYaHENg9O7LgTCrA=";
-> +  };
-> +
-> +  vendorHash = "sha256-7Jxvg8UEjUxnIz1llvXyI2AefJ31OVdNzhWD/C8wU/Y=";
-> +
+## `nixpkgs-review` result
 
-Ok, this is neat!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412863`
+Commit: `de8144a7e356e0adfcae232d3a3bd25522e75ad1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyrefly
+- pyrefly.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyrefly
+- pyrefly.dist

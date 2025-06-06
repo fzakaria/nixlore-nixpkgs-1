@@ -1,16 +1,23 @@
-From: "I-mikan-I" <I-mikan-I@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] microsoft-edge: re-init at 137.0.3296.68
-Date: Fri, 06 Jun 2025 14:07:49 +0000
-Message-ID: <411663.c2949381366@nixpkgs.nixlore.dev>
-In-Reply-To: <411663@nixpkgs.nixlore.dev>
-References: <411663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-symlinks-relative.sh: optimize - use multiple cores
+Date: Fri, 06 Jun 2025 15:49:48 +0000
+Message-ID: <411981.rc2132443107@nixpkgs.nixlore.dev>
+In-Reply-To: <411981.rc2131744287@nixpkgs.nixlore.dev>
+References: <411981@nixpkgs.nixlore.dev> <411981.rc2131744287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411663#issuecomment-2949381366
-X-GitHub-Login: I-mikan-I
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411981#discussion_r2132443107
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reintroducing this package.
-Browsers are not easy to move between for many users, and removing a popular browser could have an adverse effect on security by encouraging users to instead write their own (outdated) derivations.
+> diff --git a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
+> @@ -1,37 +1,35 @@
+>  # symlinks are often created in postFixup
+>  # don't use fixupOutputHooks, it is before postFixup
+> -postFixupHooks+=(_makeSymlinksRelativeInAllOutputs)
+> +if [[ -z "${dontRewriteSymlinks-}" ]]; then
+> +  postFixupHooks+=(_makeSymlinksRelative)
+
+Done

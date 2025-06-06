@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tree-sitter: 0.25.4 -> 0.25.6, update grammars
-Date: Fri, 06 Jun 2025 00:35:53 +0000
-Message-ID: <414233.c2947313101@nixpkgs.nixlore.dev>
-In-Reply-To: <414233@nixpkgs.nixlore.dev>
-References: <414233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
+Date: Fri, 06 Jun 2025 00:39:55 +0000
+Message-ID: <414281.rc2131121573@nixpkgs.nixlore.dev>
+In-Reply-To: <414281.rc2130146435@nixpkgs.nixlore.dev>
+References: <414281@nixpkgs.nixlore.dev> <414281.rc2130146435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233#issuecomment-2947313101
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2131121573
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never thought about that. The actual number of rebuilds is `2*linux+2*darwin`... Also because there's 3 python module updates this PR tanks a whole lot more rebuilds...
+> diff --git a/pkgs/development/ocaml-modules/hc/default.nix b/pkgs/development/ocaml-modules/hc/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +buildDunePackage rec {
+> +  pname = "hc";
+> +  version = "0.5";
+> +
+> +  # upstream git server is misconfigured and cannot be cloned
+> +  src = fetchurl {
+> +    url = "https://git.zapashcanon.fr/zapashcanon/hc/archive/${version}.tar.gz";
+
+I'm not familiar with the safety of `fetchurl` do you have anything for me to read/reference?

@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: 10.24.0 -> 10.25.0
-Date: Fri, 06 Jun 2025 07:07:21 +0000
-Message-ID: <412887.merged.1749193641@nixpkgs.nixlore.dev>
-In-Reply-To: <412887@nixpkgs.nixlore.dev>
-References: <412887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: PRIME offloading: Explain how to run Xorg on Intel
+Date: Fri, 06 Jun 2025 11:25:14 +0000
+Message-ID: <412648.c2948949163@nixpkgs.nixlore.dev>
+In-Reply-To: <412648@nixpkgs.nixlore.dev>
+References: <412648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412887
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412648#issuecomment-2948949163
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2949933ef13a03d52c4dc9dfd3fd93c8d878343b.
+@eadwu I cannot understand from your reply above (https://github.com/NixOS/nixpkgs/pull/412648#issuecomment-2925893411) whether or not you think this PR is correct.

@@ -1,48 +1,74 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] heroic-unwrapped: 2.16.1 -> 2.17.1
-Date: Fri, 06 Jun 2025 01:27:56 +0000
-Message-ID: <414388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] heroic-unwrapped: 2.16.1 -> 2.17.0
+Date: Fri, 06 Jun 2025 01:27:57 +0000
+Message-ID: <414388.patch.ab5a22244df6@nixpkgs.nixlore.dev>
+In-Reply-To: <414388@nixpkgs.nixlore.dev>
+References: <414388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414388/commits/ab5a22244df651721b9a62095cc7bccea6c7f314
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/413933 to release-25.05
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/he/heroic-unwrapped/package.nix | 21 ++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414388
-base-commit: ae4f6af18d563c4c5a7a2e4f1af4c23c56bd9bb4
+diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
+index f51612b4fbcc..90cce11b353d 100644
+--- a/pkgs/by-name/he/heroic-unwrapped/package.nix
++++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
+@@ -3,12 +3,13 @@
+   stdenv,
+   fetchFromGitHub,
+   nix-update-script,
+-  pnpm_9,
++  # Pinned, because our FODs are not guaranteed to be stable between major versions.
++  pnpm_10,
+   nodejs,
+   python3,
+   makeWrapper,
+-  # Upstream uses EOL Electron 31.  Use next oldest version.
+-  electron_34,
++  # Electron updates frequently break Heroic, so pin same version as upstream, or newest non-EOL.
++  electron_36,
+   vulkan-helper,
+   gogdl,
+   legendary-heroic,
+@@ -17,27 +18,27 @@
+ }:
+ 
+ let
+-  electron = electron_34;
++  electron = electron_36;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "heroic-unwrapped";
+-  version = "2.16.1";
++  version = "2.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Heroic-Games-Launcher";
+     repo = "HeroicGamesLauncher";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-BnBzbbyi9cdO6W59cnY13hnhH+tjrTryTp9XIcERwh4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Tjme43vw+aIjyXBIsaNE8+bWrLKpIDJZpQaKb/bJYFQ=";
+   };
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-2IQyXULgFoz0rFQ8SwERgMDzzo7pZ3DbqhwrWNYSwRo=";
++    hash = "sha256-cV0+HZb6g65kGu1zOBueY954ol1bLGW8ddCniwAVWcw=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+-    pnpm_9.configHook
++    pnpm_10.configHook
+     python3
+     makeWrapper
+   ];

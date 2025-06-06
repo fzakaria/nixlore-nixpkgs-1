@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.dvc-gs: 3.0.1 -> 3.0.2
-Date: Fri, 06 Jun 2025 13:24:23 +0000
-Message-ID: <414520.patch.b379e5566b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dvc: 3.59.2 -> 3.60.0
+Date: Fri, 06 Jun 2025 13:24:24 +0000
+Message-ID: <414520.patch.972fb9f1e815@nixpkgs.nixlore.dev>
 In-Reply-To: <414520@nixpkgs.nixlore.dev>
 References: <414520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414520/commits/b379e5566b8ee9eb3ca6a1d9cd9692a5a9b44114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414520/commits/972fb9f1e81520e6bf2e764200fa099214d7aa85
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/dvc-gs/releases/tag/3.0.2
----
- pkgs/development/python-modules/dvc-gs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Diff: https://github.com/iterative/dvc/compare/refs/tags/3.59.2...refs/tags/3.60.0
 
-diff --git a/pkgs/development/python-modules/dvc-gs/default.nix b/pkgs/development/python-modules/dvc-gs/default.nix
-index e0894715e736..4df57143e949 100644
---- a/pkgs/development/python-modules/dvc-gs/default.nix
-+++ b/pkgs/development/python-modules/dvc-gs/default.nix
-@@ -9,12 +9,13 @@
+Changelog: https://github.com/iterative/dvc/releases/tag/3.60.0
+---
+ pkgs/development/python-modules/dvc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+index b92a3cd973bd..4cb51d630c45 100644
+--- a/pkgs/development/python-modules/dvc/default.nix
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -65,7 +65,7 @@
  
  buildPythonPackage rec {
-   pname = "dvc-gs";
--  version = "3.0.1";
-+  version = "3.0.2";
+   pname = "dvc";
+-  version = "3.59.2";
++  version = "3.60.0";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-5UMKKX+4GCNm98S8kQsasQTY5cwi9hGhm84FFl3/7NQ=";
-+    pname = "dvc_gs";
-+    inherit version;
-+    hash = "sha256-c5aTwNglCjkHS6Fsfc51K7Wn/5NEQtYIH/z9ftkxO5o=";
+   disabled = pythonOlder "3.9";
+@@ -74,7 +74,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = "dvc";
+     tag = version;
+-    hash = "sha256-MAnbQ6VXhUqtRJu40sINDPTmEUgXovEPvBuHYc4EiAQ=";
++    hash = "sha256-SFp7nhJfBi9VyodtnCGFaCUHo8zqpmL2JsO5D0cHjUg=";
    };
  
-   # Prevent circular dependency
+   pythonRelaxDeps = [

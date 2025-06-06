@@ -1,23 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softhsm: fix and enable strictDeps
-Date: Fri, 06 Jun 2025 04:46:00 +0000
-Message-ID: <413602.rc2131488092@nixpkgs.nixlore.dev>
-In-Reply-To: <413602.patch.916d98f71ff3@nixpkgs.nixlore.dev>
-References: <413602@nixpkgs.nixlore.dev> <413602.patch.916d98f71ff3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-cursor: use generic vscode package builder
+Date: Fri, 06 Jun 2025 04:59:21 +0000
+Message-ID: <413785.c2948092692@nixpkgs.nixlore.dev>
+In-Reply-To: <413785@nixpkgs.nixlore.dev>
+References: <413785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602#discussion_r2131488092
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413785#issuecomment-2948092692
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-> @@ -24,11 +24,17 @@ stdenv.mkDerivation rec {
->      "--localstatedir=$out/var"
->    ];
->  
-> +  nativeBuildInputs = [
-> +    sqlite
+> #414117 has been merged, please abandon the version bump commit.
 
-I'm worried that it detects sqlite dependency incorrectly. Why is this done in build time?
+Done, I have taken this opportunity to keep the code-cursor package in its own directory as Windsurf does. This will now make all CI checks hopefully pass too.

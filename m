@@ -1,15 +1,23 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Python3Packages.paddlepaddle-gpu
-Date: Fri, 06 Jun 2025 15:58:57 +0000
-Message-ID: <414306.c2949733135@nixpkgs.nixlore.dev>
-In-Reply-To: <414306@nixpkgs.nixlore.dev>
-References: <414306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcCross: Remove!
+Date: Fri, 06 Jun 2025 16:04:38 +0000
+Message-ID: <414321.rc2132466566@nixpkgs.nixlore.dev>
+In-Reply-To: <414321.rc2132395821@nixpkgs.nixlore.dev>
+References: <414321@nixpkgs.nixlore.dev> <414321.rc2132395821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414306#issuecomment-2949733135
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414321#discussion_r2132466566
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this already covered by `paddlepaddle.override { cudaSupport = true; }`?
+> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+> @@ -38,7 +38,7 @@
+>    enablePlugin ? (lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform), # Whether to support user-supplied plug-ins
+>    name ? "gcc",
+>    libcCross ? null,
+> -  threadsCross ? null, # for MinGW
+> +  threadsCross ? { }, # for MinGW
+
+I didn't change all the old GCC usages, this is only called by `all.nix` and I fixed up the arguments there.

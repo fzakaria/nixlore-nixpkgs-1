@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.validator-collection: remove unused inputs
-Date: Fri, 06 Jun 2025 00:07:31 +0000
-Message-ID: <412553.merged.1749168451@nixpkgs.nixlore.dev>
-In-Reply-To: <412553@nixpkgs.nixlore.dev>
-References: <412553@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hackneyed_0.9.1_=E2=86=92_0.9.3?=
+Date: Fri, 06 Jun 2025 01:14:16 +0000
+Message-ID: <412371.closed.1749172456@nixpkgs.nixlore.dev>
+In-Reply-To: <412371@nixpkgs.nixlore.dev>
+References: <412371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412371
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4299463cb91189d792c5fe20edacf08284e1d66d.
+Closed.

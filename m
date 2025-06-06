@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cozette: install psf fonts
-Date: Fri, 06 Jun 2025 00:48:07 +0000
-Message-ID: <406514.closed.1749170887@nixpkgs.nixlore.dev>
-In-Reply-To: <406514@nixpkgs.nixlore.dev>
-References: <406514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxinput: init at 0.3.0
+Date: Fri, 06 Jun 2025 08:34:34 +0000
+Message-ID: <406393.rc2131769454@nixpkgs.nixlore.dev>
+In-Reply-To: <406393.rc2126438403@nixpkgs.nixlore.dev>
+References: <406393@nixpkgs.nixlore.dev> <406393.rc2126438403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406514
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406393#discussion_r2131769454
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/vo/voxinput/package.nix b/pkgs/by-name/vo/voxinput/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  # needs to be added to your configuration.nix
+> +  postInstall = ''
+> +    mv $out/bin/VoxInput $out/bin/${pname}_tmp ; mv $out/bin/${pname}_tmp $out/bin/${pname}
+> +    wrapProgram $out/bin/${pname} \
+> +      --prefix PATH : ${lib.makeBinPath [ dotool ]} \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpulseaudio ]}"
+> +    mkdir -p $out/lib/udev/rules.d
+> +    echo 'KERNEL=="uinput", GROUP="input", MODE="0620", OPTIONS+="static_node=uinput"' > $out/lib/udev/rules.d/99-voxinput.rules
+
+That's perfectly fine and reasonable.

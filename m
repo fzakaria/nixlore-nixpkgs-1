@@ -1,48 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexoptix-app: 5.21.2-latest -> 5.43.0-latest
-Date: Fri, 06 Jun 2025 16:08:57 +0000
-Message-ID: <414546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexoptix-app: 5.21.2-latest -> 5.43.0-latest
+Date: Fri, 06 Jun 2025 16:08:58 +0000
+Message-ID: <414546.patch.f314f351536a@nixpkgs.nixlore.dev>
+In-Reply-To: <414546@nixpkgs.nixlore.dev>
+References: <414546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414546/commits/f314f351536a2d85ce91d8c8191cb87f3d050bda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Untested.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flexoptix-app/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414546
-base-commit: 71c09d9c9a993f2a4795593a72254631b69c3057
+diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
+index 402f7cc52d0c..b6c4b4263fe5 100644
+--- a/pkgs/by-name/fl/flexoptix-app/package.nix
++++ b/pkgs/by-name/fl/flexoptix-app/package.nix
+@@ -3,26 +3,31 @@
+   appimageTools,
+   fetchurl,
+   asar,
++  python3,
+ }:
+ let
+   pname = "flexoptix-app";
+-  version = "5.21.2-latest";
++  version = "5.43.0-latest";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.AppImage";
+     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
+-    hash = "sha256-BnNRwD09CE1EZDg3Hn3khN4FZ8Hj5LLAunk+NKU5BJo=";
++    hash = "sha256-DWVk+gtz6bym3ngiToO04VFIMeJWKUcaNjAY3a9xa5M=";
+   };
+ 
+   udevRules = fetchurl {
+     url = "https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules";
+-    hash = "sha256-faowRYdrk88WUpOpaEfedzybBgxVRZhvAaYP9HAuzAE=";
++    hash = "sha256-/1ZtJT+1IMyYqw3N0bVJ/T3vbmex169lzx+SlY5WsnA=";
+   };
+ 
+   appimageContents = (appimageTools.extract { inherit pname version src; }).overrideAttrs (oA: {
+     buildCommand = ''
+       ${oA.buildCommand}
+ 
++      # Remove left-over node-gyp executable symlinks
++      # https://github.com/nodejs/node-gyp/issues/2713
++      find $out/ -type l -name python3 -exec ln -sf ${python3.interpreter} {} \;
++
+       # Get rid of the autoupdater
+       ${asar}/bin/asar extract $out/resources/app.asar app
+       patch -p0 < ${./disable-autoupdate.patch}

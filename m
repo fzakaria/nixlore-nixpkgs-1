@@ -1,70 +1,69 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] adios2: replace python3 with python3Packages.python
-Date: Fri, 06 Jun 2025 21:59:38 +0000
-Message-ID: <414597.patch.4d104469e931@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] adios2: add hasCmakeConfigModules test
+Date: Fri, 06 Jun 2025 21:59:39 +0000
+Message-ID: <414597.patch.2ba4effff346@nixpkgs.nixlore.dev>
 In-Reply-To: <414597@nixpkgs.nixlore.dev>
 References: <414597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414597/commits/4d104469e9313cebef7327afbb93eb10fad3ff33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414597/commits/2ba4effff346e50b277d530729ff34b48402ebbf
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adios2/package.nix | 7 +++----
- pkgs/top-level/python-packages.nix | 1 -
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ad/adios2/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
-index a516e34e4961..62897b5ffe31 100644
+index 62897b5ffe31..97a65df547d3 100644
 --- a/pkgs/by-name/ad/adios2/package.nix
 +++ b/pkgs/by-name/ad/adios2/package.nix
-@@ -7,7 +7,6 @@
-   ninja,
-   gfortran,
-   pkg-config,
--  python3,
-   python3Packages,
-   mpi,
-   bzip2,
-@@ -58,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pkg-config
-     ]
-     ++ lib.optionals pythonSupport [
--      python3
-+      python3Packages.python
-       python3Packages.pybind11
-     ];
+@@ -24,6 +24,7 @@
+   yaml-cpp,
+   nlohmann_json,
+   llvmPackages,
++  testers,
+   pythonSupport ? false,
+   withExamples ? false,
+ }:
+@@ -63,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -130,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
--    (lib.cmakeFeature "CMAKE_INSTALL_PYTHONDIR" python3.sitePackages)
-+    (lib.cmakeFeature "CMAKE_INSTALL_PYTHONDIR" python3Packages.python.sitePackages)
+   buildInputs =
+     [
+-      mpi
+       bzip2
+       c-blosc2
+       (hdf5-mpi.override { inherit mpi; })
+@@ -87,10 +87,14 @@ stdenv.mkDerivation (finalAttrs: {
+     # openmp required by zfp
+     ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+ 
+-  propagatedBuildInputs = lib.optionals pythonSupport [
+-    (python3Packages.mpi4py.override { inherit mpi; })
+-    python3Packages.numpy
+-  ];
++  propagatedBuildInputs =
++    [
++      mpi
++    ]
++    ++ lib.optionals pythonSupport [
++      (python3Packages.mpi4py.override { inherit mpi; })
++      python3Packages.numpy
++    ];
+ 
+   cmakeFlags = [
+     # adios2 builtin modules
+@@ -159,6 +163,11 @@ stdenv.mkDerivation (finalAttrs: {
+     python3Packages.pytestCheckHook
    ];
  
-   # required for finding the generated adios2-config.cmake file
-@@ -143,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preCheck =
-     ''
--      export PYTHONPATH=$out/${python3.sitePackages}:$PYTHONPATH
-+      export PYTHONPATH=$out/${python3Packages.python.sitePackages}:$PYTHONPATH
-     ''
-     + lib.optionalString (stdenv.hostPlatform.system == "aarch64-linux") ''
-       rm ../testing/adios2/python/TestBPWriteTypesHighLevelAPI.py
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b117b9bd0e66..7855a48d4539 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -93,7 +93,6 @@ self: super: with self; {
- 
-   adios2 = toPythonModule (
-     pkgs.adios2.override {
--      python3 = python;
-       python3Packages = self;
-       pythonSupport = true;
-     }
++  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
++    moduleNames = [ "adios2" ];
++    package = finalAttrs.finalPackage;
++  };
++
+   meta = {
+     homepage = "https://adios2.readthedocs.io/en/latest/";
+     description = "Adaptable Input/Output System version 2";

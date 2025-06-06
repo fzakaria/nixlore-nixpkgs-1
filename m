@@ -1,27 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelife-label-printer: 1.2.1 -> 2.0.0
-Date: Fri, 06 Jun 2025 13:06:19 +0000
-Message-ID: <413618.rc2132164106@nixpkgs.nixlore.dev>
-In-Reply-To: <413618.patch.585e6f6de175@nixpkgs.nixlore.dev>
-References: <413618@nixpkgs.nixlore.dev> <413618.patch.585e6f6de175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softhsm: fix and enable strictDeps
+Date: Fri, 06 Jun 2025 13:13:02 +0000
+Message-ID: <413602.r2904884901@nixpkgs.nixlore.dev>
+In-Reply-To: <413602@nixpkgs.nixlore.dev>
+References: <413602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413618#discussion_r2132164106
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413602#pullrequestreview-2904884901
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labelife-label-printer/package.nix b/pkgs/by-name/la/labelife-label-printer/package.nix
-> @@ -1,33 +1,49 @@
-> [...]
-> +    }
-> +    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
->  
-> -  src = fetchurl {
-> -    url = "https://oss.saas.aimocloud.com/saas/Lablife/bag/LabelPrinter-${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-twnIFMBMyEM3xGlsuk3763C3emz3mgpEnlfvnL0XRWw=";
-> +  src = fetchzip {
-> +    url = "https://oss.qu-in.ltd/Labelife/Label_Printer_Driver_Linux.zip";
+Approved.
 
-Where is this URL coming from?
+Tested by building on x86_64-linux
+- [X] pkgs.softhsm
+- [X] pkgsCross.riscv64.softhsm
+- [X] pkgsCross.riscv64.openssh (on top of staging-next)
+
+openssh now depends on this package: https://github.com/NixOS/nixpkgs/pull/407077
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

@@ -1,19 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/refind: init module
-Date: Fri, 06 Jun 2025 08:31:42 +0000
-Message-ID: <414394.r2904199472@nixpkgs.nixlore.dev>
-In-Reply-To: <414394@nixpkgs.nixlore.dev>
-References: <414394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yuview: 2.13 -> 2.14
+Date: Fri, 06 Jun 2025 08:37:16 +0000
+Message-ID: <414111.c2948512608@nixpkgs.nixlore.dev>
+In-Reply-To: <414111@nixpkgs.nixlore.dev>
+References: <414111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#pullrequestreview-2904199472
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414111#issuecomment-2948512608
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably out of scope of this PR, just FYI, rEFInd is a great and beautiful bootloader, but it hasn't been maintained well in recent years. Perhaps we should consider switching to a maintained fork.
+## `nixpkgs-review` result
 
-https://github.com/RefindPlusRepo/RefindPlus
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This can be discussed in another PR/issue.
+Command: `nixpkgs-review pr 414111`
+Commit: `feda583a343268046e3bb94b407249427f93e0e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yuview

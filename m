@@ -1,27 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.smtml: init at 0.7.0
-Date: Fri, 06 Jun 2025 14:22:59 +0000
-Message-ID: <414281.rc2132296908@nixpkgs.nixlore.dev>
-In-Reply-To: <414281.rc2130146435@nixpkgs.nixlore.dev>
-References: <414281@nixpkgs.nixlore.dev> <414281.rc2130146435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.16.1 -> 2.17.1
+Date: Fri, 06 Jun 2025 14:26:50 +0000
+Message-ID: <414388.c2949434861@nixpkgs.nixlore.dev>
+In-Reply-To: <414388@nixpkgs.nixlore.dev>
+References: <414388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414281#discussion_r2132296908
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414388#issuecomment-2949434861
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hc/default.nix b/pkgs/development/ocaml-modules/hc/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +buildDunePackage rec {
-> +  pname = "hc";
-> +  version = "0.5";
-> +
-> +  # upstream git server is misconfigured and cannot be cloned
-> +  src = fetchurl {
-> +    url = "https://git.zapashcanon.fr/zapashcanon/hc/archive/${version}.tar.gz";
+## `nixpkgs-review` result
 
-I understand. Thank you for explaining that to me. I will change, just in case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 414388`
+Commit: `0698de2e3ab9259262abcaacf1e2c7e85fdd6fb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped

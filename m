@@ -1,48 +1,61 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> 0-unstable-2025-06-03
-Date: Fri, 06 Jun 2025 21:04:03 +0000
-Message-ID: <414586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.omnigres: 0-unstable-2025-05-16 -> 0-unstable-2025-06-03
+Date: Fri, 06 Jun 2025 21:04:04 +0000
+Message-ID: <414586.patch.d6b530cc9c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <414586@nixpkgs.nixlore.dev>
+References: <414586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414586/commits/d6b530cc9c1b6463aa8f6e22201b208f72da8e6c
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update package version and setup auto-update script for [nixpkgs-update](https://github.com/ryantm/nixpkgs-update).
+---------
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
+ pkgs/servers/sql/postgresql/ext/omnigres.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414586
-base-commit: 19597b9c3866f34fab0a96536d8dd76d8c8538d8
+diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+index c7e967882413..c422de9becd9 100644
+--- a/pkgs/servers/sql/postgresql/ext/omnigres.nix
++++ b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+@@ -12,6 +12,7 @@
+   postgresqlBuildExtension,
+   postgresqlTestExtension,
+   python3,
++  unstableGitUpdater,
+ }:
+ 
+ let
+@@ -19,13 +20,13 @@ let
+ in
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "omnigres";
+-  version = "0-unstable-2025-05-16";
++  version = "0-unstable-2025-06-03";
+ 
+   src = fetchFromGitHub {
+     owner = "omnigres";
+     repo = "omnigres";
+-    rev = "84f14792d80fb6fd60b680b7825245a8e7c5583e";
+-    hash = "sha256-jOlHXl7ANhMwOPizd5KH+wYZmBNNkkIa9jbXZR8Xu28=";
++    rev = "d347be5ae1d79645ac277d19080eacba7b229cf8";
++    hash = "sha256-LKsH+aeLg7v2RfK80D3mgXdPB8jMIv5uFdf+3c5Z0vA=";
+   };
+ 
+   strictDeps = true;
+@@ -75,6 +76,10 @@ postgresqlBuildExtension (finalAttrs: {
+     '';
+   };
+ 
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++  };
++
+   meta = {
+     description = "Postgres as a Business Operating System";
+     homepage = "https://docs.omnigres.org";

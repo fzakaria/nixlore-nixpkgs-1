@@ -1,17 +1,15 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniaudio: export miniaudio header
-Date: Thu, 05 Jun 2025 19:38:46 +0000
-Message-ID: <411069.c2945876030@nixpkgs.nixlore.dev>
-In-Reply-To: <411069@nixpkgs.nixlore.dev>
-References: <411069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pre-commit:_4.0.1_=E2=86=92_4.2.0?=
+Date: Fri, 06 Jun 2025 00:38:24 +0000
+Message-ID: <411111.merged.1749170304@nixpkgs.nixlore.dev>
+In-Reply-To: <411111@nixpkgs.nixlore.dev>
+References: <411111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411069#issuecomment-2945876030
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just need a review from @gshpychka and then it's good to be merged right?
-
-@jansol
+Merged into master as 92eb58f316271b7078451ba4cf85ee4882640dec.

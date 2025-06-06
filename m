@@ -1,19 +1,32 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/peertube: crash on youtubeDL video import
-Date: Fri, 06 Jun 2025 17:12:09 +0000
-Message-ID: <397475.c2949913429@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 17:53:57 +0000
+Message-ID: <397475.c2950012329@nixpkgs.nixlore.dev>
 In-Reply-To: <397475@nixpkgs.nixlore.dev>
 References: <397475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397475#issuecomment-2949913429
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397475#issuecomment-2950012329
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `yt-dlp` is trying to access `XDG_CACHE_HOME` when `cachedir` option is not specified, defaulting to `~/.cache`. 
+Thanks it indeed fixed this issue (I overrwrote `XDG_CACHE_HOME`), but the first error appeared again with the core dump, even with `@spawn`:
+```
+[ratcornu@skarogne:/etc/nixos]$ nix repl
+Nix 2.28.3
+Type :? for help.
+nix-repl> :lf .
+warning: Git tree '/etc/nixos' is dirty
+Added 20 variables.
 
-https://github.com/yt-dlp/yt-dlp/blob/f37d599a697e82fe68b423865897d55bae34f373/yt_dlp/cache.py#L20
+nix-repl> config = nixosConfigurations.skarogne.config
 
-We could change the systemd service to define `XDG_CACHE_HOME` (not sure if recommended?). Could also ask upstream to pass `storage.tmp` option to `yt-dlp`.
+nix-repl> config.systemd.services.peertube.serviceConfig.SystemCallFilter
+[
+  "~@cpu-emulation @debug @keyring @ipc @memlock @mount @obsolete @privileged @setuid @spawn"
+  "pipe"
+  "pipe2"
+]
+```

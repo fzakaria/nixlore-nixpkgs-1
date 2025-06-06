@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "highjeans" <highjeans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2025.04.07 -> 2025.06.05
-Date: Fri, 06 Jun 2025 21:28:00 +0000
-Message-ID: <414248.merged.1749245280@nixpkgs.nixlore.dev>
-In-Reply-To: <414248@nixpkgs.nixlore.dev>
-References: <414248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
+Date: Fri, 06 Jun 2025 21:29:33 +0000
+Message-ID: <414522.c2950843351@nixpkgs.nixlore.dev>
+In-Reply-To: <414522@nixpkgs.nixlore.dev>
+References: <414522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414248
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-2950843351
+X-GitHub-Login: highjeans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae2870de0b04f0715676b249afb8708993a51fb9.
+One more question @pluiedev, is making other commits fine for making updates as per the change requests or is a force- push fine?

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labelife-label-printer: 1.2.1 -> 2.0.0
-Date: Fri, 06 Jun 2025 08:26:22 +0000
-Message-ID: <413618.rc2131755140@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jun 2025 08:27:37 +0000
+Message-ID: <413618.rc2131757326@nixpkgs.nixlore.dev>
 In-Reply-To: <413618.patch.585e6f6de175@nixpkgs.nixlore.dev>
 References: <413618@nixpkgs.nixlore.dev> <413618.patch.585e6f6de175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413618#discussion_r2131755140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413618#discussion_r2131757326
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/la/labelife-label-printer/package.nix b/pkgs/by-name/la/labelife-label-printer/package.nix
 > @@ -1,33 +1,44 @@
 > [...]
-> -  nativeBuildInputs = [ autoPatchelfHook ];
 > +  nativeBuildInputs = [
 > +    autoPatchelfHook
 > +    detox
@@ -23,33 +22,12 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs = [ cups ];
 >  
 > +  unpackPhase = "tar -xf ${finalAttrs.src}/LabelPrinter-${finalAttrs.version}.001.tar.gz";
+> +  sourceRoot = "LabelPrinter-${finalAttrs.version}";
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
+I think this should be:
 
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
-
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
-
-## Examples
-
-### Before
-
-```nix
-  installPhase = ''
-    your commands
-  '';
+```suggestion
+  sourceRoot = "${finalAttrs.src.name}/LabelPrinter-${finalAttrs.version}";
 ```
 
-### After
-
-```nix
-  installPhase = ''
-    runHook preInstall
-
-    your commands
-
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+To be verified.

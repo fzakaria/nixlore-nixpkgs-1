@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] better-control: 6.11.6 -> 6.11.9
-Date: Fri, 06 Jun 2025 13:43:43 +0000
-Message-ID: <414523.patch.ed48e1b62d82@nixpkgs.nixlore.dev>
-In-Reply-To: <414523@nixpkgs.nixlore.dev>
-References: <414523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
+Date: Fri, 06 Jun 2025 13:50:18 +0000
+Message-ID: <414522.rc2132239937@nixpkgs.nixlore.dev>
+In-Reply-To: <414522.patch.39b837e08596@nixpkgs.nixlore.dev>
+References: <414522@nixpkgs.nixlore.dev> <414522.patch.39b837e08596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414523/commits/ed48e1b62d820904dd6535366e710d82b16ddfe4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#discussion_r2132239937
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f73416197932d294bc87452719a2a046589e4c21)
----
- pkgs/by-name/be/better-control/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    owner = "inngest";
+> +    repo = "inngest";
+> +    tag = "v${version}";
+> +    hash = "sha256-6K8Tshdg0WjQ2yWMY6bLKJOzY0H+vwrLyLQvN2D4758=";
+> +  };
+> +
+> +  pnpm = pnpm_8.override {
+> +    version = "8.15.8";
 
-diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-index eb42e699351f..f56c7ec724e2 100644
---- a/pkgs/by-name/be/better-control/package.nix
-+++ b/pkgs/by-name/be/better-control/package.nix
-@@ -19,14 +19,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "better-control";
--  version = "6.11.6";
-+  version = "6.11.9";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "quantumvoid0";
-     repo = "better-control";
-     tag = "v${version}";
--    hash = "sha256-+2hY+o+GPyJHXpQFVW8BOUEiIBGQ1hItOVpA/AVas2Q=";
-+    hash = "sha256-74ZcHiQLIYzPnk25NAJzxsdVMYs2fiPDOJHUTLY4LuE=";
-   };
- 
-   build-system = with python3Packages; [
+Why does this need to be 8.15.8 specifically? `pnpm_8` is currently at `8.15.9` which shouldn't cause any breakages

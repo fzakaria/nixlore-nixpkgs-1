@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zettlr: 3.4.4 -> 3.6.0
-Date: Fri, 06 Jun 2025 21:15:40 +0000
-Message-ID: <414585.r2906160693@nixpkgs.nixlore.dev>
-In-Reply-To: <414585@nixpkgs.nixlore.dev>
-References: <414585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: init at 0.2.2
+Date: Fri, 06 Jun 2025 21:16:27 +0000
+Message-ID: <414579.closed.1749244587@nixpkgs.nixlore.dev>
+In-Reply-To: <414579@nixpkgs.nixlore.dev>
+References: <414579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414585#pullrequestreview-2906160693
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414579
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would be nice to set `meta.sourceProvenance` and `meta.changelog`
+Closed without merging.

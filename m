@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jpaju" <jpaju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-05-30 -> 2025-06-06
-Date: Fri, 06 Jun 2025 15:12:45 +0000
-Message-ID: <414515.c2949570800@nixpkgs.nixlore.dev>
-In-Reply-To: <414515@nixpkgs.nixlore.dev>
-References: <414515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.5.3 -> 1.6.0
+Date: Fri, 06 Jun 2025 15:13:48 +0000
+Message-ID: <414534.r2905237795@nixpkgs.nixlore.dev>
+In-Reply-To: <414534@nixpkgs.nixlore.dev>
+References: <414534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414515#issuecomment-2949570800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414534#pullrequestreview-2905237795
+X-GitHub-Login: jpaju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 414515`
-Commit: `c7a62d368dd19fecb9321e2e1e5e884bf91d1443`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Reviewed-by: jpaju <jpaju@users.noreply.github.com>

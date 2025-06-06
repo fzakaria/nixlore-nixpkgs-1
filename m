@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs: unexpected behaviour / usage of hiprio
-Date: Fri, 06 Jun 2025 05:10:26 +0000
-Message-ID: <413155.closed.1749186626@nixpkgs.nixlore.dev>
-In-Reply-To: <413155@nixpkgs.nixlore.dev>
-References: <413155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: Disable broken-on-darwin man pages output
+Date: Fri, 06 Jun 2025 05:20:32 +0000
+Message-ID: <413537.c2948129319@nixpkgs.nixlore.dev>
+In-Reply-To: <413537@nixpkgs.nixlore.dev>
+References: <413537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413155
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413537#issuecomment-2948129319
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, let's backport (I added the label).

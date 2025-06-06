@@ -1,19 +1,29 @@
-From: "kasper93" <kasper93@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplacebo: 7.349.0 -> 7.351.0
-Date: Fri, 06 Jun 2025 10:28:04 +0000
-Message-ID: <409775.c2948815674@nixpkgs.nixlore.dev>
-In-Reply-To: <409775@nixpkgs.nixlore.dev>
-References: <409775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] newelle: init at 0.9.7
+Date: Fri, 06 Jun 2025 11:32:22 +0000
+Message-ID: <409626.rc2132029820@nixpkgs.nixlore.dev>
+In-Reply-To: <409626.patch.e54fd3c32a37@nixpkgs.nixlore.dev>
+References: <409626@nixpkgs.nixlore.dev> <409626.patch.e54fd3c32a37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409775#issuecomment-2948815674
-X-GitHub-Login: kasper93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409626#discussion_r2132029820
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bisected `libplacebo` down to [haasn/libplacebo@4c6d99e](https://github.com/haasn/libplacebo/commit/4c6d99edee23284f93b07f0f045cd660327465eb)
+> diff --git a/pkgs/development/python-modules/newspaper3k/default.nix b/pkgs/development/python-modules/newspaper3k/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    pillow
+> +    tldextract
+> +    lxml
+> +    lxml-html-clean
+> +    beautifulsoup4
+> +    python-dateutil
+> +  ];
+> +
 
-Support for older shaderc will be restored in https://code.videolan.org/videolan/libplacebo/-/merge_requests/707, but I would suggest also updating shaderc to recent version while you are updating libplacebo.
+`unittestCheckHook`? https://github.com/codelucas/newspaper/blob/master/tests/unit_tests.py
 
-Thanks for reporting this issue.
+https://nixos.org/manual/nixpkgs/unstable/#using-unittestcheckhook

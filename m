@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: 3.5.0 -> 3.5.1
-Date: Thu, 05 Jun 2025 13:51:23 +0000
-Message-ID: <388164.c2944479963@nixpkgs.nixlore.dev>
-In-Reply-To: <388164@nixpkgs.nixlore.dev>
-References: <388164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.simplekv: fix inputs
+Date: Fri, 06 Jun 2025 01:24:20 +0000
+Message-ID: <388393.closed.1749173060@nixpkgs.nixlore.dev>
+In-Reply-To: <388393@nixpkgs.nixlore.dev>
+References: <388393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388164#issuecomment-2944479963
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388393
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-25.05 with exitcode 1
+Closed without merging.

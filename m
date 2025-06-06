@@ -1,55 +1,134 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recoll: 1.39.1 -> 1.43.2
-Date: Fri, 06 Jun 2025 16:14:03 +0000
-Message-ID: <414547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recoll: 1.39.1 -> 1.43.2
+Date: Fri, 06 Jun 2025 16:14:04 +0000
+Message-ID: <414547.patch.232c064d19a9@nixpkgs.nixlore.dev>
+In-Reply-To: <414547@nixpkgs.nixlore.dev>
+References: <414547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414547/commits/232c064d19a99cc4540db2361cacdcb484022736
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/414499.
-
-Release notes:
-- https://www.recoll.org/pages/release-1.43.html
-- https://www.recoll.org/pages/release-1.42.html
-- https://www.recoll.org/pages/release-1.41.html
-- https://www.recoll.org/pages/release-1.40.html
-- https://www.recoll.org/pages/release-1.39.html
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../recoll/0001-no-qtgui-darwin-bundle.patch  | 36 ++++++-------------
+ pkgs/applications/search/recoll/default.nix   |  7 ++--
+ .../search/recoll/fix-datadir.patch           | 13 -------
+ 3 files changed, 13 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/search/recoll/fix-datadir.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/414547
-base-commit: 71c09d9c9a993f2a4795593a72254631b69c3057
+diff --git a/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch b/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+index 1f3a71fb3c9b..166700c2d077 100644
+--- a/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
++++ b/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+@@ -1,39 +1,28 @@
+-From 9a0102fe1da038ebe08107ead991964df11b0271 Mon Sep 17 00:00:00 2001
+-From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+-Date: Mon, 19 Feb 2024 03:31:20 +0000
+-Subject: [PATCH] no qtgui darwin bundle
+-
+----
+- qtgui/recoll.pro.in | 11 +++++++++--
+- 1 file changed, 9 insertions(+), 2 deletions(-)
+-
+-diff --git a/qtgui/recoll.pro.in b/qtgui/recoll.pro.in
+-index a0ef314..6dbc3b5 100644
+ --- a/qtgui/recoll.pro.in
+ +++ b/qtgui/recoll.pro.in
+-@@ -180,7 +180,7 @@ windows {
+-   }
++@@ -192,7 +192,7 @@
++     }
+  }
+  
+--macx: {
++-macx:macxbundlebuild() {
+ +if (false) {
+-   QCBUILDLOC=Qt_6_4_2_for_macOS
+- 
+-   # QT += webkit webkitwidgets
+-@@ -375,7 +375,7 @@ macx: {
++   QCBUILDLOC=Qt_6_7_3_for_macOS
++   RECOLLDEPS = $$PWD/../../..
++   QMAKE_APPLE_DEVICE_ARCHS = x86_64 arm64
++@@ -402,7 +402,7 @@
+    QMAKE_BUNDLE_DATA = APP_EXAMPLES APP_EXAMPLES_MAC APP_FILTERS APP_IMAGES APP_DOC
+  }
+  
+--unix:!macx {
++-unix:!macxbundlebuild() {
+ +unix {
+  
+  VPATH = @srcdir@
+- 
+-@@ -400,6 +400,13 @@ VPATH = @srcdir@
++ # For SingleApplication
++@@ -425,6 +425,13 @@
+    SOURCES += crontool.cpp \
+          rtitool.cpp
+  
+-+  macx {
+++  macxbundlebuild() {
+ +    SOURCES += ../utils/closefrom.cpp \
+ +    ../utils/execmd.cpp \
+ +    ../utils/netcon.cpp \
+@@ -43,6 +32,3 @@ index a0ef314..6dbc3b5 100644
+    FORMS  += crontool.ui \
+          rtitool.ui
+  
+--- 
+-2.43.0
+-
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index bad287cc9153..21911c93390d 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -75,11 +75,11 @@ in
+ 
+ mkDerivation rec {
+   pname = "recoll";
+-  version = "1.39.1";
++  version = "1.43.2";
+ 
+   src = fetchurl {
+     url = "https://www.recoll.org/${pname}-${version}.tar.gz";
+-    hash = "sha256-Eeadj/AnuztCb7VIYEy4hKbduH3CzK53tADvI9+PWmQ=";
++    hash = "sha256-FbDXknumjktcikOfAe4FKtPmggJGGHasq8dpD+8mNzE=";
+   };
+ 
+   mesonFlags =
+@@ -107,13 +107,10 @@ mkDerivation rec {
+     ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [
+-    "-DNIXPKGS"
+     "-fpermissive" # libxml2-2.12 changed const qualifiers
+   ];
+ 
+   patches = [
+-    # fix "No/bad main configuration file" error
+-    ./fix-datadir.patch
+     # use the same configure based build for darwin as linux
+     ./0001-no-qtgui-darwin-bundle.patch
+   ];
+diff --git a/pkgs/applications/search/recoll/fix-datadir.patch b/pkgs/applications/search/recoll/fix-datadir.patch
+deleted file mode 100644
+index 7d5471b636e8..000000000000
+--- a/pkgs/applications/search/recoll/fix-datadir.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/utils/rclutil.cpp b/utils/rclutil.cpp
+-index 6bafc119..d997cd17 100644
+---- a/utils/rclutil.cpp
+-+++ b/utils/rclutil.cpp
+-@@ -279,7 +279,7 @@ const string& path_pkgdatadir()
+-         "a subfolder of the installation directory. \n"
+-         "Please set the RECOLL_DATADIR environment variable to point to it\n"
+-         "(e.g. setx RECOLL_DATADIR \"C:/Program Files (X86)/Recoll/Share)\"\n";
+--#elif defined(__APPLE__) && defined(RECOLL_AS_MAC_BUNDLE)
+-+#elif defined(__APPLE__) && defined(RECOLL_AS_MAC_BUNDLE) && defined(NIXPKGS)
+-     // The package manager builds (Macports, Homebrew, Nixpkgs ...) all arrange to set a proper
+-     // compiled value for RECOLL_DATADIR. We can't do this when building a native bundle with
+-     // QCreator, in which case we use the executable location.
